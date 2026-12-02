@@ -462,13 +462,119 @@ body {
   color: var(--rd-ink-body);
 }
 
+/* ==========================================================================
+   5. 散页页与星图（#fragments · Atlas & Scatter Stage）统一纸木暖色调
+   ========================================================================== */
+.workspace {
+  background: var(--rd-paper);
+  color: var(--rd-ink);
+}
+
+.atlas-panel.panel,
+.fragments-panel.panel {
+  background: var(--rd-sheet);
+  border-color: var(--rd-rule);
+}
+
+.signature h1 {
+  font-family: var(--rd-serif);
+  color: var(--rd-ink);
+  letter-spacing: 0.06em;
+}
+
+.signature-dot {
+  background: var(--rd-wood);
+}
+
+.atlas-current {
+  font-family: var(--rd-serif);
+  color: var(--rd-ink);
+}
+
+.fragments-header nav button,
+.fragments-header .spaces-toggle,
+.fragments-header .search-toggle,
+.fragments-header .book-preview-trigger,
+.fragments-footer button {
+  color: var(--rd-ink-soft);
+  transition: color 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.fragments-header nav button[aria-pressed="true"] {
+  color: var(--rd-accent);
+  font-weight: 600;
+}
+
+.fragment-frame {
+  background: #fffdf7;
+  border: 1px solid var(--rd-rule);
+  box-shadow: 0 10px 26px rgba(34, 26, 18, 0.11), 0 1px 3px rgba(34, 26, 18, 0.08);
+}
+
+.fragment-caption > span {
+  font-family: var(--rd-serif);
+  color: var(--rd-ink);
+}
+
+/* Subtle book-gutter inner shadow on desktop Reader sheet */
+@media (min-width: 761px) {
+  .reader-copy {
+    box-shadow: inset 10px 0 18px -12px rgba(46, 36, 24, 0.14);
+  }
+}
+
+/* ==========================================================================
+   6. 页面过渡等待态（RoutePanel .route-pending）
+   ========================================================================== */
+.route-pending {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px;
+  background: var(--rd-paper);
+  color: var(--rd-ink);
+}
+
+.route-pending p {
+  font-family: var(--rd-serif);
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  color: var(--rd-ink-soft);
+  margin: 0;
+}
+
+.route-pending button,
+.route-pending a {
+  padding: 8px 16px;
+  border: 1px solid var(--rd-rule-strong);
+  border-radius: 5px;
+  background: var(--rd-sheet);
+  color: var(--rd-ink);
+  font-size: 0.88rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.route-pending button:hover,
+.route-pending a:hover {
+  border-color: var(--rd-accent);
+  color: var(--rd-accent);
+}
+
 /* Accessible high-contrast focus across redesigned surfaces */
 .spaces-layer button:focus-visible,
 .relationship-map button:focus-visible,
 .relationship-map select:focus-visible,
 .relationship-map input:focus-visible,
 .content-layer button:focus-visible,
-.reader-panel button:focus-visible {
+.reader-panel button:focus-visible,
+.route-pending button:focus-visible,
+.route-pending a:focus-visible {
   outline: 2px solid var(--rd-accent);
   outline-offset: 2px;
 }

@@ -142,10 +142,21 @@ export default function DeskHome({onEntrance,onBrowse,onSearch,active,holdScene,
 
   const layoutParam=flags.get('layout');
   const styleParam=flags.get('style');
-  const styleMode=['physical','editorial','unified'].includes(styleParam)
+  const initialStyle=['physical','editorial','unified'].includes(styleParam)
     ? styleParam
     : layoutParam==='B' ? 'editorial' : 'unified';
+  const [styleMode,setStyleMode]=useState(initialStyle);
   const edition=layoutParam==='B'?'B':'A';
+  function changeStyle(event){
+    const next=event.currentTarget.value;
+    setStyleMode(next);
+    try{
+      const url=new URL(location.href);
+      if(next==='unified')url.searchParams.delete('style');
+      else url.searchParams.set('style',next);
+      history.replaceState(history.state,'',url.pathname+url.search+url.hash);
+    }catch{}
+  }
   function dismissSettings(event){
     if (event.key!=='Escape'||!event.currentTarget.open) return;
     event.preventDefault();
@@ -177,6 +188,13 @@ export default function DeskHome({onEntrance,onBrowse,onSearch,active,holdScene,
                 <option value="default">默认</option><option value="low">低档</option>
               </select>
             </label>
+            <label className="desk-quality">版式对照
+              <select aria-label="首页版式对照" value={styleMode} onChange={changeStyle}>
+                <option value="unified">融合候选</option>
+                <option value="physical">实物手记</option>
+                <option value="editorial">编辑式手记</option>
+              </select>
+            </label>
             <SoundControl />
           </div>
         </details>
@@ -202,6 +220,8 @@ export default function DeskHome({onEntrance,onBrowse,onSearch,active,holdScene,
             aria-label={name} data-desk-entry={id} data-highlighted={hover===id}
             data-cover-spaces={id==='people'?'':undefined}
             data-cover-content={id==='work'?'':undefined}
+            onPointerEnter={event=>{if(event.pointerType!=='touch')setHover(id);}}
+            onPointerLeave={()=>setHover(null)}
             onClick={event=>choose(id,event.currentTarget)}>
               <span className="desk-entry-chip">
                 <span className="desk-entry-title">{title}</span>

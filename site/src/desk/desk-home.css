@@ -435,6 +435,16 @@
   z-index: 1;
 }
 
+.redesign-desk .desk-canvas {
+  transition: opacity 0.22s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .redesign-desk .desk-canvas {
+    transition: none;
+  }
+}
+
 /* Reset inherited legacy layout=A span styles ONLY on inner text/arrow spans, never on .desk-entry-chip */
 .redesign-desk .desk-entries button span:not(.desk-entry-chip),
 .redesign-desk[data-layout=A] .desk-entries button:is([data-desk-entry=story], [data-desk-entry=people]) span:not(.desk-entry-chip) {
