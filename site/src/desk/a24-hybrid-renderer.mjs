@@ -95,7 +95,7 @@ export async function prepare(canvas, fit, signal) {
   renderer.toneMappingExposure = 1;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.autoUpdate=false;
-  renderer.shadowMap.type = T.PCFSoftShadowMap;
+  renderer.shadowMap.type = T.PCFShadowMap;
   const view = new T.PerspectiveCamera(fov, aspect, .025, 12);
   view.position.fromArray(anchor.position);
   view.up.fromArray(anchor.up);
