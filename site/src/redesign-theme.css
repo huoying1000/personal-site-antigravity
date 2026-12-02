@@ -1,0 +1,474 @@
+/* ==========================================================================
+   立体手记 · 整站纸木与编辑式阅读视觉统一层
+   保持既有 DOM 入口、路由与焦点契约不变，统一字体、留白、对比度与纸木质感。
+   ========================================================================== */
+
+:root {
+  --rd-paper: #f1ede4;
+  --rd-sheet: #faf7f0;
+  --rd-sheet-warm: #f4efe4;
+  --rd-ink: #222922;
+  --rd-ink-body: #2c342c;
+  --rd-ink-soft: #4e584d;
+  --rd-muted: #6c7265;
+  --rd-rule: rgba(116, 102, 82, 0.22);
+  --rd-rule-strong: rgba(116, 102, 82, 0.36);
+  --rd-accent: #3d5a45;
+  --rd-accent-tint: rgba(61, 90, 69, 0.08);
+  --rd-wood: #8b5a3c;
+  --rd-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+  --rd-sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+body {
+  background-color: var(--rd-paper);
+  color: var(--rd-ink);
+  font-family: var(--rd-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   1. 故事阅读层（P110 / P105 及全部故事正文）
+   修复 .reader-progress 穿过标题的遮挡问题，提高中文字号、行长与编辑式层级。
+   ========================================================================== */
+.reader-overlay {
+  backdrop-filter: blur(5px);
+}
+
+.reader-panel {
+  background: var(--rd-sheet);
+  border: 1px solid rgba(116, 102, 82, 0.2);
+  border-radius: 8px;
+  box-shadow: 0 32px 96px rgba(24, 22, 16, 0.28), 0 4px 16px rgba(24, 22, 16, 0.1);
+}
+
+.reader-photo {
+  background: #e6e0d2;
+}
+
+.image-caption {
+  background: rgba(250, 247, 240, 0.92);
+  border: 1px solid rgba(116, 102, 82, 0.2);
+  border-radius: 4px;
+  padding: 5px 10px;
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  color: var(--rd-ink-soft);
+  backdrop-filter: blur(4px);
+}
+
+.reader-copy {
+  padding: 0 38px 32px;
+  color: var(--rd-ink-body);
+  background: var(--rd-sheet);
+}
+
+.reader-top {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  flex: none;
+  height: 56px;
+  box-sizing: border-box;
+  margin: 0 -38px;
+  padding: 0 38px;
+  background: rgba(250, 247, 240, 0.97);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--rd-rule);
+}
+
+.story-state {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--rd-wood);
+  letter-spacing: 0.1em;
+}
+
+.close-reader {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--rd-ink-soft);
+  padding: 6px 10px;
+  border-radius: 4px;
+  gap: 8px;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.close-reader:hover {
+  background: var(--rd-accent-tint);
+  color: var(--rd-ink);
+}
+
+/* Progress bar tucked cleanly flush beneath sticky .reader-top — never cuts through title */
+.reader-progress {
+  position: sticky;
+  top: 56px;
+  z-index: 5;
+  height: 2px;
+  margin: 0 -38px;
+  background: rgba(116, 102, 82, 0.12);
+}
+
+.reader-progress span {
+  background: var(--rd-accent);
+  opacity: 0.72;
+}
+
+.story-content {
+  padding-top: 28px;
+  max-width: 34em;
+}
+
+.story-thread {
+  color: var(--rd-muted);
+  font-size: 12.5px;
+  letter-spacing: 0.1em;
+  margin: 0 0 10px;
+}
+
+.story-content h2 {
+  font-family: var(--rd-serif);
+  font-weight: 500;
+  font-size: 28px;
+  line-height: 1.48;
+  letter-spacing: 0.03em;
+  color: var(--rd-ink);
+  margin: 0 0 22px;
+  max-width: 18em;
+}
+
+.story-content h2:focus {
+  outline: none;
+}
+
+.story-content h2:focus-visible {
+  outline: 2px solid var(--rd-accent);
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
+.first-story-question {
+  font-family: var(--rd-serif);
+  font-size: 16.5px;
+  line-height: 1.85;
+  color: var(--rd-ink);
+  margin: 0 0 18px;
+  padding-left: 14px;
+  border-left: 2px solid var(--rd-wood);
+}
+
+.story-body {
+  font-size: 16px;
+  line-height: 1.98;
+  letter-spacing: 0.02em;
+  color: var(--rd-ink-body);
+  margin: 0 0 28px;
+}
+
+.story-context {
+  background: var(--rd-sheet-warm);
+  border-left: 2px solid var(--rd-wood);
+  border-radius: 0 5px 5px 0;
+  padding: 13px 16px;
+  margin: 0 0 26px;
+  font-size: 14px;
+  color: var(--rd-ink-soft);
+  line-height: 1.88;
+}
+
+.story-context > span {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--rd-wood);
+}
+
+.story-context p {
+  margin: 6px 0 0;
+  color: var(--rd-ink-body);
+}
+
+.story-map-link {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  width: 100%;
+  justify-content: space-between;
+  padding: 13px 16px;
+  margin: 0 0 26px;
+  background: var(--rd-sheet-warm);
+  border: 1px solid var(--rd-rule-strong);
+  border-left: 3px solid var(--rd-accent);
+  border-radius: 5px;
+  color: var(--rd-ink);
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.6;
+  text-align: left;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.story-map-link .first-story-target {
+  display: block;
+  width: 100%;
+  font-family: var(--rd-serif);
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--rd-accent);
+  margin-top: 2px;
+}
+
+.story-map-link:hover {
+  background: #f0e9db;
+  border-color: var(--rd-accent);
+  transform: translateY(-1px);
+}
+
+.related-stories {
+  padding-top: 20px;
+  border-top: 1px solid var(--rd-rule);
+}
+
+.related-stories h3 {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--rd-muted);
+  letter-spacing: 0.08em;
+  margin: 0 0 8px;
+}
+
+.related-stories > button {
+  padding: 11px 8px;
+  margin-inline: -8px;
+  width: calc(100% + 16px);
+  border-radius: 4px;
+  font-size: 14.5px;
+  color: var(--rd-accent);
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.related-stories > button:hover {
+  background: var(--rd-accent-tint);
+  color: #26402e;
+}
+
+.reader-bottom {
+  margin-top: auto;
+  padding: 22px 0 8px;
+  border-top: 1px solid var(--rd-rule);
+  font-size: 12.5px;
+  color: var(--rd-muted);
+}
+
+@media (max-width: 760px) {
+  .reader-overlay {
+    padding: 10px;
+  }
+
+  .reader-panel {
+    height: calc(100dvh - 20px);
+    max-height: none;
+    border-radius: 10px;
+  }
+
+  .reader-photo {
+    height: 25%;
+    min-height: 148px;
+  }
+
+  .reader-copy {
+    padding: 0 22px 28px;
+  }
+
+  .reader-top {
+    height: 48px;
+    margin: 0 -22px;
+    padding: 0 22px;
+  }
+
+  .reader-progress {
+    top: 48px;
+    margin: 0 -22px;
+  }
+
+  .story-content {
+    padding-top: 20px;
+  }
+
+  .story-content h2 {
+    font-size: 23px;
+    line-height: 1.48;
+    margin-bottom: 16px;
+  }
+
+  .first-story-question {
+    font-size: 15.5px;
+  }
+
+  .story-body {
+    font-size: 15.5px;
+    line-height: 1.95;
+    margin-bottom: 22px;
+  }
+
+  .reader-bottom {
+    padding: 18px 0 14px;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+  }
+}
+
+/* ==========================================================================
+   2. 六空间与纸木房间（SpacesLayer & RoomStage）
+   ========================================================================== */
+.spaces-layer {
+  background: var(--rd-paper);
+  color: var(--rd-ink);
+}
+
+.spaces-topbar {
+  background: rgba(241, 237, 228, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--rd-rule);
+}
+
+.spaces-topbar h2,
+.spaces-section-head h3,
+.space-detail-title {
+  font-family: var(--rd-serif);
+  color: var(--rd-ink);
+}
+
+.spaces-index button,
+.room-object-buttons button,
+.room-hotspots button {
+  font-family: var(--rd-sans);
+  border-color: var(--rd-rule-strong);
+  background: var(--rd-sheet);
+  color: var(--rd-ink);
+  border-radius: 5px;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.spaces-index button:hover,
+.room-object-buttons button:hover,
+.room-hotspots button:hover {
+  background: #f5f0e5;
+  border-color: var(--rd-accent);
+}
+
+.spaces-index button[aria-current="true"],
+.spaces-index button.is-active,
+.room-hotspots button[aria-pressed="true"],
+.room-hotspots button.is-active {
+  background: #e6eee7;
+  border-color: var(--rd-accent);
+  color: #213727;
+}
+
+.room-stage {
+  background: var(--rd-sheet);
+  border: 1px solid var(--rd-rule);
+  border-radius: 6px;
+  box-shadow: 0 8px 26px rgba(38, 30, 20, 0.06);
+}
+
+/* ==========================================================================
+   3. 人物与事件图板（RelationshipMap & a32-ties）
+   修复 390 窄屏头部换行，统一事件完整题名按钮与事件详情卡质感。
+   ========================================================================== */
+.relationship-map {
+  background: var(--rd-sheet);
+  border: 1px solid var(--rd-rule);
+  border-radius: 6px;
+  box-shadow: 0 8px 26px rgba(38, 30, 20, 0.06);
+}
+
+.relationship-map-head {
+  align-items: flex-start;
+  gap: 10px 14px;
+}
+
+.relationship-map-head h4,
+.relationship-map-title {
+  font-family: var(--rd-serif);
+  color: var(--rd-ink);
+}
+
+.relationship-map-meta,
+.relationship-map-sub {
+  white-space: nowrap;
+  color: var(--rd-muted);
+}
+
+.tie-focus-button,
+.map-event-open,
+.a32-event-launch {
+  background: var(--rd-sheet-warm);
+  border: 1px solid var(--rd-rule-strong);
+  border-left: 3px solid var(--rd-accent);
+  border-radius: 5px;
+  color: var(--rd-ink);
+  font-family: var(--rd-serif);
+  font-weight: 600;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.tie-focus-button:hover,
+.map-event-open:hover,
+.a32-event-launch:hover {
+  background: #efe8da;
+  border-color: var(--rd-accent);
+}
+
+.map-event-detail,
+.event-detail-card {
+  background: var(--rd-sheet);
+  border: 1px solid var(--rd-rule);
+  border-radius: 6px;
+  line-height: 1.9;
+  color: var(--rd-ink-body);
+}
+
+.map-event-detail h5,
+.event-detail-card h4 {
+  font-family: var(--rd-serif);
+  color: var(--rd-ink);
+  font-size: 1.15rem;
+  line-height: 1.55;
+}
+
+/* ==========================================================================
+   4. 散页、近况作品与搜索（Fragments / ContentLayer / GlobalSearch）
+   ========================================================================== */
+.content-layer,
+.search-overlay .search-panel {
+  background: var(--rd-sheet);
+  color: var(--rd-ink);
+}
+
+.content-layer h2,
+.content-layer h3,
+.search-panel h2 {
+  font-family: var(--rd-serif);
+  color: var(--rd-ink);
+}
+
+.content-layer p,
+.search-result-excerpt {
+  line-height: 1.9;
+  color: var(--rd-ink-body);
+}
+
+/* Accessible high-contrast focus across redesigned surfaces */
+.spaces-layer button:focus-visible,
+.relationship-map button:focus-visible,
+.relationship-map select:focus-visible,
+.relationship-map input:focus-visible,
+.content-layer button:focus-visible,
+.reader-panel button:focus-visible {
+  outline: 2px solid var(--rd-accent);
+  outline-offset: 2px;
+}

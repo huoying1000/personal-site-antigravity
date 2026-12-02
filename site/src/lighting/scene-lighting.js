@@ -4,14 +4,14 @@ import { lightingStore } from './lighting-store.js';
 
 
 const roomProfile={
-  windowBias:[-.95,1.35,.72], windowGain:.88, ambientGain:.78,
-  target:[.305,.221,.249], gain:1.48, angle:.58,
-  cool:[-.64,.50,.49], coolPower:.26, dark:'#46515c', day:'#b4a68f',
+  windowBias:[-.95,1.35,.72], windowGain:.94, ambientGain:.86,
+  target:[.305,.221,.249], gain:1.62, angle:.60,
+  cool:[-.64,.50,.49], coolPower:.22, dark:'#2a3238', day:'#cfc5b4',
 };
 const mapProfile={
-  windowBias:[-1.04,1.40,.54], windowGain:.91, ambientGain:.83,
-  source:[.67,.68,.41],target:[.085,.085,.016],gain:1.39,angle:.64,
-  cool:[-.80,.83,-.15],coolPower:.32,dark:'#3e5058',day:'#b3a78f',
+  windowBias:[-1.04,1.40,.54], windowGain:.96, ambientGain:.88,
+  source:[.67,.68,.41],target:[.085,.085,.016],gain:1.52,angle:.66,
+  cool:[-.80,.83,-.15],coolPower:.26,dark:'#252e34',day:'#cec4b2',
 };
 const study={room:roomProfile,map:mapProfile};
 
@@ -22,9 +22,9 @@ const fixtures = {
   book: { windowDistance: Math.hypot(.59, .66, .45), source: [.17, .225, .125], target: [.068, .008, -.046],
     gain: .71, angle: .60, penumbra: .84, desktopShadow: 1024 },
   room: { windowDistance: Math.hypot(1.26, 1.56, .91), source: lampFixture.source, target: lampFixture.target,
-    gain: 1, angle: lampFixture.angle, penumbra: lampFixture.penumbra, desktopShadow: 1536 },
+    gain: 1, angle: lampFixture.angle, penumbra: lampFixture.penumbra, desktopShadow: 2048 },
   map: { windowDistance: Math.hypot(1.7, 3.4, 1.1), source: [.75, .63, .41], target: [.22, .070, .06],
-    gain: .78, angle: .62, penumbra: .80, desktopShadow: 1024 },
+    gain: .82, angle: .62, penumbra: .80, desktopShadow: 1536 },
 };
 
 export function shadowWeights(sharedLamp) {
@@ -76,7 +76,10 @@ export function connectSceneLighting({ kind, scene, sky, windowLight, canvas, in
       qualityDirty = true;
       invalidate();
     }
-    return Math.min(window.devicePixelRatio || 1, compact ? 1 : 1.5);
+    let low = false;
+    try { low = localStorage.getItem('v12:desk-quality:1') === 'low'; } catch {}
+    const cap = low ? 1 : 2;
+    return Math.min(window.devicePixelRatio || 1, cap);
   }
 
   function tuneShadow(light, strength, pixels, radius) {
@@ -110,7 +113,7 @@ export function connectSceneLighting({ kind, scene, sky, windowLight, canvas, in
     let night=0;
     if(profile){
       night=MathUtils.smoothstep(source.intensity,.025,.40);
-      scene.background.lerp(tint.copy(day).lerp(dark,night),.55);
+      scene.background.lerp(tint.copy(day).lerp(dark,night),.62);
       windowLight.position.normalize().lerp(bias,.36*(1-night)).normalize().multiplyScalar(fixture.windowDistance);
       windowLight.intensity*=profile.windowGain;
       sky.intensity*=profile.ambientGain*(1-.09*night);
@@ -121,9 +124,9 @@ export function connectSceneLighting({ kind, scene, sky, windowLight, canvas, in
     const weights=profile?{window:1-shadowBlend,lamp:shadowBlend}:shadowWeights(source.intensity);
     let low = false;
     try { low = !!profile && localStorage.getItem('v12:desk-quality:1') === 'low'; } catch {}
-    const resolution = pixels => low ? pixels / 2 : pixels;
-    tuneShadow(windowLight, weights.window, resolution(compact ? 512 : fixture.desktopShadow), compact ? (profile?1.9:1.25) : (profile?2.65:2.1));
-    tuneShadow(lamp, weights.lamp, resolution(compact ? 512 : 1024), compact ? (profile?1.8:1.25) : (profile?2.35:2.2));
+    const resolution = pixels => low ? Math.max(512, pixels / 2) : pixels;
+    tuneShadow(windowLight, weights.window, resolution(compact ? 1024 : fixture.desktopShadow), compact ? (profile?2.2:1.5) : (profile?2.85:2.2));
+    tuneShadow(lamp, weights.lamp, resolution(compact ? 1024 : 1536), compact ? (profile?2.1:1.5) : (profile?2.55:2.2));
     Object.assign(canvas.dataset, {
       lightScene: kind, lightTime: next.time, lightMode: next.mode,
       lightApplied: JSON.stringify({

@@ -1,5 +1,5 @@
 import {
-  DirectionalLight, Group, HemisphereLight, MathUtils, AgXToneMapping, PCFShadowMap,
+  DirectionalLight, Group, HemisphereLight, MathUtils, AgXToneMapping, PCFSoftShadowMap,
   PerspectiveCamera, Raycaster, Scene, SRGBColorSpace, Vector2, Vector3, WebGLRenderer,
 } from 'three';
 import { createDemandFrames, sampleTransition } from './demand-frames.js';
@@ -17,7 +17,7 @@ export function mountMapScene(canvas, signal, onFailure) {
   renderer.outputColorSpace = SRGBColorSpace;
   renderer.toneMapping = AgXToneMapping;
     renderer.toneMappingExposure = 1.38;
-  renderer.shadowMap.type = PCFShadowMap;
+  renderer.shadowMap.type = PCFSoftShadowMap;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.autoUpdate = false;
 

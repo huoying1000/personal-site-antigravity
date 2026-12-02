@@ -332,3 +332,471 @@
     box-shadow:none;
   }
 }
+
+/* ==========================================================================
+   Redesign: Paper & Wood Desk + Integrated Entries (unified / physical / editorial)
+   ========================================================================== */
+.redesign-desk {
+  --rd-paper: #f1ede4;
+  --rd-sheet: #faf7f0;
+  --rd-ledge: #e8e1d4;
+  --rd-ink: #222922;
+  --rd-ink-soft: #4e584d;
+  --rd-muted: #6e7366;
+  --rd-rule: rgba(116, 102, 82, 0.24);
+  --rd-accent: #3d5a45;
+  --rd-wood: #8b5a3c;
+  --rd-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+  --rd-sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background: radial-gradient(ellipse at 50% 0%, #f5f1e8 0%, var(--rd-paper) 72%);
+  color: var(--rd-ink);
+  font-family: var(--rd-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.redesign-desk .desk-top {
+  width: min(1240px, calc(100% - 76px));
+  min-height: 58px;
+  padding-block: 10px 6px;
+  border-bottom: 1px solid var(--rd-rule);
+}
+
+.redesign-desk .a2-masthead {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.redesign-desk .a2-masthead h1 {
+  font-family: var(--rd-serif);
+  font-size: 1.16rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--rd-ink);
+}
+
+.redesign-desk .a2-masthead-sep {
+  width: 1px;
+  height: 12px;
+  background: var(--rd-rule);
+  display: inline-block;
+}
+
+.redesign-desk .a2-masthead .desk-signed {
+  font-family: var(--rd-sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: var(--rd-muted);
+}
+
+.redesign-desk .desk-top-actions > button,
+.redesign-desk .a2-settings summary {
+  color: var(--rd-ink-soft);
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  border-radius: 4px;
+  transition: color 0.18s ease, background-color 0.18s ease;
+}
+
+.redesign-desk .desk-top-actions > button:hover,
+.redesign-desk .a2-settings summary:hover {
+  color: var(--rd-ink);
+  background: rgba(139, 90, 60, 0.07);
+  text-decoration: none;
+}
+
+.redesign-desk .a2-settings-panel {
+  background: var(--rd-sheet);
+  border: 1px solid var(--rd-rule);
+  border-radius: 6px;
+  box-shadow: 0 14px 36px rgba(34, 28, 20, 0.12);
+  padding: 12px 14px;
+}
+
+.redesign-desk .desk-body {
+  padding-block: 14px 28px;
+}
+
+.redesign-desk .desk-frame {
+  border-radius: 6px;
+  box-shadow:
+    0 1px 0 rgba(255, 252, 245, 0.8),
+    0 14px 36px rgba(38, 30, 20, 0.11),
+    0 2px 6px rgba(38, 30, 20, 0.06);
+}
+
+.redesign-desk .desk-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(64, 52, 38, 0.14);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Reset inherited legacy layout=A span styles ONLY on inner text/arrow spans, never on .desk-entry-chip */
+.redesign-desk .desk-entries button span:not(.desk-entry-chip),
+.redesign-desk[data-layout=A] .desk-entries button:is([data-desk-entry=story], [data-desk-entry=people]) span:not(.desk-entry-chip) {
+  text-decoration: none;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  outline: none;
+}
+
+.redesign-desk .desk-entry-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.redesign-desk .desk-entry-title {
+  font-family: var(--rd-serif);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--rd-ink);
+}
+
+.redesign-desk .desk-entry-meta {
+  font-family: var(--rd-sans);
+  font-size: 0.74rem;
+  font-weight: 400;
+  color: var(--rd-muted);
+  letter-spacing: 0.02em;
+}
+
+.redesign-desk .desk-entry-arrow {
+  font-size: 0.78rem;
+  color: var(--rd-wood);
+  opacity: 0.8;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.redesign-desk .desk-entries button:hover .desk-entry-arrow,
+.redesign-desk .desk-entries button[data-highlighted=true] .desk-entry-arrow {
+  transform: translate(2px, -2px);
+  opacity: 1;
+}
+
+/* --- Mode 1 & Default: Unified / Physical (entries integrated into the 3D desk) --- */
+.redesign-desk[data-style=unified] .desk-entries,
+.redesign-desk[data-style=physical] .desk-entries {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: 10px;
+  padding: 6px 12px;
+  background: rgba(250, 247, 240, 0.72);
+  border: 1px solid var(--rd-rule);
+  border-radius: 5px;
+  gap: 12px;
+}
+
+.redesign-desk[data-style=unified] .desk-entries button:is([data-desk-entry=story], [data-desk-entry=people]),
+.redesign-desk[data-style=physical] .desk-entries button:is([data-desk-entry=story], [data-desk-entry=people]) {
+  position: absolute;
+  z-index: 2;
+  padding: 0;
+  background: none;
+  border: 0;
+  width: max-content;
+}
+
+/* 读这页: tactile cream paper tab nestled beside the right-hand card on the open book */
+.redesign-desk[data-style=unified] [data-desk-entry=story],
+.redesign-desk[data-style=physical] [data-desk-entry=story] {
+  left: 78.5%;
+  top: calc(100cqw * 667 / 1240 * 0.675);
+  transform: translate(-50%, -50%);
+}
+
+.redesign-desk[data-style=unified] [data-desk-entry=story] .desk-entry-chip,
+.redesign-desk[data-style=physical] [data-desk-entry=story] .desk-entry-chip {
+  padding: 6px 12px 6px 11px;
+  background: rgba(250, 246, 237, 0.94);
+  border: 1px solid rgba(139, 90, 60, 0.34);
+  border-left: 3px solid var(--rd-wood);
+  border-radius: 3px;
+  box-shadow: 0 4px 14px rgba(32, 23, 14, 0.22), 0 1px 2px rgba(32, 23, 14, 0.14);
+}
+
+.redesign-desk[data-style=unified] [data-desk-entry=story] .desk-entry-title,
+.redesign-desk[data-style=physical] [data-desk-entry=story] .desk-entry-title {
+  font-size: 0.9rem;
+}
+
+.redesign-desk[data-style=unified] [data-desk-entry=story] .desk-entry-meta,
+.redesign-desk[data-style=physical] [data-desk-entry=story] .desk-entry-meta {
+  display: none;
+}
+
+/* 人物与事件: subtle paper index tag anchored beside the wooden pinboard */
+.redesign-desk[data-style=unified] [data-desk-entry=people],
+.redesign-desk[data-style=physical] [data-desk-entry=people] {
+  left: 81.5%;
+  top: calc(100cqw * 667 / 1240 * 0.28);
+  transform: translate(-50%, -50%);
+}
+
+.redesign-desk[data-style=unified] [data-desk-entry=people] .desk-entry-chip,
+.redesign-desk[data-style=physical] [data-desk-entry=people] .desk-entry-chip {
+  padding: 5px 10px;
+  background: rgba(246, 241, 231, 0.9);
+  border: 1px solid rgba(92, 82, 68, 0.28);
+  border-radius: 3px;
+  box-shadow: 0 3px 10px rgba(24, 19, 14, 0.18);
+  backdrop-filter: blur(4px);
+}
+
+.redesign-desk[data-style=unified] [data-desk-entry=people] .desk-entry-title,
+.redesign-desk[data-style=physical] [data-desk-entry=people] .desk-entry-title {
+  font-family: var(--rd-sans);
+  font-size: 0.81rem;
+  font-weight: 500;
+}
+
+.redesign-desk[data-style=unified] [data-desk-entry=people] .desk-entry-meta,
+.redesign-desk[data-style=physical] [data-desk-entry=people] .desk-entry-meta {
+  display: none;
+}
+
+/* Hover & 3D highlight sync on floating desk paper tabs */
+.redesign-desk[data-style=unified] .desk-entries button:is([data-desk-entry=story], [data-desk-entry=people]):hover .desk-entry-chip,
+.redesign-desk[data-style=unified] .desk-entries button:is([data-desk-entry=story], [data-desk-entry=people])[data-highlighted=true] .desk-entry-chip,
+.redesign-desk[data-style=physical] .desk-entries button:is([data-desk-entry=story], [data-desk-entry=people]):hover .desk-entry-chip,
+.redesign-desk[data-style=physical] .desk-entries button:is([data-desk-entry=story], [data-desk-entry=people])[data-highlighted=true] .desk-entry-chip {
+  background: #fffdf7;
+  border-color: var(--rd-accent);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(28, 22, 14, 0.26);
+}
+
+/* 近况与作品: lower desk-ledge 资料签 */
+.redesign-desk[data-style=unified] [data-desk-entry=work],
+.redesign-desk[data-style=physical] [data-desk-entry=work] {
+  position: static;
+  transform: none;
+  padding: 0;
+}
+
+.redesign-desk[data-style=unified] [data-desk-entry=work] .desk-entry-chip,
+.redesign-desk[data-style=physical] [data-desk-entry=work] .desk-entry-chip {
+  padding: 5px 10px;
+  border-radius: 4px;
+  background: transparent;
+  border: 1px solid transparent;
+}
+
+.redesign-desk[data-style=unified] [data-desk-entry=work] .desk-entry-title,
+.redesign-desk[data-style=physical] [data-desk-entry=work] .desk-entry-title {
+  font-size: 0.88rem;
+}
+
+.redesign-desk[data-style=unified] [data-desk-entry=work]:hover .desk-entry-chip,
+.redesign-desk[data-style=physical] [data-desk-entry=work]:hover .desk-entry-chip {
+  background: rgba(61, 90, 69, 0.08);
+  border-color: rgba(61, 90, 69, 0.22);
+}
+
+/* Physical mode: bare paper-rail below desk */
+.redesign-desk[data-style=physical] .desk-entries {
+  justify-content: flex-end;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--rd-rule);
+  border-radius: 0;
+  padding: 6px 2px 0;
+}
+
+/* --- Mode 2: Editorial (编辑式手记 — clean unobstructed canvas + structured publication ledger below) --- */
+.redesign-desk[data-style=editorial] .desk-entries {
+  position: static;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0;
+  margin-top: 14px;
+  padding: 0;
+  background: var(--rd-sheet);
+  border: 1px solid var(--rd-rule);
+  border-radius: 5px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(38, 30, 20, 0.04);
+}
+
+.redesign-desk[data-style=editorial] .desk-entries button,
+.redesign-desk[data-style=editorial] .desk-entries button:is([data-desk-entry=story], [data-desk-entry=people]) {
+  position: static;
+  transform: none;
+  width: 100%;
+  padding: 14px 18px;
+  justify-content: flex-start;
+  background: transparent;
+  border: 0;
+  min-height: 64px;
+}
+
+.redesign-desk[data-style=editorial] .desk-entries button + button {
+  border-left: 1px solid var(--rd-rule);
+}
+
+.redesign-desk[data-style=editorial] .desk-entry-chip {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto;
+  gap: 3px 10px;
+  align-items: center;
+  background: none;
+  box-shadow: none;
+  padding: 0;
+}
+
+.redesign-desk[data-style=editorial] .desk-entry-title {
+  font-size: 0.98rem;
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.redesign-desk[data-style=editorial] [data-desk-entry=story] .desk-entry-title {
+  color: var(--rd-accent);
+}
+
+.redesign-desk[data-style=editorial] .desk-entry-meta {
+  display: block;
+  grid-column: 1;
+  grid-row: 2;
+  font-size: 0.76rem;
+}
+
+.redesign-desk[data-style=editorial] .desk-entry-arrow {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+.redesign-desk[data-style=editorial] .desk-entries button:hover,
+.redesign-desk[data-style=editorial] .desk-entries button[data-highlighted=true] {
+  background: rgba(61, 90, 69, 0.055);
+}
+
+/* Focus ring clarity */
+.redesign-desk .desk-entries button:focus-visible {
+  outline: 2px solid var(--rd-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* --- Responsive: 390 Narrow Screen (balanced vertical rhythm, clean card breathing room) --- */
+@media (max-width: 760px) {
+  .redesign-desk {
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+  }
+
+  .redesign-desk .desk-top {
+    width: calc(100% - 28px);
+    min-height: 50px;
+    padding-block: 6px 4px;
+  }
+
+  .redesign-desk .a2-masthead h1 {
+    font-size: 1.05rem;
+  }
+
+  .redesign-desk .desk-body {
+    width: calc(100% - 28px);
+    padding-block: 12px 24px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  .redesign-desk .desk-frame {
+    aspect-ratio: 362 / 320;
+    border-radius: 6px;
+  }
+
+  /* Unified & Physical on 390: compact floating tabs cleanly clear of the card title & house illustration */
+  .redesign-desk[data-style=unified] [data-desk-entry=story],
+  .redesign-desk[data-style=physical] [data-desk-entry=story] {
+    left: 79.5%;
+    top: calc(100cqw * 320 / 362 * 0.705);
+  }
+
+  .redesign-desk[data-style=unified] [data-desk-entry=story] .desk-entry-chip,
+  .redesign-desk[data-style=physical] [data-desk-entry=story] .desk-entry-chip {
+    padding: 5px 10px 5px 9px;
+  }
+
+  .redesign-desk[data-style=unified] [data-desk-entry=story] .desk-entry-title,
+  .redesign-desk[data-style=physical] [data-desk-entry=story] .desk-entry-title {
+    font-size: 0.82rem;
+  }
+
+  .redesign-desk[data-style=unified] [data-desk-entry=people],
+  .redesign-desk[data-style=physical] [data-desk-entry=people] {
+    left: 77%;
+    top: calc(100cqw * 320 / 362 * 0.305);
+  }
+
+  .redesign-desk[data-style=unified] [data-desk-entry=people] .desk-entry-chip,
+  .redesign-desk[data-style=physical] [data-desk-entry=people] .desk-entry-chip {
+    padding: 4px 8px;
+  }
+
+  .redesign-desk[data-style=unified] [data-desk-entry=people] .desk-entry-title,
+  .redesign-desk[data-style=physical] [data-desk-entry=people] .desk-entry-title {
+    font-size: 0.75rem;
+  }
+
+  .redesign-desk[data-style=unified] .desk-entries {
+    margin-top: 12px;
+    padding: 8px 12px;
+    justify-content: space-between;
+  }
+
+  .redesign-desk[data-style=unified] [data-desk-entry=work] {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .redesign-desk[data-style=unified] [data-desk-entry=work] .desk-entry-chip {
+    width: 100%;
+    justify-content: space-between;
+    padding: 4px 2px;
+  }
+
+  .redesign-desk[data-style=physical] .desk-entries {
+    margin-top: 12px;
+    padding: 8px 2px 0;
+  }
+
+  /* Editorial on 390: clean vertical paper ledger directly below desk frame */
+  .redesign-desk[data-style=editorial] .desk-entries {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 14px;
+  }
+
+  .redesign-desk[data-style=editorial] .desk-entries button + button {
+    border-left: 0;
+    border-top: 1px solid var(--rd-rule);
+  }
+
+  .redesign-desk[data-style=editorial] .desk-entries button,
+  .redesign-desk[data-style=editorial] .desk-entries button:is([data-desk-entry=story], [data-desk-entry=people]) {
+    padding: 13px 15px;
+    min-height: 58px;
+  }
+}
+
+@media (max-width: 360px) {
+  .redesign-desk[data-style=unified] .desk-entries button:is([data-desk-entry=story], [data-desk-entry=people]),
+  .redesign-desk[data-style=physical] .desk-entries button:is([data-desk-entry=story], [data-desk-entry=people]) {
+    position: static;
+    transform: none;
+    width: 100%;
+  }
+}

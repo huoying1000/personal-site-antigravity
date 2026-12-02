@@ -1,5 +1,5 @@
 import {
-  DirectionalLight, HemisphereLight, MathUtils, AgXToneMapping, PCFShadowMap,
+  DirectionalLight, HemisphereLight, MathUtils, AgXToneMapping, PCFSoftShadowMap,
   PerspectiveCamera, Raycaster, Scene, SRGBColorSpace, Vector2, Vector3, WebGLRenderer,
 } from 'three';
 import roomUrl from './assets/room-c2.glb?url';
@@ -196,7 +196,7 @@ export async function mountRoomScene(canvas, { signal, onFailure }) {
     renderer.toneMapping = AgXToneMapping;
     renderer.toneMappingExposure = 1.38;
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = PCFShadowMap;
+    renderer.shadowMap.type = PCFSoftShadowMap;
     renderer.shadowMap.autoUpdate = false;
     const info = context.getExtension('WEBGL_debug_renderer_info');
     canvas.dataset.roomRenderer = context.getParameter(info?.UNMASKED_RENDERER_WEBGL ?? context.RENDERER);

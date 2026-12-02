@@ -140,7 +140,12 @@ export default function DeskHome({onEntrance,onBrowse,onSearch,active,holdScene,
   const poster=posterAtMinute(minute);
   const flags=new URLSearchParams(location.search);
 
-  const edition=flags.get('layout')==='B'?'B':'A';
+  const layoutParam=flags.get('layout');
+  const styleParam=flags.get('style');
+  const styleMode=['physical','editorial','unified'].includes(styleParam)
+    ? styleParam
+    : layoutParam==='B' ? 'editorial' : 'unified';
+  const edition=layoutParam==='B'?'B':'A';
   function dismissSettings(event){
     if (event.key!=='Escape'||!event.currentTarget.open) return;
     event.preventDefault();
@@ -148,10 +153,16 @@ export default function DeskHome({onEntrance,onBrowse,onSearch,active,holdScene,
     event.currentTarget.open=false;
     event.currentTarget.querySelector('summary').focus();
   }
-  return <main className="desk-home v14-desk a2-home" data-layout={edition}>
+  const entryMeta={
+    story:{hint:'先把问题问清楚',tag:'手记右页'},
+    people:{hint:'时间线与线索板',tag:'桌面图板'},
+    work:{hint:'六空间 · 作品与手记',tag:'书桌下沿'}
+  };
+  return <main className="desk-home v14-desk a2-home redesign-desk" data-layout={edition} data-style={styleMode}>
     <header className="desk-top">
       <div className="a2-masthead">
         <h1>立体手记</h1>
+        <span className="a2-masthead-sep" aria-hidden="true" />
         <span className="desk-signed">姚承瀚</span>
       </div>
       <div className="desk-top-actions">
@@ -191,7 +202,13 @@ export default function DeskHome({onEntrance,onBrowse,onSearch,active,holdScene,
             aria-label={name} data-desk-entry={id} data-highlighted={hover===id}
             data-cover-spaces={id==='people'?'':undefined}
             data-cover-content={id==='work'?'':undefined}
-            onClick={event=>choose(id,event.currentTarget)}><span>{title}</span></button>)}
+            onClick={event=>choose(id,event.currentTarget)}>
+              <span className="desk-entry-chip">
+                <span className="desk-entry-title">{title}</span>
+                <small className="desk-entry-meta">{entryMeta[id].hint}</small>
+                <span className="desk-entry-arrow" aria-hidden="true">↗</span>
+              </span>
+            </button>)}
         </nav>
       </div>
     </div>

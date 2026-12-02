@@ -6,12 +6,12 @@ export const motionBuffer=flags.get('buffer')==='save';
 const interpolate=(a,b,mix)=>a+(b-a)*mix;
 
 export function paperLight(fit,weight){
-  const night=.94;
+  const night=.86;
   if(grade==='exposure')return {gain:interpolate(1.85,fit==='narrow'?1.34:1.10,weight),fill:night*weight};
   if(grade==='base')return {gain:1,fill:night*weight};
-  const factor=grade==='paper-low'?.72:grade==='paper-high'?1.42:1;
-  const daylight=fit==='narrow'?.66:.87;
-  const nightBonus=fit==='narrow'?.42:.10;
+  const factor=grade==='paper-low'?.72:grade==='paper-high'?1.32:1;
+  const daylight=fit==='narrow'?.58:.76;
+  const nightBonus=fit==='narrow'?.34:.08;
   return {gain:1,fill:interpolate(daylight*factor,night+nightBonus*factor,weight)};
 }
 
@@ -28,5 +28,5 @@ export function deskPixels(fit,width,height,dpr,phase,quality){
 
 export function shadowSize(quality){
   const forced=Number(flags.get('shadow'));
-  return forced===768||forced===1536?forced:quality==='low'?768:1536;
+  return forced===768||forced===1024||forced===1536||forced===2048?forced:quality==='low'?1024:2048;
 }

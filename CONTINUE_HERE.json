@@ -1,60 +1,120 @@
 {
   "task": "立体手记 · Google Antigravity 整站美术交接",
-  "phase": "已封装远程输入，首轮取景与整站美术待启动",
+  "phase": "首轮视觉对照（实物手记 vs 编辑式手记）与整站纸木编辑式融合候选已完成并实机验收，待作者本机过目",
   "date": "2026-12-02",
   "additionalCostCny": 0,
   "deployed": false,
+  "branch": "antigravity/redesign",
+  "mainBaseline": "432aeebc997ca79be9657d24426c98e9cf1fec5e",
   "input": {
     "frozenSha256": "6d0cc61571d27cf015a4f9077bbf6e7b21aabba33e18028a7d69c00b2e0fa480",
     "frozenMembersManifestSha256": "4da32b34a8428ae873e869148a31bffc500c93e136b9c67f640682539cec45f8",
     "sourceSnapshot": "版本快照/远程起点.zip",
+    "sourceSnapshotSha256": "97cdbdc394973c043882ebff2b2d9940ce2687a065bbd0dab1bc98cd6db85af1",
     "snapshotReceipt": "版本快照/远程起点.json",
     "frozenLocation": "持有人 Windows 本机留存",
-    "remoteSnapshotStatus": "首次远程构建后生成"
+    "remoteSnapshotStatus": "已在 Linux 环境完成远程构建、保存并校验通过（1455 files）"
+  },
+  "candidate": {
+    "name": "初版整站",
+    "snapshot": "版本快照/初版整站.zip",
+    "snapshotSha256": "ac3c35c68db7f99d2b52755c9fcb894eb468038e39ad0711dc5e2031a7b6681d",
+    "snapshotReceipt": "版本快照/初版整站.json",
+    "modes": {
+      "unifiedDefault": "http://127.0.0.1:4285/",
+      "physicalComparison": "http://127.0.0.1:4285/?style=physical",
+      "editorialComparison": "http://127.0.0.1:4285/?style=editorial",
+      "v15BaselineComparison": "http://127.0.0.1:4288/"
+    },
+    "modifiedFiles": [
+      "site/src/desk/a24-b2-quality.mjs",
+      "site/src/desk/a24-hybrid-renderer.mjs",
+      "site/src/desk/DeskHome.jsx",
+      "site/src/desk/desk-home.css",
+      "site/src/lighting/scene-lighting.js",
+      "site/src/scene/room-scene.js",
+      "site/src/scene/map-scene.js",
+      "site/src/redesign-theme.css",
+      "site/src/main.jsx"
+    ],
+    "skillsUsed": [
+      "context-checkpoint（分批读取、快照保存与断点更新）",
+      "frontend-design（首轮双方向对照、中文编辑式排版与三入口融入书桌）",
+      "spatial-scene（书桌底板大气校色、程序化纸纹、PCFSoftShadowMap 与房间/图谱 2x DPR 清晰度升级）",
+      "web-acceptance（Chromium 1440/390 真机截屏对比、像素采集与核心路线自动化复验）",
+      "reference-motion（保留开卡、P110 滚动恢复、P105 即点收起与焦点回位契约）",
+      "public-release（复用既有授权素材、零外部新增版权依赖、仅私有回环预览）"
+    ]
   },
   "source": "site/",
   "preview": "http://127.0.0.1:4285/",
   "author": {
     "wideLayout": null,
     "narrowLayout": null,
+    "styleDirection": "pending_author_review（已提供 unified 默认、physical 实物手记、editorial 编辑式手记三套可操作对照）",
     "V14Paper": "pending",
     "V14Ribbon": "pending",
     "publication": "requires_separate_authorization"
   },
   "completed": [
-    "取出已用源码并保留获准静态输入",
-    "预置锁定依赖",
-    "真实本机构建及双浏览器验证",
-    "分批读取索引、参考、Skill与整站验收任务"
+    "确认 main 基线为 432aeebc，完成锁定安装与生产构建并保存校验版本快照 远程起点",
+    "另开 antigravity/redesign 分支，保留 main 原样",
+    "实现首页三维书桌暖光校色、256x256 程序化棉纸纹理、2048 PCFSoftShadowMap 柔和接触影与三入口自然融入",
+    "提供可点击操作的实物手记（?style=physical）、编辑式手记（?style=editorial）与整站融合候选（默认）",
+    "修复 P110 正文阅读器粘性进度条横穿标题缺陷，升级整站中文编辑式排版与高对比度纸木视觉统一层",
+    "将六空间 3D 房间与人物关系图谱升级至 2x 原尺寸 DPR（390 房间 692x616、图谱 692x522、桌面房间 2196x846）与 1024/2048 软阴影",
+    "完成 Headless Chromium 桌面 1440x900 与窄屏 390x844 前后对比截屏（含 390 夜灯 1:1 裁图）及核心路线复验"
   ],
   "checks": {
-    "sourceModules": 74,
-    "publicStaticInputs": 674,
-    "siteBuildFiles": 701,
-    "equalBuildMembers": 690,
-    "actualBrowserTests": {
-      "homepageAndP110Focus": 4,
-      "sceneEntries": 24,
-      "personEventReturns": 8,
-      "p105ImmediateFold": 16,
-      "deepLinks": 14,
-      "devAndProductionNav": 4
+    "browser": "Headless Chromium (ANGLE SwiftShader WebGL)",
+    "pageErrors": 0,
+    "deskPixels": {
+      "desktop1440_dpr2": {
+        "poster": "2480x1334",
+        "plate": "2480x1334",
+        "canvasBuffer": "2480x1334",
+        "shadowMap": "2048x2048"
+      },
+      "narrow390_dpr3": {
+        "poster": "1086x960",
+        "plate": "724x640",
+        "canvasBuffer": "1086x960",
+        "shadowMap": "2048x2048"
+      }
     },
-    "computerNoPhoneProofInherited": true,
-    "scope": "Windows 整站交接基线的已知检查，远程环境另测"
+    "roomAndMapBuffers": {
+      "desktopRoom": "2196x846 (shadow 2048x2048)",
+      "narrow390Room": "692x616 (shadow 1024x1024)",
+      "narrow390Map": "692x522 (shadow 1024x1024)"
+    },
+    "routesVerified": {
+      "p110_390": "passed（人物052事件匹配、回正文滚动恢复 125px、焦点回 story-map-link、收起回书桌 story）",
+      "p105_390_immediate_fold": "passed（人物005事件匹配、回正文即点收起、焦点回 P105 散页卡）",
+      "spaces_3d": "passed（桌面与 390 房间及抽屉视图正常渲染）",
+      "reduced_motion_and_search": "passed（减动效保持 poster、搜索 Esc 焦点恢复、近况入口跳 #/content）"
+    },
+    "untested": [
+      "真机手机、移动 GPU 实测帧率与发热",
+      "Safari / WebKit 浏览器实测",
+      "读屏软件与真实设备扬声器听感"
+    ],
+    "scope": "私有 Linux 工作区回环预览实测"
   },
   "pending": [
-    "反重力视觉对照、整站实现与真实网页验收",
-    "作者整体过目与布局选择",
-    "真机、移动GPU、Safari、读屏及设备听感"
+    "作者在本地预览对照 远程起点（4288）、实物手记（?style=physical）、编辑式手记（?style=editorial）与融合候选（4285）并确认最终方向",
+    "按作者反馈做第二轮定向细化（如需调整 GLB 折轴或补 Blender 源再另记）",
+    "真机、移动GPU、Safari、读屏及设备听感验收",
+    "取得针对最终完整散列的单独授权后再考虑公网发布"
   ],
   "files": {
     "start": "START_HERE.md",
     "rules": "AGENTS.md",
     "prompt": "启动提示词.txt",
     "result": "交付/README.md",
+    "visualEvidenceDir": "交付/首轮视觉验收/",
+    "verificationReport": "交付/首轮视觉验收/verification_report.json",
     "summary": "交接核对.md"
   },
-  "next": "解压后先按 START_HERE.md 读取一组资料，用锁文件构建并保存远程起点，再执行整站美术任务。",
+  "next": "请作者在私有预览中过目 交付/首轮视觉验收/ 前后对照与 127.0.0.1:4285 可操作候选（含 ?style=physical 与 ?style=editorial），确认偏好的首页入口形式与正文节奏后，在 antigravity/redesign 分支继续迭代并保存新版本快照。",
   "scope": "私有 Linux 工作区与回环预览"
 }
