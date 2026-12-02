@@ -1,0 +1,60 @@
+{
+  "task": "立体手记 · Google Antigravity 整站美术交接",
+  "phase": "已封装远程输入，首轮取景与整站美术待启动",
+  "date": "2026-12-02",
+  "additionalCostCny": 0,
+  "deployed": false,
+  "input": {
+    "frozenSha256": "6d0cc61571d27cf015a4f9077bbf6e7b21aabba33e18028a7d69c00b2e0fa480",
+    "frozenMembersManifestSha256": "4da32b34a8428ae873e869148a31bffc500c93e136b9c67f640682539cec45f8",
+    "sourceSnapshot": "版本快照/远程起点.zip",
+    "snapshotReceipt": "版本快照/远程起点.json",
+    "frozenLocation": "持有人 Windows 本机留存",
+    "remoteSnapshotStatus": "首次远程构建后生成"
+  },
+  "source": "site/",
+  "preview": "http://127.0.0.1:4285/",
+  "author": {
+    "wideLayout": null,
+    "narrowLayout": null,
+    "V14Paper": "pending",
+    "V14Ribbon": "pending",
+    "publication": "requires_separate_authorization"
+  },
+  "completed": [
+    "取出已用源码并保留获准静态输入",
+    "预置锁定依赖",
+    "真实本机构建及双浏览器验证",
+    "分批读取索引、参考、Skill与整站验收任务"
+  ],
+  "checks": {
+    "sourceModules": 74,
+    "publicStaticInputs": 674,
+    "siteBuildFiles": 701,
+    "equalBuildMembers": 690,
+    "actualBrowserTests": {
+      "homepageAndP110Focus": 4,
+      "sceneEntries": 24,
+      "personEventReturns": 8,
+      "p105ImmediateFold": 16,
+      "deepLinks": 14,
+      "devAndProductionNav": 4
+    },
+    "computerNoPhoneProofInherited": true,
+    "scope": "Windows 整站交接基线的已知检查，远程环境另测"
+  },
+  "pending": [
+    "反重力视觉对照、整站实现与真实网页验收",
+    "作者整体过目与布局选择",
+    "真机、移动GPU、Safari、读屏及设备听感"
+  ],
+  "files": {
+    "start": "START_HERE.md",
+    "rules": "AGENTS.md",
+    "prompt": "启动提示词.txt",
+    "result": "交付/README.md",
+    "summary": "交接核对.md"
+  },
+  "next": "解压后先按 START_HERE.md 读取一组资料，用锁文件构建并保存远程起点，再执行整站美术任务。",
+  "scope": "私有 Linux 工作区与回环预览"
+}

@@ -1,0 +1,95 @@
+.slot-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  background: #e9e2d4;
+  overflow: hidden;
+}
+
+.slot-image--fallback {
+  position: relative;
+  display: grid;
+  place-items: center;
+  background:
+    linear-gradient(135deg, rgba(138, 75, 50, 0.08), transparent 45%),
+    repeating-linear-gradient(90deg, #ece5d7 0 1px, #f6f1e7 1px 12px);
+}
+
+.slot-image-mark {
+  width: 38%;
+  height: 38%;
+  border: 1px solid rgba(47, 42, 35, 0.35);
+  border-radius: 50%;
+  opacity: 0.7;
+}
+
+/* per-page placement */
+.cover-visual {
+  margin: 34px 0 0;
+}
+.cover-visual .cover-img {
+  aspect-ratio: 16 / 9;
+  max-height: 340px;
+  object-fit: cover;
+  border: 1px solid var(--rule, #ded6c8);
+}
+.cover-visual figcaption {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--ink-2, #5f5a50);
+  letter-spacing: 0.04em;
+}
+
+.space-hero-img {
+  aspect-ratio: 3 / 1;
+  max-height: none;
+  border: 1px solid var(--rule, #ded6c8);
+  margin: 0 0 22px;
+}
+
+.space-card-img {
+  aspect-ratio: 4 / 3;
+  height: auto;
+  border-radius: 0;
+  margin: -2px 0 12px;
+  border: 1px solid rgba(222, 214, 200, 0.7);
+}
+
+.person-hero-img {
+  aspect-ratio: 3 / 2;
+  width: min(100%, 620px);
+  max-height: none;
+  border: 1px solid var(--rule, #ded6c8);
+  margin: 18px 0 0;
+}
+
+.content-card-img {
+  aspect-ratio: 4 / 3;
+  margin: -20px -20px 4px;
+  width: calc(100% + 40px);
+  border-bottom: 1px solid var(--rule, #ded6c8);
+}
+
+.content-detail-img {
+  aspect-ratio: 4 / 3;
+  max-height: 360px;
+  margin: 22px 0 24px;
+  border: 1px solid var(--rule, #ded6c8);
+}
+
+@media (max-width: 640px) {
+  .space-card-img { height: auto; }
+  .space-hero-img { max-height: 150px; margin-bottom: 16px; }
+  .person-hero-img { max-height: 200px; }
+  .content-card-img { margin: -20px -20px 4px; width: calc(100% + 40px); }
+  .cover-visual { margin-top: 22px; }
+}
+
+.content-card-img{max-height:200px;object-fit:cover}
+.content-detail-img{max-height:340px;object-fit:cover}
+.person-hero-img{max-height:230px;object-fit:cover}
+.spaces-body:has(.person-page) .space-hero-img,
+.spaces-body:has(.person-page) .spaces-space-head{display:none}
+
+.person-card-thumb{display:block;width:calc(100% + 26px);height:auto;aspect-ratio:3/2;object-fit:cover;border:0;border-bottom:1px solid var(--rule);border-radius:6px 6px 0 0;margin:-12px -13px 10px}

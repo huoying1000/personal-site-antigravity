@@ -1,0 +1,241 @@
+import {
+  Box3, DirectionalLight, HemisphereLight, MathUtils, NeutralToneMapping,
+  PCFShadowMap, PerspectiveCamera, Raycaster, Scene, SRGBColorSpace, Vector2, Vector3, WebGLRenderer,
+} from 'three';
+import { parseSceneModel } from './scene-model.js';
+import { disposeModel } from './dispose-model.js';
+import { playCue } from '../audio/site-audio.js';
+import { createDemandFrames, sampleTransition } from './demand-frames.js';
+import bookUrl from './assets/book-p110.glb?url';
+import { BOOK_STORY_ID } from './useBookStory.js';
+import { connectSceneLighting } from '../lighting/scene-lighting.js';
+
+const OVERVIEW = { eye: [.207, .358, .411], at: [.017, .021, .009] };
+const CLOSE = { eye: [.225, .300, .365], at: [.052, .036, .010] };
+const ANCHORS = {
+  overview: { angle: 0, camera: 0, duration: 0 },
+  focus: { angle: 16, camera: .45, duration: 120 },
+  opening: { angle: 64, camera: 1, duration: 530 },
+  reading: { angle: 64, camera: 1, duration: 0 },
+  returning: { angle: 0, camera: 0, duration: 480 },
+};
+
+export async function mountBookScene(canvas, { signal, reducedMotion = false, onSettled, onFailure }) {
+  signal.throwIfAborted();
+  const context = canvas.getContext('webgl2', { antialias: true, alpha: false });
+  if (!context) throw new Error('webgl-unavailable');
+
+  let renderer;
+  let model;
+  let hinge;
+  let paper;
+  let windowLight;
+  let lightClock;
+  let resize;
+  let disposed = false;
+  let frames;
+  let frameCount = 0;
+  let latestIntent = -1;
+  let transition = null;
+  let quiet = reducedMotion;
+  let lastSize = '';
+  let mobile = false;
+  const pose = { angle: 0, camera: 0 };
+  const scene = new Scene();
+  const camera = new PerspectiveCamera(36, 1, .015, 4);
+  const fromEye = new Vector3(...OVERVIEW.eye);
+  const endEye = new Vector3(...CLOSE.eye);
+  const fromAt = new Vector3(...OVERVIEW.at);
+  const endAt = new Vector3(...CLOSE.at);
+  const lookAt = new Vector3();
+  const ray = new Raycaster();
+  const pointer = new Vector2();
+  const cardCenter = new Vector3();
+
+  function dispose() {
+    if (disposed) return;
+    disposed = true;
+    frames?.dispose();
+    lightClock?.dispose();
+    transition = null;
+    resize?.disconnect();
+    signal.removeEventListener('abort', dispose);
+    canvas.removeEventListener('webglcontextlost', onContextLost);
+    disposeModel(model);
+    windowLight?.shadow.dispose();
+    renderer?.dispose();
+    // The preview mounts on demand, so release the context as well as its objects.
+    context.getExtension('WEBGL_lose_context')?.loseContext();
+    canvas.dataset.bookState = 'disposed';
+  }
+
+  function fail(reason) {
+    dispose();
+    onFailure?.(reason);
+  }
+
+  function onContextLost(event) {
+    event.preventDefault();
+    fail('webgl-lost');
+  }
+
+  function setSize() {
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
+    if (!width || !height) return;
+    mobile = window.innerWidth <= 600;
+    const scale = lightClock.fit();
+    const key = `${width}:${height}:${scale}`;
+    if (key === lastSize) return;
+    lastSize = key;
+    renderer.setPixelRatio(scale);
+    renderer.setSize(width, height, false);
+    camera.aspect = width / height;
+    camera.fov = mobile ? 42 : camera.aspect < 1.45 ? 41 : 36;
+    camera.updateProjectionMatrix();
+    frames?.invalidate();
+  }
+
+  function applyPose() {
+    const angle = MathUtils.degToRad(pose.angle);
+    if (hinge.rotation.x !== angle) {
+      hinge.rotation.x = angle;
+      renderer.shadowMap.needsUpdate = true;
+    }
+    camera.position.lerpVectors(fromEye, endEye, pose.camera);
+    camera.lookAt(lookAt.lerpVectors(fromAt, endAt, pose.camera));
+  }
+
+  function render(time) {
+    if (disposed || document.hidden || !lastSize) return;
+    const action = transition;
+    let finished = false;
+    const previousAngle = pose.angle;
+    if (action) {
+      const eased = sampleTransition(action, time);
+      pose.angle = MathUtils.lerp(action.from.angle, action.to.angle, eased);
+      pose.camera = MathUtils.lerp(action.from.camera, action.to.camera, eased);
+      finished = eased === 1;
+    }
+
+    try {
+      applyPose();
+      if (lightClock.apply()) renderer.shadowMap.needsUpdate = true;
+      renderer.render(scene, camera);
+      if (context.isContextLost()) return;
+      lightClock.recordFrame();
+      canvas.dataset.bookState = 'rendered';
+      canvas.dataset.bookFrames = String(++frameCount);
+      canvas.dataset.bookTriangles = String(renderer.info.render.triangles);
+      canvas.dataset.bookAngle = pose.angle.toFixed(2);
+      hinge.localToWorld(cardCenter.set(0, .00148, -.047)).project(camera);
+      canvas.dataset.bookHitX = ((cardCenter.x + 1) / 2).toFixed(5);
+      canvas.dataset.bookHitY = ((1 - cardCenter.y) / 2).toFixed(5);
+    } catch {
+      fail('render-failed');
+      return;
+    }
+
+    const cueAngle = ANCHORS.opening.angle * .08;
+    if (action?.duration && action.intent.cue && previousAngle < cueAngle && pose.angle >= cueAngle) {
+      playCue(action.intent.cue);
+    }
+    if (finished && transition === action) {
+      transition = null;
+      onSettled?.(action.intent);
+    }
+    return Boolean(transition);
+  }
+
+  function move(intent) {
+    const anchor = ANCHORS[intent.phase];
+    if (disposed || intent.storyId !== BOOK_STORY_ID || !anchor ||
+        !Number.isSafeInteger(intent.transitionId) || intent.transitionId <= latestIntent) return false;
+    latestIntent = intent.transitionId;
+    const duration = quiet ? 0 : Math.round(anchor.duration * (mobile ? .63 : 1));
+    transition = { intent, from: { ...pose }, to: anchor, duration, elapsed: 0, last: null };
+    frames?.invalidate();
+    return true;
+  }
+
+  function cancel() {
+    transition = null;
+    frames?.stop();
+  }
+
+  function setReducedMotion(next) {
+    quiet = next;
+    if (quiet && transition) {
+      transition.duration = 0;
+      frames?.invalidate();
+    }
+  }
+
+  function hitCard(clientX, clientY) {
+    if (disposed || !paper || !frameCount) return false;
+    const rect = canvas.getBoundingClientRect();
+    pointer.set((clientX - rect.left) * 2 / rect.width - 1, 1 - (clientY - rect.top) * 2 / rect.height);
+    ray.setFromCamera(pointer, camera);
+    return ray.intersectObject(paper, true).length > 0;
+  }
+
+  canvas.addEventListener('webglcontextlost', onContextLost);
+  signal.addEventListener('abort', dispose, { once: true });
+  try {
+    renderer = new WebGLRenderer({ canvas, context });
+    renderer.outputColorSpace = SRGBColorSpace;
+    renderer.toneMapping = NeutralToneMapping;
+    renderer.toneMappingExposure = 1.04;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = PCFShadowMap;
+    renderer.shadowMap.autoUpdate = false;
+    renderer.shadowMap.needsUpdate = true;
+    const info = context.getExtension('WEBGL_debug_renderer_info');
+    canvas.dataset.bookRenderer = info
+      ? context.getParameter(info.UNMASKED_RENDERER_WEBGL)
+      : context.getParameter(context.RENDERER);
+
+    const sky = new HemisphereLight();
+    windowLight = new DirectionalLight();
+    windowLight.castShadow = true;
+    windowLight.shadow.mapSize.set(1024, 1024);
+    Object.assign(windowLight.shadow.camera, { left: -.49, right: .49, bottom: -.49, top: .49, near: .2, far: 1.8 });
+    windowLight.shadow.camera.updateProjectionMatrix();
+    windowLight.shadow.normalBias = .00055;
+    windowLight.shadow.bias = -.00012;
+    scene.add(sky, windowLight);
+
+    const source = await fetch(bookUrl, { signal });
+    if (!source.ok) throw new Error('model-http');
+    const data = await source.arrayBuffer();
+    signal.throwIfAborted();
+    const parsed = await parseSceneModel(data);
+    if (disposed) {
+      disposeModel(parsed.scene);
+      throw new Error('scene-cancelled');
+    }
+    model = parsed.scene;
+    hinge = model.getObjectByName('P110_Card_Hinge');
+    paper = model.getObjectByName('P110_UpperCard_Stock');
+    if (!hinge || !paper || !parsed.animations.some(clip => clip.name === 'P110_OpenReturn')) throw new Error('model-contract');
+    const bounds = new Box3().setFromObject(model);
+    if (bounds.isEmpty() || ![...bounds.min, ...bounds.max].every(Number.isFinite)) throw new Error('model-bounds');
+    model.traverse(node => {
+      if (!node.isMesh) return;
+      node.castShadow = node.name !== 'P110_UpperCard_Art';
+      node.receiveShadow = true;
+    });
+    scene.add(model);
+    resize = new ResizeObserver(setSize);
+    resize.observe(canvas);
+    frames = createDemandFrames(render, () => {
+      if (transition) transition.last = null;
+    }, visibility => { canvas.dataset.bookVisibility = visibility; });
+    lightClock = connectSceneLighting({ kind: 'book', scene, sky, windowLight, canvas, invalidate: frames.invalidate });
+    setSize();
+    return { move, cancel, setReducedMotion, hitCard, dispose };
+  } catch (error) {
+    dispose();
+    throw error;
+  }
+}

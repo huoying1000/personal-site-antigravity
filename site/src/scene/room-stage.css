@@ -1,0 +1,100 @@
+.room-launch,
+.room-caption button,
+.room-hotspots button {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid #a99e89;
+  border-radius: 3px;
+  color: #344136;
+  background: #f9f5eb;
+  font-size: 14px;
+}
+
+.room-launch {
+  margin-bottom: 17px;
+}
+
+.room-launch span {
+  margin-left: 8px;
+}
+
+.room-stage {
+  margin: 0 0 24px;
+  overflow: clip;
+  border: 1px solid #c8bca7;
+  border-radius: 5px;
+  background: #f3ede0;
+}
+
+.room-caption,
+.room-hotspots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+}
+
+.room-caption {
+  justify-content: space-between;
+  color: #344136;
+}
+
+.room-caption p {
+  margin: 0;
+  font-family: "Songti SC", "STSong", "SimSun", serif;
+  font-size: 17px;
+}
+
+.room-window {
+  display: grid;
+  position: relative;
+  place-items: center;
+  background: #e5dccb;
+}
+
+.room-canvas {
+  display: block;
+  width: 100%;
+  height: clamp(345px, 47vh, 510px);
+  touch-action: pan-y pinch-zoom;
+}
+
+.room-canvas[hidden] { display: none }
+.room-canvas[data-hit]:not([data-hit=""]) { cursor: pointer }
+
+.room-message {
+  padding: 20px;
+  margin: 0;
+  color: #3e493f;
+}
+
+.room-hotspots {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: stretch;
+}
+.room-hotspots button {
+  width: 100%;
+  padding-inline: 4px;
+  line-height: 1.2;
+}
+.room-hotspots button span {
+  display: block;
+  color: #53614f;
+  margin-top: 4px;
+  font-size: 11px;
+}
+
+.room-hotspots button[aria-pressed="true"] { background: #dae1d1 }
+.room-stage button:hover,
+.room-launch:hover { border-color: #65725d }
+.room-stage button:focus-visible,
+.room-launch:focus-visible { outline: 2px solid #4a654b; outline-offset: 2px }
+
+@media (max-width: 950px) {
+  .room-hotspots { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+}
+@media (max-width: 600px) {
+  .room-canvas { height: clamp(245px, 79vw, 315px) }
+  .room-caption, .room-hotspots { padding: 7px 9px }
+}

@@ -1,0 +1,44 @@
+.first-visit-card {
+  margin: 0 0 1rem;
+  padding: .8rem 1rem .9rem;
+  border: 1px solid #b5b4a3;
+  border-left: 3px solid #50644e;
+  background: #f6f1e5;
+  color: #29352d;
+  max-width: 55rem;
+  overflow-wrap: anywhere;
+}
+
+.first-visit-card button {
+  padding: .35rem 0;
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.first-visit-card button:hover strong { text-decoration: underline; }
+.first-visit-card button:focus-visible { outline: 3px solid #50644e; outline-offset: 3px; }
+.first-visit-card p { margin: .2rem 0 0; font-size: .92rem; line-height: 1.65; }
+.first-visit-meta { display: flex; flex-wrap: wrap; gap: .2rem .75rem; color: #4d584e; }
+.first-visit-recommendation { margin-block: 1.5rem; }
+.first-visit-recommendation h2 { font-size: 1.08rem; margin-bottom: .6rem; }
+
+.desk-entries button[data-desk-entry] { align-content: center; gap: .2rem .3rem; }
+.desk-entries small.desk-preview-title { color: #51483b; line-height: 1.45; }
+.story-content .first-story-question { color: #41533e; font-size: 1rem; line-height: 1.65; }
+.story-map-link .first-story-target { display: inline-block; margin-inline-start: .5em; }
+
+@media (max-width: 480px) {
+  .first-visit-card { padding-inline: .75rem; }
+  .desk-entries small.desk-preview-title { font-size: .69rem; }
+  .story-map-link .first-story-target { display: block; margin-inline-start: 0; }
+}

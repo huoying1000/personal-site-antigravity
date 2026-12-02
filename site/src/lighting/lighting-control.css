@@ -1,0 +1,25 @@
+.lighting-control {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+  color: #344337;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.lighting-control select {
+  min-height: 36px;
+  color: #344337;
+  background: #f8f3e8;
+  border: 1px solid #aaa38e;
+  border-radius: 4px;
+  padding: 4px 7px;
+  font: inherit;
+}
+.lighting-control select:focus-visible { outline: 2px solid #4b674e; outline-offset: 2px }
+.book-lighting-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 4px 10px }
+.spaces-head > .lighting-control { order: 3 }
+.fragments-footer .footer-links { flex-wrap: wrap; justify-content: flex-end }
+@media (max-width: 600px) {
+  .lighting-control select { min-height: 44px }
+}

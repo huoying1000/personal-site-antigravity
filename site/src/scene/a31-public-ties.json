@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "release": "V12-A3.1/F3",
+  "nodes": [
+    {
+      "id": "person:人物052",
+      "kind": "person",
+      "label": "人物052",
+      "href": "#/people/%E4%BA%BA%E7%89%A9052"
+    },
+    {
+      "id": "event:人物052/2026-10-29/1",
+      "kind": "event",
+      "label": "活动计分网页与规则确认",
+      "date": "2026-10-29",
+      "precision": "day",
+      "rank": 1
+    },
+    {
+      "id": "author",
+      "kind": "author",
+      "label": "我",
+      "href": "#cover"
+    },
+    {
+      "id": "story:P110",
+      "kind": "story",
+      "label": "先把问题问清楚",
+      "href": "#story=P110"
+    },
+    {
+      "id": "person:人物005",
+      "kind": "person",
+      "label": "人物005",
+      "href": "#/people/%E4%BA%BA%E7%89%A9005"
+    },
+    {
+      "id": "event:人物005/2026-06-22/18",
+      "kind": "event",
+      "label": "整理高校排名表并聊到拼积木",
+      "date": "2026-06-22",
+      "precision": "day",
+      "rank": 18
+    },
+    {
+      "id": "story:P105",
+      "kind": "story",
+      "label": "拼积木时，手也在想事情",
+      "href": "#story=P105"
+    }
+  ],
+  "edges": [
+    {
+      "id": "person_event:person:人物052>event:人物052/2026-10-29/1",
+      "kind": "person_event",
+      "from": "person:人物052",
+      "to": "event:人物052/2026-10-29/1",
+      "label": "此事件收录于该人物的公开档案"
+    },
+    {
+      "id": "public_exchange:author>person:人物052",
+      "kind": "public_exchange",
+      "from": "author",
+      "to": "person:人物052",
+      "label": "有已公开的学习与协作记录",
+      "category": "学习与协作"
+    },
+    {
+      "id": "event_story:event:人物052/2026-10-29/1>story:P110",
+      "kind": "event_story",
+      "from": "event:人物052/2026-10-29/1",
+      "to": "story:P110",
+      "label": "这条公开事件关联该故事"
+    },
+    {
+      "id": "person_event:person:人物005>event:人物005/2026-06-22/18",
+      "kind": "person_event",
+      "from": "person:人物005",
+      "to": "event:人物005/2026-06-22/18",
+      "label": "此事件收录于该人物的公开档案"
+    },
+    {
+      "id": "public_exchange:author>person:人物005",
+      "kind": "public_exchange",
+      "from": "author",
+      "to": "person:人物005",
+      "label": "有已公开的学习与协作记录",
+      "category": "学习与协作"
+    },
+    {
+      "id": "event_story:event:人物005/2026-06-22/18>story:P105",
+      "kind": "event_story",
+      "from": "event:人物005/2026-06-22/18",
+      "to": "story:P105",
+      "label": "这条公开事件关联该故事"
+    }
+  ]
+}

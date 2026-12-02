@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-11-05",
+  "status": "confirmed_by_owner_20261109",
+  "note": "人物均使用化名。档案只呈现可公开的部分交流记录。",
+  "confirmed": {
+    "people": 155,
+    "events": 1425,
+    "stories": 30,
+    "themes": 6
+  },
+  "pending_counts": {
+    "windows": 0,
+    "events": 0,
+    "stories": 0,
+    "identity_questions": 0
+  },
+  "people": [],
+  "events": [],
+  "stories": [],
+  "themes": [
+    {
+      "name": "学业与课程"
+    },
+    {
+      "name": "出行与旅行"
+    },
+    {
+      "name": "情感与亲密关系"
+    },
+    {
+      "name": "游戏与娱乐"
+    },
+    {
+      "name": "家庭与亲人"
+    },
+    {
+      "name": "健康与作息"
+    }
+  ],
+  "contract": {
+    "person": [
+      "public_alias",
+      "role_label",
+      "event_ids",
+      "published_story_ids"
+    ],
+    "event": [
+      "title",
+      "time_scope",
+      "participant_ids",
+      "story_ids",
+      "public_use_allowed"
+    ],
+    "story": [
+      "title",
+      "card_id",
+      "person_ids",
+      "event_ids",
+      "theme_ids"
+    ],
+    "theme": [
+      "name",
+      "supporting_story_ids"
+    ],
+    "confirmation": {
+      "confirmed_at": "2026-11-09",
+      "by": "owner",
+      "scope": "155 位人物页、全部公开关系路径、30 篇公开内容"
+    }
+  },
+  "limits": [
+    "图谱呈现公开故事与事件的关联。"
+  ]
+}

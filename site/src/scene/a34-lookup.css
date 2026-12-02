@@ -1,0 +1,82 @@
+.ask-desk {
+  box-sizing: border-box;
+  color: #202b24;
+  background: #d4c9ac;
+  border: 1px solid #67543a;
+  border-radius: 5px;
+  box-shadow: 0 13px 42px #1c241a6b, inset 0 0 0 3px #e2d6b9;
+  width: min(570px, calc(100% - 22px));
+  max-height: calc(100dvh - 24px);
+  padding: 6px;
+  overflow: hidden;
+  font: 15px / 1.55 "Microsoft YaHei", "PingFang SC", sans-serif;
+}
+.ask-desk::backdrop { background: #20292392; }
+.ask-sheet {
+  box-sizing: border-box;
+  max-height: calc(100dvh - 38px);
+  padding: clamp(12px, 3vw, 24px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #efe9da;
+  border: 1px solid #a99977;
+}
+.ask-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+.ask-head h2 { margin: 0; font: 600 30px / 1.1 "Songti SC", SimSun, serif; }
+.ask-desk button, .ask-desk input {
+  box-sizing: border-box;
+  min-height: 44px;
+  font: inherit;
+  color: inherit;
+}
+.ask-desk button {
+  border: 1px solid #93866a;
+  border-radius: 3px;
+  background: #faf6e9;
+  padding: 7px 11px;
+  cursor: pointer;
+}
+.ask-desk button:hover, .ask-desk button[aria-pressed=true] { background: #dedfce; }
+.ask-desk button:disabled { opacity: .65; cursor: default; }
+.ask-desk :is(button,input):focus-visible { outline: 3px solid #315949; outline-offset: 2px; }
+.ask-desk label { display: block; margin-bottom: 6px; font-weight: 600; }
+.ask-slot { display: flex; gap: 6px; padding: 5px; border-radius: 3px; background: #b2a588; }
+.ask-slot input {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #93866a;
+  border-radius: 3px;
+  padding: 7px 10px;
+  background: #fcf9f0;
+  font-size: 16px;
+}
+.ask-slot button { flex-shrink: 0; background: #37473c; border-color: #37473c; color: #fffdf3; }
+.ask-slot button:hover { background: #495e50; }
+.ask-topics, .ask-alternatives { display: flex; flex-wrap: wrap; gap: 7px; }
+.ask-topics { margin-top: 10px; }
+.ask-output { margin: 13px 0; border-top: 2px groove #b7a683; }
+.ask-state { margin: 0; padding: 6px 0; }
+.ask-state:empty { padding: 0; }
+.ask-tickets { list-style: none; margin: 3px 0 0; padding: 0; display: grid; gap: 7px; }
+.ask-tickets button {
+  text-align: start;
+  width: 100%;
+  border-inline-start: 3px solid #637763;
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px;
+}
+.ask-ticket-meta, .ask-ticket-reason { font-size: 13px; color: #435646; }
+.ask-ticket-extract { font-size: 14px; color: #3c4539; }
+.ask-ticket-id { color: #435646; font-size: 12px; overflow-wrap: anywhere; }
+.ask-tickets strong { overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: no-preference) {
+  .ask-tickets { animation: ask-present 160ms ease-out both; }
+  @keyframes ask-present { from { transform: translateY(-7px); opacity: .6; } to { transform: translateY(0); opacity: 1; } }
+}

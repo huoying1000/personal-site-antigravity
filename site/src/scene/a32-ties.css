@@ -1,0 +1,15 @@
+.a32-tie-actions { padding: .65rem .75rem .55rem; border-bottom: 1px solid #d8cbb2; background: #f7f0df; }
+.a32-tie-keys { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.5rem; }
+.relationship-map .a32-tie-keys button { min-width:0; display:grid; align-content:center; gap:.24rem; padding:.42rem .62rem; min-height:54px; }
+.a32-tie-keys button[aria-current=true] { background:#e7eade; border-color:#64765f; }
+.a32-mark { display:block; font-size:.7rem; line-height:1.4; color:#4c594b; padding-inline-start:.5rem; border-inline-start:4px solid #687f87; }
+.a32-mark.person_event { border-inline-start:4px double #805f39; }
+.a32-mark.event_story { border-inline-start:4px solid #a08458; }
+.a32-tie-keys strong { font-size:.86rem; }
+.a32-tie-basis { padding:.6rem .3rem .16rem; line-height:1.55; font-size:.88rem; }
+@media(max-width:480px){
+  .a32-tie-actions{padding-inline:.45rem}
+  .a32-tie-keys{gap:.3rem}
+  .relationship-map .a32-tie-keys button{padding-inline:.34rem}
+  .a32-tie-keys strong{font-size:.77rem}
+}

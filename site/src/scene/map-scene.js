@@ -1,0 +1,215 @@
+import {
+  DirectionalLight, Group, HemisphereLight, MathUtils, AgXToneMapping, PCFShadowMap,
+  PerspectiveCamera, Raycaster, Scene, SRGBColorSpace, Vector2, Vector3, WebGLRenderer,
+} from 'three';
+import { createDemandFrames, sampleTransition } from './demand-frames.js';
+import { disposeModel } from './dispose-model.js';
+import { createMapCard, createMapTable } from './map-model.js';
+import { closestTie, createTieBoard, tieCamera } from './a32-tie-board.mjs';
+import { connectSceneLighting } from '../lighting/scene-lighting.js';
+
+const peoplePositions = [[-.50, -.187, -.075], [0, -.216, .035], [.50, -.160, .082], [-.257, .165, .061], [.273, .173, -.066]];
+
+export function mountMapScene(canvas, signal, onFailure) {
+  const context = canvas.getContext('webgl2', { antialias: true, alpha: false });
+  if (!context) throw new Error('webgl-unavailable');
+  const renderer = new WebGLRenderer({ canvas, context });
+  renderer.outputColorSpace = SRGBColorSpace;
+  renderer.toneMapping = AgXToneMapping;
+    renderer.toneMappingExposure = 1.38;
+  renderer.shadowMap.type = PCFShadowMap;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.autoUpdate = false;
+
+  const scene = new Scene();
+  const camera = new PerspectiveCamera(35, 1, .03, 12);
+  const fill = new HemisphereLight();
+  const sunlight = new DirectionalLight();
+  sunlight.castShadow = true;
+  sunlight.shadow.mapSize.set(1024, 1024);
+  Object.assign(sunlight.shadow.camera, { left: -1.33, right: 1.33, top: 1.15, bottom: -1.15, near: .1, far: 6 });
+  sunlight.shadow.camera.updateProjectionMatrix();
+  sunlight.shadow.normalBias = .0018;
+  sunlight.shadow.bias = -.00016;
+  const { table, rail } = createMapTable();
+  const pile = new Group();
+  scene.add(fill, sunlight, table, pile);
+
+  const ray = new Raycaster();
+  const point = new Vector2();
+  const projection = new Vector3();
+  const eye = new Vector3(.34, 1.40, 1.40);
+  const at = new Vector3(0, .045, 0);
+  const info = context.getExtension('WEBGL_debug_renderer_info');
+  canvas.dataset.mapRenderer = context.getParameter(info?.UNMASKED_RENDERER_WEBGL ?? context.RENDERER);
+
+  let objects = new Map();
+  let ties;
+  let clickable = new Map();
+  let itemsKey = '';
+  let current;
+  let transition;
+  let rendered = 0;
+  let sizeKey = '';
+  let dirty = true;
+  let disposed = false;
+
+  function fit() {
+    if (!canvas.clientWidth || !canvas.clientHeight) return;
+    const width = canvas.clientWidth, height = canvas.clientHeight;
+    const baseDpr = lightClock.fit();
+    let low = false;
+    try { low = localStorage.getItem('v12:desk-quality:1') === 'low'; } catch {}
+    const dpr = low ? Math.min(width < 500 ? .8 : .85,baseDpr) : baseDpr;
+    const key = `${width}:${height}:${dpr}`;
+    if (sizeKey === key) return;
+    sizeKey = key;
+    renderer.setPixelRatio(dpr);
+    renderer.setSize(width, height, false);
+    camera.aspect = width / height;
+    camera.fov = width < 500 ? 43 : 34;
+    camera.updateProjectionMatrix();
+    if (current) present(current, true);
+    frames.invalidate();
+  }
+
+  function aim(intent, immediate = false) {
+    const isSmall = canvas.clientWidth < 500;
+    const targetX = objects.get(intent.active)?.group.position.x ?? 0;
+    const close = !!intent.active && objects.has(intent.active);
+    const fixed = intent.ties && tieCamera(camera.aspect,isSmall,!!intent.active);
+    const nextEye = fixed ? new Vector3(...fixed.eye) : close ? new Vector3(targetX + .21, .84, 1.05) : intent.directory
+      ? new Vector3(.28, isSmall ? 1.48 : 1.37, isSmall ? 1.44 : 1.28)
+      : new Vector3(.15, isSmall ? 1.46 : 1.16, isSmall ? 1.52 : 1.29);
+    const nextAt = new Vector3(...(fixed?.at ?? [targetX,.065,close ? .111 : -.01]));
+    transition = {
+      fromEye: eye.clone(), fromAt: at.clone(), nextEye, nextAt, elapsed: 0, last: null,
+      angles: [...objects].map(([id, object]) => [object.pivot, object.pivot.rotation.x, id === intent.active ? -.94 : 0])
+        .concat(ties?.eventHinge ? [[ties.eventHinge, ties.eventHinge.rotation.x, intent.active ? -.94 : 0]] : []),
+      duration: immediate || intent.reduced ? 0 : isSmall ? 320 : 460,
+      onSettled: intent.onSettled,
+      onFocusSettled: intent.onFocusSettled,
+    };
+    frames.invalidate();
+  }
+
+  function draw(time) {
+    if (disposed || !sizeKey) return false;
+    const startDraw=performance.now();
+    const move = transition;
+    let mix = 0;
+    if (move) {
+      mix = sampleTransition(move, time);
+      eye.lerpVectors(move.fromEye, move.nextEye, mix);
+      at.lerpVectors(move.fromAt, move.nextAt, mix);
+      for (const [pivot, from, to] of move.angles) pivot.rotation.x = MathUtils.lerp(from, to, mix);
+    }
+    camera.position.copy(eye);
+    camera.lookAt(at);
+    const lightChanged = lightClock.apply();
+    renderer.shadowMap.needsUpdate = dirty || !!move || lightChanged;
+    try { renderer.render(scene, camera); }
+    catch { lose('load-failed'); return false; }
+    if (context.isContextLost()) return false;
+    lightClock.recordFrame();
+    dirty = false;
+    const targets = {};
+    for(const [id,world] of ties?.samples ?? []) {
+      projection.copy(world).project(camera);
+      targets[id]=[(projection.x+1)/2,(1-projection.y)/2];
+    }
+    for (const [id, { paper }] of objects) {
+      paper.getWorldPosition(projection).project(camera);
+      targets[id] = [(projection.x + 1) / 2, (1 - projection.y) / 2];
+    }
+    Object.assign(canvas.dataset, {
+      mapFrames: ++rendered, mapTriangles: renderer.info.render.triangles,
+      mapDrawCalls: renderer.info.render.calls, mapGpuGeometries: renderer.info.memory.geometries,
+      mapGpuTextures: renderer.info.memory.textures, mapSubmitMs: (performance.now()-startDraw).toFixed(2),
+      mapTargets: JSON.stringify(targets), mapCamera: eye.toArray().map(value => value.toFixed(4)).join(','),
+      mapAngle: (ties?.eventHinge.rotation.x ?? objects.get(current?.active)?.pivot.rotation.x ?? 0).toFixed(4),
+      mapFrameAt: time.toFixed(2), mapMoving: String(!!move && mix < 1),
+      mapSelection: current?.tieFocus ?? '',
+    });
+    if (move && mix === 1 && transition === move) {
+      transition = null;
+      if (move.duration) move.onFocusSettled?.();
+      move.onSettled();
+    }
+    return !!transition;
+  }
+
+  const frames = createDemandFrames(draw, () => { if (transition) transition.last = null; },
+    state => { canvas.dataset.mapVisibility = state; });
+  const lightClock = connectSceneLighting({ kind: 'map', scene, sky: fill, windowLight: sunlight, canvas, invalidate: frames.invalidate });
+  const resize = new ResizeObserver(fit);
+
+  function present(intent, immediate = false) {
+    const unchanged = current?.directory === intent.directory && current?.alias === intent.alias;
+    const compact=canvas.clientWidth<500;
+    const key = intent.ties ? intent.ties.person.id+':'+compact+':'+renderer.getPixelRatio() : JSON.stringify(intent.cards);
+    if (itemsKey !== key) {
+      for (const object of pile.children) disposeModel(object);
+      pile.clear();
+      objects = new Map();
+      clickable = new Map();
+      itemsKey = key;
+      ties = intent.ties ? createTieBoard(intent.ties,compact,renderer.getPixelRatio()<1) : null;
+      table.visible = !ties;
+      canvas.dataset.tieBoard = ties ? intent.ties.person.label : '';
+      if (ties) pile.add(ties.group);
+      else intent.cards.forEach((card, i) => {
+        const position = intent.directory ? peoplePositions[i] : [(i - (intent.cards.length - 1) / 2) * .298, .024, 0];
+        const object = createMapCard(card, position, intent.directory);
+        pile.add(object.group);
+        object.group.traverse(child => { if (child.isMesh) clickable.set(child, card.id); });
+        objects.set(card.id, object);
+      });
+      dirty = true;
+    }
+    rail.visible = !intent.directory;
+    for(const [id,band] of ties?.bands ?? []) {
+      const chosen=id===intent.tieFocus;
+      band.material.emissive.setHex(chosen ? 0x2a2319 : 0);
+      band.material.emissiveIntensity = chosen ? .55 : 0;
+    }
+    const alreadyAtOverview = unchanged && !current.active && !intent.active &&
+      !(transition?.duration > 0) && !intent.onFocusSettled;
+    const firstBoardForAlias = !!intent.ties && !current?.ties && !current?.directory &&
+      (!current || current.alias === intent.alias) && !intent.active;
+    const snap = unchanged && current.active === intent.active && !transition && !intent.onFocusSettled;
+    current = intent;
+    aim(intent, !rendered || firstBoardForAlias || alreadyAtOverview || immediate || snap);
+  }
+
+  function pick(x, y) {
+    if (disposed || !rendered) return null;
+    const rect = canvas.getBoundingClientRect();
+    point.set((x - rect.left) / rect.width * 2 - 1, 1 - (y - rect.top) / rect.height * 2);
+    ray.setFromCamera(point, camera);
+    return ties ? closestTie(ray,ties.surfaces,ties.hooks) : clickable.get(ray.intersectObject(pile, true)[0]?.object) ?? null;
+  }
+
+  function dispose() {
+    if (disposed) return;
+    disposed = true;
+    canvas.dataset.mapDisposed = "true";
+    frames.dispose();
+    lightClock.dispose();
+    resize.disconnect();
+    canvas.removeEventListener('webglcontextlost', lost);
+    signal.removeEventListener('abort', dispose);
+    sunlight.shadow.dispose();
+    disposeModel(scene);
+    renderer.dispose();
+    if (!context.isContextLost()) context.getExtension('WEBGL_lose_context')?.loseContext();
+  }
+
+  function lose(reason) { dispose(); onFailure(reason); }
+  function lost(event) { event.preventDefault(); lose('webgl-lost'); }
+  canvas.addEventListener('webglcontextlost', lost);
+  signal.addEventListener('abort', dispose, { once: true });
+  resize.observe(canvas);
+  fit();
+  return { present, pick };
+}
