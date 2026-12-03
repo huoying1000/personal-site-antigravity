@@ -1,0 +1,98 @@
+{
+  "verdict": "PASS",
+  "summary": "「立体手记」3.1-r1 通过独立复验。候选提交 e73cc15647129a4c923a323329b3b8faaa263bd8 与宿主机记录一致。宿主机生产构建通过，Chrome 20 项冒烟全部通过。源码和归档截图支持本轮正文排印、纸纹及标题可读性的验收结论。",
+  "blockingIssues": [],
+  "nonBlockingNotes": [
+    "正文专项 JSON 记录了 P110、P105、P108 在两种宽度下的测量。P110 和 P105 各有桌面及窄屏截图，P108 的依据为测量记录。",
+    "宿主机原始报告沿用验收器版本名 0.2-r1。本轮提交由 evidence/host-review.json 的 candidateSha 关联。",
+    "按本轮只读范围直接返回 JSON。归档目标为 handoff/codex-reviews 上的 reviews/3.1-r1-e73cc156.json，分支和候选文件均未写入。"
+  ],
+  "untested": [
+    "首访静音的运行时探针。宿主机 20 项未包含 F4-first-visit-audio。源码确认声音访问初始为 idle，开启控件通过点击启用音频。",
+    "真机触屏、Safari/WebKit、悬挂标点的实际排版效果和字形子像素栅格化。"
+  ],
+  "checks": [
+    {
+      "name": "候选身份与生产构建",
+      "status": "PASS",
+      "evidence": "隔离仓库 HEAD 与 evidence/host-review.json 的 candidateSha 一致，工作树干净，git diff --check 通过。构建依据为宿主机记录的 npm ci 和 npm run build 成功。"
+    },
+    {
+      "name": "Chrome 20 项冒烟与外部请求",
+      "status": "PASS",
+      "evidence": "evidence/site-audit/audit_report.json 使用 Chrome 151.0.7922.109，逐项为 20 PASS，控制台错误、页面异常及外部请求均为 0。可在宿主机对该提交的生产预览运行 python -X utf8 tools/site_audit.py --url <本机预览地址> --out <证据目录> --skip-faults。"
+    },
+    {
+      "name": "P110 滚动与焦点恢复",
+      "status": "PASS",
+      "evidence": "audit_report.json 的 R2 使用 390 像素宽视口和模拟触点。从首页打开 P110，进入关联人物事件再返回正文，scrollTop 为 126→126，焦点恢复至关联按钮。收起正文后焦点回到首页故事入口。"
+    },
+    {
+      "name": "P105 即点收起与焦点恢复",
+      "status": "PASS",
+      "evidence": "audit_report.json 的 R3 使用 390 像素宽视口和模拟触点。从散页 P105 进入关联事件，返回正文后的首个可检测帧命中收起按钮，单次坐标轻触即收起，焦点恢复至 .fragment[data-story-id=P105]。"
+    },
+    {
+      "name": "纸纤维、书脊与标题遮挡",
+      "status": "PASS",
+      "evidence": "解码 site/src/redesign-theme.css 的数据 URI，确认 SVG 在元素背景层以 180×180 平铺，feTurbulence 使用本地片段 #f，透明度为 0.028。桌面保留书脊内阴影。四张归档阅读截图中的标题均清晰，reading_audit.json 六组记录均为 stickyClearOfTitle=true、hasPaperFiberBg=true。"
+    },
+    {
+      "name": "中文排印、返回按钮与内容边界",
+      "status": "PASS",
+      "evidence": "相对父提交，站点仅修改 site/src/redesign-theme.css。标题平衡换行和字距调整、正文严格断行及窄屏留白均由入口静态导入的样式表提供。专项报告记录两种宽度下返回按钮均为 79×44 像素、六组样本横向溢出均为 0、错误列表为空。故事文案、ID、化名、事件关联、滚动及焦点逻辑无差异，纸纹由内联滤镜生成，本轮未新增第三方素材。"
+    }
+  ],
+  "candidateSha": "e73cc15647129a4c923a323329b3b8faaa263bd8",
+  "stage": "3.1",
+  "round": 1,
+  "execution": {
+    "requestedModel": "gpt-6.2-sol",
+    "actualModel": "gpt-6.2-sol",
+    "requestedEffort": "medium",
+    "actualEffort": "medium",
+    "sessionId": "01a23c2f-5d41-7c83-a47d-90573885a26d",
+    "durationSec": 108.68,
+    "usage": {
+      "inputTokens": 447160,
+      "cachedInputTokens": 389504,
+      "outputTokens": 3233
+    },
+    "attempts": [
+      {
+        "model": "gpt-6.2-sol",
+        "effort": "medium",
+        "actualModel": "gpt-6.2-sol",
+        "actualEffort": "medium",
+        "status": "ok",
+        "exitCode": 0,
+        "durationSec": 108.68,
+        "usage": {
+          "inputTokens": 447160,
+          "cachedInputTokens": 389504,
+          "outputTokens": 3233
+        }
+      }
+    ]
+  },
+  "independentBuild": {
+    "name": "isolated production build",
+    "status": "PASS",
+    "evidence": "npm ci / npm run build completed"
+  },
+  "independentBrowserSmoke": {
+    "method": "host-playwright",
+    "status": "PASS",
+    "auditVerdict": "PASS",
+    "browser": "151.0.7922.109",
+    "counts": {
+      "PASS": 20,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "UNTESTED": 0
+    },
+    "evidence": "evidence/site-audit/audit_report.json",
+    "failed": [],
+    "candidateSha": "e73cc15647129a4c923a323329b3b8faaa263bd8"
+  }
+}
