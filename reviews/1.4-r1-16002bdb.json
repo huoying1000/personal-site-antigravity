@@ -1,0 +1,130 @@
+{
+  "verdict": "FIX",
+  "summary": "阶段 1.4 第 1 轮复验发现两处缺陷。390×844 首屏下半部仍有约 168 CSS px 的连续空白，从首页新增纸签续读后收起正文也无法把焦点还给纸签。候选 SHA 为 16002bdb0237fce0ace3db8e108bc01221753cd8，宿主机 20 项自动检查均报告通过。",
+  "blockingIssues": [
+    {
+      "path": "site/src/desk/desk-home.css:1009",
+      "reproduction": "查看宿主机证据 `evidence/site-audit/home_390_day.png`，或在宿主机以 390×844、DPR 3 的新浏览器上下文打开默认融合版首页，待 WebGL 就绪后测量「近况与作品」卡片下缘至页脚细线的距离。",
+      "observed": "卡片下缘约在 y=608，页脚细线约在 y=775，中间留出约 168 CSS px 空白，接近整屏高度的五分之一。窄屏 `.a2-edition` 的自动块向外边距吸收了剩余空间。",
+      "expected": "按本轮首屏构图要求收敛卡片与页脚之间的留白，同时保留三入口和页脚的可见性与触点尺寸。"
+    },
+    {
+      "path": "site/src/App.jsx:661",
+      "reproduction": "在宿主机用键盘完成 P110 阅读并收起，回到首页后按 Tab 聚焦「上次翻到」纸签并按 Enter。正文打开后按 Esc 收起，检查返回后的 `document.activeElement`。",
+      "observed": "源码确认纸签未传递触发元素。共用续读处理器卸载首页，并以 `openStory(visit.storyId, null, false)` 打开正文，记录的来源元素为空且 `desk` 为 `false`。返回时首页重新挂载，焦点恢复逻辑却在首页查找散页的 `[data-story-id]`，因此无法把焦点还给纸签。该路径由源码复核，宿主报告中的 R2 走的是普通首页故事入口。",
+      "expected": "收起正文后回到首页，并将键盘焦点恢复到触发续读的纸签。"
+    }
+  ],
+  "nonBlockingNotes": [
+    "本次为只读复验。未修改候选、启动预览、连接回环地址或推送回执。",
+    "1440 档阅读器的声音按钮实测为 71.19×36 CSS px。本轮 44×44 门槛针对 390 和 360 两档。",
+    "外部请求结论只覆盖宿主脚本观察的页面和交互。既有声音来源页保留 CC0 许可和署名链接。"
+  ],
+  "untested": [
+    "首页展开场景设置后的全部触点尺寸与水平溢出，以及 360×740 三入口逐项模拟触控。宿主布局脚本采样的是设置收起时的首页，R1 仅逐项操作了 1440 和 390 两档。",
+    "从首页实际点击 `stories.html` 和 `audio-credits.html` 后的生产 HTTP 响应与返回行为。相对路径与候选静态文件已核对。",
+    "续读纸签在真实浏览器中的跨刷新显示、点击与焦点恢复。焦点缺陷已由源码路径确认。",
+    "首访无手势播放探针，以及媒体与 WebGL 故障注入。宿主本轮未启用 `--faults`。首访静音已做源码核查。",
+    "与 V15 同条件的视觉对照、真机触控、Safari、读屏和设备听感。",
+    "逐行核对 npm 原始构建日志。本次可读证据目录未找到该日志，构建结果引用用户提供的宿主记录。"
+  ],
+  "checks": [
+    {
+      "name": "候选与任务单",
+      "status": "PASS",
+      "evidence": "本地 HEAD 与 `evidence/host-review.json` 的完整 SHA 一致，工作树干净。宿主任务单与仓库 `交付/codex_tasks/1.4-r1.md` 归一化换行后逐字一致。"
+    },
+    {
+      "name": "isolated production build",
+      "status": "PASS",
+      "evidence": "用户提供的宿主独立检查记录显示 `npm ci` 与 `npm run build` 均完成。沙箱内未重跑。"
+    },
+    {
+      "name": "宿主机浏览器自动检查",
+      "status": "PASS",
+      "evidence": "`evidence/site-audit/audit_report.json` 记录 Chromium 151.0.7922.109，20 PASS。六组昼夜原帧、R1–R11 和三档布局齐全。控制台错误、警告、页面异常、失败请求和外部请求均为 0。窄屏使用模拟触控。"
+    },
+    {
+      "name": "截图与 1:1 裁图",
+      "status": "PASS",
+      "evidence": "校验了 12 张浏览器原帧和 1 张裁图的 PNG 完整性与尺寸。390 夜间 560×380 裁图与原帧记录区域逐像素一致。"
+    },
+    {
+      "name": "窄屏触点与三档水平溢出",
+      "status": "PASS",
+      "evidence": "宿主报告的 390 和 360 两档 `home.under44`、`reader.under44` 均为空。1440、390、360 三档的首页和阅读器 `scrollWidth` 均等于 `innerWidth`。测量覆盖各状态下视口内通过命中测试的控件。"
+    },
+    {
+      "name": "390×844 首屏构图",
+      "status": "FAIL",
+      "evidence": "`evidence/site-audit/home_390_day.png` 可直接复核作品入口到页脚之间约 168 CSS px 的空白。"
+    },
+    {
+      "name": "首页续读返回焦点",
+      "status": "FAIL",
+      "evidence": "`DeskHome.jsx` 纸签调用、`App.jsx` 续读处理器与收起后焦点恢复逻辑共同确认触发元素丢失。"
+    },
+    {
+      "name": "页脚静态路径与内容许可",
+      "status": "PASS",
+      "evidence": "`DeskHome.jsx` 的两个相对路径均对应 `site/public/` 中既有文件，Vite base 为 `./`。本轮 `site/` 只改动 `App.jsx`、`DeskHome.jsx` 和 `desk-home.css`，公开内容、静态资产和既有署名页均无变动。"
+    },
+    {
+      "name": "首访静音运行时检查",
+      "status": "UNTESTED",
+      "evidence": "`site-audio.js` 初始 `wanted=false`，`SoundControl.jsx` 在用户点击后启用音频。本次报告未运行 `tools/site_audit_routes.py` 的 `silent` 播放探针。"
+    }
+  ],
+  "candidateSha": "16002bdb0237fce0ace3db8e108bc01221753cd8",
+  "stage": "1.4",
+  "round": 1,
+  "execution": {
+    "requestedModel": "gpt-6.2-sol",
+    "actualModel": "gpt-6.2-sol",
+    "requestedEffort": "medium",
+    "actualEffort": "medium",
+    "sessionId": "01a23b40-a09d-73c3-9306-c95b20236a95",
+    "durationSec": 151.02,
+    "usage": {
+      "inputTokens": 425125,
+      "cachedInputTokens": 357632,
+      "outputTokens": 4164
+    },
+    "attempts": [
+      {
+        "model": "gpt-6.2-sol",
+        "effort": "medium",
+        "actualModel": "gpt-6.2-sol",
+        "actualEffort": "medium",
+        "status": "ok",
+        "exitCode": 0,
+        "durationSec": 151.01,
+        "usage": {
+          "inputTokens": 425125,
+          "cachedInputTokens": 357632,
+          "outputTokens": 4164
+        }
+      }
+    ]
+  },
+  "independentBuild": {
+    "name": "isolated production build",
+    "status": "PASS",
+    "evidence": "npm ci / npm run build completed"
+  },
+  "independentBrowserSmoke": {
+    "method": "host-playwright",
+    "status": "PASS",
+    "auditVerdict": "PASS",
+    "browser": "151.0.7922.109",
+    "counts": {
+      "PASS": 20,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "UNTESTED": 0
+    },
+    "evidence": "evidence/site-audit/audit_report.json",
+    "failed": [],
+    "candidateSha": "16002bdb0237fce0ace3db8e108bc01221753cd8"
+  }
+}
