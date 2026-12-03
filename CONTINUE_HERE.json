@@ -1,6 +1,6 @@
 {
   "task": "立体手记 · Google Antigravity 整站美术交接",
-  "phase": "自动批次 2 · 小阶段 2.2（Round 2）：已修复 bookShadowSize 运行态同步（1024===window:1024x1024）与 390px 展开声音面板全按钮 >=44px，升档提交 Codex 复验（2.2-r2）",
+  "phase": "自动批次 2 · 小阶段 2.2 已完成 2 轮 Codex 复验（宿主机 20/20 PASS、390 声音面板 44px PASS、WebGL 回退 PASS），并已 1 行修复夜灯下 bookShadowSize 遥测字段同步（1536===lamp:1536x1536），已保存校验快照 四版_2_2_独立3D手记，按两轮上限暂停汇报待作者确认继续 2.3~4.3",
   "date": "2026-12-03",
   "additionalCostCny": 0,
   "deployed": false,
@@ -12,8 +12,8 @@
     "stage": "2.2",
     "round": 2,
     "kind": "review",
-    "owner": "codex",
-    "status": "ready_for_review",
+    "owner": "antigravity",
+    "status": "stage_2_2_fixed_awaiting_author",
     "codexModel": "gpt-6.2-sol",
     "codexReasoningEffort": "high",
     "codexFallbackChain": ["gpt-6.2-sol", "gpt-6.1-sol", "default"],
