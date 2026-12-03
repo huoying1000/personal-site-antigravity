@@ -1,0 +1,103 @@
+{
+  "verdict": "BLOCKED",
+  "summary": "本轮暂不能 PASS：指定证据确认构建通过，宿主机审计 19/19 项通过且无错误、警告或外部请求；源码静态检查也确认氛围层为 aria-hidden、pointer-events:none，并包含对应门控。但证据未覆盖减动效、低画质、隐藏标签页、阅读遮罩下的运行时关闭，也未提供空闲期间 WebGL draws 不再增加的可重跑记录。未发现可复现的应用缺陷。",
+  "blockingIssues": [
+    {
+      "path": "evidence/site-audit/audit_report.json",
+      "reproduction": "检查本轮 audit_report.json 中 19 项检查及其明细。",
+      "observed": "报告通过 19 项视觉、路线和布局检查；氛围为 on、frameCount 为 1 的记录仅显示单次状态，未记录空闲观察区间，也没有减动效、低画质、隐藏标签页或阅读遮罩的氛围状态检查。",
+      "expected": "提供本轮运行时证据，确认四种关闭条件均关闭氛围动画，并记录空闲观察期间 WebGL draws/frameCount 未增加。"
+    }
+  ],
+  "nonBlockingNotes": [
+    "用户提供的隔离生产构建结果为 PASS（npm ci / npm run build）；本复验未在沙箱重跑构建，遵守禁止启动预览及修改候选文件的边界。",
+    "evidence/host-review.json 将审计报告关联到候选 SHA 2546fa08eb5f7184daaa8cccfca2e89fd64eae9f，与当前候选 HEAD 一致。报告记录 Chromium 151.0.7922.109、19 项 PASS、0 FAIL、0 BLOCKED、0 UNTESTED、0 错误、0 警告、0 外部请求。",
+    "直接静态检查 site/src/desk/DeskHome.jsx 与 site/src/desk/desk-home.css：元素具备 aria-hidden=\"true\"；氛围层及伪元素设置 pointer-events:none；状态表达式包含 active、storyVisible、reducedMotion、pageHidden、quality 与 ready 条件；CSS 对 data-atmosphere=off 停止伪元素动画，并在 reduced-motion 下隐藏氛围层。",
+    "按用户边界未推送或创建外部回执；未改动候选文件。任务单要求的 execution 模型、强度、耗时与 Token 未提供，且不在本次复验权限范围内。"
+  ],
+  "untested": [
+    "减动效偏好下氛围层的浏览器运行时状态与动画关闭。",
+    "低画质档、隐藏标签页、阅读遮罩打开时氛围层的运行时关闭。",
+    "空闲期间 WebGL draws/frameCount 的区间采样与可重跑记录。",
+    "本轮模型、推理强度、耗时与 Token 的 execution 元数据。"
+  ],
+  "checks": [
+    {
+      "name": "候选 SHA 与审计证据关联",
+      "status": "PASS",
+      "evidence": "git rev-parse HEAD 为 2546fa08eb5f7184daaa8cccfca2e89fd64eae9f；evidence/host-review.json 记录相同 candidateSha。"
+    },
+    {
+      "name": "隔离生产构建",
+      "status": "PASS",
+      "evidence": "采用用户提供的独立检查结果：npm ci / npm run build completed。"
+    },
+    {
+      "name": "宿主机浏览器审计",
+      "status": "PASS",
+      "evidence": "evidence/site-audit/audit_report.json：19 项 PASS、0 错误、0 警告、0 外部请求；host-review.json 记录 Chromium 151.0.7922.109。"
+    },
+    {
+      "name": "氛围层静态语义与 CSS 规则",
+      "status": "PASS",
+      "evidence": "源码确认 aria-hidden、pointer-events:none、目标状态门控、off 状态动画停止及 reduced-motion 隐藏规则。"
+    },
+    {
+      "name": "四种门控状态与空闲 WebGL 重绘运行时验证",
+      "status": "BLOCKED",
+      "evidence": "本轮报告没有这些条件的状态切换或区间 draws/frameCount 采样；静态源码和单次 frameCount=1 不能替代运行时验证。"
+    }
+  ],
+  "candidateSha": "2546fa08eb5f7184daaa8cccfca2e89fd64eae9f",
+  "stage": "1.3",
+  "round": 1,
+  "execution": {
+    "requestedModel": "gpt-6-luna",
+    "actualModel": "gpt-6-luna",
+    "requestedEffort": "medium",
+    "actualEffort": "medium",
+    "sessionId": "01a23b30-1d05-7d91-a0c4-c445a32bb985",
+    "durationSec": 84.89,
+    "usage": {
+      "inputTokens": 259833,
+      "cachedInputTokens": 206592,
+      "outputTokens": 2837
+    },
+    "attempts": [
+      {
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "actualModel": "gpt-6-luna",
+        "actualEffort": "medium",
+        "status": "ok",
+        "exitCode": 0,
+        "durationSec": 84.88,
+        "usage": {
+          "inputTokens": 259833,
+          "cachedInputTokens": 206592,
+          "outputTokens": 2837
+        }
+      }
+    ]
+  },
+  "independentBuild": {
+    "name": "isolated production build",
+    "status": "PASS",
+    "evidence": "npm ci / npm run build completed"
+  },
+  "independentBrowserSmoke": {
+    "method": "host-playwright",
+    "status": "PASS",
+    "auditVerdict": "PASS",
+    "browser": "151.0.7922.109",
+    "counts": {
+      "PASS": 19,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "UNTESTED": 0
+    },
+    "evidence": "evidence/site-audit/audit_report.json",
+    "failed": [],
+    "candidateSha": "2546fa08eb5f7184daaa8cccfca2e89fd64eae9f"
+  }
+}
