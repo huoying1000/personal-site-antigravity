@@ -67,13 +67,14 @@ export async function prepare(canvas, fit, signal) {
   let renderer;
   try{renderer=new T.WebGLRenderer({canvas,alpha:false,antialias:true});}
   catch(error){dayImage.close();nightImage.close();throw error;}
-  let nightTexture, paperGrainTexture;
+  let nightTexture;
+  const extraTextures=[];
   const dispose=()=>{
     disposeModel(scene);
     dayImage.close();
     nightImage.close();
     nightTexture?.dispose();
-    paperGrainTexture?.dispose();
+    for(const tex of extraTextures)tex?.dispose();
     renderer.dispose();
     renderer.forceContextLoss();
   };
@@ -131,7 +132,7 @@ export async function prepare(canvas, fit, signal) {
   };
   const staticMeshes = [...new Set(staticNodes.flatMap(meshOf))];
   const bookMeshes = meshOf(nodes.get('Book_Pivot'));
-  // Procedural fine cotton-paper grain (zero network overhead, seamless tile)
+  // Stage 1.1: Procedural fine cotton-paper grain, subtle left-page clue motif, layered paper-cut edges & linen weave
   function createPaperGrain(){
     const c=document.createElement('canvas');
     c.width=c.height=256;
@@ -153,17 +154,170 @@ export async function prepare(canvas, fit, signal) {
     tex.wrapS=tex.wrapT=T.RepeatWrapping;
     tex.repeat.set(5,5);
     tex.needsUpdate=true;
+    extraTextures.push(tex);
     return tex;
   }
-  paperGrainTexture=createPaperGrain();
-  // Warm archival paper bounce + fine cotton tooth so paper reads tactile under window & lamp light.
+  function createLeftPageMotif(){
+    const c=document.createElement('canvas');
+    c.width=c.height=512;
+    const ctx=c.getContext('2d');
+    ctx.fillStyle='#ffffff';
+    ctx.fillRect(0,0,512,512);
+    // Faint ruled notebook guide lines (6-8% contrast, zero extra text)
+    ctx.strokeStyle='rgba(120, 106, 86, 0.055)';
+    ctx.lineWidth=1;
+    for(let y=86;y<=430;y+=34){
+      ctx.beginPath();ctx.moveTo(64,y);ctx.lineTo(448,y);ctx.stroke();
+    }
+    // Delicate radial pencil clue sketch echoing reference 01_已选午后纸木.png
+    ctx.strokeStyle='rgba(96, 86, 72, 0.11)';
+    ctx.lineWidth=1.15;
+    const hub=[215,248];
+    const pts=[[128,154],[332,144],[364,264],[310,364],[144,348]];
+    for(const [x,y] of pts){
+      ctx.beginPath();ctx.moveTo(hub[0],hub[1]);ctx.lineTo(x,y);ctx.stroke();
+    }
+    ctx.strokeStyle='rgba(96, 86, 72, 0.08)';
+    ctx.setLineDash([4,5]);
+    ctx.beginPath();ctx.moveTo(128,154);ctx.lineTo(332,144);ctx.lineTo(364,264);ctx.stroke();
+    ctx.setLineDash([]);
+    // Subtle circle nodes
+    for(const [x,y] of [hub,pts[0],pts[1],pts[3]]){
+      ctx.beginPath();ctx.arc(x,y,4.2,0,Math.PI*2);
+      ctx.fillStyle='rgba(139, 90, 60, 0.11)';ctx.fill();
+      ctx.strokeStyle='rgba(96, 86, 72, 0.13)';ctx.stroke();
+    }
+    // Faint corner margin tick & archival index rectangle
+    ctx.strokeStyle='rgba(128, 108, 84, 0.09)';
+    ctx.strokeRect(272,334,132,74);
+    ctx.beginPath();ctx.moveTo(288,360);ctx.lineTo(382,360);ctx.moveTo(288,378);ctx.lineTo(356,378);ctx.stroke();
+    const tex=new T.CanvasTexture(c);
+    tex.colorSpace=T.SRGBColorSpace;
+    tex.anisotropy=4;
+    tex.needsUpdate=true;
+    extraTextures.push(tex);
+    return tex;
+  }
+  function createPaperCutTexture(){
+    const c=document.createElement('canvas');
+    c.width=c.height=256;
+    const ctx=c.getContext('2d');
+    let seed=4242;
+    const rand=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};
+    for(let y=0;y<256;y++){
+      const sheet=Math.sin(y*1.45)*14+Math.sin(y*0.37)*6+(rand()-0.5)*10;
+      const baseV=Math.max(155,Math.min(242,218+sheet));
+      ctx.fillStyle=`rgb(${Math.round(baseV)},${Math.round(baseV*0.975)},${Math.round(baseV*0.93)})`;
+      ctx.fillRect(0,y,256,1);
+    }
+    const tex=new T.CanvasTexture(c);
+    tex.colorSpace=T.SRGBColorSpace;
+    tex.wrapS=tex.wrapT=T.RepeatWrapping;
+    tex.repeat.set(2,3);
+    tex.needsUpdate=true;
+    extraTextures.push(tex);
+    return tex;
+  }
+  function createLinenWeaveBump(){
+    const c=document.createElement('canvas');
+    c.width=c.height=128;
+    const ctx=c.getContext('2d');
+    const img=ctx.createImageData(128,128);
+    const d=img.data;
+    for(let y=0;y<128;y++){
+      for(let x=0;x<128;x++){
+        const warp=Math.sin(x*1.57)*18;
+        const weft=Math.cos(y*1.57)*18;
+        const cross=((x>>1)+(y>>1))&1?10:-10;
+        const v=Math.max(0,Math.min(255,128+warp+weft+cross));
+        const i=(y*128+x)*4;
+        d[i]=d[i+1]=d[i+2]=v;d[i+3]=255;
+      }
+    }
+    ctx.putImageData(img,0,0);
+    const tex=new T.CanvasTexture(c);
+    tex.wrapS=tex.wrapT=T.RepeatWrapping;
+    tex.repeat.set(14,14);
+    tex.needsUpdate=true;
+    extraTextures.push(tex);
+    return tex;
+  }
+  const paperGrainTexture=createPaperGrain();
+  const leftPageMotifTexture=createLeftPageMotif();
+  const paperCutTexture=createPaperCutTexture();
+  const linenBumpTexture=createLinenWeaveBump();
+
+  function applyGutterAO(material, withLeftMotif=false){
+    const prevKey=material.customProgramCacheKey?.()||'';
+    material.customProgramCacheKey=()=>prevKey+(withLeftMotif?'|gutter-ao-left-v2':'|gutter-ao-v2');
+    material.onBeforeCompile=program=>{
+      if(withLeftMotif)program.uniforms.uLeftMotif={value:leftPageMotifTexture};
+      program.vertexShader='varying vec3 vBookLocalPos;\n'+
+        program.vertexShader.replace('#include <begin_vertex>',
+          '#include <begin_vertex>\n vBookLocalPos = position;');
+      const decl='varying vec3 vBookLocalPos;\n'+(withLeftMotif?'uniform sampler2D uLeftMotif;\n':'');
+      const factorCode=`
+        float gutterDist = abs(vBookLocalPos.x);
+        float gutterAO = 1.0 - 0.36 * exp(-gutterDist * 30.0);
+        float edgeShade = 1.0 - 0.04 * smoothstep(0.145, 0.182, gutterDist);
+        vec3 pageMod = mix(vec3(0.76, 0.69, 0.59), vec3(1.0), gutterAO) * edgeShade;
+        ${withLeftMotif ? `
+        if (vBookLocalPos.x < -0.002) {
+          vec2 lpUv = clamp(vec2((-vBookLocalPos.x - 0.003) / 0.178, (vBookLocalPos.z + 0.111) / 0.222), 0.0, 1.0);
+          vec3 motif = texture2D(uLeftMotif, lpUv).rgb;
+          pageMod *= mix(vec3(1.0), motif, 0.85);
+        }` : ''}
+        diffuseColor.rgb *= pageMod;
+      `;
+      program.fragmentShader=decl+program.fragmentShader
+        .replace('#include <color_fragment>', '#include <color_fragment>\n'+factorCode)
+        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance *= pageMod;');
+    };
+  }
+
+  // Clone top left sheet paper material so left-page narrative motif never leaks onto right page or P110 card.
+  const leftTopNode=nodes.get('Left top sheet 3');
+  const leftTopMaterials=new Set();
+  if(leftTopNode){
+    for(const mesh of meshOf(leftTopNode)){
+      if(Array.isArray(mesh.material)){
+        mesh.material=mesh.material.map(m=>{
+          if(m.name.includes('| paper | Paper |')){const c=m.clone();leftTopMaterials.add(c);return c;}
+          return m;
+        });
+      }else if(mesh.material?.name?.includes('| paper | Paper |')){
+        const c=mesh.material.clone();leftTopMaterials.add(c);mesh.material=c;
+      }
+    }
+  }
+
   const pageMaterials=new Set(bookMeshes.flatMap(mesh=>[mesh.material].flat())
     .filter(material=>material.name.includes('| paper | Paper |')));
   for(const material of pageMaterials){
-    material.emissive.setRGB(1.0,.96,.89);
+    material.emissive.setRGB(1.0,.97,.92);
     material.bumpMap=paperGrainTexture;
-    material.bumpScale=0.00048;
-    if(typeof material.roughness==='number')material.roughness=Math.max(material.roughness,0.9);
+    material.bumpScale=0.00052;
+    if(typeof material.roughness==='number')material.roughness=Math.max(material.roughness,0.91);
+    applyGutterAO(material, leftTopMaterials.has(material));
+    material.needsUpdate=true;
+  }
+
+  // Layered paper-cut edges & woven linen book cover/spine
+  const cutMaterials=new Set(bookMeshes.flatMap(mesh=>[mesh.material].flat())
+    .filter(material=>material.name.includes('| cut |')));
+  for(const material of cutMaterials){
+    material.bumpMap=paperCutTexture;
+    material.bumpScale=0.0011;
+    if(!material.map)material.map=paperCutTexture;
+    if(typeof material.roughness==='number')material.roughness=Math.max(material.roughness,0.94);
+    material.needsUpdate=true;
+  }
+  const linenMaterials=new Set(bookMeshes.flatMap(mesh=>[mesh.material].flat())
+    .filter(material=>material.name.includes('| linen |')));
+  for(const material of linenMaterials){
+    material.bumpMap=linenBumpTexture;
+    material.bumpScale=0.0012;
+    if(typeof material.roughness==='number')material.roughness=Math.max(material.roughness,0.92);
     material.needsUpdate=true;
   }
   const rays = meshOf(hinge);
@@ -291,6 +445,7 @@ export async function prepare(canvas, fit, signal) {
 
   const daySky=new T.Color(0xfff5e8), nightSky=new T.Color(0xffecd4);
   const dayGround=new T.Color(0xb89d7d), nightGround=new T.Color(0xba946e);
+  const dayPaperEmissive=new T.Color(1.0,.98,.94), nightPaperEmissive=new T.Color(1.0,.90,.78);
   scene.background=staticColor;
   let lastWeight=-1,lastQuality,lastAngle;
   let shadowStrength=0;
@@ -322,7 +477,10 @@ export async function prepare(canvas, fit, signal) {
     hem.groundColor.copy(dayGround).lerp(nightGround,amount);
     ({gain:exposure,fill:paperFill}=paperLight(fit,amount));
     renderer.toneMappingExposure=exposure;
-    for(const material of pageMaterials)material.emissiveIntensity=paperFill;
+    for(const material of pageMaterials){
+      material.emissive.copy(dayPaperEmissive).lerp(nightPaperEmissive,amount);
+      material.emissiveIntensity=paperFill;
+    }
     const day=amount<.5;
     keyDay.castShadow=day;
     keyNight.castShadow=!day;
