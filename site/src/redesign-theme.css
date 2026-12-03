@@ -761,7 +761,8 @@ body {
 }
 
 .photo-text-card strong,
-.photo-fallback strong {
+.photo-fallback strong,
+.photo-fallback > span {
   font-family: var(--rd-serif);
   font-weight: 500;
   font-size: 1.08rem;
@@ -771,9 +772,8 @@ body {
 }
 
 .photo-text-card span,
-.photo-fallback span,
 .photo-text-card small,
-.photo-fallback small {
+.photo-fallback > small {
   font-size: 12.5px;
   letter-spacing: 0.08em;
   color: var(--rd-wood, #8b5a3c);
