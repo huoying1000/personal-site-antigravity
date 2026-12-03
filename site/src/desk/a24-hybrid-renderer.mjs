@@ -358,10 +358,18 @@ export async function prepare(canvas, fit, signal) {
   nightTexture=texture(nightImage);
   const plateDecodeMs=plateSamples.reduce((total,row)=>total+row.decodeMs,0);
   signal.throwIfAborted();
-  // Atmospheric paper-wood plate grading: gently lifts crushed upper-left wall shadows,
-  // adds soft afternoon window warmth in daytime and focused golden desk-lamp warmth at night.
+  const windowSpec = setup.lamps.find(l => l.key==='window');
+  const nightSpec = setup.lamps.find(l => l.key==='lamp');
+  const coolSpec = setup.lamps.find(l => l.key==='cool');
+  const lampProj = new T.Vector3().fromArray(nightSpec.aim).project(view);
+  const lampUvUniform = {value: new T.Vector2(
+    T.MathUtils.clamp(lampProj.x * 0.5 + 0.5, 0.05, 0.95),
+    T.MathUtils.clamp(lampProj.y * 0.5 + 0.5, 0.05, 0.95)
+  )};
+
+  // Stage 1.2: Physically aligned plate grading (lamp UV projected from setup.lamps + Golden Hour bell curve)
   const plateGradeGlsl = `
-    vec3 gradeDeskPlate(vec3 col, vec2 uv, float nightAmt) {
+    vec3 gradeDeskPlate(vec3 col, vec2 uv, float nightAmt, vec2 lampCenter) {
       float luma = dot(col, vec3(0.299, 0.587, 0.114));
       float darkLift = (1.0 - smoothstep(0.02, 0.24, luma));
       vec3 dayBounce = vec3(0.11, 0.095, 0.075);
@@ -370,10 +378,13 @@ export async function prepare(canvas, fit, signal) {
       float sunBeam = smoothstep(0.05, 0.85, 1.0 - abs((uv.x * 0.72 + (1.0 - uv.y) * 0.58) - 0.36));
       float dapple = 0.5 + 0.5 * sin(uv.x * 24.0 + uv.y * 14.0) * cos(uv.x * 13.0 - uv.y * 21.0);
       vec3 dayWarmth = vec3(0.045, 0.034, 0.016) * sunBeam * (0.65 + 0.35 * dapple) * (1.0 - nightAmt);
-      float lampDist = length((uv - vec2(0.56, 0.42)) * vec2(1.0, 1.35));
-      float lampPool = exp(-lampDist * lampDist * 2.6);
-      vec3 nightWarmth = vec3(0.055, 0.032, 0.008) * lampPool * nightAmt;
-      col += dayWarmth + nightWarmth;
+      float gSin = sin(clamp(nightAmt, 0.0, 1.0) * 3.14159265);
+      float goldenBell = gSin * gSin;
+      vec3 duskGlow = vec3(0.052, 0.026, 0.005) * (0.45 + 0.55 * sunBeam) * goldenBell;
+      float lampDist = length((uv - lampCenter) * vec2(1.0, 1.32));
+      float lampPool = exp(-lampDist * lampDist * 2.45);
+      vec3 nightWarmth = vec3(0.054, 0.032, 0.009) * lampPool * nightAmt;
+      col += dayWarmth + duskGlow + nightWarmth;
       return clamp(col, 0.0, 1.0);
     }
   `;
@@ -381,27 +392,29 @@ export async function prepare(canvas, fit, signal) {
     program.uniforms.d1Projection = {value:projection};
     program.uniforms.d2Night={value:nightTexture};
     program.uniforms.d2Mix=weight;
+    program.uniforms.uLampUv=lampUvUniform;
     program.vertexShader = 'uniform mat4 d1Projection; varying vec4 d1Clip;\n' +
       program.vertexShader.replace('#include <project_vertex>',
         '#include <project_vertex>\n d1Clip = d1Projection * modelMatrix * vec4(transformed, 1.0);');
-    program.fragmentShader = 'varying vec4 d1Clip; uniform sampler2D d2Night; uniform float d2Mix;\n' + plateGradeGlsl + '\n' +
+    program.fragmentShader = 'varying vec4 d1Clip; uniform sampler2D d2Night; uniform float d2Mix; uniform vec2 uLampUv;\n' + plateGradeGlsl + '\n' +
       program.fragmentShader.replace('#include <map_fragment>',
-        'vec2 uv = clamp(d1Clip.xy/d1Clip.w*0.5+0.5,0.0,1.0);\n vec4 plateCol = mix(texture2D(map, uv),texture2D(d2Night, uv),d2Mix);\n plateCol.rgb = gradeDeskPlate(plateCol.rgb, uv, d2Mix);\n diffuseColor *= plateCol;');
+        'vec2 uv = clamp(d1Clip.xy/d1Clip.w*0.5+0.5,0.0,1.0);\n vec4 plateCol = mix(texture2D(map, uv),texture2D(d2Night, uv),d2Mix);\n plateCol.rgb = gradeDeskPlate(plateCol.rgb, uv, d2Mix, uLampUv);\n diffuseColor *= plateCol;');
   };
   // The backdrop fills sub-pixel holes at the static mesh silhouettes. The
   // depth projection above still determines how the desks and book occlude.
   const backdrop=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
     depthWrite:false,depthTest:false,toneMapped:false,uniforms:{
-      dayPlate:{value:photo.map},nightPlate:{value:nightTexture},amount:weight
+      dayPlate:{value:photo.map},nightPlate:{value:nightTexture},amount:weight,uLampUv:lampUvUniform
     },
     vertexShader:'varying vec2 screenUv; void main(){screenUv=uv; gl_Position=vec4(position.xy,0.0,1.0);}',
     fragmentShader:`varying vec2 screenUv;
       uniform sampler2D dayPlate, nightPlate;
       uniform float amount;
+      uniform vec2 uLampUv;
       ${plateGradeGlsl}
       void main(){
         vec4 col=mix(texture2D(dayPlate,screenUv),texture2D(nightPlate,screenUv),amount);
-        col.rgb=gradeDeskPlate(col.rgb,screenUv,amount);
+        col.rgb=gradeDeskPlate(col.rgb,screenUv,amount,uLampUv);
         gl_FragColor=col;
         #include <colorspace_fragment>
       }`
@@ -413,16 +426,13 @@ export async function prepare(canvas, fit, signal) {
 
   const { y, minXZ, maxXZ, renderOffsetM } = setup.receivePlane;
   const receiver = new T.Mesh(new T.PlaneGeometry(maxXZ[0]-minXZ[0]-.002,maxXZ[1]-minXZ[1]-.002),
-    new T.ShadowMaterial({color:0x2b1e14,opacity:.42,toneMapped:false,depthWrite:false}));
+    new T.ShadowMaterial({color:0x3a2b1f,opacity:.46,toneMapped:false,depthWrite:false}));
   receiver.name='木桌实时接触投影接收面';
   receiver.rotation.x = -Math.PI/2;
   receiver.position.set((minXZ[0]+maxXZ[0])/2,y+renderOffsetM,(minXZ[1]+maxXZ[1])/2);
   receiver.receiveShadow = true;
   scene.add(receiver);
 
-  const windowSpec = setup.lamps.find(l => l.key==='window');
-  const nightSpec = setup.lamps.find(l => l.key==='lamp');
-  const coolSpec = setup.lamps.find(l => l.key==='cool');
   const keyDay = new T.DirectionalLight(color(windowSpec.color), 3.65);
   const keyNight = new T.SpotLight(color(nightSpec.color), 4.1, 1.65, rad(35), .72, 2);
   const cool = new T.DirectionalLight(color(coolSpec.color), .32);
@@ -443,8 +453,9 @@ export async function prepare(canvas, fit, signal) {
   keyDay.shadow.camera.updateProjectionMatrix();
   scene.add(hem);
 
-  const daySky=new T.Color(0xfff5e8), nightSky=new T.Color(0xffecd4);
-  const dayGround=new T.Color(0xb89d7d), nightGround=new T.Color(0xba946e);
+  const daySky=new T.Color(0xfff5e8), nightSky=new T.Color(0xffecd4), duskSky=new T.Color(0xffd7b0);
+  const dayGround=new T.Color(0xb89d7d), nightGround=new T.Color(0xba946e), duskGround=new T.Color(0xc29368);
+  const dayShadowCol=new T.Color(0x3a2b1f), nightShadowCol=new T.Color(0x1e1610);
   const dayPaperEmissive=new T.Color(1.0,.98,.94), nightPaperEmissive=new T.Color(1.0,.90,.78);
   scene.background=staticColor;
   let lastWeight=-1,lastQuality,lastAngle;
@@ -469,12 +480,14 @@ export async function prepare(canvas, fit, signal) {
   function configure(amount,quality) {
     if(lastWeight===amount&&lastQuality===quality)return;
     weight.value=amount;
+    const gSin=Math.sin(T.MathUtils.clamp(amount,0,1)*Math.PI);
+    const goldenBell=gSin*gSin;
     keyDay.intensity=3.65*(1-amount);
     keyNight.intensity=4.1*amount;
     cool.intensity=.32*amount;
-    hem.intensity=T.MathUtils.lerp(1.24,1.12,amount);
-    hem.color.copy(daySky).lerp(nightSky,amount);
-    hem.groundColor.copy(dayGround).lerp(nightGround,amount);
+    hem.intensity=T.MathUtils.lerp(1.24,1.12,amount)+0.06*goldenBell;
+    hem.color.copy(daySky).lerp(nightSky,amount).lerp(duskSky,0.28*goldenBell);
+    hem.groundColor.copy(dayGround).lerp(nightGround,amount).lerp(duskGround,0.22*goldenBell);
     ({gain:exposure,fill:paperFill}=paperLight(fit,amount));
     renderer.toneMappingExposure=exposure;
     for(const material of pageMaterials){
@@ -486,7 +499,8 @@ export async function prepare(canvas, fit, signal) {
     keyNight.castShadow=!day;
     shadowStrength=day?1-T.MathUtils.smoothstep(amount,.32,.5):T.MathUtils.smoothstep(amount,.5,.68);
     keyDay.shadow.intensity=keyNight.shadow.intensity=shadowStrength;
-    receiver.material.opacity=T.MathUtils.lerp(.50,.66,amount);
+    receiver.material.color.copy(dayShadowCol).lerp(nightShadowCol,amount);
+    receiver.material.opacity=T.MathUtils.lerp(.46,.58,amount);
     if(lastQuality!==quality){
       currentShadowPixels=shadowSize(quality);
       for(const light of [keyDay,keyNight]){
