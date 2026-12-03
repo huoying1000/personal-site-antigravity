@@ -1,6 +1,6 @@
 import {
-  Box3, DirectionalLight, HemisphereLight, MathUtils, NeutralToneMapping,
-  PCFShadowMap, PerspectiveCamera, Raycaster, Scene, SRGBColorSpace, Vector2, Vector3, WebGLRenderer,
+  Box3, CanvasTexture, DirectionalLight, HemisphereLight, MathUtils, NeutralToneMapping,
+  PCFShadowMap, PerspectiveCamera, Raycaster, RepeatWrapping, Scene, SRGBColorSpace, Vector2, Vector3, WebGLRenderer,
 } from 'three';
 import { parseSceneModel } from './scene-model.js';
 import { disposeModel } from './dispose-model.js';
@@ -52,6 +52,32 @@ export async function mountBookScene(canvas, { signal, reducedMotion = false, on
   const pointer = new Vector2();
   const cardCenter = new Vector3();
 
+  let paperGrainTexture = null;
+  function createCottonPaperGrain() {
+    const c = document.createElement('canvas');
+    c.width = c.height = 256;
+    const ctx = c.getContext('2d');
+    if (!ctx) return null;
+    const img = ctx.createImageData(256, 256);
+    const d = img.data;
+    let seed = 1337;
+    const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+    for (let i = 0; i < d.length; i += 4) {
+      const px = (i >> 2) & 255;
+      const py = (i >> 10) & 255;
+      const fibre = Math.sin(px * 0.18 + py * 0.04) * 4 + Math.cos(py * 0.22 - px * 0.05) * 3;
+      const v = Math.max(0, Math.min(255, 128 + (rand() - 0.5) * 22 + fibre));
+      d[i] = d[i + 1] = d[i + 2] = v;
+      d[i + 3] = 255;
+    }
+    ctx.putImageData(img, 0, 0);
+    const tex = new CanvasTexture(c);
+    tex.wrapS = tex.wrapT = RepeatWrapping;
+    tex.repeat.set(5, 5);
+    tex.needsUpdate = true;
+    return tex;
+  }
+
   function dispose() {
     if (disposed) return;
     disposed = true;
@@ -62,6 +88,8 @@ export async function mountBookScene(canvas, { signal, reducedMotion = false, on
     signal.removeEventListener('abort', dispose);
     canvas.removeEventListener('webglcontextlost', onContextLost);
     disposeModel(model);
+    paperGrainTexture?.dispose();
+    paperGrainTexture = null;
     windowLight?.shadow.dispose();
     renderer?.dispose();
     // The preview mounts on demand, so release the context as well as its objects.
@@ -90,10 +118,12 @@ export async function mountBookScene(canvas, { signal, reducedMotion = false, on
     lastSize = key;
     renderer.setPixelRatio(scale);
     renderer.setSize(width, height, false);
+    canvas.dataset.bookDpr = String(scale);
     camera.aspect = width / height;
     camera.fov = mobile ? 42 : camera.aspect < 1.45 ? 41 : 36;
     camera.updateProjectionMatrix();
-    frames?.invalidate();
+    if (frameCount > 0 && !disposed) render(performance.now());
+    else frames?.invalidate();
   }
 
   function applyPose() {
@@ -198,7 +228,10 @@ export async function mountBookScene(canvas, { signal, reducedMotion = false, on
     const sky = new HemisphereLight();
     windowLight = new DirectionalLight();
     windowLight.castShadow = true;
-    windowLight.shadow.mapSize.set(1024, 1024);
+    const shadowPx = window.innerWidth > 600 ? 1536 : 1024;
+    windowLight.shadow.mapSize.set(shadowPx, shadowPx);
+    windowLight.shadow.radius = window.innerWidth > 600 ? 2.4 : 2.0;
+    canvas.dataset.bookShadowSize = String(shadowPx);
     Object.assign(windowLight.shadow.camera, { left: -.49, right: .49, bottom: -.49, top: .49, near: .2, far: 1.8 });
     windowLight.shadow.camera.updateProjectionMatrix();
     windowLight.shadow.normalBias = .00055;
@@ -220,10 +253,23 @@ export async function mountBookScene(canvas, { signal, reducedMotion = false, on
     if (!hinge || !paper || !parsed.animations.some(clip => clip.name === 'P110_OpenReturn')) throw new Error('model-contract');
     const bounds = new Box3().setFromObject(model);
     if (bounds.isEmpty() || ![...bounds.min, ...bounds.max].every(Number.isFinite)) throw new Error('model-bounds');
+    paperGrainTexture = createCottonPaperGrain();
     model.traverse(node => {
       if (!node.isMesh) return;
       node.castShadow = node.name !== 'P110_UpperCard_Art';
       node.receiveShadow = true;
+      if (paperGrainTexture && node.name !== 'P110_UpperCard_Art') {
+        const mats = Array.isArray(node.material) ? node.material : [node.material];
+        for (const mat of mats) {
+          if (!mat || !/paper|stock|page|sheet/i.test(`${node.name} ${mat.name || ''}`)) continue;
+          if (!mat.bumpMap) {
+            mat.bumpMap = paperGrainTexture;
+            mat.bumpScale = 0.00055;
+            if (typeof mat.roughness === 'number') mat.roughness = Math.max(mat.roughness, 0.90);
+            mat.needsUpdate = true;
+          }
+        }
+      }
     });
     scene.add(model);
     resize = new ResizeObserver(setSize);
@@ -232,6 +278,7 @@ export async function mountBookScene(canvas, { signal, reducedMotion = false, on
       if (transition) transition.last = null;
     }, visibility => { canvas.dataset.bookVisibility = visibility; });
     lightClock = connectSceneLighting({ kind: 'book', scene, sky, windowLight, canvas, invalidate: frames.invalidate });
+    canvas.dataset.bookShadowSize = String(windowLight.shadow.mapSize.x);
     setSize();
     return { move, cancel, setReducedMotion, hitCard, dispose };
   } catch (error) {
