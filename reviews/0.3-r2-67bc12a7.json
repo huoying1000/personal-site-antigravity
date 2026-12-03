@@ -1,0 +1,110 @@
+{
+  "verdict": "PASS",
+  "summary": "立体手记阶段 0.3 第 2 轮复验通过。候选 SHA 为 67bc12a78f04095f5ffbb338330a069fef09c574。三档视口的收起按钮达到 44 px 触点门槛，P110 滚动与焦点恢复、P105 即点收起均通过。结论基于宿主机实测和隔离仓库的只读核对。",
+  "blockingIssues": [],
+  "nonBlockingNotes": [
+    "1440 宽度下唯一低于 44 px 的阅读器控件是高 36 px 的「开启声音」按钮。本轮三档视口的 44 px 门槛适用于「收起故事，回到原处」。",
+    "报告中的 `version: 0.2-r1` 是 `tools/site_audit.py` 写入的巡检器版本。候选 SHA 由 `evidence/host-review.json` 记录，与本地 HEAD 一致。",
+    "按本次授权范围在当前会话返回 JSON。工作树保持干净，未推送、未部署。"
+  ],
+  "untested": [
+    "报告仅保留低于阈值的控件尺寸，未保留 `.close-reader` 各视口的独立宽高值。`.reader-top` 修复前后的实际高度也无成对测量，源码中的桌面 56 px 和窄屏 48 px 声明一致。",
+    "首访静音未做播放探针实测，本次报告未启用 `F4-first-visit-audio`。减少动态、WebGL 失败和图片 404 的故障注入也未运行。",
+    "真机触控、Safari/WebKit、读屏及实际设备听感未测。",
+    "可读证据目录未包含 npm 原始日志或构建产物散列。构建结论引用用户提供的宿主机记录。既有素材的授权原件未逐项复审。"
+  ],
+  "checks": [
+    {
+      "name": "候选版本与生产构建",
+      "status": "PASS",
+      "evidence": "本地 HEAD 与 `evidence/host-review.json` 的完整 SHA 一致。用户提供的宿主机记录确认 `npm ci` 和 `npm run build` 成功。"
+    },
+    {
+      "name": "R1–R10 与三档布局",
+      "status": "PASS",
+      "evidence": "`evidence/site-audit/audit_report.json` 中 R1–R10、layout-1440/390/360 和六项首页截图检查共 19 项通过。Chromium 151.0.7922.109 耗时 89.574 秒。三档首页与阅读器均无横向溢出。"
+    },
+    {
+      "name": "收起按钮触点 1440 / 390 / 360",
+      "status": "PASS",
+      "evidence": "`tools/site_audit_routes.py:263` 先对 `.close-reader` 做可点击性试验，再用 DOM 矩形和中心命中采样。阅读器 `under44` 在 390 和 360 为空，在 1440 仅列「开启声音」。`site/src/redesign-theme.css:73` 同时为收起按钮设置 44 px 最小高度和宽度。"
+    },
+    {
+      "name": "P110 390 滚动与焦点恢复",
+      "status": "PASS",
+      "evidence": "R2 在 390×844 使用 Chromium 模拟触控，从首页打开 P110，滚动后进入人物052对应事件，再返回正文。`.reader-copy` 的 `scrollTop` 从 126 px 恢复到 126 px，焦点回到关联按钮。收起后焦点回到首页故事入口。"
+    },
+    {
+      "name": "P105 390 即点收起",
+      "status": "PASS",
+      "evidence": "R3 在 390×844 使用 Chromium 模拟触控，从散页打开 P105，经人物005对应事件返回后，在首个可查询到的非 inert 阅读器帧对收起按钮中心只轻触一次。命中为 `true`，阅读器退出，路由回到 `fragments`，焦点回到 P105 散页卡。"
+    },
+    {
+      "name": "控制台与外部请求",
+      "status": "PASS",
+      "evidence": "`evidence/site-audit/audit_report.json` 的 `errors`、`warnings`、`pageErrors`、`externalRequestLog` 和 `failedRequests` 全为空。结果覆盖报告中运行的浏览器路径。"
+    },
+    {
+      "name": "首访静音",
+      "status": "UNTESTED",
+      "evidence": "源码中 `site/src/audio/site-audio.js` 的 `wanted` 初始为 `false`，播放入口受此状态约束。宿主机报告缺少 `F4-first-visit-audio` 的播放探针记录。"
+    },
+    {
+      "name": "公开内容与资产变更范围",
+      "status": "PASS",
+      "evidence": "只读比对阶段 0.2 基线 `23dcc24` 与候选的 `site/` 差异，变更限于样式和入口文件。Round 2 的站点差异仅为 `.close-reader` 样式，无新增素材、公开数据或授权清单变更。"
+    }
+  ],
+  "candidateSha": "67bc12a78f04095f5ffbb338330a069fef09c574",
+  "stage": "0.3",
+  "round": 2,
+  "execution": {
+    "requestedModel": "gpt-6.2-sol",
+    "actualModel": "gpt-6.2-sol",
+    "requestedEffort": "medium",
+    "actualEffort": "medium",
+    "sessionId": "01a23b10-2409-7e43-9b67-8b2f4bec31fa",
+    "durationSec": 124.83,
+    "usage": {
+      "inputTokens": 409437,
+      "cachedInputTokens": 348672,
+      "outputTokens": 3343
+    },
+    "attempts": [
+      {
+        "model": "gpt-6.2-sol",
+        "effort": "medium",
+        "actualModel": "gpt-6.2-sol",
+        "actualEffort": "medium",
+        "status": "ok",
+        "exitCode": 0,
+        "durationSec": 124.82,
+        "usage": {
+          "inputTokens": 409437,
+          "cachedInputTokens": 348672,
+          "outputTokens": 3343
+        }
+      }
+    ]
+  },
+  "independentBuild": {
+    "name": "isolated production build",
+    "status": "PASS",
+    "evidence": "npm ci / npm run build completed"
+  },
+  "independentBrowserSmoke": {
+    "method": "host-playwright",
+    "status": "PASS",
+    "auditVerdict": "PASS",
+    "browser": "151.0.7922.109",
+    "counts": {
+      "PASS": 19,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "UNTESTED": 0
+    },
+    "evidence": "evidence/site-audit/audit_report.json",
+    "failed": [],
+    "candidateSha": "67bc12a78f04095f5ffbb338330a069fef09c574"
+  }
+}
