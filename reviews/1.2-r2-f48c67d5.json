@@ -1,0 +1,88 @@
+{
+  "verdict": "PASS",
+  "summary": "阶段 1.2 第 2 轮通过。候选提交 f48c67d51b6be83504df75bf50f4873834c9b67f 的 05:30 黄昏暖光权重精确归零，五个预设均符合验收阈值，底板、深度代理和半球光使用同一时刻计算出的黄昏权重。宿主机生产构建通过，浏览器审计 19 项全部通过。",
+  "blockingIssues": [],
+  "nonBlockingNotes": [
+    "宿主机视觉证据覆盖 15:30 和 22:00，包含 1440、390、360 三种宽度的静帧与 WebGL 截图。窄屏交互使用 Chromium 模拟触点。",
+    "本轮站点差异仅涉及三个时钟与渲染源码文件，公开内容、化名、资产和许可文件均无变更。"
+  ],
+  "untested": [
+    "05:30、12:00、18:30 的浏览器画面和五时段连续切换的接缝观感。五个时刻的权重已离线验证。",
+    "首访静音已核对源码启用条件，实际音频输出未测。宿主机 19 项报告未包含 WebGL 或媒体故障注入。",
+    "生产构建采信宿主机成功摘要。本次证据目录未提供 npm 原始输出。"
+  ],
+  "checks": [
+    {
+      "name": "候选版本与生产构建",
+      "status": "PASS",
+      "evidence": "本地 HEAD 与 evidence/host-review.json 的 candidateSha 一致，工作区干净。宿主机构建摘要记录 npm ci 和 npm run build 均成功。"
+    },
+    {
+      "name": "宿主机浏览器审计",
+      "status": "PASS",
+      "evidence": "evidence/site-audit/audit_report.json 记录 Chromium 151.0.7922.109 的 19 项 PASS。控制台错误、警告、未捕获页面异常、失败请求和外部请求均为 0。已核对报告引用的 12 张截图均存在。"
+    },
+    {
+      "name": "五个预设与傍晚窗口",
+      "status": "PASS",
+      "evidence": "从仓库根目录用 Node 24 离线导入 site/src/desk/a24-hybrid-clock.mjs，对 330、720、930、1110、1320 调用 duskMix，实测依次为 0、0、0、0.985470908713026、0。逐分钟断言确认全天仅在 930 < minute < 1320 时为正，跨日取模结果一致。用上一提交的公式复算，05:30 的权重原为 0.7128896457825361。"
+    },
+    {
+      "name": "三处光照权重一致",
+      "status": "PASS",
+      "evidence": "源码核对显示，site/src/desk/home-scene.js:76 和 :181 均将同一 currentMinute 的 duskMix 传给 configure。site/src/desk/a24-hybrid-renderer.mjs:394 和 :407 将同一个 duskWeight 对象绑定给两种材质的 uDuskAmt，:481 起用同次 configure 的 dusk 参数更新该对象以及半球光强度、天空色和地面色。"
+    }
+  ],
+  "candidateSha": "f48c67d51b6be83504df75bf50f4873834c9b67f",
+  "stage": "1.2",
+  "round": 2,
+  "execution": {
+    "requestedModel": "gpt-6.2-sol",
+    "actualModel": "gpt-6.2-sol",
+    "requestedEffort": "high",
+    "actualEffort": "high",
+    "sessionId": "01a23b28-c752-7d52-be8f-2dd556be1f3f",
+    "durationSec": 126.36,
+    "usage": {
+      "inputTokens": 401707,
+      "cachedInputTokens": 345088,
+      "outputTokens": 4464
+    },
+    "attempts": [
+      {
+        "model": "gpt-6.2-sol",
+        "effort": "high",
+        "actualModel": "gpt-6.2-sol",
+        "actualEffort": "high",
+        "status": "ok",
+        "exitCode": 0,
+        "durationSec": 126.35,
+        "usage": {
+          "inputTokens": 401707,
+          "cachedInputTokens": 345088,
+          "outputTokens": 4464
+        }
+      }
+    ]
+  },
+  "independentBuild": {
+    "name": "isolated production build",
+    "status": "PASS",
+    "evidence": "npm ci / npm run build completed"
+  },
+  "independentBrowserSmoke": {
+    "method": "host-playwright",
+    "status": "PASS",
+    "auditVerdict": "PASS",
+    "browser": "151.0.7922.109",
+    "counts": {
+      "PASS": 19,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "UNTESTED": 0
+    },
+    "evidence": "evidence/site-audit/audit_report.json",
+    "failed": [],
+    "candidateSha": "f48c67d51b6be83504df75bf50f4873834c9b67f"
+  }
+}
