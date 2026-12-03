@@ -1,0 +1,111 @@
+{
+  "verdict": "FIX",
+  "summary": "阶段 1.2 第 1 轮，候选提交 55ec4ed94a898e9b0034ff58af742355f6c119f0。宿主机生产构建和 19 项浏览器冒烟均通过。离线复算确认 05:30 清晨也叠加了约 71% 峰值的黄昏暖光，与本轮要求冲突。",
+  "blockingIssues": [
+    {
+      "path": "site/src/desk/a24-hybrid-renderer.mjs:381 和 :483",
+      "reproduction": "将首页光照设为「随时间」，在 05:30 本地时间进入 WebGL 场景。离线可直接导入 site/src/desk/a24-hybrid-clock.mjs，计算 nightMix(330)，再代入渲染器的 Math.sin(amount * Math.PI) ** 2。",
+      "observed": "nightMix(330) = 0.68，goldenBell = 0.71289。清晨触发底板与静态深度代理的黄昏暖色叠加，实时半球光强度也增加约 0.04277。18:30 的系数为 0.99901。",
+      "expected": "黄昏专用暖光只在傍晚过渡启用。05:30 保留自身的清晨光照混合，黄昏附加量为 0。底板、静态深度代理和实时环境光使用一致的时段判定。"
+    }
+  ],
+  "nonBlockingNotes": [
+    "生产构建采用用户提供的宿主机执行结果。本次证据目录未包含 npm 原始输出。",
+    "仓库内有一张标为 18:30 的 1440 宽屏截图。对应审计 JSON 没有同轮候选 SHA 或黄昏测项，截图仅作为补充目检材料。",
+    "保持只读复验。未启动预览、修改候选或推送回执。"
+  ],
+  "untested": [
+    "同一候选的 05:30、12:00 和 18:30 宽窄屏浏览器实帧，以及实时光照切换时的接缝色温连续性。",
+    "首访静音、减动效、WebGL 禁用及图片 404 的浏览器专项检查。可在宿主机用 tools/site_audit.py 的 --faults 参数复跑。",
+    "任务单所列远程回执及 execution 元数据。当前执行范围仅授权返回本 JSON。"
+  ],
+  "checks": [
+    {
+      "name": "候选与构建",
+      "status": "PASS",
+      "evidence": "隔离工作树 HEAD 与 evidence/host-review.json 的 candidateSha 一致。宿主机报告 npm ci 和 npm run build 完成。"
+    },
+    {
+      "name": "宿主机浏览器审计",
+      "status": "PASS",
+      "evidence": "evidence/site-audit/audit_report.json 记录 Chromium 151.0.7922.109，六组日夜视觉、R1–R10 及三个布局共 19 项通过。错误、警告、页面异常和外部请求均为 0。P110 模拟触控返回后滚动为 126→126 并恢复焦点，P105 模拟触控即点收起并回到原卡。"
+    },
+    {
+      "name": "原尺寸截图与裁图",
+      "status": "PASS",
+      "evidence": "离线校验了 12 张 poster 与 WebGL 原帧，像素尺寸与报告视口及 DPR 一致。560×380 裁图与 390 夜灯原帧指定区域逐像素相同。"
+    },
+    {
+      "name": "台灯 UV 投影",
+      "status": "PASS",
+      "evidence": "从 layers.json 的相机及灯靶复算得到 wide UV 为 (0.64638, 0.37043)，narrow UV 为 (0.69761, 0.43266)，均位于两轴 clamp 的 0.05–0.95 内。两套着色器共享 uniform，keyNight 使用同一 aim。"
+    },
+    {
+      "name": "黄昏钟形曲线",
+      "status": "FAIL",
+      "evidence": "五个预设离线复算确认 05:30 的系数为 0.71289，12:00 和 15:30 为 0，18:30 为 0.99901。22:00 的 JavaScript 系数约为 1.50e-32，光照数值无可测变化，公式没有显式返回精确零。"
+    },
+    {
+      "name": "改动范围与资产",
+      "status": "PASS",
+      "evidence": "与父提交 006eca57ce85a8dfc49b57b61e3cc242a793e8e5 比较，站点只改了渲染器。接触影颜色与透明度按任务单插值，相机参数、静态深度节点、折轴和射线逻辑均无差异。无新增站点静态资产或公开内容变更。"
+    },
+    {
+      "name": "额外浏览器验证",
+      "status": "UNTESTED",
+      "evidence": "同轮审计没有非端点时刻的实测或 F1–F4 条目。首访静音只核到源码初始状态为 idle，声音由访客主动开启。"
+    }
+  ],
+  "candidateSha": "55ec4ed94a898e9b0034ff58af742355f6c119f0",
+  "stage": "1.2",
+  "round": 1,
+  "execution": {
+    "requestedModel": "gpt-6.2-sol",
+    "actualModel": "gpt-6.2-sol",
+    "requestedEffort": "medium",
+    "actualEffort": "medium",
+    "sessionId": "01a23b21-3758-7832-9605-a81975f1a081",
+    "durationSec": 175.4,
+    "usage": {
+      "inputTokens": 665058,
+      "cachedInputTokens": 534144,
+      "outputTokens": 4716
+    },
+    "attempts": [
+      {
+        "model": "gpt-6.2-sol",
+        "effort": "medium",
+        "actualModel": "gpt-6.2-sol",
+        "actualEffort": "medium",
+        "status": "ok",
+        "exitCode": 0,
+        "durationSec": 175.39,
+        "usage": {
+          "inputTokens": 665058,
+          "cachedInputTokens": 534144,
+          "outputTokens": 4716
+        }
+      }
+    ]
+  },
+  "independentBuild": {
+    "name": "isolated production build",
+    "status": "PASS",
+    "evidence": "npm ci / npm run build completed"
+  },
+  "independentBrowserSmoke": {
+    "method": "host-playwright",
+    "status": "PASS",
+    "auditVerdict": "PASS",
+    "browser": "151.0.7922.109",
+    "counts": {
+      "PASS": 19,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "UNTESTED": 0
+    },
+    "evidence": "evidence/site-audit/audit_report.json",
+    "failed": [],
+    "candidateSha": "55ec4ed94a898e9b0034ff58af742355f6c119f0"
+  }
+}
