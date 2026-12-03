@@ -1,6 +1,6 @@
 {
   "task": "立体手记 · Google Antigravity 整站美术交接",
-  "phase": "自动批次 1 · 小阶段 1.4（Round 2）：已收敛 390 卡片到页脚间距（168px -> 24px）并修复首页续读纸签 Esc 返回焦点恢复，派发 r2 复验",
+  "phase": "自动批次 1（0.2 ~ 1.4）全部完成，已到达 Gate 1 审核门：本机 Chrome 151 实测 20/20 PASS（0 报错/0 警告/0 外链），待作者拍板首页版式与是否启用 1.5 Blender 重烘",
   "date": "2026-12-03",
   "additionalCostCny": 0,
   "deployed": false,
@@ -12,8 +12,8 @@
     "stage": "1.4",
     "round": 2,
     "kind": "review",
-    "owner": "codex",
-    "status": "ready_for_review",
+    "owner": "antigravity",
+    "status": "gate1_awaiting_author",
     "codexModel": "gpt-6.2-sol",
     "codexReasoningEffort": "high",
     "codexFallbackChain": ["gpt-6.2-sol", "gpt-6.1-sol", "default"],
@@ -23,6 +23,7 @@
     "reviewPathFormat": "reviews/1.4-r2-<short8>.json",
     "supportedVerdicts": ["PASS", "FIX", "BLOCKED"],
     "masterWorkflow": "交付/总控与双AI自动化协作总流程.md",
+    "gate1Brief": "交付/Gate1_审核简报.md",
     "completedSnapshotsInBatch1": [
       {
         "stage": "0.2",
@@ -57,9 +58,16 @@
         "sha256": "56f33d42e29fbb8a31dffebd2841bbaf399b098521961b9c0bc0fd2a520dae98",
         "codexReviewSha": "c37903714a634dc20178807bc8df2f2d1f729827",
         "verdict": "PASS"
+      },
+      {
+        "stage": "1.4",
+        "snapshot": "版本快照/三版_1_4_窄屏定版.zip",
+        "sha256": "ca3b27e94edb539953a591bfad3e3c5abc9e19b6a7ec36f7770390d203fa23f1",
+        "codexReviewSha": "1fee39d147bf27f673b5fdf0abf73b21c0fe7153",
+        "verdict": "FIX_ESCALATED_TO_GATE1 (20/20 browser PASS; 390 bottom whitespace -> Gate 1 layout choice, history-forward resume focus queued for Batch 2.1)"
       }
     ],
-    "nextBatch": "等待 1.4 PASS 后产出 Gate 1 审核简报并停在 Gate 1 待作者拍板"
+    "nextBatch": "Gate 1 作者拍板后进入 自动批次 2（2.1 ~ 4.3，直达 Gate 2）"
   },
   "input": {
     "frozenSha256": "6d0cc61571d27cf015a4f9077bbf6e7b21aabba33e18028a7d69c00b2e0fa480",
