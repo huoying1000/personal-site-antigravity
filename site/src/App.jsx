@@ -843,6 +843,7 @@ export default function App() {
         <DeskHome active={!reading && !spaceRoute && !bookState && !searchOpen} reducedMotion={lessMotion}
           holdScene={reading && origin.current.desk && !spaceRoute && !bookState && !searchOpen}
           storyVisible={!!selected && reading && origin.current.desk}
+          lastVisit={lastVisit} lastVisitTitle={lastVisitTitle} onContinueLastVisit={continueLastVisit}
           onEntrance={openDeskEntry} onBrowse={hideCover} onSearch={openSearch} onAsk={askEnabled ? openAsk : undefined} askLabel={askLabel} />
       </div> : <div className={`workspace ${reading ? 'workspace--reading' : ''}`} ref={workspace} inert={blocked} style={contentRoute ? { display: 'none' } : undefined}>
         <Atlas hovered={hovered} quiet={lessMotion} onOpen={openStory} onHover={setHovered} onRandom={randomStory} lastVisit={lastVisit} lastVisitTitle={lastVisitTitle} onContinueLastVisit={continueLastVisit} onClearLastVisit={clearLastVisit} />

@@ -56,7 +56,7 @@ function DeskPoster({clock,fit,primary}){
     fetchPriority={primary?'high':'low'} decoding="async" onError={()=>setFallback(step=>step+1)} alt="" />;
 }
 
-export default function DeskHome({onEntrance,onBrowse,onSearch,onAsk,askLabel,active,holdScene,storyVisible,reducedMotion}){
+export default function DeskHome({onEntrance,onBrowse,onSearch,onAsk,askLabel,lastVisit,lastVisitTitle,onContinueLastVisit,active,holdScene,storyVisible,reducedMotion}){
   const {minute}=useSyncExternalStore(lightingStore.subscribe,lightingStore.getSnapshot);
   const fit=useSyncExternalStore(subscribeLayout,compactLayout)?'narrow':'wide';
   const density=useSyncExternalStore(subscribeDensity,readDensity);
@@ -238,8 +238,21 @@ export default function DeskHome({onEntrance,onBrowse,onSearch,onAsk,askLabel,ac
                 <span className="desk-entry-arrow" aria-hidden="true">↗</span>
               </span>
             </button>)}
-        </nav>
+          </nav>
       </div>
+      {lastVisit&&lastVisitTitle&&onContinueLastVisit&&
+        <div className="desk-resume">
+          <button type="button" className="desk-resume-btn" onClick={()=>{cancelPending('resume');onContinueLastVisit();}}>
+            <span className="desk-resume-label">上次翻到</span>
+            <strong className="desk-resume-title">《{lastVisitTitle}》</strong>
+            <span className="desk-resume-go" aria-hidden="true">继续 ↗</span>
+          </button>
+        </div>}
+      <footer className="desk-colophon" aria-label="纯文字与许可说明">
+        <a href={base+'stories.html'}>文字版</a>
+        <span className="desk-colophon-sep" aria-hidden="true">·</span>
+        <a href={base+'audio-credits.html'}>声音来源</a>
+      </footer>
     </div>
   </main>;
 }
