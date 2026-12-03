@@ -1,0 +1,104 @@
+{
+  "verdict": "BLOCKED",
+  "summary": "2.1-r2 的生产构建和 20 项 Chrome 冒烟全部通过。三项专项边界中，长帧交棒和退场中前进重开后按 Esc 均有通过依据。交棒后隐藏标签页的场景逻辑也通过了离线重放，但缺少浏览器中正文与卡片在同一次切页操作中保持同步的记录。阻断原因是验收证据不足，当前没有可复现的产品缺陷。",
+  "blockingIssues": [
+    {
+      "path": "site/src/desk/home-scene.js:167",
+      "reproduction": "从首页开卡，在已出现 foldHandoff 且 foldFrame.phase 仍为 opening 时隐藏标签页。恢复可见后记录正文可见性和首个 foldFrame，再按 Esc 关闭正文并采样回落帧。",
+      "observed": "宿主机 R11 只记录了隐藏时氛围层关闭。交付包的 handoff_audit.json 没有这段切页操作。离线重放测得卡片恢复为 reading、43°，关闭后经 21.5° 回到 0°，正文 DOM 的同期状态仍未验证。",
+      "expected": "同一次浏览器运行记录交棒后隐藏的时机、恢复时正文仍可见且卡片为 reading、43°，以及关闭正文后卡片经 returning 的中间角度回到 idle、0°。"
+    }
+  ],
+  "nonBlockingNotes": [
+    "专项记录中的 case1_esc_focus 为空字符串，不能据此确定焦点落点。退场中前进重开的专项结果取自独立字段 case2_midexit_forward_esc_focus。",
+    "本轮提交未改动公开内容或资产清单。裁决仅通过本条 JSON 返回。"
+  ],
+  "untested": [
+    "交棒后隐藏并恢复标签页时，正文 DOM 与卡片状态同步的浏览器端到端复跑。",
+    "本轮 20 项冒烟未包含 F4-first-visit-audio，首访静音没有本轮浏览器实测结果。"
+  ],
+  "checks": [
+    {
+      "name": "候选版本与生产构建",
+      "status": "PASS",
+      "evidence": "候选 HEAD 与 evidence/host-review.json 的 candidateSha 均为 62675d8b64a551d7ec109ae6d5798d27ef621216。构建依据为本轮提供的宿主机独立检查结果，npm ci 和 npm run build 均已完成。"
+    },
+    {
+      "name": "宿主机 Chrome 冒烟",
+      "status": "PASS",
+      "evidence": "evidence/site-audit/audit_report.json 逐项记录 6 项昼夜画面、R1 至 R11 和 3 项布局检查，共 20 项 PASS。Chrome 151.0.7922.109，桌面鼠标和模拟移动触屏。已观测路径的外部请求、控制台错误和未捕获页面异常均为 0。"
+    },
+    {
+      "name": "长帧跨过交棒点",
+      "status": "PASS",
+      "evidence": "使用候选 mountHomeScene 与 site/public/v14/layers.json 离线重放，将相邻帧从开场后 1662.5 ms 推至 2850 ms，即从 70% 跨至 120%。仅交棒一次，t 被夹至 0.76，角度为 40.1°。再过 16 ms 测得 40.65°，最终为 reading、43°。交付/四版_2_1_开卡节拍/handoff_audit.json 同样记录了 40.1° 交棒、43° 终帧和正文可见。"
+    },
+    {
+      "name": "交棒前后隐藏的场景逻辑",
+      "status": "PASS",
+      "evidence": "离线调用候选源码注册的 visibilitychange 处理器。交棒前隐藏并恢复得到 idle、0°，交棒回调次数为 0。交棒后隐藏并恢复得到 reading、43°，调用 syncReading(false) 后测得 returning、21.5°，最终为 idle、0°。此检查使用模拟时钟、可见性和渲染器。"
+    },
+    {
+      "name": "交棒后切页的浏览器端到端复验",
+      "status": "BLOCKED",
+      "evidence": "evidence/site-audit/audit_report.json 的 R11 仅断言 hiddenAtmosphere 为 off。现有专项记录也缺少切页前后的正文和卡片联合采样，本轮授权范围禁止在沙箱重新启动预览。"
+    },
+    {
+      "name": "退场未完成时前进重开，再按 Esc",
+      "status": "PASS",
+      "evidence": "交付/四版_2_1_开卡节拍/handoff_audit.json 的 case2_midexit_forward_esc_focus 为 desk-resume-btn。源码 site/src/App.jsx:473 显示，浏览器前进恢复故事时，popstate 处理器先清除 closingStory.current，再恢复正文。本项采用已有专项实测记录。"
+    }
+  ],
+  "candidateSha": "62675d8b64a551d7ec109ae6d5798d27ef621216",
+  "stage": "2.1",
+  "round": 2,
+  "execution": {
+    "requestedModel": "gpt-6.2-astra",
+    "actualModel": "gpt-6.2-astra",
+    "requestedEffort": "high",
+    "actualEffort": "high",
+    "sessionId": "01a23bf5-9fce-7882-ad97-91f0459f1893",
+    "durationSec": 132.27,
+    "usage": {
+      "inputTokens": 359906,
+      "cachedInputTokens": 304384,
+      "outputTokens": 3936
+    },
+    "attempts": [
+      {
+        "model": "gpt-6.2-astra",
+        "effort": "high",
+        "actualModel": "gpt-6.2-astra",
+        "actualEffort": "high",
+        "status": "ok",
+        "exitCode": 0,
+        "durationSec": 132.27,
+        "usage": {
+          "inputTokens": 359906,
+          "cachedInputTokens": 304384,
+          "outputTokens": 3936
+        }
+      }
+    ]
+  },
+  "independentBuild": {
+    "name": "isolated production build",
+    "status": "PASS",
+    "evidence": "npm ci / npm run build completed"
+  },
+  "independentBrowserSmoke": {
+    "method": "host-playwright",
+    "status": "PASS",
+    "auditVerdict": "PASS",
+    "browser": "151.0.7922.109",
+    "counts": {
+      "PASS": 20,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "UNTESTED": 0
+    },
+    "evidence": "evidence/site-audit/audit_report.json",
+    "failed": [],
+    "candidateSha": "62675d8b64a551d7ec109ae6d5798d27ef621216"
+  }
+}
