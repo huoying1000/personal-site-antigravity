@@ -242,7 +242,7 @@ export default function DeskHome({onEntrance,onBrowse,onSearch,onAsk,askLabel,la
       </div>
       {lastVisit&&lastVisitTitle&&onContinueLastVisit&&
         <div className="desk-resume">
-          <button type="button" className="desk-resume-btn" onClick={()=>{cancelPending('resume');onContinueLastVisit();}}>
+          <button type="button" className="desk-resume-btn" onClick={event=>{cancelPending('resume');onContinueLastVisit(event,true);}}>
             <span className="desk-resume-label">上次翻到</span>
             <strong className="desk-resume-title">《{lastVisitTitle}》</strong>
             <span className="desk-resume-go" aria-hidden="true">继续 ↗</span>

@@ -1007,13 +1007,13 @@
   }
 
   .redesign-desk .desk-body {
-    padding-block: 16px 14px;
-    justify-content: space-between;
-    gap: 16px;
+    padding-block: 14px 20px;
+    justify-content: flex-start;
+    gap: 14px;
   }
 
   .redesign-desk .a2-edition {
-    margin-block: auto;
+    margin-block: 0;
   }
 
   .redesign-desk[data-style=unified] [data-desk-entry=story],
@@ -1025,7 +1025,7 @@
   }
 
   .redesign-desk .desk-colophon {
-    margin-top: 8px;
+    margin-top: 10px;
     justify-content: center;
   }
 }

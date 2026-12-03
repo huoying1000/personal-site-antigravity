@@ -534,7 +534,7 @@ export default function App() {
     if (spaceRoute || contentRoute || searchOpen || bookState) return;
     restoreStoryFocus.current = false;
     const frame = requestAnimationFrame(() => {
-      const selector = origin.current.desk ? '[data-desk-entry=story]' : `[data-story-id="${originId}"]`;
+      const selector = origin.current.resume ? '.desk-resume-btn' : origin.current.desk ? '[data-desk-entry=story]' : `[data-story-id="${originId}"]`;
       const target = origin.current.element?.isConnected ? origin.current.element : workspace.current?.querySelector(selector);
       target?.focus({ preventScroll: true });
       window.scrollTo(0, origin.current.scroll);
@@ -658,16 +658,25 @@ export default function App() {
     history.pushState(null, '', '#fragments');
     window.scrollTo(0, 0);
   };
-  const continueLastVisit = () => {
+  const continueLastVisit = (event, fromDesk = false) => {
     const visit = lastVisit;
     if (!visit || reading || !BY_ID.has(visit.storyId)) return;
+    if (fromDesk && cover) {
+      if (spaceRoute) setSpaceRoute(null);
+      if (contentRoute) { setContentRoute(false); setContentPiece(null); }
+      setHovered(null);
+      openStory(visit.storyId, event?.currentTarget || null, false);
+      origin.current.desk = true;
+      origin.current.resume = true;
+      return;
+    }
     if (cover) routeTransition(() => setCover(false), false);
     if (spaceRoute) setSpaceRoute(null);
     if (contentRoute) { setContentRoute(false); setContentPiece(null); }
     setMode('scattered');
     setHovered(null);
     window.scrollTo(0, 0);
-    openStory(visit.storyId, null, false);
+    openStory(visit.storyId, event?.currentTarget || null, false);
   };
   const openSpaces = (id, options) => {
     if (cover) coverScroll.current = window.scrollY;
