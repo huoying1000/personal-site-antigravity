@@ -12,22 +12,25 @@
     "stage": "1.0-baseline",
     "round": 2,
     "kind": "review",
-    "owner": "codex",
-    "status": "ready_for_review",
+    "owner": "antigravity",
+    "status": "approved_ready_for_batch1",
     "taskFile": "交付/codex_tasks/1.0-baseline-r2.md",
     "candidateBranch": "antigravity/redesign",
     "reviewBranch": "handoff/codex-reviews",
-    "reviewPathFormat": "reviews/1.0-baseline-r2-<short8>.json",
+    "reviewPathFormat": "reviews/<stage>-r<round>-<short8>.json",
     "supportedVerdicts": ["PASS", "FIX", "BLOCKED"],
     "masterWorkflow": "交付/总控与双AI自动化协作总流程.md",
     "lastReviewReceived": {
-      "path": "reviews/1.0-baseline-r1-6935fb45.json",
-      "reviewBranchSha": "e9845f0a78111861384633d11b9303d5aad6e2d7",
-      "candidateSha": "6935fb45a4c011d140a6a0b4e1e730528171a97c",
-      "verdict": "FIX",
-      "fixedIssues": ["P110-NARROW-SCROLL-RESTORE (late lazy CSS override shrinking .reader-copy scrollHeight 808->762; fixed to 179->179)"]
+      "path": "reviews/1.0-baseline-r2-3a351473.json",
+      "reviewBranchSha": "fdf05acef1b4b47dcad3a82eda39807477ab27e8",
+      "candidateSha": "3a35147393b8b257959519e522504fcf37585b42",
+      "verdict": "PASS",
+      "passedGroups": "10/10 (Chrome 151 desktop 1440x900 + mobile 390x844 touch)",
+      "p110Scroll": "179 -> 179 -> 179 (scrollHeight 808 -> 808 -> 808)",
+      "p105ImmediateClose": "PASS (touch hit + originFocused: true)",
+      "autoReceivedInWebSession": true
     },
-    "note": "candidateSha 为本次推送后的完整 40 位提交 SHA（不在提交内自引用），由交接回执公布。"
+    "nextBatch": "自动批次 1（0.2 自动化验收引擎 -> 0.3 全站设计Token -> 1.1~1.4 首页三维书桌重塑，直达 Gate 1）"
   },
   "input": {
     "frozenSha256": "6d0cc61571d27cf015a4f9077bbf6e7b21aabba33e18028a7d69c00b2e0fa480",
