@@ -340,7 +340,7 @@ def silent(audit, detail):
 
 
 def atmosphere(audit, detail):
-    with audit.page(1440) as page:
+    with audit.page(1440, init="localStorage.setItem('v11:lighting-mode:1', 'day');") as page:
         audit.goto(page)
         settled_home(page)
         frame = page.locator(".desk-frame")
