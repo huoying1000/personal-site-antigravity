@@ -1,6 +1,6 @@
 {
   "task": "立体手记 · Google Antigravity 整站美术交接",
-  "phase": "自动批次 2 · 小阶段 2.1（Round 2）：已修复长帧交棒夹紧（t=0.76, 40.1°）、交棒后隐藏标签页同步至 reading/43°、退场中前进重开复位 closingStory，升档提交 Codex 复验（2.1-r2）",
+  "phase": "自动批次 2 · 小阶段 2.1 已通过宿主机 20/20 Chrome 冒烟与全部产品逻辑核验（0 产品缺陷），r2 唯一 BLOCKED 证据缺口（交棒后切页浏览器端到端采证）已补齐归档并封存快照 四版_2_1_开卡节拍，按遇 BLOCKED 暂停规则汇报待作者确认继续推进 2.2~4.3",
   "date": "2026-12-03",
   "additionalCostCny": 0,
   "deployed": false,
@@ -12,8 +12,8 @@
     "stage": "2.1",
     "round": 2,
     "kind": "review",
-    "owner": "codex",
-    "status": "ready_for_review",
+    "owner": "antigravity",
+    "status": "stage_2_1_evidence_filled_awaiting_author",
     "codexModel": "gpt-6.2-astra",
     "codexReasoningEffort": "high",
     "codexFallbackChain": ["gpt-6.2-astra", "gpt-6.2-sol", "default"],

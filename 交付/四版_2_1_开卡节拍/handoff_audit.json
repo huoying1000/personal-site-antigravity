@@ -24,5 +24,63 @@
   },
   "case1_esc_focus": "",
   "case2_midexit_forward_esc_focus": "desk-resume-btn",
-  "errors": []
+  "errors": [],
+  "case6_post_handoff_visibility_e2e": {
+    "atHandoff": {
+      "handoff": {
+        "t": 0.76,
+        "angle": 40.1,
+        "elapsedMs": 1805,
+        "sequence": 1
+      },
+      "frame": {
+        "index": 23,
+        "now": 8300.9,
+        "angle": 40.104509873230775,
+        "push": 0,
+        "phase": "opening",
+        "sequence": 1,
+        "cancelReason": "",
+        "buffer": [
+          1240,
+          667
+        ],
+        "submitMs": 1
+      }
+    },
+    "afterResumeVisible": {
+      "readerVisible": true,
+      "frame": {
+        "index": 23,
+        "now": 8300.9,
+        "angle": 40.104509873230775,
+        "push": 0,
+        "phase": "opening",
+        "sequence": 1,
+        "cancelReason": "",
+        "buffer": [
+          1240,
+          667
+        ],
+        "submitMs": 1
+      }
+    },
+    "afterEscFinal": {
+      "readerCount": 0,
+      "frame": {
+        "index": 25,
+        "now": 18400.5,
+        "angle": 0,
+        "push": 0,
+        "phase": "idle",
+        "sequence": 1,
+        "cancelReason": "reading-closed",
+        "buffer": [
+          1240,
+          667
+        ],
+        "submitMs": 1.1999999955296516
+      }
+    }
+  }
 }
