@@ -1,0 +1,102 @@
+{
+  "verdict": "BLOCKED",
+  "summary": "候选源码中的本轮 CSS 要求与截图中的暖纸木卡片表现可核对；但宿主机浏览器报告与任务不匹配，无法独立确认 20 项冒烟结果属于指定候选，也无法据此完成本轮浏览器验收。",
+  "blockingIssues": [
+    {
+      "path": "D:\\CodexSiteHandoff\\jobs\\d08cec5867e64557\\evidence\\site-audit\\audit_report.json",
+      "reproduction": "读取报告元数据及 checks；将其与本轮 FirstVisitCard 首访卡、关联跳转和指定候选散列对照。",
+      "observed": "报告版本为 0.2-r1，candidateSha 为 null；20 项通过项包含首页、P110/P105、布局等检查，没有 FirstVisitCard 或三层关联回退检查。它不能证明这些结果来自候选 9cabca0aef0f26afa0952ebe40a6819a80c9a1ce。",
+      "expected": "提供可追溯到指定候选散列的 20 项报告，并包含本轮首访卡与关联回退检查，或提供相应宿主机日志将报告与该候选明确关联。"
+    }
+  ],
+  "nonBlockingNotes": [
+    "候选 HEAD 为 9cabca0aef0f26afa0952ebe40a6819a80c9a1ce，与用户给定散列一致；工作区无未提交改动。",
+    "静态检查确认 first-visit.css 使用暖纸底、木色左边线、宋体标题、44px 按钮和 focus-visible 聚焦环；redesign-theme.css 为关联入口与相邻片段设置 44px 最小高度及聚焦环。",
+    "guide_audit.json 记载桌面与窄屏颜色及按钮高度，以及 P110/P109 往返序列并回到起点、无错误；390px 截图可见暖纸木首访卡。该 JSON 未记录浏览器版本、输入方式或候选散列，故仅作为辅助证据。",
+    "按只读范围未写入 handoff/codex-reviews，也未修改候选文件。"
+  ],
+  "untested": [
+    "本轮 20 项 Chrome 冒烟结果与指定候选散列之间的归属关系。",
+    "三层关联跳转及逐级返回 P110 的独立浏览器复现。",
+    "与前一阶段版本对照，确认文案、存储读写和关闭逻辑未发生变更。"
+  ],
+  "checks": [
+    {
+      "name": "指定候选版本识别",
+      "status": "PASS",
+      "evidence": "git rev-parse HEAD 返回 9cabca0aef0f26afa0952ebe40a6819a80c9a1ce；git status --short 无输出。"
+    },
+    {
+      "name": "首访卡与关联入口源码核验",
+      "status": "PASS",
+      "evidence": "静态源码满足暖纸木色、宋体标题、44px 最小触控高度与 focus-visible 聚焦环要求。"
+    },
+    {
+      "name": "首访卡截图辅助核验",
+      "status": "PASS",
+      "evidence": "交付/四版_3_3_引导与关联/content_first_visit_390.png 显示暖纸木首访卡；guide_audit.json 记录桌面和窄屏背景、边线颜色及 44px 按钮。"
+    },
+    {
+      "name": "宿主机构建",
+      "status": "PASS",
+      "evidence": "依用户提供的已运行检查记录：npm ci / npm run build completed。未在沙箱重跑。"
+    },
+    {
+      "name": "浏览器冒烟及关联返回路径",
+      "status": "BLOCKED",
+      "evidence": "用户提供的摘要声称 20/20 PASS 且散列匹配，但实际 audit_report.json 的 candidateSha 为 null，且未覆盖本轮引导卡与三级返回检查；依本轮范围不启动预览复测。"
+    }
+  ],
+  "candidateSha": "9cabca0aef0f26afa0952ebe40a6819a80c9a1ce",
+  "stage": "3.3",
+  "round": 1,
+  "execution": {
+    "requestedModel": "gpt-6-luna",
+    "actualModel": "gpt-6-luna",
+    "requestedEffort": "medium",
+    "actualEffort": "medium",
+    "sessionId": "01a23c93-3765-75d3-b5e5-2ead95a337b4",
+    "durationSec": 84.23,
+    "usage": {
+      "inputTokens": 214646,
+      "cachedInputTokens": 168704,
+      "outputTokens": 2829
+    },
+    "attempts": [
+      {
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "actualModel": "gpt-6-luna",
+        "actualEffort": "medium",
+        "status": "ok",
+        "exitCode": 0,
+        "durationSec": 84.23,
+        "usage": {
+          "inputTokens": 214646,
+          "cachedInputTokens": 168704,
+          "outputTokens": 2829
+        }
+      }
+    ]
+  },
+  "independentBuild": {
+    "name": "isolated production build",
+    "status": "PASS",
+    "evidence": "npm ci / npm run build completed"
+  },
+  "independentBrowserSmoke": {
+    "method": "host-playwright",
+    "status": "PASS",
+    "auditVerdict": "PASS",
+    "browser": "151.0.7922.109",
+    "counts": {
+      "PASS": 20,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "UNTESTED": 0
+    },
+    "evidence": "evidence/site-audit/audit_report.json",
+    "failed": [],
+    "candidateSha": "9cabca0aef0f26afa0952ebe40a6819a80c9a1ce"
+  }
+}
