@@ -1,0 +1,91 @@
+{
+  "verdict": "BLOCKED",
+  "summary": "阶段 0.2 第 1 轮巡检引擎已留在基线 f83e1008b4d0c978a6269529b58dd45c63572375 的 Git 工作树。生产构建、裁图、拼接和 RGB 差值自测通过。默认模式与 --faults 均已实际启动并生成双报告，但环境在浏览器启动前阻塞，两次退出码均为 2。",
+  "blockingIssues": [
+    {
+      "path": "tools/site_audit.py",
+      "reproduction": "在隔离副本运行 python -B -X utf8 ../evidence/audit_selftest.py。该命令启动本地生产构建预览，并分别执行默认模式与 --faults。",
+      "observed": "Python 缺少 playwright，依赖安装时包索引 DNS 解析失败。独立套接字探针连接同一进程刚启动的回环服务时收到 WinError 10013。两份报告均将浏览器检查标为 UNTESTED。",
+      "expected": "Playwright 能启动 Chromium 并访问回环预览，完成所选检查。全部通过时退出码为 0。"
+    },
+    {
+      "path": "site/src/desk/DeskHome.jsx:59",
+      "reproduction": "对照 site/src/App.jsx:846 传入的 onAsk 与 DeskHome 的参数和按钮渲染代码。",
+      "observed": "静态检查确认，?ask=1 会启用上层问路回调，但首页组件未接收该回调，也未渲染问路入口。R9 的浏览器复现受环境阻塞。",
+      "expected": "访客可从 ?ask=1 首页打开问路面板、检索并关闭。"
+    }
+  ],
+  "nonBlockingNotes": [
+    "工作树仅新增 tools/site_audit.py、tools/site_audit_routes.py 和 tools/site_audit_visual.py。自测结果及三个文件的 SHA-256 已记录在 ../evidence/selftest-results.json。",
+    "Edge 探针的临时配置保留在本次证据目录。自动审批以策略限制拒绝了清理命令。"
+  ],
+  "untested": [
+    "当前构建的六组日夜浏览器原帧、poster 到 WebGL 接替的实际 paperRgbDelta、绘制缓冲及基线 URL 对照。",
+    "R1–R10 的浏览器交互、P110 滚动与焦点恢复、P105 模拟触控即点收起，以及三个视口的溢出与触点清单。",
+    "四项故障注入、首访音频播放、运行时控制台错误数、外部请求数及 Linux SwiftShader 实跑。"
+  ],
+  "checks": [
+    {
+      "name": "isolated production build",
+      "status": "PASS",
+      "evidence": "调度程序已有 npm ci 与生产构建通过记录。本轮再次运行 npm run build 成功，日志位于 ../evidence/production-build.txt。"
+    },
+    {
+      "name": "脚本语法与模式选择",
+      "status": "PASS",
+      "evidence": "三个 Python 文件通过 Python 3.10 语法解析，22 段浏览器 JavaScript 通过语法检查。默认、故障、仅视觉、仅路线模式分别选中 19、23、6、13 项检查。"
+    },
+    {
+      "name": "原像素裁图、拼接与 RGB 差值",
+      "status": "PASS",
+      "evidence": "从两张仓库历史原帧提取的 560×380 裁图与参考图逐像素一致。1120×380 拼接图左右两半均与输入一致。已知色差样本测得 paperRgbDelta 为 10.0，相同样本为 0。"
+    },
+    {
+      "name": "默认模式与故障模式双报告",
+      "status": "PASS",
+      "evidence": "../evidence/0.2-r1-default/ 和 ../evidence/0.2-r1-faults/ 均生成 audit_report.json 与 audit_summary.md。已核验退出码 2、BLOCKED 状态和未测标记。"
+    },
+    {
+      "name": "完整浏览器验收",
+      "status": "BLOCKED",
+      "evidence": "依赖安装失败记录位于 ../evidence/playwright-install.txt。回环探针、两次调用参数和实际退出码位于 ../evidence/selftest-results.json。"
+    }
+  ],
+  "candidateSha": "f83e1008b4d0c978a6269529b58dd45c63572375",
+  "stage": "0.2",
+  "round": 1,
+  "execution": {
+    "requestedModel": "gpt-6.2-astra",
+    "actualModel": "gpt-6.2-astra",
+    "requestedEffort": "high",
+    "actualEffort": "high",
+    "sessionId": "01a23ac4-17ec-7101-bc36-8e1e5cf34e48",
+    "durationSec": 821.38,
+    "usage": {
+      "inputTokens": 3216962,
+      "cachedInputTokens": 3117312,
+      "outputTokens": 23678
+    },
+    "attempts": [
+      {
+        "model": "gpt-6.2-astra",
+        "effort": "high",
+        "actualModel": "gpt-6.2-astra",
+        "actualEffort": "high",
+        "status": "ok",
+        "exitCode": 0,
+        "durationSec": 821.37,
+        "usage": {
+          "inputTokens": 3216962,
+          "cachedInputTokens": 3117312,
+          "outputTokens": 23678
+        }
+      }
+    ]
+  },
+  "independentBuild": {
+    "name": "isolated production build",
+    "status": "PASS",
+    "evidence": "npm ci / npm run build completed"
+  }
+}
