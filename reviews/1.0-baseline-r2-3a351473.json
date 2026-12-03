@@ -1,0 +1,182 @@
+{
+  "candidateSha": "3a35147393b8b257959519e522504fcf37585b42",
+  "stage": "1.0-baseline",
+  "round": 2,
+  "verdict": "PASS",
+  "summary": "Windows 独立安装与生产构建通过，Chrome 桌面和 390 窄屏合计 10/10 组通过。P110 经人物052计分事件回正文后 scrollTop 179→179→179，scrollHeight 保持 808 px，焦点回人物入口，收起后回书桌原卡。P105 经人物005事件回正文后可立即点「收起」，原散页卡与焦点恢复。",
+  "blockingIssues": [],
+  "nonBlockingNotes": [
+    "站点 753 个输入文件与第一轮逐文件对照，唯一变化是 site/src/redesign-theme.css。public/ 静态资源和站点 JSON 散列一致。",
+    "Chrome 应用控制台错误、告警、未捕获异常、外部页面请求均为 0。",
+    "生产构建仍有基线已有的约 601.71 kB 公共分包体积告警，未阻断构建。",
+    "本轮技术复验通过，首页审美选择仍由作者过目。"
+  ],
+  "untested": [
+    "手机真机、Edge/Safari/WebKit 本轮跨浏览器复验、真实读屏和设备听感。",
+    "本轮机器报告是否被当前反重力网页会话自动接回，由反重力发出匹配 SHA 的回执确认。"
+  ],
+  "checks": {
+    "checkout": {
+      "method": "GitHub authenticated zipball pinned to full SHA",
+      "archiveSha256": "c4ff332cb7255bba43372829e53b54fc1e2567eac08526e9ffb44ea338daa6a9",
+      "archiveMembers": 821
+    },
+    "build": {
+      "node": "24.22.1",
+      "npm": "11.19.1",
+      "commands": [
+        "npm ci --no-audit --no-fund",
+        "npm run build"
+      ],
+      "status": "PASS",
+      "distFiles": 701
+    },
+    "comparison": {
+      "previousCandidateSha": "6935fb45a4c011d140a6a0b4e1e730528171a97c",
+      "changedSiteFiles": [
+        "src/redesign-theme.css"
+      ],
+      "changedPublicAssets": [],
+      "changedSiteJson": []
+    },
+    "browser": {
+      "engine": "Chrome/151.0.7922.109",
+      "cacheDisabled": true,
+      "light": "22:00",
+      "passedGroups": 10,
+      "failedGroups": 0,
+      "environments": [
+        {
+          "group": "mobile",
+          "product": "Chrome/151.0.7922.109",
+          "width": 390,
+          "height": 844,
+          "dpr": 3,
+          "touch": true,
+          "exceptions": [],
+          "warnings": [],
+          "consoleErrors": [],
+          "outside": []
+        },
+        {
+          "group": "desktop",
+          "product": "Chrome/151.0.7922.109",
+          "width": 1440,
+          "height": 900,
+          "dpr": 2,
+          "touch": false,
+          "exceptions": [],
+          "warnings": [],
+          "consoleErrors": [],
+          "outside": []
+        }
+      ],
+      "groups": [
+        {
+          "group": "mobile",
+          "check": "home-three-entries",
+          "status": "PASS"
+        },
+        {
+          "group": "mobile",
+          "check": "p110-person052-return",
+          "status": "PASS"
+        },
+        {
+          "group": "mobile",
+          "check": "p105-person005-immediate-return",
+          "status": "PASS"
+        },
+        {
+          "group": "mobile",
+          "check": "spaces",
+          "status": "PASS"
+        },
+        {
+          "group": "mobile",
+          "check": "search",
+          "status": "PASS"
+        },
+        {
+          "group": "mobile",
+          "check": "reduced-motion",
+          "status": "PASS"
+        },
+        {
+          "group": "desktop",
+          "check": "home-three-entries",
+          "status": "PASS"
+        },
+        {
+          "group": "desktop",
+          "check": "spaces",
+          "status": "PASS"
+        },
+        {
+          "group": "desktop",
+          "check": "search",
+          "status": "PASS"
+        },
+        {
+          "group": "desktop",
+          "check": "reduced-motion",
+          "status": "PASS"
+        }
+      ]
+    },
+    "p110Restoration": {
+      "storyId": "P110",
+      "alias": "人物052",
+      "eventTitle": "活动计分网页与规则确认",
+      "before": {
+        "scrollTop": 179,
+        "scrollHeight": 808,
+        "clientHeight": 617,
+        "maxScroll": 191
+      },
+      "returned": {
+        "scrollTop": 179,
+        "scrollHeight": 808,
+        "clientHeight": 617,
+        "maxScroll": 191
+      },
+      "settled": {
+        "scrollTop": 179,
+        "scrollHeight": 808,
+        "clientHeight": 617,
+        "maxScroll": 191
+      },
+      "originFocused": true,
+      "immediate": null
+    },
+    "p105ImmediateClose": {
+      "storyId": "P105",
+      "alias": "人物005",
+      "eventTitle": "整理高校排名表并聊到拼积木",
+      "before": {
+        "scrollTop": 0,
+        "scrollHeight": 617,
+        "clientHeight": 617,
+        "maxScroll": 0
+      },
+      "returned": {
+        "scrollTop": 0,
+        "scrollHeight": 617,
+        "clientHeight": 617,
+        "maxScroll": 0
+      },
+      "settled": null,
+      "originFocused": true,
+      "immediate": {
+        "x": 322.1015625,
+        "y": 239.9921875,
+        "hit": true
+      }
+    },
+    "scope": {
+      "branchWrites": "handoff/codex-reviews only",
+      "deployed": false,
+      "extraCostCny": 0
+    }
+  }
+}
