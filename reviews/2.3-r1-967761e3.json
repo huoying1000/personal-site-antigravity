@@ -1,0 +1,93 @@
+{
+  "verdict": "PASS",
+  "summary": "候选 HEAD 与本轮基线一致（967761e3ecc401ebd66916b47e90935015cd4ed1）。宿主机独立构建及 Chrome 冒烟均通过；源码与动效实测归档符合 2.3-r1 要求。未在沙箱启动预览、运行浏览器或改动文件。",
+  "blockingIssues": [],
+  "nonBlockingNotes": [
+    "宿主机审计报告记录 0 控制台错误、0 外部请求；P105 390 即点收起及 P110 滚动恢复和焦点返回均通过。",
+    "系统减动效通过 useSystemReducedMotion 映射到 lessMotion 和 data-motion；routeTransition 也独立检查 prefers-reduced-motion。"
+  ],
+  "untested": [
+    "本轮未在沙箱重跑构建或浏览器；依据宿主机提供的构建结果与归档审计证据。",
+    "未独立查看 fragments_1440_sticker_peel.png 图像；贴纸揭角和 Esc 焦点返回依据 motion_audit.json 记录。",
+    "未写入 handoff/codex-reviews 分支；本次范围仅允许使用隔离仓库和证据目录，未执行分支或远程操作。"
+  ],
+  "checks": [
+    {
+      "name": "候选基线对应",
+      "status": "PASS",
+      "evidence": "git rev-parse HEAD 为 967761e3ecc401ebd66916b47e90935015cd4ed1，与任务基线一致；工作区无改动。"
+    },
+    {
+      "name": "宿主机生产构建",
+      "status": "PASS",
+      "evidence": "用户提供独立检查记录：npm ci / npm run build completed。"
+    },
+    {
+      "name": "Chrome 冒烟与路由回归",
+      "status": "PASS",
+      "evidence": "evidence/host-review.json 记录 host-playwright、Chrome 151.0.7922.109、20 PASS / 0 FAIL / 0 BLOCKED / 0 UNTESTED，candidateSha 与基线一致；site-audit/audit_report.json 中 P105 390 即点关闭及 P110 滚动 126→126、焦点返回均 PASS，且 0 控制台错误、0 外部请求。"
+    },
+    {
+      "name": "P102 贴纸和翻页实测",
+      "status": "PASS",
+      "evidence": "交付/四版_2_3_动效统一/motion_audit.json 记录揭角 15→47px、Esc 焦点返回 P102、正常翻页 curlRendered=true。源码中 .sticker 设置 pointer-events:auto。"
+    },
+    {
+      "name": "静一点及系统减动效",
+      "status": "PASS",
+      "evidence": "motion_audit.json 记录静一点后 dataMotion=reduced、hoverCurlPx=15、pageCurlCount=0；系统 prefers-reduced-motion 下 dataMotion=reduced 且 errors=[]。App.jsx 将 lessMotion 写入 data-motion 并清除 pageCurl 定时器；CSS 隐藏 page-curl 与 desk-atmosphere、归零动画过渡并关闭 view-transition；route-transition.js 在 reduced 状态下跳过 startViewTransition。"
+    }
+  ],
+  "candidateSha": "967761e3ecc401ebd66916b47e90935015cd4ed1",
+  "stage": "2.3",
+  "round": 1,
+  "execution": {
+    "requestedModel": "gpt-6-luna",
+    "actualModel": "gpt-6-luna",
+    "requestedEffort": "medium",
+    "actualEffort": "medium",
+    "sessionId": "01a23c29-9ccc-7160-b826-706865e1d5a9",
+    "durationSec": 90.77,
+    "usage": {
+      "inputTokens": 335468,
+      "cachedInputTokens": 287872,
+      "outputTokens": 2838
+    },
+    "attempts": [
+      {
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "actualModel": "gpt-6-luna",
+        "actualEffort": "medium",
+        "status": "ok",
+        "exitCode": 0,
+        "durationSec": 90.77,
+        "usage": {
+          "inputTokens": 335468,
+          "cachedInputTokens": 287872,
+          "outputTokens": 2838
+        }
+      }
+    ]
+  },
+  "independentBuild": {
+    "name": "isolated production build",
+    "status": "PASS",
+    "evidence": "npm ci / npm run build completed"
+  },
+  "independentBrowserSmoke": {
+    "method": "host-playwright",
+    "status": "PASS",
+    "auditVerdict": "PASS",
+    "browser": "151.0.7922.109",
+    "counts": {
+      "PASS": 20,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "UNTESTED": 0
+    },
+    "evidence": "evidence/site-audit/audit_report.json",
+    "failed": [],
+    "candidateSha": "967761e3ecc401ebd66916b47e90935015cd4ed1"
+  }
+}
