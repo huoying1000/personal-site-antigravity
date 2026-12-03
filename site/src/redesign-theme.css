@@ -32,7 +32,8 @@ body {
    修复 .reader-progress 穿过标题的遮挡问题，提高中文字号、行长与编辑式层级。
    ========================================================================== */
 .reader-overlay {
-  backdrop-filter: blur(5px);
+  background: rgba(28, 24, 19, 0.54);
+  backdrop-filter: none;
 }
 
 .reader-panel {

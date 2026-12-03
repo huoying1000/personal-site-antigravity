@@ -56,7 +56,7 @@ function DeskPoster({clock,fit,primary}){
     fetchPriority={primary?'high':'low'} decoding="async" onError={()=>setFallback(step=>step+1)} alt="" />;
 }
 
-export default function DeskHome({onEntrance,onBrowse,onSearch,active,holdScene,storyVisible,reducedMotion}){
+export default function DeskHome({onEntrance,onBrowse,onSearch,onAsk,askLabel,active,holdScene,storyVisible,reducedMotion}){
   const {minute}=useSyncExternalStore(lightingStore.subscribe,lightingStore.getSnapshot);
   const fit=useSyncExternalStore(subscribeLayout,compactLayout)?'narrow':'wide';
   const density=useSyncExternalStore(subscribeDensity,readDensity);
@@ -178,6 +178,7 @@ export default function DeskHome({onEntrance,onBrowse,onSearch,active,holdScene,
       </div>
       <div className="desk-top-actions">
         <button type="button" className="cover-search" onClick={event=>{cancelPending('search');onSearch(event);}}>搜索</button>
+        {onAsk && <button type="button" data-ask-launch="" onClick={event=>{cancelPending('ask');onAsk(event);}}>{askLabel||'问路'}</button>}
         <button type="button" onClick={()=>{cancelPending('browse');onBrowse();}}>散页</button>
         <details className="a2-settings" onKeyDown={dismissSettings}>
           <summary>场景设置</summary>

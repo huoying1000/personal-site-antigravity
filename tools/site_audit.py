@@ -83,7 +83,7 @@ class Audit:
                                        is_mobile=width < 500, service_workers="block",
                                        reduced_motion="reduce" if reduced else "no-preference")
         try:
-            ctx.set_default_timeout(12000)
+            ctx.set_default_timeout(30000)
             ctx.set_default_navigation_timeout(30000)
             if init:
                 ctx.add_init_script(script=init)

@@ -81,7 +81,10 @@ def story_trip(audit, detail, story, alias, date, title):
         link.evaluate("""b => b.addEventListener('touchstart', () => {
           window.auditBeforeScroll=b.closest('.reader-copy').scrollTop;
         }, {once:true,passive:true})""")
-        link.tap()
+        link.scroll_into_view_if_needed()
+        box = link.bounding_box()
+        require(box and box["width"] > 0 and box["height"] > 0, "Story association link has empty rect")
+        page.touchscreen.tap(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
         detail["beforeScroll"] = page.evaluate("window.auditBeforeScroll")
         require(detail["beforeScroll"] is not None, "No touchstart on the story association")
         if first:
@@ -229,7 +232,7 @@ def deep_links(audit, detail):
     for fragment, selector, expected in (
             ("story=P110", ".reader-panel[data-story-id=P110] #reader-title", "先把问题问清楚"),
             ("space=make", ".spaces-space-head h3", "动手"),
-            ("/people/人物052", ".person-page .person-num", "052"),
+            ("/people/人物052", ".person-page h3", "人物052"),
             ("/content", ".content-row .content-row-main", "")):
         with audit.page(390) as page:
             audit.goto(page, fragment)
