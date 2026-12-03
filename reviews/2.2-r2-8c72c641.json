@@ -1,0 +1,110 @@
+{
+  "verdict": "FIX",
+  "summary": "候选 8c72c641 的宿主机构建和 Chrome 20 项冒烟通过。390px 声音面板与 WebGL 稳定回退有专项验收记录。桌面切换夜灯后，阴影尺寸字段仍与实际生效的贴图不一致，2.2-r1 的阴影阻断仍未关闭。",
+  "blockingIssues": [
+    {
+      "path": "site/src/scene/book-scene.js:154",
+      "reproduction": "在 1440×900 下进入 #/fragments，打开「3D 手记」，等待画出首帧。将「场景光照」从「日光 15:30」切到「夜灯 22:00」，等待下一帧，再读取 .book-preview-canvas 的 dataset.bookShadowSize 和 dataset.lightShadowMap。也可在保留夜灯时将视口从 390px 调回 1440px。",
+      "observed": "离线执行候选灯光逻辑和 Three.js 阴影渲染目标分配，模拟 GL 调用。1440px 日光为 1024 / window:1024x1024，切换夜灯变为 1024 / lamp:1536x1536。夜灯下缩到 390px 两者均为 1024，回到 1440px 后再次不一致。bookShadowSize 始终读取窗光的配置，lightShadowMap 则记录实际生效的台灯贴图。",
+      "expected": "首帧及灯光或视口变化后的每个渲染帧，bookShadowSize 都应与 lightShadowMap 中实际生效的阴影贴图尺寸一致。若保留桌面夜灯的 1536×1536 贴图，此时应报告 1536 / lamp:1536x1536。"
+    }
+  ],
+  "nonBlockingNotes": [
+    "本轮提交未变更公开内容、化名、媒体资产或许可文件。",
+    "本报告保存于 evidence/reviews/2.2-r2-8c72c641.json。隔离仓库的 .git 为只读，且本轮禁止推送，分支交付受阻。"
+  ],
+  "untested": [
+    "首访静音的浏览器实测。源码显示首次授权来自声音控件操作，本次宿主报告未运行 F4-first-visit-audio。",
+    "本轮宿主 Chrome 中 3D 手记切换光照及跨视口后的阴影字段读数。缺陷由候选源码和离线 Three.js 检查复现。",
+    "390px 真机触点及设备听感。390px 数据来自浏览器视口下的布局测量。"
+  ],
+  "checks": [
+    {
+      "name": "隔离生产构建",
+      "status": "PASS",
+      "evidence": "用户提供的同一候选宿主机结果记录 npm ci 和 npm run build 已完成。证据目录未提供单独的 npm 原始日志。"
+    },
+    {
+      "name": "宿主 Chrome 冒烟",
+      "status": "PASS",
+      "evidence": "evidence/host-review.json 绑定候选 8c72c6412ea3debfa701b2a1f1f25a06886c1f25。evidence/site-audit/audit_report.json 记录 Chrome 151.0.7922.109，20 项 PASS，0 条意外控制台错误、未捕获页面异常和外部请求。R6 记录打开、渲染和关闭 3D 预览。"
+    },
+    {
+      "name": "3D 手记窗光首帧",
+      "status": "PASS",
+      "evidence": "交付/四版_2_2_独立3D手记/book_preview_audit.json 的 desktop_overview 记录 bookFrames=1 和 1024 / window:1024x1024。"
+    },
+    {
+      "name": "切换光照或视口后的阴影尺寸同步",
+      "status": "FAIL",
+      "evidence": "Node v24.22.1 按源码顺序调用 lightingStore.setMode、lightClock.fit/apply、book-scene.js:154 的赋值、Three.js r187 的 WebGLShadowMap.render 和 lightClock.recordFrame。GL 调用使用桩，阴影渲染目标由 Three.js 分配。1440px 夜灯复现 1024 / lamp:1536x1536。"
+    },
+    {
+      "name": "390px 展开声音面板",
+      "status": "PASS",
+      "evidence": "交付/四版_2_2_独立3D手记/book_preview_audit.json 的 mobile_390_sound_expanded 记录收起键 62×44 CSS px，全部已列按钮宽高至少 44 CSS px，under44 为空。候选 CSS 添加了对应的最小宽高。"
+    },
+    {
+      "name": "WebGL 不可用后的稳定回退",
+      "status": "PASS",
+      "evidence": "交付/四版_2_2_独立3D手记/book_preview_audit.json 的 webgl_fallback 记录 webgl-error、提示「3D 图形暂时不可用。」和 storyReadable=true。BookScenePreview.jsx 的错误状态与 DOM 阅读分流与记录一致。"
+    },
+    {
+      "name": "验收分支交付",
+      "status": "BLOCKED",
+      "evidence": "指定目标为 handoff/codex-reviews 上的 reviews/2.2-r2-8c72c641.json。报告已保存在本次证据目录。"
+    }
+  ],
+  "candidateSha": "8c72c6412ea3debfa701b2a1f1f25a06886c1f25",
+  "stage": "2.2",
+  "round": 2,
+  "execution": {
+    "requestedModel": "gpt-6.2-sol",
+    "actualModel": "gpt-6.2-sol",
+    "requestedEffort": "high",
+    "actualEffort": "high",
+    "sessionId": "01a23c0b-9c8b-7d92-9e94-5d7b226e4f1d",
+    "durationSec": 250.51,
+    "usage": {
+      "inputTokens": 823868,
+      "cachedInputTokens": 748672,
+      "outputTokens": 9252
+    },
+    "attempts": [
+      {
+        "model": "gpt-6.2-sol",
+        "effort": "high",
+        "actualModel": "gpt-6.2-sol",
+        "actualEffort": "high",
+        "status": "ok",
+        "exitCode": 0,
+        "durationSec": 250.5,
+        "usage": {
+          "inputTokens": 823868,
+          "cachedInputTokens": 748672,
+          "outputTokens": 9252
+        }
+      }
+    ]
+  },
+  "independentBuild": {
+    "name": "isolated production build",
+    "status": "PASS",
+    "evidence": "npm ci / npm run build completed"
+  },
+  "independentBrowserSmoke": {
+    "method": "host-playwright",
+    "status": "PASS",
+    "auditVerdict": "PASS",
+    "browser": "151.0.7922.109",
+    "counts": {
+      "PASS": 20,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "UNTESTED": 0
+    },
+    "evidence": "evidence/site-audit/audit_report.json",
+    "failed": [],
+    "candidateSha": "8c72c6412ea3debfa701b2a1f1f25a06886c1f25"
+  }
+}
