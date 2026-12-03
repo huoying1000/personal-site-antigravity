@@ -1,0 +1,117 @@
+{
+  "verdict": "FIX",
+  "summary": "阶段 1.4 第 2 轮，候选 2b13a96e48dc6098f4148b2510c281c4f00e9b81。宿主机构建及 20 项浏览器审计通过，390×844 日夜截图确认卡片到页脚细线均为 24 CSS px。续读经浏览器前进后会丢失焦点来源，390 首访页脚下方也仍留有约 38% 的整屏空白。",
+  "blockingIssues": [
+    {
+      "path": "site/src/App.jsx:468（历史恢复）、:501（历史写入）、:661（首页续读）及 site/src/desk/DeskHome.jsx:245",
+      "reproduction": "从首页打开 P110，按 Esc 收起。聚焦续读纸签并按 Enter，再按 Esc 回首页。使用浏览器「前进」重新打开刚才的正文，等正文出现后再按 Esc。等退场动画结束，检查 document.activeElement。",
+      "observed": "用 Node 执行候选源码中的续读、历史恢复和焦点恢复逻辑，模拟结果显示首次直接收起会聚焦纸签。续读历史项只保存了 {\"fragment\":true}，前进后恢复逻辑丢失纸签来源。再次收起时查找 [data-story-id=\"P110\"]，首页没有匹配元素。",
+      "expected": "从浏览器历史重新打开由首页续读纸签触发的正文后，按 Esc 回到首页，焦点恢复至 .desk-resume-btn。"
+    },
+    {
+      "path": "site/src/desk/desk-home.css:718、:1009",
+      "reproduction": "查看宿主机保留的 evidence/site-audit/home_390_day.png 和 home_390_night.png，条件为 390×844、DPR 3、默认版式、无续读记录。量取页脚末行文字下缘到视口底部的距离。",
+      "observed": "两张截图中，卡片到页脚细线为 24 CSS px，页脚末行文字在 y≈526 CSS px 结束，下方仍有约 318 CSS px 的连续空白，占首屏 37.7%。",
+      "expected": "按阶段 1.4 的首访构图目标，让页脚为首屏自然收尾，明显收敛下半屏的大段空白，同时保持卡片到页脚的紧凑间距。"
+    }
+  ],
+  "nonBlockingNotes": [
+    "本轮交付为会话内 JSON。候选工作树核对时干净。",
+    "宿主机的窄屏输入包含模拟触屏。36 px 高的阅读器声音按钮只出现在 layout-1440 的记录中，两个窄屏的 under44 均为空。"
+  ],
+  "untested": [
+    "首页续读纸签的 Enter → Esc 及浏览器前进后的焦点路径。任务单记载了直接返回成功，宿主机审计产物未附这段键盘操作的断言日志，本次完成了源码逻辑模拟。",
+    "390×844 三版式在有、无续读记录时的完整日夜对照，以及 390×844 和 360×740 展开「场景设置」后的控件尺寸和溢出。",
+    "首访静音的浏览器播放事件、WebGL 与图片故障注入。宿主机记录未包含 --faults 的 F2–F4。源码中音频初始状态为 idle，由声音按钮启用。",
+    "真机触屏及 Safari/WebKit。"
+  ],
+  "checks": [
+    {
+      "name": "候选版本与隔离生产构建",
+      "status": "PASS",
+      "evidence": "本地 HEAD 与 evidence/host-review.json 的 candidateSha 完整一致。宿主机执行记录确认 npm ci / npm run build 完成。"
+    },
+    {
+      "name": "宿主机浏览器审计",
+      "status": "PASS",
+      "evidence": "evidence/site-audit/audit_report.json 记录 Chromium 151.0.7922.109，20/20 通过，耗时 99.254 秒。控制台错误、警告、未捕获异常、外部请求和失败请求均为 0。"
+    },
+    {
+      "name": "两档窄屏触点与核心路线",
+      "status": "PASS",
+      "evidence": "layout-390 和 layout-360 的 home.under44 与 reader.under44 四个数组均为空，均无横向溢出。R1 通过 390 三入口模拟触屏检查。R2 的 P110 滚动为 126→126，R3 的 P105 回正文后首帧模拟触点命中，二者均回到原入口焦点。"
+    },
+    {
+      "name": "390 日夜卡片至页脚间距",
+      "status": "PASS",
+      "evidence": "对宿主机两张 WebGL 截图逐像素核对。卡片下缘与页脚线分别为图像第 1389 和 1461 行，按 DPR 3 换算为 24 CSS px。"
+    },
+    {
+      "name": "390 首访整屏构图",
+      "status": "FAIL",
+      "evidence": "同两张截图的页脚文字下缘至视口底部均为约 318 CSS px，仍占首屏 37.7%。"
+    },
+    {
+      "name": "首页续读的历史与焦点恢复",
+      "status": "FAIL",
+      "evidence": "Node 源码模拟确认直接收起可选中 .desk-resume-btn。模拟前进后再收起时，历史中缺少续读来源，恢复选择器在首页无匹配元素。"
+    },
+    {
+      "name": "公开内容与素材范围",
+      "status": "PASS",
+      "evidence": "阶段两轮的 site/ 差异只涉及 App.jsx、DeskHome.jsx 和 desk-home.css。未新增公开数据或静态素材，两个页脚入口均指向仓库已有静态页。"
+    }
+  ],
+  "candidateSha": "2b13a96e48dc6098f4148b2510c281c4f00e9b81",
+  "stage": "1.4",
+  "round": 2,
+  "execution": {
+    "requestedModel": "gpt-6.2-sol",
+    "actualModel": "gpt-6.2-sol",
+    "requestedEffort": "high",
+    "actualEffort": "high",
+    "sessionId": "01a23b48-f205-73c1-9bf5-40ac1c8d24f8",
+    "durationSec": 204.33,
+    "usage": {
+      "inputTokens": 788065,
+      "cachedInputTokens": 693760,
+      "outputTokens": 7628
+    },
+    "attempts": [
+      {
+        "model": "gpt-6.2-sol",
+        "effort": "high",
+        "actualModel": "gpt-6.2-sol",
+        "actualEffort": "high",
+        "status": "ok",
+        "exitCode": 0,
+        "durationSec": 204.33,
+        "usage": {
+          "inputTokens": 788065,
+          "cachedInputTokens": 693760,
+          "outputTokens": 7628
+        }
+      }
+    ]
+  },
+  "independentBuild": {
+    "name": "isolated production build",
+    "status": "PASS",
+    "evidence": "npm ci / npm run build completed"
+  },
+  "independentBrowserSmoke": {
+    "method": "host-playwright",
+    "status": "PASS",
+    "auditVerdict": "PASS",
+    "browser": "151.0.7922.109",
+    "counts": {
+      "PASS": 20,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "UNTESTED": 0
+    },
+    "evidence": "evidence/site-audit/audit_report.json",
+    "failed": [],
+    "candidateSha": "2b13a96e48dc6098f4148b2510c281c4f00e9b81"
+  }
+}
