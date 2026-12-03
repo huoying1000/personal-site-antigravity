@@ -1,6 +1,6 @@
 {
   "task": "立体手记 · Google Antigravity 整站美术交接",
-  "phase": "自动批次 2 · 小阶段 4.3（Round 1）：已完成目录模式（.story-index）编辑式书目升级与 1440/1024/390 顶底栏 >=44px 触点精修，提交 Codex 终验（4.3-r1，连同 4.2-r2 一并复核）",
+  "phase": "Gate 2 待作者审定：自动批次 2（2.1 ~ 4.3 共 9 个小阶段）已全部完成并封存快照 四版_4_3_阶段二三封口.zip，产出《Gate2 审核简报》与实机画面总览，等待审定后推进自动批次 3（5.1 ~ 6.3）",
   "date": "2026-12-03",
   "additionalCostCny": 0,
   "deployed": false,
@@ -11,9 +11,9 @@
     "protocol": "plan-a-revised-v2",
     "stage": "4.3",
     "round": 1,
-    "kind": "review",
-    "owner": "codex",
-    "status": "ready_for_review",
+    "kind": "gate",
+    "owner": "antigravity",
+    "status": "gate2_awaiting_author",
     "codexModel": "gpt-6.2-sol",
     "codexReasoningEffort": "medium",
     "codexFallbackChain": ["gpt-6.2-sol", "gpt-6.1-sol", "default"],
@@ -24,6 +24,7 @@
     "supportedVerdicts": ["PASS", "FIX", "BLOCKED"],
     "masterWorkflow": "交付/总控与双AI自动化协作总流程.md",
     "gate1Brief": "交付/Gate1_审核简报.md",
+    "gate2Brief": "交付/Gate2_审核简报.md",
     "completedSnapshotsInBatch1": [
       {
         "stage": "0.2",
