@@ -339,7 +339,50 @@ def silent(audit, detail):
         require(detail["initialStorage"] == 0 and not detail["events"], f"Unexpected first-visit audio: {detail}")
 
 
+def atmosphere(audit, detail):
+    with audit.page(1440) as page:
+        audit.goto(page)
+        settled_home(page)
+        frame = page.locator(".desk-frame")
+        detail["normalAtmosphere"] = frame.get_attribute("data-atmosphere")
+        fc1 = int(frame.get_attribute("data-frame-count") or "0")
+        page.wait_for_timeout(1200)
+        fc2 = int(frame.get_attribute("data-frame-count") or "0")
+        detail["idleFrameCount"] = [fc1, fc2]
+        require(detail["normalAtmosphere"] == "on" and fc1 > 0 and fc1 == fc2,
+                f"Expected atmosphere=on with 0 idle WebGL redraws, got {detail}")
+        # Reading overlay gate
+        page.locator(entry("story")).click()
+        shown(page, "#reader-body")
+        detail["readingAtmosphere"] = frame.get_attribute("data-atmosphere")
+        require(detail["readingAtmosphere"] == "off", f"Atmosphere stayed on during reading: {detail}")
+        page.locator(".close-reader").click()
+        page.locator(".reader-overlay").wait_for(state="detached")
+        # Low quality gate
+        page.locator(".a2-settings summary").click()
+        page.locator('select[aria-label="场景画质"]').select_option("low")
+        detail["lowQualityAtmosphere"] = frame.get_attribute("data-atmosphere")
+        require(detail["lowQualityAtmosphere"] == "off", f"Atmosphere stayed on at low quality: {detail}")
+        page.locator('select[aria-label="场景画质"]').select_option("default")
+        # Hidden tab gate
+        detail["hiddenAtmosphere"] = page.evaluate("""() => {
+          Object.defineProperty(document, 'hidden', { configurable: true, get: () => true });
+          document.dispatchEvent(new Event('visibilitychange'));
+          return new Promise(r => setTimeout(() => {
+            r(document.querySelector('.desk-frame')?.getAttribute('data-atmosphere'));
+          }, 60));
+        }""")
+        require(detail["hiddenAtmosphere"] == "off", f"Atmosphere stayed on when hidden: {detail}")
+    with audit.page(1440, reduced=True) as page:
+        audit.goto(page)
+        shown(page, ".desk-frame")
+        detail["reducedAtmosphere"] = page.locator(".desk-frame").get_attribute("data-atmosphere")
+        detail["reducedDisplay"] = page.locator(".desk-atmosphere").evaluate("e => getComputedStyle(e).display")
+        require(detail["reducedAtmosphere"] == "off" and detail["reducedDisplay"] == "none",
+                f"Atmosphere not disabled under reduced-motion: {detail}")
+
+
 ROUTES = dict(R1=entries, R2=p110, R3=p105, R4=rooms, R5=fragments, R6=book,
-              R7=content, R8=search, R9=ask, R10=deep_links)
+              R7=content, R8=search, R9=ask, R10=deep_links, R11=atmosphere)
 FAULTS = {"F1-reduced-motion": reduced, "F2-no-webgl": no_webgl,
           "F3-image-404": broken_image, "F4-first-visit-audio": silent}
