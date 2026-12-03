@@ -10,16 +10,23 @@
   "handoff": {
     "protocol": "plan-a-revised-v2",
     "stage": "1.0-baseline",
-    "round": 1,
+    "round": 2,
     "kind": "review",
     "owner": "codex",
     "status": "ready_for_review",
-    "taskFile": "交付/codex_tasks/1.0-baseline-r1.md",
+    "taskFile": "交付/codex_tasks/1.0-baseline-r2.md",
     "candidateBranch": "antigravity/redesign",
     "reviewBranch": "handoff/codex-reviews",
-    "reviewPathFormat": "reviews/1.0-baseline-r1-<short8>.json",
+    "reviewPathFormat": "reviews/1.0-baseline-r2-<short8>.json",
     "supportedVerdicts": ["PASS", "FIX", "BLOCKED"],
     "masterWorkflow": "交付/总控与双AI自动化协作总流程.md",
+    "lastReviewReceived": {
+      "path": "reviews/1.0-baseline-r1-6935fb45.json",
+      "reviewBranchSha": "e9845f0a78111861384633d11b9303d5aad6e2d7",
+      "candidateSha": "6935fb45a4c011d140a6a0b4e1e730528171a97c",
+      "verdict": "FIX",
+      "fixedIssues": ["P110-NARROW-SCROLL-RESTORE (late lazy CSS override shrinking .reader-copy scrollHeight 808->762; fixed to 179->179)"]
+    },
     "note": "candidateSha 为本次推送后的完整 40 位提交 SHA（不在提交内自引用），由交接回执公布。"
   },
   "input": {
