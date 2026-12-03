@@ -278,10 +278,13 @@ function Reader({ story, originId, originLayoutId, quiet, trail, onPrevious, onR
     return <article className="book-story" aria-labelledby="reader-title" data-story-id={story.id}>{storyCopy}</article>;
   }
   return <motion.div className="reader-overlay" inert={!present} layoutRoot initial={{ backgroundColor: 'rgba(36,41,35,0)' }} animate={{ backgroundColor: 'rgba(36,41,35,0.33)' }} exit={{ backgroundColor: 'rgba(36,41,35,0)' }}
-    transition={{ duration: quiet ? 0 : 0.22 }} onPointerDown={event => { if (event.target === event.currentTarget) onClose(); }}>
+    transition={{ duration: quiet ? 0 : 0.2 }} onPointerDown={event => { if (event.target === event.currentTarget) onClose(); }}>
     <motion.article ref={panel} className="reader-panel" role="dialog" aria-modal="true" aria-labelledby="reader-title" aria-describedby="reader-body"
       data-story-id={story.id} onKeyDown={handleKeys} layoutId={quiet ? undefined : originLayoutId}
-      transition={quiet ? { duration: 0 } : SPRING} style={{ y: dragY }} onAnimationComplete={onExit}>
+      initial={quiet || originLayoutId ? false : { opacity: 0, scale: 0.982 }}
+      animate={{ opacity: 1, scale: 1 }}
+      exit={quiet || originLayoutId ? undefined : { opacity: 0, scale: 0.986 }}
+      transition={quiet ? { duration: 0 } : originLayoutId ? SPRING : { duration: 0.18, ease: [0.22, 1, 0.36, 1] }} style={{ y: dragY }} onAnimationComplete={onExit}>
       <motion.div className={`reader-photo reader-photo--${story.tone}`} layoutId={quiet || !originLayoutId || originLayoutId.startsWith('sticker-') ? undefined : `photo-${originId}`}>
         <AnimatePresence initial={false} mode="sync"><motion.div className="reader-photo-layer" key={story.image} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: quiet ? 0 : 0.2 }}><Photo story={story} priority /></motion.div></AnimatePresence>
         <span className="image-caption">意象配图 · 非本人经历照片</span>
@@ -498,8 +501,9 @@ export default function App() {
     setPageDir(storyPage > page ? 1 : -1);
     setPage(storyPage);
     remember({ storyId: id, page: storyPage });
-    const desk = element?.dataset.deskEntry === 'story';
-    const snapshot = { desk, hash: location.hash, scroll: window.scrollY };
+    const resume = !!element?.classList?.contains('desk-resume-btn');
+    const desk = element?.dataset.deskEntry === 'story' || resume;
+    const snapshot = { desk, resume, hash: location.hash, scroll: window.scrollY };
     origin.current = { element, ...snapshot };
     setOriginId(id); setOriginLayoutId(desk ? undefined : element?.dataset.layoutKey || `frame-${id}`); setSelectedId(id); setTrail([id]); setReading(true); setHovered(null);
     history.pushState({ fragment: true, ...(desk ? { v12DeskOrigin: snapshot } : {}) }, '', `#story=${id}`);
