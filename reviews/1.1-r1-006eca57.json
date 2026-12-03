@@ -1,0 +1,94 @@
+{
+  "verdict": "PASS",
+  "summary": "「立体手记」阶段 1.1 第 1 轮通过，候选提交为 006eca57ce85a8dfc49b57b61e3cc242a793e8e5。宿主机生产构建通过，浏览器 19 项通过。独立复核了原帧、裁图、纹理释放路径及相机与交互契约。",
+  "blockingIssues": [],
+  "nonBlockingNotes": [
+    "390 夜灯右页纸色差从仓库基线记录的 6.80 降至本次原帧复算的 4.42。1440 夜灯由 5.53 升至 6.24。该指标采样右页局部，夜灯画面的桌面阴影在静帧与 WebGL 接替时仍有明显变化。",
+    "layout-1440 记录阅读器的「开启声音」按钮高 36 CSS px。390 和 360 的阅读器均未记录小于 44×44 CSS px 的可见控件。",
+    "纸面颗粒、切口和亚麻纹理同时由材质遍历和 extraTextures 触发 dispose()。左页线索纹理通过着色器 uniform 引用，由 extraTextures 显式释放。"
+  ],
+  "untested": [
+    "重复挂载、卸载及 WebGL 上下文丢失后的 GPU 内存趋势。纹理释放结论来自静态调用链。",
+    "本次宿主机报告未运行脚本的 --faults 组。首访静音、减少动态、WebGL 不可用回退和媒体 404 回退缺少本次浏览器实测。",
+    "真机触控、Safari 和设备听感。宿主机窄屏交互使用 Chromium 模拟触点。"
+  ],
+  "checks": [
+    {
+      "name": "候选版本与生产构建",
+      "status": "PASS",
+      "evidence": "本地 HEAD 与 evidence/host-review.json 的 candidateSha 一致，工作树干净。构建依据为用户提供的宿主机 npm ci 与 npm run build 已完成记录。证据目录未附 npm 原始日志。"
+    },
+    {
+      "name": "宿主机浏览器冒烟",
+      "status": "PASS",
+      "evidence": "evidence/site-audit/audit_report.json 记录 Chromium 151.0.7922.109 的 6 组日夜视觉检查、R1–R10 和 3 组布局检查均通过。控制台错误、警告、页面异常、失败请求和外部请求均为 0。P110 滚动恢复 126→126 并回焦入口，P105 返回后首个模拟触点命中收起按钮并回焦原卡。"
+    },
+    {
+      "name": "书页视觉与原像素裁图",
+      "status": "PASS",
+      "evidence": "核对 1440 @2×、390 @3×、360 @3× 的 6 对静帧与 WebGL 原帧，并从 PNG 复算纸色差。390 夜灯裁图与原帧 [435,539,995,919] 区域 560×380 像素逐像素一致。原帧可见左页淡线与节点，书沟两侧有暗部过渡，切口有横向纸层，右页 P110 标题仍清晰。"
+    },
+    {
+      "name": "纹理生命周期与 GLB 材质",
+      "status": "PASS",
+      "evidence": "读取 site/public/v14/desk.glb 的节点和材质，确认左右纸页坐标与书沟着色使用的局部 X 一致，左页线索限定于 Left top sheet 3 的纸面克隆，P110 卡纸使用独立材质。site/src/desk/a24-hybrid-renderer.mjs 中 4 个 CanvasTexture 均登记到 extraTextures，正常卸载和初始化异常均可到达释放路径。"
+    },
+    {
+      "name": "相机、命中与新增资产边界",
+      "status": "PASS",
+      "evidence": "对照候选与父提交，确认相机位置与 FOV、staticDepthNodes、P110_Card_Hinge 转轴及 pick() 射线逻辑无差异。站点差异仅涉及两份渲染源码，新纹理由 Canvas 生成，未新增站点静态资产或公开内容。"
+    }
+  ],
+  "candidateSha": "006eca57ce85a8dfc49b57b61e3cc242a793e8e5",
+  "stage": "1.1",
+  "round": 1,
+  "execution": {
+    "requestedModel": "gpt-6.2-sol",
+    "actualModel": "gpt-6.2-sol",
+    "requestedEffort": "medium",
+    "actualEffort": "medium",
+    "sessionId": "01a23b18-f499-7e40-9354-c7093ddc84bb",
+    "durationSec": 207.21,
+    "usage": {
+      "inputTokens": 814676,
+      "cachedInputTokens": 742912,
+      "outputTokens": 5710
+    },
+    "attempts": [
+      {
+        "model": "gpt-6.2-sol",
+        "effort": "medium",
+        "actualModel": "gpt-6.2-sol",
+        "actualEffort": "medium",
+        "status": "ok",
+        "exitCode": 0,
+        "durationSec": 207.21,
+        "usage": {
+          "inputTokens": 814676,
+          "cachedInputTokens": 742912,
+          "outputTokens": 5710
+        }
+      }
+    ]
+  },
+  "independentBuild": {
+    "name": "isolated production build",
+    "status": "PASS",
+    "evidence": "npm ci / npm run build completed"
+  },
+  "independentBrowserSmoke": {
+    "method": "host-playwright",
+    "status": "PASS",
+    "auditVerdict": "PASS",
+    "browser": "151.0.7922.109",
+    "counts": {
+      "PASS": 19,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "UNTESTED": 0
+    },
+    "evidence": "evidence/site-audit/audit_report.json",
+    "failed": [],
+    "candidateSha": "006eca57ce85a8dfc49b57b61e3cc242a793e8e5"
+  }
+}
