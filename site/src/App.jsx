@@ -189,10 +189,11 @@ function Atlas({ hovered, quiet, onOpen, onHover, onRandom, lastVisit, lastVisit
           const [x, y] = POINTS[i].map(n => n * 4);
           const curve = `M 200 204 C ${90 + (i % 4) * 54} ${88 + (i % 3) * 82}, ${x * 0.75 + 50} ${y * 0.82 + 22}, ${x} ${y}`;
           const lit = hovered === story.id || (active?.related.includes(story.id));
-          return <motion.path key={story.id} d={curve} fill="none" strokeWidth={hovered === story.id ? 1.5 : 0.75}
-            animate={{ stroke: lit ? '#647e59' : '#cfd2c7', opacity: active && !lit ? 0.28 : 0.85 }} transition={{ duration: quiet ? 0 : 0.22 }} />;
+          return <motion.path key={story.id} d={curve} fill="none" strokeWidth={lit ? 1.6 : 0.85}
+            animate={{ stroke: lit ? '#3a5742' : '#827664', opacity: lit ? 0.92 : active ? 0.24 : 0.44 }} transition={{ duration: quiet ? 0 : 0.22 }} />;
         })}
-        <circle cx="200" cy="204" r="4" fill="#6d7f5f" />
+        <circle cx="200" cy="204" r="6.5" fill="#f7f3ea" stroke="#8b5a3c" strokeWidth="1" opacity="0.72" />
+        <circle cx="200" cy="204" r="3.4" fill="#8b5a3c" />
       </svg>
       {STORIES.map((story, i) => <button key={story.id} className={`atlas-node ${hovered === story.id ? 'is-active' : ''}`}
         style={{ left: `${POINTS[i][0]}%`, top: `${POINTS[i][1]}%` }}

@@ -820,3 +820,60 @@ body {
   outline: 2px solid var(--focus-ring, #3a5742);
   outline-offset: 2px;
 }
+
+/* ==========================================================================
+   Stage 4.1: Handcrafted Paper-Thread Atlas & Compact 390px Layout
+   ========================================================================== */
+.atlas-node > span:first-child {
+  background: var(--rd-wood, #8b5a3c);
+  box-shadow: 0 0 0 2px rgba(246, 241, 232, 0.92);
+  transition: transform 180ms ease, background-color 180ms ease;
+}
+
+.atlas-node.is-active > span:first-child,
+.atlas-node:hover > span:first-child,
+.atlas-node:focus-visible > span:first-child {
+  background: var(--rd-accent, #3a5742);
+  transform: scale(1.32);
+}
+
+.atlas-node-label {
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: rgba(246, 241, 232, 0.84);
+  color: var(--rd-ink-body, #4a443b);
+  white-space: nowrap;
+}
+
+.atlas-last-visit {
+  gap: 8px;
+}
+
+.atlas-last-continue,
+.atlas-last-clear,
+.random-link {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+@media (max-width: 760px) {
+  .atlas-panel {
+    height: auto;
+    min-height: 292px;
+    padding-bottom: 14px;
+  }
+
+  .atlas {
+    width: 172px;
+    right: 16px;
+    top: 70px;
+  }
+
+  .atlas-footer {
+    left: 20px;
+    bottom: 18px;
+    max-width: 168px;
+    gap: 8px;
+  }
+}
