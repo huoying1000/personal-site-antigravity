@@ -67,8 +67,10 @@
   gap: 10px;
 }
 
-.book-preview button {
+.book-preview button,
+.book-preview .sound-panel button {
   min-height: 44px;
+  min-block-size: 44px;
   min-width: 44px;
   padding: 8px 16px;
   border: 1px solid var(--rule-strong, rgba(112, 98, 78, 0.34));

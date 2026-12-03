@@ -151,6 +151,7 @@ export async function mountBookScene(canvas, { signal, reducedMotion = false, on
     try {
       applyPose();
       if (lightClock.apply()) renderer.shadowMap.needsUpdate = true;
+      canvas.dataset.bookShadowSize = String(windowLight.shadow.mapSize.x);
       renderer.render(scene, camera);
       if (context.isContextLost()) return;
       lightClock.recordFrame();
