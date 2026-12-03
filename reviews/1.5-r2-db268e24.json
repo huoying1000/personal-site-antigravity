@@ -1,0 +1,105 @@
+{
+  "verdict": "FIX",
+  "summary": "阶段 1.5-r2，候选 db268e24。宿主机生产构建和 20 项 Chrome 冒烟全部通过。样式 URL 的两条刷新路径通过源码逻辑复验。仍有一项产品阻断：22:00 从海报切到 WebGL 后，书的前页边由浅纸色变成深褐色，书下出现边界清晰的投影。390 和 1440 两种视口的宿主机截图均可复现页边突变。",
+  "blockingIssues": [
+    {
+      "path": "site/src/desk/a24-hybrid-renderer.mjs:305",
+      "reproduction": "首页默认版式、默认画质、22:00。对照 evidence/site-audit/home_390_night_poster.png 与 home_390_night.png。按原图设备像素裁取前页边 (730,855)–(810,870)，再裁取书下桌面 (730,930)–(810,951)，均不含右、下边界。宽屏可用同目录 home_1440_night_poster.png 与 home_1440_night.png 的前页边 (1700,1196)–(1760,1212) 复核。",
+      "observed": "390×844、DPR 3 下，前页边平均 RGB 从 (177.91,158.86,135.60) 降至 (66.18,41.55,18.95)，三通道绝对均值差为 115.23。书下所取桌面区域差为 17.85，ready 帧可见新出现的投影轮廓。1440×900、DPR 2 下，前页边差为 114.57。两组均为同机位且已完成接替的截图。",
+      "expected": "22:00 接替后，前页边应延续海报中的纸色，书下接触影应与海报自然衔接。复验需同时覆盖前页边和实际投影区域。现有冒烟的 paperRectPx 位于空白纸面，无法检出这两处变化。"
+    }
+  ],
+  "nonBlockingNotes": [
+    "本轮相对上一提交仅改动四个站点源文件。公开内容、化名和素材均无变更，既有素材来源登记见 交付/三版_1_5_重烘底板/render_manifest.md。"
+  ],
+  "untested": [
+    "宿主机仅保存接替前后两帧，220 ms 淡入期间是否逐帧无露底缺少录像或中间帧。",
+    "两条样式路径已离线执行候选源码。宿主机报告缺少在 Chrome 中操作选择框并实际刷新后的记录。",
+    "任务单所报书下 delta 1.13 缺少原始取样坐标，无法按同一区域复算。",
+    "首访静音已核对源码门控和宿主机记录的“开启声音”控件，实际音频输出未测。"
+  ],
+  "checks": [
+    {
+      "name": "候选版本与生产构建",
+      "status": "PASS",
+      "evidence": "仓库 HEAD 与 evidence/host-review.json 的 candidateSha 均为 db268e247a3c007f834800d494fbfe4e6c092859。宿主机独立构建记录确认 npm ci 和 npm run build 完成。"
+    },
+    {
+      "name": "宿主机 Chrome 冒烟",
+      "status": "PASS",
+      "evidence": "evidence/site-audit/audit_report.json 记录 Chrome 151.0.7922.109 的 6 项视觉、R1–R11 和 3 项布局检查全部通过。控制台错误、页面错误、失败请求和外部请求均为 0。窄屏使用模拟触点。"
+    },
+    {
+      "name": "海报垫底时序（源码）",
+      "status": "PASS",
+      "evidence": "DeskHome.jsx 在首次 onFrame 后进入 ready。desk-home.css:31 将海报隐藏延迟 260 ms，desk-home.css:438 将画布淡入设为 220 ms，海报覆盖时长多出 40 ms。"
+    },
+    {
+      "name": "六组纸面取样（宿主机原图复算）",
+      "status": "PASS",
+      "evidence": "按报告的 paperRectPx 复算 paperRgbDelta，与宿主机报告一致。按日／夜顺序，1440 为 2.42／6.53，390 为 4.60／9.54，360 为 4.61／9.71。"
+    },
+    {
+      "name": "22:00 前页边与书下接触影",
+      "status": "FAIL",
+      "evidence": "两种视口的前页边差均超过 114 个 RGB 色阶。390 夜间截图还显示书下局部投影加深，原图、设备像素坐标和复算值见阻断项。"
+    },
+    {
+      "name": "编辑式手记 URL 与刷新初始化（离线逻辑复验）",
+      "status": "PASS",
+      "evidence": "直接执行 DeskHome.jsx 的初始化与 changeStyle 代码，模拟 history.replaceState 后按所得 URL 重新初始化。从 /?layout=A&style=physical 切换后得到 /?layout=A&style=editorial；从 / 切到 physical 再切回得到 /。两条路径重新初始化均选中 editorial。"
+    }
+  ],
+  "candidateSha": "db268e247a3c007f834800d494fbfe4e6c092859",
+  "stage": "1.5",
+  "round": 2,
+  "execution": {
+    "requestedModel": "gpt-6.2-astra",
+    "actualModel": "gpt-6.2-astra",
+    "requestedEffort": "high",
+    "actualEffort": "high",
+    "sessionId": "01a23bcf-32bf-7303-8699-ea08025273d2",
+    "durationSec": 159.74,
+    "usage": {
+      "inputTokens": 341616,
+      "cachedInputTokens": 287360,
+      "outputTokens": 3762
+    },
+    "attempts": [
+      {
+        "model": "gpt-6.2-astra",
+        "effort": "high",
+        "actualModel": "gpt-6.2-astra",
+        "actualEffort": "high",
+        "status": "ok",
+        "exitCode": 0,
+        "durationSec": 159.74,
+        "usage": {
+          "inputTokens": 341616,
+          "cachedInputTokens": 287360,
+          "outputTokens": 3762
+        }
+      }
+    ]
+  },
+  "independentBuild": {
+    "name": "isolated production build",
+    "status": "PASS",
+    "evidence": "npm ci / npm run build completed"
+  },
+  "independentBrowserSmoke": {
+    "method": "host-playwright",
+    "status": "PASS",
+    "auditVerdict": "PASS",
+    "browser": "151.0.7922.109",
+    "counts": {
+      "PASS": 20,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "UNTESTED": 0
+    },
+    "evidence": "evidence/site-audit/audit_report.json",
+    "failed": [],
+    "candidateSha": "db268e247a3c007f834800d494fbfe4e6c092859"
+  }
+}
