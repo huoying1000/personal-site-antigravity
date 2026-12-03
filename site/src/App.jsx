@@ -470,6 +470,7 @@ export default function App() {
       if (id) {
         const deskOrigin = readDeskOrigin();
         if (deskOrigin) setCover(true);
+        closingStory.current = false;
         if (!readingRef.current) {
           setPage(Math.floor(STORIES.findIndex(s => s.id === id) / 4));
           setOriginId(id); setOriginLayoutId(deskOrigin ? undefined : `frame-${id}`);

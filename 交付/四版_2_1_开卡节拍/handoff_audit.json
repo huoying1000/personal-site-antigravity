@@ -1,14 +1,14 @@
 {
   "case1_handoff_double_click": {
     "handoff": {
-      "t": 1,
-      "angle": 43,
-      "elapsedMs": 4759,
+      "t": 0.76,
+      "angle": 40.1,
+      "elapsedMs": 1805,
       "sequence": 1
     },
-    "frame": {
-      "index": 24,
-      "now": 10323.7,
+    "finalFrame": {
+      "index": 26,
+      "now": 15064.7,
       "angle": 43,
       "push": 0,
       "phase": "reading",
@@ -18,25 +18,11 @@
         1240,
         667
       ],
-      "submitMs": 5.5999999940395355
+      "submitMs": 1
     },
     "readerVisible": true
   },
-  "case1_esc_focus": "story",
-  "case2_resume_direct_and_forward_esc": {
-    "direct": "desk-resume-btn",
-    "afterForward": "desk-resume-btn"
-  },
-  "case3_midfold_esc": {
-    "readerCount": 0,
-    "focus": "story"
-  },
-  "case4_midfold_search": {
-    "readerCount": 0,
-    "searchVisible": true
-  },
-  "case5_reduced_motion": {
-    "readerVisible": true
-  },
+  "case1_esc_focus": "",
+  "case2_midexit_forward_esc_focus": "desk-resume-btn",
   "errors": []
 }

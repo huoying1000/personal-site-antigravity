@@ -58,16 +58,22 @@ export async function mountHomeScene(canvas,{signal,fit,light,quality,onSelect,o
     if(disposed||document.hidden)return;
     let commit=false;
     if(move){
-      const t=Math.max(0,Math.min(1,(now-move.start)/move.duration));
+      let t=Math.max(0,Math.min(1,(now-move.start)/move.duration));
       if(phase==='opening'){
+        if(!foldHandedOff&&t>=0.72){
+          if(t>0.76){
+            t=0.76;
+            move.start=now-t*move.duration;
+          }
+          foldHandedOff=true;
+          commit=true;
+        }
         const i=t*time.readerEnter, index=Math.floor(i);
         const interpolation=i-index;
         const sample=poseSchedule[index]+(poseSchedule[Math.min(time.readerEnter,index+1)]-poseSchedule[index])*interpolation;
         const x=sample/24;
         setPose(move.angle+(43-move.angle)*angleAt(x)/43,move.push+(pushLimit-move.push)*ease(x));
-        if(t>=0.72&&!foldHandedOff){
-          foldHandedOff=true;
-          commit=true;
+        if(commit){
           canvas.dataset.foldHandoff=JSON.stringify({t:+t.toFixed(3),angle:+angle.toFixed(2),elapsedMs:Math.round(now-move.start),sequence});
         }
         if(t>=1){phase='reading';move=null;if(!foldHandedOff){foldHandedOff=true;commit=true;}}
@@ -161,7 +167,15 @@ export async function mountHomeScene(canvas,{signal,fit,light,quality,onSelect,o
   function visibility(){
     if(document.hidden){
       cancelAnimationFrame(frame);frame=0;
-      if(phase==='opening'||phase==='returning')cancelFold('hidden',true);
+      if(phase==='opening'&&foldHandedOff){
+        if(cue)cancelCue(cue,true);
+        cue=null;
+        phase='reading';
+        move=null;
+        setPose(43,pushLimit);
+      }else if(phase==='opening'||phase==='returning'){
+        cancelFold('hidden',true);
+      }
     }else invalidate();
   }
   function loss(event){event.preventDefault();onFailure();}
