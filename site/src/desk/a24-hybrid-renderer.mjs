@@ -358,6 +358,7 @@ export async function prepare(canvas, fit, signal) {
   nightTexture=texture(nightImage);
   const plateDecodeMs=plateSamples.reduce((total,row)=>total+row.decodeMs,0);
   signal.throwIfAborted();
+  const duskWeight = {value: 0};
   const windowSpec = setup.lamps.find(l => l.key==='window');
   const nightSpec = setup.lamps.find(l => l.key==='lamp');
   const coolSpec = setup.lamps.find(l => l.key==='cool');
@@ -367,9 +368,9 @@ export async function prepare(canvas, fit, signal) {
     T.MathUtils.clamp(lampProj.y * 0.5 + 0.5, 0.05, 0.95)
   )};
 
-  // Stage 1.2: Physically aligned plate grading (lamp UV projected from setup.lamps + Golden Hour bell curve)
+  // Stage 1.2: Physically aligned plate grading (lamp UV projected from setup.lamps + evening-only duskMix)
   const plateGradeGlsl = `
-    vec3 gradeDeskPlate(vec3 col, vec2 uv, float nightAmt, vec2 lampCenter) {
+    vec3 gradeDeskPlate(vec3 col, vec2 uv, float nightAmt, float duskAmt, vec2 lampCenter) {
       float luma = dot(col, vec3(0.299, 0.587, 0.114));
       float darkLift = (1.0 - smoothstep(0.02, 0.24, luma));
       vec3 dayBounce = vec3(0.11, 0.095, 0.075);
@@ -378,9 +379,7 @@ export async function prepare(canvas, fit, signal) {
       float sunBeam = smoothstep(0.05, 0.85, 1.0 - abs((uv.x * 0.72 + (1.0 - uv.y) * 0.58) - 0.36));
       float dapple = 0.5 + 0.5 * sin(uv.x * 24.0 + uv.y * 14.0) * cos(uv.x * 13.0 - uv.y * 21.0);
       vec3 dayWarmth = vec3(0.045, 0.034, 0.016) * sunBeam * (0.65 + 0.35 * dapple) * (1.0 - nightAmt);
-      float gSin = sin(clamp(nightAmt, 0.0, 1.0) * 3.14159265);
-      float goldenBell = gSin * gSin;
-      vec3 duskGlow = vec3(0.052, 0.026, 0.005) * (0.45 + 0.55 * sunBeam) * goldenBell;
+      vec3 duskGlow = vec3(0.052, 0.026, 0.005) * (0.45 + 0.55 * sunBeam) * duskAmt;
       float lampDist = length((uv - lampCenter) * vec2(1.0, 1.32));
       float lampPool = exp(-lampDist * lampDist * 2.45);
       vec3 nightWarmth = vec3(0.054, 0.032, 0.009) * lampPool * nightAmt;
@@ -392,29 +391,31 @@ export async function prepare(canvas, fit, signal) {
     program.uniforms.d1Projection = {value:projection};
     program.uniforms.d2Night={value:nightTexture};
     program.uniforms.d2Mix=weight;
+    program.uniforms.uDuskAmt=duskWeight;
     program.uniforms.uLampUv=lampUvUniform;
     program.vertexShader = 'uniform mat4 d1Projection; varying vec4 d1Clip;\n' +
       program.vertexShader.replace('#include <project_vertex>',
         '#include <project_vertex>\n d1Clip = d1Projection * modelMatrix * vec4(transformed, 1.0);');
-    program.fragmentShader = 'varying vec4 d1Clip; uniform sampler2D d2Night; uniform float d2Mix; uniform vec2 uLampUv;\n' + plateGradeGlsl + '\n' +
+    program.fragmentShader = 'varying vec4 d1Clip; uniform sampler2D d2Night; uniform float d2Mix; uniform float uDuskAmt; uniform vec2 uLampUv;\n' + plateGradeGlsl + '\n' +
       program.fragmentShader.replace('#include <map_fragment>',
-        'vec2 uv = clamp(d1Clip.xy/d1Clip.w*0.5+0.5,0.0,1.0);\n vec4 plateCol = mix(texture2D(map, uv),texture2D(d2Night, uv),d2Mix);\n plateCol.rgb = gradeDeskPlate(plateCol.rgb, uv, d2Mix, uLampUv);\n diffuseColor *= plateCol;');
+        'vec2 uv = clamp(d1Clip.xy/d1Clip.w*0.5+0.5,0.0,1.0);\n vec4 plateCol = mix(texture2D(map, uv),texture2D(d2Night, uv),d2Mix);\n plateCol.rgb = gradeDeskPlate(plateCol.rgb, uv, d2Mix, uDuskAmt, uLampUv);\n diffuseColor *= plateCol;');
   };
   // The backdrop fills sub-pixel holes at the static mesh silhouettes. The
   // depth projection above still determines how the desks and book occlude.
   const backdrop=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
     depthWrite:false,depthTest:false,toneMapped:false,uniforms:{
-      dayPlate:{value:photo.map},nightPlate:{value:nightTexture},amount:weight,uLampUv:lampUvUniform
+      dayPlate:{value:photo.map},nightPlate:{value:nightTexture},amount:weight,uDuskAmt:duskWeight,uLampUv:lampUvUniform
     },
     vertexShader:'varying vec2 screenUv; void main(){screenUv=uv; gl_Position=vec4(position.xy,0.0,1.0);}',
     fragmentShader:`varying vec2 screenUv;
       uniform sampler2D dayPlate, nightPlate;
       uniform float amount;
+      uniform float uDuskAmt;
       uniform vec2 uLampUv;
       ${plateGradeGlsl}
       void main(){
         vec4 col=mix(texture2D(dayPlate,screenUv),texture2D(nightPlate,screenUv),amount);
-        col.rgb=gradeDeskPlate(col.rgb,screenUv,amount,uLampUv);
+        col.rgb=gradeDeskPlate(col.rgb,screenUv,amount,uDuskAmt,uLampUv);
         gl_FragColor=col;
         #include <colorspace_fragment>
       }`
@@ -458,7 +459,7 @@ export async function prepare(canvas, fit, signal) {
   const dayShadowCol=new T.Color(0x3a2b1f), nightShadowCol=new T.Color(0x1e1610);
   const dayPaperEmissive=new T.Color(1.0,.98,.94), nightPaperEmissive=new T.Color(1.0,.90,.78);
   scene.background=staticColor;
-  let lastWeight=-1,lastQuality,lastAngle;
+  let lastWeight=-1,lastDusk=-1,lastQuality,lastAngle;
   let shadowStrength=0;
   let lastStats={};
   let draws=0, paperFill=0, exposure=1, currentShadowPixels=0;
@@ -477,17 +478,16 @@ export async function prepare(canvas, fit, signal) {
     lastStats={calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,submitMs:elapsed};
     return elapsed;
   }
-  function configure(amount,quality) {
-    if(lastWeight===amount&&lastQuality===quality)return;
+  function configure(amount,quality,dusk=0) {
+    if(lastWeight===amount&&lastDusk===dusk&&lastQuality===quality)return;
     weight.value=amount;
-    const gSin=Math.sin(T.MathUtils.clamp(amount,0,1)*Math.PI);
-    const goldenBell=gSin*gSin;
+    duskWeight.value=dusk;
     keyDay.intensity=3.65*(1-amount);
     keyNight.intensity=4.1*amount;
     cool.intensity=.32*amount;
-    hem.intensity=T.MathUtils.lerp(1.24,1.12,amount)+0.06*goldenBell;
-    hem.color.copy(daySky).lerp(nightSky,amount).lerp(duskSky,0.28*goldenBell);
-    hem.groundColor.copy(dayGround).lerp(nightGround,amount).lerp(duskGround,0.22*goldenBell);
+    hem.intensity=T.MathUtils.lerp(1.24,1.12,amount)+0.06*dusk;
+    hem.color.copy(daySky).lerp(nightSky,amount).lerp(duskSky,0.28*dusk);
+    hem.groundColor.copy(dayGround).lerp(nightGround,amount).lerp(duskGround,0.22*dusk);
     ({gain:exposure,fill:paperFill}=paperLight(fit,amount));
     renderer.toneMappingExposure=exposure;
     for(const material of pageMaterials){
@@ -510,6 +510,7 @@ export async function prepare(canvas, fit, signal) {
       }
     }
     lastWeight=amount;
+    lastDusk=dusk;
     lastQuality=quality;
     renderer.shadowMap.needsUpdate=true;
   }

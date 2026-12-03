@@ -1,6 +1,6 @@
 import { beginCue, cancelCue, playCue } from '../audio/site-audio.js';
 import { prepare } from './a24-hybrid-renderer.mjs';
-import { nightMix } from './a24-hybrid-clock.mjs';
+import { nightMix, duskMix } from './a24-hybrid-clock.mjs';
 
 const ease=t=>t*t*(3-2*t);
 const half=ease(14/24);
@@ -73,7 +73,7 @@ export async function mountHomeScene(canvas,{signal,fit,light,quality,onSelect,o
       }
     }
     if(dirty){
-      host.configure(nightMix(currentMinute),currentQuality);
+      host.configure(nightMix(currentMinute),currentQuality,duskMix(currentMinute));
       host.resize(phase,currentQuality);
       host.draw(angle,push);
       hint();
@@ -178,7 +178,7 @@ export async function mountHomeScene(canvas,{signal,fit,light,quality,onSelect,o
     pick:host.pick,info:host.info,
     a1Pose:degrees=>{
       if (phase!=='idle'||move) throw Error('A1 requires the idle scene');
-      host.configure(nightMix(currentMinute),currentQuality);
+      host.configure(nightMix(currentMinute),currentQuality,duskMix(currentMinute));
       host.draw(degrees,0);
       canvas.dataset.a1MeasuredPose=String(degrees);
     },
