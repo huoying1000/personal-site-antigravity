@@ -655,3 +655,75 @@ body {
 :root[data-motion="reduced"] ::view-transition-new(root) {
   animation: none !important;
 }
+
+/* ==========================================================================
+   Stage 3.1: Publication-Grade Chinese Reading Engine & Cotton-Paper Fiber
+   ========================================================================== */
+.reader-copy {
+  background-color: var(--rd-sheet, #fbf9f3);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23f)' opacity='0.028'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+.story-content {
+  padding-top: 30px;
+  padding-bottom: 10px;
+  max-width: 34em;
+}
+
+.story-thread {
+  letter-spacing: 0.14em;
+  margin-bottom: 12px;
+}
+
+.story-content h2 {
+  text-wrap: balance;
+  font-kerning: normal;
+  font-feature-settings: "kern" 1;
+  letter-spacing: 0.03em;
+  margin-bottom: 22px;
+}
+
+.reader-copy .story-content .first-story-question {
+  text-wrap: pretty;
+  line-break: strict;
+  margin-bottom: 24px;
+  padding: 2px 0 2px 14px;
+}
+
+.story-body {
+  text-wrap: pretty;
+  line-break: strict;
+  hanging-punctuation: allow-end;
+  font-kerning: normal;
+  font-feature-settings: "kern" 1;
+  overflow-wrap: break-word;
+  margin-bottom: 30px;
+}
+
+.story-context {
+  text-wrap: pretty;
+  line-break: strict;
+  padding: 13px 16px;
+  margin-bottom: 26px;
+}
+
+.reader-bottom > button {
+  min-height: 44px;
+  padding: 8px 12px 8px 0;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+@media (max-width: 760px) {
+  .story-content {
+    padding-top: 22px;
+  }
+
+  .story-body {
+    font-size: 15.5px;
+    line-height: 1.95;
+    margin-bottom: 24px;
+  }
+}
