@@ -1,0 +1,110 @@
+{
+  "verdict": "FIX",
+  "summary": "3.2-r2 候选 05e0f76e 的宿主机构建、20 项 Chrome 冒烟和故事配图回退标题层级均通过。通用配图回退与阅读页的底色仍不一致。",
+  "blockingIssues": [
+    {
+      "path": "site/src/slots.css:10；site/src/design-tokens.css:8；site/src/redesign-theme.css:734",
+      "reproduction": "宿主机复跑时，打开内容试写 C2-NOW-01，拦截 images/illustrations/content-C2-NOW-01.svg 和 images/slots/content-C2-NOW-01.svg，触发 .slot-image--fallback。用 getComputedStyle(...).backgroundColor 对照普通 .slot-image 和 P110 阅读页的 .reader-photo。本次已通过源码复现取值差异。",
+      "observed": "普通配图和通用回退引用 --paper-ground，解析为 #f1ede4。阅读页底色为 #f2ede2。由于 --paper-ground 已定义，var() 中的 #f2ede2 备用值未生效。",
+      "expected": "普通配图、通用回退和阅读页解析为同一个暖棉纸底色，通用回退保留渐变和双线框。"
+    }
+  ],
+  "nonBlockingNotes": [
+    "已查看本轮 1440×900 回退截图，P110 标题与较小的提示语清晰分层，正文可读。仓库内 media_audit.json 的回退文本对应另一篇故事，截图与源码用于本项裁决。",
+    "复验 JSON 已保存至 evidence/reviews/3.2-r2-05e0f76e.json。"
+  ],
+  "untested": [
+    "宿主机冒烟未覆盖 SlotImage 两级资源失败后的计算样式、双线框渲染和实际使用字形。",
+    "宿主机冒烟未运行可选 F4 首访静音探针。截图可见「开启声音」入口。",
+    "证据目录未提供隔离构建的原始输出和产物散列。"
+  ],
+  "checks": [
+    {
+      "name": "候选身份",
+      "status": "PASS",
+      "evidence": "隔离仓库 HEAD 与 evidence/host-review.json 的 candidateSha 均为 05e0f76e50259e88c2f9afe0ebd5befd58dd23f6，候选工作树干净。"
+    },
+    {
+      "name": "宿主机隔离生产构建",
+      "status": "PASS",
+      "evidence": "任务附带的宿主机独立检查记录显示 npm ci 和 npm run build 均完成。"
+    },
+    {
+      "name": "宿主机 Chrome 冒烟",
+      "status": "PASS",
+      "evidence": "evidence/site-audit/audit_report.json 的 20 条结果均为 PASS。Chrome 151.0.7922.109，使用桌面鼠标与移动触控模拟。报告中的 0.2-r1 是审计工具版本，宿主机摘要记录了本轮候选 SHA。"
+    },
+    {
+      "name": "故事配图回退标题层级",
+      "status": "PASS",
+      "evidence": "App.jsx:101 的直接子元素 span 和 small 分别命中 redesign-theme.css:765 的衬线 1.08rem 标题规则和 :776 的木色 12.5px 提示规则。交付/四版_3_2_配图统合/illustration_1440_fallback.png 提供视觉证据。"
+    },
+    {
+      "name": "通用配图回退底色与边框",
+      "status": "FAIL",
+      "evidence": "源码中普通配图和回退共享 #f1ede4，阅读页使用 #f2ede2。回退保留 -8px 内缩描边，内容详情保留 1px 外缘边框。"
+    },
+    {
+      "name": "外部请求与内容许可范围",
+      "status": "PASS",
+      "evidence": "宿主机在本次覆盖页面观测到 0 个外部请求。对照 3.2 前的 e73cc15，site/ 内的变化仅涉及两份 CSS，公开数据、素材、许可声明和配图清单均无差异。"
+    },
+    {
+      "name": "交接分支写入",
+      "status": "BLOCKED",
+      "evidence": "隔离仓库为 detached HEAD，未载入 handoff/codex-reviews。用户明确禁止修改远程分支，报告已在本次证据目录按指定文件名归档。"
+    }
+  ],
+  "candidateSha": "05e0f76e50259e88c2f9afe0ebd5befd58dd23f6",
+  "stage": "3.2",
+  "round": 2,
+  "execution": {
+    "requestedModel": "gpt-6.2-sol",
+    "actualModel": "gpt-6.2-sol",
+    "requestedEffort": "medium",
+    "actualEffort": "medium",
+    "sessionId": "01a23c68-3456-7c41-ae0b-7f439ef4db94",
+    "durationSec": 145.57,
+    "usage": {
+      "inputTokens": 355049,
+      "cachedInputTokens": 269696,
+      "outputTokens": 4998
+    },
+    "attempts": [
+      {
+        "model": "gpt-6.2-sol",
+        "effort": "medium",
+        "actualModel": "gpt-6.2-sol",
+        "actualEffort": "medium",
+        "status": "ok",
+        "exitCode": 0,
+        "durationSec": 145.56,
+        "usage": {
+          "inputTokens": 355049,
+          "cachedInputTokens": 269696,
+          "outputTokens": 4998
+        }
+      }
+    ]
+  },
+  "independentBuild": {
+    "name": "isolated production build",
+    "status": "PASS",
+    "evidence": "npm ci / npm run build completed"
+  },
+  "independentBrowserSmoke": {
+    "method": "host-playwright",
+    "status": "PASS",
+    "auditVerdict": "PASS",
+    "browser": "151.0.7922.109",
+    "counts": {
+      "PASS": 20,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "UNTESTED": 0
+    },
+    "evidence": "evidence/site-audit/audit_report.json",
+    "failed": [],
+    "candidateSha": "05e0f76e50259e88c2f9afe0ebd5befd58dd23f6"
+  }
+}
