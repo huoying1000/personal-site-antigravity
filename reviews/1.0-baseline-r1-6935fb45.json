@@ -1,0 +1,91 @@
+{
+  "candidateSha": "6935fb45a4c011d140a6a0b4e1e730528171a97c",
+  "stage": "1.0-baseline",
+  "round": 1,
+  "verdict": "FIX",
+  "summary": "Windows 独立安装和生产构建通过。桌面和 390 窄屏的三入口、六空间、搜索与减少动态通过；P105 经人物005事件回正文后可立即点「收起」。P110 在 390 窄屏经人物052事件返回时，焦点恢复，正文滚动位置两次从 179 px 回到 145 px。",
+  "blockingIssues": [
+    {
+      "id": "P110-NARROW-SCROLL-RESTORE",
+      "path": "site/src/App.jsx",
+      "line": 226,
+      "relatedLines": [
+        229,
+        759,
+        899
+      ],
+      "reproduction": "Windows Chrome 151.0.7922.109，390×844 CSS px、DPR 3、DevTools 模拟触点、正常动效、融合默认版、22:00。书桌点「读这页」进入 P110，等正文进场后滚到「看人物052的时间线」（点击时 .reader-copy.scrollTop = 179）。打开「活动计分网页与规则确认」，点「回到时间线」，再点「回到故事」。",
+      "expected": "回到来源正文，焦点和原阅读位置都恢复。复验比较实际点击当刻的滚动位置和返回后的位置，允许 2 px 测量差。",
+      "observed": "返回 #story=P110，焦点回到「看人物052的时间线」；history.state.v12ReaderScroll 仍为 179，但 .reader-copy.scrollTop 稳定在 145，差 34 px。首次抽查和稳定后复跑均观察到该偏差。源码记录位置与实际恢复时序仍需排查。",
+      "rerunFocus": "在同一视口记录点击前、正文重新挂载时及返回稳定后的 scrollTop 和可滚范围。修复后保留 P105 窄屏回正文即点收起及原卡焦点。"
+    }
+  ],
+  "nonBlockingNotes": [
+    "Vite 构建成功，产物 701 个文件。沿用基线已有的 Three.js 公共分包约 601.71 kB 警告，单独记录。",
+    "P105 复跑在初始正文进场稳定后，走人物005事件并返回原阅读位置，回到正文当即用真实模拟触点点击「收起」，回原散页卡和焦点。",
+    "静态 public/ 资源和站点 JSON 与原 V15 交接基线逐文件散列一致。完成的 Chrome 桌面和窄屏抽查各记录 0 个运行时异常、0 条应用控制台错误、0 条应用控制台警告和 0 个外部页面请求。"
+  ],
+  "untested": [
+    "手机真机、Safari/WebKit、真实读屏和设备听感。",
+    "本机隔离 Edge 在导航前退出；改用 Chrome 完成窄屏抽查。跨浏览器结果未在本轮取得。",
+    "网页反重力是否自动接回本 JSON 由对方回执验证。"
+  ],
+  "checks": {
+    "checkout": {
+      "archive": "GitHub authenticated zipball pinned to full SHA",
+      "archiveMembers": 820,
+      "verifiedFiles": [
+        "site/package.json",
+        "site/vite.config.js",
+        "CONTINUE_HERE.json",
+        "交付/codex_tasks/1.0-baseline-r1.md"
+      ]
+    },
+    "build": {
+      "node": "24.22.1",
+      "npm": "11.19.1",
+      "commands": [
+        "npm ci --no-audit --no-fund",
+        "npm run build"
+      ],
+      "status": "PASS",
+      "distFiles": 701
+    },
+    "browser": {
+      "engine": "Chrome/151.0.7922.109",
+      "desktop": {
+        "viewport": [
+          1440,
+          900
+        ],
+        "dpr": 2,
+        "input": "mouse and Escape",
+        "smokeGroups": 4
+      },
+      "narrow": {
+        "viewport": [
+          390,
+          844
+        ],
+        "dpr": 3,
+        "input": "emulated touch and Escape",
+        "smokeGroups": 6
+      },
+      "passedGroups": 9,
+      "failedGroups": 1,
+      "sites": [
+        "home entries",
+        "P110/P052 return",
+        "P105/P005 return and immediate close",
+        "six-space props and return",
+        "search and focus",
+        "reduced motion and old P105 deep link"
+      ]
+    },
+    "scope": {
+      "branchWrites": "handoff/codex-reviews only",
+      "deployed": false,
+      "extraCostCny": 0
+    }
+  }
+}
