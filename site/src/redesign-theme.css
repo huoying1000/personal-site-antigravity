@@ -882,35 +882,35 @@ body {
    Stage 4.2: Zero-Overlap Scatter Stage Grid & Thick Postcard Fragment Frames
    ========================================================================== */
 .scatter-stage {
-  min-height: 660px;
+  min-height: 680px;
 }
 
 .fragment-slot--0 {
   left: 5%;
   top: 2%;
-  width: 27%;
+  width: 24.5%;
 }
 
 .fragment-slot--1 {
-  left: 65%;
+  left: 69.5%;
   top: 2%;
-  width: 27%;
+  width: 24.5%;
 }
 
 .fragment-slot--2 {
   left: 6%;
-  top: 54%;
-  width: 27%;
+  top: 50%;
+  width: 24.5%;
 }
 
 .fragment-slot--3 {
-  left: 64%;
-  top: 54%;
-  width: 27%;
+  left: 68.5%;
+  top: 50%;
+  width: 24.5%;
 }
 
 .scatter-stage .sticker {
-  left: 41.5%;
+  left: calc(50% - 66px);
   top: 30%;
   width: 132px;
   height: 152px;
@@ -974,17 +974,17 @@ body {
 
 @media (max-width: 1120px) {
   .scatter-stage {
-    min-height: 610px;
+    min-height: 640px;
   }
 
-  .fragment-slot--0 { left: 4%; top: 4%; width: 31%; }
-  .fragment-slot--1 { left: 65%; top: 4%; width: 31%; }
-  .fragment-slot--2 { left: 4%; top: 53%; width: 31%; }
-  .fragment-slot--3 { left: 65%; top: 53%; width: 31%; }
+  .fragment-slot--0 { left: 4%; top: 2%; width: 27%; }
+  .fragment-slot--1 { left: 69%; top: 2%; width: 27%; }
+  .fragment-slot--2 { left: 4%; top: 50%; width: 27%; }
+  .fragment-slot--3 { left: 69%; top: 50%; width: 27%; }
 
   .scatter-stage .sticker {
-    left: 41%;
-    top: 31%;
+    left: calc(50% - 60px);
+    top: 30%;
     width: 120px;
     height: 140px;
   }
@@ -996,18 +996,18 @@ body {
 
 @media (max-width: 760px) {
   .scatter-stage {
-    height: 760px;
-    min-height: 760px;
+    height: 810px;
+    min-height: 810px;
   }
 
-  .fragment-slot--0 { left: 4%; top: 2%; width: 42%; }
-  .fragment-slot--1 { left: 54%; top: 2%; width: 42%; }
-  .fragment-slot--2 { left: 4%; top: 61.5%; width: 42%; }
-  .fragment-slot--3 { left: 54%; top: 61.5%; width: 42%; }
+  .fragment-slot--0 { left: 4%; right: auto; top: 2%; width: min(41%, 184px); }
+  .fragment-slot--1 { left: auto; right: 4%; top: 2%; width: min(41%, 184px); }
+  .fragment-slot--2 { left: 4%; right: auto; top: 56.5%; width: min(41%, 184px); }
+  .fragment-slot--3 { left: auto; right: 4%; top: 56.5%; width: min(41%, 184px); }
 
   .scatter-stage .sticker {
     left: calc(50% - 58px);
-    top: 41.5%;
+    top: 38.5%;
     width: 116px;
     height: 124px;
   }
@@ -1029,9 +1029,9 @@ body {
   }
 
   .scatter-stage .stage-aside {
-    bottom: 6px;
-    width: 92%;
-    max-width: none;
+    bottom: 8px;
+    width: auto;
+    max-width: 240px;
     font-size: 12.5px;
   }
 }
