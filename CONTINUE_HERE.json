@@ -8,15 +8,18 @@
   "mainBaseline": "432aeebc997ca79be9657d24426c98e9cf1fec5e",
   "workingStyleRef": "origin/handoff/project-working-style:PROJECT_WORKING_STYLE.md",
   "handoff": {
-    "protocol": "plan-a-revised",
+    "protocol": "plan-a-revised-v2",
     "stage": "1.0-baseline",
     "round": 1,
+    "kind": "review",
     "owner": "codex",
     "status": "ready_for_review",
+    "taskFile": "交付/codex_tasks/1.0-baseline-r1.md",
     "candidateBranch": "antigravity/redesign",
     "reviewBranch": "handoff/codex-reviews",
     "reviewPathFormat": "reviews/1.0-baseline-r1-<short8>.json",
     "supportedVerdicts": ["PASS", "FIX", "BLOCKED"],
+    "masterWorkflow": "交付/总控与双AI自动化协作总流程.md",
     "note": "candidateSha 为本次推送后的完整 40 位提交 SHA（不在提交内自引用），由交接回执公布。"
   },
   "input": {
