@@ -1,0 +1,97 @@
+{
+  "verdict": "FIX",
+  "summary": "独立核对确认图片与说明签的专项截图、遥测均有留存，浏览器烟测报告为 20/20 PASS，且 3.2 提交未改动内容数据或图片资产。发现两处回退卡样式未满足任务单，需修复后复验。",
+  "blockingIssues": [
+    {
+      "path": "site/src/App.jsx:101; site/src/redesign-theme.css:763",
+      "reproduction": "图片加载失败时，Photo 渲染 `<span>{story.label}</span>`；现有衬线标题规则只匹配 `.photo-fallback strong`。专项截图 `交付/四版_3_2_配图统合/illustration_1440_fallback.png` 可见标题呈小号木色眉标样式。",
+      "observed": "失败回退卡的故事标题未使用任务要求的衬线标题样式。",
+      "expected": "图片失败时，故事标题使用活版卡衬线标题样式，眉标保持木色小字层级。"
+    },
+    {
+      "path": "site/src/slots.css:15",
+      "reproduction": "当 SlotImage 主图与回退 SVG 均加载失败、`stage >= 2` 时，`.slot-image--fallback` 使用 `var(--paper-card, #f7f3ea)` 作为底色。",
+      "observed": "通用图片失败回退底色为纸卡色，不是本轮指定的暖棉纸 `#f2ede2`；内框轮廓已存在。",
+      "expected": "`.slot-image--fallback` 底色与配图容器统一为 `#f2ede2`，并保留双线内框。"
+    }
+  ],
+  "nonBlockingNotes": [
+    "审核 JSON 未写入 `handoff/codex-reviews`：本轮授权范围及当前可写目录不包含该分支；本 JSON 即为裁决结果。",
+    "技能用途：context-checkpoint 用于按阶段读取断点与任务；public-release 用于核对内容/素材授权边界。"
+  ],
+  "untested": [],
+  "checks": [
+    {
+      "name": "宿主机构建",
+      "status": "PASS",
+      "evidence": "用户提供的独立检查结果：npm ci / npm run build completed。未在沙箱重跑。"
+    },
+    {
+      "name": "Chrome 烟测",
+      "status": "PASS",
+      "evidence": "读取 `evidence/site-audit/audit_report.json` 与 `audit_summary.md`：Chromium 151.0.7922.109，20 项均 PASS，0 错误、0 外部请求；候选散列为 ad37ea0efe426f7518f89ec1d0e7cb825daee432。"
+    },
+    {
+      "name": "配图色调、说明签及失败回退专项证据",
+      "status": "PASS",
+      "evidence": "读取 `交付/四版_3_2_配图统合/media_audit.json` 并查看 1440/390 正常截图与 1440 回退截图；遥测记录背景色 RGB(242,237,226)、滤镜 saturate(0.88) contrast(0.98)、说明签高 28px/25px 和回退框 outline-offset -9px。"
+    },
+    {
+      "name": "候选改动范围与公开数据/资产边界",
+      "status": "PASS",
+      "evidence": "比较 3.2 功能提交 548a530 的父提交：改动为 `site/src/slots.css`、`site/src/redesign-theme.css`、本轮任务与截图/遥测归档；未改故事内容、图片清单、路径、alt 或许可声明。"
+    }
+  ],
+  "candidateSha": "ad37ea0efe426f7518f89ec1d0e7cb825daee432",
+  "stage": "3.2",
+  "round": 1,
+  "execution": {
+    "requestedModel": "gpt-6-luna",
+    "actualModel": "gpt-6-luna",
+    "requestedEffort": "medium",
+    "actualEffort": "medium",
+    "sessionId": "01a23c63-9d4a-7d20-9c1c-99ae57bb04fe",
+    "durationSec": 120.32,
+    "usage": {
+      "inputTokens": 358665,
+      "cachedInputTokens": 302336,
+      "outputTokens": 4161
+    },
+    "attempts": [
+      {
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "actualModel": "gpt-6-luna",
+        "actualEffort": "medium",
+        "status": "ok",
+        "exitCode": 0,
+        "durationSec": 120.32,
+        "usage": {
+          "inputTokens": 358665,
+          "cachedInputTokens": 302336,
+          "outputTokens": 4161
+        }
+      }
+    ]
+  },
+  "independentBuild": {
+    "name": "isolated production build",
+    "status": "PASS",
+    "evidence": "npm ci / npm run build completed"
+  },
+  "independentBrowserSmoke": {
+    "method": "host-playwright",
+    "status": "PASS",
+    "auditVerdict": "PASS",
+    "browser": "151.0.7922.109",
+    "counts": {
+      "PASS": 20,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "UNTESTED": 0
+    },
+    "evidence": "evidence/site-audit/audit_report.json",
+    "failed": [],
+    "candidateSha": "ad37ea0efe426f7518f89ec1d0e7cb825daee432"
+  }
+}
