@@ -71,13 +71,17 @@ body {
 }
 
 .close-reader {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-height-touch, 44px);
+  min-width: var(--control-height-touch, 44px);
   font-size: 13.5px;
   font-weight: 500;
   color: var(--rd-ink-soft);
-  padding: 6px 10px;
-  border-radius: 4px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm, 4px);
   gap: 8px;
-  transition: background-color 0.16s ease, color 0.16s ease;
+  transition: background-color var(--dur-fast, 140ms) var(--ease-paper, ease), color var(--dur-fast, 140ms) var(--ease-paper, ease);
 }
 
 .close-reader:hover {
