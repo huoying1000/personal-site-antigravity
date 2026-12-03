@@ -7,6 +7,18 @@
   "branch": "antigravity/redesign",
   "mainBaseline": "432aeebc997ca79be9657d24426c98e9cf1fec5e",
   "workingStyleRef": "origin/handoff/project-working-style:PROJECT_WORKING_STYLE.md",
+  "handoff": {
+    "protocol": "plan-a-revised",
+    "stage": "1.0-baseline",
+    "round": 1,
+    "owner": "codex",
+    "status": "ready_for_review",
+    "candidateBranch": "antigravity/redesign",
+    "reviewBranch": "handoff/codex-reviews",
+    "reviewPathFormat": "reviews/1.0-baseline-r1-<short8>.json",
+    "supportedVerdicts": ["PASS", "FIX", "BLOCKED"],
+    "note": "candidateSha 为本次推送后的完整 40 位提交 SHA（不在提交内自引用），由交接回执公布。"
+  },
   "input": {
     "frozenSha256": "6d0cc61571d27cf015a4f9077bbf6e7b21aabba33e18028a7d69c00b2e0fa480",
     "frozenMembersManifestSha256": "4da32b34a8428ae873e869148a31bffc500c93e136b9c67f640682539cec45f8",
