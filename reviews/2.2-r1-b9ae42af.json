@@ -1,0 +1,134 @@
+{
+  "verdict": "FIX",
+  "summary": "2.2-r1 候选 b9ae42afa3d0bcf070686290a59f5f0d2e465520 的宿主机构建与 20 项 Chrome 冒烟通过。独立复核确认两处缺陷。手记阴影尺寸记录与实际贴图不一致，390px 手记声音设置内的收起按钮低于 44px。",
+  "blockingIssues": [
+    {
+      "path": "site/src/scene/book-scene.js:281",
+      "reproduction": "在 1440×900 打开散页中的「3D 手记」，等待画布进入 rendered 状态。在日间窗口光生效时，对比画布的 data-book-shadow-size 与 data-light-shadow-map。",
+      "observed": "专项审计同一帧记录 bookShadowSize=1536、lightShadowMap=window:1024x1024。源码在首帧前写入 1536，共享灯光在首帧改用 1024 后只更新 lightShadowMap。",
+      "expected": "首帧及灯光、视口切换后，bookShadowSize 都应与当前生效的阴影贴图尺寸一致。"
+    },
+    {
+      "path": "site/src/audio/sound-control.css:32",
+      "reproduction": "在 390×844、默认字号下打开「3D 手记」，点「开启声音」，对 .book-preview .sound-panel button[aria-label='收起声音设置'] 读取 getBoundingClientRect()。",
+      "observed": "按源码层叠推导，声音面板按钮的 min-block-size:32px 覆盖手记通用按钮的 min-height:44px，「收起」按钮高度为 32 CSS px。专项 under44: [] 缺少面板展开后的按钮明细。",
+      "expected": "390px 下声音面板展开后，每个按钮的触控区域宽、高都至少为 44 CSS px。"
+    }
+  ],
+  "nonBlockingNotes": [
+    "候选 HEAD 与宿主机记录的 candidateSha 一致，工作树干净。提交差异未改动公开内容、化名、模型资产或许可证。新增棉纸纹理由本地程序生成。",
+    "disposeModel 会遍历并去重释放材质纹理。挂载后的共享棉纸纹理还会收到一次显式 dispose() 调用。本轮未采集 GPU 资源计数。",
+    "本轮使用 web-acceptance 核对归档证据，未重启预览或改动候选。报告副本已保存至 evidence/reviews/2.2-r1-b9ae42af.json。"
+  ],
+  "untested": [
+    "总览切至阅读时的逐帧黑帧检测与 64° 遥测。静态截图仅覆盖转换完成后的画面。",
+    "独立手记默认 2× 与低画质 1× 的成对实测。R6 记录 2184×1220 缓冲，专项记录 1×，但缺少该次的设备 DPR 和画质设置。",
+    "专项阅读、返回和回退全过程的 Three.js warning 日志，以及反复开关后的 GPU 资源计数。",
+    "WebGL 故障注入完成后的稳定错误提示。专项记录显示正文可读，但状态消息仍为「正在打开手记…」。",
+    "首访实际音频输出、真机触控，以及专项完整阅读链路的外部请求日志。"
+  ],
+  "checks": [
+    {
+      "name": "宿主机隔离生产构建",
+      "status": "PASS",
+      "evidence": "用户提供的宿主机记录确认 npm ci 与 npm run build 完成。证据目录未见完整构建日志，本轮未重跑。"
+    },
+    {
+      "name": "tools/site_audit.py Chrome 20 项",
+      "status": "PASS",
+      "evidence": "evidence/host-review.json 将 Chrome 151.0.7922.109 的结果绑定候选 SHA。evidence/site-audit/audit_report.json 中 20 项全部 PASS，控制台错误、未捕获异常、warning 和外部请求均为 0。R6 覆盖手记总览打开、就绪和关闭。移动输入为浏览器模拟。"
+    },
+    {
+      "name": "棉纸材质与资源释放源码",
+      "status": "PASS",
+      "evidence": "核对 book-scene.js 与候选 GLB 的节点、材质及 UV。纸页和卡纸绑定 256×256 bumpMap，强度 0.00055，粗糙度至少 0.90。插画使用独立材质并明确排除。销毁路径显式释放纹理和窗口阴影。"
+    },
+    {
+      "name": "同步补绘、PCF 阴影与 DPR 源码",
+      "status": "PASS",
+      "evidence": "book-scene.js:110-126 更新画布和投影后，对已出帧且未销毁的场景同步调用 render。渲染器使用 PCFShadowMap，scene-lighting.js:72-83 将设备 DPR 的默认上限设为 2，低画质上限设为 1。"
+    },
+    {
+      "name": "阴影尺寸运行记录",
+      "status": "FAIL",
+      "evidence": "交付/四版_2_2_独立3D手记/book_preview_audit.json 同一帧记录 1536 与实际窗口贴图 1024×1024。"
+    },
+    {
+      "name": "暖纸木布局及四张静态截图",
+      "status": "PASS",
+      "evidence": "book-preview.css 复用设计 Token。四张归档截图显示 1440 桌面左侧 3D、右侧正文，以及 390 总览和单栏正文。静止画面未见黑屏或横向溢出，390 正文保留纵向滚动。"
+    },
+    {
+      "name": "390 手记全按钮 44px",
+      "status": "FAIL",
+      "evidence": "声音设置的收起按钮按源码层叠为 32px。宿主机 layout-390 测量的是首页及普通 .reader-panel。专项 under44: [] 未提供声音面板展开后的测量。"
+    },
+    {
+      "name": "专项阅读、返回焦点及 WebGL 回退",
+      "status": "UNTESTED",
+      "evidence": "仓库专项报告记录 P110 → P109 → P110、收起时焦点回到 book-preview-trigger、desktop_errors: [] 和 storyReadable: true。宿主机 R6 未走专项阅读路径，专项回退记录缺少故障注入和稳定错误状态。"
+    },
+    {
+      "name": "首访静音",
+      "status": "UNTESTED",
+      "evidence": "源码初始 access=idle、wanted=false，声音通过访客操作启用。20 项报告未运行 silent 故障组，也无实际音频输出记录。"
+    },
+    {
+      "name": "复验 JSON 分支交付",
+      "status": "BLOCKED",
+      "evidence": "隔离候选处于 detached HEAD，本地无 handoff/codex-reviews 分支，且 Git 元数据只读。已在证据目录保存并校验 evidence/reviews/2.2-r1-b9ae42af.json。"
+    }
+  ],
+  "candidateSha": "b9ae42afa3d0bcf070686290a59f5f0d2e465520",
+  "stage": "2.2",
+  "round": 1,
+  "execution": {
+    "requestedModel": "gpt-6.2-sol",
+    "actualModel": "gpt-6.2-sol",
+    "requestedEffort": "medium",
+    "actualEffort": "medium",
+    "sessionId": "01a23c05-09cc-7000-ba16-59ed99c32a4b",
+    "durationSec": 190.77,
+    "usage": {
+      "inputTokens": 480005,
+      "cachedInputTokens": 415104,
+      "outputTokens": 5967
+    },
+    "attempts": [
+      {
+        "model": "gpt-6.2-sol",
+        "effort": "medium",
+        "actualModel": "gpt-6.2-sol",
+        "actualEffort": "medium",
+        "status": "ok",
+        "exitCode": 0,
+        "durationSec": 190.76,
+        "usage": {
+          "inputTokens": 480005,
+          "cachedInputTokens": 415104,
+          "outputTokens": 5967
+        }
+      }
+    ]
+  },
+  "independentBuild": {
+    "name": "isolated production build",
+    "status": "PASS",
+    "evidence": "npm ci / npm run build completed"
+  },
+  "independentBrowserSmoke": {
+    "method": "host-playwright",
+    "status": "PASS",
+    "auditVerdict": "PASS",
+    "browser": "151.0.7922.109",
+    "counts": {
+      "PASS": 20,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "UNTESTED": 0
+    },
+    "evidence": "evidence/site-audit/audit_report.json",
+    "failed": [],
+    "candidateSha": "b9ae42afa3d0bcf070686290a59f5f0d2e465520"
+  }
+}
