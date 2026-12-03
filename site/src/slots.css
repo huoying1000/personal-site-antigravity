@@ -3,7 +3,7 @@
   width: 100%;
   height: auto;
   object-fit: cover;
-  background: var(--paper-ground, #f2ede2);
+  background: #f2ede2;
   overflow: hidden;
 }
 
@@ -13,7 +13,7 @@
   place-items: center;
   background:
     linear-gradient(145deg, rgba(139, 90, 60, 0.06), transparent 52%),
-    var(--paper-ground, #f2ede2);
+    #f2ede2;
   outline: 1px solid rgba(112, 98, 78, 0.24);
   outline-offset: -8px;
 }

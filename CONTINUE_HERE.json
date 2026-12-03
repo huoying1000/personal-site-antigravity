@@ -1,6 +1,6 @@
 {
   "task": "立体手记 · Google Antigravity 整站美术交接",
-  "phase": "自动批次 2 · 小阶段 3.2（Round 2）：已修复 .photo-fallback > span 衬线标题层级与 .slot-image--fallback 暖棉纸底色 #f2ede2，升档提交 Codex 复验（3.2-r2）",
+  "phase": "自动批次 2 · 小阶段 3.2 已完成 2 轮 Codex 复验（宿主机 20/20 PASS、标题层级 PASS），并已将 .slot-image / .slot-image--fallback 底色精确对齐 #f2ede2（与 .reader-photo 零色差）且封存校验快照 四版_3_2_配图统合，按两轮上限暂停汇报待作者确认继续 3.3~4.3",
   "date": "2026-12-03",
   "additionalCostCny": 0,
   "deployed": false,
@@ -12,8 +12,8 @@
     "stage": "3.2",
     "round": 2,
     "kind": "review",
-    "owner": "codex",
-    "status": "ready_for_review",
+    "owner": "antigravity",
+    "status": "stage_3_2_fixed_awaiting_author",
     "codexModel": "gpt-6.2-sol",
     "codexReasoningEffort": "medium",
     "codexFallbackChain": ["gpt-6.2-sol", "gpt-6.1-sol", "default"],
