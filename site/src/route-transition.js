@@ -11,6 +11,10 @@ export function routeTransition(update, animate = true) {
     update();
     return;
   }
+  if (document.documentElement?.dataset?.motion === 'reduced') {
+    update();
+    return;
+  }
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     update();
     return;

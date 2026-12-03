@@ -326,6 +326,15 @@ export default function App() {
   const [quiet, setQuiet] = useState(false);
   const systemQuiet = useSystemReducedMotion();
   const lessMotion = quiet || !!systemQuiet;
+  useEffect(() => {
+    document.documentElement.dataset.motion = lessMotion ? 'reduced' : 'normal';
+    if (lessMotion && curlTimer.current) {
+      clearTimeout(curlTimer.current);
+      curlTimer.current = null;
+      setPageCurl(null);
+    }
+    return () => { delete document.documentElement.dataset.motion; };
+  }, [lessMotion]);
   const compactPage = window.matchMedia('(max-width: 760px)').matches;
   const pageMotionSeconds = compactPage ? 0.19 : 0.34;
   const [selectedId, setSelectedId] = useState(readRoute);
