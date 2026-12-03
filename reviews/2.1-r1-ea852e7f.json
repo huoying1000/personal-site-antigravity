@@ -1,0 +1,143 @@
+{
+  "verdict": "FIX",
+  "summary": "2.1-r1 候选 ea852e7f 的宿主机构建和 Chrome 20 项冒烟通过。专项复验发现三处缺陷：长帧间隔会让正文交棒推迟到卡片完全抬起，交棒后切换标签页会让书桌与正文状态失配，退场未完成时前进重开会导致再次按 Esc 无效。",
+  "blockingIssues": [
+    {
+      "path": "site/src/desk/home-scene.js:56",
+      "reproduction": "首页点「读这页」。从候选根目录运行 `node ../evidence/2.1-r1-fold-replay.mjs`，查看 `frameGapCrossesHandoffAndEnd`。该用例让帧时钟从 70% 跨过开卡结束。",
+      "observed": "复跑只交棒一次，但发生在 `t=1`、43°，已无剩余抬角。候选归档 `交付/四版_2_1_开卡节拍/handoff_audit.json` 的连点用例也记录 `t=1`、43°、耗时 4759ms。归档缺少逐帧数据，无法定位该次长帧间隔的来源。",
+      "expected": "正文应在卡片到达 43° 前接管一次，随后保留可见的抬角与纸页入场重叠。"
+    },
+    {
+      "path": "site/src/desk/home-scene.js:161",
+      "reproduction": "首页点「读这页」，在正文出现、卡片仍处于 `opening` 时切到其他标签页，再切回并关闭正文。复跑同一脚本的 `hideAfterHandoffWhileReaderRemainsOpen`。",
+      "observed": "交棒时角度约 35.94°。恢复可见后，正文仍开着，卡片已变成 `idle`、0°。随后关闭正文也未进入回落动画。",
+      "expected": "未交棒时切走应取消待处理的开卡。已交棒且正文仍打开时，恢复可见后卡片应与阅读状态同步，关闭正文时应平滑回落。"
+    },
+    {
+      "path": "site/src/App.jsx:458",
+      "reproduction": "从首页 `.desk-resume-btn` 打开故事，按 Esc。浏览器回到首页后，在正文退场动画完成前执行浏览器前进，再按 Esc。从候选根目录运行 `node ../evidence/2.1-r1-history-replay.mjs` 可复跑该事件顺序。",
+      "observed": "源码复跑中，前进已恢复故事和续读来源，但同一 `reader` 重新进入后，原退出完成回调不再清除 `closingStory`。第二次 Esc 被关闭守卫拦截，正文保持打开，焦点未恢复。",
+      "expected": "无论前一次退场是否结束，前进重开后按 Esc 都应关闭正文并将焦点还给 `.desk-resume-btn`。"
+    }
+  ],
+  "nonBlockingNotes": [
+    "复跑脚本和 JSON 结果保存在本次 `evidence/`。候选工作树保持干净。",
+    "本轮提交只改动两处产品源码，没有新增素材、公开内容或化名。"
+  ],
+  "untested": [
+    "宿主机构建有成功记录，证据目录未提供 npm 命令的逐行日志。",
+    "真实 Chrome 标签页在交棒前后的切换，以及退场未完成时通过浏览器控件前进，缺少宿主机浏览器实测。相关缺陷由源码复跑确认。",
+    "纸页 180ms 入退场的逐帧视觉效果、拖拽与退场重叠时的表现，以及减动效的实测延迟未归档。",
+    "首访静音核对到源码的显式开启门槛。真实设备出声时机和听感未测。"
+  ],
+  "checks": [
+    {
+      "name": "宿主机隔离生产构建",
+      "status": "PASS",
+      "evidence": "宿主机执行记录显示 `npm ci` 与 `npm run build` 均完成。"
+    },
+    {
+      "name": "Chrome 20 项冒烟",
+      "status": "PASS",
+      "evidence": "`evidence/host-review.json` 的完整 SHA 与候选 HEAD 一致。Chrome 151.0.7922.109 的 `evidence/site-audit/audit_report.json` 记录 20/20 PASS，已观测路径有 0 条控制台错误、0 条未捕获异常和 0 条外部请求。"
+    },
+    {
+      "name": "P110 与 P105 返回路径",
+      "status": "PASS",
+      "evidence": "宿主机 R2/R3 使用 390px 视口和浏览器模拟触点。P110 滚动 126→126，返回先聚焦正文关联入口，关闭后聚焦书桌原入口。P105 返回后的首次坐标触点命中「收起」，焦点回到原散页卡。"
+    },
+    {
+      "name": "正常帧下 72% 交棒与中断",
+      "status": "PASS",
+      "evidence": "`evidence/2.1-r1-fold-replay.json` 的 Node 模拟在 `t=0.72`、35.94° 交棒，随后继续至 43°。连点只导航一次。交棒前 Esc、切人物入口、切搜索或隐藏均取消待处理意图。交棒后立即关闭会平滑回落。"
+    },
+    {
+      "name": "长帧间隔下的交棒",
+      "status": "FAIL",
+      "evidence": "候选专项归档与 Node 复跑均记录直到 `t=1`、43° 才交棒。"
+    },
+    {
+      "name": "交棒后隐藏标签页",
+      "status": "FAIL",
+      "evidence": "`evidence/2.1-r1-fold-replay.json` 显示，模拟恢复可见后正文仍开着，卡片却处于 `idle`、0°。宿主机 R11 仅模拟了环境氛围暂停。"
+    },
+    {
+      "name": "续读直接关闭与退场完成后前进",
+      "status": "PASS",
+      "evidence": "候选专项归档 `case2_resume_direct_and_forward_esc` 的两次焦点均为 `desk-resume-btn`。源码核实了 `v12DeskOrigin.resume` 的写入、读取和焦点选择。"
+    },
+    {
+      "name": "续读退场期间前进后按 Esc",
+      "status": "FAIL",
+      "evidence": "`evidence/2.1-r1-history-replay.json` 复跑候选历史处理器和本地 AnimatePresence 的退出状态逻辑。提前前进后关闭标记仍为 `true`，第二次 Esc 未发起返回。"
+    },
+    {
+      "name": "纸页过渡与减动效",
+      "status": "PASS",
+      "evidence": "源码核对确认普通书桌正文对透明度和缩放配 180ms 过渡，`dragY` 仍绑定纵向位移，共享元素保留 `layoutId`，减动效时长为 0。候选专项归档记录减动效下正文可见。"
+    },
+    {
+      "name": "首访静音与素材范围",
+      "status": "PASS",
+      "evidence": "源码核对确认音频由访客显式开启，`angle >= 3.44` 触发条件和折轴曲线保留。提交差异没有新增素材或公开数据。"
+    },
+    {
+      "name": "分支回执交付",
+      "status": "BLOCKED",
+      "evidence": "本轮授权限于隔离复验和最终 JSON。`handoff/codex-reviews:reviews/2.1-r1-ea852e7f.json` 的分支写入需要本轮范围之外的权限。"
+    }
+  ],
+  "candidateSha": "ea852e7f468841347d966eaae9c469583443c795",
+  "stage": "2.1",
+  "round": 1,
+  "execution": {
+    "requestedModel": "gpt-6.2-sol",
+    "actualModel": "gpt-6.2-sol",
+    "requestedEffort": "high",
+    "actualEffort": "high",
+    "sessionId": "01a23beb-9151-7692-a738-da1b46a25eef",
+    "durationSec": 290.25,
+    "usage": {
+      "inputTokens": 1109634,
+      "cachedInputTokens": 1018496,
+      "outputTokens": 11835
+    },
+    "attempts": [
+      {
+        "model": "gpt-6.2-sol",
+        "effort": "high",
+        "actualModel": "gpt-6.2-sol",
+        "actualEffort": "high",
+        "status": "ok",
+        "exitCode": 0,
+        "durationSec": 290.24,
+        "usage": {
+          "inputTokens": 1109634,
+          "cachedInputTokens": 1018496,
+          "outputTokens": 11835
+        }
+      }
+    ]
+  },
+  "independentBuild": {
+    "name": "isolated production build",
+    "status": "PASS",
+    "evidence": "npm ci / npm run build completed"
+  },
+  "independentBrowserSmoke": {
+    "method": "host-playwright",
+    "status": "PASS",
+    "auditVerdict": "PASS",
+    "browser": "151.0.7922.109",
+    "counts": {
+      "PASS": 20,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "UNTESTED": 0
+    },
+    "evidence": "evidence/site-audit/audit_report.json",
+    "failed": [],
+    "candidateSha": "ea852e7f468841347d966eaae9c469583443c795"
+  }
+}
