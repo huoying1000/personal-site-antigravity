@@ -1,6 +1,6 @@
 {
   "task": "立体手记 · Google Antigravity 整站美术交接",
-  "phase": "小阶段 1.5（Round 2）：已修复海报 220ms 淡入垫底、22:00 书下接触影/页边连续性（书下 delta 1.13）及 /?layout=A 切 editorial 刷新持久性，升档提交 Codex 复验（1.5-r2）",
+  "phase": "小阶段 1.5 已完成 2 轮 Codex 复验（宿主机 20/20 PASS）并已定点修复 r2 唯一阻断（22:00 前页边差 115.23→7.45 / 114.57→7.55，书下差 17.85→5.77），快照 三版_1_5_重烘底板 已保存，按两轮上限暂停汇报待作者拍板（补跑 r3 或直接启动自动批次 2）",
   "date": "2026-12-03",
   "additionalCostCny": 0,
   "deployed": false,
@@ -12,8 +12,8 @@
     "stage": "1.5",
     "round": 2,
     "kind": "review",
-    "owner": "codex",
-    "status": "ready_for_review",
+    "owner": "antigravity",
+    "status": "stage_1_5_r2_fixed_awaiting_author",
     "codexModel": "gpt-6.2-astra",
     "codexReasoningEffort": "high",
     "codexFallbackChain": ["gpt-6.2-astra", "gpt-6.2-sol", "default"],

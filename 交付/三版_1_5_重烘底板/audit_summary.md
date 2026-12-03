@@ -51,10 +51,10 @@ http://127.0.0.1:4285/
     "triangles": "45366",
     "view": "wide",
     "quality": "default",
-    "drawMs": "777.2000000029802"
+    "drawMs": "635.7000000029802"
   },
-  "domContentLoadedMs": 134.20000000298023,
-  "observedReadyAfterGateMs": 1876.8000000044703,
+  "domContentLoadedMs": 139.60000000149012,
+  "observedReadyAfterGateMs": 1723.6000000014901,
   "readyFrame": "home_1440_day.png",
   "posterMeanRgb": [
     228.54292002934702,
@@ -120,10 +120,10 @@ http://127.0.0.1:4285/
     "triangles": "45366",
     "view": "wide",
     "quality": "default",
-    "drawMs": "688.8999999985099"
+    "drawMs": "717.6000000014901"
   },
-  "domContentLoadedMs": 120,
-  "observedReadyAfterGateMs": 1329.6000000014901,
+  "domContentLoadedMs": 117,
+  "observedReadyAfterGateMs": 1412.5999999940395,
   "readyFrame": "home_1440_night.png",
   "posterMeanRgb": [
     135.2506725360724,
@@ -189,10 +189,10 @@ http://127.0.0.1:4285/
     "triangles": "45366",
     "view": "narrow",
     "quality": "default",
-    "drawMs": "494.8999999985099"
+    "drawMs": "483.29999999701977"
   },
-  "domContentLoadedMs": 116.5,
-  "observedReadyAfterGateMs": 1018.5,
+  "domContentLoadedMs": 107,
+  "observedReadyAfterGateMs": 1046.3000000044703,
   "readyFrame": "home_390_day.png",
   "posterMeanRgb": [
     227.37400318979266,
@@ -258,10 +258,10 @@ http://127.0.0.1:4285/
     "triangles": "45366",
     "view": "narrow",
     "quality": "default",
-    "drawMs": "508.20000000298023"
+    "drawMs": "482.70000000298023"
   },
-  "domContentLoadedMs": 117.10000000149012,
-  "observedReadyAfterGateMs": 1066,
+  "domContentLoadedMs": 113.5,
+  "observedReadyAfterGateMs": 1022.5,
   "readyFrame": "home_390_night.png",
   "posterMeanRgb": [
     140.58931419457736,
@@ -334,10 +334,10 @@ http://127.0.0.1:4285/
     "triangles": "45366",
     "view": "narrow",
     "quality": "default",
-    "drawMs": "438.6000000014901"
+    "drawMs": "533.3999999985099"
   },
-  "domContentLoadedMs": 143.29999999701977,
-  "observedReadyAfterGateMs": 992.6999999955297,
+  "domContentLoadedMs": 122,
+  "observedReadyAfterGateMs": 1070.3999999985099,
   "readyFrame": "home_360_day.png",
   "posterMeanRgb": [
     227.37235023041475,
@@ -403,10 +403,10 @@ http://127.0.0.1:4285/
     "triangles": "45366",
     "view": "narrow",
     "quality": "default",
-    "drawMs": "453.5"
+    "drawMs": "497.6000000014901"
   },
-  "domContentLoadedMs": 117.89999999850988,
-  "observedReadyAfterGateMs": 1016.7000000029802,
+  "domContentLoadedMs": 132.60000000149012,
+  "observedReadyAfterGateMs": 1014.2000000029802,
   "readyFrame": "home_360_night.png",
   "posterMeanRgb": [
     140.85069124423964,
@@ -464,9 +464,9 @@ http://127.0.0.1:4285/
     "triangles": "45366",
     "view": "narrow",
     "quality": "default",
-    "drawMs": "335.1000000014901"
+    "drawMs": "369.3999999985099"
   },
-  "domContentLoadedMs": 112.39999999850988,
+  "domContentLoadedMs": 111.5,
   "observedReadyAfterGateMs": null,
   "readyFrame": "baseline_home_390_night.png",
   "crop": "baseline_crop_390_night_560x380.png",

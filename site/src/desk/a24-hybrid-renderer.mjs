@@ -494,13 +494,17 @@ export async function prepare(canvas, fit, signal) {
       material.emissive.copy(dayPaperEmissive).lerp(nightPaperEmissive,amount);
       material.emissiveIntensity=paperFill;
     }
+    for(const material of cutMaterials){
+      material.emissive.copy(dayPaperEmissive).lerp(nightPaperEmissive,amount);
+      material.emissiveIntensity=T.MathUtils.lerp(0.06,0.34,amount);
+    }
     const day=amount<.5;
     keyDay.castShadow=day;
     keyNight.castShadow=!day;
     shadowStrength=day?1-T.MathUtils.smoothstep(amount,.32,.5):T.MathUtils.smoothstep(amount,.5,.68);
     keyDay.shadow.intensity=keyNight.shadow.intensity=shadowStrength;
     receiver.material.color.copy(dayShadowCol).lerp(nightShadowCol,amount);
-    receiver.material.opacity=T.MathUtils.lerp(.36,.20,amount);
+    receiver.material.opacity=T.MathUtils.lerp(.32,.06,amount);
     if(lastQuality!==quality){
       currentShadowPixels=shadowSize(quality);
       for(const light of [keyDay,keyNight]){
