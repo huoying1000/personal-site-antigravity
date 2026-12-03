@@ -1,0 +1,122 @@
+{
+  "verdict": "FIX",
+  "summary": "立体手记 1.5-r1，候选 010fa10232c12b7209a61d557275601ec73e503a。宿主机构建与 20 项 Chrome 冒烟通过，28 张 WebP 均符合尺寸与体积预算。首页接替仍有明显的画面变化，旧 A 版入口也会在刷新后丢失显式选中的编辑式版式。",
+  "blockingIssues": [
+    {
+      "path": "site/src/desk/desk-home.css:31",
+      "reproduction": "用宿主机以 390×844、DPR 3 打开默认首页，将光照设为 22:00。按 tools/site_audit_visual.py 的方式先保留海报，再放行 WebGL，比较 evidence/site-audit/home_390_night_poster.png 与 home_390_night.png。逐帧检查 data-mode 切到 ready 后的 220ms。",
+      "observed": "源码在 ready 时立即隐藏海报，画布仍从透明开始淡入，期间会露出场景纯色背景。前后截图中书下出现大片深影，页边明显变暗。书下同一矩形的平均 RGB 从约 (140,100,64) 变为 (77,57,38)。脚本报告的 10.11 只衡量另一块空白纸面的色差。",
+      "expected": "让海报覆盖到实时画面完成接替，避免中途露底。22:00 的书边、桌面和投影在接替前后保持视觉连续。"
+    },
+    {
+      "path": "site/src/desk/DeskHome.jsx:152",
+      "reproduction": "打开 /?layout=A&style=physical，在「场景设置 → 版式对照」选择「编辑式手记」，再刷新。已用 Node 直接执行候选源码中的初始值解析与切换函数，并与上一版作同条件对照。",
+      "observed": "选择当下切到 editorial，但切换函数移除了 style，地址变为 /?layout=A。刷新解析为 unified。上一版在同一操作中保留 style=editorial，刷新后仍为 editorial。",
+      "expected": "保留旧 A 版深链默认行为，同时让显式选中的 editorial 在刷新或重新打开该地址后继续生效。"
+    }
+  ],
+  "nonBlockingNotes": [
+    "1440 阅读器的「开启声音」实测为 71.19×36 CSS px。任务单指定的首页在 1440、390、360 三档均为 under44=[]，两个窄屏阅读器也均为 under44=[]。",
+    "R8 搜索与 Esc 关闭通过。日志记录了 4 笔同源书桌资源的 net::ERR_ABORTED，均无 HTTP 失败状态，现有记录未显示用户可见故障。",
+    "按隔离复验范围仅返回本 JSON。候选工作树保持干净，未写入或推送 handoff/codex-reviews 上的 reviews/1.5-r1-010fa102.json。"
+  ],
+  "untested": [
+    "宿主机浏览器直接调用 canvas.d2Inspect.anchors() 的宽窄机位原始返回值，以及与 Blender 重烘图逐点对照的实测误差。",
+    "接替过程的逐帧录屏、18:30 宿主机接替、故障注入下的 WebGL 和媒体回退，以及首访音频 F4 浏览器探针。",
+    "持有人原始 Blender ZIP 的散列比对与渲染过程重放。真机触控、Safari、读屏和扬声器听感。"
+  ],
+  "checks": [
+    {
+      "name": "候选版本与生产构建",
+      "status": "PASS",
+      "evidence": "本地 HEAD 与 evidence/host-review.json 的 candidateSha 一致。宿主机记录 npm ci 与 npm run build 完成。合并前后的站点差异通过 git diff --check。"
+    },
+    {
+      "name": "宿主机 Chrome 冒烟",
+      "status": "PASS",
+      "evidence": "evidence/site-audit/audit_report.json，Chrome 151.0.7922.109。6 项 visual、R1–R11、3 项 layout 共 20/20 通过。观测到 0 控制台错误、0 未捕获异常、0 外部请求。P110 滚动 126→126 并恢复焦点，P105 即点收起后焦点回原卡。窄屏触点由 Playwright 模拟。"
+    },
+    {
+      "name": "首页默认版式与布局",
+      "status": "PASS",
+      "evidence": "DeskHome.jsx 的源码执行确认裸首页解析为 editorial，显式 style=unified 和 style=physical 仍有效。宿主机记录的 1440、390、360 首页横向溢出均为 0，under44 均为空。"
+    },
+    {
+      "name": "旧 A 版入口的版式选择持久性",
+      "status": "FAIL",
+      "evidence": "用 Node 执行 DeskHome.jsx 的原始切换函数。选择 editorial 后，基线 b4c0af2 重载仍为 editorial，候选重载变为 unified。"
+    },
+    {
+      "name": "锚点离线投影与浏览器取值",
+      "status": "BLOCKED",
+      "evidence": "按 a24-hybrid-renderer.mjs 的投影公式独立复算 site/public/v14/layers.json。宽、窄机位共六个点最大误差 0.000083142 px，低于 1 px。宿主机报告未记录运行时接口原值，本轮权限禁止补跑浏览器。"
+    },
+    {
+      "name": "海报到 WebGL 的视觉连续性",
+      "status": "FAIL",
+      "evidence": "独立从宿主机 PNG 重算，1440 日／夜为 2.42／6.05，390 为 4.60／10.11，360 为 4.61／10.21。逐对检查截图发现 22:00 的页边和书下阴影差异明显。desk-home.css 同时确认海报立即隐藏、画布单独淡入。"
+    },
+    {
+      "name": "28 张 WebP、体积预算与素材登记",
+      "status": "PASS",
+      "evidence": "逐一解码候选和 b4c0af2 的 28 对 WebP，尺寸全部一致，总体积 733,712 B→578,758 B（0.789 倍），最大单图比值 0.994 倍，低于 1.35 倍。8 张回退图与对应 1× 版本字节一致。site/public 无 .blend，8 张 PNG 均为原有资产。render_manifest.md 已登记持有人源工程、4 张既有橡木材质及程序化素材，本轮公开内容文件无变更。"
+    },
+    {
+      "name": "首访静音",
+      "status": "UNTESTED",
+      "evidence": "Node 源码模拟中，首访与开卡未创建 AudioContext 或发起音频请求，1440 阅读器截图测量记录显示「开启声音」。宿主机这次的 20 项未包含 F4 音频探针。"
+    }
+  ],
+  "candidateSha": "010fa10232c12b7209a61d557275601ec73e503a",
+  "stage": "1.5",
+  "round": 1,
+  "execution": {
+    "requestedModel": "gpt-6.2-sol",
+    "actualModel": "gpt-6.2-sol",
+    "requestedEffort": "high",
+    "actualEffort": "high",
+    "sessionId": "01a23bc6-5434-7d21-a697-ee9f9eb70ac7",
+    "durationSec": 236.44,
+    "usage": {
+      "inputTokens": 988752,
+      "cachedInputTokens": 904960,
+      "outputTokens": 8602
+    },
+    "attempts": [
+      {
+        "model": "gpt-6.2-sol",
+        "effort": "high",
+        "actualModel": "gpt-6.2-sol",
+        "actualEffort": "high",
+        "status": "ok",
+        "exitCode": 0,
+        "durationSec": 236.43,
+        "usage": {
+          "inputTokens": 988752,
+          "cachedInputTokens": 904960,
+          "outputTokens": 8602
+        }
+      }
+    ]
+  },
+  "independentBuild": {
+    "name": "isolated production build",
+    "status": "PASS",
+    "evidence": "npm ci / npm run build completed"
+  },
+  "independentBrowserSmoke": {
+    "method": "host-playwright",
+    "status": "PASS",
+    "auditVerdict": "PASS",
+    "browser": "151.0.7922.109",
+    "counts": {
+      "PASS": 20,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "UNTESTED": 0
+    },
+    "evidence": "evidence/site-audit/audit_report.json",
+    "failed": [],
+    "candidateSha": "010fa10232c12b7209a61d557275601ec73e503a"
+  }
+}
