@@ -1,0 +1,112 @@
+{
+  "verdict": "FIX",
+  "summary": "4.1-r1 候选 96db0775 构建通过，宿主机 Chrome 冒烟通过 19/20 项。星图源码和 390px 归档符合本轮静态要求。R11 记录到一次额外绘制，现有证据无法判定它来自正常光照更新、首绘后的尺寸变化，还是稳定后的空闲重绘。",
+  "blockingIssues": [
+    {
+      "path": "tools/site_audit_routes.py:342",
+      "reproduction": "在宿主机对 96db0775 的生产预览运行 `python -X utf8 tools/site_audit.py --url <宿主机预览地址> --out <证据目录>`。R11 使用 1440×900、DPR 2 的新 Chrome 上下文。打开首页，等待 `.desk-frame[data-mode=ready]`，无输入间隔 1200 ms 读取两次 `data-frame-count`。复跑时对照固定光照和自动光照跨分钟，并同步记录 `data-poster-minute` 与画布尺寸。",
+      "observed": "Chrome 151.0.7922.109 成功初始化场景，`data-atmosphere=on`，帧计数从 1 增至 2，触发 AssertionError。源码在首帧即标记 ready，尺寸变化和自动光照更新均可触发重绘。Node 模拟计时确认自动模式跨分钟会更新光照。宿主机报告缺少用于归因的逐帧数据。",
+      "expected": "固定光照且首绘与尺寸稳定后，1200 ms 无输入期间帧计数保持不变。单独核验自动光照更新，完成 R11 剩余子项，并取得 20/20 PASS 的宿主机报告。"
+    }
+  ],
+  "nonBlockingNotes": [
+    "评审 JSON 已保存至 `evidence/reviews/4.1-r1-96db0775.json`。隔离仓库处于 detached HEAD，未提供本地 `handoff/codex-reviews` 分支，Git 元数据为只读。",
+    "本轮站点差异仅涉及 `App.jsx` 和 `redesign-theme.css`。公开内容、化名数据和运行时资产沿用已有版本。"
+  ],
+  "untested": [
+    "R11 额外绘制的实际触发原因，以及固定光照和尺寸稳定后的宿主机复跑。原断言中止了阅读、低画质、隐藏标签页和减少动态子项。",
+    "390px 有阅读记录时继续和清除按钮的实测高度、星图键盘焦点、随机翻页点击及真机触控。宿主机报告缺少星图专项 DOM 测量。",
+    "本轮冒烟未运行 F1–F4。首访静音、独立减少动态、WebGL 禁用与图片 404 回退缺少本轮实测。"
+  ],
+  "checks": [
+    {
+      "name": "宿主机隔离生产构建",
+      "status": "PASS",
+      "evidence": "宿主机记录 `npm ci` 和 `npm run build` 完成。候选 HEAD 与 `evidence/host-review.json` 的 SHA 均为 96db07755e37e56bc178ce078170dd56f901d676。"
+    },
+    {
+      "name": "Chrome 20 项冒烟",
+      "status": "FAIL",
+      "evidence": "`evidence/site-audit/audit_report.json` 记录 6 项首屏视觉、R1–R10 和 3 项布局通过，R11 失败。窄屏使用模拟触控。"
+    },
+    {
+      "name": "星图 SVG 与交互接线",
+      "status": "PASS",
+      "evidence": "`site/src/App.jsx:182` 确认常态 `#827664` 线宽 0.85、点亮 `#3a5742` 线宽 1.6 和双层同心圆。Node 静态核对确认 12 个节点和首节点对应 3 条点亮线。源码保留节点 `aria-label`、打开和随机回调。桌面空闲、悬停截图与配置一致。"
+    },
+    {
+      "name": "390px 星图静态布局",
+      "status": "PASS",
+      "evidence": "`交付/四版_4_1_星图重构/atlas_audit.json` 记录 `overlapFooterAtlas=false`、`randomBtnH=45`、`overflowX=0`。归档截图显示页脚与星图分开，CSS 复算两盒水平边界至少相隔 2 CSS px，三个操作按钮均声明 `min-height:44px`。宿主机 `layout-390` 测量的是首页和正文。"
+    },
+    {
+      "name": "R11 自动光照计时对照",
+      "status": "PASS",
+      "evidence": "Node 模拟计时从本地 23:49:59.500 前进 500 ms，`auto` 推送分钟 1429→1430 并改变夜景混合系数，`night` 维持 1320。`DeskHome.jsx:85` 将分钟更新传给 `home-scene.js:221` 的 `setLight`，验证了 R11 需要控制的测试变量。"
+    },
+    {
+      "name": "宿主机请求与异常记录",
+      "status": "PASS",
+      "evidence": "`evidence/site-audit/audit_report.json` 的受测上下文记录 0 次外部请求、0 条意外控制台错误和 0 条未捕获异常。"
+    },
+    {
+      "name": "评审分支交付",
+      "status": "BLOCKED",
+      "evidence": "隔离仓库没有本地评审分支且 `.git` 只读。JSON 已按任务文件名写入本次证据目录下的 `reviews/`。"
+    }
+  ],
+  "candidateSha": "96db07755e37e56bc178ce078170dd56f901d676",
+  "stage": "4.1",
+  "round": 1,
+  "execution": {
+    "requestedModel": "gpt-6.2-sol",
+    "actualModel": "gpt-6.2-sol",
+    "requestedEffort": "medium",
+    "actualEffort": "medium",
+    "sessionId": "01a23c99-6645-7842-9494-45023723b776",
+    "durationSec": 231.82,
+    "usage": {
+      "inputTokens": 825834,
+      "cachedInputTokens": 716800,
+      "outputTokens": 8467
+    },
+    "attempts": [
+      {
+        "model": "gpt-6.2-sol",
+        "effort": "medium",
+        "actualModel": "gpt-6.2-sol",
+        "actualEffort": "medium",
+        "status": "ok",
+        "exitCode": 0,
+        "durationSec": 231.82,
+        "usage": {
+          "inputTokens": 825834,
+          "cachedInputTokens": 716800,
+          "outputTokens": 8467
+        }
+      }
+    ]
+  },
+  "independentBuild": {
+    "name": "isolated production build",
+    "status": "PASS",
+    "evidence": "npm ci / npm run build completed"
+  },
+  "independentBrowserSmoke": {
+    "method": "host-playwright",
+    "status": "FAIL",
+    "auditVerdict": "FIX",
+    "browser": "151.0.7922.109",
+    "counts": {
+      "PASS": 19,
+      "FAIL": 1,
+      "BLOCKED": 0,
+      "UNTESTED": 0
+    },
+    "evidence": "evidence/site-audit/audit_report.json",
+    "failed": [
+      "R11"
+    ],
+    "candidateSha": "96db07755e37e56bc178ce078170dd56f901d676"
+  }
+}
