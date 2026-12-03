@@ -801,3 +801,22 @@ body {
     font-size: 11.5px;
   }
 }
+
+/* ==========================================================================
+   Stage 3.3: Reading Association Path & Related Stories Polish
+   ========================================================================== */
+.reader-copy .story-content .story-map-link {
+  min-height: 44px;
+}
+
+.related-stories > button {
+  min-height: 44px;
+  border-radius: 4px;
+}
+
+.related-stories > button:focus-visible,
+.reader-copy .story-content .story-map-link:focus-visible,
+.reader-bottom > button:focus-visible {
+  outline: 2px solid var(--focus-ring, #3a5742);
+  outline-offset: 2px;
+}
