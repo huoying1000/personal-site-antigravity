@@ -368,21 +368,21 @@ export async function prepare(canvas, fit, signal) {
     T.MathUtils.clamp(lampProj.y * 0.5 + 0.5, 0.05, 0.95)
   )};
 
-  // Stage 1.2: Physically aligned plate grading (lamp UV projected from setup.lamps + evening-only duskMix)
+  // Stage 1.5: Calibrated subtle plate grading for Cycles+AgX rebaked plates (preserves 18:30 duskMix golden glow without double-grading)
   const plateGradeGlsl = `
     vec3 gradeDeskPlate(vec3 col, vec2 uv, float nightAmt, float duskAmt, vec2 lampCenter) {
       float luma = dot(col, vec3(0.299, 0.587, 0.114));
-      float darkLift = (1.0 - smoothstep(0.02, 0.24, luma));
-      vec3 dayBounce = vec3(0.11, 0.095, 0.075);
-      vec3 nightBounce = vec3(0.028, 0.033, 0.042);
-      col += mix(dayBounce, nightBounce, nightAmt) * darkLift * 0.72;
+      float darkLift = (1.0 - smoothstep(0.02, 0.22, luma));
+      vec3 dayBounce = vec3(0.04, 0.034, 0.026);
+      vec3 nightBounce = vec3(0.014, 0.016, 0.022);
+      col += mix(dayBounce, nightBounce, nightAmt) * darkLift * 0.45;
       float sunBeam = smoothstep(0.05, 0.85, 1.0 - abs((uv.x * 0.72 + (1.0 - uv.y) * 0.58) - 0.36));
       float dapple = 0.5 + 0.5 * sin(uv.x * 24.0 + uv.y * 14.0) * cos(uv.x * 13.0 - uv.y * 21.0);
-      vec3 dayWarmth = vec3(0.045, 0.034, 0.016) * sunBeam * (0.65 + 0.35 * dapple) * (1.0 - nightAmt);
-      vec3 duskGlow = vec3(0.052, 0.026, 0.005) * (0.45 + 0.55 * sunBeam) * duskAmt;
+      vec3 dayWarmth = vec3(0.012, 0.009, 0.004) * sunBeam * (0.65 + 0.35 * dapple) * (1.0 - nightAmt);
+      vec3 duskGlow = vec3(0.058, 0.028, 0.004) * (0.45 + 0.55 * sunBeam) * duskAmt;
       float lampDist = length((uv - lampCenter) * vec2(1.0, 1.32));
       float lampPool = exp(-lampDist * lampDist * 2.45);
-      vec3 nightWarmth = vec3(0.054, 0.032, 0.009) * lampPool * nightAmt;
+      vec3 nightWarmth = vec3(0.018, 0.011, 0.003) * lampPool * nightAmt;
       col += dayWarmth + duskGlow + nightWarmth;
       return clamp(col, 0.0, 1.0);
     }
@@ -454,10 +454,10 @@ export async function prepare(canvas, fit, signal) {
   keyDay.shadow.camera.updateProjectionMatrix();
   scene.add(hem);
 
-  const daySky=new T.Color(0xfff5e8), nightSky=new T.Color(0xffecd4), duskSky=new T.Color(0xffd7b0);
-  const dayGround=new T.Color(0xb89d7d), nightGround=new T.Color(0xba946e), duskGround=new T.Color(0xc29368);
+  const daySky=new T.Color(0xfff5e8), nightSky=new T.Color(0xffd2a0), duskSky=new T.Color(0xffd7b0);
+  const dayGround=new T.Color(0xb89d7d), nightGround=new T.Color(0x8c6844), duskGround=new T.Color(0xc29368);
   const dayShadowCol=new T.Color(0x3a2b1f), nightShadowCol=new T.Color(0x1e1610);
-  const dayPaperEmissive=new T.Color(1.0,.98,.94), nightPaperEmissive=new T.Color(1.0,.90,.78);
+  const dayPaperEmissive=new T.Color(1.0,.98,.94), nightPaperEmissive=new T.Color(1.0,.82,.60);
   scene.background=staticColor;
   let lastWeight=-1,lastDusk=-1,lastQuality,lastAngle;
   let shadowStrength=0;
@@ -483,9 +483,9 @@ export async function prepare(canvas, fit, signal) {
     weight.value=amount;
     duskWeight.value=dusk;
     keyDay.intensity=3.65*(1-amount);
-    keyNight.intensity=4.1*amount;
-    cool.intensity=.32*amount;
-    hem.intensity=T.MathUtils.lerp(1.24,1.12,amount)+0.06*dusk;
+    keyNight.intensity=1.08*amount;
+    cool.intensity=.12*amount;
+    hem.intensity=T.MathUtils.lerp(1.24,0.24,amount)+0.06*dusk;
     hem.color.copy(daySky).lerp(nightSky,amount).lerp(duskSky,0.28*dusk);
     hem.groundColor.copy(dayGround).lerp(nightGround,amount).lerp(duskGround,0.22*dusk);
     ({gain:exposure,fill:paperFill}=paperLight(fit,amount));

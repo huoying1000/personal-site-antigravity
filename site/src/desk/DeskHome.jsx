@@ -151,7 +151,7 @@ export default function DeskHome({onEntrance,onBrowse,onSearch,onAsk,askLabel,la
   const styleParam=flags.get('style');
   const initialStyle=['physical','editorial','unified'].includes(styleParam)
     ? styleParam
-    : layoutParam==='B' ? 'editorial' : 'unified';
+    : layoutParam==='A' ? 'unified' : 'editorial';
   const [styleMode,setStyleMode]=useState(initialStyle);
   const edition=layoutParam==='B'?'B':'A';
   function changeStyle(event){
@@ -159,7 +159,7 @@ export default function DeskHome({onEntrance,onBrowse,onSearch,onAsk,askLabel,la
     setStyleMode(next);
     try{
       const url=new URL(location.href);
-      if(next==='unified')url.searchParams.delete('style');
+      if(next==='editorial')url.searchParams.delete('style');
       else url.searchParams.set('style',next);
       history.replaceState(history.state,'',url.pathname+url.search+url.hash);
     }catch{}
@@ -198,9 +198,9 @@ export default function DeskHome({onEntrance,onBrowse,onSearch,onAsk,askLabel,la
             </label>
             <label className="desk-quality">版式对照
               <select aria-label="首页版式对照" value={styleMode} onChange={changeStyle}>
+                <option value="editorial">编辑式手记（默认）</option>
                 <option value="unified">融合候选</option>
                 <option value="physical">实物手记</option>
-                <option value="editorial">编辑式手记</option>
               </select>
             </label>
             <SoundControl />

@@ -6,12 +6,12 @@ export const motionBuffer=flags.get('buffer')==='save';
 const interpolate=(a,b,mix)=>a+(b-a)*mix;
 
 export function paperLight(fit,weight){
-  const night=.88;
+  const night=.02;
   if(grade==='exposure')return {gain:interpolate(1.85,fit==='narrow'?1.34:1.10,weight),fill:night*weight};
   if(grade==='base')return {gain:1,fill:night*weight};
   const factor=grade==='paper-low'?.72:grade==='paper-high'?1.34:1;
   const daylight=fit==='narrow'?.65:.83;
-  const nightBonus=fit==='narrow'?.30:.10;
+  const nightBonus=fit==='narrow'?.015:.005;
   return {gain:1,fill:interpolate(daylight*factor,night+nightBonus*factor,weight)};
 }
 
