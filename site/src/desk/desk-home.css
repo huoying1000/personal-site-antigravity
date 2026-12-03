@@ -810,3 +810,94 @@
     width: 100%;
   }
 }
+
+/* ==========================================================================
+   Stage 1.3: Zero-WebGL-cost pure-CSS natural desk atmosphere
+   Compositor-only opacity/transform; strictly gated off under reduced-motion,
+   low quality, hidden tab, or reading overlay.
+   ========================================================================== */
+.desk-atmosphere {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity var(--dur-slow, 360ms) var(--ease-paper, ease);
+}
+
+.desk-frame[data-atmosphere="on"] .desk-atmosphere {
+  opacity: 1;
+}
+
+.desk-atmosphere::before,
+.desk-atmosphere::after {
+  content: "";
+  position: absolute;
+  inset: -8%;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* Afternoon window foliage & warm daylight sway (16s gentle compositor cycle) */
+.desk-atmosphere::before {
+  background:
+    radial-gradient(ellipse 52% 44% at 18% 16%, rgba(255, 241, 212, 0.52) 0%, rgba(255, 241, 212, 0) 70%),
+    linear-gradient(128deg, rgba(255, 236, 198, 0.34) 0%, rgba(164, 146, 118, 0.14) 26%, rgba(255, 238, 206, 0.24) 44%, rgba(255, 238, 206, 0) 68%);
+  mix-blend-mode: soft-light;
+}
+
+/* Night tungsten desk-lamp breathing centered on reading area (12s gentle cycle) */
+.desk-atmosphere::after {
+  background:
+    radial-gradient(ellipse 46% 42% at 64% 62%, rgba(255, 214, 152, 0.42) 0%, rgba(255, 196, 120, 0.14) 48%, rgba(255, 196, 120, 0) 76%);
+  mix-blend-mode: screen;
+}
+
+.desk-frame[data-atmosphere="on"]:not([data-light="night"]) .desk-atmosphere::before {
+  opacity: 0.055;
+  animation: deskWindowSway 16s ease-in-out infinite alternate;
+}
+
+.desk-frame[data-atmosphere="on"][data-light="night"] .desk-atmosphere::after {
+  opacity: 0.042;
+  animation: deskLampBreathe 12s ease-in-out infinite alternate;
+}
+
+@keyframes deskWindowSway {
+  0% {
+    opacity: 0.038;
+    transform: translate3d(-1.2%, -0.6%, 0) scale(1);
+  }
+  100% {
+    opacity: 0.072;
+    transform: translate3d(1.4%, 0.8%, 0) scale(1.02);
+  }
+}
+
+@keyframes deskLampBreathe {
+  0% {
+    opacity: 0.028;
+    transform: scale(0.99);
+  }
+  100% {
+    opacity: 0.058;
+    transform: scale(1.028);
+  }
+}
+
+.desk-frame[data-atmosphere="off"] .desk-atmosphere::before,
+.desk-frame[data-atmosphere="off"] .desk-atmosphere::after {
+  animation: none;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .desk-atmosphere,
+  .desk-atmosphere::before,
+  .desk-atmosphere::after {
+    display: none;
+    animation: none !important;
+  }
+}

@@ -65,6 +65,7 @@ export default function DeskHome({onEntrance,onBrowse,onSearch,onAsk,askLabel,ac
   const [hover,setHover]=useState(null);
   const [retry,setRetry]=useState(0);
   const [quality,setQuality]=useState(initialQuality);
+  const [pageHidden,setPageHidden]=useState(()=>typeof document!=='undefined'&&document.hidden);
   const canvas=useRef(null);
   const buttons=useRef({});
   const frame=useRef(null);
@@ -75,6 +76,12 @@ export default function DeskHome({onEntrance,onBrowse,onSearch,onAsk,askLabel,ac
   action.current=onEntrance;
   const {choose,commit,cancelPending}=useDeskIntent({active,reducedMotion,live,action,buttons,storyVisible});
   const loadScene=(active||(holdScene&&state==='ready'))&&!reducedMotion;
+  const atmosphereActive=active&&!storyVisible&&!reducedMotion&&!pageHidden&&quality!=='low'&&state==='ready';
+  useEffect(()=>{
+    const sync=()=>setPageHidden(document.hidden);
+    document.addEventListener('visibilitychange',sync);
+    return ()=>document.removeEventListener('visibilitychange',sync);
+  },[]);
   useEffect(()=>{live.current?.setLight(minute);},[minute]);
   useEffect(()=>{live.current?.setQuality(quality);},[quality]);
 
@@ -204,7 +211,7 @@ export default function DeskHome({onEntrance,onBrowse,onSearch,onAsk,askLabel,ac
     <div className="desk-body">
       <div className="a2-edition">
       <div ref={frame} className="desk-frame" data-d2="" data-mode={loadScene?state:'poster'}
-          data-light={poster} data-poster-minute={minute} data-poster-mix={nightMix(minute)} data-hover={hover||''}
+          data-light={poster} data-atmosphere={atmosphereActive?'on':'off'} data-poster-minute={minute} data-poster-mix={nightMix(minute)} data-hover={hover||''}
           style={{'--night-mix':nightMix(minute)}}>
         <div className="v14-stage">
         <picture aria-hidden="true">
@@ -212,6 +219,7 @@ export default function DeskHome({onEntrance,onBrowse,onSearch,onAsk,askLabel,ac
           <DeskPoster key={density+fit+'-night'} clock="night" fit={fit} primary={poster==='night'} />
         </picture>
         {loadScene&&<canvas key={retry+'-'+fit+'-'+plateDensity} ref={canvas} className="desk-canvas" aria-hidden="true" />}
+        <div className="desk-atmosphere" aria-hidden="true" />
         {loadScene&&state==='fallback'&&
           <button type="button" className="desk-retry" onClick={()=>setRetry(current=>current+1)}>重试三维</button>}
         </div>
