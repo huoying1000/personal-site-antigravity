@@ -1,0 +1,33 @@
+{
+  "candidateSha": "548a530ed872f060249518840c2af12459123e76",
+  "stage": "3.2",
+  "round": 1,
+  "verdict": "BLOCKED",
+  "summary": "npm ci 未通过（ENOSPC）",
+  "blockingIssues": [
+    {
+      "path": "CONTINUE_HERE.json",
+      "reproduction": "处理 review 交接",
+      "observed": "npm ci 未通过（ENOSPC）",
+      "expected": "取得所需环境、权限或有效输入后再验收"
+    }
+  ],
+  "nonBlockingNotes": [],
+  "untested": [
+    "本轮未能完成的任务单条目"
+  ],
+  "checks": [],
+  "execution": {
+    "requestedModel": "gpt-6-luna",
+    "actualModel": null,
+    "requestedEffort": "medium",
+    "actualEffort": null,
+    "sessionId": null,
+    "durationSec": 0,
+    "usage": {
+      "inputTokens": null,
+      "cachedInputTokens": null,
+      "outputTokens": null
+    }
+  }
+}
