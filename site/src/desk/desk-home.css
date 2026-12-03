@@ -1,17 +1,17 @@
 .desk-home {
-  --desk-paper:#e9e4d9;
-  --desk-seam:#b9ae9b;
-  --desk-soft:#716451;
-  --desk-ink:#232a23;
+  --desk-paper: var(--paper-ground, #f1ede4);
+  --desk-seam: var(--rule-strong, rgba(112, 98, 78, 0.36));
+  --desk-soft: var(--ink-muted, #5d6458);
+  --desk-ink: var(--ink-primary, #202720);
   min-height:100svh;
   color:var(--desk-ink);
   background:var(--desk-paper);
-  font-family:"Microsoft YaHei","PingFang SC",sans-serif;
+  font-family:var(--font-sans, "Microsoft YaHei","PingFang SC",sans-serif);
 }
 .desk-home button, .desk-home select { font:inherit; }
-.desk-home button:focus-visible, .desk-home select:focus-visible { outline:3px solid #79541c; outline-offset:3px; }
+.desk-home button:focus-visible, .desk-home select:focus-visible { outline:2px solid var(--focus-ring, #3a5742); outline-offset:3px; }
 .desk-top { margin:0 auto; width:min(1240px,calc(100% - 76px)); min-height:54px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--desk-seam); gap:14px; }
-.desk-signed { font-family:"Songti SC",SimSun,serif; font-size:17px; letter-spacing:.10em; font-weight:600; }
+.desk-signed { font-family:var(--font-serif, "Songti SC",SimSun,serif); font-size:17px; letter-spacing:.10em; font-weight:600; }
 .desk-top-actions,.desk-controls { display:flex; align-items:center; gap:12px; }
 .desk-top-actions button { min-height:40px; padding:0 8px; border:0; background:transparent; color:var(--desk-ink); font-size:13px; cursor:pointer; }
 .desk-top-actions .cover-search { position:static; border-radius:0; box-shadow:none; }
@@ -73,18 +73,18 @@
   align-items: center;
   display: inline-flex;
   gap: 0.375rem;
-  font-size: 0.8125rem;
-  color: #303b32;
+  font-size: var(--text-xs, 12.5px);
+  color: var(--ink-secondary, #4e574d);
   white-space: nowrap;
 }
 
 .desk-quality select {
-  padding: 0.3rem 0.45rem;
-  border: 1px solid #9a9e91;
-  border-radius: 0.45rem;
-  min-height: 36px;
-  background: #f9f7ef;
-  color: #303b32;
+  padding: 4px 8px;
+  border: 1px solid var(--rule-strong, rgba(112, 98, 78, 0.36));
+  border-radius: var(--radius-sm, 4px);
+  min-height: var(--control-height, 36px);
+  background: var(--paper-sheet, #faf7f0);
+  color: var(--ink-primary, #202720);
   font: inherit;
 }
 

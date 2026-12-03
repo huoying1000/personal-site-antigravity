@@ -1,7 +1,7 @@
 {
   "task": "立体手记 · Google Antigravity 整站美术交接",
-  "phase": "自动批次 1 · 小阶段 0.2 收到 Codex 独立回执 BLOCKED（Windows 沙箱缺 Playwright 且拦截 127.0.0.1 WinError 10013），按熔断协议暂停待作者确认推进方式",
-  "date": "2026-12-02",
+  "phase": "自动批次 1 · 小阶段 0.3（全站设计系统 Token 与控件统一）：本地 0 报错/0 告警自检通过，已派发 review 任务单至本机 Codex 守护",
+  "date": "2026-12-03",
   "additionalCostCny": 0,
   "deployed": false,
   "branch": "antigravity/redesign",
@@ -9,40 +9,29 @@
   "workingStyleRef": "origin/handoff/project-working-style:PROJECT_WORKING_STYLE.md",
   "handoff": {
     "protocol": "plan-a-revised-v2",
-    "stage": "0.2",
+    "stage": "0.3",
     "round": 1,
-    "kind": "engineering",
-    "owner": "antigravity",
-    "status": "blocked_pending_author",
-    "codexModel": "gpt-6.2-astra",
-    "codexReasoningEffort": "high",
-    "codexFallbackChain": ["gpt-6.2-astra", "gpt-6-astra", "gpt-6.2-sol", "gpt-6.1-sol", "default"],
-    "taskFile": "交付/codex_tasks/0.2-r1.md",
+    "kind": "review",
+    "owner": "codex",
+    "status": "ready_for_review",
+    "codexModel": "gpt-6-luna",
+    "codexReasoningEffort": "medium",
+    "codexFallbackChain": ["gpt-6-luna", "gpt-6.1-sol", "default"],
+    "taskFile": "交付/codex_tasks/0.3-r1.md",
     "candidateBranch": "antigravity/redesign",
     "reviewBranch": "handoff/codex-reviews",
-    "reviewPathFormat": "reviews/0.2-r1-<short8>.json",
+    "reviewPathFormat": "reviews/0.3-r1-<short8>.json",
     "supportedVerdicts": ["PASS", "FIX", "BLOCKED"],
     "masterWorkflow": "交付/总控与双AI自动化协作总流程.md",
-    "lastReviewReceived": {
-      "path": "reviews/0.2-r1-f83e1008.json",
-      "reviewBranchSha": "2c5682e050f94317c17599f5f98c26fd7c8a614b",
-      "candidateSha": "f83e1008b4d0c978a6269529b58dd45c63572375",
-      "verdict": "BLOCKED",
-      "autoReceivedInWebSession": true,
-      "actualModel": "gpt-6.2-astra",
-      "actualEffort": "high",
-      "durationSec": 821.38,
-      "usage": {
-        "inputTokens": 3216962,
-        "cachedInputTokens": 3117312,
-        "outputTokens": 23678
-      },
-      "blockingSummary": [
-        "本机 Codex 沙箱缺少 Python playwright 且访问回环服务收到 WinError 10013，导致浏览器实测受阻、codex/0.2-r1 尚未推送（三个脚本已写好留在隔离工作树）",
-        "静态分析顺手发现真实缺陷：site/src/App.jsx:846 传入 onAsk，但 site/src/desk/DeskHome.jsx:59 未接收也未渲染 ?ask=1 问路入口"
-      ]
-    },
-    "nextBatch": "解决 Windows 沙箱浏览器自测阻塞并合入 0.2（顺手修复 DeskHome onAsk）后，继续全自动推进 0.3 -> 1.1 -> 1.2 -> 1.3 -> 1.4 直达 Gate 1"
+    "completedSnapshotsInBatch1": [
+      {
+        "stage": "0.2",
+        "snapshot": "版本快照/基线_0_2_验收引擎.zip",
+        "sha256": "e232428631e25d7835e9e6e9eff8dd89b0bcbecb364ba7063101e8f957286014",
+        "codexDeliverySha": "434789cb63ba4eb85e82cab3c4cc04b5c32ef6bb"
+      }
+    ],
+    "nextBatch": "自动批次 1（0.3 -> 1.1 -> 1.2 -> 1.3 -> 1.4，直达 Gate 1）"
   },
   "input": {
     "frozenSha256": "6d0cc61571d27cf015a4f9077bbf6e7b21aabba33e18028a7d69c00b2e0fa480",

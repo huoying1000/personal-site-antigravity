@@ -3,22 +3,7 @@
    保持既有 DOM 入口、路由与焦点契约不变，统一字体、留白、对比度与纸木质感。
    ========================================================================== */
 
-:root {
-  --rd-paper: #f1ede4;
-  --rd-sheet: #faf7f0;
-  --rd-sheet-warm: #f4efe4;
-  --rd-ink: #222922;
-  --rd-ink-body: #2c342c;
-  --rd-ink-soft: #4e584d;
-  --rd-muted: #6c7265;
-  --rd-rule: rgba(116, 102, 82, 0.22);
-  --rd-rule-strong: rgba(116, 102, 82, 0.36);
-  --rd-accent: #3d5a45;
-  --rd-accent-tint: rgba(61, 90, 69, 0.08);
-  --rd-wood: #8b5a3c;
-  --rd-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
-  --rd-sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-}
+/* Token 唯一事实来源已统一迁至 ./design-tokens.css（此处复用 --paper-* / --ink-* / --rd-* 别名） */
 
 body {
   background-color: var(--rd-paper);

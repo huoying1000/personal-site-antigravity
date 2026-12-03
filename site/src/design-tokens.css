@@ -1,0 +1,99 @@
+/* ==========================================================================
+   立体手记 · 全站设计系统 Token 唯一事实来源（Stage 0.3）
+   纸木材质色阶、三层暖棕阴影、中文出版排版阶梯、圆角与减动效时长契约。
+   ========================================================================== */
+
+:root {
+  /* 1. 纸木色阶（全部文本组合满足 WCAG AA >= 4.5:1） */
+  --paper-ground: #f1ede4;
+  --paper-sheet: #faf7f0;
+  --paper-warm: #f3ede0;
+  --paper-elevated: #fffdf7;
+  --paper-desk-base: #e9e4d9;
+
+  --ink-primary: #202720;
+  --ink-body: #2d352d;
+  --ink-secondary: #4e574d;
+  --ink-muted: #5d6458;
+
+  --accent-moss: #3a5742;
+  --accent-moss-hover: #28402f;
+  --accent-moss-tint: rgba(58, 87, 66, 0.08);
+  --accent-wood: #8b5a3c;
+  --accent-terracotta: #b86c4b;
+
+  --rule-subtle: rgba(112, 98, 78, 0.20);
+  --rule-strong: rgba(112, 98, 78, 0.36);
+  --focus-ring: #3a5742;
+  --focus-ring-warm: #79541c;
+
+  /* 2. 三层暖棕纸面阴影（拒绝冷黑纯灰） */
+  --shadow-paper-sm: 0 2px 6px rgba(42, 33, 22, 0.08), 0 1px 2px rgba(42, 33, 22, 0.05);
+  --shadow-paper-md: 0 8px 22px rgba(42, 33, 22, 0.13), 0 2px 6px rgba(42, 33, 22, 0.07);
+  --shadow-paper-lg: 0 28px 80px rgba(34, 26, 18, 0.24), 0 6px 18px rgba(34, 26, 18, 0.10);
+
+  /* 3. 中文编辑排版字体栈与字级阶梯 */
+  --font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+  --font-sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --text-xs: 12.5px;
+  --text-sm: 14px;
+  --text-body: 16px;
+  --text-lead: 17px;
+  --text-h2: clamp(22px, 2.2vw, 28px);
+  --leading-body: 1.96;
+
+  /* 4. 统一圆角、控件高度与纸面动效时长 */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --control-height: 36px;
+  --control-height-touch: 44px;
+
+  --dur-fast: 140ms;
+  --dur-base: 220ms;
+  --dur-slow: 360ms;
+  --ease-paper: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* 兼容既有别名（零回归映射） */
+  --rd-paper: var(--paper-ground);
+  --rd-sheet: var(--paper-sheet);
+  --rd-sheet-warm: var(--paper-warm);
+  --rd-ink: var(--ink-primary);
+  --rd-ink-body: var(--ink-body);
+  --rd-ink-soft: var(--ink-secondary);
+  --rd-muted: var(--ink-muted);
+  --rd-rule: var(--rule-subtle);
+  --rd-rule-strong: var(--rule-strong);
+  --rd-accent: var(--accent-moss);
+  --rd-accent-tint: var(--accent-moss-tint);
+  --rd-wood: var(--accent-wood);
+  --rd-serif: var(--font-serif);
+  --rd-sans: var(--font-sans);
+}
+
+@media (max-width: 760px) {
+  :root {
+    --text-body: 15.5px;
+    --control-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0.01ms;
+    --dur-base: 0.01ms;
+    --dur-slow: 0.01ms;
+  }
+}
+
+/* 等宽数字对齐：年份、事件日期、页码与数量标记 */
+time,
+.story-year,
+.story-page-num,
+.event-date,
+.person-num,
+.sound-slider output {
+  font-variant-numeric: tabular-nums;
+}
