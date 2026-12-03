@@ -149,9 +149,10 @@ export default function DeskHome({onEntrance,onBrowse,onSearch,onAsk,askLabel,la
 
   const layoutParam=flags.get('layout');
   const styleParam=flags.get('style');
+  const defaultStyle=layoutParam==='A'?'unified':'editorial';
   const initialStyle=['physical','editorial','unified'].includes(styleParam)
     ? styleParam
-    : layoutParam==='A' ? 'unified' : 'editorial';
+    : defaultStyle;
   const [styleMode,setStyleMode]=useState(initialStyle);
   const edition=layoutParam==='B'?'B':'A';
   function changeStyle(event){
@@ -159,7 +160,7 @@ export default function DeskHome({onEntrance,onBrowse,onSearch,onAsk,askLabel,la
     setStyleMode(next);
     try{
       const url=new URL(location.href);
-      if(next==='editorial')url.searchParams.delete('style');
+      if(next===defaultStyle)url.searchParams.delete('style');
       else url.searchParams.set('style',next);
       history.replaceState(history.state,'',url.pathname+url.search+url.hash);
     }catch{}

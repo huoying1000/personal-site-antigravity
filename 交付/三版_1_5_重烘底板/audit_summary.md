@@ -51,10 +51,10 @@ http://127.0.0.1:4285/
     "triangles": "45366",
     "view": "wide",
     "quality": "default",
-    "drawMs": "756.5"
+    "drawMs": "777.2000000029802"
   },
-  "domContentLoadedMs": 159.70000000298023,
-  "observedReadyAfterGateMs": 1847.7999999970198,
+  "domContentLoadedMs": 134.20000000298023,
+  "observedReadyAfterGateMs": 1876.8000000044703,
   "readyFrame": "home_1440_day.png",
   "posterMeanRgb": [
     228.54292002934702,
@@ -120,10 +120,10 @@ http://127.0.0.1:4285/
     "triangles": "45366",
     "view": "wide",
     "quality": "default",
-    "drawMs": "672.5"
+    "drawMs": "688.8999999985099"
   },
-  "domContentLoadedMs": 112.79999999701977,
-  "observedReadyAfterGateMs": 1227.2999999970198,
+  "domContentLoadedMs": 120,
+  "observedReadyAfterGateMs": 1329.6000000014901,
   "readyFrame": "home_1440_night.png",
   "posterMeanRgb": [
     135.2506725360724,
@@ -131,16 +131,16 @@ http://127.0.0.1:4285/
     103.90413303986304
   ],
   "readyMeanRgb": [
-    140.46417216923453,
-    117.66593299095133,
-    95.54536561506481
+    140.29567131327954,
+    117.37441917339203,
+    94.25091709464417
   ],
   "absChannelDelta": [
-    5.213499633162144,
-    4.570310589386153,
-    8.35876742479823
+    5.044998777207155,
+    4.861824406945459,
+    9.653215945218875
   ],
-  "paperRgbDelta": 6.047525882448842
+  "paperRgbDelta": 6.5200130431238295
 }
 ```
 
@@ -189,10 +189,10 @@ http://127.0.0.1:4285/
     "triangles": "45366",
     "view": "narrow",
     "quality": "default",
-    "drawMs": "677.1000000014901"
+    "drawMs": "494.8999999985099"
   },
-  "domContentLoadedMs": 111.90000000596046,
-  "observedReadyAfterGateMs": 1184.5,
+  "domContentLoadedMs": 116.5,
+  "observedReadyAfterGateMs": 1018.5,
   "readyFrame": "home_390_day.png",
   "posterMeanRgb": [
     227.37400318979266,
@@ -258,10 +258,10 @@ http://127.0.0.1:4285/
     "triangles": "45366",
     "view": "narrow",
     "quality": "default",
-    "drawMs": "562.6000000014901"
+    "drawMs": "508.20000000298023"
   },
-  "domContentLoadedMs": 112.89999999850988,
-  "observedReadyAfterGateMs": 1057.3999999985099,
+  "domContentLoadedMs": 117.10000000149012,
+  "observedReadyAfterGateMs": 1066,
   "readyFrame": "home_390_night.png",
   "posterMeanRgb": [
     140.58931419457736,
@@ -269,16 +269,16 @@ http://127.0.0.1:4285/
     109.24401913875599
   ],
   "readyMeanRgb": [
-    136.8604465709729,
-    115.60446570972887,
-    94.74082934609251
+    138.25837320574163,
+    116.43381180223285,
+    94.21212121212122
   ],
   "absChannelDelta": [
-    3.728867623604458,
-    11.984848484848484,
-    14.503189792663477
+    2.330940988835721,
+    11.155502392344502,
+    15.03189792663477
   ],
-  "paperRgbDelta": 10.072301967038806,
+  "paperRgbDelta": 9.506113769271664,
   "crop": "crop_390_night_560x380.png",
   "cropRectPx": [
     435,
@@ -334,10 +334,10 @@ http://127.0.0.1:4285/
     "triangles": "45366",
     "view": "narrow",
     "quality": "default",
-    "drawMs": "500.5"
+    "drawMs": "438.6000000014901"
   },
-  "domContentLoadedMs": 123.89999999850988,
-  "observedReadyAfterGateMs": 991.8999999985099,
+  "domContentLoadedMs": 143.29999999701977,
+  "observedReadyAfterGateMs": 992.6999999955297,
   "readyFrame": "home_360_day.png",
   "posterMeanRgb": [
     227.37235023041475,
@@ -403,10 +403,10 @@ http://127.0.0.1:4285/
     "triangles": "45366",
     "view": "narrow",
     "quality": "default",
-    "drawMs": "507.19999999552965"
+    "drawMs": "453.5"
   },
-  "domContentLoadedMs": 119,
-  "observedReadyAfterGateMs": 1006.7000000029802,
+  "domContentLoadedMs": 117.89999999850988,
+  "observedReadyAfterGateMs": 1016.7000000029802,
   "readyFrame": "home_360_night.png",
   "posterMeanRgb": [
     140.85069124423964,
@@ -414,16 +414,16 @@ http://127.0.0.1:4285/
     109.51428571428572
   ],
   "readyMeanRgb": [
-    137.08202764976957,
-    115.8073732718894,
-    94.88755760368663
+    138.4,
+    116.54746543778802,
+    94.32165898617511
   ],
   "absChannelDelta": [
-    3.7686635944700697,
-    12.073732718894007,
-    14.626728110599089
+    2.4506912442396356,
+    11.33364055299539,
+    15.19262672811061
   ],
-  "paperRgbDelta": 10.156374807987723
+  "paperRgbDelta": 9.658986175115212
 }
 ```
 
@@ -464,9 +464,9 @@ http://127.0.0.1:4285/
     "triangles": "45366",
     "view": "narrow",
     "quality": "default",
-    "drawMs": "394.40000000596046"
+    "drawMs": "335.1000000014901"
   },
-  "domContentLoadedMs": 107.89999999850988,
+  "domContentLoadedMs": 112.39999999850988,
   "observedReadyAfterGateMs": null,
   "readyFrame": "baseline_home_390_night.png",
   "crop": "baseline_crop_390_night_560x380.png",

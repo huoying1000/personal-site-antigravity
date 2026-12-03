@@ -483,9 +483,9 @@ export async function prepare(canvas, fit, signal) {
     weight.value=amount;
     duskWeight.value=dusk;
     keyDay.intensity=3.65*(1-amount);
-    keyNight.intensity=1.08*amount;
+    keyNight.intensity=0.72*amount;
     cool.intensity=.12*amount;
-    hem.intensity=T.MathUtils.lerp(1.24,0.24,amount)+0.06*dusk;
+    hem.intensity=T.MathUtils.lerp(1.24,0.42,amount)+0.06*dusk;
     hem.color.copy(daySky).lerp(nightSky,amount).lerp(duskSky,0.28*dusk);
     hem.groundColor.copy(dayGround).lerp(nightGround,amount).lerp(duskGround,0.22*dusk);
     ({gain:exposure,fill:paperFill}=paperLight(fit,amount));
@@ -500,7 +500,7 @@ export async function prepare(canvas, fit, signal) {
     shadowStrength=day?1-T.MathUtils.smoothstep(amount,.32,.5):T.MathUtils.smoothstep(amount,.5,.68);
     keyDay.shadow.intensity=keyNight.shadow.intensity=shadowStrength;
     receiver.material.color.copy(dayShadowCol).lerp(nightShadowCol,amount);
-    receiver.material.opacity=T.MathUtils.lerp(.46,.58,amount);
+    receiver.material.opacity=T.MathUtils.lerp(.36,.20,amount);
     if(lastQuality!==quality){
       currentShadowPixels=shadowSize(quality);
       for(const light of [keyDay,keyNight]){

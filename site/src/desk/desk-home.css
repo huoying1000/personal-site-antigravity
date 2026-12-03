@@ -28,7 +28,7 @@
 .desk-canvas { opacity:0; pointer-events:none; touch-action:pan-y; }
 .desk-frame[data-mode=ready] .desk-canvas { opacity:1; pointer-events:auto; }
 .desk-frame[data-mode=ready][data-hover]:not([data-hover=""]) .desk-canvas { cursor:pointer; }
-.desk-frame[data-mode=ready] picture { visibility:hidden; }
+.desk-frame[data-mode=ready] picture { visibility:hidden; transition:visibility 0ms linear 260ms; }
 .desk-retry { position:absolute; right:12px; bottom:10px; padding:8px 12px; border-radius:3px; border:1px solid #c9bba4; background:#efe8da; color:#28261d; cursor:pointer; }
 .desk-entries { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border:1px solid var(--desk-seam); background:#efeade; }
 .desk-entries button { display:grid; grid-template-columns:1fr auto; justify-items:start; text-align:left; gap:3px; min-width:0; padding:11px 20px; min-height:66px; border:0; background:transparent; color:var(--desk-ink); cursor:pointer; font-weight:600; }
