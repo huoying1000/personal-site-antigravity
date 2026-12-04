@@ -1,6 +1,6 @@
 {
   "task": "立体手记 · Google Antigravity 整站美术交接",
-  "phase": "Gate 4 终审待作者拍板：全站 Phase 0–10（34 个小阶段）已全部完成并封存校验 终版候选_V16.zip（1757 files，SHA-256 00f2fec57718...），未合并 main，未公网部署，等待作者终审与单独发布授权",
+  "phase": "Gate 4 作者已审定通过：全站 Phase 0–10（34 个小阶段）与 终版候选_V16.zip（1757 files，SHA-256 00f2fec57718...）正式通过终审；仍停留在 antigravity/redesign 分支，未合并 main、未公网部署，等待作者下一步指令",
   "date": "2026-12-04",
   "additionalCostCny": 0,
   "deployed": false,
@@ -13,7 +13,8 @@
     "round": 1,
     "kind": "gate",
     "owner": "antigravity",
-    "status": "gate4_awaiting_author_final_signoff",
+    "status": "gate4_approved_awaiting_release_instruction",
+    "gate4ApprovedAt": "2026-12-04T02:20:25-08:00",
     "codexModel": "gpt-6.2-astra",
     "codexReasoningEffort": "high",
     "codexFallbackChain": ["gpt-6.2-astra", "gpt-6.2-sol", "default"],
