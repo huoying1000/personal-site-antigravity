@@ -1,13 +1,14 @@
 import {deskV17Enabled,v17LightAt,v17MediaPath} from './v17-clock.mjs';
 import {mediaMode,mediaPath,mediaScale} from './a24-media-b1.mjs';
 import React, { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
-import LightingControl from '../lighting/LightingControl.jsx';
+import LightingControl, { GalleryHours } from '../lighting/LightingControl.jsx';
 import SoundControl from '../audio/SoundControl.jsx';
 import { lightingStore } from '../lighting/lighting-store.js';
 import { posterAtMinute } from './a22-poster.mjs';
 import { useDeskIntent } from './a23-intent.mjs';
 import { nightMix } from './a24-hybrid-clock.mjs';
 import './desk-home.css';
+import './gallery-home.css';
 
 const base=import.meta.env.BASE_URL;
 const compact=matchMedia('(max-width: 760px)');
@@ -196,7 +197,7 @@ export default function DeskHome({onEntrance,onBrowse,onSearch,onAsk,askLabel,la
     work:{hint:'六空间 · 作品与手记',tag:'书桌下沿'}
   };
   return <main className="desk-home v14-desk a2-home redesign-desk" data-layout={edition} data-style={styleMode}
-    data-desk-version={version} data-desk-light={poster}>
+    data-desk-version={version} data-desk-light={poster} data-gallery-hour={clock?.first}>
     <header className="desk-top">
       <div className="a2-masthead">
         <h1>立体手记</h1>
@@ -229,6 +230,7 @@ export default function DeskHome({onEntrance,onBrowse,onSearch,onAsk,askLabel,la
       </div>
     </header>
     <div className="desk-body">
+      {clock && <GalleryHours />}
       <div className="a2-edition" data-desk-version={version}>
       <div ref={frame} className="desk-frame" data-d2="" data-desk-version={version} data-mode={loadScene?state:'poster'}
           data-light={poster} data-atmosphere={atmosphereActive?'on':'off'} data-poster-minute={minute} data-poster-mix={nightMix(minute)} data-hover={hover||''}
@@ -251,7 +253,7 @@ export default function DeskHome({onEntrance,onBrowse,onSearch,onAsk,askLabel,la
         </div>
       </div>
         <nav className="desk-entries" aria-label="书桌入口">
-          {entries.map(([id,title,name])=><button type="button" key={id} ref={node=>{buttons.current[id]=node;}}
+          {entries.map(([id,title,name],index)=><button type="button" key={id} ref={node=>{buttons.current[id]=node;}}
             aria-label={name} data-desk-entry={id} data-highlighted={hover===id}
             data-cover-spaces={id==='people'?'':undefined}
             data-cover-content={id==='work'?'':undefined}
@@ -270,6 +272,7 @@ export default function DeskHome({onEntrance,onBrowse,onSearch,onAsk,askLabel,la
             onBlur={()=>{if(id==='story')live.current?.setStoryPreview('focus',false);}}
             onClick={event=>choose(id,event.currentTarget)}>
               <span className="desk-entry-chip">
+                {version==='v17' && styleMode==='editorial' && <span className="gallery-entry-number" aria-hidden="true">0{index+1}</span>}
                 <span className="desk-entry-title">{title}</span>
                 <small className="desk-entry-meta">{entryMeta[id].hint}</small>
                 <span className="desk-entry-arrow" aria-hidden="true">↗</span>
