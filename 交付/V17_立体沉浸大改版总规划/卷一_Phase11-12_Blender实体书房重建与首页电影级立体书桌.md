@@ -41,7 +41,8 @@
 >    - 用 Pillow 计算 `V-01`（感知差异率 / `1 - SSIM` 近似结构差异）、`V-02`（夜间 `P95 / max(P10, 8)` 明暗动态比）、`V-03`（3D Canvas 占视口高度比 `vh`）、`V-05`（鼠标左→右移动前后画布像素差分以实证 3D 视差生效，并在 `prefers-reduced-motion: reduce` 下实证归零）；
 >    - 集成调用 `tools/site_audit_routes.py` 回归检查，同时断言 `consoleErrors === 0`、`pageErrors === 0`、`externalRequests === 0`、`firstVisitAudioRequests === 0`、`overflowX === 0`；
 >    - 输出 `v17_audit_report.json` 与 `v17_audit_summary.md`。
-> 4. 对当前 V16 进行一次干跑测试验证脚本零报错运行完毕，保存快照 `V17_11_1_反差验收引擎`，提交并推送至 `codex/v17-immersion`，立即进入小阶段 `11.2`。
+> 4. 对当前 V16 进行一次干跑测试验证脚本零报错运行完毕，保存快照 `V17_11_1_反差验收引擎`，提交并推送至 `codex/v17-immersion`。
+> 5. **⏸️ 模型切换自动停顿**：因下一段 `11.2 ~ 11.4` 需切换为 **`gpt-6.2-astra / high`**，请在此**立刻自动停止**，按总流程标准模板提醒作者手动切换模型，待作者回复「继续」后再开始 `11.2`。
 
 ---
 
@@ -79,7 +80,7 @@
 >    - 在桌面安全视觉区精细建模并摆放实体静物群：实木黄铜鹅颈亚麻褶皱台灯（`DeskLamp_V17`）、胡桃木掏空文具托盘、拉丝老黄铜镇纸（Metallic `0.94`）、黑檀木黄铜尖钢笔、倾斜 `11°` 的多层牛皮纸信封 + 立体朱砂火漆印（`#922f24`）+ 手工切纸干花书签；
 >    - 在 `layers-v17.json` 中导出升级后的 `wide`（更具沉浸坐姿纵深的自然透视视角）与 `narrow` 相机参数及重新投影校准的精确 `anchors` 像素坐标。
 > 2. 导出 `site/public/v17/desk-v17.glb`（不含未完成的书本替换部分，或与旧书本临时装配验证）并运行 Blender Cycles 离线预检渲染两张检查图 `交付/V17_视觉验收/11_2_blender_desk_day.png` 与 `11_2_blender_desk_night.png`，自检无穿模、无漂浮悬空（所有静物精确贴地形成 Contact Shadow）、无塑料反光。
-> 3. 保存快照 `V17_11_2_胡桃木桌面静物`，提交推送至 `codex/v17-immersion`，继续进入小阶段 `11.3`。
+> 3. 保存快照 `V17_11_2_胡桃木桌面静物`，提交推送至 `codex/v17-immersion`（与 `11.3` 同为 `gpt-6.2-astra / high`，免切换直接自动连续进入 `11.3`）。
 
 ---
 
@@ -117,7 +118,7 @@
 >    - 两条从书脊垂落至胡桃木桌面的燕尾编织丝带书签，独立命名为 `Ribbon_Bookmark_Primary`（朱砂红）与 `Ribbon_Bookmark_Secondary`（原麻金褐）。
 > 3. 将手记本与 `11.2` 的胡桃木书房桌面/静物群无穿模装配导出为 `site/public/v17/desk-v17.glb`，同步更新 `site/public/v17/layers-v17.json`。
 > 4. 用 Blender Cycles 渲染两张书本斜角微距检查图保存到 `交付/V17_视觉验收/11_3_book_closeup_day.png` 与 `11_3_book_popup_angle.png`（验证翻起 `32°` 时 Pop-up 折层完全不穿模且纸艺投影犀利优雅）。
-> 5. 保存快照 `V17_11_3_精装立体手记`，提交推送至 `codex/v17-immersion`，立即进入小阶段 `11.4`。
+> 5. 保存快照 `V17_11_3_精装立体手记`，提交推送至 `codex/v17-immersion`（与 `11.4` 同为 `gpt-6.2-astra / high`，免切换直接自动连续进入 `11.4`）。
 
 ---
 
@@ -154,7 +155,8 @@
 >    - **`night`**：关闭日光，点亮 `DeskLamp_V17` `2650K` 暖黄聚光锥 + 亚麻灯罩透光次表面暖晕 + 极微弱 `9500K` 窗外月光金属边缘轮廓光，确保纸面高光与桌外暗角形成强烈电影级明暗比（`≥ 4.5:1`）；
 > 2. 按 `layers-v17.json` 精确机位分别渲染 `wide`（高分辨率主画幅）与 `narrow` 的 `plate`（不含实时可动书本/仅留静物与桌面真实投影）与 `poster`（含完整静置书本，供首帧零闪烁与 WebGL 禁用降级展示），转为高质量 WebP 存入 `site/public/v17/plates/`；
 > 3. 同步导出 `site/public/v17/lighting-v17.json`，记录每个时段实时 Three.js 需匹配的主光方向、颜色、强度、聚光锥参数与暗角曲线，保证实时书本与重烘底板无缝咬合、无接缝色差；
-> 4. 将 5 时段 `wide` `poster` 拼成一张预览总览图保存至 `交付/V17_视觉验收/11_4_five_clocks_overview.png` 供审视。保存快照 `V17_11_4_五时段电影重烘`，提交推送至 `codex/v17-immersion`，正式进入 Phase 12（小阶段 `12.1`）。
+> 4. 将 5 时段 `wide` `poster` 拼成一张预览总览图保存至 `交付/V17_视觉验收/11_4_five_clocks_overview.png` 供审视。保存快照 `V17_11_4_五时段电影重烘`，提交推送至 `codex/v17-immersion`。
+> 5. **⏸️ 模型切换自动停顿**：因下一阶段 `12.1` 需切换为 **`gpt-6.2-sol / high`**，请在此**立刻自动停止**，提醒作者手动切换模型，待作者回复「继续」后再进入 `12.1`。
 
 ---
 
@@ -188,7 +190,8 @@
 > 1. 接入 `site/public/v17/` 资产通道（`layers-v17.json`、`desk-v17.glb`、5 时段 `plates/*.webp` 与 `lighting-v17.json`），支持 `dawn / noon / afternoon / dusk / night` 全 5 时段真实底板与实时光源自动对齐（保留任意异常时自动回退至 `v14/` 的安全熔断）；
 > 2. 在桌面宽屏模式下实现平滑阻尼 3D 指针微视差机位（水平 `±2.4°`、俯仰 `±1.5°`，指数阻尼 `6.5`），并通过精确深度平面投影与 `1.045×` 安全边距消除一切露边或书本底影漂移穿帮；
 > 3. 确保实时相机矩阵同步驱动 Raycaster 点击拾取与 DOM 锚点定位，且指针静止收稳后自动停帧节能；在 `prefers-reduced-motion: reduce` 或窄屏触控模式下自动关闭视差；
-> 4. 运行 `npm run build` 与 `python3 tools/v17_visual_audit.py --stage 12.1 --check-parallax ...`，确认 V16 vs V17 视觉差异率 `V-01 ≥ 18%`、夜间明暗比 `V-02 ≥ 4.5:1`、视差位移实测有效、0 报错 0 外链。保存快照 `V17_12_1_实时接入与微视差`，提交推送至 `codex/v17-immersion`，继续进入 `12.2`。
+> 4. 运行 `npm run build` 与 `python3 tools/v17_visual_audit.py --stage 12.1 --check-parallax ...`，确认 V16 vs V17 视觉差异率 `V-01 ≥ 18%`、夜间明暗比 `V-02 ≥ 4.5:1`、视差位移实测有效、0 报错 0 外链。保存快照 `V17_12_1_实时接入与微视差`，提交推送至 `codex/v17-immersion`。
+> 5. **⏸️ 模型切换自动停顿**：因下一阶段 `12.2`（GLSL 动态光影与浮尘）需切换为 **`gpt-6.2-astra / high`**，请在此**立刻自动停止**，提醒作者手动切换模型，待作者回复「继续」后再进入 `12.2`。
 
 ---
 
@@ -219,7 +222,8 @@
 > 1. **日间窗影慢曳 Gobo Shader**：为 `dawn / noon / afternoon / dusk` 叠加贴合桌面与书页的斜向柔和树影摇曳光斑（周期 `9s~14s`，极其柔和细腻，保证手记文字对比度仍 ≥ WCAG AA 4.5:1）；
 > 2. **光束 3D 浮尘粒子**：在斜阳或台灯光束路径中布置 `42` 颗极柔和散景微尘（自定义柔圆点片元 Shader、低透明度 `0.12~0.28`、慢速布朗漂浮），在低质量模式与 `prefers-reduced-motion: reduce` 下自动关闭；
 > 3. **深夜台灯体积光锥 + 电影级暖暗角**：在 `night` 时段于 `DeskLamp_V17` 灯口下方渲染菲涅耳边缘柔化的琥珀暖光锥，并配合 `desk-home.css` 的深胡桃暖暗角，让手记页面成为暗夜里唯一温暖发光的舞台焦点；
-> 4. 完整实现 `dispose()` 清理所有自定义几何与 Shader 材质，验证切出首页后无 WebGL 泄漏。运行 `npm run build` 与 `tools/v17_visual_audit.py --stage 12.2 ...`，保存快照 `V17_12_2_动态光影大气`，提交推送至 `codex/v17-immersion`，进入 `12.3`。
+> 4. 完整实现 `dispose()` 清理所有自定义几何与 Shader 材质，验证切出首页后无 WebGL 泄漏。运行 `npm run build` 与 `tools/v17_visual_audit.py --stage 12.2 ...`，保存快照 `V17_12_2_动态光影大气`，提交推送至 `codex/v17-immersion`。
+> 5. **⏸️ 模型切换自动停顿**：因下一阶段 `12.3` 需切换为 **`gpt-6.2-sol / high`**，请在此**立刻自动停止**，提醒作者手动切换模型，待作者回复「继续」后再进入 `12.3`。
 
 ---
 
@@ -248,7 +252,8 @@
 > 1. 为 `P110_Card_Hinge` 引入二阶弹簧阻尼物理模型（`stiffness=180, damping=22`）：无论鼠标悬停还是键盘聚焦至开卡入口，右页 3 层 Pop-up 立体卡片均柔和抬升至 `11°` 预演角度，实时刷新阴影贴图以呈现清晰的切纸抬升投影，失焦后自然柔缓回落；
 > 2. 驱动 `Ribbon_Bookmark_Primary` / `Ribbon_Bookmark_Secondary` 随指针掠过与微风产生极克制（`±1.8°`）的丝带摆动；
 > 3. 切换至深夜或黄昏时，为台灯光强赋予 `320ms` 钨丝渐暖曲线；在 `prefers-reduced-motion: reduce` 下所有弹簧与摆动直接静默锁定，零多余动画；
-> 4. 严守首访静音（`firstVisitAudioRequests === 0`）。构建并通过 `tools/v17_visual_audit.py --stage 12.3` 抓取悬停前后对照帧保存至 `交付/V17_视觉验收/12_3_hover_popup_compare.png`。保存快照 `V17_12_3_纸艺微物理交互`，提交推送至 `codex/v17-immersion`，进入本卷压轴阶段 `12.4`。
+> 4. 严守首访静音（`firstVisitAudioRequests === 0`）。构建并通过 `tools/v17_visual_audit.py --stage 12.3` 抓取悬停前后对照帧保存至 `交付/V17_视觉验收/12_3_hover_popup_compare.png`。保存快照 `V17_12_3_纸艺微物理交互`，提交推送至 `codex/v17-immersion`。
+> 5. **⏸️ 模型切换自动停顿**：因压轴阶段 `12.4` 需切换为 **`gpt-6.2-sol / medium`**，请在此**立刻自动停止**，提醒作者手动切换推理强度，待作者回复「继续」后再进入 `12.4`。
 
 ---
 
