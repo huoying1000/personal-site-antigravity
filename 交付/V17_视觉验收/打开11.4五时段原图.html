@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>立体手记 · 五时段原图</title>
+<style>
+:root{color-scheme:dark;background:#22251f;color:#eee8db;font:16px system-ui,sans-serif}
+body{max-width:1360px;margin:0 auto;padding:clamp(12px,3vw,40px)}
+h1{font:normal clamp(22px,3vw,36px) Georgia,serif;margin:0 0 .7em}
+form{display:flex;flex-wrap:wrap;gap:.7em 1.4em;align-items:center;margin-bottom:1em}
+label{display:flex;align-items:center;gap:.5em}select{padding:.4em;background:#33372d;color:inherit;border:1px solid #848574;border-radius:3px}
+a{color:#e2ca9e}figure{margin:0}img{display:block;width:100%;height:auto;max-height:77vh;object-fit:contain;object-position:left}
+figcaption{font-size:.86em;color:#c6c1b5;margin-top:.7em}a:focus-visible,select:focus-visible{outline:3px solid #fac674}
+</style>
+<h1>书桌的五个时刻</h1>
+<form>
+<label>时段 <select id="clock"><option value="dawn">07:00 晨光</option><option value="noon">12:30 正午</option><option value="afternoon" selected>15:30 窗棂斜阳</option><option value="dusk">17:45 暮色</option><option value="night">22:00 夜灯</option></select></label>
+<label>机位 <select id="fit"><option value="wide">桌面</option><option value="narrow">窄屏</option></select></label>
+<label>图层 <select id="layer"><option value="poster">完整首帧</option><option value="plate">空桌底板</option></select></label>
+<a id="original" href="../../site/public/v17/plates/poster-afternoon-wide.webp">打开原像素图</a>
+</form>
+<figure><img id="frame" alt="午后窗棂斜阳下的胡桃木书桌与立体手记" src="../../site/public/v17/plates/poster-afternoon-wide.webp"><figcaption id="caption" aria-live="polite"></figcaption></figure>
+<script>
+const frame=document.querySelector('#frame'),clock=document.querySelector('#clock'),fit=document.querySelector('#fit'),layer=document.querySelector('#layer');
+function show(){
+ const url='../../site/public/v17/plates/'+layer.value+'-'+clock.value+'-'+fit.value+'.webp';
+ frame.alt=[clock,fit,layer].map(s=>s.selectedOptions[0].textContent).join(' · ');
+ frame.src=url; document.querySelector('#original').href=url;
+}
+frame.onload=()=>{document.querySelector('#caption').textContent=frame.alt+' · '+frame.naturalWidth+' × '+frame.naturalHeight+' · Cycles 离线渲染'};
+document.querySelector('form').addEventListener('change',show);
+show();
+</script></html>

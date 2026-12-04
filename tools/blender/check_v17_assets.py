@@ -81,6 +81,26 @@ def check(stage):
                     popup:['Popup back | portal','Popup middle | arch','Popup front | crest','Ribbon_Bookmark_Primary','Ribbon_Bookmark_Secondary'].map(n=>[n,nodes.has(n)]),
                     browser:navigator.userAgent};
             }""")
+            if stage=='11.4':
+                data['browserMedia']=page.evaluate("""async () => {
+                    const rows=[];
+                    for(const fit of ['wide','narrow']){
+                        const size=fit==='wide'?[2480,1334]:[1086,960];
+                        for(const time of ['dawn','noon','afternoon','dusk','night']){
+                            for(const kind of ['poster','plate']){
+                                const file=kind+'-'+time+'-'+fit+'.webp';
+                                const r=await fetch('/v17/plates/'+file);
+                                const blob=await r.blob();
+                                const start=performance.now();
+                                const bitmap=await createImageBitmap(blob);
+                                if(!r.ok || bitmap.width!==size[0] || bitmap.height!==size[1])throw Error(file);
+                                rows.push({file,bytes:blob.size,width:bitmap.width,height:bitmap.height,decodeMs:performance.now()-start});
+                                bitmap.close();
+                            }
+                        }
+                    }
+                    return rows;
+                }""")
             browser.close()
         if data['missingDepth'] or data['pivotError']>.00001 or max(max(a.values()) for a in data['anchorErrorsPx'].values())>.06:
             raise ValueError(data)
@@ -100,6 +120,7 @@ def check(stage):
                 ref=Image.open(ROOT/f'site/public/v14/poster-{key}-{fit}.webp').convert('RGB')
                 im=Image.open(dist/f'v17/plates/poster-{clock}-{fit}.webp').convert('RGB')
                 results[f'{clock}-{fit}']={'V02':contrast(im),'offlineDeltaFromV14Poster':structure_delta(ref,im)}
+        assert min(v['offlineDeltaFromV14Poster'] for v in results.values())>=.18, results
         data['offlinePoster']=results
         assert min(v['V02']['ratio'] for v in results.values())>=4.5, results
     (QA/f'{stage}_asset-check.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf8',newline='\n')

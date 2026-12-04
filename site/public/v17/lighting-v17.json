@@ -1,0 +1,408 @@
+{
+  "version": 1,
+  "workingSpace": "linear sRGB",
+  "display": "AgX - Medium High Contrast",
+  "exposureEV": 0,
+  "worldAxes": "Three.js Y up, metres",
+  "profiles": {
+    "dawn": {
+      "time": "07:00",
+      "sun": {
+        "type": "directional",
+        "fromTarget": [
+          -0.8516507148742676,
+          0.3420201539993286,
+          0.3971312642097473
+        ],
+        "kelvin": 5100,
+        "rgbLinear": [
+          1.0,
+          0.7911600666417269,
+          0.6400063493402229
+        ],
+        "irradiance": 2.3,
+        "angularDiameterDeg": 3.4,
+        "azimuthDeg": -25,
+        "elevationDeg": 20
+      },
+      "sky": {
+        "type": "area",
+        "position": [
+          0.11999999731779099,
+          0.47999998927116394,
+          -0.27000001072883606
+        ],
+        "target": [
+          -0.21,
+          0.025,
+          0.08
+        ],
+        "diameterM": 0.38,
+        "watts": 3.0,
+        "kelvin": 8300,
+        "rgbLinear": [
+          0.6948409822404864,
+          0.7710358004973497,
+          1.0
+        ]
+      },
+      "lamp": {
+        "type": "spot",
+        "position": [
+          -0.383,
+          0.185,
+          -0.108
+        ],
+        "target": [
+          -0.172,
+          0.023,
+          0.156
+        ],
+        "fullAngleDeg": 89,
+        "threeHalfAngleRad": 0.7766715171374766,
+        "edgeBlend": 0.77,
+        "watts": 0,
+        "kelvin": 2650,
+        "rgbLinear": [
+          1.0,
+          0.37555959655131566,
+          0.0870800001383173
+        ],
+        "decay": 2,
+        "bulbBounceWatts": 0.0
+      },
+      "worldRgb": [
+        0.05928000062704086,
+        0.06536000221967697,
+        0.07599999755620956
+      ],
+      "vignette": "physical beam falloff; no screen vignette",
+      "units": "Cycles watts for local sources; directional irradiance W/m². Calibrate Three intensities against paired render patches."
+    },
+    "noon": {
+      "time": "12:30",
+      "sun": {
+        "type": "directional",
+        "fromTarget": [
+          -0.37741729617118835,
+          0.9205048680305481,
+          -0.10112866014242172
+        ],
+        "kelvin": 5650,
+        "rgbLinear": [
+          1.0,
+          0.8727639014475739,
+          0.7665262417427176
+        ],
+        "irradiance": 3.4,
+        "angularDiameterDeg": 2.1,
+        "azimuthDeg": 15,
+        "elevationDeg": 67
+      },
+      "sky": {
+        "type": "area",
+        "position": [
+          0.11999999731779099,
+          0.47999998927116394,
+          -0.27000001072883606
+        ],
+        "target": [
+          -0.21,
+          0.025,
+          0.08
+        ],
+        "diameterM": 0.38,
+        "watts": 7.2,
+        "kelvin": 7300,
+        "rgbLinear": [
+          0.8250146226509943,
+          0.8500121989295921,
+          1.0
+        ]
+      },
+      "lamp": {
+        "type": "spot",
+        "position": [
+          -0.383,
+          0.185,
+          -0.108
+        ],
+        "target": [
+          -0.172,
+          0.023,
+          0.156
+        ],
+        "fullAngleDeg": 89,
+        "threeHalfAngleRad": 0.7766715171374766,
+        "edgeBlend": 0.77,
+        "watts": 0,
+        "kelvin": 2650,
+        "rgbLinear": [
+          1.0,
+          0.37555959655131566,
+          0.0870800001383173
+        ],
+        "decay": 2,
+        "bulbBounceWatts": 0.0
+      },
+      "worldRgb": [
+        0.05928000062704086,
+        0.06536000221967697,
+        0.07599999755620956
+      ],
+      "vignette": "physical beam falloff; no screen vignette",
+      "units": "Cycles watts for local sources; directional irradiance W/m². Calibrate Three intensities against paired render patches."
+    },
+    "afternoon": {
+      "time": "15:30",
+      "sun": {
+        "type": "directional",
+        "fromTarget": [
+          -0.6160950064659119,
+          0.5591928958892822,
+          0.5547344088554382
+        ],
+        "kelvin": 4400,
+        "rgbLinear": [
+          1.0,
+          0.6816580039598356,
+          0.4759500335280736
+        ],
+        "irradiance": 4.7,
+        "angularDiameterDeg": 1.35,
+        "azimuthDeg": -42,
+        "elevationDeg": 34
+      },
+      "sky": {
+        "type": "area",
+        "position": [
+          0.11999999731779099,
+          0.47999998927116394,
+          -0.27000001072883606
+        ],
+        "target": [
+          -0.21,
+          0.025,
+          0.08
+        ],
+        "diameterM": 0.38,
+        "watts": 1.45,
+        "kelvin": 7800,
+        "rgbLinear": [
+          0.7479710518819773,
+          0.8040014735046248,
+          1.0
+        ]
+      },
+      "lamp": {
+        "type": "spot",
+        "position": [
+          -0.383,
+          0.185,
+          -0.108
+        ],
+        "target": [
+          -0.172,
+          0.023,
+          0.156
+        ],
+        "fullAngleDeg": 89,
+        "threeHalfAngleRad": 0.7766715171374766,
+        "edgeBlend": 0.77,
+        "watts": 0,
+        "kelvin": 2650,
+        "rgbLinear": [
+          1.0,
+          0.37555959655131566,
+          0.0870800001383173
+        ],
+        "decay": 2,
+        "bulbBounceWatts": 0.0
+      },
+      "worldRgb": [
+        0.0257399994879961,
+        0.028379999101161957,
+        0.032999999821186066
+      ],
+      "vignette": "physical beam falloff; no screen vignette",
+      "units": "Cycles watts for local sources; directional irradiance W/m². Calibrate Three intensities against paired render patches."
+    },
+    "dusk": {
+      "time": "17:45",
+      "sun": {
+        "type": "directional",
+        "fromTarget": [
+          -0.9327081441879272,
+          0.27563735842704773,
+          0.232550248503685
+        ],
+        "kelvin": 3100,
+        "rgbLinear": [
+          1.0,
+          0.45902304261916216,
+          0.17683305266892563
+        ],
+        "irradiance": 2.8,
+        "angularDiameterDeg": 1.8,
+        "azimuthDeg": -14,
+        "elevationDeg": 16
+      },
+      "sky": {
+        "type": "area",
+        "position": [
+          0.11999999731779099,
+          0.47999998927116394,
+          -0.27000001072883606
+        ],
+        "target": [
+          -0.21,
+          0.025,
+          0.08
+        ],
+        "diameterM": 0.38,
+        "watts": 1.05,
+        "kelvin": 8400,
+        "rgbLinear": [
+          0.6860186269417164,
+          0.7654548988703282,
+          1.0
+        ]
+      },
+      "lamp": {
+        "type": "spot",
+        "position": [
+          -0.383,
+          0.185,
+          -0.108
+        ],
+        "target": [
+          -0.172,
+          0.023,
+          0.156
+        ],
+        "fullAngleDeg": 89,
+        "threeHalfAngleRad": 0.7766715171374766,
+        "edgeBlend": 0.77,
+        "watts": 5.1,
+        "kelvin": 2650,
+        "rgbLinear": [
+          1.0,
+          0.37555959655131566,
+          0.0870800001383173
+        ],
+        "decay": 2,
+        "bulbBounceWatts": 0.195
+      },
+      "worldRgb": [
+        0.05928000062704086,
+        0.06536000221967697,
+        0.07599999755620956
+      ],
+      "vignette": "physical beam falloff; no screen vignette",
+      "units": "Cycles watts for local sources; directional irradiance W/m². Calibrate Three intensities against paired render patches."
+    },
+    "night": {
+      "time": "22:00",
+      "sun": {
+        "type": "directional",
+        "fromTarget": [
+          -0.6160950064659119,
+          0.5591928958892822,
+          0.5547344088554382
+        ],
+        "kelvin": 4400,
+        "rgbLinear": [
+          1.0,
+          0.6816580039598356,
+          0.4759500335280736
+        ],
+        "irradiance": 0,
+        "angularDiameterDeg": 1.35,
+        "azimuthDeg": -42,
+        "elevationDeg": 34
+      },
+      "sky": {
+        "type": "area",
+        "position": [
+          0.11999999731779099,
+          0.47999998927116394,
+          -0.27000001072883606
+        ],
+        "target": [
+          -0.21,
+          0.025,
+          0.08
+        ],
+        "diameterM": 0.38,
+        "watts": 0.76,
+        "kelvin": 9500,
+        "rgbLinear": [
+          0.6126663311008436,
+          0.7177560811218194,
+          1.0
+        ]
+      },
+      "lamp": {
+        "type": "spot",
+        "position": [
+          -0.383,
+          0.185,
+          -0.108
+        ],
+        "target": [
+          -0.172,
+          0.023,
+          0.156
+        ],
+        "fullAngleDeg": 89,
+        "threeHalfAngleRad": 0.7766715171374766,
+        "edgeBlend": 0.77,
+        "watts": 17,
+        "kelvin": 2650,
+        "rgbLinear": [
+          1.0,
+          0.37555959655131566,
+          0.0870800001383173
+        ],
+        "decay": 2,
+        "bulbBounceWatts": 0.65
+      },
+      "worldRgb": [
+        0.007799999788403511,
+        0.00860000029206276,
+        0.009999999776482582
+      ],
+      "vignette": "physical beam falloff; no screen vignette",
+      "units": "Cycles watts for local sources; directional irradiance W/m². Calibrate Three intensities against paired render patches."
+    }
+  },
+  "casters": {
+    "planeCenter": [
+      -0.5671741366386414,
+      0.34373995661735535,
+      0.4261986017227173
+    ],
+    "normal": [
+      -0.6160950064659119,
+      0.5591928958892822,
+      0.5547344088554382
+    ],
+    "u": [
+      0.6691305637359619,
+      0.0,
+      0.7431448101997375
+    ],
+    "v": [
+      0.41556134819984436,
+      0.8290376663208008,
+      -0.3741730749607086
+    ],
+    "mullionPitch": 0.175,
+    "railWidths": [
+      0.008,
+      0.01
+    ],
+    "casterCount": 51
+  },
+  "assets": "plates/{plate|poster}-{profile}-{wide|narrow}.webp"
+}
