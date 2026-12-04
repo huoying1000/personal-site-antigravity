@@ -9,8 +9,11 @@ function angleAt(t){
   return d<=half?25.8*d/half:25.8+17.2*(d-half)/(1-half);
 }
 
-export async function mountHomeScene(canvas,{signal,fit,light,quality,onSelect,onHover,onFrame,onFailure,onFoldReady}){
-  const host=await prepare(canvas,fit,signal);
+export async function mountHomeScene(canvas,{signal,fit,light,quality,onSelect,onHover,onFrame,onFailure,onAssetFailure,onFoldReady,version}){
+  let lightReady;
+  const host=await prepare(canvas,fit,signal,{
+    version,minute:light,onFailure:onAssetFailure,onLightReady:()=>lightReady?.(),
+  });
   const {time,fps,poseSchedule}=host.setup;
   const openMs=time.readerEnter*1000/fps;
   const returnMs=(time.home-time.returnStart+1)*1000/fps;
@@ -18,7 +21,31 @@ export async function mountHomeScene(canvas,{signal,fit,light,quality,onSelect,o
   let phase='idle', sequence=0, angle=0, push=0, frame=0, count=0, move, cue, cuePlayed=false, foldHandedOff=false, startPoint;
   let disposed=false, currentMinute=light, currentQuality=quality, dirty=true, reason='';
 
+  const parallax=version==='v17'&&fit==='wide';
+  const pointer={x:0,y:0,targetX:0,targetY:0,updatedAt:null};
   let densityQuery, observedSize;
+  let lastHint='';
+  lightReady=()=>{dirty=true;invalidate();};
+
+  function advancePointer(now){
+    if(!parallax)return false;
+    const elapsed=pointer.updatedAt===null?1/60:Math.min(.065,(now-pointer.updatedAt)/1000);
+    pointer.updatedAt=now;
+    const gain=1-Math.exp(-elapsed*6.5);
+    const dx=pointer.targetX-pointer.x,dy=pointer.targetY-pointer.y;
+    const unsettled=Math.max(Math.abs(dx),Math.abs(dy))>=.0002;
+    if(dx||dy){
+      pointer.x=unsettled?pointer.x+gain*dx:pointer.targetX;
+      pointer.y=unsettled?pointer.y+gain*dy:pointer.targetY;
+      dirty=true;
+    }
+    if(!unsettled)pointer.updatedAt=null;
+    return unsettled;
+  }
+  function resetPointer(){
+    pointer.targetX=pointer.targetY=0;
+    if(pointer.x||pointer.y)invalidate();
+  }
   function resize(){
     const {width,height}=canvas.getBoundingClientRect();
     const signature=width+'x'+height+'@'+window.devicePixelRatio;
@@ -45,18 +72,31 @@ export async function mountHomeScene(canvas,{signal,fit,light,quality,onSelect,o
     const info=host.info();
     canvas.dataset.lightSummary=JSON.stringify({minute:currentMinute,mix:nightMix(currentMinute),
       shadowSource:info.shadowSource,shadowStrength:info.shadowStrength});
-    const [x,y]=host.project(host.anchors.board.world);
     const desk=canvas.closest('.desk-frame');
-    desk?.style.setProperty('--d2-board-x',x/info.size[0]*100+'%');
-    desk?.style.setProperty('--d2-board-y',y/info.size[1]*100+'%');
+    const wrapper=desk?.parentElement;
+    const [x,y]=host.project(host.anchors.board.world);
+    const [sx,sy]=host.project(host.anchors.hinge.world);
+    const [w,h]=info.size;
+    const [bx,by]=host.anchors.board.pixel;
+    const [hx,hy]=host.anchors.hinge.pixel;
+    const offsets=[(x-bx)/w,(y-by)/h,(sx-hx)/w,(sy-hy)/h]
+      .map(value=>Math.round(value*1000)/1000);
+    const signature=offsets.join(',');
+    if(signature!==lastHint){
+      lastHint=signature;
+      for(const [i,name] of ['board-x','board-y','story-x','story-y'].entries()){
+        wrapper?.style.setProperty('--projected-'+name,String(offsets[i]));
+      }
+    }
     const stats=info.lastStats;
-    onFrame({frameCount:++count,prototype:'v14-d2',calls:stats.calls,triangles:stats.triangles,
+    onFrame({frameCount:++count,prototype:version==='v17'?'v17-desk':'v14-d2',profile:info.clock?info.clock.first+'→'+info.clock.second:'',calls:stats.calls,triangles:stats.triangles,
       view:fit,quality:currentQuality,drawMs:stats.submitMs});
   }
   function draw(now){
     frame=0;
     if(disposed||document.hidden)return;
     let commit=false;
+    const settling=advancePointer(now);
     if(move){
       let t=Math.max(0,Math.min(1,(now-move.start)/move.duration));
       if(phase==='opening'){
@@ -86,7 +126,7 @@ export async function mountHomeScene(canvas,{signal,fit,light,quality,onSelect,o
     if(dirty){
       host.configure(nightMix(currentMinute),currentQuality,duskMix(currentMinute));
       host.resize(phase,currentQuality);
-      host.draw(angle,push);
+      host.draw(angle,push,pointer.x,pointer.y);
       hint();
       dirty=false;
     }
@@ -98,7 +138,7 @@ export async function mountHomeScene(canvas,{signal,fit,light,quality,onSelect,o
       cuePlayed=true;
     }
     if(commit)onFoldReady();
-    if(move)invalidate();
+    if(move||settling)invalidate();
   }
   function invalidate(){
     if(!frame&&!disposed&&!document.hidden)frame=requestAnimationFrame(draw);
@@ -111,6 +151,7 @@ export async function mountHomeScene(canvas,{signal,fit,light,quality,onSelect,o
     foldHandedOff=false;
     delete canvas.dataset.foldCue;
     delete canvas.dataset.foldHandoff;
+    resetPointer();
     phase='opening';
     dirty=true;
     reason='';
@@ -137,6 +178,7 @@ export async function mountHomeScene(canvas,{signal,fit,light,quality,onSelect,o
   }
   function syncReading(shown){
     if(shown){
+      resetPointer();
       if(phase==='opening'&&foldHandedOff&&move)return;
       if(phase!=='reading'){
         if(cue)cancelCue(cue);
@@ -154,7 +196,15 @@ export async function mountHomeScene(canvas,{signal,fit,light,quality,onSelect,o
     const r=canvas.getBoundingClientRect();
     return host.pick((event.clientX-r.x)/r.width,(event.clientY-r.y)/r.height);
   }
-  function hover(event){if(event.pointerType!=='touch')onHover(pick(event));}
+  function hover(event){
+    if(event.pointerType==='touch')return;
+    onHover(pick(event));
+    if(!parallax||phase!=='idle')return;
+    const r=canvas.getBoundingClientRect();
+    pointer.targetX=2*Math.min(1,Math.max(0,(event.clientX-r.x)/r.width))-1;
+    pointer.targetY=2*Math.min(1,Math.max(0,(event.clientY-r.y)/r.height))-1;
+    invalidate();
+  }
   function down(event){if(event.isPrimary)startPoint=[event.clientX,event.clientY];}
   function clear(){startPoint=undefined;}
   function click(event){
@@ -167,6 +217,9 @@ export async function mountHomeScene(canvas,{signal,fit,light,quality,onSelect,o
   function visibility(){
     if(document.hidden){
       cancelAnimationFrame(frame);frame=0;
+      pointer.x=pointer.y=pointer.targetX=pointer.targetY=0;
+      pointer.updatedAt=null;
+      dirty=true;
       if(phase==='opening'&&foldHandedOff){
         if(cue)cancelCue(cue,true);
         cue=null;
@@ -179,7 +232,7 @@ export async function mountHomeScene(canvas,{signal,fit,light,quality,onSelect,o
     }else invalidate();
   }
   function loss(event){event.preventDefault();onFailure();}
-  const handlers={pointermove:hover,pointerleave:()=>onHover(null),pointerdown:down,pointercancel:clear,
+  const handlers={pointermove:hover,pointerleave:()=>{resetPointer();onHover(null);},pointerdown:down,pointercancel:clear,
     click,webglcontextlost:loss};
   function dispose(){
     if(disposed)return;
@@ -201,10 +254,11 @@ export async function mountHomeScene(canvas,{signal,fit,light,quality,onSelect,o
   for(const [event,callback] of Object.entries(handlers))canvas.addEventListener(event,callback);
   canvas.d2Inspect={
     pick:host.pick,info:host.info,
+    pointer:()=>({...pointer,enabled:parallax}),
     a1Pose:degrees=>{
       if (phase!=='idle'||move) throw Error('A1 requires the idle scene');
       host.configure(nightMix(currentMinute),currentQuality,duskMix(currentMinute));
-      host.draw(degrees,0);
+      host.draw(degrees,0,pointer.x,pointer.y);
       canvas.dataset.a1MeasuredPose=String(degrees);
     },
     anchors:()=>Object.fromEntries(Object.entries(host.anchors).map(([name,a])=>[name,
@@ -218,7 +272,12 @@ export async function mountHomeScene(canvas,{signal,fit,light,quality,onSelect,o
     window.addEventListener('resize',densityChanged);
   }catch(error){dispose();throw error;}
   return {openFold,cancelFold,syncReading,dispose,
-    setLight(minute){if(minute!==currentMinute){currentMinute=minute;dirty=true;invalidate();}},
+    setLight(minute){
+      if(minute===currentMinute)return;
+      currentMinute=minute;
+      if(version==='v17')host.setClock(minute);
+      else{dirty=true;invalidate();}
+    },
     setQuality(value){if(value!==currentQuality){currentQuality=value;dirty=true;invalidate();}}
   };
 }

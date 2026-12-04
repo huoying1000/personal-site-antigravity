@@ -1,3 +1,4 @@
+import {v17LightAt,v17MediaPath} from './v17-clock.mjs';
 import {deskPixels,grade,motionBuffer,paperLight,shadowSize} from './a24-b2-quality.mjs';
 import {mediaMode,mediaPath,mediaScale} from './a24-media-b1.mjs';
 import * as T from 'three';
@@ -9,9 +10,10 @@ const rad = T.MathUtils.degToRad;
 const color = rgb => new T.Color().setRGB(...rgb);
 const staticColor = new T.Color(0x3d3b36);
 
-export async function prepare(canvas, fit, signal) {
+export async function prepare(canvas, fit, signal, {version,minute,onFailure,onLightReady}) {
   const start = performance.now();
-  const base=import.meta.env.BASE_URL+'v14/';
+  const isV17=version==='v17';
+  const base=import.meta.env.BASE_URL+version+'/';
   const flags=new URLSearchParams(location.search);
   const variant=flags.get('a1')||'buffer';
   const plateScale=mediaScale('plate',mediaMode(),fit);
@@ -26,7 +28,7 @@ export async function prepare(canvas, fit, signal) {
   }
   async function loadPlate(clock){
     const load=async scale=>{
-      const url=mediaPath(plateRoot,'plate',clock,fit,scale);
+      const url=isV17?v17MediaPath(plateRoot,'plate',clock,fit):mediaPath(plateRoot,'plate',clock,fit,scale);
       const blob=await (await get(clock+' plate',url)).blob();
       signal.throwIfAborted();
       const started=performance.now();
@@ -41,39 +43,51 @@ export async function prepare(canvas, fit, signal) {
         throw error;
       }
     };
+    if(isV17)return load(fit==='wide'?2:3);
     const scales=plateScale===3?[3,2,0]:plateScale?[plateScale,0]:[0];
     for(const scale of scales){
       try{return await load(scale);}
       catch(error){if(scale===0||signal.aborted)throw error;}
     }
   }
-  const jobs=[
-    get('layers.json').then(r=>r.json()),get('desk.glb').then(r=>r.arrayBuffer()),
-    loadPlate('day'),loadPlate('night'),
-  ];
-  let setup, model, dayImage, nightImage;
-  try{[setup,model,dayImage,nightImage]=await Promise.all(jobs);signal.throwIfAborted();}
-  catch(error){
-    // All jobs settle before disposing decoded images that did not reach the renderer.
-    void Promise.allSettled(jobs.slice(2)).then(plates=>{
-      for(const result of plates)if(result.status==='fulfilled')result.value.close();
-    });
-    throw error;
+  const firstLight=isV17?v17LightAt(minute):{first:'day',second:'night'};
+  const bitmapJobs=new Map();
+  let disposed=false;
+  function getImage(clock){
+    if(!bitmapJobs.has(clock))bitmapJobs.set(clock,loadPlate(clock));
+    return bitmapJobs.get(clock);
   }
+  function closeBitmaps(){
+    for(const job of bitmapJobs.values())void job.then(bitmap=>bitmap.close(),()=>{});
+  }
+  const jobs=[
+    get(isV17?'layers-v17.json':'layers.json').then(r=>r.json()),
+    get(isV17?'desk-v17.glb':'desk.glb').then(r=>r.arrayBuffer()),
+    getImage(firstLight.first), getImage(firstLight.second),
+    isV17?get('lighting-v17.json').then(r=>r.json()):null,
+  ];
+  let setup, model, dayImage, nightImage, lighting;
+  try{[setup,model,dayImage,nightImage,lighting]=await Promise.all(jobs);signal.throwIfAborted();}
+  catch(error){closeBitmaps();throw error;}
   signal.throwIfAborted();
   const fetched = performance.now();
-  const { canvas: size, camera: anchor, fov, aspect, anchors } = setup.views[fit];
+  const spec=setup?.views?.[fit];
+  if(!spec?.camera||isV17&&!lighting?.profiles){
+    closeBitmaps();
+    throw Error('场景配置缺少机位或灯组');
+  }
+  const { canvas: size, camera: anchor, fov, aspect, anchors } = spec;
   const scene = new T.Scene();
   let renderer;
   try{renderer=new T.WebGLRenderer({canvas,alpha:false,antialias:true});}
-  catch(error){dayImage.close();nightImage.close();throw error;}
-  let nightTexture;
+  catch(error){closeBitmaps();error.noDeskGraphics=true;throw error;}
+  let dayTexture, nightTexture;
   const extraTextures=[];
   const dispose=()=>{
     disposeModel(scene);
-    dayImage.close();
-    nightImage.close();
-    nightTexture?.dispose();
+    disposed=true;
+    closeBitmaps();
+    if(nightTexture!==dayTexture)nightTexture?.dispose();
     for(const tex of extraTextures)tex?.dispose();
     renderer.dispose();
     renderer.forceContextLoss();
@@ -97,7 +111,7 @@ export async function prepare(canvas, fit, signal) {
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.autoUpdate=false;
   renderer.shadowMap.type = T.PCFShadowMap;
-  const view = new T.PerspectiveCamera(fov, aspect, .025, 12);
+  const view = new T.PerspectiveCamera(fov, isV17?size[0]/size[1]:aspect, .025, 12);
   view.position.fromArray(anchor.position);
   view.up.fromArray(anchor.up);
   view.lookAt(...anchor.target);
@@ -105,6 +119,10 @@ export async function prepare(canvas, fit, signal) {
   const zero = view.position.clone();
   const orientation = view.quaternion.clone();
   const projection = new T.Matrix4().multiplyMatrices(view.projectionMatrix, view.matrixWorldInverse);
+  const target=new T.Vector3(...anchor.target);
+  const sight=new T.Vector3();
+  const orbit=new T.Spherical();
+  const restOrbit=new T.Spherical().setFromVector3(zero.clone().sub(target));
   const gltf = await new GLTFLoader().parseAsync(model, base);
   scene.add(gltf.scene);
   signal.throwIfAborted();
@@ -242,10 +260,10 @@ export async function prepare(canvas, fit, signal) {
     extraTextures.push(tex);
     return tex;
   }
-  const paperGrainTexture=createPaperGrain();
-  const leftPageMotifTexture=createLeftPageMotif();
-  const paperCutTexture=createPaperCutTexture();
-  const linenBumpTexture=createLinenWeaveBump();
+  const paperGrainTexture=isV17?null:createPaperGrain();
+  const leftPageMotifTexture=isV17?null:createLeftPageMotif();
+  const paperCutTexture=isV17?null:createPaperCutTexture();
+  const linenBumpTexture=isV17?null:createLinenWeaveBump();
 
   function applyGutterAO(material, withLeftMotif=false){
     const prevKey=material.customProgramCacheKey?.()||'';
@@ -292,15 +310,17 @@ export async function prepare(canvas, fit, signal) {
   }
 
   const pageMaterials=new Set(bookMeshes.flatMap(mesh=>[mesh.material].flat())
-    .filter(material=>material.name.includes('| paper | Paper |')));
+    .filter(material=>(isV17?/^(Ivory cotton|Cut-paper ridge)/.test(material.name):material.name.includes('| paper | Paper |'))));
   for(const material of pageMaterials){
     material.emissive.setRGB(1.0,.97,.92);
     material.bumpMap=paperGrainTexture;
     material.bumpScale=0.00052;
     if(typeof material.roughness==='number')material.roughness=Math.max(material.roughness,0.91);
-    applyGutterAO(material, leftTopMaterials.has(material));
+    if(!isV17)applyGutterAO(material, leftTopMaterials.has(material));
     material.needsUpdate=true;
   }
+
+  const paperColors=new Map([...pageMaterials].map(material=>[material,material.color.clone()]));
 
   // Layered paper-cut edges & woven linen book cover/spine
   const cutMaterials=new Set(bookMeshes.flatMap(mesh=>[mesh.material].flat())
@@ -354,8 +374,19 @@ export async function prepare(canvas, fit, signal) {
     tex.needsUpdate=true;
     return tex;
   }
-  photo.map=texture(dayImage);
-  nightTexture=texture(nightImage);
+  dayTexture=texture(dayImage);
+  photo.map=dayTexture;
+  nightTexture=dayImage===nightImage?photo.map:texture(nightImage);
+  const liveTextures=new Map([[firstLight.first,photo.map],[firstLight.second,nightTexture]]);
+  const plateA={value:photo.map},plateB={value:nightTexture};
+  function clockTexture(clock,bitmap){
+    if(!liveTextures.has(clock)){
+      const tex=texture(bitmap);
+      liveTextures.set(clock,tex);
+      extraTextures.push(tex);
+    }
+    return liveTextures.get(clock);
+  }
   const plateDecodeMs=plateSamples.reduce((total,row)=>total+row.decodeMs,0);
   signal.throwIfAborted();
   const duskWeight = {value: 0};
@@ -369,7 +400,7 @@ export async function prepare(canvas, fit, signal) {
   )};
 
   // Stage 1.5: Calibrated subtle plate grading for Cycles+AgX rebaked plates (preserves 18:30 duskMix golden glow without double-grading)
-  const plateGradeGlsl = `
+  const plateGradeGlsl = isV17 ? 'vec3 gradeDeskPlate(vec3 col, vec2 uv, float nightAmt, float duskAmt, vec2 lampCenter){return col;}' : `
     vec3 gradeDeskPlate(vec3 col, vec2 uv, float nightAmt, float duskAmt, vec2 lampCenter) {
       float luma = dot(col, vec3(0.299, 0.587, 0.114));
       float darkLift = (1.0 - smoothstep(0.02, 0.22, luma));
@@ -389,24 +420,29 @@ export async function prepare(canvas, fit, signal) {
   `;
   photo.onBeforeCompile = program => {
     program.uniforms.d1Projection = {value:projection};
-    program.uniforms.d2Night={value:nightTexture};
+    program.uniforms.d2Day=plateA;
+    program.uniforms.d2Night=plateB;
     program.uniforms.d2Mix=weight;
     program.uniforms.uDuskAmt=duskWeight;
     program.uniforms.uLampUv=lampUvUniform;
     program.vertexShader = 'uniform mat4 d1Projection; varying vec4 d1Clip;\n' +
       program.vertexShader.replace('#include <project_vertex>',
         '#include <project_vertex>\n d1Clip = d1Projection * modelMatrix * vec4(transformed, 1.0);');
-    program.fragmentShader = 'varying vec4 d1Clip; uniform sampler2D d2Night; uniform float d2Mix; uniform float uDuskAmt; uniform vec2 uLampUv;\n' + plateGradeGlsl + '\n' +
+    program.fragmentShader = 'varying vec4 d1Clip; uniform sampler2D d2Day, d2Night; uniform float d2Mix; uniform float uDuskAmt; uniform vec2 uLampUv;\n' + plateGradeGlsl + '\n' +
       program.fragmentShader.replace('#include <map_fragment>',
-        'vec2 uv = clamp(d1Clip.xy/d1Clip.w*0.5+0.5,0.0,1.0);\n vec4 plateCol = mix(texture2D(map, uv),texture2D(d2Night, uv),d2Mix);\n plateCol.rgb = gradeDeskPlate(plateCol.rgb, uv, d2Mix, uDuskAmt, uLampUv);\n diffuseColor *= plateCol;');
+        'vec2 uv = clamp(d1Clip.xy/d1Clip.w*0.5+0.5,0.0,1.0);\n vec4 plateCol = mix(texture2D(d2Day, uv),texture2D(d2Night, uv),d2Mix);\n plateCol.rgb = gradeDeskPlate(plateCol.rgb, uv, d2Mix, uDuskAmt, uLampUv);\n diffuseColor *= plateCol;');
   };
   // The backdrop fills sub-pixel holes at the static mesh silhouettes. The
   // depth projection above still determines how the desks and book occlude.
+  // Sample the photograph in its original camera on actual static surfaces.
+  // Only newly revealed background pixels use this overscanned fill.
+  const overscan={value:1};
+  const fillerShift={value:new T.Vector2()};
   const backdrop=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
     depthWrite:false,depthTest:false,toneMapped:false,uniforms:{
-      dayPlate:{value:photo.map},nightPlate:{value:nightTexture},amount:weight,uDuskAmt:duskWeight,uLampUv:lampUvUniform
+      dayPlate:plateA,nightPlate:plateB,amount:weight,uDuskAmt:duskWeight,uLampUv:lampUvUniform,overscan,fillerShift
     },
-    vertexShader:'varying vec2 screenUv; void main(){screenUv=uv; gl_Position=vec4(position.xy,0.0,1.0);}',
+    vertexShader:'varying vec2 screenUv; uniform float overscan; uniform vec2 fillerShift; void main(){screenUv=clamp((uv-0.5)/overscan+0.5+fillerShift,0.0,1.0); gl_Position=vec4(position.xy,0.0,1.0);}',
     fragmentShader:`varying vec2 screenUv;
       uniform sampler2D dayPlate, nightPlate;
       uniform float amount;
@@ -434,6 +470,16 @@ export async function prepare(canvas, fit, signal) {
   receiver.receiveShadow = true;
   scene.add(receiver);
 
+  if(isV17){
+    const blockers=new T.BufferGeometry();
+    blockers.setAttribute('position',new T.Float32BufferAttribute(lighting.casters.positions,3));
+    const mat=new T.MeshBasicMaterial({colorWrite:false,depthWrite:false,side:T.DoubleSide});
+    mat.shadowSide=T.DoubleSide;
+    const window=new T.Mesh(blockers,mat);
+    window.name='窗棂与枝叶的静态投影几何';
+    window.castShadow=true;
+    scene.add(window);
+  }
   const keyDay = new T.DirectionalLight(color(windowSpec.color), 3.65);
   const keyNight = new T.SpotLight(color(nightSpec.color), 4.1, 1.65, rad(35), .72, 2);
   const cool = new T.DirectionalLight(color(coolSpec.color), .32);
@@ -463,11 +509,21 @@ export async function prepare(canvas, fit, signal) {
   let shadowStrength=0;
   let lastStats={};
   let draws=0, paperFill=0, exposure=1, currentShadowPixels=0;
-  function draw(degrees,push) {
+  function draw(degrees,push,nx=0,ny=0) {
     const before=performance.now();
     hinge.quaternion.copy(rest).multiply(rotation.setFromAxisAngle(axis,rad(degrees)));
     shift.set(setup.push.rightM*push,0,-setup.push.forwardM*push).applyQuaternion(orientation);
-    view.position.copy(zero).add(shift);
+    if(isV17){
+      orbit.copy(restOrbit);
+      orbit.theta+=rad(2.4)*nx;
+      orbit.phi+=rad(1.5)*ny;
+      view.position.setFromSpherical(orbit).add(target).add(shift);
+      view.position.x+=.014*nx;
+      view.lookAt(sight.copy(target).add(shift));
+      const motion=Math.min(1,Math.hypot(nx,ny));
+      overscan.value=1+.045*motion;
+      fillerShift.value.set(nx*.014,ny*.010);
+    }else view.position.copy(zero).add(shift);
     view.updateMatrixWorld();
     scene.updateMatrixWorld(true);
     if(lastAngle!==degrees)renderer.shadowMap.needsUpdate=true;
@@ -478,35 +534,104 @@ export async function prepare(canvas, fit, signal) {
     lastStats={calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,submitMs:elapsed};
     return elapsed;
   }
-  function configure(amount,quality,dusk=0) {
-    if(lastWeight===amount&&lastDusk===dusk&&lastQuality===quality)return;
-    weight.value=amount;
-    duskWeight.value=dusk;
-    keyDay.intensity=3.65*(1-amount);
-    keyNight.intensity=0.72*amount;
-    cool.intensity=.12*amount;
-    hem.intensity=T.MathUtils.lerp(1.24,0.42,amount)+0.06*dusk;
-    hem.color.copy(daySky).lerp(nightSky,amount).lerp(duskSky,0.28*dusk);
-    hem.groundColor.copy(dayGround).lerp(nightGround,amount).lerp(duskGround,0.22*dusk);
-    ({gain:exposure,fill:paperFill}=paperLight(fit,amount));
-    renderer.toneMappingExposure=exposure;
-    for(const material of pageMaterials){
-      material.emissive.copy(dayPaperEmissive).lerp(nightPaperEmissive,amount);
+  let requestedClock, appliedClock;
+  function applyV17Clock(clock){
+    const first=lighting.profiles[clock.first],second=lighting.profiles[clock.second],t=clock.mix;
+    const a=first.sun,b=second.sun;
+    const mix=(x,y)=>T.MathUtils.lerp(x,y,t);
+    const blend=(x,y)=>color(x).lerp(color(y),t);
+    keyDay.position.fromArray(a.fromTarget).lerp(new T.Vector3(...b.fromTarget),t).normalize()
+      .add(keyDay.target.position);
+    keyDay.color.copy(blend(a.rgbLinear,b.rgbLinear));
+    keyDay.intensity=mix(a.irradiance,b.irradiance)*1.02;
+    const fixture=first.lamp;
+    keyNight.position.fromArray(fixture.position);
+    keyNight.target.position.fromArray(fixture.target);
+    keyNight.angle=fixture.threeHalfAngleRad;
+    keyNight.penumbra=fixture.edgeBlend;
+    keyNight.color.copy(color(fixture.rgbLinear));
+    const lampWeight=mix(fixture.watts,second.lamp.watts)/17;
+    keyNight.intensity=2.2*lampWeight;
+    cool.position.fromArray(first.sky.position);
+    cool.target.position.fromArray(first.sky.target);
+    cool.color.copy(blend(first.sky.rgbLinear,second.sky.rgbLinear));
+    cool.intensity=mix(first.sky.watts,second.sky.watts)*.09;
+    hem.color.copy(cool.color);
+    hem.groundColor.set(0x9a7e62);
+    hem.intensity=.30+cool.intensity*.38-.13*lampWeight;
+    const lampDominant=keyNight.intensity>.65 && keyDay.intensity<1;
+    keyDay.castShadow=!lampDominant;
+    keyNight.castShadow=lampDominant;
+    keyDay.shadow.intensity=1;
+    keyNight.shadow.intensity=1;
+    receiver.material.color.set(0x281b13);
+    receiver.material.opacity=lampDominant?.37:.30;
+    paperFill=T.MathUtils.lerp(.18,.035,lampWeight);
+    for(const [material,baseColor] of paperColors){
+      material.color.setRGB(baseColor.r,baseColor.g*(1-.20*lampWeight),baseColor.b*(1-.40*lampWeight));
+      material.emissive.setRGB(1,.81,.57);
       material.emissiveIntensity=paperFill;
     }
-    for(const material of cutMaterials){
-      material.emissive.copy(dayPaperEmissive).lerp(nightPaperEmissive,amount);
-      material.emissiveIntensity=T.MathUtils.lerp(0.06,0.34,amount);
+    renderer.toneMappingExposure=1;
+    shadowStrength=1;
+    appliedClock=clock;
+    renderer.shadowMap.needsUpdate=true;
+  }
+  function setClock(minute){
+    if(!isV17||requestedClock?.minute===minute)return;
+    const next={minute,...v17LightAt(minute)};
+    requestedClock=next;
+    function apply(first,second){
+      if(disposed||signal.aborted||requestedClock!==next)return;
+      plateA.value=first;
+      plateB.value=second;
+      weight.value=next.mix;
+      applyV17Clock(next);
+      onLightReady();
     }
-    const day=amount<.5;
-    keyDay.castShadow=day;
-    keyNight.castShadow=!day;
-    shadowStrength=day?1-T.MathUtils.smoothstep(amount,.32,.5):T.MathUtils.smoothstep(amount,.5,.68);
-    keyDay.shadow.intensity=keyNight.shadow.intensity=shadowStrength;
-    receiver.material.color.copy(dayShadowCol).lerp(nightShadowCol,amount);
-    receiver.material.opacity=T.MathUtils.lerp(.32,.06,amount);
+    if(liveTextures.has(next.first)&&liveTextures.has(next.second)){
+      apply(liveTextures.get(next.first),liveTextures.get(next.second));
+    }else{
+      void Promise.all([getImage(next.first),getImage(next.second)]).then(([a,b])=>{
+        if(disposed||signal.aborted||requestedClock!==next)return;
+        apply(clockTexture(next.first,a),clockTexture(next.second,b));
+      }).catch(error=>{
+        if(!disposed&&!signal.aborted&&requestedClock===next)onFailure(error);
+      });
+    }
+  }
+  function configure(amount,quality,dusk=0) {
+    if(lastWeight===amount&&lastDusk===dusk&&lastQuality===quality)return;
+    if(!isV17){
+      weight.value=amount;
+      duskWeight.value=dusk;
+      keyDay.intensity=3.65*(1-amount);
+      keyNight.intensity=0.72*amount;
+      cool.intensity=.12*amount;
+      hem.intensity=T.MathUtils.lerp(1.24,0.42,amount)+0.06*dusk;
+      hem.color.copy(daySky).lerp(nightSky,amount).lerp(duskSky,0.28*dusk);
+      hem.groundColor.copy(dayGround).lerp(nightGround,amount).lerp(duskGround,0.22*dusk);
+      ({gain:exposure,fill:paperFill}=paperLight(fit,amount));
+      renderer.toneMappingExposure=exposure;
+      for(const material of pageMaterials){
+        material.emissive.copy(dayPaperEmissive).lerp(nightPaperEmissive,amount);
+        material.emissiveIntensity=paperFill;
+      }
+      for(const material of cutMaterials){
+        material.emissive.copy(dayPaperEmissive).lerp(nightPaperEmissive,amount);
+        material.emissiveIntensity=T.MathUtils.lerp(0.06,0.34,amount);
+      }
+      const day=amount<.5;
+      keyDay.castShadow=day;
+      keyNight.castShadow=!day;
+      shadowStrength=day?1-T.MathUtils.smoothstep(amount,.32,.5):T.MathUtils.smoothstep(amount,.5,.68);
+      keyDay.shadow.intensity=keyNight.shadow.intensity=shadowStrength;
+      receiver.material.color.copy(dayShadowCol).lerp(nightShadowCol,amount);
+      receiver.material.opacity=T.MathUtils.lerp(.32,.06,amount);
+    }
     if(lastQuality!==quality){
       currentShadowPixels=shadowSize(quality);
+      if(isV17)shadowStrength=1;
       for(const light of [keyDay,keyNight]){
         light.shadow.map?.dispose();
         light.shadow.map=null;
@@ -533,6 +658,7 @@ export async function prepare(canvas, fit, signal) {
     if(board&&(!occ||board.distance<=occ.distance+1e-5))return 'people';
     return null;
   }
+  setClock(minute);
   const gl=renderer.getContext();
   const ext=gl.getExtension('WEBGL_debug_renderer_info');
   const disposeWithShadows=()=>{
@@ -540,15 +666,16 @@ export async function prepare(canvas, fit, signal) {
     keyNight.shadow.dispose();
     dispose();
   };
-  return {draw,resize,configure,project,pick,setup,size,anchors,dispose:disposeWithShadows,info:()=>({
+  return {draw,resize,configure,setClock,project,pick,setup,version,size,anchors,dispose:disposeWithShadows,info:()=>({
     engine:'Three.js '+T.REVISION,context:gl.getParameter(gl.VERSION),
     gpu:gl.getParameter(ext?ext.UNMASKED_RENDERER_WEBGL:gl.RENDERER),
     fetchMs:fetched-start,parseMs:decoderFinished-fetched,draws,lastStats,
+    version,clock:appliedClock,viewMatrix:view.matrixWorld.elements.slice(),overscan:overscan.value,
     meshCounts:{book:bookMeshes.length,static:staticMeshes.length,merged:1},
     size, study:{variant,requested,textureMs:plateDecodeMs,plateSamples,mode:mediaMode(),
       grade,exposure,motionBuffer,css:lastCss,dpr:lastDpr,actualBuffer:[canvas.width,canvas.height],platePixels:[photo.map.image.width,photo.map.image.height],
       camera:{position:anchor.position,target:anchor.target,up:anchor.up,fov,aspect}},
-    shadowStrength,shadowSource:lastWeight<.5?'window':'lamp',
+    shadowStrength,shadowSource:keyNight.castShadow?'lamp':'window',
     paperFill:{surfaces:pageMaterials.size,level:paperFill},
     shadowPixels:currentShadowPixels,
     color:'AgX realtime, linear interpolation of sRGB plates'

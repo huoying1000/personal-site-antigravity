@@ -1029,3 +1029,26 @@
     justify-content: center;
   }
 }
+
+/* The editorial directory stays in the document flow. Only scene-mounted tags follow the camera. */
+.a2-edition[data-desk-version=v17] {
+  --v17-height: calc(100cqw * 667 / 1240);
+}
+.redesign-desk:is([data-style=unified],[data-style=physical]) .a2-edition[data-desk-version=v17] [data-desk-entry=story] {
+  left: 60%;
+  top: calc(var(--v17-height) * .78);
+  transform: translate3d(calc(-50% + 100cqw * var(--projected-story-x,0)), calc(-50% + var(--v17-height) * var(--projected-story-y,0)), 0);
+}
+.redesign-desk:is([data-style=unified],[data-style=physical]) .a2-edition[data-desk-version=v17] [data-desk-entry=people] {
+  left: 67%;
+  top: calc(var(--v17-height) * .32);
+  transform: translate3d(calc(-50% + 100cqw * var(--projected-board-x,0)), calc(-50% + var(--v17-height) * var(--projected-board-y,0)), 0);
+}
+.desk-frame[data-desk-version=v17] .desk-atmosphere {
+  display: none;
+}
+@media (max-width:760px) {
+  .a2-edition[data-desk-version=v17] { --v17-height: calc(100cqw * 320 / 362); }
+  .redesign-desk:is([data-style=unified],[data-style=physical]) .a2-edition[data-desk-version=v17] [data-desk-entry=story] {left: 72%;}
+  .redesign-desk:is([data-style=unified],[data-style=physical]) .a2-edition[data-desk-version=v17] [data-desk-entry=people] {left: 75%;}
+}

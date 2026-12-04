@@ -120,6 +120,36 @@ def rig(key):
         worldRgb=list(scene.world.color),vignette='physical beam falloff; no screen vignette',
         units='Cycles watts for local sources; directional irradiance W/m². Calibrate Three intensities against paired render patches.')
 
+def export_casters(casters):
+    """Keep baked window occluders available to the live paper shadow pass."""
+    deps=bpy.context.evaluated_depsgraph_get()
+    positions=[]
+    for obj in bpy.context.scene.objects:
+        if not obj.get("offlineOnly"):
+            continue
+        evaluated=obj.evaluated_get(deps)
+        data=evaluated.to_mesh()
+        try:
+            data.calc_loop_triangles()
+            for tri in data.loop_triangles:
+                for index in tri.vertices:
+                    positions.extend(round(v,6) for v in three(evaluated.matrix_world@data.vertices[index].co))
+        finally:
+            evaluated.to_mesh_clear()
+    casters['positions']=positions
+
+def write_lighting(path,data):
+    # Store thousands of coordinates in rows of 18 to keep the light profiles readable.
+    positions=data['casters'].pop('positions')
+    try:
+        encoded=json.dumps(data,ensure_ascii=False,indent=2)
+        rows=['      '+json.dumps(positions[i:i+18],separators=(',',':'))[1:-1] for i in range(0,len(positions),18)]
+        extra=',\n    "positions": [\n'+',\n'.join(rows)+'\n    ]'
+        end=encoded.index('\n  }',encoded.index('"casters":'))
+        path.write_text(encoded[:end]+extra+encoded[end:]+'\n',encoding='utf8',newline='\n')
+    finally:
+        data['casters']['positions']=positions
+
 def main():
     proof='--proof' in sys.argv
     bpy.ops.wm.open_mainfile(filepath=str(CACHE/'desk-hero-book.blend'))
@@ -131,6 +161,13 @@ def main():
     scene.cycles.denoiser='OPENIMAGEDENOISE'
     scene.view_settings.exposure=0
     cast=gobo()
+    export_casters(cast)
+    if '--casters-only' in sys.argv:
+        path=OUT/'lighting-v17.json'
+        data=json.loads(path.read_text(encoding='utf8'))
+        data['casters']=cast
+        write_lighting(path,data)
+        return
     heroes=[o for o in bpy.data.objects['Book_Pivot'].children_recursive if o.type in ('MESH','CURVE')]
     directory=CACHE/('light-proofs' if proof else 'light-masters')
     directory.mkdir(exist_ok=True)
@@ -150,7 +187,7 @@ def main():
     if not proof:
         setup_camera(cfg['views'],'wide');rig('afternoon')
         bpy.ops.wm.save_as_mainfile(filepath=str(CACHE/'desk-five-clocks.blend'))
-        write(OUT/'lighting-v17.json',dict(version=1,workingSpace='linear sRGB',display='AgX - Medium High Contrast',exposureEV=0,
+        write_lighting(OUT/'lighting-v17.json',dict(version=1,workingSpace='linear sRGB',display='AgX - Medium High Contrast',exposureEV=0,
             worldAxes='Three.js Y up, metres',profiles=lighting,casters=cast,assets='plates/{plate|poster}-{profile}-{wide|narrow}.webp'))
         prefs=bpy.context.preferences.addons['cycles'].preferences
         write(QA/'11.4_渲染原值.json',dict(blender=bpy.app.version_string,renderEngine='Cycles',device=scene.cycles.device,

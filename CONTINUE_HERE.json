@@ -1,6 +1,6 @@
 {
   "task": "立体手记 · Google Antigravity 整站美术交接",
-  "phase": "V17 11.4 五时段电影重烘 已完成",
+  "phase": "V17 12.1 实时接入与微视差已完成",
   "date": "2026-12-04",
   "additionalCostCny": 0,
   "deployed": false,
@@ -202,26 +202,32 @@
     "verificationReport": "交付/首轮视觉验收/verification_report.json",
     "summary": "交接核对.md"
   },
-  "next": "等待作者切换到 gpt-6.2-sol / high 后执行 12.1",
+  "next": "请在本机切换到 gpt-6.2-astra / high 后继续 V17 12.2。",
   "scope": "私有 Linux 工作区与回环预览",
   "v17": {
     "sourceSha": "ca7419cae72b75e431ecc228fd78f698eac82394",
     "v16MainSha": "b8e52a99568763351d521d662b6e72c5bd7f8963",
-    "stage": "11.4",
+    "stage": "12.1",
     "status": "awaiting_model_switch",
-    "requestedModel": "gpt-6.2-astra",
+    "requestedModel": "gpt-6.2-sol",
     "requestedEffort": "high",
     "baseline": "回退预览/V16基线",
-    "snapshot": "版本快照/V17_11_4_五时段电影重烘.zip",
-    "report": "交付/V17_视觉验收/11.4_asset-check.json",
+    "snapshot": "版本快照/V17_12_1_实时接入与微视差.zip",
+    "report": "交付/V17_视觉验收/12.1_v17_audit_report.json",
     "nextStageRange": [
-      "12.1"
+      "12.2"
     ],
-    "nextModel": "gpt-6.2-sol",
+    "nextModel": "gpt-6.2-astra",
     "nextEffort": "high",
     "blender": "4.5.17 LTS",
     "calibration": "21 paired captures, 18 route/fault/layout checks. V16 night 3.64:1; V17 visual pass pending.",
-    "offlineAssetStatus": "本机离线资产与加载已验；生产首页接管待 12.1",
-    "additionalCostCny": 0
+    "offlineAssetStatus": "五档资产已接入首页",
+    "additionalCostCny": 0,
+    "runtimeReport": "交付/V17_视觉验收/12.1_runtime.json",
+    "preview": "http://127.0.0.1:4294/",
+    "fallback": "?desk=v14",
+    "productionHomeModule": {
+      "site\\dist\\assets\\home-scene-HnqsSNcC.js": "2216c2eb14b35f0099517a29a97c845ab796507837e71e0d4aaa85045d9dccb7"
+    }
   }
 }
