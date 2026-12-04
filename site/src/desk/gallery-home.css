@@ -224,3 +224,17 @@
 
 .gallery-poster-fade { animation:gallery-poster-in 480ms ease-in-out both; }
 @keyframes gallery-poster-in { from { opacity:0; } to { opacity:1; } }
+
+/* The desk light follows the sheet through the portal without moving the text. */
+.reader-overlay[data-desk-turn]:not([inert]) {
+  opacity: var(--desk-read-mix, 1);
+}
+.reader-overlay[data-desk-turn]:not([inert]) .reader-panel {
+  scale: calc(.985 + .015 * var(--desk-read-mix, 1));
+}
+.reader-overlay[data-desk-turn] {
+  --handoff-paper: color-mix(in srgb, #fff1d7 74%, var(--gallery-boot-bg, #e4dacf));
+}
+.reader-overlay[data-desk-turn] .reader-panel,
+.reader-overlay[data-desk-turn] .reader-copy,
+.reader-overlay[data-desk-turn] .reader-top { background-color: var(--handoff-paper); }

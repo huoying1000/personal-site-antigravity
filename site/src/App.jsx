@@ -4,6 +4,7 @@ import {
   AnimatePresence, LayoutGroup, MotionConfig, animate, motion,
   useIsPresent, useMotionTemplate, useMotionValue, useSpring,
 } from 'motion/react';
+import {deskV17Enabled} from './desk/v17-clock.mjs';
 import DeskHome from './desk/DeskHome.jsx';
 import { firstStory, firstEvent, storyOpening } from './first-visit.js';
 import { useSystemReducedMotion } from './desk/a23-intent.mjs';
@@ -233,7 +234,7 @@ function Atlas({ hovered, quiet, onOpen, onHover, onRandom, lastVisit, lastVisit
   </aside>;
 }
 
-function Reader({ story, originId, originLayoutId, quiet, trail, onPrevious, onRelated, onClose, onExit, onAssociation, associationFocus, associationScroll, embedded = false }) {
+function Reader({ deskTurn = false, story, originId, originLayoutId, quiet, trail, onPrevious, onRelated, onClose, onExit, onAssociation, associationFocus, associationScroll, embedded = false }) {
   const panel = useRef(null);
   const copy = useRef(null);
   const closeButton = useRef(null);
@@ -285,7 +286,7 @@ function Reader({ story, originId, originLayoutId, quiet, trail, onPrevious, onR
       <div className="reader-copy" ref={copy}>
         <div className="reader-top"><span className="story-state">{story.tags[0]}</span>{!embedded && <SoundControl />}<button ref={closeButton} onClick={onClose} className="close-reader" aria-label="收起故事，回到原处">收起 <span aria-hidden="true">×</span></button></div>
         <div className={`reader-progress${progress.visible ? '' : ' is-hidden'}`} role={progress.visible ? "progressbar" : undefined} aria-hidden={!progress.visible} aria-label="故事阅读进度" aria-valuenow={progress.visible ? Math.round(progress.value * 100) : undefined}><span style={{ width: `${progress.value * 100}%` }} /></div>
-        <AnimatePresence mode="wait" initial={false}><motion.div key={story.id} className="story-content" initial={{ opacity: 0, y: quiet ? 0 : 7 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: quiet ? 0 : 0.17 }}>
+        <AnimatePresence mode="wait" initial={false}><motion.div key={story.id} className="story-content" initial={deskTurn ? false : { opacity: 0, y: quiet ? 0 : 7 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: quiet ? 0 : 0.17 }}>
           <p className="story-thread">{story.thread}</p><h2 id="reader-title" tabIndex={-1} ref={readerHeading}>{story.title}</h2>{story.id === firstStory.id && <p className="first-story-question">{storyOpening}</p>}<p id="reader-body" className="story-body">{story.body}</p>
           {content.contextMap[story.id] && <aside className="story-context" aria-label="这个片段的背景"><span>这个片段的背景</span>{content.contextMap[story.id].map(id => <p key={id}>{content.context[id].body}</p>)}</aside>}
           {storyLink(story.id) && <button ref={association} type="button" className="story-map-link" onClick={() => onAssociation(story.id, copy.current?.scrollTop)}>{story.id === firstStory.id ? <>看{firstEvent.alias}的时间线<span className="first-story-target">{firstEvent.title}</span></> : "对应的人物与事件"} <span aria-hidden="true">↗</span></button>}
@@ -297,16 +298,16 @@ function Reader({ story, originId, originLayoutId, quiet, trail, onPrevious, onR
   if (embedded) {
     return <article className="book-story" aria-labelledby="reader-title" data-story-id={story.id}>{storyCopy}</article>;
   }
-  return <motion.div className="reader-overlay" inert={!present} layoutRoot initial={{ backgroundColor: 'rgba(36,41,35,0)' }} animate={{ backgroundColor: 'rgba(36,41,35,0.33)' }} exit={{ backgroundColor: 'rgba(36,41,35,0)' }}
+  return <motion.div className="reader-overlay" data-desk-turn={deskTurn || undefined} inert={!present} layoutRoot initial={{ backgroundColor: 'rgba(36,41,35,0)' }} animate={{ backgroundColor: 'rgba(36,41,35,0.33)' }} exit={{ backgroundColor: 'rgba(36,41,35,0)' }}
     transition={{ duration: quiet ? 0 : 0.2 }} onPointerDown={event => { if (event.target === event.currentTarget) onClose(); }}>
     <motion.article ref={panel} className="reader-panel" role="dialog" aria-modal="true" aria-labelledby="reader-title" aria-describedby="reader-body"
       data-story-id={story.id} onKeyDown={handleKeys} layoutId={quiet ? undefined : originLayoutId}
-      initial={quiet || originLayoutId ? false : { opacity: 0, scale: 0.982 }}
+      initial={quiet || deskTurn || originLayoutId ? false : { opacity: 0, scale: .982 }}
       animate={{ opacity: 1, scale: 1 }}
       exit={quiet || originLayoutId ? undefined : { opacity: 0, scale: 0.986 }}
-      transition={quiet ? { duration: 0 } : originLayoutId ? SPRING : { duration: 0.18, ease: [0.22, 1, 0.36, 1] }} style={{ y: dragY }} onAnimationComplete={onExit}>
+      transition={quiet ? { duration: 0 } : originLayoutId ? SPRING : { duration: deskTurn ? .168 : .18, ease: [0.22, 1, 0.36, 1] }} style={{ y: dragY }} onAnimationComplete={onExit}>
       <motion.div className={`reader-photo reader-photo--${story.tone}`} layoutId={quiet || !originLayoutId || originLayoutId.startsWith('sticker-') ? undefined : `photo-${originId}`}>
-        <AnimatePresence initial={false} mode="sync"><motion.div className="reader-photo-layer" key={story.image} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: quiet ? 0 : 0.2 }}><Photo story={story} priority /></motion.div></AnimatePresence>
+        <AnimatePresence initial={false} mode="sync"><motion.div className="reader-photo-layer" key={story.image} initial={deskTurn ? false : { opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: quiet ? 0 : 0.2 }}><Photo story={story} priority /></motion.div></AnimatePresence>
         <span className="image-caption">意象配图 · 非本人经历照片</span>
         <motion.div className="reader-drag-handle" aria-hidden="true" drag={quiet ? false : 'y'} dragConstraints={{ top: 0, bottom: 0 }} dragElastic={0.25}
           onDrag={(_, info) => dragY.set(Math.max(0, info.offset.y) * 0.35)} onDragEnd={(_, info) => { if (info.offset.y > 115 || info.velocity.y > 900) onClose(); else animate(dragY, 0, SPRING); }}><span /></motion.div>
@@ -940,7 +941,7 @@ export default function App() {
             onPrevious={() => book.changeTrail(bookState.trail.slice(0, -1))} />}
         </BookScenePreview>
       )}
-      {createPortal(<AnimatePresence onExitComplete={finishClose}>{selected && !mapEntry && <Reader key="reader" story={selected} originId={originId} originLayoutId={originLayoutId} quiet={lessMotion || associationFocus} trail={trail} onPrevious={previous} onRelated={related} onClose={close}
+      {createPortal(<AnimatePresence onExitComplete={finishClose}>{selected && !mapEntry && <Reader key="reader" deskTurn={origin.current.desk && selected.id === BOOK_STORY_ID && deskV17Enabled()} story={selected} originId={originId} originLayoutId={originLayoutId} quiet={lessMotion || associationFocus} trail={trail} onPrevious={previous} onRelated={related} onClose={close}
         onAssociation={openAssociation} associationFocus={associationFocus} associationScroll={history.state?.v12ReaderScroll} />}</AnimatePresence>, document.body)}
     </LayoutGroup>
   </MotionConfig>;

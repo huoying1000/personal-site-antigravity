@@ -1,3 +1,4 @@
+import {bindPageCurl,pageDive} from './v17-page-turn.mjs';
 import {bindPaperMotion,filament} from './v17-desk-motion.mjs';
 import {createAtmosphere} from './v17-atmosphere.mjs';
 import {v17LightAt,v17MediaPath} from './v17-clock.mjs';
@@ -94,9 +95,10 @@ export async function prepare(canvas, fit, signal, {version,minute,onFailure,onL
   let renderer;
   try{renderer=new T.WebGLRenderer({canvas,alpha:false,antialias:true});}
   catch(error){closeBitmaps();error.noDeskGraphics=true;throw error;}
-  let dayTexture, nightTexture, atmosphere;
+  let dayTexture, nightTexture, atmosphere, pageCurl;
   const extraTextures=[];
   const dispose=()=>{
+    pageCurl?.dispose();
     atmosphere?.dispose();
     disposeModel(scene);
     disposed=true;
@@ -323,6 +325,10 @@ export async function prepare(canvas, fit, signal, {version,minute,onFailure,onL
     }
   }
 
+  if(isV17){
+    const board=nodes.get('Illustrated card geometry');
+    board.material=board.material.clone();
+  }
   const pageMaterials=new Set(bookMeshes.flatMap(mesh=>[mesh.material].flat())
     .filter(material=>(isV17?/^(Ivory cotton|Cut-paper ridge)/.test(material.name):material.name.includes('| paper | Paper |'))));
   for(const material of pageMaterials){
@@ -377,6 +383,9 @@ export async function prepare(canvas, fit, signal, {version,minute,onFailure,onL
     if(typeof material.roughness==='number')material.roughness=Math.max(material.roughness,0.92);
     material.needsUpdate=true;
   }
+  const pageCenter = hinge.localToWorld(new T.Vector3(.03,0,-.046));
+  const dive = pageDive(view,target,pageCenter,fov);
+  if(isV17)pageCurl=bindPageCurl(nodes);
   const rays = meshOf(hinge);
   const posePaper=isV17?bindPaperMotion(nodes,hinge,setup.popup):null;
   const lampParts=isV17?meshOf(nodes.get('DeskLamp_V17')):[];
@@ -602,7 +611,7 @@ export async function prepare(canvas, fit, signal, {version,minute,onFailure,onL
   let shadowStrength=0;
   let lastStats={};
   let draws=0, paperFill=0, exposure=1, currentShadowPixels=0;
-  function draw(degrees,push,nx=0,ny=0,seconds=0,ambient=false,ribbon=0) {
+  function draw(degrees,push,nx=0,ny=0,seconds=0,ambient=false,ribbon=0,turn=0) {
     const before=performance.now();
     hinge.quaternion.copy(rest).multiply(rotation.setFromAxisAngle(axis,rad(degrees)));
     if(posePaper && (lastAngle!==degrees||displayedRibbon!==ribbon)){
@@ -618,6 +627,10 @@ export async function prepare(canvas, fit, signal, {version,minute,onFailure,onL
       view.position.setFromSpherical(orbit).add(target).add(shift);
       view.position.x+=.014*nx;
       view.lookAt(sight.copy(target).add(shift));
+      dive(turn);
+      const bow = turn<=0 || turn>=1 ? 0 : .018*Math.sin(Math.PI*turn);
+      if (pageCurl.amplitude.value!==bow) renderer.shadowMap.needsUpdate=true;
+      pageCurl.amplitude.value=bow;
       const motion=Math.min(1,Math.hypot(nx,ny));
       overscan.value=1+.045*motion;
       fillerShift.value.set(nx*.014,ny*.010);
@@ -813,7 +826,7 @@ export async function prepare(canvas, fit, signal, {version,minute,onFailure,onL
     atmosphere:atmosphere?.info(),engine:'Three.js '+T.REVISION,context,
     gpu,
     fetchMs:fetched-start,parseMs:decoderFinished-fetched,draws,lastStats,
-    version,clock:appliedClock,viewMatrix:view.matrixWorld.elements.slice(),overscan:overscan.value,
+    turn:{fov:view.fov,bowM:pageCurl?.amplitude.value||0,eye:view.position.toArray(),aim:pageCenter.toArray()},version,clock:appliedClock,viewMatrix:view.matrixWorld.elements.slice(),overscan:overscan.value,
     paperMotion:isV17?{degrees:lastAngle,ribbon:displayedRibbon,lamp:tungstenState,layers:setup.popup.layers.map(({node})=>T.MathUtils.radToDeg(nodes.get(node).rotation.x))}:undefined,
     meshCounts:{book:bookMeshes.length,static:staticMeshes.length,merged:1},
     size, study:{variant,requested,textureMs:plateDecodeMs,plateSamples,mode:mediaMode(),

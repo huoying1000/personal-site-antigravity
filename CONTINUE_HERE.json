@@ -1,7 +1,7 @@
 {
   "task": "立体手记 · Google Antigravity 整站美术交接",
-  "phase": "V17 Gate A-2 现代艺廊候选等待联合审定",
-  "date": "2026-12-04",
+  "phase": "V17 批次 B · 13.1 已完成，等待切换模型进入 13.2",
+  "date": "2026-12-05",
   "additionalCostCny": 0,
   "deployed": false,
   "branch": "codex/v17-immersion",
@@ -202,42 +202,38 @@
     "verificationReport": "交付/首轮视觉验收/verification_report.json",
     "summary": "交接核对.md"
   },
-  "next": "作者与 Antigravity 联合过目 Gate A-2 候选。",
+  "next": "切换 gpt-6.2-sol / high 后执行 13.2 胡桃木案台精装阅读器。",
   "scope": "私有 Linux 工作区与回环预览",
   "v17": {
     "sourceSha": "ca7419cae72b75e431ecc228fd78f698eac82394",
     "v16MainSha": "b8e52a99568763351d521d662b6e72c5bd7f8963",
-    "stage": "12.8",
-    "status": "awaiting_gate_a2_review",
-    "requestedModel": "gpt-6.2-sol",
-    "requestedEffort": "high",
     "baseline": "回退预览/V16基线",
-    "snapshot": "版本快照/V17_GateA2_现代艺廊七时段.zip",
-    "report": "交付/V17_GateA2_现代艺术重构与七时段_审核简报.md",
-    "nextStageRange": [],
-    "nextModel": null,
-    "nextEffort": null,
-    "blender": "4.5.17 LTS",
-    "calibration": "21 paired captures and 18 functional checks; Gate A homepage pass, other visual scopes pending",
-    "offlineAssetStatus": "七时段插值、原创静物、遮罩和展签已接入",
-    "additionalCostCny": 0,
-    "runtimeReport": "交付/V17_视觉验收/GateA2/时段动效与性能.json",
-    "preview": "http://127.0.0.1:4329/",
-    "fallback": "?desk=v14",
-    "productionHomeModule": {
-      "assets/home-scene-DB901lDW.js": "c6748133ccb9aca0620e53cf4fda1a8eb3d622a8d32bf0aa8e39a396980a0804"
-    },
-    "rollbackGateA": "06a95795cc0861d626701f3e0253edaaf47adebc",
     "workOrderRef": "f35f76f345f33b46718a23ebe39740c2d1f08ceb",
-    "paperHandoff": "交付/V17_视觉验收/GateA2/布光接替.json",
-    "candidateManifestSha256": "8cb3df5458f791729161da9a5fd21f908e55a407d018ee4da30543148c8dc315",
-    "acceptance": {
-      "functional": "PASS",
-      "transferBudget": true,
-      "overlayMainThreadBudget": true,
-      "overlayGpu": "unmeasured",
-      "authorDecision": "pending",
-      "mobileDevice": "unmeasured"
-    }
+    "additionalCostCny": 0,
+    "stage": "13.1",
+    "status": "awaiting_model_switch",
+    "gateA2": {
+      "sha": "40672bb45e618ed3e7a0a82f7c951e1ad6eb3fac",
+      "authorDecision": "approved",
+      "snapshotSha256": "a21460d379b168988180c8bba302ad97183990ea903e946472d02e7f55e57610"
+    },
+    "actualModel": "gpt-6.2-astra",
+    "actualEffort": "high",
+    "report": "交付/V17_视觉验收/13.1/交付与验收.md",
+    "runtimeReport": "交付/V17_视觉验收/13.1/turn.json",
+    "routeReport": "交付/V17_视觉验收/13.1/v17_audit_report.json",
+    "snapshot": "版本快照/V17_13_1_3D俯冲翻书转场.zip",
+    "nextStageRange": [
+      "13.2"
+    ],
+    "nextModel": "gpt-6.2-sol",
+    "nextEffort": "high",
+    "preview": "http://127.0.0.1:4331/",
+    "unmeasured": [
+      "真机与移动 GPU",
+      "Safari",
+      "实际读屏",
+      "作者对转场节奏的主观意见"
+    ]
   }
 }
