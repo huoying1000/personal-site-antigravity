@@ -1240,3 +1240,68 @@ body {
   }
 }
 
+/* ==========================================================================
+   Stage 8.3: Clean Editorial @media print Rules
+   ========================================================================== */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #1c1a17 !important;
+  }
+
+  .a2-settings,
+  .fragments-header,
+  .fragments-footer,
+  .global-search-fab,
+  .search-overlay,
+  .ask-desk,
+  .reader-top,
+  .reader-bottom,
+  .reader-drag-handle,
+  .spaces-head button,
+  .spaces-head select,
+  .spaces-aside,
+  .room-stage,
+  .map-controls,
+  .map-viewport,
+  .a32-tie-actions,
+  .content-head-actions,
+  .content-reading-top,
+  .content-progress,
+  .content-pager,
+  .sound-control,
+  .lighting-control {
+    display: none !important;
+  }
+
+  .reader-overlay {
+    position: static !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+  }
+
+  .reader-panel {
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    max-height: none !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    display: block !important;
+  }
+
+  .reader-copy {
+    background: #ffffff !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  .story-content h2,
+  .story-body,
+  .story-context {
+    color: #1c1a17 !important;
+  }
+}
+
+
