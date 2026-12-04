@@ -3,27 +3,33 @@
 .room-hotspots button {
   min-height: 44px;
   padding: 8px 14px;
-  border: 1px solid #a99e89;
-  border-radius: 3px;
-  color: #344136;
-  background: #f9f5eb;
+  border: 1px solid rgba(112, 98, 78, 0.28);
+  border-radius: 5px;
+  color: var(--rd-ink, #2c2823);
+  background: var(--rd-paper-elevated, #fbf8f1);
   font-size: 14px;
+  transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
 }
 
 .room-launch {
-  margin-bottom: 17px;
+  margin-bottom: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .room-launch span {
-  margin-left: 8px;
+  margin-left: 2px;
+  color: var(--rd-accent, #8b5a3c);
 }
 
 .room-stage {
-  margin: 0 0 24px;
+  margin: 0 0 26px;
   overflow: clip;
-  border: 1px solid #c8bca7;
-  border-radius: 5px;
-  background: #f3ede0;
+  border: 1px solid rgba(112, 98, 78, 0.24);
+  border-radius: 8px;
+  background: var(--rd-paper-surface, #f5f0e6);
+  box-shadow: 0 4px 16px rgba(42, 32, 22, 0.05);
 }
 
 .room-caption,
@@ -31,18 +37,20 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 12px;
+  padding: 10px 14px;
 }
 
 .room-caption {
   justify-content: space-between;
-  color: #344136;
+  color: var(--rd-ink, #2c2823);
+  border-bottom: 1px solid rgba(112, 98, 78, 0.14);
 }
 
 .room-caption p {
   margin: 0;
-  font-family: "Songti SC", "STSong", "SimSun", serif;
+  font-family: var(--rd-serif, "Songti SC", "STSong", "SimSun", serif);
   font-size: 17px;
+  letter-spacing: 0.02em;
 }
 
 .room-window {
@@ -65,36 +73,50 @@
 .room-message {
   padding: 20px;
   margin: 0;
-  color: #3e493f;
+  color: var(--rd-muted, #5c5346);
 }
 
 .room-hotspots {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   align-items: stretch;
+  border-top: 1px solid rgba(112, 98, 78, 0.14);
 }
 .room-hotspots button {
   width: 100%;
-  padding-inline: 4px;
-  line-height: 1.2;
+  padding-inline: 6px;
+  line-height: 1.25;
+  font-family: var(--rd-serif, "Songti SC", "STSong", serif);
 }
 .room-hotspots button span {
   display: block;
-  color: #53614f;
-  margin-top: 4px;
+  font-family: var(--rd-sans, sans-serif);
+  color: var(--rd-muted, #6b6153);
+  margin-top: 3px;
   font-size: 11px;
 }
 
-.room-hotspots button[aria-pressed="true"] { background: #dae1d1 }
+.room-hotspots button[aria-pressed="true"] {
+  background: #e9efe6;
+  border-color: rgba(58, 87, 66, 0.45);
+  box-shadow: inset 0 -2px 0 #3a5742;
+  color: #243629;
+}
 .room-stage button:hover,
-.room-launch:hover { border-color: #65725d }
+.room-launch:hover {
+  border-color: rgba(139, 90, 60, 0.45);
+  background: #f5efe3;
+}
 .room-stage button:focus-visible,
-.room-launch:focus-visible { outline: 2px solid #4a654b; outline-offset: 2px }
+.room-launch:focus-visible {
+  outline: 2px solid #8b5a3c;
+  outline-offset: 2px;
+}
 
 @media (max-width: 950px) {
   .room-hotspots { grid-template-columns: repeat(3, minmax(0, 1fr)) }
 }
 @media (max-width: 600px) {
   .room-canvas { height: clamp(245px, 79vw, 315px) }
-  .room-caption, .room-hotspots { padding: 7px 9px }
+  .room-caption, .room-hotspots { padding: 8px 10px }
 }

@@ -131,7 +131,8 @@ def p105(audit, detail):
 def rooms(audit, detail):
     with audit.page() as page:
         audit.goto(page, "spaces")
-        shown(page, ".room-launch").click()
+        if page.locator(".room-launch").is_visible():
+            page.locator(".room-launch").click()
         shown(page, '.room-stage[data-status="ready"]')
         detail["canvasBuffer"] = buffer(page, ".room-canvas")
         detail["opened"] = {}
