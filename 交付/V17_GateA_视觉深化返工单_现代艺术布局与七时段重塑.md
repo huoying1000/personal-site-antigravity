@@ -63,7 +63,7 @@
 
 ---
 
-## 小阶段 12.7：首页「现代艺术策展感」整体布局重构 + 7 时段优雅控制条 + Gate A-2 审核简报
+## 小阶段 12.7：首页「现代艺术策展感」整体布局重构 + 7 时段优雅控制条
 
 - **建议 Codex 模型与强度**：**`gpt-6.2-sol` + `high`**
 - **涉及文件**：`site/src/desk/DeskHome.jsx`、`site/src/desk/desk-home.css`、`site/src/lighting/LightingControl.jsx`、`site/src/lighting/lighting-control.css`、`site/src/design-tokens.css`
