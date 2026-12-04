@@ -1,7 +1,8 @@
 import {
-  Box3, CanvasTexture, DirectionalLight, HemisphereLight, MathUtils, NeutralToneMapping,
-  PCFShadowMap, PerspectiveCamera, Raycaster, RepeatWrapping, Scene, SRGBColorSpace, Vector2, Vector3, WebGLRenderer,
+  Box3, CanvasTexture, DirectionalLight, HemisphereLight, MathUtils, AgXToneMapping,
+  PCFShadowMap, PerspectiveCamera, Raycaster, RepeatWrapping, Scene, SRGBColorSpace, Spherical, Vector2, Vector3, WebGLRenderer,
 } from 'three';
+import { mountBookDisplay, mountBookPaper } from './book-display.mjs';
 import { parseSceneModel } from './scene-model.js';
 import { disposeModel } from './dispose-model.js';
 import { playCue } from '../audio/site-audio.js';
@@ -29,6 +30,7 @@ export async function mountBookScene(canvas, { signal, reducedMotion = false, on
   let model;
   let hinge;
   let paper;
+  let foldPaper;
   let windowLight;
   let lightClock;
   let resize;
@@ -42,12 +44,33 @@ export async function mountBookScene(canvas, { signal, reducedMotion = false, on
   let mobile = false;
   const pose = { angle: 0, camera: 0 };
   const scene = new Scene();
-  const camera = new PerspectiveCamera(36, 1, .015, 4);
+  const camera = new PerspectiveCamera(36, 1, .015, 32);
   const fromEye = new Vector3(...OVERVIEW.eye);
   const endEye = new Vector3(...CLOSE.eye);
   const fromAt = new Vector3(...OVERVIEW.at);
   const endAt = new Vector3(...CLOSE.at);
   const lookAt = new Vector3();
+  const orbit = new Spherical();
+  const orbitOffset = new Vector3();
+  const inspect = { yaw: 0, pitch: 0, targetYaw: 0, targetPitch: 0 };
+  let priorTime;
+  function rotate(yaw, pitch) {
+    inspect.targetYaw = MathUtils.clamp(yaw, -28, 28);
+    inspect.targetPitch = MathUtils.clamp(pitch, -12, 12);
+    frames?.invalidate();
+  }
+  function approachOrbit(time) {
+    const dt = priorTime == null ? 1/60 : MathUtils.clamp((time-priorTime)/1000,0,.05);
+    priorTime = time;
+    const weight = quiet ? 1 : 1-Math.exp(-dt*18);
+    inspect.yaw = MathUtils.lerp(inspect.yaw,inspect.targetYaw,weight);
+    inspect.pitch = MathUtils.lerp(inspect.pitch,inspect.targetPitch,weight);
+    if (Math.abs(inspect.targetYaw-inspect.yaw) + Math.abs(inspect.targetPitch-inspect.pitch) > .025) return true;
+    inspect.yaw=inspect.targetYaw;
+    inspect.pitch=inspect.targetPitch;
+    priorTime=null;
+    return false;
+  }
   const ray = new Raycaster();
   const pointer = new Vector2();
   const cardCenter = new Vector3();
@@ -87,7 +110,8 @@ export async function mountBookScene(canvas, { signal, reducedMotion = false, on
     resize?.disconnect();
     signal.removeEventListener('abort', dispose);
     canvas.removeEventListener('webglcontextlost', onContextLost);
-    disposeModel(model);
+    disposeModel(scene);
+    if (model && model.parent !== scene) disposeModel(model);
     paperGrainTexture?.dispose();
     paperGrainTexture = null;
     windowLight?.shadow.dispose();
@@ -130,14 +154,21 @@ export async function mountBookScene(canvas, { signal, reducedMotion = false, on
     const angle = MathUtils.degToRad(pose.angle);
     if (hinge.rotation.x !== angle) {
       hinge.rotation.x = angle;
+      foldPaper(pose.angle);
       renderer.shadowMap.needsUpdate = true;
     }
     camera.position.lerpVectors(fromEye, endEye, pose.camera);
-    camera.lookAt(lookAt.lerpVectors(fromAt, endAt, pose.camera));
+    lookAt.lerpVectors(fromAt, endAt, pose.camera);
+    orbit.setFromVector3(orbitOffset.copy(camera.position).sub(lookAt));
+    orbit.theta += MathUtils.degToRad(inspect.yaw);
+    orbit.phi += MathUtils.degToRad(inspect.pitch);
+    camera.position.setFromSpherical(orbit).add(lookAt);
+    camera.lookAt(lookAt);
   }
 
   function render(time) {
     if (disposed || document.hidden || !lastSize) return;
+    const turning = approachOrbit(time);
     const action = transition;
     let finished = false;
     const previousAngle = pose.angle;
@@ -156,6 +187,8 @@ export async function mountBookScene(canvas, { signal, reducedMotion = false, on
       lightClock.recordFrame();
       const activeShadow = canvas.dataset.lightShadowMap?.match(/:(\d+)x/)?.[1];
       canvas.dataset.bookShadowSize = activeShadow || String(windowLight.shadow.mapSize.x);
+      canvas.dataset.bookOrbit = JSON.stringify([inspect.yaw,inspect.pitch]);
+      canvas.dataset.bookResources = JSON.stringify(renderer.info.memory);
       canvas.dataset.bookState = 'rendered';
       canvas.dataset.bookFrames = String(++frameCount);
       canvas.dataset.bookTriangles = String(renderer.info.render.triangles);
@@ -176,7 +209,7 @@ export async function mountBookScene(canvas, { signal, reducedMotion = false, on
       transition = null;
       onSettled?.(action.intent);
     }
-    return Boolean(transition);
+    return turning || Boolean(transition);
   }
 
   function move(intent) {
@@ -216,7 +249,7 @@ export async function mountBookScene(canvas, { signal, reducedMotion = false, on
   try {
     renderer = new WebGLRenderer({ canvas, context });
     renderer.outputColorSpace = SRGBColorSpace;
-    renderer.toneMapping = NeutralToneMapping;
+    renderer.toneMapping = AgXToneMapping;
     renderer.toneMappingExposure = 1.04;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = PCFShadowMap;
@@ -274,15 +307,19 @@ export async function mountBookScene(canvas, { signal, reducedMotion = false, on
       }
     });
     scene.add(model);
+    mountBookDisplay(scene, bounds);
+    foldPaper = mountBookPaper(model);
+    foldPaper(pose.angle);
     resize = new ResizeObserver(setSize);
     resize.observe(canvas);
     frames = createDemandFrames(render, () => {
+      priorTime = null;
       if (transition) transition.last = null;
     }, visibility => { canvas.dataset.bookVisibility = visibility; });
     lightClock = connectSceneLighting({ kind: 'book', scene, sky, windowLight, canvas, invalidate: frames.invalidate });
     canvas.dataset.bookShadowSize = String(windowLight.shadow.mapSize.x);
     setSize();
-    return { move, cancel, setReducedMotion, hitCard, dispose };
+    return { move, cancel, setReducedMotion, hitCard, rotate, getOrbit: () => [inspect.yaw,inspect.pitch], dispose };
   } catch (error) {
     dispose();
     throw error;

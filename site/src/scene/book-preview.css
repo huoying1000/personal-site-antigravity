@@ -241,3 +241,18 @@
     max-height: calc(100dvh - 104px);
   }
 }
+
+.book-preview {
+  background: color-mix(in srgb, #f5e9d3 91%, var(--gallery-boot-bg,#e4dacf));
+}
+.book-preview-viewport {
+  background: #2a211c;
+  box-shadow: 0 1px 0 #fff9e0, 0 12px 31px #2c1b163d;
+}
+.book-preview[data-book-phase=overview] [data-book-status=ready] .book-preview-canvas {
+  touch-action: none;
+  cursor: grab;
+}
+.book-preview[data-book-phase=overview] .book-preview-canvas:active { cursor: grabbing; }
+.book-preview-controls { gap: 9px; flex-wrap: wrap; }
+.book-preview-canvas:focus-visible { outline: 3px solid #f0cd91; outline-offset: -5px; }

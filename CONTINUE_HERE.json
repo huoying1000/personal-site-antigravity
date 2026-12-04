@@ -1,6 +1,6 @@
 {
   "task": "立体手记 · Google Antigravity 整站美术交接",
-  "phase": "V17 批次 B · 13.3 相纸贴片与藏书票完成",
+  "phase": "V17 批次 B · Gate B 等待联合审定",
   "date": "2026-12-05",
   "additionalCostCny": 0,
   "deployed": false,
@@ -202,7 +202,7 @@
     "verificationReport": "交付/首轮视觉验收/verification_report.json",
     "summary": "交接核对.md"
   },
-  "next": "同档继续 13.4 独立手记检视与 Gate B。",
+  "next": "作者与 Antigravity 联合过目翻书、阅读及独立手记，再明确放行下一批次。",
   "scope": "私有 Linux 工作区与回环预览",
   "v17": {
     "sourceSha": "ca7419cae72b75e431ecc228fd78f698eac82394",
@@ -210,8 +210,8 @@
     "baseline": "回退预览/V16基线",
     "workOrderRef": "f35f76f345f33b46718a23ebe39740c2d1f08ceb",
     "additionalCostCny": 0,
-    "stage": "13.3",
-    "status": "continue_same_model",
+    "stage": "13.4",
+    "status": "awaiting_gate_b_review",
     "gateA2": {
       "sha": "40672bb45e618ed3e7a0a82f7c951e1ad6eb3fac",
       "authorDecision": "approved",
@@ -219,23 +219,22 @@
     },
     "actualModel": "gpt-6.2-sol",
     "actualEffort": "medium",
-    "report": "交付/V17_视觉验收/13.3/交付与验收.md",
-    "runtimeReport": "交付/V17_视觉验收/13.3/targeted.json",
-    "routeReport": "交付/V17_视觉验收/13.3/v17_audit_report.json",
-    "snapshot": "版本快照/V17_13_3_相纸贴片与藏书票.zip",
-    "nextStageRange": [
-      "13.4"
-    ],
-    "nextModel": "gpt-6.2-sol",
-    "nextEffort": "medium",
-    "preview": "http://127.0.0.1:4335/",
+    "report": "交付/V17_GateB_翻书转场与桌案阅读_审核简报.md",
+    "runtimeReport": "交付/V17_视觉验收/GateB/targeted.json",
+    "routeReport": "交付/V17_视觉验收/GateB/v17_audit_report.json",
+    "snapshot": "版本快照/V17_GateB_翻书与立体阅读.zip",
+    "nextStageRange": [],
+    "nextModel": null,
+    "nextEffort": null,
+    "preview": "http://127.0.0.1:4336/",
     "unmeasured": [
-      "真机与移动 GPU",
+      "移动真机与 GPU",
       "Safari",
-      "实际读屏",
-      "作者夜读与装帧感受"
+      "实机读屏",
+      "驱动显存与长时内存",
+      "作者和 Antigravity 审定"
     ],
-    "stageBaseSha": "6cb8324612b7196e0b2470b83152be3ca054da0a",
-    "candidateManifestSha256": "47fae3c1702100f91653575e75de30c6172c60df726126d61885214b69b55028"
+    "stageBaseSha": "cb5921943dcde67d19d221a9072bc8e86a90d99e",
+    "candidateManifestSha256": "eb34528a091e33361914b70a76552f63fa61c448f8115a1c581d8a3cd4d4501c"
   }
 }
