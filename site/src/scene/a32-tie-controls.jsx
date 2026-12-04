@@ -24,14 +24,17 @@ export function tiesFor(alias,records){
   return {person,event,story,eventKey:eventKey(record),edges:[exchange,eventEdge,storyEdge]};
 }
 
-export default function TieControls({ties,focus,activate}){
+export default function TieControls({ties,focus,activate,onHover}){
   const exchange=ties.edges[0];
   return <div className="a32-tie-actions" role="group" aria-label="公开纽带">
     <div className="a32-tie-keys">
       {ties.edges.map(edge=>{
         const [mark,action]=types[edge.kind];
         return <button key={edge.id} type="button" data-tie-id={edge.id} data-map-focus={edge.id}
-          aria-current={focus===edge.id ? 'true' : undefined} onClick={()=>activate(edge.id)}>
+          aria-current={focus===edge.id ? 'true' : undefined}
+          onPointerEnter={()=>onHover?.(edge.id)} onPointerLeave={()=>onHover?.('')}
+          onFocus={()=>onHover?.(edge.id)} onBlur={()=>onHover?.('')}
+          onClick={()=>activate(edge.id)}>
           <span className={'a32-mark '+edge.kind}>{mark}</span><strong>{action}</strong>
         </button>;
       })}
