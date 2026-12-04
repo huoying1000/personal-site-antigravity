@@ -1,5 +1,6 @@
 """Verify the offline asset stage in a local production build; runtime integration is phase 12."""
 import argparse
+import hashlib
 from contextlib import ExitStack
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -31,7 +32,8 @@ def serve(stack, path):
     return f"http://127.0.0.1:{server.server_port}/"
 
 def check(stage):
-    out=ROOT/'回退预览'/('audit-'+stage)
+    digest=hashlib.sha256((ROOT/'site/public/v17/desk-v17.glb').read_bytes()).hexdigest()
+    out=ROOT/'回退预览'/('audit-'+stage+'-'+digest[:8])
     out.mkdir(exist_ok=True,parents=True)
     build=out/'build.log'
     with build.open('w',encoding='utf8') as f:
@@ -87,6 +89,7 @@ def check(stage):
         subprocess.run([sys.executable,'-X','utf8',str(ROOT/'tools/v17_visual_audit.py'),'--stage',stage,
                        '--baseline-url',base,'--candidate-url',current,'--out',str(out),'--routes','--build-log',str(build)],cwd=ROOT,check=True)
     audit=json.loads((out/'v17_audit_report.json').read_text(encoding='utf8'))
+    data['glbSHA256']=digest
     data['productionCheck']={k:audit[k] for k in ('verdict','issues','routes','V07') if k in audit}
     data['productionCapturePairs']=len(audit['captures'])
     data['scope']='New model decoded with real GLTFLoader. Production routes still use V16; browser visual change awaits 12.1.'
