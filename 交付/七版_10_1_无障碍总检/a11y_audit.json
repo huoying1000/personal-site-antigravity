@@ -1,0 +1,103 @@
+{
+  "contrast": {
+    "reader": {
+      ".story-content h2": {
+        "ratio": 14.3,
+        "fontSize": 28,
+        "minReq": 3,
+        "pass": true
+      },
+      ".story-body": {
+        "ratio": 11.83,
+        "fontSize": 16,
+        "minReq": 4.5,
+        "pass": true
+      },
+      ".story-context": {
+        "ratio": 6.44,
+        "fontSize": 14,
+        "minReq": 4.5,
+        "pass": true
+      },
+      ".close-reader": {
+        "ratio": 7.02,
+        "fontSize": 13.5,
+        "minReq": 4.5,
+        "pass": true
+      }
+    },
+    "fragments": {
+      ".fragment-caption > span": {
+        "ratio": 14.43,
+        "fontSize": 13,
+        "minReq": 4.5,
+        "pass": true
+      },
+      ".fragment-caption small": {
+        "ratio": 6.46,
+        "fontSize": 13,
+        "minReq": 4.5,
+        "pass": true
+      },
+      ".sticker-question": {
+        "ratio": 8.47,
+        "fontSize": 19,
+        "minReq": 4.5,
+        "pass": true
+      }
+    },
+    "spaces": {
+      ".spaces-heading h2": {
+        "ratio": 9.6,
+        "fontSize": 28,
+        "minReq": 3,
+        "pass": true
+      },
+      ".space-card-title": {
+        "ratio": 14.43,
+        "fontSize": 16,
+        "minReq": 4.5,
+        "pass": true
+      },
+      ".space-card-body": {
+        "ratio": 6.46,
+        "fontSize": 16,
+        "minReq": 4.5,
+        "pass": true
+      }
+    },
+    "content": {
+      ".content-head h1": {
+        "ratio": 13.82,
+        "fontSize": 42,
+        "minReq": 3,
+        "pass": true
+      },
+      ".content-row-main strong": {
+        "ratio": 13.82,
+        "fontSize": 18,
+        "minReq": 4.5,
+        "pass": true
+      },
+      ".content-row-line": {
+        "ratio": 6.19,
+        "fontSize": 14,
+        "minReq": 4.5,
+        "pass": true
+      }
+    }
+  },
+  "keyboardOnly": {
+    "ctrlKOpenedAndFocusedInput": true,
+    "homeStoryOpenedViaEnterAndClosedViaEsc": true,
+    "homeFocusReturnedTo": "story"
+  },
+  "ariaAudit": {
+    "reader": {
+      "hasDialog": true,
+      "unlabeledButtons": 0
+    }
+  },
+  "errors": [],
+  "allContrastPass": true
+}

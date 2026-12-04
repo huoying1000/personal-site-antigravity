@@ -3,7 +3,7 @@
   width: 100%;
   height: auto;
   object-fit: cover;
-  background: #e9e2d4;
+  background: #f2ede2;
   overflow: hidden;
 }
 
@@ -12,16 +12,18 @@
   display: grid;
   place-items: center;
   background:
-    linear-gradient(135deg, rgba(138, 75, 50, 0.08), transparent 45%),
-    repeating-linear-gradient(90deg, #ece5d7 0 1px, #f6f1e7 1px 12px);
+    linear-gradient(145deg, rgba(139, 90, 60, 0.06), transparent 52%),
+    #f2ede2;
+  outline: 1px solid rgba(112, 98, 78, 0.24);
+  outline-offset: -8px;
 }
 
 .slot-image-mark {
-  width: 38%;
-  height: 38%;
-  border: 1px solid rgba(47, 42, 35, 0.35);
+  width: 34%;
+  height: 34%;
+  border: 1px solid rgba(139, 90, 60, 0.34);
   border-radius: 50%;
-  opacity: 0.7;
+  opacity: 0.72;
 }
 
 /* per-page placement */

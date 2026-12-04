@@ -180,3 +180,122 @@
   outline:2px solid #394634;
   outline-offset:2px;
 }
+
+/* ==========================================================================
+   Stage 6.3: 390/360 Zero-Orphan Header, Bidirectional Highlight & Archive Card
+   ========================================================================== */
+.relationship-map {
+  border-color: rgba(112, 98, 78, 0.26);
+  border-radius: 8px;
+  background: var(--rd-paper-surface, #f7f3ea);
+  box-shadow: 0 4px 16px rgba(42, 32, 22, 0.05);
+}
+
+.map-list button[data-tie-linked="true"] {
+  border-inline-start: 3px solid rgba(139, 90, 60, 0.55);
+}
+
+.map-list button[data-tie-highlighted="true"] {
+  background: #edf2ea;
+  border-color: rgba(58, 87, 66, 0.52);
+  border-inline-start: 3px solid #3a5742;
+}
+
+.map-empty {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.map-empty p {
+  margin: 0;
+  color: var(--rd-muted, #625a4e);
+}
+
+.map-reset-btn {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 5px;
+  border: 1px solid rgba(139, 90, 60, 0.42);
+  background: #fbf8f1;
+  color: var(--rd-ink, #2c2823);
+}
+
+.map-reader {
+  margin: 14px;
+  padding: 18px clamp(16px, 3vw, 28px) 22px;
+  background: #fbf8f1;
+  border: 1px solid rgba(112, 98, 78, 0.28);
+  border-radius: 7px;
+  box-shadow: 0 4px 14px rgba(42, 32, 22, 0.05);
+}
+
+.map-reader-head {
+  font-family: var(--rd-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  color: var(--rd-muted, #625a4e);
+  border-bottom: 1px solid rgba(112, 98, 78, 0.16);
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+}
+
+.map-reader p {
+  line-height: 1.9;
+  color: var(--rd-ink, #2c2823);
+}
+
+.map-reader-story {
+  border-inline-start: 3px solid var(--rd-accent, #8b5a3c);
+  background: rgba(244, 238, 226, 0.72);
+  border-radius: 0 6px 6px 0;
+  padding: 12px 14px;
+  margin-top: 16px;
+}
+
+.map-reader-story h5 {
+  font-family: var(--rd-serif, "Songti SC", "STSong", serif);
+  font-size: 17px;
+  margin: 0 0 6px;
+  color: var(--rd-ink, #2c2823);
+}
+
+@media (max-width: 760px) {
+  .map-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 12px 14px;
+  }
+
+  .map-header > div:first-child {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 10px;
+  }
+
+  .map-header p {
+    margin: 0;
+    white-space: nowrap;
+    font-size: 13px;
+  }
+
+  .map-controls {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .map-controls button {
+    min-height: 44px;
+    padding: 8px 6px;
+    text-align: center;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+}
+

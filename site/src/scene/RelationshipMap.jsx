@@ -113,7 +113,11 @@ export default function RelationshipMap({ entry, onNavigate, onBack, onDesk, red
   const ties = verifiedTies && (activeEvent ? entry.event === verifiedTies.eventKey :
     filterItems.some(item => eventKey(item) === verifiedTies.eventKey)) ? verifiedTies : null;
   const activeTie = activeEvent && ties ? ties.edges.slice(1).find(edge => edge.id === entry.tie) ?? ties.edges[1] : null;
+  const [hoveredTie, setHoveredTie] = useState('');
+  useEffect(() => { setHoveredTie(''); }, [entry.key]);
   const selectedTie = activeTie?.id ?? ties?.edges.find(edge => edge.id === view.selectedTie)?.id;
+  const effectiveTieFocus = hoveredTie || selectedTie;
+  const hasActiveFilter = !!(view.query || view.group || view.theme || view.year || view.level);
   const anchor = entry.event ?? entry.highlight;
   const focusedIndex = directory ? -1 : filterItems.findIndex(event => eventKey(event) === anchor);
   const maxPage = Math.max(0, Math.ceil(filterItems.length / pageSize) - 1);
@@ -236,12 +240,12 @@ export default function RelationshipMap({ entry, onNavigate, onBack, onDesk, red
     const focus = request?.armed && entry.kind === 'person' && request.alias === entry.alias;
     if (focus && !validData) return;
     if (focus) request.armed = false;
-    scene.current?.present({ cards: graphicCards, directory, alias: entry.alias, active: activeEvent && entry.event, ties, tieFocus: selectedTie, reduced,
+    scene.current?.present({ cards: graphicCards, directory, alias: entry.alias, active: activeEvent && entry.event, ties, tieFocus: effectiveTieFocus, reduced,
       onFocusSettled: focus ? () => {
         if (focusCue.current === request && live.current.run === run) playCue(request.ticket);
       } : undefined,
       onSettled: () => { if (live.current.run === run) setSettled(run); } });
-  }, [status, view.spatial, ties, selectedTie, graphicCards, directory, entry.kind, entry.alias, entry.event, activeEvent, reduced, run, validData, failed]);
+  }, [status, view.spatial, ties, effectiveTieFocus, graphicCards, directory, entry.kind, entry.alias, entry.event, activeEvent, reduced, run, validData, failed]);
 
   useLayoutEffect(() => {
     if (((!data || !validData) && !failed) || restored.current === run || (activeEvent && !readyToRead)) return;
@@ -304,7 +308,7 @@ export default function RelationshipMap({ entry, onNavigate, onBack, onDesk, red
             </button>
           </div>}
       </div>}
-      {ties && !activeEvent && <TieControls ties={ties} focus={selectedTie} activate={selectTie} />}
+      {ties && !activeEvent && <TieControls ties={ties} focus={effectiveTieFocus} activate={selectTie} onHover={setHoveredTie} />}
       {activeEvent && !readyToRead && <p className="a41-map-opening" role="status">正在打开《{activeEvent.title}》</p>}
       {readyToRead && <EventReader entry={entry} event={activeEvent} records={records} heading={readerHeading} tie={activeTie} onBack={back} onDirectory={openDirectory} />}
       {data && entry.kind === 'event' && !activeEvent && <div className="map-note"><p role="status">这个事件在当前公开档案中已不可用。</p><button type="button" data-map-directory onClick={openDirectory}>返回人物目录</button></div>}
@@ -336,15 +340,30 @@ export default function RelationshipMap({ entry, onNavigate, onBack, onDesk, red
               saveMapView(entry, { ...current, scroll: event.currentTarget.scrollTop,
                 focus: root.current?.contains(document.activeElement) ? document.activeElement.dataset.mapFocus ?? current.focus : current.focus });
             }}>
-            {cards.map(card => <li key={card.id}>
-              <button type="button" data-map-item={card.id} data-map-focus={card.id} data-story-link={card.link || undefined}
-                aria-current={card.id === anchor ? 'true' : undefined} onClick={() => select(card.id)}>
-                <span>{card.note}</span><strong>{card.title}</strong>
-                {card.link && !directory ? <small>查看故事</small> : null}
-              </button>
-            </li>)}
+            {cards.map(card => {
+              const isTieEvent = !directory && !!ties && card.id === ties.eventKey;
+              const isTieHighlighted = isTieEvent && (effectiveTieFocus === ties.edges[1]?.id || effectiveTieFocus === ties.edges[2]?.id);
+              return <li key={card.id}>
+                <button type="button" data-map-item={card.id} data-map-focus={card.id} data-story-link={card.link || undefined}
+                  data-tie-linked={isTieEvent ? 'true' : undefined}
+                  data-tie-highlighted={isTieHighlighted ? 'true' : undefined}
+                  aria-current={card.id === anchor ? 'true' : undefined}
+                  onPointerEnter={isTieEvent ? () => setHoveredTie(ties.edges[1].id) : undefined}
+                  onPointerLeave={isTieEvent ? () => setHoveredTie('') : undefined}
+                  onFocus={isTieEvent ? () => setHoveredTie(ties.edges[1].id) : undefined}
+                  onBlur={isTieEvent ? () => setHoveredTie('') : undefined}
+                  onClick={() => select(card.id)}>
+                  <span>{card.note}</span><strong>{card.title}</strong>
+                  {card.link && !directory ? <small>查看故事</small> : null}
+                </button>
+              </li>;
+            })}
           </ul>
-          {!cards.length && <p className="map-note" role="status">没有符合条件的{directory ? '人物' : '事件'}。</p>}
+          {!cards.length && <div className="map-note map-empty" role="status">
+            <p>当前筛选条件下暂无公开{directory ? '人物' : '事件'}。</p>
+            {hasActiveFilter && <button type="button" className="map-reset-btn" data-map-reset
+              onClick={() => update({ query: '', group: '', theme: '', year: '', level: '', page: 0, focus: 'search' }, true)}>重置筛选</button>}
+          </div>}
           {maxPage > 0 && <div className="map-pagination">
             <button type="button" data-map-focus="prev" disabled={page <= 0} onClick={() => update({ page: page - 1 }, true)}>上一页</button>
             <span>{page + 1} / {maxPage + 1}</span>

@@ -5,8 +5,17 @@ import './room-stage.css';
 
 const isRoomTarget = id => Object.hasOwn(roomHotspots, id);
 
+function shouldAutoOpenRoom(reducedMotion) {
+  if (typeof window === 'undefined' || window.innerWidth < 960 || reducedMotion) return false;
+  try {
+    if (localStorage.getItem('v12:desk-quality:1') === 'low') return false;
+    if (sessionStorage.getItem('v16:room-closed:1') === '1') return false;
+  } catch {}
+  return true;
+}
+
 export function useRoomStage({ route, onNavigate, overlayRef, reducedMotion }) {
-  const [enabled, setEnabled] = useState(false);
+  const [enabled, setEnabled] = useState(() => route.kind === 'overview' && shouldAutoOpenRoom(reducedMotion));
   const [shown, setShown] = useState(null);
   const [status, setStatus] = useState('loading');
   const [phase, setPhase] = useState('overview');
@@ -19,6 +28,7 @@ export function useRoomStage({ route, onNavigate, overlayRef, reducedMotion }) {
   const returning = useRef(false);
   const requestedCue = useRef(null);
   const pendingFocus = useRef(null);
+  const userActivated = useRef(false);
   const target = enabled && isRoomTarget(route.id) ? route.id : null;
 
   useEffect(() => {
@@ -102,6 +112,8 @@ export function useRoomStage({ route, onNavigate, overlayRef, reducedMotion }) {
   }, [enabled, overlayRef]);
 
   function activate() {
+    try { sessionStorage.removeItem('v16:room-closed:1'); } catch {}
+    userActivated.current = true;
     setStatus('loading');
     setShown(null);
     setPhase('overview');
@@ -130,6 +142,7 @@ export function useRoomStage({ route, onNavigate, overlayRef, reducedMotion }) {
   }
 
   function close() {
+    try { sessionStorage.setItem('v16:room-closed:1', '1'); } catch {}
     cancelCue();
     ++sequence.current;
     pendingFocus.current = { scroll: overlayRef.current?.scrollTop ?? 0 };
@@ -160,13 +173,16 @@ export function useRoomStage({ route, onNavigate, overlayRef, reducedMotion }) {
     else if (id) go(id, root.current?.querySelector(`[data-room-hotspot="${id}"]`));
   }
 
-  return { enabled, target, shown, status, phase, root, canvas, launch, activate, go, back, close, navigate, escape, pointer };
+  return { enabled, target, shown, status, phase, root, canvas, launch, userActivated, activate, go, back, close, navigate, escape, pointer };
 }
 
 export function RoomStage({ room }) {
   useEffect(() => {
-    if (room.enabled) room.root.current?.querySelector('[data-room-hotspot]')?.focus({ preventScroll: true });
-  }, [room.enabled, room.root]);
+    if (room.enabled && room.userActivated.current) {
+      room.userActivated.current = false;
+      room.root.current?.querySelector('[data-room-hotspot]')?.focus({ preventScroll: true });
+    }
+  }, [room.enabled, room.root, room.userActivated]);
 
   if (!room.enabled) {
     return <button type="button" ref={room.launch} className="room-launch" onClick={room.activate}>打开 3D 房间 <span aria-hidden="true">↗</span></button>;

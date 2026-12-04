@@ -1,0 +1,73 @@
+{
+  "fault1_no_webgl": {
+    "homeMode": "poster",
+    "spacesRows": 6,
+    "pageErrors": [],
+    "pass": true
+  },
+  "fault2_glb_500": {
+    "readerOpened": true,
+    "pageErrors": [],
+    "pass": true
+  },
+  "fault3_media_404": {
+    "readerVisible": true,
+    "pageErrors": [],
+    "pass": true
+  },
+  "fault4_blocked_storage": {
+    "stageVisible": true,
+    "pageErrors": [],
+    "pass": true
+  },
+  "fault5_deep_links": {
+    "results": {
+      "#story=NOT_EXIST": {
+        "textLen": 323,
+        "ok": true
+      },
+      "#space=unknown": {
+        "textLen": 323,
+        "ok": true
+      },
+      "#/people/%E4%B8%8D%E5%AD%98%E5%9C%A8": {
+        "textLen": 541,
+        "ok": true
+      },
+      "#/content/bad-id": {
+        "textLen": 784,
+        "ok": true
+      },
+      "#cover": {
+        "textLen": 80,
+        "ok": true
+      },
+      "#story=P110": {
+        "textLen": 298,
+        "ok": true
+      },
+      "#story=P105": {
+        "textLen": 216,
+        "ok": true
+      },
+      "#fragments": {
+        "textLen": 316,
+        "ok": true
+      },
+      "#spaces": {
+        "textLen": 766,
+        "ok": true
+      },
+      "#space=make": {
+        "textLen": 783,
+        "ok": true
+      },
+      "#/people/%E4%BA%BA%E7%89%A9052": {
+        "textLen": 1567,
+        "ok": true
+      }
+    },
+    "pageErrors": [],
+    "pass": true
+  }
+}

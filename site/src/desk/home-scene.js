@@ -1,6 +1,6 @@
 import { beginCue, cancelCue, playCue } from '../audio/site-audio.js';
 import { prepare } from './a24-hybrid-renderer.mjs';
-import { nightMix } from './a24-hybrid-clock.mjs';
+import { nightMix, duskMix } from './a24-hybrid-clock.mjs';
 
 const ease=t=>t*t*(3-2*t);
 const half=ease(14/24);
@@ -15,7 +15,7 @@ export async function mountHomeScene(canvas,{signal,fit,light,quality,onSelect,o
   const openMs=time.readerEnter*1000/fps;
   const returnMs=(time.home-time.returnStart+1)*1000/fps;
   const pushLimit=new URLSearchParams(location.search).get('push')==='1'?(fit==='narrow'?.4:1):0;
-  let phase='idle', sequence=0, angle=0, push=0, frame=0, count=0, move, cue, cuePlayed=false, startPoint;
+  let phase='idle', sequence=0, angle=0, push=0, frame=0, count=0, move, cue, cuePlayed=false, foldHandedOff=false, startPoint;
   let disposed=false, currentMinute=light, currentQuality=quality, dirty=true, reason='';
 
   let densityQuery, observedSize;
@@ -58,14 +58,25 @@ export async function mountHomeScene(canvas,{signal,fit,light,quality,onSelect,o
     if(disposed||document.hidden)return;
     let commit=false;
     if(move){
-      const t=Math.max(0,Math.min(1,(now-move.start)/move.duration));
+      let t=Math.max(0,Math.min(1,(now-move.start)/move.duration));
       if(phase==='opening'){
+        if(!foldHandedOff&&t>=0.72){
+          if(t>0.76){
+            t=0.76;
+            move.start=now-t*move.duration;
+          }
+          foldHandedOff=true;
+          commit=true;
+        }
         const i=t*time.readerEnter, index=Math.floor(i);
         const interpolation=i-index;
         const sample=poseSchedule[index]+(poseSchedule[Math.min(time.readerEnter,index+1)]-poseSchedule[index])*interpolation;
         const x=sample/24;
         setPose(move.angle+(43-move.angle)*angleAt(x)/43,move.push+(pushLimit-move.push)*ease(x));
-        if(t>=1){phase='reading';move=null;commit=true;}
+        if(commit){
+          canvas.dataset.foldHandoff=JSON.stringify({t:+t.toFixed(3),angle:+angle.toFixed(2),elapsedMs:Math.round(now-move.start),sequence});
+        }
+        if(t>=1){phase='reading';move=null;if(!foldHandedOff){foldHandedOff=true;commit=true;}}
       }else{
         const remainder=ease(1-t);
         setPose(move.angle*remainder,move.push*remainder);
@@ -73,7 +84,7 @@ export async function mountHomeScene(canvas,{signal,fit,light,quality,onSelect,o
       }
     }
     if(dirty){
-      host.configure(nightMix(currentMinute),currentQuality);
+      host.configure(nightMix(currentMinute),currentQuality,duskMix(currentMinute));
       host.resize(phase,currentQuality);
       host.draw(angle,push);
       hint();
@@ -86,7 +97,7 @@ export async function mountHomeScene(canvas,{signal,fit,light,quality,onSelect,o
       canvas.dataset.foldCue=JSON.stringify({angle,now,sequence,index:count});
       cuePlayed=true;
     }
-    if(commit){onFoldReady();return;}
+    if(commit)onFoldReady();
     if(move)invalidate();
   }
   function invalidate(){
@@ -97,7 +108,9 @@ export async function mountHomeScene(canvas,{signal,fit,light,quality,onSelect,o
     if(cue)cancelCue(cue);
     cue=beginCue('card');
     cuePlayed=false;
+    foldHandedOff=false;
     delete canvas.dataset.foldCue;
+    delete canvas.dataset.foldHandoff;
     phase='opening';
     dirty=true;
     reason='';
@@ -109,6 +122,7 @@ export async function mountHomeScene(canvas,{signal,fit,light,quality,onSelect,o
   function cancelFold(cause,instant=false){
     reason=cause;
     dirty=true;
+    foldHandedOff=false;
     if(cue)cancelCue(cue,instant);
     cue=null;
     if(!instant&&(angle>0||push>0)){
@@ -122,14 +136,17 @@ export async function mountHomeScene(canvas,{signal,fit,light,quality,onSelect,o
     invalidate();
   }
   function syncReading(shown){
-    if(shown&&phase!=='reading'){
-      if(cue)cancelCue(cue);
-      cue=null;
-      phase='reading';
-      move=null;
-      setPose(43,pushLimit);
-      invalidate();
-    }else if(!shown&&phase==='reading'){
+    if(shown){
+      if(phase==='opening'&&foldHandedOff&&move)return;
+      if(phase!=='reading'){
+        if(cue)cancelCue(cue);
+        cue=null;
+        phase='reading';
+        move=null;
+        setPose(43,pushLimit);
+        invalidate();
+      }
+    }else if(phase==='reading'||(phase==='opening'&&foldHandedOff)){
       cancelFold('reading-closed');
     }
   }
@@ -150,7 +167,15 @@ export async function mountHomeScene(canvas,{signal,fit,light,quality,onSelect,o
   function visibility(){
     if(document.hidden){
       cancelAnimationFrame(frame);frame=0;
-      if(phase==='opening'||phase==='returning')cancelFold('hidden',true);
+      if(phase==='opening'&&foldHandedOff){
+        if(cue)cancelCue(cue,true);
+        cue=null;
+        phase='reading';
+        move=null;
+        setPose(43,pushLimit);
+      }else if(phase==='opening'||phase==='returning'){
+        cancelFold('hidden',true);
+      }
     }else invalidate();
   }
   function loss(event){event.preventDefault();onFailure();}
@@ -178,7 +203,7 @@ export async function mountHomeScene(canvas,{signal,fit,light,quality,onSelect,o
     pick:host.pick,info:host.info,
     a1Pose:degrees=>{
       if (phase!=='idle'||move) throw Error('A1 requires the idle scene');
-      host.configure(nightMix(currentMinute),currentQuality);
+      host.configure(nightMix(currentMinute),currentQuality,duskMix(currentMinute));
       host.draw(degrees,0);
       canvas.dataset.a1MeasuredPose=String(degrees);
     },

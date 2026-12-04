@@ -9,3 +9,9 @@ export function nightMix(minute){
   const x=((day<start?day+1440:day)-start)/((end<=start?end+1440:end)-start);
   return a+(b-a)*x*x*(3-2*x);
 }
+export function duskMix(minute){
+  const day=(minute%1440+1440)%1440;
+  if(day<=930||day>=1320) return 0;
+  const s=Math.sin(((day-930)/(1320-930))*Math.PI);
+  return s*s;
+}

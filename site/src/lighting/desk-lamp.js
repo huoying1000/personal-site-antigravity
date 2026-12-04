@@ -7,9 +7,9 @@ export function createDeskLamp() {
   const [x, y, z] = lampFixture.base;
   const [sx, sy, sz] = lampFixture.source;
   const painted = new MeshStandardMaterial({ color: '#7f8a70', roughness: .71 });
-  const bronze = new MeshStandardMaterial({ color: '#ad926c', metalness: .32, roughness: .52 });
+  const bronze = new MeshStandardMaterial({ color: '#ad926c', metalness: .52, roughness: .42 });
   const linen = new MeshStandardMaterial({
-    color: '#e8dbc0', roughness: .86, side: DoubleSide, emissive: '#e6a05e', emissiveIntensity: 0,
+    color: '#e8dbc0', roughness: .86, side: DoubleSide, emissive: '#f0a85a', emissiveIntensity: 0,
   });
 
   function add(name, geometry, material, position) {
@@ -31,5 +31,5 @@ export function createDeskLamp() {
   add('Lamp_Cap', new CylinderGeometry(.018, .021, .010, 24), painted, [sx, sy + .071, sz]);
   add('Lamp_Linen_Shade', new CylinderGeometry(.020, .058, .061, 36, 1, true), linen, [sx, sy + .039, sz]);
   add('Lamp_Rim', new CylinderGeometry(.058, .058, .002, 36, 1, true), bronze, [sx, sy + .010, sz]);
-  return { group, setGlow: intensity => { linen.emissiveIntensity = .24 * Math.min(1, intensity / .42); } };
+  return { group, setGlow: intensity => { linen.emissiveIntensity = .42 * Math.min(1, intensity / .42); } };
 }

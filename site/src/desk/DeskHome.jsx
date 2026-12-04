@@ -56,7 +56,7 @@ function DeskPoster({clock,fit,primary}){
     fetchPriority={primary?'high':'low'} decoding="async" onError={()=>setFallback(step=>step+1)} alt="" />;
 }
 
-export default function DeskHome({onEntrance,onBrowse,onSearch,active,holdScene,storyVisible,reducedMotion}){
+export default function DeskHome({onEntrance,onBrowse,onSearch,onAsk,askLabel,lastVisit,lastVisitTitle,onContinueLastVisit,active,holdScene,storyVisible,reducedMotion}){
   const {minute}=useSyncExternalStore(lightingStore.subscribe,lightingStore.getSnapshot);
   const fit=useSyncExternalStore(subscribeLayout,compactLayout)?'narrow':'wide';
   const density=useSyncExternalStore(subscribeDensity,readDensity);
@@ -65,6 +65,7 @@ export default function DeskHome({onEntrance,onBrowse,onSearch,active,holdScene,
   const [hover,setHover]=useState(null);
   const [retry,setRetry]=useState(0);
   const [quality,setQuality]=useState(initialQuality);
+  const [pageHidden,setPageHidden]=useState(()=>typeof document!=='undefined'&&document.hidden);
   const canvas=useRef(null);
   const buttons=useRef({});
   const frame=useRef(null);
@@ -75,6 +76,12 @@ export default function DeskHome({onEntrance,onBrowse,onSearch,active,holdScene,
   action.current=onEntrance;
   const {choose,commit,cancelPending}=useDeskIntent({active,reducedMotion,live,action,buttons,storyVisible});
   const loadScene=(active||(holdScene&&state==='ready'))&&!reducedMotion;
+  const atmosphereActive=active&&!storyVisible&&!reducedMotion&&!pageHidden&&quality!=='low'&&state==='ready';
+  useEffect(()=>{
+    const sync=()=>setPageHidden(document.hidden);
+    document.addEventListener('visibilitychange',sync);
+    return ()=>document.removeEventListener('visibilitychange',sync);
+  },[]);
   useEffect(()=>{live.current?.setLight(minute);},[minute]);
   useEffect(()=>{live.current?.setQuality(quality);},[quality]);
 
@@ -140,7 +147,24 @@ export default function DeskHome({onEntrance,onBrowse,onSearch,active,holdScene,
   const poster=posterAtMinute(minute);
   const flags=new URLSearchParams(location.search);
 
-  const edition=flags.get('layout')==='B'?'B':'A';
+  const layoutParam=flags.get('layout');
+  const styleParam=flags.get('style');
+  const defaultStyle=layoutParam==='A'?'unified':'editorial';
+  const initialStyle=['physical','editorial','unified'].includes(styleParam)
+    ? styleParam
+    : defaultStyle;
+  const [styleMode,setStyleMode]=useState(initialStyle);
+  const edition=layoutParam==='B'?'B':'A';
+  function changeStyle(event){
+    const next=event.currentTarget.value;
+    setStyleMode(next);
+    try{
+      const url=new URL(location.href);
+      if(next===defaultStyle)url.searchParams.delete('style');
+      else url.searchParams.set('style',next);
+      history.replaceState(history.state,'',url.pathname+url.search+url.hash);
+    }catch{}
+  }
   function dismissSettings(event){
     if (event.key!=='Escape'||!event.currentTarget.open) return;
     event.preventDefault();
@@ -148,14 +172,21 @@ export default function DeskHome({onEntrance,onBrowse,onSearch,active,holdScene,
     event.currentTarget.open=false;
     event.currentTarget.querySelector('summary').focus();
   }
-  return <main className="desk-home v14-desk a2-home" data-layout={edition}>
+  const entryMeta={
+    story:{hint:'先把问题问清楚',tag:'手记右页'},
+    people:{hint:'时间线与线索板',tag:'桌面图板'},
+    work:{hint:'六空间 · 作品与手记',tag:'书桌下沿'}
+  };
+  return <main className="desk-home v14-desk a2-home redesign-desk" data-layout={edition} data-style={styleMode}>
     <header className="desk-top">
       <div className="a2-masthead">
         <h1>立体手记</h1>
+        <span className="a2-masthead-sep" aria-hidden="true" />
         <span className="desk-signed">姚承瀚</span>
       </div>
       <div className="desk-top-actions">
         <button type="button" className="cover-search" onClick={event=>{cancelPending('search');onSearch(event);}}>搜索</button>
+        {onAsk && <button type="button" data-ask-launch="" onClick={event=>{cancelPending('ask');onAsk(event);}}>{askLabel||'问路'}</button>}
         <button type="button" onClick={()=>{cancelPending('browse');onBrowse();}}>散页</button>
         <details className="a2-settings" onKeyDown={dismissSettings}>
           <summary>场景设置</summary>
@@ -166,6 +197,13 @@ export default function DeskHome({onEntrance,onBrowse,onSearch,active,holdScene,
                 <option value="default">默认</option><option value="low">低档</option>
               </select>
             </label>
+            <label className="desk-quality">版式对照
+              <select aria-label="首页版式对照" value={styleMode} onChange={changeStyle}>
+                <option value="editorial">编辑式手记（默认）</option>
+                <option value="unified">融合候选</option>
+                <option value="physical">实物手记</option>
+              </select>
+            </label>
             <SoundControl />
           </div>
         </details>
@@ -174,7 +212,7 @@ export default function DeskHome({onEntrance,onBrowse,onSearch,active,holdScene,
     <div className="desk-body">
       <div className="a2-edition">
       <div ref={frame} className="desk-frame" data-d2="" data-mode={loadScene?state:'poster'}
-          data-light={poster} data-poster-minute={minute} data-poster-mix={nightMix(minute)} data-hover={hover||''}
+          data-light={poster} data-atmosphere={atmosphereActive?'on':'off'} data-poster-minute={minute} data-poster-mix={nightMix(minute)} data-hover={hover||''}
           style={{'--night-mix':nightMix(minute)}}>
         <div className="v14-stage">
         <picture aria-hidden="true">
@@ -182,6 +220,7 @@ export default function DeskHome({onEntrance,onBrowse,onSearch,active,holdScene,
           <DeskPoster key={density+fit+'-night'} clock="night" fit={fit} primary={poster==='night'} />
         </picture>
         {loadScene&&<canvas key={retry+'-'+fit+'-'+plateDensity} ref={canvas} className="desk-canvas" aria-hidden="true" />}
+        <div className="desk-atmosphere" aria-hidden="true" />
         {loadScene&&state==='fallback'&&
           <button type="button" className="desk-retry" onClick={()=>setRetry(current=>current+1)}>重试三维</button>}
         </div>
@@ -191,9 +230,30 @@ export default function DeskHome({onEntrance,onBrowse,onSearch,active,holdScene,
             aria-label={name} data-desk-entry={id} data-highlighted={hover===id}
             data-cover-spaces={id==='people'?'':undefined}
             data-cover-content={id==='work'?'':undefined}
-            onClick={event=>choose(id,event.currentTarget)}><span>{title}</span></button>)}
-        </nav>
+            onPointerEnter={event=>{if(event.pointerType!=='touch')setHover(id);}}
+            onPointerLeave={()=>setHover(null)}
+            onClick={event=>choose(id,event.currentTarget)}>
+              <span className="desk-entry-chip">
+                <span className="desk-entry-title">{title}</span>
+                <small className="desk-entry-meta">{entryMeta[id].hint}</small>
+                <span className="desk-entry-arrow" aria-hidden="true">↗</span>
+              </span>
+            </button>)}
+          </nav>
       </div>
+      {lastVisit&&lastVisitTitle&&onContinueLastVisit&&
+        <div className="desk-resume">
+          <button type="button" className="desk-resume-btn" onClick={event=>{cancelPending('resume');onContinueLastVisit(event,true);}}>
+            <span className="desk-resume-label">上次翻到</span>
+            <strong className="desk-resume-title">《{lastVisitTitle}》</strong>
+            <span className="desk-resume-go" aria-hidden="true">继续 ↗</span>
+          </button>
+        </div>}
+      <footer className="desk-colophon" aria-label="纯文字与许可说明">
+        <a href={base+'stories.html'}>文字版</a>
+        <span className="desk-colophon-sep" aria-hidden="true">·</span>
+        <a href={base+'audio-credits.html'}>声音来源</a>
+      </footer>
     </div>
   </main>;
 }

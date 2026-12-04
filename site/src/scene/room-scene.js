@@ -1,6 +1,7 @@
 import {
-  DirectionalLight, HemisphereLight, MathUtils, AgXToneMapping, PCFShadowMap,
-  PerspectiveCamera, Raycaster, Scene, SRGBColorSpace, Vector2, Vector3, WebGLRenderer,
+  CanvasTexture, DirectionalLight, HemisphereLight, MathUtils, AgXToneMapping, NoColorSpace,
+  PCFShadowMap, PerspectiveCamera, Raycaster, RepeatWrapping, Scene, SRGBColorSpace, Texture,
+  Vector2, Vector3, WebGLRenderer,
 } from 'three';
 import roomUrl from './assets/room-c2.glb?url';
 import { playCue } from '../audio/site-audio.js';
@@ -12,6 +13,50 @@ import { connectSceneLighting } from '../lighting/scene-lighting.js';
 import { createDeskLamp } from '../lighting/desk-lamp.js';
 import { PropertyBinding } from 'three';
 import { lightingStore } from '../lighting/lighting-store.js';
+
+function isLowQuality() {
+  try { return localStorage.getItem('v12:desk-quality:1') === 'low'; } catch { return false; }
+}
+
+function createCottonBumpTexture() {
+  const c = document.createElement('canvas');
+  c.width = 256;
+  c.height = 256;
+  const ctx = c.getContext('2d');
+  if (!ctx) return null;
+  const img = ctx.createImageData(256, 256);
+  let seed = 51029;
+  for (let i = 0; i < img.data.length; i += 4) {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    const g = 120 + ((seed >>> 24) & 31);
+    img.data[i] = img.data[i + 1] = img.data[i + 2] = g;
+    img.data[i + 3] = 255;
+  }
+  ctx.putImageData(img, 0, 0);
+  const tex = new CanvasTexture(c);
+  tex.colorSpace = NoColorSpace;
+  tex.wrapS = tex.wrapT = RepeatWrapping;
+  tex.repeat.set(3, 3);
+  tex.needsUpdate = true;
+  return tex;
+}
+
+async function loadRoomTexture(url, { srgb = false, repeat = 2, maxAniso = 4, signal }) {
+  const res = await fetch(url, { signal });
+  if (!res.ok) return null;
+  const blob = await res.blob();
+  signal.throwIfAborted();
+  const bitmap = await createImageBitmap(blob);
+  if (signal.aborted) { bitmap.close?.(); return null; }
+  const tex = new Texture(bitmap);
+  tex.flipY = false;
+  tex.colorSpace = srgb ? SRGBColorSpace : NoColorSpace;
+  tex.wrapS = tex.wrapT = RepeatWrapping;
+  tex.repeat.set(repeat, repeat);
+  tex.anisotropy = maxAniso;
+  tex.needsUpdate = true;
+  return tex;
+}
 
 const afternoonSurfaces = {
   Workbench_Top: 1.10, Chest_Top: 1.08, Under_Drawer_Rail: .82,
@@ -54,6 +99,7 @@ export async function mountRoomScene(canvas, { signal, onFailure }) {
   const center = new Vector3();
   const pickGroups = new Map();
   const surfaceTones = [];
+  const extraTextures = [];
 
   function dispose() {
     if (disposed) return;
@@ -67,6 +113,11 @@ export async function mountRoomScene(canvas, { signal, onFailure }) {
     canvas.removeEventListener('webglcontextlost', contextLost);
     disposeModel(model);
     disposeModel(deskLamp?.group);
+    for (const tex of extraTextures) {
+      tex?.dispose();
+      tex?.image?.close?.();
+    }
+    extraTextures.length = 0;
     lighting.shadow.dispose();
     renderer?.dispose();
     context.getExtension('WEBGL_lose_context')?.loseContext();
@@ -236,11 +287,73 @@ export async function mountRoomScene(canvas, { signal, onFailure }) {
     }
     parts = { landmarks, motion, hem: requireNode('Screen_Hem'), roll: requireNode('Screen_Roll'),
       rightWing: requireNode('Board_Right_Hinge') };
+    const lowQuality = isLowQuality();
+    const maxAniso = Math.min(4, renderer.capabilities.getMaxAnisotropy?.() || 1);
+    let pbr = null;
+    if (!lowQuality) {
+      const [oakNormal, oakOrm, oakEnd, clothBase] = await Promise.all([
+        loadRoomTexture('./v13/oak-face-normal.png', { srgb: false, repeat: 2, maxAniso, signal }).catch(() => null),
+        loadRoomTexture('./v13/oak-face-orm.png', { srgb: false, repeat: 2, maxAniso, signal }).catch(() => null),
+        loadRoomTexture('./v13/oak-end-base.png', { srgb: true, repeat: 2, maxAniso, signal }).catch(() => null),
+        loadRoomTexture('./v13/cloth-base.png', { srgb: false, repeat: 3, maxAniso, signal }).catch(() => null),
+      ]);
+      if (disposed) {
+        for (const t of [oakNormal, oakOrm, oakEnd, clothBase]) { t?.dispose(); t?.image?.close?.(); }
+        throw new Error('scene-cancelled');
+      }
+      const cottonBump = createCottonBumpTexture();
+      for (const t of [oakNormal, oakOrm, oakEnd, clothBase, cottonBump]) {
+        if (t) extraTextures.push(t);
+      }
+      pbr = { oakNormal, oakOrm, oakEnd, clothBase, cottonBump };
+    }
+    const upgradedMats = new Set();
     model.traverse(node => {
       if (!node.isMesh) return;
       node.castShadow = node.name !== 'Shadow_Sweep';
       node.receiveShadow = true;
+      const mat = node.material;
+      if (!mat || upgradedMats.has(mat)) return;
+      upgradedMats.add(mat);
+      if (mat.name === '拉丝铜') {
+        mat.metalness = 0.62;
+        mat.roughness = 0.36;
+        mat.needsUpdate = true;
+      }
+      if (!pbr) return;
+      if (mat.name === '浅橡木') {
+        if (pbr.oakNormal) {
+          mat.normalMap = pbr.oakNormal;
+          mat.normalScale = new Vector2(0.28, 0.28);
+        }
+        if (pbr.oakOrm) {
+          mat.roughnessMap = pbr.oakOrm;
+          mat.roughness = 0.92;
+        }
+        mat.needsUpdate = true;
+      } else if (mat.name === '木口') {
+        if (pbr.oakEnd && !mat.map) mat.map = pbr.oakEnd;
+        if (pbr.oakNormal) {
+          mat.normalMap = pbr.oakNormal;
+          mat.normalScale = new Vector2(0.20, 0.20);
+        }
+        mat.needsUpdate = true;
+      } else if (mat.name === '暖白卡纸') {
+        if (pbr.cottonBump) {
+          mat.bumpMap = pbr.cottonBump;
+          mat.bumpScale = 0.0022;
+        }
+        mat.needsUpdate = true;
+      } else if (mat.name === '亚麻幕布') {
+        if (pbr.clothBase) {
+          mat.bumpMap = pbr.clothBase;
+          mat.bumpScale = 0.0024;
+          mat.roughness = 0.95;
+        }
+        mat.needsUpdate = true;
+      }
     });
+    canvas.dataset.roomPbr = lowQuality ? 'low' : 'v13-pbr';
     for (const [name, gain] of Object.entries(afternoonSurfaces)) {
       const surface = requireNode(PropertyBinding.sanitizeNodeName(name));
       const material = surface.material.clone();

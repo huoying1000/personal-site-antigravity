@@ -1,60 +1,199 @@
 {
   "task": "立体手记 · Google Antigravity 整站美术交接",
-  "phase": "已封装远程输入，首轮取景与整站美术待启动",
-  "date": "2026-12-02",
+  "phase": "Gate 4 作者已审定通过：全站 Phase 0–10（34 个小阶段）与 终版候选_V16.zip（1757 files，SHA-256 00f2fec57718...）正式通过终审；仍停留在 antigravity/redesign 分支，未合并 main、未公网部署，等待作者下一步指令",
+  "date": "2026-12-04",
   "additionalCostCny": 0,
   "deployed": false,
+  "branch": "antigravity/redesign",
+  "mainBaseline": "432aeebc997ca79be9657d24426c98e9cf1fec5e",
+  "workingStyleRef": "origin/handoff/project-working-style:PROJECT_WORKING_STYLE.md",
+  "handoff": {
+    "protocol": "plan-a-revised-v2",
+    "stage": "10.2",
+    "round": 1,
+    "kind": "gate",
+    "owner": "antigravity",
+    "status": "gate4_approved_awaiting_release_instruction",
+    "gate4ApprovedAt": "2026-12-04T02:20:25-08:00",
+    "codexModel": "gpt-6.2-astra",
+    "codexReasoningEffort": "high",
+    "codexFallbackChain": ["gpt-6.2-astra", "gpt-6.2-sol", "default"],
+    "taskFile": "交付/codex_tasks/10.2-r1.md",
+    "candidateBranch": "antigravity/redesign",
+    "reviewBranch": "handoff/codex-reviews",
+    "reviewPathFormat": "reviews/10.2-r1-<short8>.json",
+    "supportedVerdicts": ["PASS", "FIX", "BLOCKED"],
+    "masterWorkflow": "交付/总控与双AI自动化协作总流程.md",
+    "gate1Brief": "交付/Gate1_审核简报.md",
+    "gate2Brief": "交付/Gate2_审核简报.md",
+    "gate3Brief": "交付/Gate3_审核简报.md",
+    "phase78Brief": "交付/阶段四_Phase7-8_审核简报.md",
+    "gate4Brief": "交付/Gate4_终审与发布授权简报.md",
+    "finalSnapshot": "版本快照/终版候选_V16.zip",
+    "finalSnapshotSha256": "00f2fec57718ebd364ecc59563ba9913f049c46e7bfb374f8933ab045cafbd75",
+    "finalSnapshotFiles": 1757,
+    "completedSnapshotsInBatch1": [
+      {
+        "stage": "0.2",
+        "snapshot": "版本快照/基线_0_2_验收引擎.zip",
+        "sha256": "e232428631e25d7835e9e6e9eff8dd89b0bcbecb364ba7063101e8f957286014",
+        "codexDeliverySha": "434789cb63ba4eb85e82cab3c4cc04b5c32ef6bb"
+      },
+      {
+        "stage": "0.3",
+        "snapshot": "版本快照/基线_0_3_设计系统.zip",
+        "sha256": "678a560d85e367ada700257a7d17a7a84a56530eb650da7a644d1e6d5c29f19f",
+        "codexReviewSha": "5229a0c3a79c95eba3ca2df59d7f447ed5996b87",
+        "verdict": "PASS"
+      },
+      {
+        "stage": "1.1",
+        "snapshot": "版本快照/三版_1_1_书页质感.zip",
+        "sha256": "347407ab90e792a17f3ea13bb651d76d4a223232e08aecb153ada10dfd5f6f28",
+        "codexReviewSha": "5c04d5fe527d58dcc7bc8a750b36f9f708e165f0",
+        "verdict": "PASS"
+      },
+      {
+        "stage": "1.2",
+        "snapshot": "版本快照/三版_1_2_日夜光域.zip",
+        "sha256": "30996aa09e599e88d9cffef88ad87aeb8673cfb234f7ec1916f5401eb2f22dd0",
+        "codexReviewSha": "66d0d59c363af913b959cf0821e0f18da11df1a2",
+        "verdict": "PASS"
+      },
+      {
+        "stage": "1.3",
+        "snapshot": "版本快照/三版_1_3_氛围呼吸.zip",
+        "sha256": "56f33d42e29fbb8a31dffebd2841bbaf399b098521961b9c0bc0fd2a520dae98",
+        "codexReviewSha": "c37903714a634dc20178807bc8df2f2d1f729827",
+        "verdict": "PASS"
+      },
+      {
+        "stage": "1.4",
+        "snapshot": "版本快照/三版_1_4_窄屏定版.zip",
+        "sha256": "ca3b27e94edb539953a591bfad3e3c5abc9e19b6a7ec36f7770390d203fa23f1",
+        "codexReviewSha": "1fee39d147bf27f673b5fdf0abf73b21c0fe7153",
+        "verdict": "FIX_ESCALATED_TO_GATE1 (20/20 browser PASS; 390 bottom whitespace -> Gate 1 layout choice, history-forward resume focus queued for Batch 2.1)"
+      }
+    ],
+    "nextBatch": "Gate 1 作者拍板后进入 自动批次 2（2.1 ~ 4.3，直达 Gate 2）"
+  },
   "input": {
     "frozenSha256": "6d0cc61571d27cf015a4f9077bbf6e7b21aabba33e18028a7d69c00b2e0fa480",
     "frozenMembersManifestSha256": "4da32b34a8428ae873e869148a31bffc500c93e136b9c67f640682539cec45f8",
     "sourceSnapshot": "版本快照/远程起点.zip",
+    "sourceSnapshotSha256": "97cdbdc394973c043882ebff2b2d9940ce2687a065bbd0dab1bc98cd6db85af1",
     "snapshotReceipt": "版本快照/远程起点.json",
     "frozenLocation": "持有人 Windows 本机留存",
-    "remoteSnapshotStatus": "首次远程构建后生成"
+    "remoteSnapshotStatus": "已在 Linux 环境完成远程构建、保存并校验通过（1455 files）"
+  },
+  "previousCandidate": {
+    "name": "初版整站",
+    "snapshot": "版本快照/初版整站.zip",
+    "snapshotSha256": "ac3c35c68db7f99d2b52755c9fcb894eb468038e39ad0711dc5e2031a7b6681d"
+  },
+  "candidate": {
+    "name": "二版整站",
+    "snapshot": "版本快照/二版整站.zip",
+    "snapshotSha256": "eb5e00b60f6ff9233ea1bb5187ff5dff7e60b2e2c7b7b45c0ed80c935818fec0",
+    "snapshotReceipt": "版本快照/二版整站.json",
+    "previewServer": "npm run preview (vite preview --host 127.0.0.1 --port 4285 --strictPort, allowedHosts: true)",
+    "modes": {
+      "unifiedDefault": "http://127.0.0.1:4285/",
+      "physicalComparison": "http://127.0.0.1:4285/?style=physical",
+      "editorialComparison": "http://127.0.0.1:4285/?style=editorial",
+      "v15BaselineComparison": "http://127.0.0.1:4288/"
+    },
+    "modifiedFiles": [
+      "site/vite.config.js",
+      "site/src/desk/a24-b2-quality.mjs",
+      "site/src/desk/a24-hybrid-renderer.mjs",
+      "site/src/desk/DeskHome.jsx",
+      "site/src/desk/desk-home.css",
+      "site/src/lighting/scene-lighting.js",
+      "site/src/scene/room-scene.js",
+      "site/src/scene/map-scene.js",
+      "site/src/redesign-theme.css",
+      "site/src/main.jsx"
+    ],
+    "skillsUsed": [
+      "context-checkpoint（分批读取、多版本快照保存与断点更新）",
+      "frontend-design（首轮双方向对照、场景设置内建一键版式切换、散页/星图与全站中文编辑式排版统一）",
+      "spatial-scene（书桌底板暖光校色、256x256 程序化棉纸纹理、2048/1024 PCFShadowMap 与房间/图谱 2x DPR 清晰度升级）",
+      "web-acceptance（Chromium 1440/390 真机截屏对比、像素采集与 0 报错/0 告警全路线回归）",
+      "reference-motion（保留开卡、P110 126->126 滚动恢复、P105 即点收起与焦点回位契约）",
+      "public-release（复用既有授权素材、零外部新增版权依赖、仅私有回环预览）"
+    ]
   },
   "source": "site/",
   "preview": "http://127.0.0.1:4285/",
   "author": {
     "wideLayout": null,
     "narrowLayout": null,
+    "styleDirection": "pending_author_review（可在首页「场景设置 → 版式对照」一键切换融合候选/实物手记/编辑式手记）",
     "V14Paper": "pending",
     "V14Ribbon": "pending",
     "publication": "requires_separate_authorization"
   },
   "completed": [
-    "取出已用源码并保留获准静态输入",
-    "预置锁定依赖",
-    "真实本机构建及双浏览器验证",
-    "分批读取索引、参考、Skill与整站验收任务"
+    "确认 main 基线为 432aeebc，保存校验回滚快照 远程起点，另开 antigravity/redesign 分支",
+    "第一轮（初版整站）：完成首页三维书桌暖光校色、程序化棉纸纹理、2048 阴影、三入口自然融入、P110 进度条横穿标题修复、六空间与人物图谱 2x DPR 升级及 21 张 1440/390 对比截屏",
+    "第二轮（二版整站）：将 4285 预览切换为异步 vite preview（解决代理下二级页阻塞无法加载），清理 Three.js 0.187 PCFSoftShadowMap 告警，在场景设置内增加三版式一键对照切换，加入 WebGL 220ms 柔和淡入，统一散页/星图暖纸木风格，增加桌面正文装订内阴影与暖纸加载过渡态，并补拍散页 1440 实机截屏（22_new_fragments_1440.png）",
+    "完成第二轮全路线回归：P110 390 往返（滚动 126->126、焦点回 story）、P105 390 模拟触控即点收起（焦点回 P105）、场景设置版式切换、0 报错 0 警告"
   ],
   "checks": {
-    "sourceModules": 74,
-    "publicStaticInputs": 674,
-    "siteBuildFiles": 701,
-    "equalBuildMembers": 690,
-    "actualBrowserTests": {
-      "homepageAndP110Focus": 4,
-      "sceneEntries": 24,
-      "personEventReturns": 8,
-      "p105ImmediateFold": 16,
-      "deepLinks": 14,
-      "devAndProductionNav": 4
+    "browser": "Headless Chromium (ANGLE SwiftShader WebGL)",
+    "consoleErrors": 0,
+    "consoleWarnings": 0,
+    "deskPixels": {
+      "desktop1440_dpr2": {
+        "poster": "2480x1334",
+        "plate": "2480x1334",
+        "canvasBuffer": "2480x1334",
+        "shadowMap": "2048x2048"
+      },
+      "narrow390_dpr3": {
+        "poster": "1086x960",
+        "plate": "724x640",
+        "canvasBuffer": "1086x960",
+        "shadowMap": "2048x2048"
+      }
     },
-    "computerNoPhoneProofInherited": true,
-    "scope": "Windows 整站交接基线的已知检查，远程环境另测"
+    "roomAndMapBuffers": {
+      "desktopRoom": "2196x846 (shadow 2048x2048)",
+      "narrow390Room": "692x616 (shadow 1024x1024)",
+      "narrow390Map": "692x522 (shadow 1024x1024)"
+    },
+    "routesVerified": {
+      "p110_390": "passed（人物052事件匹配、回正文滚动恢复 126->126、焦点回 story）",
+      "p105_390_immediate_fold": "passed（人物005事件匹配、回正文即点收起、焦点回 P105 散页卡）",
+      "style_switcher": "passed（editorial -> physical -> unified 实时切换）",
+      "spaces_3d": "passed（桌面与 390 房间及抽屉视图正常渲染）",
+      "fragments_1440": "passed（已统一暖纸木色调并留存 22_new_fragments_1440.png）",
+      "reduced_motion_and_search": "passed（减动效保持 poster、搜索 Esc 焦点恢复、近况入口跳 #/content）"
+    },
+    "untested": [
+      "真机手机、移动 GPU 实测帧率与发热",
+      "Safari / WebKit 浏览器实测",
+      "读屏软件与真实设备扬声器听感"
+    ],
+    "scope": "私有 Linux 工作区回环预览实测"
   },
   "pending": [
-    "反重力视觉对照、整站实现与真实网页验收",
-    "作者整体过目与布局选择",
-    "真机、移动GPU、Safari、读屏及设备听感"
+    "作者在私有预览中体验全部页面并在「场景设置 → 版式对照」中选定偏好的首页入口形式",
+    "按作者审定结果开展第三轮定向打磨（如书本左页视觉平衡、390 窄屏比例、或 Blender 重烘环境底板/树影）",
+    "真机、移动GPU、Safari、读屏及设备听感验收",
+    "取得针对最终完整散列的单独授权后再考虑公网发布"
   ],
   "files": {
     "start": "START_HERE.md",
     "rules": "AGENTS.md",
+    "workingStyle": "origin/handoff/project-working-style:PROJECT_WORKING_STYLE.md",
     "prompt": "启动提示词.txt",
     "result": "交付/README.md",
+    "visualEvidenceDir": "交付/首轮视觉验收/",
+    "verificationReport": "交付/首轮视觉验收/verification_report.json",
     "summary": "交接核对.md"
   },
-  "next": "解压后先按 START_HERE.md 读取一组资料，用锁文件构建并保存远程起点，再执行整站美术任务。",
+  "next": "请作者在预览中体验 二版整站（含场景设置内一键切换融合/实物/编辑三套首页版式）并审阅 交付/首轮视觉验收/ 截屏，确认偏好的方向与第三轮重点优化项。",
   "scope": "私有 Linux 工作区与回环预览"
 }

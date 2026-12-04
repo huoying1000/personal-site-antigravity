@@ -28,7 +28,10 @@ function deferredPanel(importView) {
   return {
     get current() { return view; },
     load() {
-      request ??= importView().then(module => { view = module.default; return view; });
+      if (!request) {
+        request = importView().then(module => { view = module.default; return view; })
+          .catch(err => { request = undefined; throw err; });
+      }
       return request;
     },
   };
@@ -36,6 +39,22 @@ function deferredPanel(importView) {
 
 const spacesPanel = deferredPanel(() => import('./SpacesLayer.jsx'));
 const contentPanel = deferredPanel(() => import('./ContentLayer.jsx'));
+
+if (typeof window !== 'undefined') {
+  const warmPanels = () => {
+    if (document.hidden || navigator.connection?.saveData) return;
+    const run = () => {
+      spacesPanel.load().catch(() => {});
+      contentPanel.load().catch(() => {});
+    };
+    if (typeof window.requestIdleCallback === 'function') {
+      window.requestIdleCallback(run, { timeout: 3000 });
+    } else {
+      window.setTimeout(run, 150);
+    }
+  };
+  window.setTimeout(warmPanels, 1800);
+}
 
 function RoutePanel({ panel, label, onClose, children }) {
   const [View, setView] = useState(() => panel.current);
@@ -189,10 +208,11 @@ function Atlas({ hovered, quiet, onOpen, onHover, onRandom, lastVisit, lastVisit
           const [x, y] = POINTS[i].map(n => n * 4);
           const curve = `M 200 204 C ${90 + (i % 4) * 54} ${88 + (i % 3) * 82}, ${x * 0.75 + 50} ${y * 0.82 + 22}, ${x} ${y}`;
           const lit = hovered === story.id || (active?.related.includes(story.id));
-          return <motion.path key={story.id} d={curve} fill="none" strokeWidth={hovered === story.id ? 1.5 : 0.75}
-            animate={{ stroke: lit ? '#647e59' : '#cfd2c7', opacity: active && !lit ? 0.28 : 0.85 }} transition={{ duration: quiet ? 0 : 0.22 }} />;
+          return <motion.path key={story.id} d={curve} fill="none" strokeWidth={lit ? 1.6 : 0.85}
+            animate={{ stroke: lit ? '#3a5742' : '#827664', opacity: lit ? 0.92 : active ? 0.24 : 0.44 }} transition={{ duration: quiet ? 0 : 0.22 }} />;
         })}
-        <circle cx="200" cy="204" r="4" fill="#6d7f5f" />
+        <circle cx="200" cy="204" r="6.5" fill="#f7f3ea" stroke="#8b5a3c" strokeWidth="1" opacity="0.72" />
+        <circle cx="200" cy="204" r="3.4" fill="#8b5a3c" />
       </svg>
       {STORIES.map((story, i) => <button key={story.id} className={`atlas-node ${hovered === story.id ? 'is-active' : ''}`}
         style={{ left: `${POINTS[i][0]}%`, top: `${POINTS[i][1]}%` }}
@@ -278,10 +298,13 @@ function Reader({ story, originId, originLayoutId, quiet, trail, onPrevious, onR
     return <article className="book-story" aria-labelledby="reader-title" data-story-id={story.id}>{storyCopy}</article>;
   }
   return <motion.div className="reader-overlay" inert={!present} layoutRoot initial={{ backgroundColor: 'rgba(36,41,35,0)' }} animate={{ backgroundColor: 'rgba(36,41,35,0.33)' }} exit={{ backgroundColor: 'rgba(36,41,35,0)' }}
-    transition={{ duration: quiet ? 0 : 0.22 }} onPointerDown={event => { if (event.target === event.currentTarget) onClose(); }}>
+    transition={{ duration: quiet ? 0 : 0.2 }} onPointerDown={event => { if (event.target === event.currentTarget) onClose(); }}>
     <motion.article ref={panel} className="reader-panel" role="dialog" aria-modal="true" aria-labelledby="reader-title" aria-describedby="reader-body"
       data-story-id={story.id} onKeyDown={handleKeys} layoutId={quiet ? undefined : originLayoutId}
-      transition={quiet ? { duration: 0 } : SPRING} style={{ y: dragY }} onAnimationComplete={onExit}>
+      initial={quiet || originLayoutId ? false : { opacity: 0, scale: 0.982 }}
+      animate={{ opacity: 1, scale: 1 }}
+      exit={quiet || originLayoutId ? undefined : { opacity: 0, scale: 0.986 }}
+      transition={quiet ? { duration: 0 } : originLayoutId ? SPRING : { duration: 0.18, ease: [0.22, 1, 0.36, 1] }} style={{ y: dragY }} onAnimationComplete={onExit}>
       <motion.div className={`reader-photo reader-photo--${story.tone}`} layoutId={quiet || !originLayoutId || originLayoutId.startsWith('sticker-') ? undefined : `photo-${originId}`}>
         <AnimatePresence initial={false} mode="sync"><motion.div className="reader-photo-layer" key={story.image} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: quiet ? 0 : 0.2 }}><Photo story={story} priority /></motion.div></AnimatePresence>
         <span className="image-caption">意象配图 · 非本人经历照片</span>
@@ -323,6 +346,15 @@ export default function App() {
   const [quiet, setQuiet] = useState(false);
   const systemQuiet = useSystemReducedMotion();
   const lessMotion = quiet || !!systemQuiet;
+  useEffect(() => {
+    document.documentElement.dataset.motion = lessMotion ? 'reduced' : 'normal';
+    if (lessMotion && curlTimer.current) {
+      clearTimeout(curlTimer.current);
+      curlTimer.current = null;
+      setPageCurl(null);
+    }
+    return () => { delete document.documentElement.dataset.motion; };
+  }, [lessMotion]);
   const compactPage = window.matchMedia('(max-width: 760px)').matches;
   const pageMotionSeconds = compactPage ? 0.19 : 0.34;
   const [selectedId, setSelectedId] = useState(readRoute);
@@ -467,6 +499,7 @@ export default function App() {
       if (id) {
         const deskOrigin = readDeskOrigin();
         if (deskOrigin) setCover(true);
+        closingStory.current = false;
         if (!readingRef.current) {
           setPage(Math.floor(STORIES.findIndex(s => s.id === id) / 4));
           setOriginId(id); setOriginLayoutId(deskOrigin ? undefined : `frame-${id}`);
@@ -498,8 +531,9 @@ export default function App() {
     setPageDir(storyPage > page ? 1 : -1);
     setPage(storyPage);
     remember({ storyId: id, page: storyPage });
-    const desk = element?.dataset.deskEntry === 'story';
-    const snapshot = { desk, hash: location.hash, scroll: window.scrollY };
+    const resume = !!element?.classList?.contains('desk-resume-btn');
+    const desk = element?.dataset.deskEntry === 'story' || resume;
+    const snapshot = { desk, resume, hash: location.hash, scroll: window.scrollY };
     origin.current = { element, ...snapshot };
     setOriginId(id); setOriginLayoutId(desk ? undefined : element?.dataset.layoutKey || `frame-${id}`); setSelectedId(id); setTrail([id]); setReading(true); setHovered(null);
     history.pushState({ fragment: true, ...(desk ? { v12DeskOrigin: snapshot } : {}) }, '', `#story=${id}`);
@@ -534,7 +568,7 @@ export default function App() {
     if (spaceRoute || contentRoute || searchOpen || bookState) return;
     restoreStoryFocus.current = false;
     const frame = requestAnimationFrame(() => {
-      const selector = origin.current.desk ? '[data-desk-entry=story]' : `[data-story-id="${originId}"]`;
+      const selector = origin.current.resume ? '.desk-resume-btn' : origin.current.desk ? '[data-desk-entry=story]' : `[data-story-id="${originId}"]`;
       const target = origin.current.element?.isConnected ? origin.current.element : workspace.current?.querySelector(selector);
       target?.focus({ preventScroll: true });
       window.scrollTo(0, origin.current.scroll);
@@ -658,16 +692,25 @@ export default function App() {
     history.pushState(null, '', '#fragments');
     window.scrollTo(0, 0);
   };
-  const continueLastVisit = () => {
+  const continueLastVisit = (event, fromDesk = false) => {
     const visit = lastVisit;
     if (!visit || reading || !BY_ID.has(visit.storyId)) return;
+    if (fromDesk && cover) {
+      if (spaceRoute) setSpaceRoute(null);
+      if (contentRoute) { setContentRoute(false); setContentPiece(null); }
+      setHovered(null);
+      openStory(visit.storyId, event?.currentTarget || null, false);
+      origin.current.desk = true;
+      origin.current.resume = true;
+      return;
+    }
     if (cover) routeTransition(() => setCover(false), false);
     if (spaceRoute) setSpaceRoute(null);
     if (contentRoute) { setContentRoute(false); setContentPiece(null); }
     setMode('scattered');
     setHovered(null);
     window.scrollTo(0, 0);
-    openStory(visit.storyId, null, false);
+    openStory(visit.storyId, event?.currentTarget || null, false);
   };
   const openSpaces = (id, options) => {
     if (cover) coverScroll.current = window.scrollY;
@@ -843,6 +886,7 @@ export default function App() {
         <DeskHome active={!reading && !spaceRoute && !bookState && !searchOpen} reducedMotion={lessMotion}
           holdScene={reading && origin.current.desk && !spaceRoute && !bookState && !searchOpen}
           storyVisible={!!selected && reading && origin.current.desk}
+          lastVisit={lastVisit} lastVisitTitle={lastVisitTitle} onContinueLastVisit={continueLastVisit}
           onEntrance={openDeskEntry} onBrowse={hideCover} onSearch={openSearch} onAsk={askEnabled ? openAsk : undefined} askLabel={askLabel} />
       </div> : <div className={`workspace ${reading ? 'workspace--reading' : ''}`} ref={workspace} inert={blocked} style={contentRoute ? { display: 'none' } : undefined}>
         <Atlas hovered={hovered} quiet={lessMotion} onOpen={openStory} onHover={setHovered} onRandom={randomStory} lastVisit={lastVisit} lastVisitTitle={lastVisitTitle} onContinueLastVisit={continueLastVisit} onClearLastVisit={clearLastVisit} />

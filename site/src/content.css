@@ -168,3 +168,124 @@
 
 .content-row{width:100%}
 
+/* ==========================================================================
+   Stage 7.1: Magazine-Column ContentLayer & Unified Topbar / Reading Column
+   ========================================================================== */
+.content-page {
+  background: var(--rd-paper-surface, #f7f3ea);
+  color: var(--rd-ink, #2c2823);
+}
+
+.content-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.content-back,
+.content-copy,
+.content-order button,
+.content-filter-btn,
+.content-pager button,
+.content-head-actions button {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.content-back {
+  color: var(--rd-accent, #8b5a3c);
+  font-family: var(--rd-sans, sans-serif);
+  font-size: 13.5px;
+}
+
+.content-tabs button.is-active {
+  color: var(--rd-ink, #2c2823);
+  border-bottom-color: var(--rd-accent, #8b5a3c);
+  font-weight: 500;
+}
+
+.content-search {
+  min-height: 44px;
+  background: #fbf8f1;
+  border-color: rgba(112, 98, 78, 0.26);
+}
+
+.content-row {
+  border-radius: 6px;
+  padding: 18px 10px;
+}
+
+.content-row-date {
+  font-family: var(--rd-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-variant-numeric: tabular-nums;
+  font-size: 12.5px;
+  color: var(--rd-muted, #625a4e);
+}
+
+.content-row-thumb {
+  border-radius: 5px;
+  background: #f2ede2;
+  border-color: rgba(112, 98, 78, 0.22);
+}
+
+.content-row-main strong {
+  font-family: var(--rd-serif, "Noto Serif SC", "Songti SC", serif);
+  color: var(--rd-ink, #2c2823);
+  letter-spacing: 0.02em;
+}
+
+.content-tags span {
+  font-size: 12px;
+  background: rgba(139, 90, 60, 0.07);
+  border: 1px solid rgba(112, 98, 78, 0.16);
+  color: #5e5548;
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+.content-reading {
+  max-width: min(680px, 38em);
+  padding: 30px 28px 96px;
+}
+
+.content-reading .content-detail-img {
+  border-radius: 6px;
+  background: #f2ede2;
+  border-color: rgba(112, 98, 78, 0.22);
+}
+
+.content-reading .content-body p {
+  line-height: 1.98;
+  text-wrap: pretty;
+  line-break: strict;
+}
+
+.content-detail-meta span {
+  font-family: var(--rd-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 12.5px;
+  background: rgba(251, 248, 241, 0.9);
+  border-color: rgba(112, 98, 78, 0.22);
+}
+
+.content-page :is(button, a, input):focus-visible {
+  outline: 2px solid #8b5a3c;
+  outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+  .content-page,
+  .content-page--reading {
+    padding-bottom: 112px;
+  }
+
+  .content-reading {
+    padding: 18px 18px 112px;
+  }
+}
+
+
