@@ -15,10 +15,22 @@ export function createLightingStore({
     if (isLightingMode(stored)) mode = stored;
   } catch { /* A blocked storage API must not block the picker. */ }
 
+  function syncThemeColor(minute) {
+    try {
+      const meta = visibility?.querySelector?.('meta[name="theme-color"]');
+      if (!meta) return;
+      const color = (minute >= 1170 || minute < 330) ? '#25201b'
+        : (minute >= 1020 || minute < 450) ? '#e6dfd1'
+        : '#f1ede4';
+      if (meta.getAttribute('content') !== color) meta.setAttribute('content', color);
+    } catch {}
+  }
+
   function sample(date) {
     const minute = resolveLightingMinute(mode, date);
     if (snapshot?.mode === mode && snapshot.minute === minute) return;
     snapshot = { mode, minute, time: formatLightingMinute(minute), light: lightAtMinute(minute) };
+    syncThemeColor(minute);
     for (const listener of listeners) listener();
   }
 
