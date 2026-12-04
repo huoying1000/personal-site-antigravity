@@ -232,9 +232,3 @@
 .reader-overlay[data-desk-turn]:not([inert]) .reader-panel {
   scale: calc(.985 + .015 * var(--desk-read-mix, 1));
 }
-.reader-overlay[data-desk-turn] {
-  --handoff-paper: color-mix(in srgb, #fff1d7 74%, var(--gallery-boot-bg, #e4dacf));
-}
-.reader-overlay[data-desk-turn] .reader-panel,
-.reader-overlay[data-desk-turn] .reader-copy,
-.reader-overlay[data-desk-turn] .reader-top { background-color: var(--handoff-paper); }

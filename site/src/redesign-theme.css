@@ -687,7 +687,8 @@ html[data-motion="reduced"] .route-pending::before {
    ========================================================================== */
 .reader-copy {
   background-color: var(--rd-sheet, #fbf9f3);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23f)' opacity='0.028'/%3E%3C/svg%3E");
+  --reader-fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23f)' opacity='0.028'/%3E%3C/svg%3E");
+  background-image: var(--reader-fibre);
   background-repeat: repeat;
   background-size: 180px 180px;
 }
@@ -1331,3 +1332,203 @@ html[data-motion="reduced"] .route-pending::before {
 }
 
 
+
+/* The reading portal uses the same interpolated light as the gallery clock. */
+@media screen {
+  .reader-overlay {
+    --rd-sheet: color-mix(in oklab, #fff5e4 87%, var(--gallery-boot-bg, #e4dacf));
+    --rd-sheet-warm: color-mix(in srgb, var(--rd-sheet) 91%, #a67c49);
+    --rd-wood: #68462f;
+    --rd-muted: #4c4a40;
+    --desk-wood: color-mix(in srgb, #29190f 85%, var(--gallery-boot-bg, #e4dacf));
+    --desk-glow: color-mix(in srgb, #b98653 58%, var(--gallery-boot-bg, #e4dacf));
+    --deckle: #ceb799;
+    isolation: isolate;
+  }
+
+  .reader-overlay::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(128deg, var(--desk-glow), var(--desk-wood) 74%);
+  }
+
+  .reader-overlay[inert]::before {
+    animation: reader-desk-out 180ms ease both;
+  }
+
+  @keyframes reader-desk-out {
+    to { opacity: 0; }
+  }
+
+  .reader-overlay .reader-top {
+    background: var(--rd-sheet);
+    backdrop-filter: none;
+    border-color: #80634661;
+    box-shadow: 0 1px 0 #fff8e99c;
+  }
+
+  .reader-overlay .reader-copy {
+    /* Reuses the cotton-fibre layer and the stable scrolling box. */
+    background-color: var(--rd-sheet);
+  }
+
+  .reader-overlay .image-caption {
+    background: var(--rd-sheet);
+    color: #514333;
+    backdrop-filter: none;
+  }
+
+  .reader-overlay .related-stories > button > span:last-child,
+  .reader-overlay .close-reader > span {
+    color: var(--rd-ink-soft);
+  }
+
+  .reader-overlay .story-context,
+  .reader-overlay .story-context > span,
+  .reader-overlay .story-state {
+    color: #503724;
+  }
+
+  .reader-overlay .reader-ribbon { display: none; }
+}
+
+@media screen and (min-width: 1024px) {
+  .reader-overlay {
+    padding: 30px 46px 42px;
+  }
+
+  .reader-overlay::before {
+    background:
+      radial-gradient(ellipse at 49% 31%, transparent 29%, #160e0a4d 64%, #110a07b8 100%),
+      linear-gradient(118deg, transparent 15%, #f2c4811c 38%, transparent 70%),
+      repeating-linear-gradient(178deg, transparent 0 3px, #0c060417 4px 5px, transparent 7px 11px),
+      repeating-linear-gradient(1deg, #c386501c 0 2px, transparent 3px 13px, #1b0d0734 14px 15px, transparent 16px 23px),
+      radial-gradient(ellipse at 19% 14%, var(--desk-glow), var(--desk-wood) 54%);
+  }
+
+  .reader-overlay .reader-panel {
+    width: min(1236px, 100%);
+    height: min(740px, calc(100dvh - 82px));
+    grid-template-columns: minmax(0,38fr) minmax(0,62fr);
+    border: 0;
+    border-radius: 8px 11px 10px 7px;
+    overflow: visible;
+    background-color: var(--rd-sheet);
+    box-shadow:
+      0 1px #ad9373, 0 2px #e2cdaa, 0 3px #b79e7c,
+      0 4px #e8d4ad, 0 5px #b39b79, 0 6px var(--deckle),
+      0 8px 0 6px #293b31, 0 11px 0 6px #17251e, 0 11px 1px 7px #6d6248,
+      0 21px 18px #17100ce0, 0 31px 68px #140d09b3;
+  }
+
+  .reader-overlay .reader-photo {
+    border-radius: 8px 0 0 7px;
+    background:
+      linear-gradient(90deg, #96754b17, transparent 11%, transparent 82%, #75543226 97%, #4d352574),
+      radial-gradient(ellipse at 30% 16%, #fff4dc80, transparent 75%),
+      var(--rd-sheet);
+    box-shadow: inset 1px 1px 0 #fff8e6a3;
+  }
+
+  .reader-overlay .reader-photo-layer {
+    inset: 15% 12% 24% 10%;
+    display: grid;
+    place-items: center;
+  }
+
+  .reader-overlay .reader-photo-layer > :is(img, .photo-fallback) {
+    width: 100%;
+    height: auto;
+    max-height: 100%;
+    object-fit: contain;
+    object-position: center;
+    border: 1px solid #8063465e;
+    padding: 10px;
+    background: color-mix(in srgb, var(--rd-sheet) 85%, #fff);
+    box-shadow: 0 1px 0 #fff8e5a0, 1px 5px 13px #321c1630;
+  }
+
+  .reader-overlay .image-caption {
+    bottom: 10%;
+    inset-inline: 10% 12%;
+    width: auto;
+    padding: 10px 0 0;
+    background: transparent;
+    border: 0;
+    border-top: 1px solid #80634656;
+    border-radius: 0;
+    text-align: center;
+  }
+
+  .reader-overlay .reader-copy {
+    --binding-margin: clamp(32px, 3.6vw, 48px);
+    border-radius: 0 11px 10px 0;
+    padding: 0 var(--binding-margin) 28px;
+    box-shadow: inset 16px 0 25px -17px #4c321f, inset -1px 1px #fff6df;
+    background-image: var(--reader-fibre),
+      radial-gradient(ellipse at 22% 17%, #fff1ce49, transparent 66%);
+    background-size: 180px 180px, cover;
+    background-repeat: repeat, no-repeat;
+  }
+
+  .reader-overlay .reader-top {
+    height: 64px;
+    margin-inline: calc(-1 * var(--binding-margin));
+    padding-inline: var(--binding-margin);
+  }
+
+  .reader-overlay .reader-progress {
+    top: 64px;
+    margin-inline: 0;
+    background: transparent;
+  }
+
+  .reader-overlay .reader-progress > span { opacity: 0; }
+
+  .reader-overlay .story-content { max-width: 684px; }
+
+  .reader-overlay .story-content h2 {
+    font-size: clamp(30px, 3.16vw, 46px);
+    width: fit-content;
+    margin-bottom: 23px;
+    padding-bottom: .44em;
+    box-shadow: 0 1px #9a754954, 0 2px #fff3d4a6;
+  }
+
+  .reader-overlay .story-body {
+    font-size: 18px;
+    line-height: 1.98;
+  }
+
+  .reader-overlay .reader-ribbon {
+    position: absolute;
+    z-index: 8;
+    inset: -3px 17px auto auto;
+    display: block;
+    width: 17px;
+    height: calc(36px + 86px * var(--reader-depth, 0));
+    background: linear-gradient(90deg, #65241d, #a5523c 24%, #873326 68%, #612019 100%);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 8px), 0 100%);
+    box-shadow: inset 0 5px 5px #2c140d9c, inset 1px 0 #e8926d85;
+    transition: height 150ms ease-out;
+    pointer-events: none;
+  }
+}
+
+@media screen and (max-width: 760px) {
+  .reader-overlay .reader-panel {
+    box-shadow: 0 1px #dbc4a2, 0 2px #b49b7a, 0 3px var(--deckle),
+      0 2px 0 2px #304034, 0 6px 11px #160c08a6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reader-overlay[inert]::before { animation: none; }
+  .reader-overlay .reader-ribbon { transition: none; }
+}
+
+:root[data-motion=reduced] .reader-overlay[inert]::before { animation: none; }
+:root[data-motion=reduced] .reader-overlay .reader-ribbon { transition: none; }

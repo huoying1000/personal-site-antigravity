@@ -1,6 +1,6 @@
 {
   "task": "立体手记 · Google Antigravity 整站美术交接",
-  "phase": "V17 批次 B · 13.1 已完成，等待切换模型进入 13.2",
+  "phase": "V17 批次 B · 13.2 已完成，等待切换推理强度",
   "date": "2026-12-05",
   "additionalCostCny": 0,
   "deployed": false,
@@ -202,7 +202,7 @@
     "verificationReport": "交付/首轮视觉验收/verification_report.json",
     "summary": "交接核对.md"
   },
-  "next": "切换 gpt-6.2-sol / high 后执行 13.2 胡桃木案台精装阅读器。",
+  "next": "切换 gpt-6.2-sol / medium，连续执行 13.3 相纸贴片与 13.4 独立手记和首访信笺，停在 Gate B。",
   "scope": "私有 Linux 工作区与回环预览",
   "v17": {
     "sourceSha": "ca7419cae72b75e431ecc228fd78f698eac82394",
@@ -210,30 +210,33 @@
     "baseline": "回退预览/V16基线",
     "workOrderRef": "f35f76f345f33b46718a23ebe39740c2d1f08ceb",
     "additionalCostCny": 0,
-    "stage": "13.1",
+    "stage": "13.2",
     "status": "awaiting_model_switch",
     "gateA2": {
       "sha": "40672bb45e618ed3e7a0a82f7c951e1ad6eb3fac",
       "authorDecision": "approved",
       "snapshotSha256": "a21460d379b168988180c8bba302ad97183990ea903e946472d02e7f55e57610"
     },
-    "actualModel": "gpt-6.2-astra",
+    "actualModel": "gpt-6.2-sol",
     "actualEffort": "high",
-    "report": "交付/V17_视觉验收/13.1/交付与验收.md",
-    "runtimeReport": "交付/V17_视觉验收/13.1/turn.json",
-    "routeReport": "交付/V17_视觉验收/13.1/v17_audit_report.json",
-    "snapshot": "版本快照/V17_13_1_3D俯冲翻书转场.zip",
+    "report": "交付/V17_视觉验收/13.2/交付与验收.md",
+    "runtimeReport": "交付/V17_视觉验收/13.2/reader.json",
+    "routeReport": "交付/V17_视觉验收/13.2/v17_audit_report.json",
+    "snapshot": "版本快照/V17_13_2_胡桃木案台阅读器.zip",
     "nextStageRange": [
-      "13.2"
+      "13.3",
+      "13.4"
     ],
     "nextModel": "gpt-6.2-sol",
-    "nextEffort": "high",
-    "preview": "http://127.0.0.1:4331/",
+    "nextEffort": "medium",
+    "preview": "http://127.0.0.1:4335/",
     "unmeasured": [
       "真机与移动 GPU",
       "Safari",
       "实际读屏",
-      "作者对转场节奏的主观意见"
-    ]
+      "作者夜读与装帧感受"
+    ],
+    "stageBaseSha": "6cb8324612b7196e0b2470b83152be3ca054da0a",
+    "candidateManifestSha256": "47fae3c1702100f91653575e75de30c6172c60df726126d61885214b69b55028"
   }
 }

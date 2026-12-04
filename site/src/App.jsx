@@ -305,7 +305,8 @@ function Reader({ deskTurn = false, story, originId, originLayoutId, quiet, trai
       initial={quiet || deskTurn || originLayoutId ? false : { opacity: 0, scale: .982 }}
       animate={{ opacity: 1, scale: 1 }}
       exit={quiet || originLayoutId ? undefined : { opacity: 0, scale: 0.986 }}
-      transition={quiet ? { duration: 0 } : originLayoutId ? SPRING : { duration: deskTurn ? .168 : .18, ease: [0.22, 1, 0.36, 1] }} style={{ y: dragY }} onAnimationComplete={onExit}>
+      transition={quiet ? { duration: 0 } : originLayoutId ? SPRING : { duration: deskTurn ? .168 : .18, ease: [0.22, 1, 0.36, 1] }} style={{ y: dragY, '--reader-depth': progress.value }} onAnimationComplete={onExit}>
+      {progress.visible && <span className="reader-ribbon" aria-hidden="true" />}
       <motion.div className={`reader-photo reader-photo--${story.tone}`} layoutId={quiet || !originLayoutId || originLayoutId.startsWith('sticker-') ? undefined : `photo-${originId}`}>
         <AnimatePresence initial={false} mode="sync"><motion.div className="reader-photo-layer" key={story.image} initial={deskTurn ? false : { opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: quiet ? 0 : 0.2 }}><Photo story={story} priority /></motion.div></AnimatePresence>
         <span className="image-caption">意象配图 · 非本人经历照片</span>
