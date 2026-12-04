@@ -1,3 +1,4 @@
+import {bindPaperMotion,filament} from './v17-desk-motion.mjs';
 import {createAtmosphere} from './v17-atmosphere.mjs';
 import {v17LightAt,v17MediaPath} from './v17-clock.mjs';
 import {deskPixels,grade,motionBuffer,paperLight,shadowSize} from './a24-b2-quality.mjs';
@@ -343,6 +344,13 @@ export async function prepare(canvas, fit, signal, {version,minute,onFailure,onL
     material.needsUpdate=true;
   }
   const rays = meshOf(hinge);
+  const posePaper=isV17?bindPaperMotion(nodes,hinge,setup.popup):null;
+  const lampParts=isV17?meshOf(nodes.get('DeskLamp_V17')):[];
+  const lampHotspots=isV17?[...lampParts,...meshOf(nodes.get('Brass paperweight'))]:[];
+  const filamentWash={value:0};
+  const placedCenter=name=>new T.Box3().setFromObject(nodes.get(name)).getCenter(new T.Vector3());
+  const lampCenter=isV17?placedCenter('Paper lamp shade'):null;
+  const brassCenter=isV17?placedCenter('Brass paperweight'):null;
   for (const mesh of [...staticMeshes,...bookMeshes]) {
     mesh.castShadow = true;
     mesh.receiveShadow = true;
@@ -434,6 +442,27 @@ export async function prepare(canvas, fit, signal, {version,minute,onFailure,onL
       program.fragmentShader.replace('#include <map_fragment>',
         'vec2 uv = clamp(d1Clip.xy/d1Clip.w*0.5+0.5,0.0,1.0);\n vec4 plateCol = mix(texture2D(d2Day, uv),texture2D(d2Night, uv),d2Mix);\n plateCol.rgb = gradeDeskPlate(plateCol.rgb, uv, d2Mix, uDuskAmt, uLampUv);\n diffuseColor *= plateCol;');
   };
+  if (isV17) {
+    const projectPhoto=photo.onBeforeCompile;
+    photo.onBeforeCompile=program=>{
+      projectPhoto(program);
+      Object.assign(program.uniforms,{
+        filamentWash, lampCenter:{value:lampCenter}, brassCenter:{value:brassCenter},
+      });
+      program.vertexShader='varying vec3 deskWorld;\n'+program.vertexShader.replace('#include <project_vertex>',
+        '#include <project_vertex>\ndeskWorld=(modelMatrix*vec4(transformed,1.)).xyz;');
+      program.fragmentShader=`varying vec3 deskWorld;
+        uniform vec3 lampCenter, brassCenter;
+        uniform float filamentWash;
+      `+program.fragmentShader.replace('diffuseColor *= plateCol;',`
+        vec3 shade=(deskWorld-lampCenter)*vec3(14.,28.,14.);
+        vec3 metal=(deskWorld-brassCenter)*vec3(35.,65.,32.);
+        float glow=exp(-3.4*dot(shade,shade));
+        float glint=exp(-3.0*dot(metal,metal));
+        plateCol.rgb+=filamentWash*(glow*vec3(.22,.091,.016)+glint*vec3(.12,.065,.019));
+        diffuseColor *= plateCol;`);
+    };
+  }
   if(isV17 && flags.get('atmosphere')!=='off'){
     atmosphere=createAtmosphere(scene,fit,lighting,[photo,...pageMaterials]);
   }
@@ -510,13 +539,35 @@ export async function prepare(canvas, fit, signal, {version,minute,onFailure,onL
   const dayShadowCol=new T.Color(0x3a2b1f), nightShadowCol=new T.Color(0x1e1610);
   const dayPaperEmissive=new T.Color(1.0,.98,.94), nightPaperEmissive=new T.Color(1.0,.82,.60);
   scene.background=staticColor;
+  const tungsten=filament();
+  const settledLamp=new T.Color(), coolFilament=new T.Color(1,.13,.018);
+  const sunHeading=new T.Vector3();
+  let lampTarget=0, tungstenState={weight:0,warm:1,moving:false}, lampStarted=false;
+  let displayedRibbon=0;
+  function updateLamp(now,hovered,instant){
+    if(!isV17)return false;
+    const requested=lampTarget+(hovered?(lampTarget>.25?.16:.20):0);
+    const previous=tungstenState;
+    tungstenState=tungsten.sample(now,requested,instant||!lampStarted);
+    lampStarted=true;
+    keyNight.intensity=2.2*tungstenState.weight;
+    keyNight.color.copy(coolFilament).lerp(settledLamp,tungstenState.warm);
+    filamentWash.value=(tungstenState.weight-lampTarget)*.9 + (1-tungstenState.warm)*tungstenState.weight*.4;
+    atmosphere?.light(sunHeading,keyDay.intensity,tungstenState.weight);
+    return previous.weight!==tungstenState.weight || previous.warm!==tungstenState.warm;
+  }
   let lastWeight=-1,lastDusk=-1,lastQuality,lastAngle;
   let shadowStrength=0;
   let lastStats={};
   let draws=0, paperFill=0, exposure=1, currentShadowPixels=0;
-  function draw(degrees,push,nx=0,ny=0,seconds=0,ambient=false) {
+  function draw(degrees,push,nx=0,ny=0,seconds=0,ambient=false,ribbon=0) {
     const before=performance.now();
     hinge.quaternion.copy(rest).multiply(rotation.setFromAxisAngle(axis,rad(degrees)));
+    if(posePaper && (lastAngle!==degrees||displayedRibbon!==ribbon)){
+      posePaper(degrees,ribbon);
+      renderer.shadowMap.needsUpdate=true;
+      displayedRibbon=ribbon;
+    }
     shift.set(setup.push.rightM*push,0,-setup.push.forwardM*push).applyQuaternion(orientation);
     if(isV17){
       orbit.copy(restOrbit);
@@ -535,7 +586,9 @@ export async function prepare(canvas, fit, signal, {version,minute,onFailure,onL
     atmosphere?.update(seconds,ambient,buffer[0]/Math.max(1,lastCss[0]));
     renderer.render(scene,view);
     lastAngle=degrees;
-    const elapsed=performance.now()-before;
+    const submitted=performance.now();
+    const elapsed=submitted-before;
+    tungsten.firstFrameDrawn(submitted);
     draws++;
     lastStats={calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,submitMs:elapsed};
     return elapsed;
@@ -555,10 +608,10 @@ export async function prepare(canvas, fit, signal, {version,minute,onFailure,onL
     keyNight.target.position.fromArray(fixture.target);
     keyNight.angle=fixture.threeHalfAngleRad;
     keyNight.penumbra=fixture.edgeBlend;
-    keyNight.color.copy(color(fixture.rgbLinear));
+    settledLamp.copy(color(fixture.rgbLinear));
     const lampWeight=mix(fixture.watts,second.lamp.watts)/17;
-    keyNight.intensity=2.2*lampWeight;
-    atmosphere?.light(keyDay.position.clone().sub(keyDay.target.position),keyDay.intensity,lampWeight);
+    lampTarget=lampWeight;
+    sunHeading.copy(keyDay.position).sub(keyDay.target.position);
     cool.position.fromArray(first.sky.position);
     cool.target.position.fromArray(first.sky.target);
     cool.color.copy(blend(first.sky.rgbLinear,second.sky.rgbLinear));
@@ -566,7 +619,7 @@ export async function prepare(canvas, fit, signal, {version,minute,onFailure,onL
     hem.color.copy(cool.color);
     hem.groundColor.set(0x9a7e62);
     hem.intensity=.30+cool.intensity*.38-.13*lampWeight;
-    const lampDominant=keyNight.intensity>.65 && keyDay.intensity<1;
+    const lampDominant=2.2*lampTarget>.65 && keyDay.intensity<1;
     keyDay.castShadow=!lampDominant;
     keyNight.castShadow=lampDominant;
     keyDay.shadow.intensity=1;
@@ -655,7 +708,7 @@ export async function prepare(canvas, fit, signal, {version,minute,onFailure,onL
     scratch.fromArray(world).project(view);
     return [(scratch.x+1)*size[0]/2,(1-scratch.y)*size[1]/2];
   }
-  function pick(u,v){
+  function pick(u,v,preview=false){
     hitPoint.set(u*2-1,1-v*2);
     raycaster.setFromCamera(hitPoint,view);
     const nearest=raycaster.intersectObjects(rays,false)[0];
@@ -663,6 +716,10 @@ export async function prepare(canvas, fit, signal, {version,minute,onFailure,onL
     if(nearest&&(!occ||nearest.distance<occ.distance))return 'story';
     const board=raycaster.intersectObjects(meshOf(nodes.get(setup.boardNode)),false)[0];
     if(board&&(!occ||board.distance<=occ.distance+1e-5))return 'people';
+    if(preview&&isV17){
+      const fixture=raycaster.intersectObjects(lampHotspots,false)[0];
+      if(fixture&&(!occ||fixture.distance<=occ.distance+1e-5))return 'lamp';
+    }
     return null;
   }
   setClock(minute);
@@ -675,11 +732,12 @@ export async function prepare(canvas, fit, signal, {version,minute,onFailure,onL
     keyNight.shadow.dispose();
     dispose();
   };
-  return {draw,resize,configure,setClock,project,pick,setup,version,size,anchors,hasAtmosphere:!!atmosphere,dispose:disposeWithShadows,info:()=>({
+  return {draw,resize,configure,setClock,updateLamp,lampMoving:()=>tungstenState.moving,project,pick,setup,version,size,anchors,hasAtmosphere:!!atmosphere,dispose:disposeWithShadows,info:()=>({
     atmosphere:atmosphere?.info(),engine:'Three.js '+T.REVISION,context,
     gpu,
     fetchMs:fetched-start,parseMs:decoderFinished-fetched,draws,lastStats,
     version,clock:appliedClock,viewMatrix:view.matrixWorld.elements.slice(),overscan:overscan.value,
+    paperMotion:isV17?{degrees:lastAngle,ribbon:displayedRibbon,lamp:tungstenState,layers:setup.popup.layers.map(({node})=>T.MathUtils.radToDeg(nodes.get(node).rotation.x))}:undefined,
     meshCounts:{book:bookMeshes.length,static:staticMeshes.length,merged:1},
     size, study:{variant,requested,textureMs:plateDecodeMs,plateSamples,mode:mediaMode(),
       grade,exposure,motionBuffer,css:lastCss,dpr:lastDpr,actualBuffer:[canvas.width,canvas.height],platePixels:[photo.map.image.width,photo.map.image.height],

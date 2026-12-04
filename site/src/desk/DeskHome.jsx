@@ -136,6 +136,7 @@ export default function DeskHome({onEntrance,onBrowse,onSearch,onAsk,askLabel,la
           host.setLight(props.current.minute);
           host.setQuality(props.current.quality);
           host.syncReading(props.current.storyVisible);
+          if(buttons.current.story?.matches(':focus-visible'))host.setStoryPreview('focus',true);
         }
       }catch(error){
         if(!signal.aborted){
@@ -253,8 +254,19 @@ export default function DeskHome({onEntrance,onBrowse,onSearch,onAsk,askLabel,la
             aria-label={name} data-desk-entry={id} data-highlighted={hover===id}
             data-cover-spaces={id==='people'?'':undefined}
             data-cover-content={id==='work'?'':undefined}
-            onPointerEnter={event=>{if(event.pointerType!=='touch')setHover(id);}}
-            onPointerLeave={()=>setHover(null)}
+            onPointerEnter={event=>{
+              if(event.pointerType==='touch')return;
+              setHover(id);
+              if(id==='story')live.current?.setStoryPreview('pointer',true);
+            }}
+            onPointerLeave={()=>{
+              setHover(null);
+              if(id==='story')live.current?.setStoryPreview('pointer',false);
+            }}
+            onFocus={event=>{
+              if(id==='story')live.current?.setStoryPreview('focus',event.currentTarget.matches(':focus-visible'));
+            }}
+            onBlur={()=>{if(id==='story')live.current?.setStoryPreview('focus',false);}}
             onClick={event=>choose(id,event.currentTarget)}>
               <span className="desk-entry-chip">
                 <span className="desk-entry-title">{title}</span>

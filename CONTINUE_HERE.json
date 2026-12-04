@@ -1,6 +1,6 @@
 {
   "task": "立体手记 · Google Antigravity 整站美术交接",
-  "phase": "V17 12.2 动态窗影、浮尘和夜灯光锥已完成",
+  "phase": "V17 12.3 实体纸艺与灯丝交互已完成",
   "date": "2026-12-04",
   "additionalCostCny": 0,
   "deployed": false,
@@ -202,32 +202,32 @@
     "verificationReport": "交付/首轮视觉验收/verification_report.json",
     "summary": "交接核对.md"
   },
-  "next": "请手动切换至 gpt-6.2-sol / high 后回复「继续」以执行 12.3。",
+  "next": "请手动切换至 gpt-6.2-sol / medium 后回复「继续」，执行 12.4 并停在 Gate A。",
   "scope": "私有 Linux 工作区与回环预览",
   "v17": {
     "sourceSha": "ca7419cae72b75e431ecc228fd78f698eac82394",
     "v16MainSha": "b8e52a99568763351d521d662b6e72c5bd7f8963",
-    "stage": "12.2",
+    "stage": "12.3",
     "status": "awaiting_model_switch",
-    "requestedModel": "gpt-6.2-astra",
+    "requestedModel": "gpt-6.2-sol",
     "requestedEffort": "high",
     "baseline": "回退预览/V16基线",
-    "snapshot": "版本快照/V17_12_2_动态光影大气.zip",
-    "report": "交付/V17_视觉验收/12.2_v17_audit_report.json",
+    "snapshot": "版本快照/V17_12_3_纸艺微物理交互.zip",
+    "report": "交付/V17_视觉验收/12.3_v17_audit_report.json",
     "nextStageRange": [
-      "12.3"
+      "12.4"
     ],
     "nextModel": "gpt-6.2-sol",
-    "nextEffort": "high",
+    "nextEffort": "medium",
     "blender": "4.5.17 LTS",
-    "calibration": "21 paired frames; 18 route/fault/layout checks; 15 home deltas passed; noon and night beam A/B captured.",
+    "calibration": "21 paired captures; 18 route/fault/layout passes; 15 home deltas passed; physical and keyboard 11° popup; 320 ms tungsten response",
     "offlineAssetStatus": "五档资产已接入首页",
     "additionalCostCny": 0,
-    "runtimeReport": "交付/V17_视觉验收/12.2_atmosphere.json",
-    "preview": "http://127.0.0.1:4295/",
+    "runtimeReport": "交付/V17_视觉验收/12.3_纸艺实测.json",
+    "preview": "http://127.0.0.1:4296/",
     "fallback": "?desk=v14",
     "productionHomeModule": {
-      "site/dist/assets/home-scene-f0chB4Lg.js": "acc94a5849f597acf8b2b901d7c5272ddad05eb64f7cbc09ac3912be3b8ca206"
+      "site/dist/assets/home-scene-jd3KB5iT.js": "753fa112a81ceef979f5acbbb7461a568ace09c6373c17afbca2a659fe8bce01"
     }
   }
 }

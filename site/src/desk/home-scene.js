@@ -1,3 +1,4 @@
+import {paperPreview} from './v17-desk-motion.mjs';
 import { beginCue, cancelCue, playCue } from '../audio/site-audio.js';
 import { prepare } from './a24-hybrid-renderer.mjs';
 import { nightMix, duskMix } from './a24-hybrid-clock.mjs';
@@ -21,7 +22,10 @@ export async function mountHomeScene(canvas,{signal,fit,light,quality,onSelect,o
   let phase='idle', sequence=0, angle=0, push=0, frame=0, count=0, move, cue, cuePlayed=false, foldHandedOff=false, startPoint;
   let disposed=false, currentMinute=light, currentQuality=quality, dirty=true, reason='';
 
-  const parallax=version==='v17'&&fit==='wide';
+  const isV17=version==='v17';
+  const parallax=isV17&&fit==='wide';
+  const paper=isV17?paperPreview():null;
+  let canvasStory=false, entryHover=false, entryFocus=false, lampHover=false, snapLamp=false;
   const pointer={x:0,y:0,targetX:0,targetY:0,updatedAt:null};
   let densityQuery, observedSize;
   let ambientTimer=0, ambientDue=0, inView=true, ambientSeconds=0, ambientTimestamp=null;
@@ -135,11 +139,19 @@ export async function mountHomeScene(canvas,{signal,fit,light,quality,onSelect,o
         if(t>=1){phase='idle';move=null;}
       }
     }
+    const lampChanged=host.updateLamp(now,phase==='idle'&&inView&&lampHover,snapLamp||!inView||phase==='reading');
+    snapLamp=false;
+    const lampMoving=host.lampMoving();
     const ambient=host.hasAtmosphere && currentQuality!=='low' && inView && phase!=='reading';
+    const previousFold=paper?.fold;
+    const previousRibbon=paper?.ribbon;
+    const paperMoving=paper?.step(now,phase==='idle'&&inView&&(canvasStory||entryHover||entryFocus),
+      ambient?ambientSeconds:null);
+    dirty ||= lampChanged || paper?.fold!==previousFold || (!ambient && paper?.ribbon!==previousRibbon);
     if(ambient){
       // Wake just ahead of the next ambient tick; the display's RAF decides
       // the actual paint. Carry deadlines forward to avoid a 60 -> 20 Hz beat.
-      if(!dirty && !move && !settling && now+.5<ambientDue){
+      if(!dirty && !move && !settling && !paperMoving && !lampMoving && now+.5<ambientDue){
         invalidate();
         return;
       }
@@ -150,7 +162,7 @@ export async function mountHomeScene(canvas,{signal,fit,light,quality,onSelect,o
     if(dirty){
       host.configure(nightMix(currentMinute),currentQuality,duskMix(currentMinute));
       host.resize(phase,currentQuality);
-      host.draw(angle,push,pointer.x,pointer.y,ambientSeconds,ambient);
+      host.draw(phase==='idle'?angle+(paper?.fold||0):angle,push,pointer.x,pointer.y,ambientSeconds,ambient,paper?.ribbon||0);
       hint();
       dirty=false;
     }
@@ -162,7 +174,7 @@ export async function mountHomeScene(canvas,{signal,fit,light,quality,onSelect,o
       cuePlayed=true;
     }
     if(commit)onFoldReady();
-    if(move||settling)invalidate();
+    if(move||settling||paperMoving||lampMoving)invalidate();
     else if(ambient){
       const tick=1000/30;
       ambientDue=(ambientDue>0 && Math.abs(now-ambientDue)<tick ? ambientDue : now)+tick;
@@ -181,6 +193,11 @@ export async function mountHomeScene(canvas,{signal,fit,light,quality,onSelect,o
     foldHandedOff=false;
     delete canvas.dataset.foldCue;
     delete canvas.dataset.foldHandoff;
+    if(paper){
+      if(phase==='idle')setPose(angle+paper.fold,push);
+      paper.reset();
+    }
+    canvasStory=entryHover=entryFocus=lampHover=false;
     resetPointer();
     phase='opening';
     dirty=true;
@@ -208,6 +225,7 @@ export async function mountHomeScene(canvas,{signal,fit,light,quality,onSelect,o
   }
   function syncReading(shown){
     if(shown){
+      canvasStory=entryHover=entryFocus=lampHover=false;
       resetPointer();
       if(phase==='opening'&&foldHandedOff&&move)return;
       if(phase!=='reading'){
@@ -222,15 +240,23 @@ export async function mountHomeScene(canvas,{signal,fit,light,quality,onSelect,o
       cancelFold('reading-closed');
     }
   }
-  function pick(event){
+  function pick(event,preview=false){
     const r=canvas.getBoundingClientRect();
-    return host.pick((event.clientX-r.x)/r.width,(event.clientY-r.y)/r.height);
+    return host.pick((event.clientX-r.x)/r.width,(event.clientY-r.y)/r.height,preview);
   }
   function hover(event){
     if(event.pointerType==='touch')return;
-    onHover(pick(event));
-    if(!parallax||phase!=='idle')return;
+    const target=pick(event,true);
+    onHover(target==='lamp'?null:target);
+    if(phase!=='idle')return;
     const r=canvas.getBoundingClientRect();
+    if(paper){
+      canvasStory=target==='story';
+      lampHover=target==='lamp';
+      paper.movePointer((event.clientX-r.x)/r.width,performance.now());
+      invalidate();
+    }
+    if(!parallax)return;
     pointer.targetX=2*Math.min(1,Math.max(0,(event.clientX-r.x)/r.width))-1;
     pointer.targetY=2*Math.min(1,Math.max(0,(event.clientY-r.y)/r.height))-1;
     invalidate();
@@ -247,6 +273,9 @@ export async function mountHomeScene(canvas,{signal,fit,light,quality,onSelect,o
   function visibility(){
     if(document.hidden){
       stopAmbient();
+      canvasStory=entryHover=lampHover=false;
+      paper?.reset();
+      snapLamp=true;
       cancelAnimationFrame(frame);frame=0;
       pointer.x=pointer.y=pointer.targetX=pointer.targetY=0;
       pointer.updatedAt=null;
@@ -263,7 +292,14 @@ export async function mountHomeScene(canvas,{signal,fit,light,quality,onSelect,o
     }else invalidate();
   }
   function loss(event){event.preventDefault();onFailure();}
-  const handlers={pointermove:hover,pointerleave:()=>{resetPointer();onHover(null);},pointerdown:down,pointercancel:clear,
+  function leaveCanvas(){
+    canvasStory=lampHover=false;
+    paper?.leavePointer();
+    resetPointer();
+    onHover(null);
+    invalidate();
+  }
+  const handlers={pointermove:hover,pointerleave:leaveCanvas,pointerdown:down,pointercancel:clear,
     click,webglcontextlost:loss};
   function dispose(){
     if(disposed)return;
@@ -306,6 +342,12 @@ export async function mountHomeScene(canvas,{signal,fit,light,quality,onSelect,o
     window.addEventListener('resize',densityChanged);
   }catch(error){dispose();throw error;}
   return {openFold,cancelFold,syncReading,dispose,
+    setStoryPreview(source,active){
+      if(!paper)return;
+      if(source==='focus')entryFocus=active&&phase==='idle';
+      else entryHover=active&&phase==='idle';
+      invalidate();
+    },
     setLight(minute){
       if(minute===currentMinute)return;
       currentMinute=minute;
