@@ -9,7 +9,7 @@ const preferenceKey = 'v11:sound:1';
 const defaults = { muted: false, musicOn: true, effectsOn: true, musicVolume: 7, effectsVolume: 35 };
 const urls = { music: musicUrl, card: cardUrl, now: pageUrl, make: drawerUrl, interest: clothUrl, person: tagUrl };
 const effects = ['card', 'now', 'make', 'interest', 'person'];
-const musicFadeSeconds = .018;
+const musicFadeSeconds = .28;
 const validVolume = value => Number.isInteger(value) && value >= 0 && value <= 100;
 
 function readPreferences() {
@@ -86,7 +86,7 @@ function stopMusic() {
   gain.gain.cancelScheduledValues(now);
   gain.gain.setValueAtTime(currentLevel, now);
   gain.gain.linearRampToValueAtTime(0, end);
-  source.stop(end);
+  try { source.stop(end); } catch {}
 }
 
 function startMusic() {
