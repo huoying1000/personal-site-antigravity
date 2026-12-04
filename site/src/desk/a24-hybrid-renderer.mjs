@@ -11,6 +11,17 @@ import { disposeModel } from '../scene/dispose-model.js';
 const rad = T.MathUtils.degToRad;
 const color = rgb => new T.Color().setRGB(...rgb);
 const staticColor = new T.Color(0x3d3b36);
+// Display-linear RGB gains measured against unprinted cotton in both film gates.
+// Tungsten needs a separate shoulder for the lit centre and penumbra.
+const paperGrades = {
+  predawn: {diffuse:[.926,1.079,1.298]},
+  morning: {diffuse:[1.214,1.228,1.248]},
+  noon: {diffuse:[1.142,1.168,1.174]},
+  afternoon: {diffuse:[1.186,1.217,1.248]},
+  dusk: {diffuse:[.920,1.077,1.295]},
+  night: {range:[.370,.582],diffuse:[.692,.565,.441],lit:[1.009,.965,1.023]},
+  late_night: {range:[.316,.471],diffuse:[.547,.315,.126],lit:[1.05,.779,.522]},
+};
 
 export async function prepare(canvas, fit, signal, {version,minute,onFailure,onLightReady}) {
   const start = performance.now();
@@ -325,6 +336,29 @@ export async function prepare(canvas, fit, signal, {version,minute,onFailure,onL
 
   const paperColors=new Map([...pageMaterials].map(material=>[material,material.color.clone()]));
 
+  // Display-linear plate matching, restricted to the ivory paper. The two
+  // exposure patches are the gutter-side paper and the outer lip below the card.
+  const paperGrade = {
+    uPaperRange: {value:new T.Vector2(.37,.58)},
+    uPaperShadow: {value:new T.Vector3(1,1,1)},
+    uPaperLight: {value:new T.Vector3(1,1,1)}
+  };
+  if(isV17) for(const material of pageMaterials){
+    const previous = material.onBeforeCompile;
+    const key = material.customProgramCacheKey();
+    material.customProgramCacheKey = () => key + '/paper-print-transfer';
+    material.onBeforeCompile = function(shader, renderer) {
+      previous.call(this,shader,renderer);
+      Object.assign(shader.uniforms,paperGrade);
+      shader.fragmentShader = 'uniform vec2 uPaperRange; uniform vec3 uPaperShadow,uPaperLight;\n'
+        + shader.fragmentShader.replace('#include <colorspace_fragment>', `
+          float paperY=dot(gl_FragColor.rgb,vec3(.2126,.7152,.0722));
+          float lit=clamp((paperY-uPaperRange.x)/(uPaperRange.y-uPaperRange.x),0.,1.18);
+          gl_FragColor.rgb *= mix(uPaperShadow,uPaperLight,lit);
+          #include <colorspace_fragment>`);
+    };
+  }
+
   // Layered paper-cut edges & woven linen book cover/spine
   const cutMaterials=new Set(bookMeshes.flatMap(mesh=>[mesh.material].flat())
     .filter(material=>material.name.includes('| cut |')));
@@ -504,7 +538,10 @@ export async function prepare(canvas, fit, signal, {version,minute,onFailure,onL
   receiver.receiveShadow = true;
   scene.add(receiver);
 
-  if(isV17){
+  // The gallery plate includes the finite sun's penumbra. A second hard shadow
+  // from the distant sash would stripe the tabletop twice. Keep local contact
+  // shadows from the live book, and the receiver-space soft leaf projection.
+  if(isV17 && !lighting.profiles.afternoon.westPortal){
     const blockers=new T.BufferGeometry();
     blockers.setAttribute('position',new T.Float32BufferAttribute(lighting.casters.positions,3));
     const mat=new T.MeshBasicMaterial({colorWrite:false,depthWrite:false,side:T.DoubleSide});
@@ -608,7 +645,7 @@ export async function prepare(canvas, fit, signal, {version,minute,onFailure,onL
     keyNight.target.position.fromArray(fixture.target);
     keyNight.angle=fixture.threeHalfAngleRad;
     keyNight.penumbra=fixture.edgeBlend;
-    settledLamp.copy(color(fixture.rgbLinear));
+    settledLamp.copy(blend(fixture.rgbLinear,second.lamp.rgbLinear));
     const lampWeight=mix(fixture.watts,second.lamp.watts)/17;
     lampTarget=lampWeight;
     sunHeading.copy(keyDay.position).sub(keyDay.target.position);
@@ -618,7 +655,8 @@ export async function prepare(canvas, fit, signal, {version,minute,onFailure,onL
     cool.intensity=mix(first.sky.watts,second.sky.watts)*.09;
     hem.color.copy(cool.color);
     hem.groundColor.set(0x9a7e62);
-    hem.intensity=.30+cool.intensity*.38-.13*lampWeight;
+    const portalWatts=mix(first.westPortal.watts,second.westPortal.watts);
+    hem.intensity=.30+cool.intensity*.38+portalWatts*.23-.13*lampWeight;
     const lampDominant=2.2*lampTarget>.65 && keyDay.intensity<1;
     keyDay.castShadow=!lampDominant;
     keyNight.castShadow=lampDominant;
@@ -632,6 +670,10 @@ export async function prepare(canvas, fit, signal, {version,minute,onFailure,onL
       material.emissive.setRGB(1,.81,.57);
       material.emissiveIntensity=paperFill;
     }
+    const grade=paperGrades[clock.first];
+    paperGrade.uPaperRange.value.fromArray(grade.range ?? [0,1]);
+    paperGrade.uPaperShadow.value.fromArray(grade.diffuse);
+    paperGrade.uPaperLight.value.fromArray(grade.lit ?? grade.diffuse);
     renderer.toneMappingExposure=1;
     shadowStrength=1;
     appliedClock=clock;

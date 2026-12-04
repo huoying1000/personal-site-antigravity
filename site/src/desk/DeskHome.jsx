@@ -161,7 +161,7 @@ export default function DeskHome({onEntrance,onBrowse,onSearch,onAsk,askLabel,la
   }
   const clock=version==='v17'?v17LightAt(minute):null;
   const vignette=clock && new URLSearchParams(location.search).get('atmosphere')!=='off'
-    ? (clock.first==='night'?1-clock.mix:0)+(clock.second==='night'?clock.mix:0) : 0;
+    ? (['night','late_night'].includes(clock.first)?1-clock.mix:0)+(['night','late_night'].includes(clock.second)?clock.mix:0) : 0;
   const poster=clock?(clock.mix<.5?clock.first:clock.second):posterAtMinute(minute);
   const flags=new URLSearchParams(location.search);
 

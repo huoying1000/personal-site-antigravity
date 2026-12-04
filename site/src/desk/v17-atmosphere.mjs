@@ -45,7 +45,7 @@ export function createAtmosphere(scene, fit, lighting, receivers) {
           float cluster = smoothstep(-.7,1.,sin(q.x*16.-q.y*14.)+.5*cos(q.y*33.));
           float leaves = smoothstep(-.35,1.1,veins)*cluster;
           float footprint = exp(-dot(p*vec2(3.,4.),p*vec2(3.,4.)));
-          return opening*footprint*(.085-.39*leaves)*daylight
+          return opening*footprint*(.035-.125*leaves)*daylight
                  *(1.-smoothstep(.085,.15,w.y))*step(0.,t);
         }
       ` + shader.fragmentShader.replace('#include <opaque_fragment>',

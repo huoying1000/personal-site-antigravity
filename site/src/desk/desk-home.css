@@ -1198,3 +1198,8 @@
     transition: none;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  /* Keep the static poster's film gate on integer pixels during pointer input. */
+  .redesign-desk[data-desk-version=v17][data-style] .desk-frame { border-radius: 0; }
+}

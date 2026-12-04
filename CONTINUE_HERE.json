@@ -1,6 +1,6 @@
 {
   "task": "立体手记 · Google Antigravity 整站美术交接",
-  "phase": "Gate A-2 12.5 已验收",
+  "phase": "Gate A-2 12.6 已验收",
   "date": "2026-12-04",
   "additionalCostCny": 0,
   "deployed": false,
@@ -202,34 +202,36 @@
     "verificationReport": "交付/首轮视觉验收/verification_report.json",
     "summary": "交接核对.md"
   },
-  "next": "12.6 七时段布光与接替",
+  "next": "手动切换 gpt-6.2-sol / high 后连跑 12.7 至 12.8。",
   "scope": "私有 Linux 工作区与回环预览",
   "v17": {
     "sourceSha": "ca7419cae72b75e431ecc228fd78f698eac82394",
     "v16MainSha": "b8e52a99568763351d521d662b6e72c5bd7f8963",
-    "stage": "12.5",
-    "status": "ready_same_model",
+    "stage": "12.6",
+    "status": "awaiting_model_switch",
     "requestedModel": "gpt-6.2-astra",
     "requestedEffort": "high",
     "baseline": "回退预览/V16基线",
-    "snapshot": "版本快照/V17_12.5_艺廊实体静物.zip",
-    "report": "交付/V17_视觉验收/12.5/说明.md",
+    "snapshot": "版本快照/V17_12.6_七时段光照.zip",
+    "report": "交付/V17_视觉验收/12.6/说明.md",
     "nextStageRange": [
-      "12.6"
+      "12.7",
+      "12.8"
     ],
-    "nextModel": "gpt-6.2-astra",
+    "nextModel": "gpt-6.2-sol",
     "nextEffort": "high",
     "blender": "4.5.17 LTS",
     "calibration": "21 paired captures and 18 functional checks; Gate A homepage pass, other visual scopes pending",
-    "offlineAssetStatus": "静物与五通道已采样，旧光同机位对照",
+    "offlineAssetStatus": "七档两机位完整底板及静帧",
     "additionalCostCny": 0,
-    "runtimeReport": "交付/V17_视觉验收/12.5/v17_audit_report.json",
-    "preview": null,
+    "runtimeReport": "交付/V17_视觉验收/12.6/v17_audit_report.json",
+    "preview": "http://127.0.0.1:4326/",
     "fallback": "?desk=v14",
     "productionHomeModule": {
-      "assets/home-scene-DICuiqBk.js": "5b0274d7488aa0a4e5e6a54db08f1ba27e2f4f5bf77db1d08de963e059bd3947"
+      "assets/home-scene-C5EQGwk8.js": "9a26fb018e83f7f5949205b11e47fcc79bae7e87272a78811cd731812264d4e0"
     },
     "rollbackGateA": "06a95795cc0861d626701f3e0253edaaf47adebc",
-    "workOrderRef": "f35f76f345f33b46718a23ebe39740c2d1f08ceb"
+    "workOrderRef": "f35f76f345f33b46718a23ebe39740c2d1f08ceb",
+    "paperHandoff": "交付/V17_视觉验收/12.6/七时段接替.json"
   }
 }

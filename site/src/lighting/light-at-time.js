@@ -1,7 +1,8 @@
 import { daylight } from './lighting-presets.js';
 
 const MINUTES_PER_DAY = 24 * 60;
-const fixedMinutes = { day: 930, night: 1320 };
+const fixedMinutes = Object.fromEntries(daylight.map(({ id, minute }) => [id, minute]));
+fixedMinutes.day = fixedMinutes.afternoon;
 const wrapDay = minute => ((minute % MINUTES_PER_DAY) + MINUTES_PER_DAY) % MINUTES_PER_DAY;
 const lerp = (a, b, weight) => a + (b - a) * weight;
 const mix = (a, b, weight) => a.map((value, i) => lerp(value, b[i], weight));

@@ -137,7 +137,9 @@ def run(output):
             result['assets'].append(fault_test(page,url,'**/v17/plates/plate-night-narrow.webp',404,late=True))
             ctx.close()
             result['clocks']=[]
-            for clock in ('07:00','12:30','15:30','17:45','22:00','23:59','00:01'):
+            clocks={'05:15':'predawn','07:30':'morning','12:00':'noon','15:30':'afternoon',
+                    '18:15':'dusk','21:30':'night','01:30':'late_night','23:59':'late_night','00:01':'late_night'}
+            for clock,expected in clocks.items():
                 ctx=browser.new_context(viewport={'width':390,'height':844},has_touch=True,timezone_id='Asia/Shanghai')
                 page=ctx.new_page()
                 page.clock.set_fixed_time(datetime.fromisoformat(f'2026-06-15T{clock}:00+08:00'))
@@ -146,11 +148,7 @@ def run(output):
                 profile=page.locator(CANVAS).evaluate('e=>e.d2Inspect.info().clock')
                 poster=page.locator('[data-v17-poster]').evaluate_all("els=>els.map(e=>e.dataset.v17Poster)")
                 assert poster[0]==profile['first'] and poster[-1]==profile['second']
-                if clock in ('23:59','00:01'):
-                    assert profile['first']=='night' and profile['second']=='dawn'
-                else:
-                    expected={'07:00':'dawn','12:30':'noon','15:30':'afternoon','17:45':'dusk','22:00':'night'}[clock]
-                    assert profile['first']==profile['second']==expected and profile['mix']==0
+                assert profile['first']==profile['second']==expected and profile['mix']==0
                 result['clocks'].append({'clock':clock,'profile':profile,'poster':poster})
                 ctx.close()
             result['browser']=browser.version

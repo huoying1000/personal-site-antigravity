@@ -34,6 +34,7 @@ def main():
     leaf,_=build_tree([o for o in objects if o.get('mask')=='leaf'])
     cutters,_=build_tree([o for o in objects if o.get('offlineOnly')])
     views=json.loads((OUT/'layers-v17.json').read_text(encoding='utf8'))['views']
+    moving_book=set(bpy.data.objects['Book_Pivot'].children_recursive)
     profiles=json.loads(Path(__file__).with_name('gallery-lights.json').read_text())
     folder=CACHE/'gallery-masks'
     folder.mkdir(exist_ok=True)
@@ -60,7 +61,7 @@ def main():
             sun=[]; shadow=[]
             for point,normal,obj,_ in rays:
                 sunval=shad=0
-                if point is not None and data['sun'][3]>0 and obj.parent!=bpy.data.objects.get('Book_Pivot'):
+                if point is not None and data['sun'][3]>0 and obj not in moving_book:
                     orig=point+normal*.0003
                     shad=255 if leaf.ray_cast(orig,direction,.9)[0] is not None and normal.dot(direction)>0 else 0
                     ax=(point.x+.25)/.48; ay=(point.y+.03)/.53

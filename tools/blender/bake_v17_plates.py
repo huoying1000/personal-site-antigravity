@@ -78,8 +78,9 @@ def gobo():
         o['offlineOnly']=True
     return dict(planeCenter=three(center),normal=three(direction),u=three(u),v=three(v),mullionPitch=.175,railWidths=[.008,.010],casterCount=len(objects))
 
-def rig(key):
-    c=STATES[key]
+def rig(key, profiles=STATES):
+    c=profiles[key]
+    bulb_k=c.get('bulbK',2650)
     for o in list(bpy.context.scene.objects):
         if o.type=='LIGHT':
             bpy.data.objects.remove(o,do_unlink=True)
@@ -88,20 +89,24 @@ def rig(key):
     towards=Vector((-math.cos(a)*math.cos(h),math.sin(a)*math.cos(h),math.sin(h)))
     scene=bpy.context.scene
     world=.010 if key=='night' else .033 if key=='afternoon' else .076
+    world=c.get('world',world)
     scene.world.color=(world*.78,world*.86,world)
     sun=lamp('Casement sun','SUN',AIM+towards,AIM,strength,kelvin(temp),0)
     sun.data.angle=math.radians(angle)
     temp_sky,sky_w=c['sky']
     rim=lamp('North window fill','AREA',(.12,.27,.48),(-.21,-.08,.025),sky_w,kelvin(temp_sky),.38)
+    if c.get('portal',0):
+        lamp('West window | broad diffuse sky','AREA',(-.51,.16,.44),(-.13,.18,.07),
+             c['portal'],kelvin(temp_sky),.52)
     loc=(-.383,.108,.185)
     focus=(-.172,-.156,.023)
-    spot=lamp('Tungsten pool','SPOT',loc,focus,17*c['tungsten'],kelvin(2650),89)
+    spot=lamp('Tungsten pool','SPOT',loc,focus,17*c['tungsten'],kelvin(bulb_k),89)
     spot.data.spot_blend=.77
-    bulb=lamp('Inner shade bounce','POINT',(-.383,.108,.202),focus,.65*c['tungsten'],kelvin(2650),0)
+    bulb=lamp('Inner shade bounce','POINT',(-.383,.108,.202),focus,.65*c['tungsten'],kelvin(bulb_k),0)
     bulb.data.shadow_soft_size=.011
     shade=bpy.data.objects['Paper lamp shade'].active_material
     bs=shade.node_tree.nodes.get('Principled BSDF')
-    bs.inputs['Emission Color'].default_value=(*kelvin(2850),1)
+    bs.inputs['Emission Color'].default_value=(*kelvin(bulb_k+200),1)
     bs.inputs['Emission Strength'].default_value=.32*c['tungsten']
     if not shade.node_tree.nodes.get('Shade transmittance'):
         tr=shade.node_tree.nodes.new('ShaderNodeBsdfTranslucent')
@@ -116,7 +121,7 @@ def rig(key):
         rgbLinear=list(kelvin(temp)),irradiance=strength,angularDiameterDeg=angle,azimuthDeg=az,elevationDeg=alt),
         sky=dict(type='area',position=three(rim.location),target=three((-.21,-.08,.025)),diameterM=.38,watts=sky_w,kelvin=temp_sky,rgbLinear=list(kelvin(temp_sky))),
         lamp=dict(type='spot',position=three(loc),target=three(focus),fullAngleDeg=89,threeHalfAngleRad=math.radians(89)/2,
-        edgeBlend=.77,watts=17*c['tungsten'],kelvin=2650,rgbLinear=list(kelvin(2650)),decay=2,bulbBounceWatts=.65*c['tungsten']),
+        edgeBlend=.77,watts=17*c['tungsten'],kelvin=bulb_k,rgbLinear=list(kelvin(bulb_k)),decay=2,bulbBounceWatts=.65*c['tungsten']),
         worldRgb=list(scene.world.color),vignette='physical beam falloff; no screen vignette',
         units='Cycles watts for local sources; directional irradiance W/m². Calibrate Three intensities against paired render patches.')
 
