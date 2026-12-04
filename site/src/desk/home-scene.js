@@ -24,6 +24,18 @@ export async function mountHomeScene(canvas,{signal,fit,light,quality,onSelect,o
   const parallax=version==='v17'&&fit==='wide';
   const pointer={x:0,y:0,targetX:0,targetY:0,updatedAt:null};
   let densityQuery, observedSize;
+  let ambientTimer=0, ambientDue=0, inView=true, ambientSeconds=0, ambientTimestamp=null;
+  const visibilityObserver=new IntersectionObserver(([entry])=>{
+    inView=entry.isIntersecting;
+    dirty=true;
+    invalidate();
+  });
+  function stopAmbient(){
+    clearTimeout(ambientTimer);
+    ambientTimer=0;
+    ambientTimestamp=null;
+    ambientDue=0;
+  }
   let lastHint='';
   lightReady=()=>{dirty=true;invalidate();};
 
@@ -123,10 +135,22 @@ export async function mountHomeScene(canvas,{signal,fit,light,quality,onSelect,o
         if(t>=1){phase='idle';move=null;}
       }
     }
+    const ambient=host.hasAtmosphere && currentQuality!=='low' && inView && phase!=='reading';
+    if(ambient){
+      // Wake just ahead of the next ambient tick; the display's RAF decides
+      // the actual paint. Carry deadlines forward to avoid a 60 -> 20 Hz beat.
+      if(!dirty && !move && !settling && now+.5<ambientDue){
+        invalidate();
+        return;
+      }
+      if(ambientTimestamp!==null)ambientSeconds+=Math.min(.1,(now-ambientTimestamp)/1000);
+      ambientTimestamp=now;
+      dirty=true;
+    }else stopAmbient();
     if(dirty){
       host.configure(nightMix(currentMinute),currentQuality,duskMix(currentMinute));
       host.resize(phase,currentQuality);
-      host.draw(angle,push,pointer.x,pointer.y);
+      host.draw(angle,push,pointer.x,pointer.y,ambientSeconds,ambient);
       hint();
       dirty=false;
     }
@@ -139,8 +163,14 @@ export async function mountHomeScene(canvas,{signal,fit,light,quality,onSelect,o
     }
     if(commit)onFoldReady();
     if(move||settling)invalidate();
+    else if(ambient){
+      const tick=1000/30;
+      ambientDue=(ambientDue>0 && Math.abs(now-ambientDue)<tick ? ambientDue : now)+tick;
+      ambientTimer=setTimeout(()=>{ambientTimer=0;invalidate();},Math.max(0,ambientDue-performance.now()-10));
+    }
   }
   function invalidate(){
+    clearTimeout(ambientTimer);ambientTimer=0;
     if(!frame&&!disposed&&!document.hidden)frame=requestAnimationFrame(draw);
   }
   function openFold(){
@@ -216,6 +246,7 @@ export async function mountHomeScene(canvas,{signal,fit,light,quality,onSelect,o
   }
   function visibility(){
     if(document.hidden){
+      stopAmbient();
       cancelAnimationFrame(frame);frame=0;
       pointer.x=pointer.y=pointer.targetX=pointer.targetY=0;
       pointer.updatedAt=null;
@@ -237,6 +268,8 @@ export async function mountHomeScene(canvas,{signal,fit,light,quality,onSelect,o
   function dispose(){
     if(disposed)return;
     disposed=true;
+    stopAmbient();
+    visibilityObserver.disconnect();
     cancelAnimationFrame(frame);
     if(cue)cancelCue(cue,true);
     signal.removeEventListener('abort',dispose);
@@ -269,6 +302,7 @@ export async function mountHomeScene(canvas,{signal,fit,light,quality,onSelect,o
     cancelAnimationFrame(frame);
     draw(performance.now());
     sizeObserver.observe(canvas);
+    visibilityObserver.observe(canvas);
     window.addEventListener('resize',densityChanged);
   }catch(error){dispose();throw error;}
   return {openFold,cancelFold,syncReading,dispose,

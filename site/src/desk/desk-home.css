@@ -1052,3 +1052,13 @@
   .redesign-desk:is([data-style=unified],[data-style=physical]) .a2-edition[data-desk-version=v17] [data-desk-entry=story] {left: 72%;}
   .redesign-desk:is([data-style=unified],[data-style=physical]) .a2-edition[data-desk-version=v17] [data-desk-entry=people] {left: 75%;}
 }
+
+/* Optical falloff is clipped to the photographed stage, underneath its labels. */
+.desk-frame[data-desk-version=v17] .v14-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 52% 57%, transparent 43%, #140e0a 117%);
+  opacity: calc(.52 * var(--lamp-edge,0));
+}

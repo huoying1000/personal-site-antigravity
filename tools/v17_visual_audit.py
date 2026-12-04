@@ -206,6 +206,11 @@ def pointer(audit, url, out, reduced):
         audit.goto(page, base=url)
         home = page.locator(".desk-frame[data-mode=poster]") if reduced else page.locator(".desk-frame[data-mode=ready]")
         home.wait_for(timeout=60000)
+        if reduced:
+            page.locator("[data-v17-poster]").evaluate_all("""async images => {
+                await Promise.all(images.map(image => image.decode()));
+                await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
+            }""")
         box = home.bounding_box()
         values = []
         clock = page.locator(".desk-frame")
@@ -216,6 +221,7 @@ def pointer(audit, url, out, reduced):
         tag = "reduced" if reduced else "motion"
         frames = [Image.open(BytesIO(data)).convert("RGB") for data in values]
         frames[0].save(out/f"parallax_{tag}_before.png")
+        frames[1].save(out/f"parallax_{tag}_stationary.png")
         frames[2].save(out/f"parallax_{tag}_after.png")
         base = fmean(ImageStat.Stat(ImageChops.difference(frames[0],frames[1])).mean) / 255
         motion = fmean(ImageStat.Stat(ImageChops.difference(frames[1],frames[2])).mean) / 255

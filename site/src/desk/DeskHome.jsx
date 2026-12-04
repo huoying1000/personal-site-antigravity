@@ -159,6 +159,8 @@ export default function DeskHome({onEntrance,onBrowse,onSearch,onAsk,askLabel,la
     try{localStorage.setItem(qualityKey,next);}catch{}
   }
   const clock=version==='v17'?v17LightAt(minute):null;
+  const vignette=clock && new URLSearchParams(location.search).get('atmosphere')!=='off'
+    ? (clock.first==='night'?1-clock.mix:0)+(clock.second==='night'?clock.mix:0) : 0;
   const poster=clock?(clock.mix<.5?clock.first:clock.second):posterAtMinute(minute);
   const flags=new URLSearchParams(location.search);
 
@@ -228,7 +230,7 @@ export default function DeskHome({onEntrance,onBrowse,onSearch,onAsk,askLabel,la
       <div className="a2-edition" data-desk-version={version}>
       <div ref={frame} className="desk-frame" data-d2="" data-desk-version={version} data-mode={loadScene?state:'poster'}
           data-light={poster} data-atmosphere={atmosphereActive?'on':'off'} data-poster-minute={minute} data-poster-mix={nightMix(minute)} data-hover={hover||''}
-          style={{'--night-mix':nightMix(minute)}}>
+          style={{'--night-mix':nightMix(minute),'--lamp-edge':vignette}}>
         <div className="v14-stage">
         <picture aria-hidden="true">
           {clock?[clock.first,...(clock.first===clock.second?[]:[clock.second])].map((profile,index)=>

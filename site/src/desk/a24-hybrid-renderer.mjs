@@ -1,3 +1,4 @@
+import {createAtmosphere} from './v17-atmosphere.mjs';
 import {v17LightAt,v17MediaPath} from './v17-clock.mjs';
 import {deskPixels,grade,motionBuffer,paperLight,shadowSize} from './a24-b2-quality.mjs';
 import {mediaMode,mediaPath,mediaScale} from './a24-media-b1.mjs';
@@ -81,9 +82,10 @@ export async function prepare(canvas, fit, signal, {version,minute,onFailure,onL
   let renderer;
   try{renderer=new T.WebGLRenderer({canvas,alpha:false,antialias:true});}
   catch(error){closeBitmaps();error.noDeskGraphics=true;throw error;}
-  let dayTexture, nightTexture;
+  let dayTexture, nightTexture, atmosphere;
   const extraTextures=[];
   const dispose=()=>{
+    atmosphere?.dispose();
     disposeModel(scene);
     disposed=true;
     closeBitmaps();
@@ -432,6 +434,9 @@ export async function prepare(canvas, fit, signal, {version,minute,onFailure,onL
       program.fragmentShader.replace('#include <map_fragment>',
         'vec2 uv = clamp(d1Clip.xy/d1Clip.w*0.5+0.5,0.0,1.0);\n vec4 plateCol = mix(texture2D(d2Day, uv),texture2D(d2Night, uv),d2Mix);\n plateCol.rgb = gradeDeskPlate(plateCol.rgb, uv, d2Mix, uDuskAmt, uLampUv);\n diffuseColor *= plateCol;');
   };
+  if(isV17 && flags.get('atmosphere')!=='off'){
+    atmosphere=createAtmosphere(scene,fit,lighting,[photo,...pageMaterials]);
+  }
   // The backdrop fills sub-pixel holes at the static mesh silhouettes. The
   // depth projection above still determines how the desks and book occlude.
   // Sample the photograph in its original camera on actual static surfaces.
@@ -509,7 +514,7 @@ export async function prepare(canvas, fit, signal, {version,minute,onFailure,onL
   let shadowStrength=0;
   let lastStats={};
   let draws=0, paperFill=0, exposure=1, currentShadowPixels=0;
-  function draw(degrees,push,nx=0,ny=0) {
+  function draw(degrees,push,nx=0,ny=0,seconds=0,ambient=false) {
     const before=performance.now();
     hinge.quaternion.copy(rest).multiply(rotation.setFromAxisAngle(axis,rad(degrees)));
     shift.set(setup.push.rightM*push,0,-setup.push.forwardM*push).applyQuaternion(orientation);
@@ -527,6 +532,7 @@ export async function prepare(canvas, fit, signal, {version,minute,onFailure,onL
     view.updateMatrixWorld();
     scene.updateMatrixWorld(true);
     if(lastAngle!==degrees)renderer.shadowMap.needsUpdate=true;
+    atmosphere?.update(seconds,ambient,buffer[0]/Math.max(1,lastCss[0]));
     renderer.render(scene,view);
     lastAngle=degrees;
     const elapsed=performance.now()-before;
@@ -552,6 +558,7 @@ export async function prepare(canvas, fit, signal, {version,minute,onFailure,onL
     keyNight.color.copy(color(fixture.rgbLinear));
     const lampWeight=mix(fixture.watts,second.lamp.watts)/17;
     keyNight.intensity=2.2*lampWeight;
+    atmosphere?.light(keyDay.position.clone().sub(keyDay.target.position),keyDay.intensity,lampWeight);
     cool.position.fromArray(first.sky.position);
     cool.target.position.fromArray(first.sky.target);
     cool.color.copy(blend(first.sky.rgbLinear,second.sky.rgbLinear));
@@ -661,14 +668,16 @@ export async function prepare(canvas, fit, signal, {version,minute,onFailure,onL
   setClock(minute);
   const gl=renderer.getContext();
   const ext=gl.getExtension('WEBGL_debug_renderer_info');
+  const gpu=gl.getParameter(ext?ext.UNMASKED_RENDERER_WEBGL:gl.RENDERER);
+  const context=gl.getParameter(gl.VERSION);
   const disposeWithShadows=()=>{
     keyDay.shadow.dispose();
     keyNight.shadow.dispose();
     dispose();
   };
-  return {draw,resize,configure,setClock,project,pick,setup,version,size,anchors,dispose:disposeWithShadows,info:()=>({
-    engine:'Three.js '+T.REVISION,context:gl.getParameter(gl.VERSION),
-    gpu:gl.getParameter(ext?ext.UNMASKED_RENDERER_WEBGL:gl.RENDERER),
+  return {draw,resize,configure,setClock,project,pick,setup,version,size,anchors,hasAtmosphere:!!atmosphere,dispose:disposeWithShadows,info:()=>({
+    atmosphere:atmosphere?.info(),engine:'Three.js '+T.REVISION,context,
+    gpu,
     fetchMs:fetched-start,parseMs:decoderFinished-fetched,draws,lastStats,
     version,clock:appliedClock,viewMatrix:view.matrixWorld.elements.slice(),overscan:overscan.value,
     meshCounts:{book:bookMeshes.length,static:staticMeshes.length,merged:1},

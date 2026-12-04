@@ -1,4 +1,5 @@
 """Exercise 12.1 in Chrome with time, pointer, and versioned asset fault injections."""
+import argparse
 from contextlib import ExitStack
 from datetime import datetime
 from statistics import median
@@ -55,8 +56,7 @@ def fault_test(page,url,pattern,code,late=False):
     assert hits
     return {'fault':pattern,'http':code,'requests':hits,'after':'v14, P110 readable'}
 
-def run():
-    output=ROOT/'回退预览/12.1'
+def run(output):
     output.mkdir(parents=True,exist_ok=True)
     result={}
     with ExitStack() as stack:
@@ -69,7 +69,7 @@ def run():
                          has_touch=width==390,timezone_id='Asia/Shanghai')
                 page=ctx.new_page()
                 page.clock.set_fixed_time(datetime.fromisoformat('2026-06-15T15:30:00+08:00'))
-                page.goto(url+'?style=physical')
+                page.goto(url+'?style=physical&atmosphere=off')
                 wait_version(page,'v17')
                 canvas=page.locator(CANVAS)
                 box=canvas.bounding_box()
@@ -159,4 +159,6 @@ def run():
     print('12.1 cameras, physical ray, idle, and asset faults passed')
 
 if __name__=='__main__':
-    run()
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--out',type=Path,default=ROOT/'回退预览/12.1')
+    run(parser.parse_args().out)
