@@ -1062,3 +1062,139 @@
   background: radial-gradient(ellipse at 52% 57%, transparent 43%, #140e0a 117%);
   opacity: calc(.52 * var(--lamp-edge,0));
 }
+
+/* V17 engraved header and cut-corner paper slips. The canvas keeps its
+   original aspect ratio so the poster, camera and hit targets share a crop. */
+.redesign-desk[data-desk-version=v17] {
+  --desk-ink: #37291f;
+  --desk-muted: #615040;
+  --desk-header: linear-gradient(180deg, #fff8ebf0, #eae0cdf5);
+  --desk-footer-ink: #5e4937;
+  --desk-focus: #784126;
+  --desk-cut: #553924;
+  --ink-2: #3c2d22;
+  --desk-soft: #3c2d22;
+  --desk-tag: linear-gradient(145deg, #fffaf0, #efe0c7);
+  background: radial-gradient(ellipse at 20% 0%, #fbf4e5, #e7d8c0);
+}
+.redesign-desk[data-desk-version=v17][data-desk-light=night] {
+  --desk-ink: #f6e6ca;
+  --desk-muted: #e3cda8;
+  --desk-header: linear-gradient(180deg, #593c2ce8, #321f17f7);
+  --desk-footer-ink: #e9d5b4;
+  --desk-focus: #ffdda4;
+  --desk-tag: linear-gradient(145deg, #f9e9cd, #debc8f);
+  background: radial-gradient(ellipse at 25% 0%, var(--v17-walnut-warm), var(--v17-walnut-deep) 75%);
+}
+.redesign-desk[data-desk-version=v17] .desk-top {
+  padding-inline: 12px;
+  background: var(--desk-header);
+  border: 1px solid var(--v17-brass-soft);
+  border-radius: 4px;
+  box-shadow: inset 0 1px #edce9459, 0 3px 12px #24180926;
+}
+.redesign-desk[data-desk-version=v17] .a2-masthead h1,
+.redesign-desk[data-desk-version=v17] .desk-top-actions > button,
+.redesign-desk[data-desk-version=v17] .a2-settings summary { color: var(--desk-ink); }
+.redesign-desk[data-desk-version=v17] .desk-signed { color: var(--desk-muted); }
+.redesign-desk[data-desk-version=v17] :is(.desk-top-actions > button,.a2-settings summary) {
+  min-height: 44px;
+  min-width: 44px;
+  white-space: nowrap;
+}
+.redesign-desk[data-desk-version=v17] .desk-entries button .desk-entry-chip :is(.desk-entry-title,.desk-entry-meta,.desk-entry-arrow),
+.redesign-desk[data-desk-version=v17] .desk-resume-go { color: #3c2d22; }
+.redesign-desk[data-desk-version=v17] .desk-entries button .desk-entry-meta { color: #3c2d22 !important; }
+.redesign-desk[data-desk-version=v17] .desk-entries button[data-desk-entry=story] .desk-entry-chip .desk-entry-title {
+  color: #792d25;
+}
+.redesign-desk[data-desk-version=v17][data-style=editorial] .desk-entries {
+  padding: 13px 14px 17px;
+  margin-top: 0;
+  gap: 13px;
+  border: 1px solid #694c34;
+  border-top: 0;
+  border-radius: 0 0 5px 5px;
+  overflow: visible;
+  background: repeating-linear-gradient(2deg, #f4c28207 0 1px, transparent 1px 7px),
+    linear-gradient(95deg,#513523,#39261c 78%);
+  box-shadow: inset 0 1px #c7a25d60, 0 7px 19px #2c160e25;
+}
+.redesign-desk[data-desk-version=v17][data-style=editorial] .desk-frame {
+  border-radius: 5px 5px 0 0;
+}
+.redesign-desk[data-desk-version=v17][data-style=editorial] .desk-entries button,
+.redesign-desk[data-desk-version=v17] .desk-resume-btn {
+  position: relative;
+  inset: auto;
+  border: 1px solid #9b7957;
+  border-radius: 2px 2px 7px 2px;
+  background: linear-gradient(135deg,transparent calc(100% - 9px),var(--desk-cut) 0) bottom right / 12px 12px no-repeat,
+    var(--desk-tag);
+  box-shadow: inset 0 1px #fff8e0, var(--v17-paper-stack-shadow);
+  transition: transform 170ms ease, box-shadow 170ms ease;
+}
+.redesign-desk[data-desk-version=v17] .desk-entries button .desk-entry-chip { text-decoration: none; }
+.redesign-desk[data-desk-version=v17][data-style=editorial] .desk-entries button::before {
+  content: "";
+  position: absolute;
+  top: 9px;
+  right: 12px;
+  width: 9px;
+  height: 2px;
+  background: linear-gradient(180deg,#f3d69b,#80582e);
+  box-shadow: 0 1px 1px #4024176b, -2px 1px var(--v17-cinnabar);
+  transform: rotate(-16deg);
+  pointer-events: none;
+}
+.redesign-desk[data-desk-version=v17][data-style=editorial] .desk-entries button:is(:hover,:focus-visible,[data-highlighted=true]),
+.redesign-desk[data-desk-version=v17] .desk-resume-btn:is(:hover,:focus-visible) {
+  transform: translateY(-3px);
+  box-shadow: inset 0 1px #fff9e9, var(--v17-card-lift-shadow);
+}
+.redesign-desk[data-desk-version=v17] :is(button,summary,a,select):focus-visible {
+  outline: 2px solid var(--desk-focus);
+  outline-offset: 2px;
+}
+.redesign-desk[data-desk-version=v17] :is(.desk-resume-btn,.a2-settings-panel select):focus-visible {
+  outline-color: #784126;
+  outline-offset: -4px;
+}
+.redesign-desk[data-desk-version=v17] .desk-colophon a {
+  min-width: 44px;
+  color: var(--desk-footer-ink);
+}
+@media(max-width:760px) {
+  .redesign-desk[data-desk-version=v17] {
+    --desk-footer-ink: #f3debb;
+    --desk-focus: #ffdda4;
+    background: radial-gradient(ellipse at 28% 0%,var(--v17-walnut-warm),var(--v17-walnut-deep) 87%);
+  }
+  .redesign-desk[data-desk-version=v17] .desk-top {
+    box-sizing: border-box;
+    padding-inline: 8px;
+    gap: 5px 9px;
+  }
+  .redesign-desk[data-desk-version=v17] .desk-top-actions { gap: 1px; }
+  .redesign-desk[data-desk-version=v17] .a2-masthead { white-space: nowrap; }
+  .redesign-desk[data-desk-version=v17] .a2-masthead h1 { font-size: .94rem; }
+  .redesign-desk[data-desk-version=v17] .desk-body { padding-block: 7px 15px; }
+  .redesign-desk[data-desk-version=v17][data-style=editorial] .desk-entries {
+    grid-template-columns: 1fr;
+    padding: 9px 12px 13px;
+    gap: 9px;
+  }
+  .redesign-desk[data-desk-version=v17][data-style=editorial] .desk-entries button {
+    min-height: 51px;
+    padding: 6px 14px;
+  }
+  .redesign-desk[data-desk-version=v17][data-style=editorial] .desk-entry-title { font-size: .9rem; }
+  .redesign-desk[data-desk-version=v17][data-style=editorial] .desk-entry-meta { font-size: .73rem; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .redesign-desk[data-desk-version=v17][data-style=editorial] .desk-entries button:is(:hover,:focus-visible,[data-highlighted=true]),
+  .redesign-desk[data-desk-version=v17] .desk-resume-btn:is(:hover,:focus-visible) {
+    transform: none;
+    transition: none;
+  }
+}

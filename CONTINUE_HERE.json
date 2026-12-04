@@ -1,6 +1,6 @@
 {
   "task": "立体手记 · Google Antigravity 整站美术交接",
-  "phase": "V17 12.3 实体纸艺与灯丝交互已完成",
+  "phase": "V17 Gate A 首页候选等待联合审定",
   "date": "2026-12-04",
   "additionalCostCny": 0,
   "deployed": false,
@@ -202,32 +202,30 @@
     "verificationReport": "交付/首轮视觉验收/verification_report.json",
     "summary": "交接核对.md"
   },
-  "next": "请手动切换至 gpt-6.2-sol / medium 后回复「继续」，执行 12.4 并停在 Gate A。",
+  "next": "先由作者与 Antigravity 过目 Gate A 候选。",
   "scope": "私有 Linux 工作区与回环预览",
   "v17": {
     "sourceSha": "ca7419cae72b75e431ecc228fd78f698eac82394",
     "v16MainSha": "b8e52a99568763351d521d662b6e72c5bd7f8963",
-    "stage": "12.3",
-    "status": "awaiting_model_switch",
+    "stage": "12.4",
+    "status": "awaiting_gate_a_review",
     "requestedModel": "gpt-6.2-sol",
-    "requestedEffort": "high",
+    "requestedEffort": "medium",
     "baseline": "回退预览/V16基线",
-    "snapshot": "版本快照/V17_12_3_纸艺微物理交互.zip",
-    "report": "交付/V17_视觉验收/12.3_v17_audit_report.json",
-    "nextStageRange": [
-      "12.4"
-    ],
-    "nextModel": "gpt-6.2-sol",
-    "nextEffort": "medium",
+    "snapshot": "版本快照/V17_GateA_电影立体首页.zip",
+    "report": "交付/V17_GateA_首页电影级立体书桌_审核简报.md",
+    "nextStageRange": [],
+    "nextModel": null,
+    "nextEffort": null,
     "blender": "4.5.17 LTS",
-    "calibration": "21 paired captures; 18 route/fault/layout passes; 15 home deltas passed; physical and keyboard 11° popup; 320 ms tungsten response",
+    "calibration": "21 paired captures and 18 functional checks; Gate A homepage pass, other visual scopes pending",
     "offlineAssetStatus": "五档资产已接入首页",
     "additionalCostCny": 0,
-    "runtimeReport": "交付/V17_视觉验收/12.3_纸艺实测.json",
-    "preview": "http://127.0.0.1:4296/",
+    "runtimeReport": "交付/V17_视觉验收/GateA/首页触点与文字对比.json",
+    "preview": "http://127.0.0.1:4298/",
     "fallback": "?desk=v14",
     "productionHomeModule": {
-      "site/dist/assets/home-scene-jd3KB5iT.js": "753fa112a81ceef979f5acbbb7461a568ace09c6373c17afbca2a659fe8bce01"
+      "assets/home-scene-DICuiqBk.js": "5b0274d7488aa0a4e5e6a54db08f1ba27e2f4f5bf77db1d08de963e059bd3947"
     }
   }
 }

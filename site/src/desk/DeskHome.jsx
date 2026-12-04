@@ -195,7 +195,8 @@ export default function DeskHome({onEntrance,onBrowse,onSearch,onAsk,askLabel,la
     people:{hint:'时间线与线索板',tag:'桌面图板'},
     work:{hint:'六空间 · 作品与手记',tag:'书桌下沿'}
   };
-  return <main className="desk-home v14-desk a2-home redesign-desk" data-layout={edition} data-style={styleMode}>
+  return <main className="desk-home v14-desk a2-home redesign-desk" data-layout={edition} data-style={styleMode}
+    data-desk-version={version} data-desk-light={poster}>
     <header className="desk-top">
       <div className="a2-masthead">
         <h1>立体手记</h1>
