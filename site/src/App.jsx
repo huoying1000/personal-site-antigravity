@@ -28,7 +28,10 @@ function deferredPanel(importView) {
   return {
     get current() { return view; },
     load() {
-      request ??= importView().then(module => { view = module.default; return view; });
+      if (!request) {
+        request = importView().then(module => { view = module.default; return view; })
+          .catch(err => { request = undefined; throw err; });
+      }
       return request;
     },
   };
@@ -36,6 +39,22 @@ function deferredPanel(importView) {
 
 const spacesPanel = deferredPanel(() => import('./SpacesLayer.jsx'));
 const contentPanel = deferredPanel(() => import('./ContentLayer.jsx'));
+
+if (typeof window !== 'undefined') {
+  const warmPanels = () => {
+    if (document.hidden || navigator.connection?.saveData) return;
+    const run = () => {
+      spacesPanel.load().catch(() => {});
+      contentPanel.load().catch(() => {});
+    };
+    if (typeof window.requestIdleCallback === 'function') {
+      window.requestIdleCallback(run, { timeout: 3000 });
+    } else {
+      window.setTimeout(run, 150);
+    }
+  };
+  window.setTimeout(warmPanels, 1800);
+}
 
 function RoutePanel({ panel, label, onClose, children }) {
   const [View, setView] = useState(() => panel.current);

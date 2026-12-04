@@ -535,6 +535,32 @@ body {
   color: var(--rd-ink);
 }
 
+.route-pending::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, var(--rd-accent, #8b5a3c) 50%, transparent 100%);
+  opacity: 0.75;
+  animation: rd-pending-breath 1.6s ease-in-out infinite;
+}
+
+@keyframes rd-pending-breath {
+  0%, 100% { opacity: 0.25; transform: scaleX(0.45); }
+  50% { opacity: 0.85; transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-pending::before { animation: none; opacity: 0.55; }
+}
+
+html[data-motion="reduced"] .route-pending::before {
+  animation: none;
+  opacity: 0.55;
+}
+
 .route-pending p {
   font-family: var(--rd-serif);
   font-size: 1rem;
