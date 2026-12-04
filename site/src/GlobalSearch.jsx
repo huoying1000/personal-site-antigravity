@@ -16,6 +16,20 @@ function hit(text, q) {
   return normalize(text).includes(q);
 }
 
+function highlightText(text, rawQuery) {
+  const source = String(text || '');
+  const q = normalize(rawQuery);
+  if (!q || !source) return source;
+  const escaped = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const parts = source.split(new RegExp(`(${escaped})`, 'gi'));
+  if (parts.length === 1) return source;
+  return parts.map((part, i) => (
+    i % 2 === 1 ? <mark className="search-mark" key={i}>{part}</mark> : part
+  ));
+}
+
+const QUICK_CLUES = ['人物052', '积木', '计分', '宿舍'];
+
 export default function GlobalSearch({ open, onClose, onOpenContent, onOpenPerson, onOpenSpace }) {
   const [query, setQuery] = useState('');
   const [people, setPeople] = useState(null);
@@ -81,6 +95,7 @@ export default function GlobalSearch({ open, onClose, onOpenContent, onOpenPerso
       const next = fromInput ? (forward ? 0 : results.length - 1) :
         (focused + (forward ? 1 : -1) + results.length) % results.length;
       results[next].focus();
+      results[next].scrollIntoView({ block: 'nearest' });
       return;
     }
     if (event.key === 'Enter' && fromInput && !event.nativeEvent.isComposing) {
@@ -97,8 +112,6 @@ export default function GlobalSearch({ open, onClose, onOpenContent, onOpenPerso
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
     }
   };
-
-
 
   if (!open) return null;
 
@@ -120,10 +133,20 @@ export default function GlobalSearch({ open, onClose, onOpenContent, onOpenPerso
           <button type="button" className="search-close" aria-label="关闭搜索" onClick={() => onClose()}>关闭</button>
         </div>
         <div className="search-body">
-          {!query && <p className="search-hint">输入关键词。↑↓ 选择，Enter 打开，Esc 关闭。</p>}
+          {!query && <div className="search-initial">
+            <p className="search-hint">输入关键词即可跨内容、155 份化名档案与六个空间检索。↑↓ 选择，Enter 打开，Esc 关闭。</p>
+            <div className="search-clues" aria-label="常见线索">
+              {QUICK_CLUES.map(clue => (
+                <button key={clue} type="button" className="search-clue-btn" onClick={() => { setQuery(clue); inputRef.current?.focus(); }}>{clue}</button>
+              ))}
+            </div>
+          </div>}
           {query && peopleError && <p className="search-error">{peopleError}</p>}
           {query && !people && !peopleError && <p className="search-hint">正在载入人物索引…</p>}
-          {query && !flat.length && !peopleError && <p className="search-empty" role="status">没有找到“{query}”相关的内容。</p>}
+          {query && !flat.length && !peopleError && <div className="search-empty-wrap" role="status">
+            <p className="search-empty">没有找到“{query}”相关的内容。</p>
+            <button type="button" className="search-clear-btn" data-search-clear onClick={() => { setQuery(''); inputRef.current?.focus(); }}>清空关键词</button>
+          </div>}
           {groups.map(group => (
             <section className="search-group" key={group.name} aria-label={group.name}>
               <h2>{group.name} <span>{group.items.length}</span></h2>
@@ -136,12 +159,13 @@ export default function GlobalSearch({ open, onClose, onOpenContent, onOpenPerso
                       <button
                         type="button"
                         className={itemIndex === active ? 'is-active' : ''}
+                        onPointerEnter={() => setActive(itemIndex)}
                         onFocus={() => setActive(itemIndex)}
                         onClick={() => choose(item)}
                       >
-                        <span className="search-item-title">{item.title}</span>
+                        <span className="search-item-title">{highlightText(item.title, query)}</span>
                         <span className="search-item-meta">{item.meta}</span>
-                        {item.sub && <span className="search-item-sub">{item.sub}</span>}
+                        {item.sub && <span className="search-item-sub">{highlightText(item.sub, query)}</span>}
                       </button>
                     </li>
                   );
@@ -150,7 +174,7 @@ export default function GlobalSearch({ open, onClose, onOpenContent, onOpenPerso
             </section>
           ))}
         </div>
-        <div className="search-foot"><span>内容 · 人物 · 空间</span><span>Enter 打开 · Esc 关闭</span></div>
+        <div className="search-foot"><span>内容 · 人物 · 空间</span><span><kbd>Enter</kbd> 打开 · <kbd>Esc</kbd> 关闭</span></div>
       </div>
     </div>
   );
