@@ -1,6 +1,6 @@
 import {
-  DirectionalLight, Group, HemisphereLight, MathUtils, AgXToneMapping, PCFShadowMap,
-  PerspectiveCamera, Raycaster, Scene, SRGBColorSpace, Vector2, Vector3, WebGLRenderer,
+  DirectionalLight, Group, HemisphereLight, MathUtils, AgXToneMapping, NoColorSpace, PCFShadowMap,
+  PerspectiveCamera, Raycaster, RepeatWrapping, Scene, SRGBColorSpace, Texture, Vector2, Vector3, WebGLRenderer,
 } from 'three';
 import { createDemandFrames, sampleTransition } from './demand-frames.js';
 import { disposeModel } from './dispose-model.js';
@@ -144,17 +144,56 @@ export function mountMapScene(canvas, signal, onFailure) {
   const lightClock = connectSceneLighting({ kind: 'map', scene, sky: fill, windowLight: sunlight, canvas, invalidate: frames.invalidate });
   const resize = new ResizeObserver(fit);
 
+  const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy?.() || 1);
+  let pbrAssets = null;
+  let pbrVersion = 0;
+  async function loadMapPbr() {
+    let low = false;
+    try { low = localStorage.getItem('v12:desk-quality:1') === 'low'; } catch {}
+    canvas.dataset.mapAniso = String(maxAniso);
+    if (low) { canvas.dataset.mapPbr = 'low'; return; }
+    const load = async (url, repeat) => {
+      const res = await fetch(url, { signal });
+      if (!res.ok) return null;
+      const blob = await res.blob();
+      if (disposed || signal.aborted) return null;
+      const bitmap = await createImageBitmap(blob);
+      if (disposed || signal.aborted) { bitmap.close?.(); return null; }
+      const tex = new Texture(bitmap);
+      tex.flipY = false;
+      tex.colorSpace = NoColorSpace;
+      tex.wrapS = tex.wrapT = RepeatWrapping;
+      tex.repeat.set(repeat, repeat);
+      tex.anisotropy = maxAniso;
+      tex.needsUpdate = true;
+      return tex;
+    };
+    const [oakNormal, clothBump] = await Promise.all([
+      load('./v13/oak-face-normal.png', 2).catch(() => null),
+      load('./v13/cloth-base.png', 3).catch(() => null),
+    ]);
+    if (disposed || signal.aborted) {
+      for (const t of [oakNormal, clothBump]) { t?.dispose(); t?.image?.close?.(); }
+      return;
+    }
+    pbrAssets = { oakNormal, clothBump };
+    pbrVersion++;
+    canvas.dataset.mapPbr = 'v13-pbr';
+    if (current) present(current, true);
+  }
+  loadMapPbr();
+
   function present(intent, immediate = false) {
     const unchanged = current?.directory === intent.directory && current?.alias === intent.alias;
     const compact=canvas.clientWidth<500;
-    const key = intent.ties ? intent.ties.person.id+':'+compact+':'+renderer.getPixelRatio() : JSON.stringify(intent.cards);
+    const key = intent.ties ? `${intent.ties.person.id}:${compact}:${renderer.getPixelRatio()}:${pbrVersion}` : JSON.stringify(intent.cards);
     if (itemsKey !== key) {
       for (const object of pile.children) disposeModel(object);
       pile.clear();
       objects = new Map();
       clickable = new Map();
       itemsKey = key;
-      ties = intent.ties ? createTieBoard(intent.ties,compact,renderer.getPixelRatio()<1) : null;
+      ties = intent.ties ? createTieBoard(intent.ties,compact,renderer.getPixelRatio()<1,{ pbr: pbrAssets, maxAniso }) : null;
       table.visible = !ties;
       canvas.dataset.tieBoard = ties ? intent.ties.person.label : '';
       if (ties) pile.add(ties.group);
@@ -201,6 +240,10 @@ export function mountMapScene(canvas, signal, onFailure) {
     signal.removeEventListener('abort', dispose);
     sunlight.shadow.dispose();
     disposeModel(scene);
+    if (pbrAssets) {
+      for (const t of Object.values(pbrAssets)) { t?.dispose(); t?.image?.close?.(); }
+      pbrAssets = null;
+    }
     renderer.dispose();
     if (!context.isContextLost()) context.getExtension('WEBGL_lose_context')?.loseContext();
   }

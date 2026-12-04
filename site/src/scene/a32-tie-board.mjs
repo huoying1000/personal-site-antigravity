@@ -147,19 +147,20 @@ export function solidBand(curve,width,thickness=.016,steps=42){
   return g;
 }
 
-function caption(title,detail){
-  const tex=paintTexture(416,228,(ctx,w,h)=>{
-    ctx.fillStyle='#f1e4c6';ctx.fillRect(0,0,w,h);
-    ctx.strokeStyle='#958265';ctx.lineWidth=2;ctx.strokeRect(12,12,w-24,h-24);
-    ctx.strokeStyle='#9d865a';ctx.beginPath();ctx.moveTo(40,139);ctx.lineTo(w-40,139);ctx.stroke();
+function caption(title,detail,maxAniso=4){
+  const tex=paintTexture(832,456,(ctx,w,h)=>{
+    ctx.fillStyle='#f3e8ce';ctx.fillRect(0,0,w,h);
+    ctx.strokeStyle='#958265';ctx.lineWidth=4;ctx.strokeRect(24,24,w-48,h-48);
+    ctx.strokeStyle='#b49e78';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(80,278);ctx.lineTo(w-80,278);ctx.stroke();
     ctx.textAlign='center';
-    ctx.fillStyle=palette.ink;ctx.font='bold 67px "Microsoft YaHei", sans-serif';
-    ctx.fillText(title,w/2,113,w-50);
-    ctx.fillStyle='#555b46';ctx.font='37px "Microsoft YaHei", sans-serif';
-    ctx.fillText(detail,w/2,186,w-48);
+    ctx.fillStyle=palette.ink;ctx.font='600 132px "Songti SC", "STSong", "Microsoft YaHei", serif';
+    ctx.fillText(title,w/2,226,w-96);
+    ctx.fillStyle='#555b46';ctx.font='72px "PingFang SC", "Microsoft YaHei", sans-serif';
+    ctx.fillText(detail,w/2,372,w-92);
   });
   tex.colorSpace=SRGBColorSpace;
-  return new MeshStandardMaterial({map:tex,roughness:.93});
+  tex.anisotropy=maxAniso;
+  return new MeshStandardMaterial({map:tex,roughness:.92});
 }
 
 function drawMount(parent,at,metal,bolt,size=.068,washer){
@@ -168,8 +169,20 @@ function drawMount(parent,at,metal,bolt,size=.068,washer){
   mesh(parent,new CylinderGeometry(washer?.013:.017,.017,.009,washer?20:12),bolt,at.x,at.y+.013,at.z);
 }
 
-export function createBoardSurface(parent,w,d,refined=false){
-  const oak=standard(palette.wood), rim=standard(palette.edge), panel=standard(palette.mat);
+export function createBoardSurface(parent,w,d,refined=false,pbr=null){
+  const oak=standard(palette.wood,.84,0), rim=standard(palette.edge,.78,0), panel=standard(palette.mat,.92,0);
+  if (pbr?.oakNormal) {
+    const oakN = pbr.oakNormal.clone();
+    oakN.needsUpdate = true;
+    oak.normalMap = oakN;
+    oak.normalScale.set(0.28, 0.28);
+  }
+  if (pbr?.clothBump) {
+    const matB = pbr.clothBump.clone();
+    matB.needsUpdate = true;
+    panel.bumpMap = matB;
+    panel.bumpScale = 0.0024;
+  }
   plate(parent,w,.058,d,oak,0,.003,0);
   if(refined) {
     rim.color.set(sampling.hardware.rim);
@@ -178,11 +191,21 @@ export function createBoardSurface(parent,w,d,refined=false){
   plate(parent,w-.095,.012,d-.095,panel,0,.043,0);
 }
 
-export function createTieBoard(config,compact,low){
+export function createTieBoard(config,compact,low,opts=null){
+  const maxAniso = opts?.maxAniso || 4;
+  const pbr = low ? null : (opts?.pbr || null);
   const group=new Group(), hooks=new Map(), surfaces=[], bands=new Map(), samples=new Map();
-  const mount=standard(palette.brass,.52,.40), bolt=standard('#614d30',.52,.18);
-  const liner=standard('#848469'), paper=standard(palette.paper);
+  const mount=standard(palette.brass,.42,.56), bolt=standard('#614d30',.44,.42);
+  const liner=standard('#848469'), paper=standard(palette.paper,.93,0);
   const mats=createBandMaterials();
+  if (mats.cloth.map) mats.cloth.map.anisotropy = maxAniso;
+  if (pbr?.clothBump) {
+    const clothB = pbr.clothBump.clone();
+    clothB.needsUpdate = true;
+    mats.cloth.bumpMap = clothB;
+    mats.cloth.bumpScale = 0.0024;
+    mats.cloth.roughness = 0.88;
+  }
   const mode=new URLSearchParams(location.search).get('ties');
   const approved=['story:P110','story:P105'].includes(config.story.id);
   const refined=approved&&mode==='e3';
@@ -200,7 +223,7 @@ export function createTieBoard(config,compact,low){
     bolt.color.set(cap);
     washer=standard(sampling.hardware.washer,roughness,metalness);
   }
-  createBoardSurface(group,1.79,compact?1.10:.98,refined);
+  createBoardSurface(group,1.79,compact?1.10:.98,refined,pbr);
   const positions=layoutFor(compact);
   let eventHinge;
   const tabs=[['我','手记'],[config.person.label,'学习与协作'],['事件',config.event.date],
@@ -219,7 +242,7 @@ export function createTieBoard(config,compact,low){
       tileX=0; tileY=0; tileZ=depth/2;
     }
     const tile=plate(parent,width,.021,depth,paper,tileX,tileY,tileZ);
-    const face=mesh(parent,new PlaneGeometry(width-.007,depth-.006),caption(...tabs[i]),tileX,tileY+.011,tileZ,false);
+    const face=mesh(parent,new PlaneGeometry(width-.007,depth-.006),caption(...tabs[i],maxAniso),tileX,tileY+.011,tileZ,false);
     face.rotation.x=-Math.PI/2;
     for(const surface of [foot,tile,face]){surfaces.push(surface);hooks.set(surface,id);}
   }
