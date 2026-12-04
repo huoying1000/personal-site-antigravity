@@ -1,7 +1,19 @@
 import { defineConfig } from 'vite';
+import { periods, galleryTime, galleryBackground, initGalleryClock } from './src/lighting/gallery-periods.js';
 
 export default defineConfig({
   base: './',
+  plugins: [{
+    name: 'gallery-first-paint',
+    transformIndexHtml: {
+      order:'pre',
+      handler(html) {
+        const code = [`const periods=${JSON.stringify(periods)};`, galleryTime, galleryBackground, initGalleryClock,
+          'initGalleryClock();'].join('\n');
+        return html.replace('<!-- gallery-clock -->', `<script>${code}</script>`);
+      }
+    }
+  }],
   server: { host: '127.0.0.1', port: 4285, strictPort: true },
   preview: { host: '127.0.0.1', port: 4285, strictPort: true, allowedHosts: true },
   build: {

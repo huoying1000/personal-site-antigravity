@@ -139,7 +139,9 @@ export async function mountHomeScene(canvas,{signal,fit,light,quality,onSelect,o
         if(t>=1){phase='idle';move=null;}
       }
     }
-    const lampChanged=host.updateLamp(now,phase==='idle'&&inView&&lampHover,snapLamp||!inView||phase==='reading');
+    const clockChanged=host.updateClock(now,!inView||phase==='reading');
+    if(clockChanged)dirty=true;
+    const lampChanged=host.updateLamp(now,phase==='idle'&&inView&&lampHover,snapLamp||clockChanged||!inView||phase==='reading');
     snapLamp=false;
     const lampMoving=host.lampMoving();
     const ambient=host.hasAtmosphere && currentQuality!=='low' && inView && phase!=='reading';
@@ -174,7 +176,7 @@ export async function mountHomeScene(canvas,{signal,fit,light,quality,onSelect,o
       cuePlayed=true;
     }
     if(commit)onFoldReady();
-    if(move||settling||paperMoving||lampMoving)invalidate();
+    if(move||settling||paperMoving||lampMoving||host.clockMoving())invalidate();
     else if(ambient){
       const tick=1000/30;
       ambientDue=(ambientDue>0 && Math.abs(now-ambientDue)<tick ? ambientDue : now)+tick;
@@ -348,10 +350,10 @@ export async function mountHomeScene(canvas,{signal,fit,light,quality,onSelect,o
       else entryHover=active&&phase==='idle';
       invalidate();
     },
-    setLight(minute){
+    setLight(minute,manual=false){
       if(minute===currentMinute)return;
       currentMinute=minute;
-      if(version==='v17')host.setClock(minute);
+      if(version==='v17')host.setClock(minute,manual);
       else{dirty=true;invalidate();}
     },
     setQuality(value){if(value!==currentQuality){currentQuality=value;dirty=true;invalidate();}}

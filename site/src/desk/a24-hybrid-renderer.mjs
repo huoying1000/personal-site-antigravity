@@ -19,7 +19,7 @@ const paperGrades = {
   noon: {diffuse:[1.142,1.168,1.174]},
   afternoon: {diffuse:[1.186,1.217,1.248]},
   dusk: {diffuse:[.920,1.077,1.295]},
-  night: {range:[.370,.582],diffuse:[.692,.565,.441],lit:[1.009,.965,1.023]},
+  night: {range:[.370,.582],diffuse:[.723,.590,.461],lit:[1.054,1.008,1.069]},
   late_night: {range:[.316,.471],diffuse:[.547,.315,.126],lit:[1.05,.779,.522]},
 };
 
@@ -444,6 +444,10 @@ export async function prepare(canvas, fit, signal, {version,minute,onFailure,onL
   )};
 
   // Stage 1.5: Calibrated subtle plate grading for Cycles+AgX rebaked plates (preserves 18:30 duskMix golden glow without double-grading)
+  const plateBlend = isV17 ? `
+    vec4 mixPlates(vec4 a,vec4 b,float t){
+      return sRGBTransferEOTF(mix(sRGBTransferOETF(a),sRGBTransferOETF(b),t));
+    }` : 'vec4 mixPlates(vec4 a,vec4 b,float t){return mix(a,b,t);}';
   const plateGradeGlsl = isV17 ? 'vec3 gradeDeskPlate(vec3 col, vec2 uv, float nightAmt, float duskAmt, vec2 lampCenter){return col;}' : `
     vec3 gradeDeskPlate(vec3 col, vec2 uv, float nightAmt, float duskAmt, vec2 lampCenter) {
       float luma = dot(col, vec3(0.299, 0.587, 0.114));
@@ -472,9 +476,9 @@ export async function prepare(canvas, fit, signal, {version,minute,onFailure,onL
     program.vertexShader = 'uniform mat4 d1Projection; varying vec4 d1Clip;\n' +
       program.vertexShader.replace('#include <project_vertex>',
         '#include <project_vertex>\n d1Clip = d1Projection * modelMatrix * vec4(transformed, 1.0);');
-    program.fragmentShader = 'varying vec4 d1Clip; uniform sampler2D d2Day, d2Night; uniform float d2Mix; uniform float uDuskAmt; uniform vec2 uLampUv;\n' + plateGradeGlsl + '\n' +
+    program.fragmentShader = 'varying vec4 d1Clip; uniform sampler2D d2Day, d2Night; uniform float d2Mix; uniform float uDuskAmt; uniform vec2 uLampUv;\n' + plateGradeGlsl + plateBlend + '\n' +
       program.fragmentShader.replace('#include <map_fragment>',
-        'vec2 uv = clamp(d1Clip.xy/d1Clip.w*0.5+0.5,0.0,1.0);\n vec4 plateCol = mix(texture2D(d2Day, uv),texture2D(d2Night, uv),d2Mix);\n plateCol.rgb = gradeDeskPlate(plateCol.rgb, uv, d2Mix, uDuskAmt, uLampUv);\n diffuseColor *= plateCol;');
+        'vec2 uv = clamp(d1Clip.xy/d1Clip.w*0.5+0.5,0.0,1.0);\n vec4 plateCol = mixPlates(texture2D(d2Day, uv),texture2D(d2Night, uv),d2Mix);\n plateCol.rgb = gradeDeskPlate(plateCol.rgb, uv, d2Mix, uDuskAmt, uLampUv);\n diffuseColor *= plateCol;');
   };
   if (isV17) {
     const projectPhoto=photo.onBeforeCompile;
@@ -497,7 +501,7 @@ export async function prepare(canvas, fit, signal, {version,minute,onFailure,onL
         diffuseColor *= plateCol;`);
     };
   }
-  if(isV17 && flags.get('atmosphere')!=='off'){
+  if(isV17 && !lighting.profiles.afternoon.westPortal && flags.get('atmosphere')!=='off'){
     atmosphere=createAtmosphere(scene,fit,lighting,[photo,...pageMaterials]);
   }
   // The backdrop fills sub-pixel holes at the static mesh silhouettes. The
@@ -517,8 +521,9 @@ export async function prepare(canvas, fit, signal, {version,minute,onFailure,onL
       uniform float uDuskAmt;
       uniform vec2 uLampUv;
       ${plateGradeGlsl}
+      ${plateBlend}
       void main(){
-        vec4 col=mix(texture2D(dayPlate,screenUv),texture2D(nightPlate,screenUv),amount);
+        vec4 col=mixPlates(texture2D(dayPlate,screenUv),texture2D(nightPlate,screenUv),amount);
         col.rgb=gradeDeskPlate(col.rgb,screenUv,amount,uDuskAmt,uLampUv);
         gl_FragColor=col;
         #include <colorspace_fragment>
@@ -630,7 +635,7 @@ export async function prepare(canvas, fit, signal, {version,minute,onFailure,onL
     lastStats={calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,submitMs:elapsed};
     return elapsed;
   }
-  let requestedClock, appliedClock;
+  let requestedClock, appliedClock, clockFade;
   function applyV17Clock(clock){
     const first=lighting.profiles[clock.first],second=lighting.profiles[clock.second],t=clock.mix;
     const a=first.sun,b=second.sun;
@@ -670,35 +675,65 @@ export async function prepare(canvas, fit, signal, {version,minute,onFailure,onL
       material.emissive.setRGB(1,.81,.57);
       material.emissiveIntensity=paperFill;
     }
-    const grade=paperGrades[clock.first];
-    paperGrade.uPaperRange.value.fromArray(grade.range ?? [0,1]);
-    paperGrade.uPaperShadow.value.fromArray(grade.diffuse);
-    paperGrade.uPaperLight.value.fromArray(grade.lit ?? grade.diffuse);
+    const grade=paperGrades[clock.first], nextGrade=paperGrades[clock.second];
+    paperGrade.uPaperRange.value.fromArray(grade.range ?? [0,1])
+      .lerp(new T.Vector2().fromArray(nextGrade.range ?? [0,1]),t);
+    paperGrade.uPaperShadow.value.fromArray(blend(grade.diffuse,nextGrade.diffuse).toArray());
+    paperGrade.uPaperLight.value.fromArray(blend(grade.lit ?? grade.diffuse,nextGrade.lit ?? nextGrade.diffuse).toArray());
     renderer.toneMappingExposure=1;
     shadowStrength=1;
     appliedClock=clock;
     renderer.shadowMap.needsUpdate=true;
   }
-  function setClock(minute){
+  function updateClock(now, snap=false){
+    if(!clockFade)return false;
+    const t=snap?1:T.MathUtils.clamp((now-clockFade.start)/480,0,1);
+    const {next, from, to}=clockFade;
+    const amount=t*t*(3-2*t);
+    if(t===1){
+      clockFade=null;
+      showClock(next);
+    }else{
+      plateA.value=from;
+      plateB.value=to;
+      weight.value=amount;
+      applyV17Clock({...next,first:clockFade.previous,second:next.first,mix:amount});
+    }
+    return true;
+  }
+
+  function showClock(clock){
+    plateA.value=liveTextures.get(clock.first);
+    plateB.value=liveTextures.get(clock.second);
+    weight.value=clock.mix;
+    applyV17Clock(clock);
+  }
+
+  function setClock(minute, manual=false){
     if(!isV17||requestedClock?.minute===minute)return;
     const next={minute,...v17LightAt(minute)};
     requestedClock=next;
-    function apply(first,second){
+    const previous=appliedClock && (appliedClock.mix>=.5?appliedClock.second:appliedClock.first);
+    clockFade=null;
+    function apply(){
       if(disposed||signal.aborted||requestedClock!==next)return;
-      plateA.value=first;
-      plateB.value=second;
-      weight.value=next.mix;
-      applyV17Clock(next);
+      if(manual && previous && previous!==next.first && next.first===next.second){
+        clockFade={start:performance.now(),next,previous,from:liveTextures.get(previous),to:liveTextures.get(next.first)};
+      }else showClock(next);
       onLightReady();
     }
-    if(liveTextures.has(next.first)&&liveTextures.has(next.second)){
-      apply(liveTextures.get(next.first),liveTextures.get(next.second));
-    }else{
-      void Promise.all([getImage(next.first),getImage(next.second)]).then(([a,b])=>{
-        if(disposed||signal.aborted||requestedClock!==next)return;
-        apply(clockTexture(next.first,a),clockTexture(next.second,b));
-      }).catch(error=>{
-        if(!disposed&&!signal.aborted&&requestedClock===next)onFailure(error);
+    if(liveTextures.has(next.first)&&liveTextures.has(next.second))apply();
+    else void Promise.all([getImage(next.first),getImage(next.second)]).then(([a,b])=>{
+      if(disposed||signal.aborted||requestedClock!==next)return;
+      clockTexture(next.first,a);
+      clockTexture(next.second,b);
+      apply();
+    }).catch(error=>{
+      if(!disposed&&!signal.aborted&&requestedClock===next)onFailure(error);
+    });
+    if(!manual && next.preload && next.preload!==next.second){
+      void getImage(next.preload).catch(()=>{
+        bitmapJobs.delete(next.preload);
       });
     }
   }
@@ -774,7 +809,7 @@ export async function prepare(canvas, fit, signal, {version,minute,onFailure,onL
     keyNight.shadow.dispose();
     dispose();
   };
-  return {draw,resize,configure,setClock,updateLamp,lampMoving:()=>tungstenState.moving,project,pick,setup,version,size,anchors,hasAtmosphere:!!atmosphere,dispose:disposeWithShadows,info:()=>({
+  return {draw,resize,configure,setClock,updateLamp,lampMoving:()=>tungstenState.moving,project,pick,setup,version,size,anchors,hasAtmosphere:!!atmosphere,updateClock,clockMoving:()=>clockFade!==null,dispose:disposeWithShadows,info:()=>({
     atmosphere:atmosphere?.info(),engine:'Three.js '+T.REVISION,context,
     gpu,
     fetchMs:fetched-start,parseMs:decoderFinished-fetched,draws,lastStats,
@@ -787,7 +822,7 @@ export async function prepare(canvas, fit, signal, {version,minute,onFailure,onL
     shadowStrength,shadowSource:keyNight.castShadow?'lamp':'window',
     paperFill:{surfaces:pageMaterials.size,level:paperFill},
     shadowPixels:currentShadowPixels,
-    color:'AgX realtime, linear interpolation of sRGB plates'
+    color:'AgX realtime, display sRGB plate interpolation'
   })};
   } catch(error){
     dispose();

@@ -1,3 +1,4 @@
+import { galleryTime } from './gallery-periods.js';
 import { daylight } from './lighting-presets.js';
 
 const MINUTES_PER_DAY = 24 * 60;
@@ -28,12 +29,9 @@ export const untilNextMinute = date => 60000 - date.getSeconds() * 1000 - date.g
 export function lightAtMinute(minute) {
   if (!Number.isFinite(minute)) throw new TypeError('Expected a finite minute of day');
   const point = wrapDay(minute);
-  let start = anchors.findLastIndex(preset => preset.minute <= point);
-  if (start === -1) start = anchors.length - 1;
-  const from = anchors[start], to = anchors[(start + 1) % anchors.length];
-  const cursor = point < from.minute ? point + MINUTES_PER_DAY : point;
-  const end = to.minute <= from.minute ? to.minute + MINUTES_PER_DAY : to.minute;
-  const weight = (cursor - from.minute) / (end - from.minute);
+  const {first,second,mix:weight}=galleryTime(point);
+  const from=anchors.find(anchor=>anchor.id===first);
+  const to=anchors.find(anchor=>anchor.id===second);
   return {
     from: from.id, to: to.id, weight,
     backdrop: mix(from.backdrop, to.backdrop, weight),

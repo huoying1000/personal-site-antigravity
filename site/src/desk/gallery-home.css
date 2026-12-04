@@ -160,3 +160,67 @@
 @media (max-width:400px) {
   .gallery-hours-options { grid-template-columns:repeat(4,minmax(0,1fr)); }
 }
+
+.redesign-desk[data-desk-version=v17][data-style=editorial] {
+  transition:background-color 480ms ease;
+}
+.gallery-life,.gallery-life > div {
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+.gallery-life {
+  overflow:hidden;
+  contain:strict;
+}
+.gallery-life > div {
+  mask-mode:luminance;
+  mask-position:center;
+  mask-repeat:no-repeat;
+  mask-size:100% 100%;
+}
+.gallery-curtain span {
+  position:absolute;
+  inset:-1px;
+  background-repeat:no-repeat;
+  background-size:100% 100%;
+  animation:gallery-curtain 9s ease-in-out infinite alternate;
+}
+.gallery-leaf {
+  background:#4a4932;
+  opacity:.14;
+  filter:blur(.65px);
+  animation:gallery-leaf 8s ease-in-out infinite alternate;
+}
+.gallery-lamp {
+  background:radial-gradient(ellipse at 23% 17%,#eac0857a,transparent 18%);
+  animation:gallery-lamp 10s ease-in-out infinite alternate;
+}
+.gallery-life[data-fit=narrow] .gallery-lamp {
+  background:radial-gradient(ellipse at 25% 22%,#eac0857a,transparent 17%);
+}
+.gallery-life canvas { position:absolute; width:100%; height:100%; inset:0; }
+.gallery-life[data-life=noon] .gallery-dust { opacity:.32; }
+.gallery-life[data-life=dusk] .gallery-dust { opacity:.5; }
+.gallery-steam {
+  /* The cup mask anchors the emission to the rim in both film gates. */
+  mask:none;
+}
+.gallery-steam::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  mask:var(--cup) center / 100% 100% no-repeat luminance;
+  background:#fff5d9;
+  opacity:.04;
+}
+@keyframes gallery-curtain { from { transform:translateX(-1px); } to { transform:translate(1px,-.5px); } }
+@keyframes gallery-leaf { from { transform:translate(-1px,.5px) skewY(-.05deg); } to { transform:translate(2px,-.5px) skewY(.05deg); } }
+@keyframes gallery-lamp { from { opacity:.012; } to { opacity:.042; } }
+@media(prefers-reduced-motion:reduce) {
+  .gallery-life { display:none; }
+  .redesign-desk[data-desk-version=v17][data-style=editorial] { transition:none; }
+}
+
+.gallery-poster-fade { animation:gallery-poster-in 480ms ease-in-out both; }
+@keyframes gallery-poster-in { from { opacity:0; } to { opacity:1; } }

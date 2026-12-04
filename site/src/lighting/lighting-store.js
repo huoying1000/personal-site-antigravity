@@ -1,3 +1,4 @@
+import { galleryTime, galleryBackground } from './gallery-periods.js';
 import { formatLightingMinute, isLightingMode, lightAtMinute, resolveLightingMinute, untilNextMinute } from './light-at-time.js';
 
 export const LIGHTING_KEY = 'v11:lighting-mode:1';
@@ -15,22 +16,23 @@ export function createLightingStore({
     if (isLightingMode(stored)) mode = stored;
   } catch { /* A blocked storage API must not block the picker. */ }
 
-  function syncThemeColor(minute) {
-    try {
-      const meta = visibility?.querySelector?.('meta[name="theme-color"]');
-      if (!meta) return;
-      const color = (minute >= 1170 || minute < 330) ? '#25201b'
-        : (minute >= 1020 || minute < 450) ? '#e6dfd1'
-        : '#f1ede4';
-      if (meta.getAttribute('content') !== color) meta.setAttribute('content', color);
-    } catch {}
+  function syncThemeColor(clock) {
+    const color = galleryBackground(clock.first, clock.second, clock.mix);
+    const root = visibility?.documentElement;
+    if (root) {
+      root.dataset.period = clock.mix >= .5 ? clock.second : clock.first;
+      root.style.setProperty('--gallery-boot-bg',color);
+    }
+    const meta = visibility?.querySelector?.('meta[name="theme-color"]');
+    if (meta?.content !== color && meta) meta.content = color;
   }
 
   function sample(date) {
     const minute = resolveLightingMinute(mode, date);
     if (snapshot?.mode === mode && snapshot.minute === minute) return;
-    snapshot = { mode, minute, time: formatLightingMinute(minute), light: lightAtMinute(minute) };
-    syncThemeColor(minute);
+    const gallery = galleryTime(minute);
+    snapshot = { mode, minute, gallery, time: formatLightingMinute(minute), light: lightAtMinute(minute) };
+    syncThemeColor(gallery);
     for (const listener of listeners) listener();
   }
 

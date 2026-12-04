@@ -62,7 +62,7 @@ def manual_and_resume(browser,url):
     for period in TIMES:
         value='day' if period=='afternoon' else period
         picker.select_option(value)
-        page.wait_for_function("p=>document.querySelector('.desk-canvas').d2Inspect.info().clock.first===p",arg=period)
+        page.wait_for_function("p=>{const clock=document.querySelector('.desk-canvas').d2Inspect.info().clock; return clock.first===p && clock.second===p;}",arg=period)
         minute=int(TIMES[period][:2])*60+int(TIMES[period][3:])
         assert frame.get_attribute('data-poster-minute')==str(minute)
         observed.append([value,period,minute])

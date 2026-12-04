@@ -138,7 +138,7 @@ def run(output):
             ctx.close()
             result['clocks']=[]
             clocks={'05:15':'predawn','07:30':'morning','12:00':'noon','15:30':'afternoon',
-                    '18:15':'dusk','21:30':'night','01:30':'late_night','23:59':'late_night','00:01':'late_night'}
+                    '18:15':'dusk','21:30':'night','01:30':'late_night','23:59':'night','00:01':'night'}
             for clock,expected in clocks.items():
                 ctx=browser.new_context(viewport={'width':390,'height':844},has_touch=True,timezone_id='Asia/Shanghai')
                 page=ctx.new_page()
