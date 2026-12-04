@@ -1,0 +1,545 @@
+{
+  "views": {
+    "wide": {
+      "camera": {
+        "position": [
+          -0.109,
+          0.232,
+          0.595
+        ],
+        "target": [
+          -0.171,
+          0.038,
+          -0.012
+        ],
+        "up": [
+          -0.030789073556661606,
+          0.9529895186424255,
+          -0.3014349639415741
+        ]
+      },
+      "canvas": [
+        1240,
+        667
+      ],
+      "fov": 38.00000183716576,
+      "aspect": 1.8600289646474675,
+      "anchors": {
+        "hinge": {
+          "world": [
+            -0.14242853224277496,
+            0.028999999165534973,
+            0.1843929886817932
+          ],
+          "pixel": [
+            638.0633974075317,
+            479.96164548397064
+          ]
+        },
+        "board": {
+          "world": [
+            -0.1301674246788025,
+            0.09581000357866287,
+            -0.2593458294868469
+          ],
+          "pixel": [
+            694.6375489234924,
+            187.76148182153702
+          ]
+        },
+        "deskContact": {
+          "world": [
+            -0.14242853224277496,
+            0.0,
+            0.1843929886817932
+          ],
+          "pixel": [
+            637.720456123352,
+            535.0177374184132
+          ]
+        }
+      }
+    },
+    "narrow": {
+      "camera": {
+        "position": [
+          -0.143,
+          0.28,
+          0.596
+        ],
+        "target": [
+          -0.205,
+          0.034,
+          0.027
+        ],
+        "up": [
+          -0.042772822082042694,
+          0.918738067150116,
+          -0.3925441801548004
+        ]
+      },
+      "canvas": [
+        362,
+        320
+      ],
+      "fov": 47.00000055853948,
+      "aspect": 1.1300361209528558,
+      "anchors": {
+        "hinge": {
+          "world": [
+            -0.14242853224277496,
+            0.028999999165534973,
+            0.1843929886817932
+          ],
+          "pixel": [
+            215.98104429244995,
+            213.49608421325684
+          ]
+        },
+        "board": {
+          "world": [
+            -0.1301674246788025,
+            0.09581000357866287,
+            -0.2593458294868469
+          ],
+          "pixel": [
+            226.4903017282486,
+            88.3659553527832
+          ]
+        },
+        "deskContact": {
+          "world": [
+            -0.14242853224277496,
+            0.0,
+            0.1843929886817932
+          ],
+          "pixel": [
+            215.15756261348724,
+            232.39153861999512
+          ]
+        }
+      }
+    }
+  },
+  "receivePlane": {
+    "y": 0.0,
+    "minXZ": [
+      -0.5824999809265137,
+      -0.3799999952316284
+    ],
+    "maxXZ": [
+      0.5824999809265137,
+      0.3799999952316284
+    ],
+    "source": "Work surface",
+    "renderOffsetM": 0.00025
+  },
+  "bookNodes": [
+    "Bound leaf 1",
+    "Bound leaf 1.001",
+    "Bound leaf 2",
+    "Bound leaf 2.001",
+    "Bound leaf 3",
+    "Bound leaf 3.001",
+    "Bound leaf 4",
+    "Bound leaf 4.001",
+    "Bound leaf 5",
+    "Bound leaf 5.001",
+    "Bound leaf 6",
+    "Bound leaf 6.001",
+    "Bound leaf 7",
+    "Bound leaf 7.001",
+    "Bound leaf 8",
+    "Bound leaf 8.001",
+    "Left sewn paper block",
+    "Left top sheet 1",
+    "Left top sheet 2",
+    "Left top sheet 3",
+    "Linen cover",
+    "Linen spine",
+    "Linen spine | B1 sewn binding",
+    "Illustrated card geometry",
+    "P110_Print",
+    "P110_Title",
+    "Page clip",
+    "Page clip | B1 sprung strap",
+    "Right sewn paper block",
+    "Right top sheet 1",
+    "Right top sheet 2",
+    "Right top sheet 3",
+    "Stationary crease support",
+    "Stationary crease support | B1"
+  ],
+  "staticDepthNodes": [
+    "Mitered wood frame",
+    "Cork insert",
+    "Paper tab",
+    "Pin head",
+    "Paper tab.001",
+    "Pin head.001",
+    "Paper tab.002",
+    "Pin head.002",
+    "Support foot",
+    "Board stand",
+    "Support foot.001",
+    "Board stand.001",
+    "Rack wooden base",
+    "Rack matte metal cheek",
+    "Rack matte metal cheek.001",
+    "Back rail",
+    "Folder",
+    "Paper stack layer",
+    "Paper stack layer.001",
+    "Paper stack layer.002",
+    "Paper stack layer.003",
+    "Paper stack layer.004",
+    "Paper stack layer.005",
+    "Paper stack layer.006",
+    "Index tab",
+    "Work surface",
+    "Oak inset",
+    "Apron",
+    "Leg",
+    "Leg.001",
+    "Leg.002",
+    "Leg.003",
+    "Studio floor",
+    "Back wall",
+    "Window casing",
+    "Window light",
+    "Window vertical rail",
+    "Window cross rail",
+    "Window sill",
+    "Lamp base",
+    "Lamp base inset",
+    "Lamp stem",
+    "Paper lamp shade",
+    "Lamp cap",
+    "Dado | moulding",
+    "Dado | moulding.001",
+    "Walnut stave 1",
+    "Walnut stave 2",
+    "Walnut stave 4",
+    "Walnut stave 5",
+    "Rounded front lipping",
+    "Stationery tray | bed",
+    "Tray | long lip",
+    "Tray | end grain",
+    "Tray | long lip.001",
+    "Tray | end grain.001",
+    "Brass paperweight",
+    "Weight | engraved lathe ring",
+    "Weight | engraved lathe ring.001",
+    "Weight | engraved lathe ring.002",
+    "Pen | ebony barrel",
+    "Pen | brass nib",
+    "Inkwell | fluted bottle",
+    "Inkwell | screw stopper",
+    "Letter | folded edge",
+    "Letter | folded edge.001",
+    "Letter | folded edge.002",
+    "Letter | envelope flap",
+    "Seal | thumbed vermilion",
+    "Seal | embossed rosette",
+    "Seal | embossed rosette.001",
+    "Seal | embossed rosette.002",
+    "Seal | embossed rosette.003",
+    "Seal | embossed rosette.004",
+    "Seal | embossed rosette.005",
+    "Petal bookmark",
+    "Pressed meadow leaf",
+    "Pressed meadow leaf.001",
+    "Pressed meadow leaf.002",
+    "Pressed meadow leaf.003",
+    "Pressed meadow leaf.004"
+  ],
+  "boardNode": "Cork insert",
+  "lamps": [
+    {
+      "key": "window",
+      "name": "C1 15:30 left window",
+      "kind": "RECTANGLE",
+      "eye": [
+        -0.484,
+        0.466,
+        -0.259
+      ],
+      "aim": [
+        -0.211,
+        0.023,
+        0.136
+      ],
+      "size": [
+        0.27,
+        0.31
+      ],
+      "power": 25,
+      "color": [
+        1,
+        0.9,
+        0.75
+      ]
+    },
+    {
+      "key": "lamp",
+      "name": "C1 22:00 lampshade",
+      "kind": "DISK",
+      "eye": [
+        0.334,
+        0.209,
+        -0.179
+      ],
+      "aim": [
+        -0.121,
+        0.028,
+        0.164
+      ],
+      "diameter": 0.082,
+      "spreadDeg": 43,
+      "power": 8.6,
+      "color": [
+        1,
+        0.61,
+        0.36
+      ]
+    },
+    {
+      "key": "cool",
+      "name": "C1 22:00 cold window",
+      "kind": "RECTANGLE",
+      "eye": [
+        -0.454,
+        0.302,
+        -0.175
+      ],
+      "aim": [
+        -0.109,
+        0.113,
+        -0.263
+      ],
+      "size": [
+        0.22,
+        0.24
+      ],
+      "power": 1.83,
+      "color": [
+        0.46,
+        0.66,
+        1
+      ]
+    }
+  ],
+  "time": {
+    "first": 0,
+    "firstMotion": 24,
+    "half": 37,
+    "fullyOpen": 47,
+    "readerEnter": 57,
+    "returnStart": 120,
+    "home": 143,
+    "final": 191
+  },
+  "poseSchedule": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    23,
+    22,
+    21,
+    20,
+    19,
+    18,
+    17,
+    16,
+    15,
+    14,
+    13,
+    12,
+    11,
+    10,
+    9,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "fps": 24,
+  "push": {
+    "forwardM": 0.022,
+    "rightM": 0.005
+  },
+  "source": {
+    "baseline": "v14/desk.glb",
+    "environment": "Authored locally for V17; original public board, rack and print retained"
+  }
+}

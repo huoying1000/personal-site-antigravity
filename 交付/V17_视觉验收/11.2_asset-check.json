@@ -1,0 +1,326 @@
+{
+  "bytes": 1527024,
+  "triangles": 46070,
+  "nodes": 109,
+  "parseMs": 14.099999994039536,
+  "sinceNavigationMs": 1029.0999999940395,
+  "pivot": [
+    -0.14242850682302916,
+    0.028999999165534973,
+    0.1843929932097526
+  ],
+  "pivotError": 2.581987399760126e-08,
+  "anchorErrorsPx": {
+    "wide": {
+      "hinge": 8.591405484143297e-05,
+      "board": 3.583272331191104e-05,
+      "deskContact": 0.00011078999461222948
+    },
+    "narrow": {
+      "hinge": 9.889119741781731e-06,
+      "board": 2.607704444421894e-05,
+      "deskContact": 1.3339966990429038e-05
+    }
+  },
+  "missingDepth": [],
+  "bookNodes": 15,
+  "popup": [
+    [
+      "Popup back | portal",
+      false
+    ],
+    [
+      "Popup middle | arch",
+      false
+    ],
+    [
+      "Popup front | crest",
+      false
+    ],
+    [
+      "Ribbon_Bookmark_Primary",
+      false
+    ],
+    [
+      "Ribbon_Bookmark_Secondary",
+      false
+    ]
+  ],
+  "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+  "productionCheck": {
+    "verdict": "PASS",
+    "issues": [],
+    "routes": {
+      "R1": {
+        "status": "PASS",
+        "detail": {
+          "1440": {
+            "story": {
+              "rect": {
+                "x": 101,
+                "y": 757,
+                "width": 498.890625,
+                "height": 76.1875
+              },
+              "inViewport": true,
+              "destination": "story=P110"
+            },
+            "people": {
+              "rect": {
+                "x": 599.890625,
+                "y": 757,
+                "width": 369.546875,
+                "height": 76.1875
+              },
+              "inViewport": true,
+              "destination": "space=一起走过"
+            },
+            "work": {
+              "rect": {
+                "x": 969.4375,
+                "y": 757,
+                "width": 369.5625,
+                "height": 76.1875
+              },
+              "inViewport": true,
+              "destination": "/content"
+            }
+          },
+          "390": {
+            "story": {
+              "rect": {
+                "x": 15,
+                "y": 404,
+                "width": 360,
+                "height": 74.1875
+              },
+              "inViewport": true,
+              "destination": "story=P110"
+            },
+            "people": {
+              "rect": {
+                "x": 15,
+                "y": 478.1875,
+                "width": 360,
+                "height": 74.1875
+              },
+              "inViewport": true,
+              "destination": "space=一起走过"
+            },
+            "work": {
+              "rect": {
+                "x": 15,
+                "y": 552.375,
+                "width": 360,
+                "height": 67.578125
+              },
+              "inViewport": true,
+              "destination": "/content"
+            }
+          }
+        }
+      },
+      "R2": {
+        "status": "PASS",
+        "detail": {
+          "requestedScroll": 126,
+          "beforeScroll": 126,
+          "alias": "人物052",
+          "selectedEvent": [
+            "2026-10-29",
+            "活动计分网页与规则确认"
+          ],
+          "afterScroll": 126,
+          "linkFocused": true,
+          "originFocused": "[data-desk-entry=\"story\"]",
+          "returnedHash": ""
+        }
+      },
+      "R3": {
+        "status": "PASS",
+        "detail": {
+          "beforeScroll": 0,
+          "alias": "人物005",
+          "selectedEvent": [
+            "2026-06-22",
+            "整理高校排名表并聊到拼积木"
+          ],
+          "immediateClose": {
+            "x": 322.1015625,
+            "y": 240,
+            "hit": true,
+            "at": 1654.0999999940395
+          },
+          "originFocused": ".fragment[data-story-id=P105]",
+          "returnedHash": "fragments"
+        }
+      },
+      "R4": {
+        "status": "PASS",
+        "detail": {
+          "canvasBuffer": [
+            2196,
+            846
+          ],
+          "opened": {
+            "make": "04 · 动手",
+            "now": "01 · 此刻",
+            "interest": "02 · 兴趣",
+            "thought": "03 · 思想",
+            "together": "05 · 一起走过",
+            "unfinished": "06 · 未完待续"
+          }
+        }
+      },
+      "R5": {
+        "status": "PASS",
+        "detail": {
+          "overlapsPx2": [],
+          "indexCards": 12
+        }
+      },
+      "R6": {
+        "status": "PASS",
+        "detail": {
+          "triggerPresent": true,
+          "canvasBuffer": [
+            2184,
+            1220
+          ]
+        }
+      },
+      "R7": {
+        "status": "PASS",
+        "detail": {
+          "opened": "C2-NOW-01"
+        }
+      },
+      "R8": {
+        "status": "PASS",
+        "detail": {
+          "result": "人物052"
+        }
+      },
+      "R9": {
+        "status": "PASS",
+        "detail": {
+          "result": "活动计分网页与规则确认"
+        }
+      },
+      "R10": {
+        "status": "PASS",
+        "detail": {
+          "story=P110": "先把问题问清楚",
+          "space=make": "04 · 动手",
+          "/people/人物052": "人物052",
+          "/content": "选宿舍：把 10–13 号排成三个志愿\n拿 Gemini 的方案去问学长，反复确认志愿顺序和 13 号楼的高峰期。\n日常\n学习"
+        }
+      },
+      "R11": {
+        "status": "PASS",
+        "detail": {
+          "normalAtmosphere": "on",
+          "idleFrameCount": [
+            1,
+            1
+          ],
+          "readingAtmosphere": "off",
+          "lowQualityAtmosphere": "off",
+          "hiddenAtmosphere": "off",
+          "reducedAtmosphere": "off",
+          "reducedDisplay": "none"
+        }
+      },
+      "F1-reduced-motion": {
+        "status": "PASS",
+        "detail": {
+          "reducedMotion": true
+        }
+      },
+      "F2-no-webgl": {
+        "status": "PASS",
+        "detail": {
+          "homeFallback": "poster + story",
+          "roomFallback": "三维房间暂不可用，栏目可直接打开。"
+        }
+      },
+      "F3-image-404": {
+        "status": "PASS",
+        "detail": {
+          "injected404": "http://127.0.0.1:60676/images/illustrations/card-P105.svg",
+          "bodyCharacters": 20
+        }
+      },
+      "F4-first-visit-audio": {
+        "status": "PASS",
+        "detail": {
+          "initialStorage": 0,
+          "events": [],
+          "windowEndMs": 2770.2999999970198
+        }
+      },
+      "layout-1440": {
+        "status": "PASS",
+        "detail": {
+          "home": {
+            "innerWidth": 1440,
+            "scrollWidth": 1440,
+            "visibleControls": 8,
+            "under44": []
+          },
+          "reader": {
+            "innerWidth": 1440,
+            "scrollWidth": 1440,
+            "visibleControls": 4,
+            "under44": []
+          }
+        }
+      },
+      "layout-390": {
+        "status": "PASS",
+        "detail": {
+          "home": {
+            "innerWidth": 390,
+            "scrollWidth": 390,
+            "visibleControls": 8,
+            "under44": []
+          },
+          "reader": {
+            "innerWidth": 390,
+            "scrollWidth": 390,
+            "visibleControls": 3,
+            "under44": []
+          }
+        }
+      },
+      "layout-360": {
+        "status": "PASS",
+        "detail": {
+          "home": {
+            "innerWidth": 360,
+            "scrollWidth": 360,
+            "visibleControls": 8,
+            "under44": []
+          },
+          "reader": {
+            "innerWidth": 360,
+            "scrollWidth": 360,
+            "visibleControls": 3,
+            "under44": []
+          }
+        }
+      }
+    },
+    "V07": {
+      "people": 156,
+      "protected": 160,
+      "different": [],
+      "pass": true,
+      "maxJsBytes": 352617,
+      "buildWarnings": 0,
+      "relativeBase": true
+    }
+  },
+  "productionCapturePairs": 21,
+  "scope": "New model decoded with real GLTFLoader. Production routes still use V16; browser visual change awaits 12.1."
+}
