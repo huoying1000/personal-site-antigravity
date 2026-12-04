@@ -1,0 +1,57 @@
+{
+  "version": "0.2-r1",
+  "startedUtc": "2026-12-04T17:14:02.048990+00:00",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "url": "http://127.0.0.1:55600/",
+  "baselineUrl": null,
+  "checks": {},
+  "errors": [],
+  "warnings": [],
+  "expectedFaultDiagnostics": [
+    {
+      "check": "",
+      "width": 1440,
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "http://127.0.0.1:55600/images/illustrations/card-P105.svg"
+    },
+    {
+      "check": "",
+      "width": 390,
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "http://127.0.0.1:55600/images/illustrations/card-P105.svg"
+    }
+  ],
+  "pageErrors": [],
+  "externalRequestLog": [],
+  "failedRequests": [
+    {
+      "check": "",
+      "width": 1440,
+      "url": "http://127.0.0.1:55600/images/illustrations/card-P105.svg",
+      "status": 404
+    },
+    {
+      "check": "",
+      "width": 390,
+      "url": "http://127.0.0.1:55600/images/illustrations/card-P105.svg",
+      "status": 404
+    }
+  ],
+  "input": "Chromium automation, desktop mouse / emulated mobile touch",
+  "browser": "158.0.4370.45",
+  "executable": "msedge.exe",
+  "prints": {
+    "1440": {
+      "alt": "内容意象：选宿舍的志愿顺序的纸面插画",
+      "mount": "brass",
+      "overflow": 0
+    },
+    "390": {
+      "alt": "内容意象：选宿舍的志愿顺序的纸面插画",
+      "mount": "brass",
+      "overflow": 0
+    }
+  }
+}

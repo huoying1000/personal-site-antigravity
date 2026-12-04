@@ -95,3 +95,103 @@
 .spaces-body:has(.person-page) .spaces-space-head{display:none}
 
 .person-card-thumb{display:block;width:calc(100% + 26px);height:auto;aspect-ratio:3/2;object-fit:cover;border:0;border-bottom:1px solid var(--rule);border-radius:6px 6px 0 0;margin:-12px -13px 10px}
+
+/* Keep the print's existing footprint so loading or fallback cannot move the text. */
+.slot-image[data-mount] {
+  position: relative;
+  box-sizing: border-box;
+  isolation: isolate;
+  overflow: visible;
+  padding: 10px 10px 18px;
+  background: #fbf5e6;
+  box-shadow: 0 1px #fff9ec inset, 0 2px 3px #31231a2b;
+  transform: rotate(var(--print-tilt));
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+.slot-print {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.slot-image[data-mount]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: auto 3% -1px;
+  height: 17%;
+  border-radius: 55%;
+  box-shadow: -2px 4px 5px #3a281c59, 3px 5px 6px #3a281c50;
+}
+.slot-fastener {
+  position: absolute;
+  pointer-events: none;
+}
+[data-mount=tape] .slot-fastener {
+  top: -6px;
+  left: 37%;
+  width: 27%;
+  height: 20px;
+  transform: rotate(-6deg);
+  background: repeating-linear-gradient(86deg, #faf0ceba 0 2px, #e4d4a8af 3px 5px);
+  clip-path: polygon(2% 0, 98% 1%, 95% 20%, 100% 40%, 96% 60%, 99% 79%, 97% 100%, 1% 99%, 4% 80%, 0 61%, 4% 38%, 0 18%);
+}
+[data-mount=brass] .slot-fastener {
+  top: -4px;
+  left: 9%;
+  width: 13px;
+  height: 27px;
+  border: 2px solid #a27843;
+  border-top-color: #e2c48a;
+  border-right-color: #674526;
+  border-radius: 7px;
+  transform: rotate(-13deg);
+  box-shadow: 1px 2px 2px #4530194a;
+}
+[data-mount=corners] .slot-fastener {
+  inset: 8px 8px 16px;
+  background:
+    linear-gradient(135deg,#c3ab82 47%,transparent 50%) top left,
+    linear-gradient(225deg,#c3ab82 47%,transparent 50%) top right,
+    linear-gradient(45deg,#bea783 47%,transparent 50%) bottom left,
+    linear-gradient(315deg,#bea783 47%,transparent 50%) bottom right;
+  background-repeat: no-repeat;
+  background-size: 17px 17px;
+}
+.slot-print.slot-image--fallback {
+  display: grid;
+  place-content: center;
+  place-items: center;
+  gap: 5px;
+  padding: 12px;
+  color: #634631;
+  font-family: var(--rd-serif);
+  text-align: center;
+  overflow: hidden;
+  border: 3px double #ad9473;
+  outline: none;
+  box-shadow: inset 0 0 11px #57361f23, inset 0 1px #fff;
+}
+.slot-print .slot-image-mark {
+  width: 20px;
+  height: 20px;
+  border-radius: 3px;
+  transform: rotate(45deg);
+  box-shadow: inset 1px 1px #a88c64, 1px 1px #fff8e7;
+}
+.content-row-thumb .slot-image[data-mount] { padding: 3px; transform: none; }
+.content-row-thumb .slot-fastener { display: none; }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .slot-image[data-mount]:hover,
+  :focus-visible > .slot-image[data-mount] {
+    transform: perspective(900px) translateZ(4px);
+    box-shadow: 0 1px #fff inset, 0 8px 12px #3928193b;
+  }
+}
+@media (max-width:760px) {
+  .slot-image[data-mount] { transform: none; }
+}
+:root[data-motion=reduced] .slot-image[data-mount] { transform: none; transition: none; }
+@media (prefers-reduced-motion:reduce) {
+  .slot-image[data-mount] { transform: none; transition: none; }
+}
