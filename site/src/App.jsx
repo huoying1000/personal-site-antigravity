@@ -372,7 +372,8 @@ function readPeopleHash() {
   catch { return null; }
 }
 
-const isDeskHome = hash => !hash || hash === '#cover';
+const isAskLink = hash => hash.startsWith('#/?') && new URLSearchParams(hash.slice(3)).get('ask') === '1';
+const isDeskHome = hash => !hash || hash === '#cover' || isAskLink(hash);
 function readDeskOrigin() {
   const origin = history.state?.v12DeskOrigin;
   return origin?.desk === true && typeof origin.hash === 'string' && isDeskHome(origin.hash) && Number.isFinite(origin.scroll) ? origin : null;
@@ -420,7 +421,7 @@ export default function App() {
   const [AskPanel, setAskPanel] = useState(null);
   const [askLabel, setAskLabel] = useState('问路');
   const askLaunch = useRef(null);
-  const askEnabled = new URLSearchParams(location.search).get('ask') === '1';
+  const askEnabled = new URLSearchParams(location.search).get('ask') === '1' || isAskLink(location.hash);
   const askControl = () => document.querySelector('[data-ask-launch]');
   const openAsk = event => {
     const trigger = event.currentTarget;

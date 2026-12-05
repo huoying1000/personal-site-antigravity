@@ -377,6 +377,7 @@ export function mountMapScene(canvas, signal, onFailure) {
       for (const t of Object.values(pbrAssets)) { t?.dispose(); t?.image?.close?.(); }
       pbrAssets = null;
     }
+    canvas.dataset.mapReleased = JSON.stringify(renderer.info.memory);
     renderer.dispose();
     if (!context.isContextLost()) context.getExtension('WEBGL_lose_context')?.loseContext();
   }

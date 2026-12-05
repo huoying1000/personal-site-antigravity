@@ -195,7 +195,7 @@ def text_contrast(page, selectors):
     })""")
     try:
         masked = page.screenshot(scale="css", animations="disabled", style="""
-          [data-gate-contrast] { color: transparent !important; text-shadow: none !important; }
+          [data-gate-contrast] { -webkit-text-fill-color: transparent !important; text-shadow: none !important; }
         """)
     finally:
         page.locator("[data-gate-contrast]").evaluate_all("els=>els.forEach(e=>delete e.dataset.gateContrast)")

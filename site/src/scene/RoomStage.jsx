@@ -16,8 +16,9 @@ function shouldAutoOpenRoom(reducedMotion) {
   return true;
 }
 
-export function useRoomStage({ route, onNavigate, overlayRef, reducedMotion }) {
-  const [enabled, setEnabled] = useState(() => route.kind === 'overview' && shouldAutoOpenRoom(reducedMotion));
+export function useRoomStage({ route, onNavigate, overlayRef, reducedMotion, suspended }) {
+  const [requested, setEnabled] = useState(() => !suspended && route.kind === 'overview' && shouldAutoOpenRoom(reducedMotion));
+  const enabled = requested && !suspended;
   const [shown, setShown] = useState(null);
   const [status, setStatus] = useState('loading');
   const [phase, setPhase] = useState('overview');
@@ -36,14 +37,17 @@ export function useRoomStage({ route, onNavigate, overlayRef, reducedMotion }) {
 
   useEffect(() => {
     if (!enabled) return;
+    setStatus('loading');
     const controller = new AbortController();
     const fail = reason => {
       if (controller.signal.aborted) return;
       engine.current = null;
       setStatus(reason);
     };
-    import('./room-scene.js').then(({ mountRoomScene }) =>
-      mountRoomScene(canvas.current, { signal: controller.signal, onFailure: fail }))
+    import('./room-scene.js').then(({ mountRoomScene }) => {
+      controller.signal.throwIfAborted();
+      return mountRoomScene(canvas.current, { signal: controller.signal, onFailure: fail });
+    })
       .then(instance => {
         if (controller.signal.aborted) { instance.dispose(); return; }
         engine.current = instance;

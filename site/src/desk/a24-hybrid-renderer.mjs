@@ -95,7 +95,11 @@ export async function prepare(canvas, fit, signal, {version,minute,onFailure,onL
   const { canvas: size, camera: anchor, fov, aspect, anchors } = spec;
   const scene = new T.Scene();
   let renderer;
-  try{renderer=new T.WebGLRenderer({canvas,alpha:false,antialias:true});}
+  try{
+    const context=canvas.getContext('webgl2',{alpha:true,antialias:true});
+    if(!context)throw Error('webgl-unavailable');
+    renderer=new T.WebGLRenderer({canvas,context,alpha:false,antialias:true});
+  }
   catch(error){closeBitmaps();error.noDeskGraphics=true;throw error;}
   let dayTexture, nightTexture, atmosphere, pageCurl;
   const extraTextures=[];
@@ -107,6 +111,7 @@ export async function prepare(canvas, fit, signal, {version,minute,onFailure,onL
     closeBitmaps();
     if(nightTexture!==dayTexture)nightTexture?.dispose();
     for(const tex of extraTextures)tex?.dispose();
+    canvas.dataset.deskReleased=JSON.stringify(renderer.info.memory);
     renderer.dispose();
     renderer.forceContextLoss();
   };
@@ -822,7 +827,7 @@ export async function prepare(canvas, fit, signal, {version,minute,onFailure,onL
   };
   return {draw,resize,configure,setClock,updateLamp,lampMoving:()=>tungstenState.moving,project,pick,setup,version,size,anchors,hasAtmosphere:!!atmosphere,updateClock,clockMoving:()=>clockFade!==null,dispose:disposeWithShadows,info:()=>({
     atmosphere:atmosphere?.info(),engine:'Three.js '+T.REVISION,context,
-    gpu,
+    gpu,memory:{...renderer.info.memory},
     fetchMs:fetched-start,parseMs:decoderFinished-fetched,draws,lastStats,
     turn:{fov:view.fov,...pageCurl?.state,eye:view.position.toArray(),aim:pageCenter.toArray()},version,clock:appliedClock,viewMatrix:view.matrixWorld.elements.slice(),overscan:overscan.value,
     paperMotion:isV17?{degrees:lastAngle,ribbon:displayedRibbon,lamp:tungstenState,layers:setup.popup.layers.map(({node})=>T.MathUtils.radToDeg(nodes.get(node).rotation.x))}:undefined,

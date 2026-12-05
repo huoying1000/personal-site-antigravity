@@ -493,7 +493,7 @@ export default function SpacesLayer({ route, onNavigate, onClose, initialPerson,
   const overlayRef = useRef(null);
   const detailTrigger = useRef(null);
   const previousMap = useRef(null);
-  const room = useRoomStage({ route, onNavigate, overlayRef, reducedMotion: quiet || !!reducedMotion });
+  const room = useRoomStage({ route, onNavigate, overlayRef, reducedMotion: quiet || !!reducedMotion, suspended: !!mapEntry });
   const visibleId = mapEntry ? 'together' : room.enabled ? room.shown : route.id;
   const space = visibleId ? spaceById(visibleId) : null;
   const theatre = !mapEntry;

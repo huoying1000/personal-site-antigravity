@@ -98,7 +98,6 @@
 .astrolabe-rose {
   position:absolute;
   inset:21%;
-  opacity:.86;
   font:500 clamp(10px,1vw,13px)/1 var(--rd-mono,monospace);
   color:var(--dial-ink);
 }
@@ -113,7 +112,7 @@
 .astrolabe-rose span:nth-child(1) { left:50%; top:0; translate:-50% 0; }
 .astrolabe-rose span:nth-child(2) { right:0; top:50%; translate:0 -50%; }
 .astrolabe-rose span:nth-child(3) { left:50%; bottom:0; translate:-50% 0; }
-.astrolabe-rose span:nth-child(4) { left:0; top:50%; translate:0 -50%; }
+.astrolabe-rose span:nth-child(4) { left:9%; top:32%; translate:0 -50%; }
 .astrolabe-tracks { --depth:.70; }
 .astrolabe-stars { --depth:1.15; }
 .astrolabe-tracks path { fill:none; stroke-linecap:round; }

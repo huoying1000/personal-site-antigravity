@@ -49,6 +49,7 @@
 .workspace:has(.scatter-stage) :is(.fragments-header,.fragments-footer) :focus-visible,
 .scatter-stage button:focus-visible { outline:2px solid var(--scatter-focus); outline-offset:2px; }
 .workspace:has(.scatter-stage) :is(.page-total,.page-note,.lighting-control,kbd) { color:var(--scatter-ink); }
+.workspace:has(.scatter-stage) .fragments-header .page-note { color:var(--scatter-ink) !important; }
 .scatter-stage {
   --ink-2:var(--scatter-ink);
   perspective:1100px;

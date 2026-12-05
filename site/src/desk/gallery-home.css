@@ -266,3 +266,16 @@
   .reader-leaf-sweep { display:none; }
 }
 :root[data-motion=reduced] .reader-overlay[data-desk-turn] .reader-panel {animation:none;}
+
+.redesign-desk[data-desk-version=v17][data-style=editorial] .a2-settings-panel {
+  background: var(--gallery-paper);
+  color: var(--gallery-ink);
+}
+.redesign-desk[data-desk-version=v17][data-style=editorial] .a2-settings-panel :is(.desk-quality,.lighting-control) {
+  color: var(--gallery-ink);
+}
+.redesign-desk[data-desk-version=v17][data-style=editorial] .a2-settings-panel :is(select, .sound-control button.sound-trigger) {
+  background: var(--gallery-surface);
+  border: 1px solid var(--gallery-rule);
+  color: var(--gallery-ink);
+}

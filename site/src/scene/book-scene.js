@@ -115,6 +115,7 @@ export async function mountBookScene(canvas, { signal, reducedMotion = false, on
     paperGrainTexture?.dispose();
     paperGrainTexture = null;
     windowLight?.shadow.dispose();
+    if (renderer) canvas.dataset.bookReleased = JSON.stringify(renderer.info.memory);
     renderer?.dispose();
     // The preview mounts on demand, so release the context as well as its objects.
     context.getExtension('WEBGL_lose_context')?.loseContext();
