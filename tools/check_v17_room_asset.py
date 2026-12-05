@@ -92,7 +92,7 @@ def physical_point(canvas,key):
           const x=(u+radius*Math.cos(i*Math.PI/8))*r.width;
           const y=v*r.height+radius*r.width*Math.sin(i*Math.PI/8);
           if(x<1||y<1||x>=r.width||y>=r.height) continue;
-          c.dispatchEvent(new PointerEvent('pointermove',{bubbles:true,clientX:r.left+x,clientY:r.top+y}));
+          c.dispatchEvent(new PointerEvent('pointermove',{bubbles:true,pointerType:'mouse',clientX:r.left+x,clientY:r.top+y}));
           if(c.dataset.hit===key) return {x:r.left+x,y:r.top+y,offsetCssPx:radius*r.width};
         }
       }

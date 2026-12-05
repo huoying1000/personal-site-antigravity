@@ -29,6 +29,7 @@ export function useRoomStage({ route, onNavigate, overlayRef, reducedMotion }) {
   const requestedCue = useRef(null);
   const pendingFocus = useRef(null);
   const userActivated = useRef(false);
+  const gesture = useRef(null);
   const target = enabled && isRoomTarget(route.id) ? route.id : null;
 
   useEffect(() => {
@@ -113,6 +114,28 @@ export function useRoomStage({ route, onNavigate, overlayRef, reducedMotion }) {
     return () => cancelAnimationFrame(frame);
   }, [enabled, overlayRef]);
 
+  useEffect(() => {
+    const surface = canvas.current;
+    if (!enabled || !surface) return;
+    function wheel(event) {
+      if (!gesture.current || target || event.ctrlKey || !event.deltaY) return;
+      event.preventDefault();
+      gesture.current.dragged = true;
+      engine.current?.zoom(event.deltaY > 0 ? 1.10 : 1/1.10);
+    }
+    const cancel = () => {
+      gesture.current = null;
+      delete surface.dataset.dragging;
+    };
+    surface.addEventListener('wheel', wheel, { passive: false });
+    window.addEventListener('blur', cancel);
+    return () => {
+      cancel();
+      surface.removeEventListener('wheel', wheel);
+      window.removeEventListener('blur', cancel);
+    };
+  }, [enabled, target, status, reducedMotion]);
+
   function activate() {
     try { sessionStorage.removeItem('v16:room-closed:1'); } catch {}
     userActivated.current = true;
@@ -175,13 +198,67 @@ export function useRoomStage({ route, onNavigate, overlayRef, reducedMotion }) {
     return true;
   }
 
-  function pointer(event, preview) {
-    const id = engine.current?.pick(event.clientX, event.clientY);
-    if (preview) event.currentTarget.dataset.hit = id || '';
-    else if (id) go(id, root.current?.querySelector(`[data-room-hotspot="${id}"]`));
+  function pointerDown(event) {
+    if (!event.isPrimary || event.button !== 0) return;
+    const { pointerId, clientX: x, clientY: y } = event;
+    gesture.current = { pointerId, startX:x, startY:y, x, y, dragged:false };
+    event.currentTarget.setPointerCapture(pointerId);
   }
 
-  return { enabled, target, shown, status, phase, root, canvas, launch, userActivated, activate, go, back, close, navigate, reset, escape, pointer };
+  function pointerMove(event) {
+    const g = gesture.current;
+    if (!g || g.pointerId !== event.pointerId) {
+      if (!g && event.pointerType === 'mouse')
+        event.currentTarget.dataset.hit = engine.current?.pick(event.clientX, event.clientY) || '';
+      return;
+    }
+    const { clientX:x, clientY:y } = event;
+    if (!g.dragged && Math.hypot(x-g.startX, y-g.startY) < 6) return;
+    g.dragged = true;
+    event.currentTarget.dataset.dragging = 'true';
+    engine.current?.orbit(x-g.x, y-g.y);
+    g.x = x;
+    g.y = y;
+  }
+
+  function release(event) {
+    const g = gesture.current;
+    if (!g || g.pointerId !== event.pointerId) return;
+    gesture.current = null;
+    delete event.currentTarget.dataset.dragging;
+    if (event.type !== 'pointerup' || g.dragged ||
+        Math.hypot(event.clientX-g.startX,event.clientY-g.startY) >= 6) return;
+    const id = engine.current?.pick(event.clientX,event.clientY);
+    if (!id) return;
+    go(id, root.current?.querySelector(`[data-room-hotspot="${id}"]`));
+  }
+
+  return { enabled, target, shown, status, phase, root, canvas, launch, userActivated, activate, go, back, close, navigate, reset, escape,
+    pointerDown, pointerMove, release, zoom: factor => engine.current?.zoom(factor) };
+}
+
+// A tap immediately after a touch orbit can finish without a compatibility click.
+function CameraButton({ onActivate, children, ...props }) {
+  const touch = useRef(null);
+  const handled = useRef(false);
+  return <button type="button" {...props}
+    onPointerDown={event => {
+      handled.current = false;
+      touch.current = event.pointerType === 'touch' && event.isPrimary
+        ? [event.pointerId, event.clientX, event.clientY] : null;
+    }}
+    onPointerCancel={() => { touch.current = null; }}
+    onPointerUp={event => {
+      const start = touch.current;
+      touch.current = null;
+      if (!start || start[0] !== event.pointerId) return;
+      handled.current = true;
+      if (Math.hypot(event.clientX-start[1], event.clientY-start[2]) < 6) onActivate();
+    }}
+    onClick={event => {
+      if (!handled.current || event.detail === 0) onActivate();
+      handled.current = false;
+    }}>{children}</button>;
 }
 
 export function RoomStage({ room, drawer, onToggle, withDrawer }) {
@@ -202,7 +279,11 @@ export function RoomStage({ room, drawer, onToggle, withDrawer }) {
       <div className="room-tools">
         {room.target && <button type="button" aria-controls="room-paper-drawer" aria-expanded={drawer}
           onClick={onToggle}>{drawer ? '收起文案' : '显示文案'}</button>}
-        {!room.target && <button type="button" onClick={room.reset}>复位视角</button>}
+        {!room.target && room.status === 'ready' && <>
+          <CameraButton aria-label="拉近房间" onActivate={() => room.zoom(.88)}>＋</CameraButton>
+          <CameraButton aria-label="拉远房间" onActivate={() => room.zoom(1/.88)}>−</CameraButton>
+        </>}
+        {!room.target && <CameraButton onActivate={room.reset}>复位视角</CameraButton>}
         {room.target || room.phase === 'returning'
           ? <button type="button" onClick={room.back} disabled={!room.target}>← 回到全景</button>
           : <button type="button" onClick={room.close}>关闭 3D</button>}
@@ -216,8 +297,8 @@ export function RoomStage({ room, drawer, onToggle, withDrawer }) {
     </div>
     <div className="room-window" data-drawer={withDrawer ? 'open' : undefined}>
       <canvas ref={room.canvas} className="room-canvas" data-phase={room.phase} aria-hidden="true" hidden={failed}
-        onClick={event => room.pointer(event, false)}
-        onPointerMove={event => room.pointer(event, true)} />
+        onPointerDown={room.pointerDown} onPointerMove={room.pointerMove} onPointerUp={room.release}
+        onPointerCancel={room.release} onLostPointerCapture={room.release} onDoubleClick={room.reset} />
       {failed && <div className="room-portrait" role="img" aria-label="微缩房间全开静帧" />}
       {room.status !== 'ready' ? <p className="room-message" role="status">
         {failed ? '三维房间暂不可用，栏目可直接打开。' : '正在载入纸木房间…'}

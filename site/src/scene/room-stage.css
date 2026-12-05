@@ -187,3 +187,7 @@
   .room-caption p { font-size: 14px; }
   .room-caption button { font-size: 13px; padding-inline: 8px; }
 }
+
+.room-canvas { cursor: grab }
+.room-stage .room-canvas[data-dragging="true"] { cursor: grabbing }
+.room-tools button[aria-label] { min-width: 44px; padding-inline: 8px }

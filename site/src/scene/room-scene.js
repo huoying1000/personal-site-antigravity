@@ -6,6 +6,7 @@ import {
 import roomUrl from './assets/room-c2.glb?url';
 import { playCue } from '../audio/site-audio.js';
 import { createDemandFrames, sampleTransition } from './demand-frames.js';
+import { createRoomOrbit, craneEase, overview } from './room-camera.js';
 import { roomHotspots } from './room-hotspots.js';
 import { parseSceneModel } from './scene-model.js';
 import { disposeModel } from './dispose-model.js';
@@ -66,7 +67,7 @@ const afternoonSurfaces = {
   Chest_Side_0: .85, Chest_Side_1: .85, Chest_Skirt: .86,
 };
 
-const overview = { eye: [1.13, 1.065, 1.74], at: [0, .191, -.035], duration: 490 };
+
 const actions = {
   now: { node: 'Calendar_Pivot', property: 'rotation', axis: 'x', closed: 0, open: -2.56 },
   interest: { node: 'Screen_Cloth', property: 'scale', axis: 'y', closed: .11, open: 1 },
@@ -95,7 +96,9 @@ export async function mountRoomScene(canvas, { signal, onFailure }) {
   const scene = new Scene();
   const camera = new PerspectiveCamera(36, 1, .03, 38);
   const lighting = new DirectionalLight();
-  const pose = { ...overview, amounts: Object.fromEntries(ids.map(id => [id, actions[id].closed])) };
+  const orbit = createRoomOrbit();
+  let orbiting = false, selected = false, quiet = false;
+  const pose = { ...overview, framing: 0, amounts: Object.fromEntries(ids.map(id => [id, actions[id].closed])) };
   const ray = new Raycaster();
   const pointer = new Vector2();
   const center = new Vector3();
@@ -158,17 +161,27 @@ export async function mountRoomScene(canvas, { signal, onFailure }) {
     const prior = mark ? openAmount(pending.target, pose.amounts[pending.target]) : 0;
     let finished = false;
     if (pending) {
-      const mix = sampleTransition(pending, time);
+      sampleTransition(pending, time);
+      const u = pending.duration ? Math.min(1, pending.elapsed / pending.duration) : 1;
+      const mix = craneEase(u);
+      const delay = pending.target === 'overview' ? 0 : 120;
+      const travel = pending.duration ? MathUtils.smoothstep(pending.elapsed, delay, pending.duration) : 1;
+      pose.framing = MathUtils.lerp(pending.from.framing, selected ? 1 : 0, mix);
       for (const id of ids) {
         const modelAction = actions[id];
         const goal = pending.target === id ? modelAction.open : modelAction.closed;
-        pose.amounts[id] = MathUtils.lerp(pending.from.amounts[id], goal, mix);
+        pose.amounts[id] = MathUtils.lerp(pending.from.amounts[id], goal, travel);
       }
       for (const key of ['eye', 'at']) {
         pose[key] = pending.from[key].map((value, i) => MathUtils.lerp(value, pending.to[key][i], mix));
       }
-      finished = mix === 1;
+      // Swing out toward the open front and lift over the silhouette between marks.
+      const rise = 4 * mix * (1-mix) * pending.arc;
+      pose.eye[1] += rise;
+      pose.eye[2] += rise * .65;
+      finished = u === 1;
     }
+    if (orbiting) orbiting = orbit.step(time, quiet, pose);
     for (const id of ids) {
       const { property, axis } = actions[id];
       parts.motion[id][property][axis] = pose.amounts[id];
@@ -178,6 +191,13 @@ export async function mountRoomScene(canvas, { signal, onFailure }) {
     parts.rightWing.rotation.y = -pose.amounts.together;
     camera.position.set(...pose.eye);
     camera.lookAt(...pose.at);
+    const shift = canvas.closest('[data-drawer="open"]') && matchMedia('(min-width:1024px)').matches
+      ? .24 * pose.framing : 0;
+    // Asymmetric frustum shifts the principal point without changing optical depth.
+    if (camera.projectionMatrix.elements[8] !== shift) {
+      camera.projectionMatrix.elements[8] = shift;
+      camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
+    }
     const lightChanged = lightClock.apply();
     if (lightChanged) {
       const { minute } = lightingStore.getSnapshot();
@@ -218,16 +238,23 @@ export async function mountRoomScene(canvas, { signal, onFailure }) {
       action = null;
       pending.onSettled();
     }
-    return !!action;
+    return !!action || orbiting;
   }
 
   function move({ target, id, reduced, onSettled, cue }) {
     const to = target === 'overview' ? overview : roomHotspots[target];
     if (!to || disposed || id <= latest) return;
     latest = id;
+    selected = target !== 'overview';
+    quiet = reduced;
+    orbit.reset();
+    orbiting = false;
+    const distance = Math.hypot(...pose.eye.map((value,i) => value-to.eye[i]));
+    const alreadyHome = !selected && distance < .0001 &&
+      ids.every(key => Math.abs(pose.amounts[key]-actions[key].closed) < .0001);
     action = {
-      target, from: { ...pose, amounts: { ...pose.amounts } }, to, onSettled, cue, elapsed: 0, last: null,
-      duration: reduced ? 0 : Math.round(to.duration * (canvas.clientWidth < 500 ? .79 : 1)),
+      target, arc: Math.min(.19, distance * .19), from: { ...pose, amounts: { ...pose.amounts } }, to, onSettled, cue, elapsed: 0, last: null,
+      duration: reduced || alreadyHome ? 0 : to.duration,
     };
     frames.invalidate();
   }
@@ -396,7 +423,20 @@ export async function mountRoomScene(canvas, { signal, onFailure }) {
     sizeObserver = new ResizeObserver(size);
     sizeObserver.observe(canvas);
     size();
-    return { move, pick, dispose };
+    return { move, pick, dispose,
+      orbit(dx, dy) {
+        if (selected || action || quiet) return;
+        orbit.drag(dx, dy);
+        orbiting = true;
+        frames.invalidate();
+      },
+      zoom(factor) {
+        if (selected || action) return;
+        orbit.zoom(factor);
+        orbiting = true;
+        frames.invalidate();
+      },
+    };
   } catch (error) {
     dispose();
     throw error;
