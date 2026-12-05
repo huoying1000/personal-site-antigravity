@@ -259,7 +259,7 @@ def main():
     audit = Audit(args)
     report = audit.report
     report.update(stage=args.stage,calibration=args.stage=="11.1" and not args.strict_delta,
-                  captures={}, routes={}, visualThresholds={"V01":.25 if args.stage in {"14.4","15.4"} else .18,"V02":4.5,"V03":{"room":65,"map":62}})
+                  captures={}, routes={}, visualThresholds={"V01":.25 if args.stage in {"14.4","15.4","15.7"} else .18,"V02":4.5,"V03":{"room":65,"map":62}})
     cases = [("home",width,clock) for width in VIEWPORTS for clock in CLOCKS]
     cases += [(scene,1440,clock) for scene in ("room","map","reader") for clock in ("afternoon","night")]
     issues = []

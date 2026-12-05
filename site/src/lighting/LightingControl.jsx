@@ -96,7 +96,7 @@ export function RoomHours() {
     }}>
     <button type="button" className="room-hours-trigger" ref={trigger} onClick={() => setOpen(!open)}
       aria-expanded={open} aria-controls={id}>
-      <span className="room-clock-icon" aria-hidden="true" />光照
+      <span className="room-clock-icon" aria-hidden="true" /><span className="room-clock-label">光照</span>
     </button>
     <div className="room-hours-panel" id={id}>
       <span className="room-hours-label" aria-hidden="true">光照</span>

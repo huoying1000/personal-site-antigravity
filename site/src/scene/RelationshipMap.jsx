@@ -53,11 +53,13 @@ function EventReader({ entry, event, records, onBack, onDirectory, ties, tie, he
   return (
     <article className="map-reader" aria-labelledby="map-reader-title" data-map-event={entry.event} data-linked-story={story?.id}>
       <header className="map-folder-tab">
-        <strong>{entry.alias}</strong><span>{ties ? `${ties.edges.length} 条纽带` : `${records.length} 条事件`}</span>
+        <span className="map-dossier-label" lang="en">DOSSIER</span><strong>{entry.alias}</strong>
+        <span>{ties ? `${ties.edges.length} 条纽带` : `${records.length} 条事件`}</span>
       </header>
       <div className="map-folder-paper">
+        <span className="map-paperclip" aria-hidden="true" />
         <div className="map-reader-head">
-          <time className="map-date-stamp" dateTime={event.date || undefined}>{event.date || '时间不明'}</time>
+          <time className="map-date-stamp" dateTime={event.date || undefined}>{event.date ? <><span lang="en">DATE</span> · {event.date}</> : '时间不明'}</time>
           <button type="button" data-map-close-reading onClick={onBack}>{entry.fromAsk ? '回到问路结果' : '回到时间线'}</button>
         </div>
         <h4 id="map-reader-title" ref={heading} tabIndex={-1} data-map-focus="event-heading">{event.title}</h4>

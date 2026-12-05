@@ -806,3 +806,33 @@
 @media (prefers-reduced-motion: reduce) {
   .spaces-shell:is([data-room-gallery],[data-map-gallery]) { transition: none; }
 }
+
+/* The map shares the room picker, including its compact keyboard popover. */
+.spaces-shell[data-map-gallery] .spaces-head {
+  align-items:center;
+}
+.spaces-shell[data-map-gallery] :is(.spaces-back,.spaces-search,.sound-trigger,.room-hours-trigger) {
+  backdrop-filter:blur(8px);
+}
+@media (min-width: 901px) {
+  .spaces-shell[data-map-gallery] .spaces-head { flex-wrap:nowrap; }
+  .spaces-shell[data-map-gallery] .spaces-heading { flex:1; }
+  .spaces-shell[data-map-gallery] .spaces-heading h2 { white-space:nowrap; }
+}
+@media (max-width: 600px) {
+  .spaces-shell[data-map-gallery] .room-hours-trigger {
+    box-sizing:border-box;
+    width:44px;
+    height:44px;
+    padding:0;
+    justify-content:center;
+  }
+  .spaces-shell[data-map-gallery] .room-clock-label {
+    position:absolute;
+    width:1px;
+    height:1px;
+    clip-path:inset(50%);
+    overflow:hidden;
+    white-space:nowrap;
+  }
+}
