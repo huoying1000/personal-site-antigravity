@@ -64,6 +64,12 @@ def collect(page, canvas):
 
 def clock(page, mode):
     page.locator('.spaces-overlay select[aria-label="场景光照"]').select_option(mode)
+    canvas=page.locator('.room-stage[data-status=ready] canvas')
+    if canvas.count() and canvas.get_attribute('data-beam') is not None:
+        page.wait_for_function("mode=>document.querySelector('.room-canvas')?.dataset.lightMode===mode",arg=mode)
+        # idle() alone can sample two quiet frames before the new clock's first paint.
+        # Wait out the specified 480 ms fade, then cross a full browser paint boundary.
+        page.evaluate("()=>new Promise(r=>setTimeout(()=>requestAnimationFrame(()=>requestAnimationFrame(r)),500))")
 
 
 def open_target(page, key):
@@ -123,7 +129,7 @@ def inspect_lights(audit, data, raw, width):
                 row["hover"][key] = {"liftMeters":lift,"beforeReleaseFrame":settled["frames"],"afterReleaseFrame":after["frames"]}
 
 
-def resource_cycles(audit):
+def resource_cycles(audit, exercise_day=False):
     samples = []
     with audit.page(init=CONTEXT_LOG) as page:
         c = enter(audit,page)
@@ -136,6 +142,12 @@ def resource_cycles(audit):
                 c = page.locator(".room-stage[data-status=ready] canvas")
                 c.wait_for()
                 page.wait_for_function("Number(document.querySelector('.room-canvas')?.dataset.roomFrames)>0")
+            if exercise_day:
+                # Allocate the daylight shaft and mote buffers on every visit,
+                # including visits which restored the preceding manual night setting.
+                clock(page,"day")
+                page.wait_for_function("document.querySelector('.room-canvas')?.dataset.dust==='24'")
+                idle(page,c)
             clock(page,"night")
             open_target(page, "make")
             assert page.url.endswith("#space=make")

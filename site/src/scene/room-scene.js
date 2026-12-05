@@ -6,6 +6,7 @@ import {
 import roomUrl from './assets/room-c2.glb?url';
 import { playCue } from '../audio/site-audio.js';
 import { createDemandFrames, sampleTransition } from './demand-frames.js';
+import { createRoomCyclorama, fitWindowSky } from './room-cyclorama.js';
 import { createRoomOrbit, craneEase, overview } from './room-camera.js';
 import { roomHotspots } from './room-hotspots.js';
 import { parseSceneModel } from './scene-model.js';
@@ -90,7 +91,9 @@ export async function mountRoomScene(canvas, { signal, onFailure }) {
   if (!context) throw new Error('webgl-unavailable');
   let renderer, model, sizeObserver, frames, action, parts, lightClock, deskLamp;
   let disposed = false;
-  let volume;
+  let volume, studio, skyCard;
+  const reducedMedia = matchMedia('(prefers-reduced-motion: reduce)');
+  const motionChange = () => frames?.invalidate();
   let hovered = null;
   let hoverTime = null;
   const hoverParts = new Map();
@@ -117,6 +120,7 @@ export async function mountRoomScene(canvas, { signal, onFailure }) {
   function dispose() {
     if (disposed) return;
     disposed = true;
+    reducedMedia.removeEventListener('change', motionChange);
     frames?.dispose();
     lightClock?.dispose();
     delete canvas.v13PaperOcclusion;
@@ -242,11 +246,14 @@ export async function mountRoomScene(canvas, { signal, onFailure }) {
     }
     hoverTime = hoverMoving ? time : null;
     const lightChanged = lightClock.apply();
+    const shaftDensity = studio.illuminate(lightingStore.getSnapshot().gallery, reducedMedia.matches || quiet, renderer.getPixelRatio(), time);
+    const drifting = studio.advance(time, lightChanged || !!pending || orbiting || hoverMoving);
     lightClock.focus(pose.framing);
     focusLight.position.set(pose.at[0] + .055, pose.at[1] + .19, pose.at[2] + .162);
     focusLight.intensity = .30 * pose.framing;
     if (lightChanged) {
-      const { minute } = lightingStore.getSnapshot();
+      const { minute, light } = lightingStore.getSnapshot();
+      if (skyCard) skyCard.emissiveIntensity = .04 + .30 * MathUtils.smoothstep(light.window.intensity, .26, 1.36);
       const narrow = document.documentElement.clientWidth <= 600;
       const blend = narrow ? MathUtils.smoothstep(minute, 750, 900) *
         (1 - MathUtils.smoothstep(minute, 960, 1080)) : 0;
@@ -265,6 +272,7 @@ export async function mountRoomScene(canvas, { signal, onFailure }) {
     lightClock.recordFrame();
     Object.assign(canvas.dataset, {
 
+      beam: String(shaftDensity), dust: String(shaftDensity > .001 ? 24 : 0),
       roomHover: hovered ?? '',
       roomLift: JSON.stringify(Object.fromEntries([...hoverParts].map(([id, part]) => [id, part.lift]))),
       roomFocus: pose.framing.toFixed(4), roomAmbient: sky.intensity.toFixed(5),
@@ -289,7 +297,7 @@ export async function mountRoomScene(canvas, { signal, onFailure }) {
       action = null;
       pending.onSettled();
     }
-    return !!action || orbiting || hoverMoving;
+    return !!action || orbiting || hoverMoving || drifting;
   }
 
   function move({ target, id, reduced, onSettled, cue }) {
@@ -412,10 +420,16 @@ export async function mountRoomScene(canvas, { signal, onFailure }) {
     model.traverse(node => {
       if (!node.isMesh) return;
       node.castShadow = node.name !== 'Shadow_Sweep' && node.material?.name !== 'Glazing';
+      if (node.name === 'Shadow_Sweep') node.visible = false;
+      if (/Sky beyond glass|Unbleached voile/.test(node.material?.name ?? '')) node.castShadow = false;
       node.receiveShadow = true;
       const mat = node.material;
       if (!mat || upgradedMats.has(mat)) return;
       upgradedMats.add(mat);
+      if (mat.name.startsWith('Sky beyond glass')) {
+        fitWindowSky(mat);
+        skyCard = mat;
+      }
       if (mat.name === '拉丝铜') {
         mat.metalness = 0.62;
         mat.roughness = 0.36;
@@ -482,6 +496,8 @@ export async function mountRoomScene(canvas, { signal, onFailure }) {
       hoverParts.set(id, { node, y: node.position.y, lift: 0, velocity: 0, materials: [...clones.values()] });
     }
     scene.add(model);
+    studio = createRoomCyclorama(scene);
+    reducedMedia.addEventListener('change', motionChange);
     volume = createLampVolume();
     scene.add(volume.mesh);
     const shade = [...upgradedMats].find(material => material.name === 'Flax linen');

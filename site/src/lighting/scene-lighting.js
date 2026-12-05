@@ -8,6 +8,12 @@ const roomProfile={
   source:[.504,.438,.088], target:[.383,.319,.143], gain:3.8, angle:.70,
   cool:[-.64,.50,.49], coolPower:.07, dark:'#313f50', day:'#cfc5b4',
 };
+// Atelier skylight, warm window and practical share the site's seven clock anchors.
+const roomGrades = {
+  predawn:[1.05,1,0], morning:[1.73,1.23,0], noon:[1.54,1.15,0],
+  afternoon:[1.62,1.32,0], dusk:[1.15,1.12,1], night:[1,1,0], late_night:[.86,1,0],
+};
+const roomWindow = new Vector3(-1.42,.83,-.24).normalize();
 const mapProfile={
   windowBias:[-1.04,1.40,.54], windowGain:.96, ambientGain:.88,
   source:[.67,.68,.41],target:[.085,.085,.016],gain:1.52,angle:.66,
@@ -129,6 +135,17 @@ export function connectSceneLighting({ kind, scene, sky, windowLight, canvas, in
         coldRim.color.set('#a8c6eb');
         coldRim.intensity += .19 * (1-night);
         lamp.color.lerp(tint.set('#ffae66'), night);
+        const {first,second,mix}=next.gallery;
+        const from=roomGrades[first],to=roomGrades[second];
+        const bounce=MathUtils.lerp(from[0],to[0],mix);
+        const warmSun=MathUtils.lerp(from[1],to[1],mix);
+        const sunset=MathUtils.lerp(from[2],to[2],mix);
+        sky.intensity*=bounce;
+        windowLight.intensity*=warmSun;
+        windowLight.position.normalize().lerp(roomWindow, .89*(1-night)).normalize().multiplyScalar(fixture.windowDistance);
+        windowLight.color.lerp(tint.set('#ffb875'),sunset);
+        // 3100 K sunset swatch; the practical reaches half the 21:30 reference power.
+        lamp.intensity+=sunset*(.42*.5-.18)*scale**lamp.decay*fixture.gain;
         roomAmbient = sky.intensity;
       }
     }

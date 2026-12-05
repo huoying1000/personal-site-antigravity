@@ -162,6 +162,12 @@
 :root:is([data-period=predawn],[data-period=dusk],[data-period=night],[data-period=late_night]) .room-portrait {
   background-image: url('/v17/room-night.webp');
 }
+@media (max-width: 600px) {
+  .room-portrait { background-image: url('/v17/room-day-small.webp'); }
+  :root:is([data-period=predawn],[data-period=dusk],[data-period=night],[data-period=late_night]) .room-portrait {
+    background-image: url('/v17/room-night-small.webp');
+  }
+}
 .room-window:has(.room-portrait) { min-height: clamp(245px, 79vw, 315px); }
 .room-message {
   align-self: end;

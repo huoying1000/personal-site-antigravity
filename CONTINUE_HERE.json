@@ -210,8 +210,8 @@
     "baseline": "回退预览/V16基线",
     "workOrderRef": "a495ce19817765f4cd24510f0a6509da902d2c94",
     "additionalCostCny": 0,
-    "stage": "14.5",
-    "status": "stage_verified",
+    "stage": "14.6",
+    "status": "awaiting_model_switch",
     "gateA2": {
       "sha": "40672bb45e618ed3e7a0a82f7c951e1ad6eb3fac",
       "authorDecision": "approved",
@@ -219,21 +219,21 @@
     },
     "actualModel": "gpt-6.2-astra",
     "actualEffort": "high",
-    "report": "交付/V17_视觉验收/GateC2/14.5.md",
-    "runtimeReport": "交付/V17_视觉验收/GateC2/14.5-lighting.json",
-    "routeReport": "交付/V17_视觉验收/GateC2/14.5-v17_audit_report.json",
-    "snapshot": "版本快照/V17_14.5_微缩版画工作室.zip",
+    "report": "交付/V17_视觉验收/GateC2/14.6.md",
+    "runtimeReport": "交付/V17_视觉验收/GateC2/14.6-lighting.json",
+    "routeReport": "交付/V17_视觉验收/GateC2/14.6-v17_audit_report.json",
+    "snapshot": "版本快照/V17_14.6_七时段摄影棚环幕.zip",
     "nextStageRange": [
-      "14.6"
+      "14.7"
     ],
-    "preview": "http://127.0.0.1:4345/#spaces",
+    "preview": "http://127.0.0.1:4346/#spaces",
     "unmeasured": [
       "移动真机、Safari、实机读屏",
       "驱动进程级显存字节",
       "14.7 及 Gate C-2 联合复审"
     ],
-    "stageBaseSha": "b7b6bbeca7ed4241b3e61581f7e2ade77a6c8ed2",
-    "candidateManifestSha256": "5981a6770abd52e1ee2cf3094d6ce8696809b3f4dddf9e42fbeae49d04d1259e",
+    "stageBaseSha": "424268f0fa92fee8dd6b5aca8615049a6fb040a5",
+    "candidateManifestSha256": "fdc71a2efb6584a3008cd6036ebe4ad4aba31e5b509702c9b02ccd9892c08e2d",
     "gateB2": {
       "sha": "2e11f9d4793a4d3b3601e5a2b7c2fb5c8ee5573a",
       "authorDecision": "approved",
@@ -246,8 +246,8 @@
       "nightContrast": 6.8125
     },
     "gateC2": {
-      "stage": "14.5",
-      "nextModel": "gpt-6.2-astra / high",
+      "stage": "14.6",
+      "nextModel": "gpt-6.2-sol / high",
       "authorDecision": "pending"
     }
   }
