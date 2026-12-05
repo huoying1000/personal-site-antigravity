@@ -262,3 +262,36 @@ dialog.ask-desk { background:var(--gallery-wood); border:1px solid var(--gallery
   color:var(--gallery-note);
   opacity:1;
 }
+
+@media (min-width: 761px) {
+  .fragments-footer .secondary-hours .room-hours-trigger {
+    display: inline-flex !important;
+  }
+
+  .fragments-footer .secondary-hours .room-hours-panel {
+    display: none;
+    position: absolute;
+    z-index: 9;
+    padding: 4px;
+    box-shadow: 0 9px 22px #21130e55;
+  }
+
+  .fragments-footer .room-hours[data-open=true] .room-hours-panel { display: block; }
+  .fragments-footer .room-hours-label { display: none; }
+  .fragments-footer .room-hours .gallery-hours-options {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(52px, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .workspace .fragments-footer {
+    flex-wrap: nowrap;
+    padding-block: 14px 20px;
+  }
+
+  .workspace .fragments-footer :is(.page-controls, .footer-links) {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+}

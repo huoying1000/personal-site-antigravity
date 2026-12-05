@@ -1,6 +1,6 @@
 {
   "task": "立体手记 · Google Antigravity 整站美术交接",
-  "phase": "V17 · Gate E 等待联合终审",
+  "phase": "V17 · Gate E-r1 等待最终拍板",
   "date": "2026-12-05",
   "additionalCostCny": 0,
   "deployed": false,
@@ -134,15 +134,15 @@
   },
   "candidate": {
     "name": "立体沉浸_V17",
-    "preview": "http://127.0.0.1:4388/",
-    "dist": "回退预览/17.3/final/dist",
+    "preview": "http://127.0.0.1:4390/",
+    "dist": "回退预览/17.3-r1/final/dist",
     "snapshot": "版本快照/立体沉浸_V17.zip",
-    "snapshotReceipt": "交付/V17_终审总检/17.3-snapshot.json",
-    "manifestSha256": "712b9baf8de61356c4944dd49aaacdbfbc75773bd47c1beaf414ac33b122a86d",
-    "snapshotSha256": "03204d3bfbf45cb12244124615825d803aca3104d261de69459b50bcff07836b"
+    "snapshotReceipt": "交付/V17_终审总检/17.3-r1-snapshot.json",
+    "manifestSha256": "771b72a42d23f258844229aae39c6469c047645091994d2e2cdeeb839d46e557",
+    "snapshotSha256": "ab528078fe0e01af131e08635d151fbffbe4d64dd48e2dd8c1546f15493edc4e"
   },
   "source": "site/",
-  "preview": "http://127.0.0.1:4388/",
+  "preview": "http://127.0.0.1:4390/",
   "author": {
     "wideLayout": null,
     "narrowLayout": null,
@@ -196,7 +196,7 @@
     "scope": "私有 Linux 工作区回环预览实测"
   },
   "pending": [
-    "停在 Gate E，等待作者与 Antigravity 联合终审。公网发布另候作者针对确切包散列授权。",
+    "Gate E-r1 等待作者最终拍板。公网发布须另行授权。",
     "iOS/macOS Safari 帧率与触摸惯性",
     "物理扬声器听感",
     "VoiceOver/NVDA 真实播报",
@@ -214,7 +214,7 @@
     "verificationReport": "交付/V17_终审总检/v17_final_compliance_audit.json",
     "summary": "交付/V17_GateE_立体沉浸终审与发布授权简报.md"
   },
-  "next": "停在 Gate E，等待作者与 Antigravity 联合终审。公网发布另候作者针对确切包散列授权。",
+  "next": "Gate E-r1 等待作者最终拍板。公网发布须另行授权。",
   "scope": "Windows 本机生产构建、回环预览和 codex/v17-immersion 工作分支",
   "v17": {
     "sourceSha": "ca7419cae72b75e431ecc228fd78f698eac82394",
@@ -222,21 +222,20 @@
     "baseline": "回退预览/V16基线",
     "workOrderRef": "8b2eddfef51e5584145ac7a5c3b0994323a08217",
     "additionalCostCny": 0,
-    "stage": "17.3",
-    "status": "awaiting_joint_gate_e_review",
+    "stage": "17.3-r1",
+    "status": "awaiting_final_gate_e_r1_decision",
     "gateA2": {
       "sha": "40672bb45e618ed3e7a0a82f7c951e1ad6eb3fac",
       "authorDecision": "approved",
       "snapshotSha256": "a21460d379b168988180c8bba302ad97183990ea903e946472d02e7f55e57610"
     },
-    "actualModel": "gpt-6.2-astra",
-    "actualEffort": "high",
+    "actualModel": "gpt-6.2-sol",
     "report": "交付/V17_GateE_立体沉浸终审与发布授权简报.md",
     "runtimeReport": "交付/V17_视觉验收/17_2_stress_fault_a11y_report.json",
-    "routeReport": "交付/V17_终审总检/17.3-routes.json",
+    "routeReport": "交付/V17_终审总检/17.3-r1-routes.json",
     "snapshot": "版本快照/立体沉浸_V17.zip",
     "nextStageRange": [],
-    "preview": "http://127.0.0.1:4388/",
+    "preview": "http://127.0.0.1:4390/",
     "unmeasured": [
       "iOS/macOS Safari 帧率与触摸惯性",
       "物理扬声器听感",
@@ -245,8 +244,8 @@
       "物理打印机输出",
       "驱动级显存字节"
     ],
-    "stageBaseSha": "af09e6d2a98927754e08cab01ff521b7c8b51298",
-    "candidateManifestSha256": "712b9baf8de61356c4944dd49aaacdbfbc75773bd47c1beaf414ac33b122a86d",
+    "stageBaseSha": "2f8234d1264b2bf85b606a0331fc988b35de206b",
+    "candidateManifestSha256": "771b72a42d23f258844229aae39c6469c047645091994d2e2cdeeb839d46e557",
     "gateB2": {
       "sha": "2e11f9d4793a4d3b3601e5a2b7c2fb5c8ee5573a",
       "authorDecision": "approved",
@@ -283,9 +282,9 @@
       "approvalSource": "作者在当前对话确认已联合审定通过",
       "approvedCandidate": "b95165a785ee2fdbe8ade997606bd600afa1791f"
     },
-    "previewDist": "回退预览/17.3/final/dist",
-    "candidateManifest": "交付/V17_视觉验收/17.2-members.json",
-    "snapshotReceipt": "交付/V17_终审总检/17.3-snapshot.json",
+    "previewDist": "回退预览/17.3-r1/final/dist",
+    "candidateManifest": "交付/V17_终审总检/17.3-r1-members.json",
+    "snapshotReceipt": "交付/V17_终审总检/17.3-r1-snapshot.json",
     "rollback": {
       "14.6": {
         "commit": "e8f9f1e8fce4f5677eb2fdab2c32deef6cb74aea",
@@ -392,6 +391,13 @@
         "preview": "http://127.0.0.1:4387/",
         "dist": "回退预览/17.2/final/gate",
         "snapshotSha256": "44893a82d97d261bdd27287e8a4b9509abee5ca91673d3b2a282f650ff6cba81"
+      },
+      "17.3": {
+        "commit": "2f8234d1264b2bf85b606a0331fc988b35de206b",
+        "preview": "http://127.0.0.1:4388/",
+        "dist": "回退预览/17.3/final/dist",
+        "snapshot": "版本快照/GateE-2f8234d/立体沉浸_V17.zip",
+        "snapshotSha256": "03204d3bfbf45cb12244124615825d803aca3104d261de69459b50bcff07836b"
       }
     },
     "nextModel": null,
@@ -414,8 +420,8 @@
       "protectedFilesByteIdentical": 160
     },
     "flightReport": "交付/V17_视觉验收/GateD2/15.7-flight.json",
-    "snapshotSha256": "03204d3bfbf45cb12244124615825d803aca3104d261de69459b50bcff07836b",
-    "snapshotVerifiedFiles": 2125,
+    "snapshotSha256": "ab528078fe0e01af131e08635d151fbffbe4d64dd48e2dd8c1546f15493edc4e",
+    "snapshotVerifiedFiles": 2129,
     "gateD2": {
       "stage": "15.7",
       "status": "approved",
@@ -442,8 +448,8 @@
       "approvalSource": "作者在当前对话确认已联合审定通过"
     },
     "gateE": {
-      "stage": "17.3",
-      "status": "awaiting_joint_gate_e_review",
+      "stage": "17.3-r1",
+      "status": "awaiting_final_gate_e_r1_decision",
       "nextStage": null,
       "nextModel": null,
       "siteRoutesPassed": 18,
@@ -461,13 +467,18 @@
       "minimumContrast": 5.858506436879617,
       "keyboardChecks": 8,
       "unlabeledButtons": 0,
-      "authorDecision": "pending",
+      "authorDecision": "pending_final_decision",
       "antigravityDecision": "pending",
       "publicationAuthorized": false,
       "protectedFiles": 160,
       "originalFrames": 27,
-      "comparisonGroups": 8
+      "comparisonGroups": 8,
+      "reviewedGroups": {
+        "01–06": "approved",
+        "07–08": "art approved, r1 layout pending final decision"
+      }
     },
-    "complianceAudit": "交付/V17_终审总检/v17_final_compliance_audit.json"
+    "complianceAudit": "交付/V17_终审总检/v17_final_compliance_audit.json",
+    "layoutReport": "交付/V17_终审总检/17.3-r1-layout.json"
   }
 }

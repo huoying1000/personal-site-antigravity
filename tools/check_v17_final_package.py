@@ -1,4 +1,5 @@
 """Verify the Gate E build, protected Git blobs, credits, and captured frames."""
+import argparse
 import hashlib
 from html.parser import HTMLParser
 import json
@@ -96,12 +97,19 @@ def licenses():
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--stage", default="17.3", choices=("17.3","17.3-r1"))
+    stage = parser.parse_args().stage
+    final = FINAL if stage == "17.3" else ROOT/"回退预览/17.3-r1/final"
     previous = read(EVIDENCE/"17.2-members.json")
-    candidate = members(FINAL/"dist")
-    assert candidate == members(ROOT/"site/dist") == previous["members"]
+    candidate = members(final/"dist")
+    assert candidate == members(ROOT/"site/dist")
     fingerprint = sha(json.dumps(candidate, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode())
-    assert fingerprint == previous["sha256"]
-    audit = read(FINAL/"audit/v17_audit_report.json")
+    identical = fingerprint == previous["sha256"]
+    if stage == "17.3":
+        assert identical
+    audit = read(final/"audit/v17_audit_report.json")
+    assert audit["stage"] == stage
     assert audit["verdict"] == "PASS" and audit["strictGateScenes"] == ["home","map","reader","room"]
     assert len(audit["routes"]) == 18 and all(r["status"] == "PASS" for r in audit["routes"].values())
     assert not any(audit[k] for k in ("errors", "warnings", "pageErrors", "externalRequestLog"))
@@ -127,19 +135,31 @@ def main():
         if receipt["version"].startswith("V17_"):
             snapshot_evidence.append({k:receipt[k] for k in ("version","sha256","fileCount")})
     write(DEST/"stage_snapshots.json",snapshot_evidence)
-    write(DEST/"17.3-routes.json",audit)
-    report = dict(stage="17.3", candidateManifestSha256=fingerprint, productionFiles=len(candidate),
-                  byteIdenticalToStage="17.2", protectedBase=BASE, protectedFileSha256=protected(),
+    write(DEST/(stage+"-routes.json"),audit)
+    if stage == "17.3-r1":
+        layout = read(DEST/"17.3-r1-layout.json")
+        assert layout["keyboard"] == "PASS" and .90 <= layout["diameterRatio"] <= .92
+        assert len(layout["clocks"]) == 8
+        write(DEST/"17.3-r1-members.json",dict(sha256=fingerprint,count=len(candidate),members=candidate))
+    report = dict(stage=stage, candidateManifestSha256=fingerprint, productionFiles=len(candidate),
+                  byteIdenticalToStage="17.2" if identical else None, protectedBase=BASE, protectedFileSha256=protected(),
                   peopleFiles=156, changedBytes=0, **licenses(), verdict="PASS", routes=18,
                   errors=0, warnings=0, externalRequests=0, buildWarnings=0,
                   maxJsBytes=audit["V07"]["maxJsBytes"], comparisonGroups=8, originalFrames=27,
                   v15Source="v15-baseline Git source rebuilt with Vite 8.3.5",
-                  v16Dist="回退预览/V16基线", v17Dist="回退预览/17.3/final/dist",
+                  v16Dist="回退预览/V16基线", v17Dist=(final/"dist").relative_to(ROOT).as_posix(),
                   readerNightExposure=dict(frame=proofs["04_reader_night"]["V17"]["file"],
                       paperBox=paper_box,woodBox=wood_box,paperP95=paper,woodP10=wood,ratio=paper/max(wood,8)),
                   stressEvidence="交付/V17_视觉验收/17_2_stress_fault_a11y_report.json",
                   unmeasured=["iOS/macOS Safari 帧率与触摸惯性","物理扬声器听感","VoiceOver/NVDA 真实播报",
                               "低端移动 GPU 热量与降频","物理打印机输出","驱动级显存字节"])
+    if stage == "17.3-r1":
+        report["previousStageStressEvidence"] = report.pop("stressEvidence")
+        report["layoutAudit"] = "17.3-r1-layout.json"
+        old = previous["members"]
+        changed = sorted(k for k in old.keys() | candidate.keys() if old.get(k) != candidate.get(k))
+        assert all(k == "index.html" or k.endswith((".css",".js")) for k in changed)
+        report["productionFilesChangedSince17.2"] = changed
     write(DEST/"v17_final_compliance_audit.json",report)
     print(report["verdict"],fingerprint,report["readerNightExposure"])
 

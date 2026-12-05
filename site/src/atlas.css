@@ -229,3 +229,11 @@
   .astrolabe .atlas-pulse { animation:none; }
   .astrolabe :is(.atlas-node,.astrolabe-medallion,g) { transition:none; }
 }
+
+@media (min-width: 1200px) {
+  .astrolabe-panel .signature { padding-block: 22px 12px; }
+  .astrolabe-panel .astrolabe-instrument { padding-block-start: 6px; }
+  .astrolabe-panel .astrolabe { width: min(77.35%, 400.4px); }
+  .astrolabe-panel .astrolabe-caption { min-height: 72px; margin-block-start: 8px; }
+  .astrolabe-panel .atlas-footer { padding-block: 12px 16px; }
+}

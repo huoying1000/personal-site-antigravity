@@ -1,8 +1,8 @@
 {
-  "stage": "17.3",
-  "candidateManifestSha256": "712b9baf8de61356c4944dd49aaacdbfbc75773bd47c1beaf414ac33b122a86d",
+  "stage": "17.3-r1",
+  "candidateManifestSha256": "771b72a42d23f258844229aae39c6469c047645091994d2e2cdeeb839d46e557",
   "productionFiles": 792,
-  "byteIdenticalToStage": "17.2",
+  "byteIdenticalToStage": null,
   "protectedBase": "432aeebc997ca79be9657d24426c98e9cf1fec5e",
   "protectedFileSha256": {
     "site/public/people/index.json": "be153048d73370ae4637518c01acda6c74aae571a0eb6eeb834c54edc802a71c",
@@ -207,7 +207,7 @@
   "originalFrames": 27,
   "v15Source": "v15-baseline Git source rebuilt with Vite 8.3.5",
   "v16Dist": "回退预览/V16基线",
-  "v17Dist": "回退预览/17.3/final/dist",
+  "v17Dist": "回退预览/17.3-r1/final/dist",
   "readerNightExposure": {
     "frame": "回退预览/17.3/final/raw/04_reader_night_V17.png",
     "paperBox": [
@@ -226,7 +226,6 @@
     "woodP10": 7,
     "ratio": 26.625
   },
-  "stressEvidence": "交付/V17_视觉验收/17_2_stress_fault_a11y_report.json",
   "unmeasured": [
     "iOS/macOS Safari 帧率与触摸惯性",
     "物理扬声器听感",
@@ -234,5 +233,30 @@
     "低端移动 GPU 热量与降频",
     "物理打印机输出",
     "驱动级显存字节"
+  ],
+  "previousStageStressEvidence": "交付/V17_视觉验收/17_2_stress_fault_a11y_report.json",
+  "layoutAudit": "17.3-r1-layout.json",
+  "productionFilesChangedSince17.2": [
+    "assets/ContentLayer-RA8ePZnm.js",
+    "assets/ContentLayer-hm8frwnk.js",
+    "assets/SpacesLayer-BPluTUWJ.js",
+    "assets/SpacesLayer-CNfmAg8-.js",
+    "assets/a34-lookup-DfGML4xB.js",
+    "assets/a34-lookup-DxdRkZ5s.js",
+    "assets/book-scene-BjPEQrb1.js",
+    "assets/book-scene-CM41Sbs7.js",
+    "assets/home-scene-BLqdTLjG.js",
+    "assets/home-scene-DvR_LeX3.js",
+    "assets/index-8peQH_vw.js",
+    "assets/index-BKqpLaKT.js",
+    "assets/index-C6aWusol.css",
+    "assets/index-CWbwVHD4.css",
+    "assets/map-scene-B5l_-Tmy.js",
+    "assets/map-scene-CL0YnZrL.js",
+    "assets/room-scene-C-_y-kLE.js",
+    "assets/room-scene-xKbZua7S.js",
+    "assets/scene-lighting-BXQ3Y47Q.js",
+    "assets/scene-lighting-g2oyZ2Mn.js",
+    "index.html"
   ]
 }
