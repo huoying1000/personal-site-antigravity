@@ -103,6 +103,7 @@ export default function DeskHome({onEntrance,onBrowse,onSearch,onAsk,askLabel,la
     let attached=false;
     const fail=()=>{
       if(signal.aborted)return;
+      document.documentElement.dataset.deskGraphics='unavailable';
       setState('fallback');
       control.abort();
       live.current=null;
@@ -137,6 +138,7 @@ export default function DeskHome({onEntrance,onBrowse,onSearch,onAsk,askLabel,la
         });
         if(signal.aborted) host.dispose();
         else{
+          document.documentElement.dataset.deskGraphics='ready';
           live.current=host;
           host.setLight(props.current.minute);
           host.setQuality(props.current.quality);

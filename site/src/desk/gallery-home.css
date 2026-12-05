@@ -230,5 +230,39 @@
   opacity: var(--desk-read-mix, 1);
 }
 .reader-overlay[data-desk-turn]:not([inert]) .reader-panel {
-  scale: calc(.985 + .015 * var(--desk-read-mix, 1));
+  scale: 1;
 }
+
+/* The physical leaf owns the handoff. Only the last 120ms settle the binding. */
+.reader-overlay[data-desk-turn]:not([data-desk-fade]):not([inert]) .reader-panel {
+  animation: reader-binding-settle 120ms 190ms cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes reader-binding-settle { from { scale:.992; } to { scale:1; } }
+/* The global reduction rule suppresses all CSS animations. This scoped exception
+   changes only opacity and keeps the requested accessible 180ms handoff. */
+.reader-overlay[data-desk-fade]:not([inert]) { animation: reader-simple-in 180ms ease-out both !important; }
+@keyframes reader-simple-in { from {opacity:0} to {opacity:1} }
+
+.reader-leaf-sweep {
+  pointer-events:none;
+  position:absolute;
+  z-index:3;
+  inset:0 0 0 38%;
+  transform-origin:left center;
+  backface-visibility:hidden;
+  filter:drop-shadow(-3px 2px 6px #38271a25);
+  background:linear-gradient(98deg,#76604b26 1%,#f8efdc52 4%,#fff9eb9c 8%,#eadbc05c 16%,#ceb99c4f 55%,#efe4cdab 84%,#6c57444a 99%);
+  animation:reader-adjacent-curl 420ms cubic-bezier(.22,.72,.36,1) both;
+}
+@keyframes reader-adjacent-curl {
+  0% { transform:perspective(850px) rotateY(0deg); clip-path:polygon(89% 0,100% 0,100% 100%,73% 100%); opacity:0; }
+  18% { opacity:.91; }
+  53% { transform:perspective(850px) rotateY(-35deg); clip-path:polygon(26% 0,84% 0,65% 100%,7% 100%); }
+  100% { transform:perspective(850px) rotateY(-86deg); clip-path:polygon(0 0,100% 0,100% 100%,0 100%); opacity:0; }
+}
+@media(max-width:760px){ .reader-leaf-sweep {inset:28% 0 0;} }
+@media(prefers-reduced-motion:reduce){
+  .reader-overlay[data-desk-turn] .reader-panel { animation:none!important; }
+  .reader-leaf-sweep { display:none; }
+}
+:root[data-motion=reduced] .reader-overlay[data-desk-turn] .reader-panel {animation:none;}

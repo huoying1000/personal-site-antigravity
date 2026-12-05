@@ -87,7 +87,7 @@ def interrupt(browser,url):
           new MutationObserver(()=>{
             const f=JSON.parse(c.dataset.foldFrame);
             const item={phase:f.phase,now:f.now,angle:f.angle,bowM:c.d2Inspect.info().turn.bowM};
-            if(nativeTrace.length<300) nativeTrace.push(item);
+            if(nativeTrace.length<300 || nativeTrace.at(-1)?.phase!==item.phase) nativeTrace.push(item);
           }).observe(c,{attributes:true,attributeFilter:['data-fold-frame']});
         }""")
         page.locator(ENTRY).click()

@@ -239,11 +239,21 @@ function Reader({ deskTurn = false, story, originId, originLayoutId, quiet, trai
   const copy = useRef(null);
   const closeButton = useRef(null);
   const readerHeading = useRef(null);
+  const present = useIsPresent();
+  const [sweep, setSweep] = useState(null);
+  const [deskFade] = useState(() => deskTurn &&
+    !document.documentElement.style.getPropertyValue('--desk-read-mix'));
+  const changeLeaf = id => {
+    if (!embedded && !quiet && document.documentElement.dataset.deskGraphics !== 'unavailable') setSweep(id);
+    onRelated(id);
+  };
+  useEffect(() => {
+    if (!present || quiet) setSweep(null);
+  }, [present, quiet]);
   const association = useRef(null);
   const dragY = useMotionValue(0);
   const progressFrame = useRef(0);
   const [progress, setProgress] = useState({ value: 0, visible: false });
-  const present = useIsPresent();
   useLayoutEffect(() => {
     if (!present) return;
     const restore = associationFocus && Number.isFinite(associationScroll);
@@ -286,19 +296,19 @@ function Reader({ deskTurn = false, story, originId, originLayoutId, quiet, trai
       <div className="reader-copy" ref={copy}>
         <div className="reader-top"><span className="story-state">{story.tags[0]}</span>{!embedded && <SoundControl />}<button ref={closeButton} onClick={onClose} className="close-reader" aria-label="收起故事，回到原处">收起 <span aria-hidden="true">×</span></button></div>
         <div className={`reader-progress${progress.visible ? '' : ' is-hidden'}`} role={progress.visible ? "progressbar" : undefined} aria-hidden={!progress.visible} aria-label="故事阅读进度" aria-valuenow={progress.visible ? Math.round(progress.value * 100) : undefined}><span style={{ width: `${progress.value * 100}%` }} /></div>
-        <AnimatePresence mode="wait" initial={false}><motion.div key={story.id} className="story-content" initial={deskTurn ? false : { opacity: 0, y: quiet ? 0 : 7 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: quiet ? 0 : 0.17 }}>
+        <motion.div key={story.id} className="story-content" initial={deskTurn ? false : { opacity: 0, y: quiet ? 0 : 7 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: quiet ? 0 : .18 }}>
           <p className="story-thread">{story.thread}</p><h2 id="reader-title" tabIndex={-1} ref={readerHeading}>{story.title}</h2>{story.id === firstStory.id && <p className="first-story-question">{storyOpening}</p>}<p id="reader-body" className="story-body">{story.body}</p>
           {content.contextMap[story.id] && <aside className="story-context" aria-label="这个片段的背景"><span>这个片段的背景</span>{content.contextMap[story.id].map(id => <p key={id}>{content.context[id].body}</p>)}</aside>}
           {storyLink(story.id) && <button ref={association} type="button" className="story-map-link" onClick={() => onAssociation(story.id, copy.current?.scrollTop)}>{story.id === firstStory.id ? <>看{firstEvent.alias}的时间线<span className="first-story-target">{firstEvent.title}</span></> : "对应的人物与事件"} <span aria-hidden="true">↗</span></button>}
-          <section className="related-stories" aria-label="相邻的片段"><h3>往旁边，再走一小步</h3>{story.related.map(id => <button key={id} onClick={() => onRelated(id)}><span>{BY_ID.get(id).label}</span><span aria-hidden="true">↗</span></button>)}</section>
-        </motion.div></AnimatePresence>
+          <section className="related-stories" aria-label="相邻的片段"><h3>往旁边，再走一小步</h3>{story.related.map(id => <button key={id} onClick={() => changeLeaf(id)}><span>{BY_ID.get(id).label}</span><span aria-hidden="true">↗</span></button>)}</section>
+        </motion.div>
         <div className="reader-bottom">{trail.length > 1 ? <button onClick={onPrevious}>回到上一片</button> : <span>这一页，可以慢慢看。</span>}<small>收起后回到原来的地方</small></div>
       </div>
   );
   if (embedded) {
     return <article className="book-story" aria-labelledby="reader-title" data-story-id={story.id}>{storyCopy}</article>;
   }
-  return <motion.div className="reader-overlay" data-desk-turn={deskTurn || undefined} inert={!present} layoutRoot initial={{ backgroundColor: 'rgba(36,41,35,0)' }} animate={{ backgroundColor: 'rgba(36,41,35,0.33)' }} exit={{ backgroundColor: 'rgba(36,41,35,0)' }}
+  return <motion.div className="reader-overlay" data-desk-turn={deskTurn || undefined} data-desk-fade={deskFade || undefined} inert={!present} layoutRoot initial={{ backgroundColor: 'rgba(36,41,35,0)' }} animate={{ backgroundColor: 'rgba(36,41,35,0.33)' }} exit={{ backgroundColor: 'rgba(36,41,35,0)' }}
     transition={{ duration: quiet ? 0 : 0.2 }} onPointerDown={event => { if (event.target === event.currentTarget) onClose(); }}>
     <motion.article ref={panel} className="reader-panel" role="dialog" aria-modal="true" aria-labelledby="reader-title" aria-describedby="reader-body"
       data-story-id={story.id} onKeyDown={handleKeys} layoutId={quiet ? undefined : originLayoutId}
@@ -314,6 +324,8 @@ function Reader({ deskTurn = false, story, originId, originLayoutId, quiet, trai
           onDrag={(_, info) => dragY.set(Math.max(0, info.offset.y) * 0.35)} onDragEnd={(_, info) => { if (info.offset.y > 115 || info.velocity.y > 900) onClose(); else animate(dragY, 0, SPRING); }}><span /></motion.div>
       </motion.div>
       {storyCopy}
+      {sweep === story.id && present && <span key={sweep} className="reader-leaf-sweep" aria-hidden="true"
+        onAnimationEnd={() => setSweep(null)} />}
     </motion.article>
   </motion.div>;
 }

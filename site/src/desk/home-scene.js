@@ -17,7 +17,7 @@ export async function mountHomeScene(canvas,{signal,fit,light,quality,onSelect,o
   });
   const {time,fps,poseSchedule}=host.setup;
   const isV17=version==='v17';
-  const openMs=isV17?560:time.readerEnter*1000/fps;
+  const openMs=isV17?680:time.readerEnter*1000/fps;
   const returnMs=isV17?440:(time.home-time.returnStart+1)*1000/fps;
   const pushLimit=new URLSearchParams(location.search).get('push')==='1'?(fit==='narrow'?.4:1):0;
   let phase='idle', sequence=0, angle=0, push=0, frame=0, count=0, move, cue, cuePlayed=false, foldHandedOff=false, startPoint;
@@ -119,7 +119,7 @@ export async function mountHomeScene(canvas,{signal,fit,light,quality,onSelect,o
     if(move){
       let t=Math.max(0,Math.min(1,(now-move.start)/move.duration));
       if(phase==='opening'){
-        if(!foldHandedOff && t >= (isV17 ? .70 : .72)){
+        if(!foldHandedOff && t >= .72){
           if(!isV17&&t>0.76){
             t=0.76;
             move.start=now-t*move.duration;
@@ -127,15 +127,15 @@ export async function mountHomeScene(canvas,{signal,fit,light,quality,onSelect,o
           foldHandedOff=true;
           commit=true;
         }
-        if(isV17 && t>=.70){
-          handoffStyle.setProperty('--desk-read-mix', String(ease(Math.min(1,(t-.70)/.30))));
+        if(isV17 && t>=.72){
+          handoffStyle.setProperty('--desk-read-mix', String(ease(Math.min(1,(t-.72)/.28))));
         }
         const i=t*time.readerEnter, index=Math.floor(i);
         const interpolation=i-index;
         const sample=poseSchedule[index]+(poseSchedule[Math.min(time.readerEnter,index+1)]-poseSchedule[index])*interpolation;
         const x=sample/24;
         if(isV17){
-          turn=move.turn+(1-move.turn)*ease(t);
+          turn=move.turn+(1-move.turn)*t;
           setPose(move.angle+(43-move.angle)*ease(t),0);
         }else setPose(move.angle+(43-move.angle)*angleAt(x)/43,move.push+(pushLimit-move.push)*ease(x));
         if(commit){

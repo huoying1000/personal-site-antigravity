@@ -383,7 +383,7 @@ export async function prepare(canvas, fit, signal, {version,minute,onFailure,onL
     if(typeof material.roughness==='number')material.roughness=Math.max(material.roughness,0.92);
     material.needsUpdate=true;
   }
-  const pageCenter = hinge.localToWorld(new T.Vector3(.03,0,-.046));
+  const pageCenter = nodes.get('Book_Pivot').localToWorld(new T.Vector3(.015,.03,0));
   const dive = pageDive(view,target,pageCenter,fov);
   if(isV17)pageCurl=bindPageCurl(nodes);
   const rays = meshOf(hinge);
@@ -628,9 +628,9 @@ export async function prepare(canvas, fit, signal, {version,minute,onFailure,onL
       view.position.x+=.014*nx;
       view.lookAt(sight.copy(target).add(shift));
       dive(turn);
-      const bow = turn<=0 || turn>=1 ? 0 : .018*Math.sin(Math.PI*turn);
-      if (pageCurl.amplitude.value!==bow) renderer.shadowMap.needsUpdate=true;
-      pageCurl.amplitude.value=bow;
+      const previousDegrees=pageCurl.state.degrees;
+      pageCurl.update(turn,rotation);
+      if(pageCurl.state.degrees!==previousDegrees) renderer.shadowMap.needsUpdate=true;
       const motion=Math.min(1,Math.hypot(nx,ny));
       overscan.value=1+.045*motion;
       fillerShift.value.set(nx*.014,ny*.010);
@@ -826,7 +826,7 @@ export async function prepare(canvas, fit, signal, {version,minute,onFailure,onL
     atmosphere:atmosphere?.info(),engine:'Three.js '+T.REVISION,context,
     gpu,
     fetchMs:fetched-start,parseMs:decoderFinished-fetched,draws,lastStats,
-    turn:{fov:view.fov,bowM:pageCurl?.amplitude.value||0,eye:view.position.toArray(),aim:pageCenter.toArray()},version,clock:appliedClock,viewMatrix:view.matrixWorld.elements.slice(),overscan:overscan.value,
+    turn:{fov:view.fov,...pageCurl?.state,eye:view.position.toArray(),aim:pageCenter.toArray()},version,clock:appliedClock,viewMatrix:view.matrixWorld.elements.slice(),overscan:overscan.value,
     paperMotion:isV17?{degrees:lastAngle,ribbon:displayedRibbon,lamp:tungstenState,layers:setup.popup.layers.map(({node})=>T.MathUtils.radToDeg(nodes.get(node).rotation.x))}:undefined,
     meshCounts:{book:bookMeshes.length,static:staticMeshes.length,merged:1},
     size, study:{variant,requested,textureMs:plateDecodeMs,plateSamples,mode:mediaMode(),
