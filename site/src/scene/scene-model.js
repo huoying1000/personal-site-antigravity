@@ -1,7 +1,8 @@
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 export function parseSceneModel(buffer) {
-  const loader = new GLTFLoader();
+  const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   loader.register(parser => ({
     name: 'V11_B1_pivot_description',
     beforeRoot() {

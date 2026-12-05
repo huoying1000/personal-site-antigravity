@@ -1,3 +1,4 @@
+import { RoomHours } from './lighting/LightingControl.jsx';
 import SoundControl from './audio/SoundControl.jsx';
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
@@ -16,7 +17,7 @@ const readMinutes = (p) => {
   return Math.max(1, Math.round(text.length / 380));
 };
 
-export default function ContentLayer({ onClose, pieceId, onOpenPiece, onIndex, fromDesk, returnToAsk }) {
+export default function ContentLayer({ onClose, pieceId, onOpenPiece, onIndex, fromDesk, returnToAsk, onOpenSearch }) {
   const [section, setSection] = useState(0);
   const [query, setQuery] = useState('');
   const [order, setOrder] = useState('theme');
@@ -128,7 +129,7 @@ export default function ContentLayer({ onClose, pieceId, onOpenPiece, onIndex, f
         <article className="content-reading">
           <div className="content-reading-top">
             <button className="content-back" onClick={returnToAsk || onIndex}>{returnToAsk ? "← 回到问路结果" : "← 返回内容索引"}</button>
-            <SoundControl />
+            <div className="secondary-hours"><RoomHours /></div><button className="content-global-search" type="button" onClick={onOpenSearch}>搜索</button><SoundControl />
             <button className="content-copy" onClick={copyLink}>{copied ? '链接已复制' : '复制链接'}</button>
           </div>
           <div className="content-detail-meta">
@@ -166,7 +167,7 @@ export default function ContentLayer({ onClose, pieceId, onOpenPiece, onIndex, f
     <div className="content-page">
       <main className="content-shell" inert={sheetOpen || undefined}>
         <header className="content-head">
-          <div className="content-head-actions"><button className="content-back" onClick={onClose}>{fromDesk ? '← 回书桌' : '← 回到散页'}</button><SoundControl /></div>
+          <div className="content-head-actions"><button className="content-back" onClick={onClose}>{fromDesk ? '← 回书桌' : '← 回到散页'}</button><div className="secondary-hours"><RoomHours /></div><button className="content-global-search" type="button" onClick={onOpenSearch}>搜索</button><SoundControl /></div>
           <div>
             {!fromDesk && <span className="content-kicker">内容档案</span>}
             <h1 tabIndex={-1} ref={indexTitle}>{fromDesk ? '近况与作品' : '内容试写'}</h1>

@@ -1,15 +1,47 @@
-.a32-tie-actions { padding: .65rem .75rem .55rem; border-bottom: 1px solid #d8cbb2; background: #f7f0df; }
+.a32-tie-actions {
+  padding:.65rem .75rem;
+  background:var(--archive-stock);
+  border-block:1px solid var(--archive-seam);
+}
 .a32-tie-keys { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.5rem; }
-.relationship-map .a32-tie-keys button { min-width:0; display:grid; align-content:center; gap:.24rem; padding:.42rem .62rem; min-height:54px; }
-.a32-tie-keys button[aria-current=true] { background:#e7eade; border-color:#64765f; }
-.a32-mark { display:block; font-size:.7rem; line-height:1.4; color:#4c594b; padding-inline-start:.5rem; border-inline-start:4px solid #687f87; }
-.a32-mark.person_event { border-inline-start:4px double #805f39; }
-.a32-mark.event_story { border-inline-start:4px solid #a08458; }
-.a32-tie-keys strong { font-size:.86rem; }
+.relationship-map .a32-tie-keys button {
+  min-width:44px;
+  display:grid;
+  align-content:center;
+  gap:.27rem;
+  padding:.45rem .62rem;
+  min-height:58px;
+}
+.relationship-map .a32-tie-keys button[aria-current=true] {
+  background:var(--archive-inset);
+  box-shadow:inset 0 0 0 1px var(--archive-focus);
+}
+.a32-mark {
+  --yarn:#9e3b33;
+  display:flex;
+  align-items:center;
+  gap:.37rem;
+  font-size:.73rem;
+  line-height:1.4;
+  white-space:nowrap;
+  color:var(--archive-note);
+}
+.a32-mark.person_event { --yarn:#c8b89d; }
+.a32-mark.event_story { --yarn:#3d6356; }
+.a32-mark::before {
+  content:"";
+  flex:0 1 1.45rem;
+  min-width:10px;
+  height:5px;
+  border-radius:4px;
+  background:repeating-linear-gradient(132deg,#ffebc341 0 1px,#120a092f 2px 3px,transparent 4px 5px),var(--yarn);
+  box-shadow:0 1px 1px #170c0880,inset 0 1px 0 #e8c6a27c;
+}
+.a32-tie-keys strong { font-size:.86rem; white-space:nowrap; }
 .a32-tie-basis { padding:.6rem .3rem .16rem; line-height:1.55; font-size:.88rem; }
-@media(max-width:480px){
-  .a32-tie-actions{padding-inline:.45rem}
-  .a32-tie-keys{gap:.3rem}
-  .relationship-map .a32-tie-keys button{padding-inline:.34rem}
-  .a32-tie-keys strong{font-size:.77rem}
+@media(max-width:480px) {
+  .a32-tie-actions { padding-inline:.45rem; }
+  .a32-tie-keys { gap:.3rem; }
+  .relationship-map .a32-tie-keys button { padding-inline:.34rem; }
+  .a32-tie-keys strong { font-size:.77rem; }
 }

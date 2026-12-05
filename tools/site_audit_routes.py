@@ -144,7 +144,7 @@ def rooms(audit, detail):
             page.wait_for_function("""label => document.querySelector('[data-room-reader]')?.textContent.includes(label)
                && document.querySelector('.room-stage').dataset.phase==='reading'""", arg=label)
             detail["opened"][target] = reader.inner_text()
-            page.locator(".room-caption button").click()
+            page.locator(".room-caption").get_by_role("button", name="← 回到全景", exact=True).click()
             shown(page, '.room-stage[data-phase="overview"]')
 
 
@@ -346,12 +346,16 @@ def atmosphere(audit, detail):
         settled_home(page)
         frame = page.locator(".desk-frame")
         detail["normalAtmosphere"] = frame.get_attribute("data-atmosphere")
-        fc1 = int(frame.get_attribute("data-frame-count") or "0")
+        animated = page.locator(".desk-canvas").evaluate("c => !!c.d2Inspect?.info().atmosphere")
+        def sample():
+            return frame.evaluate("e => [Number(e.dataset.frameCount), performance.now()]")
+        f0, t0 = sample()
         page.wait_for_timeout(1200)
-        fc2 = int(frame.get_attribute("data-frame-count") or "0")
-        detail["idleFrameCount"] = [fc1, fc2]
-        require(detail["normalAtmosphere"] == "on" and fc1 > 0 and fc1 == fc2,
-                f"Expected atmosphere=on with 0 idle WebGL redraws, got {detail}")
+        f1, t1 = sample()
+        cadence = (f1-f0)*1000/(t1-t0)
+        detail.update(idleFrameCount=[f0, f1], idleHz=cadence, gpuAtmosphere=animated)
+        require(detail["normalAtmosphere"] == "on" and f0 > 0 and
+                (0 < cadence <= 31 if animated else f0 == f1), f"Unexpected idle cadence: {detail}")
         # Reading overlay gate
         page.locator(entry("story")).click()
         shown(page, "#reader-body")
@@ -364,6 +368,17 @@ def atmosphere(audit, detail):
         page.locator('select[aria-label="场景画质"]').select_option("low")
         detail["lowQualityAtmosphere"] = frame.get_attribute("data-atmosphere")
         require(detail["lowQualityAtmosphere"] == "off", f"Atmosphere stayed on at low quality: {detail}")
+        page.wait_for_function("""() => {
+          const c=document.querySelector('.desk-canvas');
+          const pose=JSON.parse(c?.dataset.foldFrame || '{}');
+          return pose.phase==='idle' && pose.angle===0;
+        }""")
+        page.wait_for_timeout(150)
+        low_start, _ = sample()
+        page.wait_for_timeout(400)
+        low_end, _ = sample()
+        detail["lowIdleFrames"] = low_end-low_start
+        require(low_start == low_end, f"Low tier kept rendering: {detail}")
         page.locator('select[aria-label="场景画质"]').select_option("default")
         # Hidden tab gate
         detail["hiddenAtmosphere"] = page.evaluate("""() => {

@@ -1,9 +1,11 @@
+import { lowSceneQuality } from './scene-quality.js';
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
   AnimatePresence, LayoutGroup, MotionConfig, animate, motion,
   useIsPresent, useMotionTemplate, useMotionValue, useSpring,
 } from 'motion/react';
+import {deskV17Enabled} from './desk/v17-clock.mjs';
 import DeskHome from './desk/DeskHome.jsx';
 import { firstStory, firstEvent, storyOpening } from './first-visit.js';
 import { useSystemReducedMotion } from './desk/a23-intent.mjs';
@@ -11,12 +13,15 @@ import content from './content.json';
 import { readSpaceHash, spaceHash } from './space-routes.js';
 import './spaces.css';
 import './content.css';
+import './scatter.css';
+import Atlas from './Atlas.jsx';
 import GlobalSearch from './GlobalSearch.jsx';
 import BookScenePreview from './scene/BookScenePreview.jsx';
 import { BOOK_STORY_ID, useBookStory } from './scene/useBookStory.js';
 import { eventKey, hasMapParent, isAlias, leaveMapEntry, readMapEntry, storyLink, subscribeMap, writeMapEntry } from './scene/map-data.js';
-import LightingControl from './lighting/LightingControl.jsx';
+import { RoomHours } from './lighting/LightingControl.jsx';
 import SoundControl from './audio/SoundControl.jsx';
+import ReaderDesk, { ReaderHours, PrintInspect } from './reader/ReaderDesk.jsx';
 import useLastVisit from './useLastVisit.js';
 import { routeTransition } from './route-transition.js';
 
@@ -42,8 +47,8 @@ const contentPanel = deferredPanel(() => import('./ContentLayer.jsx'));
 
 if (typeof window !== 'undefined') {
   const warmPanels = () => {
-    if (document.hidden || navigator.connection?.saveData) return;
     const run = () => {
+      if (document.hidden || lowSceneQuality()) return;
       spacesPanel.load().catch(() => {});
       contentPanel.load().catch(() => {});
     };
@@ -101,12 +106,6 @@ const readRoute = () => {
   return BY_ID.has(id) ? id : null;
 };
 const SPRING = { type: 'spring', stiffness: 285, damping: 30, mass: 0.85 };
-const ATLAS_LABELS = ['两条路', '手边', '声音', '一起'];
-const POINTS = [
-  [53, 12], [79, 20], [90, 43], [83, 69], [66, 86], [43, 91],
-  [22, 80], [9, 59], [12, 34], [28, 16], [68, 47], [34, 57],
-];
-
 function Photo({ story, className = '', priority = false }) {
   const [failed, setFailed] = useState(false);
   const hasImage = !!(story.image || '');
@@ -137,15 +136,51 @@ function useTactile(quiet) {
   };
 }
 
+function usePaperTilt(quiet) {
+  const frame = useRef(0);
+  const stop = useCallback(node => {
+    cancelAnimationFrame(frame.current);
+    frame.current = 0;
+    if (node) delete node.dataset.paperLift;
+  }, []);
+  useEffect(() => () => stop(), [stop]);
+  return {
+    onPointerMove(event) {
+      if (quiet || event.pointerType !== 'mouse' || event.buttons ||
+          !matchMedia('(min-width: 761px) and (hover: hover) and (pointer: fine)').matches) return;
+      const node = event.currentTarget;
+      const { clientX, clientY } = event;
+      cancelAnimationFrame(frame.current);
+      frame.current = requestAnimationFrame(() => {
+        const rect = node.getBoundingClientRect();
+        const x = Math.max(-1, Math.min(1, (clientX - rect.left) / rect.width * 2 - 1));
+        const y = Math.max(-1, Math.min(1, (clientY - rect.top) / rect.height * 2 - 1));
+        node.style.setProperty('--tilt-x', `${-y * 6.5}deg`);
+        node.style.setProperty('--tilt-y', `${x * 6.5}deg`);
+        node.style.setProperty('--glare-x', `${50 + 38 * x}%`);
+        node.style.setProperty('--glare-y', `${50 + 38 * y}%`);
+        node.style.setProperty('--shadow-x', `${-8 * x}px`);
+        node.style.setProperty('--shadow-y', `${10 - 5 * y}px`);
+        node.dataset.paperLift = '';
+      });
+    },
+    stop,
+  };
+}
+
 function Fragment({ story, index, quiet, onOpen, onHover, hidden, pageMovesAsGroup }) {
   const tactile = useTactile(quiet);
   const rotation = [-7, 6, -3, 4][index];
+  const tilt = usePaperTilt(quiet);
   return <div className={`fragment-slot fragment-slot--${index}`}>
     <motion.button
-      className={`fragment fragment--${story.tone}`} data-story-id={story.id}
+      className={`fragment fragment--${story.tone}`} data-story-id={story.id} data-paper-still={quiet || undefined}
       aria-label={`${story.label} ${story.tags[0]} · 打开故事：${story.title}`} onClick={event => tactile.mayOpen() && onOpen(story.id, event.currentTarget)}
       onKeyDown={event => { if (!event.repeat && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); onOpen(story.id, event.currentTarget); } }}
-      onPointerEnter={() => onHover(story.id)} onPointerLeave={() => onHover(null)}
+      onPointerEnter={() => onHover(story.id)} onPointerMove={tilt.onPointerMove}
+      onPointerLeave={event => { tilt.stop(event.currentTarget); onHover(null); }}
+      onPointerCancel={event => tilt.stop(event.currentTarget)}
+      onPointerDown={event => tilt.stop(event.currentTarget)}
       onFocus={() => onHover(story.id)} onBlur={() => onHover(null)}
       style={{ x: tactile.x, y: tactile.y, visibility: hidden ? 'hidden' : 'visible', touchAction: 'pan-y' }}
       initial={pageMovesAsGroup ? false : { opacity: 0, y: quiet ? 0 : 16, rotate: quiet ? 0 : rotation - 3 }}
@@ -158,6 +193,7 @@ function Fragment({ story, index, quiet, onOpen, onHover, hidden, pageMovesAsGro
       transition={{ ...SPRING, opacity: { duration: quiet ? 0 : 0.22 } }}
       {...tactile.dragProps}
     >
+      <div className="fragment-lift">
       <motion.div className="fragment-frame" layoutId={quiet ? undefined : `frame-${story.id}`} transition={quiet ? { duration: 0 } : SPRING}>
         <motion.div className="fragment-photo" layoutId={quiet ? undefined : `photo-${story.id}`}>
           <Photo story={story} priority />
@@ -165,6 +201,7 @@ function Fragment({ story, index, quiet, onOpen, onHover, hidden, pageMovesAsGro
         </motion.div>
         <div className="fragment-caption"><span>{story.label}</span><small>{story.tags[0]}</small></div>
       </motion.div>
+      </div>
     </motion.button>
   </div>;
 }
@@ -194,55 +231,39 @@ function Sticker({ quiet, onOpen, onHover, hidden }) {
       <span className="sticker-small">还没想完</span><span className="sticker-question">有思路，<br />然后呢？</span><span className="sticker-hint">揭开看看</span>
     </motion.span>
     <motion.span className="sticker-curl" style={{ width: quiet ? 15 : peel, height: quiet ? 15 : peel }} aria-hidden="true" />
+    <span className="sticker-fold" aria-hidden="true" />
     <span id="sticker-help" className="sr-only">可轻拖贴纸，也可以直接点击或按回车打开故事。</span>
   </motion.button>;
 }
 
-function Atlas({ hovered, quiet, onOpen, onHover, onRandom, lastVisit, lastVisitTitle, onContinueLastVisit, onClearLastVisit }) {
-  const active = BY_ID.get(hovered);
-  return <aside className="atlas-panel panel" aria-label="探索线索">
-    <header className="signature"><span className="signature-dot" aria-hidden="true" /><h1>{content.name}</h1><span className="signature-note">一页未完的旁枝</span></header>
-    <div className={`atlas ${active ? 'atlas--active' : ''}`}>
-      <svg viewBox="0 0 400 400" className="atlas-lines" aria-hidden="true">
-        {STORIES.map((story, i) => {
-          const [x, y] = POINTS[i].map(n => n * 4);
-          const curve = `M 200 204 C ${90 + (i % 4) * 54} ${88 + (i % 3) * 82}, ${x * 0.75 + 50} ${y * 0.82 + 22}, ${x} ${y}`;
-          const lit = hovered === story.id || (active?.related.includes(story.id));
-          return <motion.path key={story.id} d={curve} fill="none" strokeWidth={lit ? 1.6 : 0.85}
-            animate={{ stroke: lit ? '#3a5742' : '#827664', opacity: lit ? 0.92 : active ? 0.24 : 0.44 }} transition={{ duration: quiet ? 0 : 0.22 }} />;
-        })}
-        <circle cx="200" cy="204" r="6.5" fill="#f7f3ea" stroke="#8b5a3c" strokeWidth="1" opacity="0.72" />
-        <circle cx="200" cy="204" r="3.4" fill="#8b5a3c" />
-      </svg>
-      {STORIES.map((story, i) => <button key={story.id} className={`atlas-node ${hovered === story.id ? 'is-active' : ''}`}
-        style={{ left: `${POINTS[i][0]}%`, top: `${POINTS[i][1]}%` }}
-        aria-label={`${ATLAS_LABELS[i] ? ATLAS_LABELS[i] + ' · ' : ''}沿线打开：${story.title}`} onClick={e => onOpen(story.id, e.currentTarget)}
-        onPointerEnter={() => onHover(story.id)} onPointerLeave={() => onHover(null)}
-        onFocus={() => onHover(story.id)} onBlur={() => onHover(null)}><span /><span className="atlas-node-label">{ATLAS_LABELS[i] || ''}</span></button>)}
-      <div className="atlas-center"><span>{active ? active.thread : '每一段，都可以走近一点'}</span></div>
-      <AnimatePresence mode="wait"><motion.div className="atlas-current" key={hovered || 'none'}
-        initial={{ opacity: 0, y: quiet ? 0 : 5 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: quiet ? 0 : 0.14 }}>
-        {active ? active.label : <span className="atlas-whisper">没有规定的起点。</span>}
-      </motion.div></AnimatePresence>
-    </div>
-    {lastVisit && lastVisitTitle && <div className="atlas-last-visit">
-      <button type="button" className="atlas-last-continue" onClick={onContinueLastVisit}>上次翻到《{lastVisitTitle}》 · 继续 <span aria-hidden="true">↗</span></button>
-      <button type="button" className="atlas-last-clear" onClick={onClearLastVisit} aria-label="清除上次阅读位置">清除</button>
-    </div>}
-    <footer className="atlas-footer"><p>有些在尝试，有些还只是一个念头。<br />都先放在这里。</p><button className="random-link" onClick={onRandom}>替我翻一页 <span aria-hidden="true">↗</span></button></footer>
-  </aside>;
-}
-
-function Reader({ story, originId, originLayoutId, quiet, trail, onPrevious, onRelated, onClose, onExit, onAssociation, associationFocus, associationScroll, embedded = false }) {
+function Reader({ deskTurn = false, story, originId, originLayoutId, quiet, trail, onPrevious, onRelated, onClose, onExit, onAssociation, associationFocus, associationScroll, embedded = false }) {
   const panel = useRef(null);
   const copy = useRef(null);
   const closeButton = useRef(null);
   const readerHeading = useRef(null);
+  const present = useIsPresent();
+  const [sweep, setSweep] = useState(null);
+  const [inspected, setInspected] = useState(null);
+  const [printReady, setPrintReady] = useState(null);
+  const printTrigger = useRef(null);
+  const printSource = useRef(null);
+  function putBackPrint() {
+    setInspected(null);
+    printTrigger.current?.focus({preventScroll:true});
+  }
+  const [deskFade] = useState(() => deskTurn &&
+    !document.documentElement.style.getPropertyValue('--desk-read-mix'));
+  const changeLeaf = id => {
+    if (!embedded && !quiet && document.documentElement.dataset.deskGraphics !== 'unavailable') setSweep(id);
+    onRelated(id);
+  };
+  useEffect(() => {
+    if (!present || quiet) setSweep(null);
+  }, [present, quiet]);
   const association = useRef(null);
   const dragY = useMotionValue(0);
   const progressFrame = useRef(0);
   const [progress, setProgress] = useState({ value: 0, visible: false });
-  const present = useIsPresent();
   useLayoutEffect(() => {
     if (!present) return;
     const restore = associationFocus && Number.isFinite(associationScroll);
@@ -276,7 +297,7 @@ function Reader({ story, originId, originLayoutId, quiet, trail, onPrevious, onR
   const handleKeys = event => {
     if (event.key === 'Escape') { event.preventDefault(); onClose(); return; }
     if (event.key !== 'Tab') return;
-    const focusable = [...panel.current.querySelectorAll('button,a[href],summary,[tabindex="0"]')].filter(e => !e.disabled && e.getClientRects().length);
+    const focusable = [...panel.current.querySelectorAll('button,a[href],summary,[tabindex="0"]')].filter(e => !e.disabled && e.tabIndex >= 0 && e.getClientRects().length);
     const first = focusable[0], last = focusable.at(-1);
     if (event.shiftKey && (document.activeElement === first || !panel.current.contains(document.activeElement))) { event.preventDefault(); last?.focus(); }
     else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
@@ -285,33 +306,56 @@ function Reader({ story, originId, originLayoutId, quiet, trail, onPrevious, onR
       <div className="reader-copy" ref={copy}>
         <div className="reader-top"><span className="story-state">{story.tags[0]}</span>{!embedded && <SoundControl />}<button ref={closeButton} onClick={onClose} className="close-reader" aria-label="收起故事，回到原处">收起 <span aria-hidden="true">×</span></button></div>
         <div className={`reader-progress${progress.visible ? '' : ' is-hidden'}`} role={progress.visible ? "progressbar" : undefined} aria-hidden={!progress.visible} aria-label="故事阅读进度" aria-valuenow={progress.visible ? Math.round(progress.value * 100) : undefined}><span style={{ width: `${progress.value * 100}%` }} /></div>
-        <AnimatePresence mode="wait" initial={false}><motion.div key={story.id} className="story-content" initial={{ opacity: 0, y: quiet ? 0 : 7 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: quiet ? 0 : 0.17 }}>
+        <motion.div key={story.id} className="story-content" initial={deskTurn ? false : { opacity: 0, y: quiet ? 0 : 7 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: quiet ? 0 : .18 }}>
           <p className="story-thread">{story.thread}</p><h2 id="reader-title" tabIndex={-1} ref={readerHeading}>{story.title}</h2>{story.id === firstStory.id && <p className="first-story-question">{storyOpening}</p>}<p id="reader-body" className="story-body">{story.body}</p>
           {content.contextMap[story.id] && <aside className="story-context" aria-label="这个片段的背景"><span>这个片段的背景</span>{content.contextMap[story.id].map(id => <p key={id}>{content.context[id].body}</p>)}</aside>}
           {storyLink(story.id) && <button ref={association} type="button" className="story-map-link" onClick={() => onAssociation(story.id, copy.current?.scrollTop)}>{story.id === firstStory.id ? <>看{firstEvent.alias}的时间线<span className="first-story-target">{firstEvent.title}</span></> : "对应的人物与事件"} <span aria-hidden="true">↗</span></button>}
-          <section className="related-stories" aria-label="相邻的片段"><h3>往旁边，再走一小步</h3>{story.related.map(id => <button key={id} onClick={() => onRelated(id)}><span>{BY_ID.get(id).label}</span><span aria-hidden="true">↗</span></button>)}</section>
-        </motion.div></AnimatePresence>
+          <section className="related-stories" aria-label="相邻的片段"><h3>往旁边，再走一小步</h3>{story.related.map(id => <button key={id} onClick={() => changeLeaf(id)}><span>{BY_ID.get(id).label}</span><span aria-hidden="true">↗</span></button>)}</section>
+        </motion.div>
         <div className="reader-bottom">{trail.length > 1 ? <button onClick={onPrevious}>回到上一片</button> : <span>这一页，可以慢慢看。</span>}<small>收起后回到原来的地方</small></div>
       </div>
   );
   if (embedded) {
     return <article className="book-story" aria-labelledby="reader-title" data-story-id={story.id}>{storyCopy}</article>;
   }
-  return <motion.div className="reader-overlay" inert={!present} layoutRoot initial={{ backgroundColor: 'rgba(36,41,35,0)' }} animate={{ backgroundColor: 'rgba(36,41,35,0.33)' }} exit={{ backgroundColor: 'rgba(36,41,35,0)' }}
+  return <motion.div className="reader-overlay" data-desk-turn={deskTurn || undefined} data-desk-fade={deskFade || undefined} inert={!present} layoutRoot initial={{ backgroundColor: 'rgba(36,41,35,0)' }} animate={{ backgroundColor: 'rgba(36,41,35,0.33)' }} exit={{ backgroundColor: 'rgba(36,41,35,0)' }}
     transition={{ duration: quiet ? 0 : 0.2 }} onPointerDown={event => { if (event.target === event.currentTarget) onClose(); }}>
+    <ReaderDesk quiet={quiet} present={present} />
     <motion.article ref={panel} className="reader-panel" role="dialog" aria-modal="true" aria-labelledby="reader-title" aria-describedby="reader-body"
       data-story-id={story.id} onKeyDown={handleKeys} layoutId={quiet ? undefined : originLayoutId}
-      initial={quiet || originLayoutId ? false : { opacity: 0, scale: 0.982 }}
+      initial={quiet || deskTurn || originLayoutId ? false : { opacity: 0, scale: .982 }}
       animate={{ opacity: 1, scale: 1 }}
       exit={quiet || originLayoutId ? undefined : { opacity: 0, scale: 0.986 }}
-      transition={quiet ? { duration: 0 } : originLayoutId ? SPRING : { duration: 0.18, ease: [0.22, 1, 0.36, 1] }} style={{ y: dragY }} onAnimationComplete={onExit}>
+      transition={quiet ? { duration: 0 } : originLayoutId ? SPRING : { duration: deskTurn ? .168 : .18, ease: [0.22, 1, 0.36, 1] }} style={{ y: dragY, '--reader-depth': progress.value }} onAnimationComplete={onExit}>
+      <ReaderHours />
+      {progress.visible && <span className="reader-ribbon" aria-hidden="true" />}
+      <span className="reader-paper-corner" aria-hidden="true" />
+      <span className="reader-paper-light" aria-hidden="true" />
       <motion.div className={`reader-photo reader-photo--${story.tone}`} layoutId={quiet || !originLayoutId || originLayoutId.startsWith('sticker-') ? undefined : `photo-${originId}`}>
-        <AnimatePresence initial={false} mode="sync"><motion.div className="reader-photo-layer" key={story.image} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: quiet ? 0 : 0.2 }}><Photo story={story} priority /></motion.div></AnimatePresence>
-        <span className="image-caption">意象配图 · 非本人经历照片</span>
+        <AnimatePresence initial={false} mode="sync">
+          <motion.div className="reader-photo-layer" key={story.id}
+            initial={deskTurn ? false : {opacity:0}} animate={{opacity:1}} exit={{opacity:0}}
+            transition={{duration:quiet ? 0 : .18}}>
+            <div className="reader-print-mount" onLoadCapture={() => setPrintReady(story.id)}>
+              <Photo story={story} priority />
+              {printReady === story.id && <button ref={printTrigger} className="reader-print-trigger"
+                type="button" aria-label="放大意象配图" onClick={event => {
+                  printSource.current = event.currentTarget.getBoundingClientRect();
+                  setInspected(story.id);
+                }} />}
+            </div>
+          </motion.div>
+        </AnimatePresence>
+        <div className="reader-plate-label"><span>PLATE · {story.id}</span>
+          <span>意象配图 · 非本人经历照片</span>
+        </div>
         <motion.div className="reader-drag-handle" aria-hidden="true" drag={quiet ? false : 'y'} dragConstraints={{ top: 0, bottom: 0 }} dragElastic={0.25}
           onDrag={(_, info) => dragY.set(Math.max(0, info.offset.y) * 0.35)} onDragEnd={(_, info) => { if (info.offset.y > 115 || info.velocity.y > 900) onClose(); else animate(dragY, 0, SPRING); }}><span /></motion.div>
       </motion.div>
       {storyCopy}
+      {present && inspected === story.id && <PrintInspect story={story} quiet={quiet} sourceBox={printSource.current} onClose={putBackPrint} />}
+      {sweep === story.id && present && <span key={sweep} className="reader-leaf-sweep" aria-hidden="true"
+        onAnimationEnd={() => setSweep(null)} />}
     </motion.article>
   </motion.div>;
 }
@@ -328,7 +372,8 @@ function readPeopleHash() {
   catch { return null; }
 }
 
-const isDeskHome = hash => !hash || hash === '#cover';
+const isAskLink = hash => hash.startsWith('#/?') && new URLSearchParams(hash.slice(3)).get('ask') === '1';
+const isDeskHome = hash => !hash || hash === '#cover' || isAskLink(hash);
 function readDeskOrigin() {
   const origin = history.state?.v12DeskOrigin;
   return origin?.desk === true && typeof origin.hash === 'string' && isDeskHome(origin.hash) && Number.isFinite(origin.scroll) ? origin : null;
@@ -363,7 +408,7 @@ export default function App() {
   const [originLayoutId, setOriginLayoutId] = useState(() => readDeskOrigin() ? undefined : `frame-${readRoute()}`);
   const [trail, setTrail] = useState(() => readRoute() ? [readRoute()] : []);
   const [reading, setReading] = useState(() => !!readRoute());
-  const [spaceRoute, setSpaceRoute] = useState(() => readSpaceHash() || (readPeopleHash() ? { kind: 'space', id: 'together' } : null));
+  const [spaceRoute, setSpaceRoute] = useState(() => readSpaceHash() || ((readPeopleHash() || readMapEntry()) ? { kind: 'space', id: 'together' } : null));
   const [initialPerson, setInitialPerson] = useState(() => readPeopleHash());
   const [mapEntry, setMapEntry] = useState(readMapEntry);
   const lastMap = useRef(mapEntry);
@@ -376,7 +421,7 @@ export default function App() {
   const [AskPanel, setAskPanel] = useState(null);
   const [askLabel, setAskLabel] = useState('问路');
   const askLaunch = useRef(null);
-  const askEnabled = new URLSearchParams(location.search).get('ask') === '1';
+  const askEnabled = new URLSearchParams(location.search).get('ask') === '1' || isAskLink(location.hash);
   const askControl = () => document.querySelector('[data-ask-launch]');
   const openAsk = event => {
     const trigger = event.currentTarget;
@@ -415,7 +460,7 @@ export default function App() {
   useEffect(() => {
     if (!searchOpen) return;
     const onEscape = (event) => {
-      if (event.key !== 'Escape') return;
+      if (event.key !== 'Escape' || event.target?.closest?.('.search-panel .room-hours[data-open=true]')) return;
       event.preventDefault();
       event.stopImmediatePropagation();
       closeSearch();
@@ -472,7 +517,7 @@ export default function App() {
       mapReturning.current = false;
       setMapEntry(next);
       const person = readPeopleHash();
-      setSpaceRoute(readSpaceHash() || (person ? { kind: 'space', id: 'together' } : null));
+      setSpaceRoute(readSpaceHash() || ((person || next) ? { kind: 'space', id: 'together' } : null));
       setInitialPerson(person);
       const p = readContentHash();
       setContentRoute(p !== null);
@@ -889,7 +934,7 @@ export default function App() {
           lastVisit={lastVisit} lastVisitTitle={lastVisitTitle} onContinueLastVisit={continueLastVisit}
           onEntrance={openDeskEntry} onBrowse={hideCover} onSearch={openSearch} onAsk={askEnabled ? openAsk : undefined} askLabel={askLabel} />
       </div> : <div className={`workspace ${reading ? 'workspace--reading' : ''}`} ref={workspace} inert={blocked} style={contentRoute ? { display: 'none' } : undefined}>
-        <Atlas hovered={hovered} quiet={lessMotion} onOpen={openStory} onHover={setHovered} onRandom={randomStory} lastVisit={lastVisit} lastVisitTitle={lastVisitTitle} onContinueLastVisit={continueLastVisit} onClearLastVisit={clearLastVisit} />
+        <Atlas name={content.name} stories={STORIES} hovered={hovered} quiet={lessMotion} onOpen={openStory} onHover={setHovered} onRandom={randomStory} lastVisit={lastVisit} lastVisitTitle={lastVisitTitle} onContinueLastVisit={continueLastVisit} onClearLastVisit={clearLastVisit} />
         {lastVisit && lastVisitTitle && <div className="atlas-last-visit atlas-last-visit--mobile">
           <button type="button" className="atlas-last-continue" onClick={continueLastVisit}>上次翻到《{lastVisitTitle}》 · 继续 <span aria-hidden="true">↗</span></button>
           <button type="button" className="atlas-last-clear" onClick={clearLastVisit} aria-label="清除上次阅读位置">清除</button>
@@ -914,12 +959,11 @@ export default function App() {
             </motion.div>
             <p className="stage-aside" aria-hidden="true">随手翻翻。<br />碰到哪一页，就从哪一页开始。</p>
           </div> : <motion.div key="index" className="story-index" aria-label="全部十二个片段" initial={{ opacity: 0, y: lessMotion ? 0 : 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: lessMotion ? 0 : 0.24 }}>{STORIES.map((story, i) => <button key={story.id} data-story-id={story.id} onClick={e => openStory(story.id, e.currentTarget)} onPointerEnter={() => setHovered(story.id)} onPointerLeave={() => setHovered(null)} onFocus={() => setHovered(story.id)} onBlur={() => setHovered(null)}><span className="index-position">{String(i + 1).padStart(2, '0')}</span><span>{story.label}</span><small>{story.tags[0]}</small><span aria-hidden="true">↗</span></button>)}</motion.div>}
-          <footer className="fragments-footer"><div className="page-controls">{mode === 'scattered' ? <><button onClick={() => turnPage(page - 1)} aria-label="上一组故事"><span aria-hidden="true">←</span></button><span>{String(page + 1).padStart(2, '0')} <span className="page-total">/ 03</span></span><button onClick={() => turnPage(page + 1)} aria-label="下一组故事"><span aria-hidden="true">→</span></button></> : <span className="index-count">12 个片段</span>}</div><div className="footer-links"><button className="mode-toggle" onClick={() => setMode(mode === 'scattered' ? 'index' : 'scattered')}>{mode === 'scattered' ? '目录' : '散页'}</button><button aria-pressed={lessMotion} onClick={() => setQuiet(q => !q)}>{lessMotion ? '已经静下来了' : '静一点'}</button><a href="./stories.html">文字版</a><LightingControl /><SoundControl /></div></footer>
+          <footer className="fragments-footer"><div className="page-controls">{mode === 'scattered' ? <><button onClick={() => turnPage(page - 1)} aria-label="上一组故事"><span aria-hidden="true">←</span></button><span>{String(page + 1).padStart(2, '0')} <span className="page-total">/ 03</span></span><button onClick={() => turnPage(page + 1)} aria-label="下一组故事"><span aria-hidden="true">→</span></button></> : <span className="index-count">12 个片段</span>}</div><div className="footer-links"><button className="mode-toggle" onClick={() => setMode(mode === 'scattered' ? 'index' : 'scattered')}>{mode === 'scattered' ? '目录' : '散页'}</button><button aria-pressed={lessMotion} onClick={() => setQuiet(q => !q)}>{lessMotion ? '已经静下来了' : '静一点'}</button><a href="./stories.html">文字版</a><div className="secondary-hours"><RoomHours /></div><SoundControl /></div></footer>
         </main>
       </div>)}
       {spaceRoute && <RoutePanel panel={spacesPanel} label="六空间" onClose={mapEntry ? backMap : closeSpaces}>{SpacesLayer => <SpacesLayer route={spaceRoute} fromDesk={cover} initialPerson={initialPerson} onOpenContent={openContent} onOpenSearch={openSearch} onNavigate={openSpaces} onClose={closeSpaces}
         mapEntry={mapEntry} onMap={navigateMap} onMapBack={backMap} onDesk={mapEntry?.desk ? backToDesk : undefined} quiet={lessMotion} />}</RoutePanel>}
-      {contentRoute && <button type="button" className="global-search-fab" onClick={(event) => openSearch(event)} aria-label="搜索">搜索</button>}
       {AskPanel && ask && <AskPanel visible={askVisible} onDismiss={closeAsk}
         onSearch={() => { closeAsk(false); openSearch({ currentTarget: askControl() }); }}
         onDirectory={() => { closeAsk(false); hideCover(); setMode('index'); }}
@@ -930,7 +974,7 @@ export default function App() {
           else writeMapEntry({ kind: 'person', alias: item.id, fromAsk: true });
         }} />}
       <GlobalSearch open={searchOpen} onClose={closeSearch} onOpenContent={openContent} onOpenPerson={openPerson} onOpenSpace={openSpaces} />
-      {contentRoute && <RoutePanel panel={contentPanel} label="内容试写" onClose={closeContent}>{ContentLayer => <ContentLayer onClose={closeContent} fromDesk={cover} returnToAsk={ask?.contentId === contentPiece ? closeContent : undefined} pieceId={contentPiece} onOpenPiece={openContent} onIndex={() => { const depth = history.state?.contentIndexDepth; if (depth > 0) history.go(-depth); else { history.replaceState({ content: true }, '', '#/content'); setContentPiece(null); } }} />}</RoutePanel>}
+      {contentRoute && <RoutePanel panel={contentPanel} label="内容试写" onClose={closeContent}>{ContentLayer => <ContentLayer onOpenSearch={openSearch} onClose={closeContent} fromDesk={cover} returnToAsk={ask?.contentId === contentPiece ? closeContent : undefined} pieceId={contentPiece} onOpenPiece={openContent} onIndex={() => { const depth = history.state?.contentIndexDepth; if (depth > 0) history.go(-depth); else { history.replaceState({ content: true }, '', '#/content'); setContentPiece(null); } }} />}</RoutePanel>}
       {bookState && !reading && !spaceRoute && !contentRoute && !searchOpen && (
         <BookScenePreview state={bookState} onOpen={sound => book.read(undefined, sound)} onSettle={book.settle} onShowText={book.showText}
           onBack={book.back} onRestore={restoreBookOrigin} reducedMotion={lessMotion}>
@@ -940,7 +984,7 @@ export default function App() {
             onPrevious={() => book.changeTrail(bookState.trail.slice(0, -1))} />}
         </BookScenePreview>
       )}
-      {createPortal(<AnimatePresence onExitComplete={finishClose}>{selected && !mapEntry && <Reader key="reader" story={selected} originId={originId} originLayoutId={originLayoutId} quiet={lessMotion || associationFocus} trail={trail} onPrevious={previous} onRelated={related} onClose={close}
+      {createPortal(<AnimatePresence onExitComplete={finishClose}>{selected && !mapEntry && <Reader key="reader" deskTurn={origin.current.desk && selected.id === BOOK_STORY_ID && deskV17Enabled()} story={selected} originId={originId} originLayoutId={originLayoutId} quiet={lessMotion || associationFocus} trail={trail} onPrevious={previous} onRelated={related} onClose={close}
         onAssociation={openAssociation} associationFocus={associationFocus} associationScroll={history.state?.v12ReaderScroll} />}</AnimatePresence>, document.body)}
     </LayoutGroup>
   </MotionConfig>;

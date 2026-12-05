@@ -112,3 +112,27 @@
     margin-inline-start: 0;
   }
 }
+
+.first-visit-card {
+  border: 1px solid #c8ad83;
+  border-radius: 5px 7px 8px 5px;
+  isolation: isolate;
+  padding: .9rem 1.25rem 1.12rem;
+  background:
+    linear-gradient(151deg, transparent 21%, #b98e5833 21.25%, #fff5d6a1 21.8%, transparent 22.4%) 0 0 / 44% 100% no-repeat,
+    linear-gradient(207deg, transparent 26%, #a47b4b3d 26.3%, #fff4d6b4 27%, transparent 27.6%) 100% 0 / 50% 100% no-repeat,
+    radial-gradient(ellipse at 25% 5%, #fff4d7, #ebd8b5);
+  box-shadow: 0 1px #ffefd3 inset, 0 2px #d3bb92, 0 3px #eedab9, 0 5px #cbb28a, 0 9px 17px #4b301d36;
+}
+.first-visit-card .letter-seal {
+  flex: 0 0 38px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 45% 49% 50% 42% / 49% 42% 55% 42%;
+  border: 1px solid #813528;
+  color: #fff0d4;
+  text-shadow: 0 1px 1px #522015;
+  background: radial-gradient(circle at 40% 30%, #b34e35, #8a2e20 58%, #67271e);
+  box-shadow: inset 0 0 0 4px #8c302d, inset 0 0 0 5px #b5644d, 1px 3px 5px #6835247a;
+}

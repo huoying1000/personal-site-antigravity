@@ -1,0 +1,550 @@
+{
+  "boxes": {
+    "backPlaster": [
+      0.714,
+      0.271,
+      0.721,
+      0.278
+    ],
+    "lowerWalnut": [
+      0.49,
+      0.871,
+      0.513,
+      0.882
+    ],
+    "studioEdge": [
+      0.07,
+      0.39,
+      0.12,
+      0.5
+    ]
+  },
+  "samples": {
+    "C-1440-day": {
+      "dimensions": [
+        2728,
+        1262
+      ],
+      "eye": "1.1300,1.0650,1.7400",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "medianRGB": {
+        "backPlaster": [
+          152,
+          139,
+          122
+        ],
+        "lowerWalnut": [
+          99,
+          64,
+          43
+        ],
+        "studioEdge": [
+          121,
+          110,
+          96
+        ]
+      }
+    },
+    "C-1440-night": {
+      "dimensions": [
+        2728,
+        1262
+      ],
+      "eye": "1.1300,1.0650,1.7400",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "medianRGB": {
+        "backPlaster": [
+          50,
+          48,
+          48
+        ],
+        "lowerWalnut": [
+          13,
+          4,
+          3
+        ],
+        "studioEdge": [
+          17,
+          16,
+          15
+        ]
+      }
+    },
+    "C-1440-late_night": {
+      "dimensions": [
+        2728,
+        1262
+      ],
+      "eye": "1.1300,1.0650,1.7400",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "medianRGB": {
+        "backPlaster": [
+          53,
+          52,
+          51
+        ],
+        "lowerWalnut": [
+          15,
+          6,
+          3
+        ],
+        "studioEdge": [
+          19,
+          19,
+          19
+        ]
+      }
+    },
+    "C-390-day": {
+      "dimensions": [
+        1074,
+        927
+      ],
+      "eye": "1.1300,1.0650,1.7400",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    "C-390-night": {
+      "dimensions": [
+        1074,
+        927
+      ],
+      "eye": "1.1300,1.0650,1.7400",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    "C-390-late_night": {
+      "dimensions": [
+        1074,
+        927
+      ],
+      "eye": "1.1300,1.0650,1.7400",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    "C2-1440-predawn": {
+      "dimensions": [
+        2728,
+        1262
+      ],
+      "eye": "1.1300,1.0650,1.7400",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "edgeObserved": [
+        21,
+        27,
+        36
+      ],
+      "edgeTarget": [
+        21,
+        27,
+        36
+      ],
+      "normalizedXY": [
+        0.02,
+        0.15
+      ],
+      "medianRGB": {
+        "backPlaster": [
+          89,
+          92,
+          96
+        ],
+        "lowerWalnut": [
+          43,
+          24,
+          17
+        ],
+        "studioEdge": [
+          21,
+          27,
+          36
+        ]
+      }
+    },
+    "C2-1440-morning": {
+      "dimensions": [
+        2728,
+        1262
+      ],
+      "eye": "1.1300,1.0650,1.7400",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "edgeObserved": [
+        207,
+        213,
+        217
+      ],
+      "edgeTarget": [
+        207,
+        213,
+        217
+      ],
+      "normalizedXY": [
+        0.02,
+        0.15
+      ],
+      "medianRGB": {
+        "backPlaster": [
+          143,
+          140,
+          137
+        ],
+        "lowerWalnut": [
+          92,
+          59,
+          43
+        ],
+        "studioEdge": [
+          207,
+          213,
+          217
+        ]
+      }
+    },
+    "C2-1440-noon": {
+      "dimensions": [
+        2728,
+        1262
+      ],
+      "eye": "1.1300,1.0650,1.7400",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "edgeObserved": [
+        213,
+        206,
+        193
+      ],
+      "edgeTarget": [
+        213,
+        206,
+        193
+      ],
+      "normalizedXY": [
+        0.02,
+        0.15
+      ],
+      "medianRGB": {
+        "backPlaster": [
+          164,
+          159,
+          152
+        ],
+        "lowerWalnut": [
+          114,
+          77,
+          56
+        ],
+        "studioEdge": [
+          213,
+          206,
+          193
+        ]
+      }
+    },
+    "C2-1440-day": {
+      "dimensions": [
+        2728,
+        1262
+      ],
+      "eye": "1.1300,1.0650,1.7400",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "edgeObserved": [
+        207,
+        196,
+        179
+      ],
+      "edgeTarget": [
+        207,
+        196,
+        179
+      ],
+      "normalizedXY": [
+        0.02,
+        0.15
+      ],
+      "medianRGB": {
+        "backPlaster": [
+          165,
+          157,
+          147
+        ],
+        "lowerWalnut": [
+          115,
+          75,
+          52
+        ],
+        "studioEdge": [
+          207,
+          196,
+          179
+        ]
+      }
+    },
+    "C2-1440-dusk": {
+      "dimensions": [
+        2728,
+        1262
+      ],
+      "eye": "1.1300,1.0650,1.7400",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "edgeObserved": [
+        29,
+        20,
+        16
+      ],
+      "edgeTarget": [
+        29,
+        20,
+        16
+      ],
+      "normalizedXY": [
+        0.02,
+        0.15
+      ],
+      "medianRGB": {
+        "backPlaster": [
+          94,
+          84,
+          83
+        ],
+        "lowerWalnut": [
+          48,
+          21,
+          11
+        ],
+        "studioEdge": [
+          30,
+          20,
+          16
+        ]
+      }
+    },
+    "C2-1440-night": {
+      "dimensions": [
+        2728,
+        1262
+      ],
+      "eye": "1.1300,1.0650,1.7400",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "edgeObserved": [
+        13,
+        9,
+        7
+      ],
+      "edgeTarget": [
+        13,
+        9,
+        7
+      ],
+      "normalizedXY": [
+        0.02,
+        0.15
+      ],
+      "medianRGB": {
+        "backPlaster": [
+          46,
+          48,
+          54
+        ],
+        "lowerWalnut": [
+          13,
+          4,
+          3
+        ],
+        "studioEdge": [
+          13,
+          9,
+          7
+        ]
+      }
+    },
+    "C2-1440-late_night": {
+      "dimensions": [
+        2728,
+        1262
+      ],
+      "eye": "1.1300,1.0650,1.7400",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "edgeObserved": [
+        9,
+        7,
+        6
+      ],
+      "edgeTarget": [
+        9,
+        7,
+        6
+      ],
+      "normalizedXY": [
+        0.02,
+        0.15
+      ],
+      "medianRGB": {
+        "backPlaster": [
+          44,
+          48,
+          54
+        ],
+        "lowerWalnut": [
+          12,
+          4,
+          3
+        ],
+        "studioEdge": [
+          9,
+          7,
+          6
+        ]
+      }
+    },
+    "C2-390-predawn": {
+      "dimensions": [
+        1074,
+        927
+      ],
+      "eye": "1.1300,1.0650,1.7400",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "edgeObserved": [
+        21,
+        27,
+        36
+      ],
+      "edgeTarget": [
+        21,
+        27,
+        36
+      ],
+      "normalizedXY": [
+        0.02,
+        0.15
+      ]
+    },
+    "C2-390-morning": {
+      "dimensions": [
+        1074,
+        927
+      ],
+      "eye": "1.1300,1.0650,1.7400",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "edgeObserved": [
+        207,
+        213,
+        217
+      ],
+      "edgeTarget": [
+        207,
+        213,
+        217
+      ],
+      "normalizedXY": [
+        0.02,
+        0.15
+      ]
+    },
+    "C2-390-noon": {
+      "dimensions": [
+        1074,
+        927
+      ],
+      "eye": "1.1300,1.0650,1.7400",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "edgeObserved": [
+        213,
+        206,
+        193
+      ],
+      "edgeTarget": [
+        213,
+        206,
+        193
+      ],
+      "normalizedXY": [
+        0.02,
+        0.15
+      ]
+    },
+    "C2-390-day": {
+      "dimensions": [
+        1074,
+        927
+      ],
+      "eye": "1.1300,1.0650,1.7400",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "edgeObserved": [
+        207,
+        196,
+        179
+      ],
+      "edgeTarget": [
+        207,
+        196,
+        179
+      ],
+      "normalizedXY": [
+        0.02,
+        0.15
+      ]
+    },
+    "C2-390-dusk": {
+      "dimensions": [
+        1074,
+        927
+      ],
+      "eye": "1.1300,1.0650,1.7400",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "edgeObserved": [
+        29,
+        20,
+        16
+      ],
+      "edgeTarget": [
+        29,
+        20,
+        16
+      ],
+      "normalizedXY": [
+        0.02,
+        0.15
+      ]
+    },
+    "C2-390-night": {
+      "dimensions": [
+        1074,
+        927
+      ],
+      "eye": "1.1300,1.0650,1.7400",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "edgeObserved": [
+        13,
+        9,
+        7
+      ],
+      "edgeTarget": [
+        13,
+        9,
+        7
+      ],
+      "normalizedXY": [
+        0.02,
+        0.15
+      ]
+    },
+    "C2-390-late_night": {
+      "dimensions": [
+        1074,
+        927
+      ],
+      "eye": "1.1300,1.0650,1.7400",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "edgeObserved": [
+        9,
+        7,
+        6
+      ],
+      "edgeTarget": [
+        9,
+        7,
+        6
+      ],
+      "normalizedXY": [
+        0.02,
+        0.15
+      ]
+    }
+  }
+}

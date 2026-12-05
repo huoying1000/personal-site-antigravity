@@ -1,0 +1,253 @@
+{
+  "version": "4.5.17 LTS",
+  "device": "GPU",
+  "samples": 64,
+  "bounces": [
+    10,
+    6
+  ],
+  "look": "AgX - Medium High Contrast",
+  "exposure": 0.0,
+  "rig": {
+    "predawn": {
+      "time": "05:15",
+      "sun": [
+        -56,
+        8,
+        9200,
+        0,
+        4.8
+      ],
+      "sky": [
+        10500,
+        4
+      ],
+      "portal": 1.4,
+      "tungsten": 0.28,
+      "bulbK": 2650,
+      "world": 0.025
+    },
+    "morning": {
+      "time": "07:30",
+      "sun": [
+        -56,
+        23,
+        5200,
+        3.6,
+        4.6
+      ],
+      "sky": [
+        8000,
+        7
+      ],
+      "portal": 19,
+      "tungsten": 0,
+      "bulbK": 2650,
+      "world": 0.13
+    },
+    "noon": {
+      "time": "12:00",
+      "sun": [
+        12,
+        67,
+        5800,
+        3.2,
+        5.5
+      ],
+      "sky": [
+        7000,
+        11
+      ],
+      "portal": 27,
+      "tungsten": 0,
+      "bulbK": 2650,
+      "world": 0.18
+    },
+    "afternoon": {
+      "time": "15:30",
+      "sun": [
+        -42,
+        34,
+        4500,
+        4.2,
+        4.5
+      ],
+      "sky": [
+        7400,
+        6
+      ],
+      "portal": 16,
+      "tungsten": 0,
+      "bulbK": 2650,
+      "world": 0.12
+    },
+    "dusk": {
+      "time": "18:15",
+      "sun": [
+        -14,
+        16,
+        3100,
+        2.6,
+        3.8
+      ],
+      "sky": [
+        8600,
+        2.3
+      ],
+      "portal": 4.6,
+      "tungsten": 0.5,
+      "bulbK": 2650,
+      "world": 0.055
+    },
+    "night": {
+      "time": "21:30",
+      "sun": [
+        -42,
+        34,
+        4400,
+        0,
+        4.5
+      ],
+      "sky": [
+        9500,
+        0.76
+      ],
+      "portal": 0,
+      "tungsten": 1,
+      "bulbK": 2650,
+      "world": 0.01
+    },
+    "late_night": {
+      "time": "01:30",
+      "sun": [
+        -42,
+        34,
+        4400,
+        0,
+        4.5
+      ],
+      "sky": [
+        11000,
+        0.43
+      ],
+      "portal": 0.09,
+      "tungsten": 0.62,
+      "bulbK": 2300,
+      "world": 0.006
+    }
+  },
+  "frames": [
+    {
+      "file": "plate-predawn-wide.png",
+      "seconds": 7.766
+    },
+    {
+      "file": "poster-predawn-wide.png",
+      "seconds": 7.156
+    },
+    {
+      "file": "plate-predawn-narrow.png",
+      "seconds": 2.641
+    },
+    {
+      "file": "poster-predawn-narrow.png",
+      "seconds": 2.672
+    },
+    {
+      "file": "plate-morning-wide.png",
+      "seconds": 7.438
+    },
+    {
+      "file": "poster-morning-wide.png",
+      "seconds": 7.468
+    },
+    {
+      "file": "plate-morning-narrow.png",
+      "seconds": 2.844
+    },
+    {
+      "file": "poster-morning-narrow.png",
+      "seconds": 2.703
+    },
+    {
+      "file": "plate-noon-wide.png",
+      "seconds": 7.547
+    },
+    {
+      "file": "poster-noon-wide.png",
+      "seconds": 7.312
+    },
+    {
+      "file": "plate-noon-narrow.png",
+      "seconds": 2.75
+    },
+    {
+      "file": "poster-noon-narrow.png",
+      "seconds": 2.782
+    },
+    {
+      "file": "plate-afternoon-wide.png",
+      "seconds": 7.422
+    },
+    {
+      "file": "poster-afternoon-wide.png",
+      "seconds": 7.406
+    },
+    {
+      "file": "plate-afternoon-narrow.png",
+      "seconds": 2.735
+    },
+    {
+      "file": "poster-afternoon-narrow.png",
+      "seconds": 2.703
+    },
+    {
+      "file": "plate-dusk-wide.png",
+      "seconds": 7.579
+    },
+    {
+      "file": "poster-dusk-wide.png",
+      "seconds": 7.453
+    },
+    {
+      "file": "plate-dusk-narrow.png",
+      "seconds": 2.828
+    },
+    {
+      "file": "poster-dusk-narrow.png",
+      "seconds": 2.703
+    },
+    {
+      "file": "plate-night-wide.png",
+      "seconds": 7.453
+    },
+    {
+      "file": "poster-night-wide.png",
+      "seconds": 7.328
+    },
+    {
+      "file": "plate-night-narrow.png",
+      "seconds": 2.765
+    },
+    {
+      "file": "poster-night-narrow.png",
+      "seconds": 2.719
+    },
+    {
+      "file": "plate-late_night-wide.png",
+      "seconds": 7.594
+    },
+    {
+      "file": "poster-late_night-wide.png",
+      "seconds": 7.546
+    },
+    {
+      "file": "plate-late_night-narrow.png",
+      "seconds": 2.766
+    },
+    {
+      "file": "poster-late_night-narrow.png",
+      "seconds": 2.734
+    }
+  ]
+}

@@ -48,23 +48,30 @@ function useSmallMap() {
   return small;
 }
 
-function EventReader({ entry, event, records, onBack, onDirectory, tie, heading }) {
+function EventReader({ entry, event, records, onBack, onDirectory, ties, tie, heading }) {
   const story = linkedStory(entry.alias, event, records);
   return (
     <article className="map-reader" aria-labelledby="map-reader-title" data-map-event={entry.event} data-linked-story={story?.id}>
-      <div className="map-reader-head">
-        <time>{event.date || '时间不明'}</time>
-        <button type="button" data-map-close-reading onClick={onBack}>{entry.fromAsk ? '回到问路结果' : '回到时间线'}</button>
+      <header className="map-folder-tab">
+        <span className="map-dossier-label" lang="en">DOSSIER</span><strong>{entry.alias}</strong>
+        <span>{ties ? `${ties.edges.length} 条纽带` : `${records.length} 条事件`}</span>
+      </header>
+      <div className="map-folder-paper">
+        <span className="map-paperclip" aria-hidden="true" />
+        <div className="map-reader-head">
+          <time className="map-date-stamp" dateTime={event.date || undefined}>{event.date ? <><span lang="en">DATE</span> · {event.date}</> : '时间不明'}</time>
+          <button type="button" data-map-close-reading onClick={onBack}>{entry.fromAsk ? '回到问路结果' : '回到时间线'}</button>
+        </div>
+        <h4 id="map-reader-title" ref={heading} tabIndex={-1} data-map-focus="event-heading">{event.title}</h4>
+        {event.before && <p><strong>前因</strong> {event.before}</p>}
+        {event.what && <p><strong>经过</strong> {event.what}</p>}
+        {event.outcome && <p><strong>结果</strong> {event.outcome}</p>}
+        {tie && <p className="map-reader-basis" data-map-basis>公开关联 · {tie.label}</p>}
+        {story ? <section className="map-reader-story">
+          <h5>{story.title}</h5>
+          <p>{story.body}</p>
+        </section> : <div className="map-note">这条事件暂无关联故事。 <button type="button" data-map-directory onClick={onDirectory}>返回人物目录</button></div>}
       </div>
-      <h4 id="map-reader-title" ref={heading} tabIndex={-1} data-map-focus="event-heading">{event.title}</h4>
-      {event.before && <p><strong>前因</strong> {event.before}</p>}
-      {event.what && <p><strong>经过</strong> {event.what}</p>}
-      {event.outcome && <p><strong>结果</strong> {event.outcome}</p>}
-      {tie && <p className="map-reader-basis" data-map-basis>公开关联 · {tie.label}</p>}
-      {story ? <section className="map-reader-story">
-        <h5>{story.title}</h5>
-        <p>{story.body}</p>
-      </section> : <div className="map-note">这条事件暂无关联故事。 <button type="button" data-map-directory onClick={onDirectory}>返回人物目录</button></div>}
     </article>
   );
 }
@@ -90,6 +97,9 @@ export default function RelationshipMap({ entry, onNavigate, onBack, onDesk, red
   const sceneSurface = useRef(null);
   const scene = useRef(null);
   const pointerDown = useRef(null);
+  const hoverFrame = useRef(0);
+  const [departing,setDeparting]=useState(null);
+  const [cameraView,setCameraView]=useState(null);
   const focusCue = useRef(null);
   const restored = useRef(null);
   const [settled, setSettled] = useState(null);
@@ -114,12 +124,17 @@ export default function RelationshipMap({ entry, onNavigate, onBack, onDesk, red
     filterItems.some(item => eventKey(item) === verifiedTies.eventKey)) ? verifiedTies : null;
   const activeTie = activeEvent && ties ? ties.edges.slice(1).find(edge => edge.id === entry.tie) ?? ties.edges[1] : null;
   const [hoveredTie, setHoveredTie] = useState('');
-  useEffect(() => { setHoveredTie(''); }, [entry.key]);
+  useEffect(() => { cancelAnimationFrame(hoverFrame.current); setHoveredTie(''); }, [entry.key]);
   const selectedTie = activeTie?.id ?? ties?.edges.find(edge => edge.id === view.selectedTie)?.id;
+  const departure=departing?.run===run ? departing.id : '';
+  const canInspect=entry.kind==='person' && !!ties && view.spatial && status==='ready';
+  const inspect=canInspect && selectedTie===ties.edges[0].id ? entry.alias : '';
+  const cameraState=cameraView?.run===run ? cameraView.mode : '';
   const effectiveTieFocus = hoveredTie || selectedTie;
   const hasActiveFilter = !!(view.query || view.group || view.theme || view.year || view.level);
   const anchor = entry.event ?? entry.highlight;
-  const focusedIndex = directory ? -1 : filterItems.findIndex(event => eventKey(event) === anchor);
+  const initialEvent = anchor ?? ties?.eventKey;
+  const focusedIndex = directory ? -1 : filterItems.findIndex(event => eventKey(event) === initialEvent);
   const maxPage = Math.max(0, Math.ceil(filterItems.length / pageSize) - 1);
   const page = Math.min(maxPage, view.page ?? Math.max(0, Math.floor(focusedIndex / pageSize)));
   const entries = useMemo(() => filterItems.slice(page * pageSize, (page + 1) * pageSize), [filterItems, page, pageSize]);
@@ -143,6 +158,7 @@ export default function RelationshipMap({ entry, onNavigate, onBack, onDesk, red
 
   function update(changes, resetScroll = false) {
     clearFocusCue();
+    if(departure) setDeparting(null);
     const scroll = resetScroll ? 0 : (scroller.current?.scrollTop ?? view.scroll);
     const next = { ...live.current.view, scroll, ...changes };
     live.current.view = next;
@@ -166,10 +182,12 @@ export default function RelationshipMap({ entry, onNavigate, onBack, onDesk, red
     if (directory) {
       if (!people.some(person => person.alias === id)) return;
       clearFocusCue();
-      const ticket = view.spatial && status === 'ready' && !reduced ? beginCue('person') : undefined;
-      if (ticket) focusCue.current = { alias: id, ticket, armed: true };
       setSaved(stash(id));
-      onNavigate({ kind: 'person', alias: id });
+      if (view.spatial && status==='ready' && !reduced) {
+        const ticket=beginCue('person');
+        focusCue.current={ticket};
+        setDeparting({run,id});
+      } else onNavigate({kind:'person',alias:id});
     } else {
       if (!visibleEvents.some(event => eventKey(event) === id)) return;
       clearFocusCue();
@@ -204,7 +222,7 @@ export default function RelationshipMap({ entry, onNavigate, onBack, onDesk, red
   useEffect(() => {
     const save = () => stash();
     window.addEventListener('pagehide', save);
-    return () => { clearFocusCue(); window.removeEventListener('pagehide', save); };
+    return () => { clearFocusCue(); cancelAnimationFrame(hoverFrame.current); window.removeEventListener('pagehide', save); };
   }, []);
 
   useEffect(() => {
@@ -216,7 +234,6 @@ export default function RelationshipMap({ entry, onNavigate, onBack, onDesk, red
       if (abort.signal.aborted) return;
       scene.current = mountMapScene(canvas, abort.signal, reason => {
         if (abort.signal.aborted) return;
-        clearFocusCue();
         scene.current = null;
         setStatus(reason);
       });
@@ -228,24 +245,67 @@ export default function RelationshipMap({ entry, onNavigate, onBack, onDesk, red
   }, [view.spatial]);
 
   useEffect(() => {
+    if(departure && (!view.spatial || !hasGraphics || reduced)) {
+      clearFocusCue();
+      setDeparting(null);
+      onNavigate({kind:'person',alias:departure});
+      return;
+    }
     if (status !== 'ready' || !view.spatial) {
       if (activeEvent) setSettled(run);
       return;
     }
-    const candidate = focusCue.current;
-    if (candidate && (reduced || (!directory && (entry.kind !== 'person' || candidate.alias !== entry.alias)) || failed)) {
-      clearFocusCue();
+    scene.current?.present({
+      cards:graphicCards,directory,alias:entry.alias,active:activeEvent && entry.event,
+      departure,inspect,ties,tieFocus:effectiveTieFocus,reduced,resetDrag:cameraState==='reset',
+      onSettled: () => {
+        if(live.current.run!==run) return;
+        if(departure) {
+          if(focusCue.current?.ticket) playCue(focusCue.current.ticket);
+          focusCue.current=null;
+          setDeparting(null);
+          onNavigate({kind:'person',alias:departure});
+        }
+        if(cameraState==='reset') setCameraView(null);
+        setSettled(run);
+      },
+    });
+  }, [status, view.spatial, ties, effectiveTieFocus, graphicCards, directory, entry.alias, activeEvent,
+    entry.event, inspect, departure, reduced, run, cameraState, hasGraphics, onNavigate]);
+
+  function hoverTie(id) {
+    cancelAnimationFrame(hoverFrame.current);
+    hoverFrame.current=requestAnimationFrame(()=>setHoveredTie(id));
+  }
+
+  function overview(event) {
+    event.currentTarget.focus({preventScroll:true});
+    hoverTie('');
+    update({selectedTie:'',focus:'heading'});
+    setCameraView({run,mode:'reset'});
+    heading.current?.focus({preventScroll:true});
+  }
+
+  function moveOnBoard(event) {
+    const {clientX:x,clientY:y,pointerType,pointerId,currentTarget:canvas}=event;
+    const press=pointerDown.current;
+    if(press && pointerType==='mouse' && !press.dragging && Math.hypot(x-press.x,y-press.y)>6) {
+      press.dragging=scene.current?.startDrag(press.x,press.y);
+      if(press.dragging) {
+        canvas.setPointerCapture(pointerId);
+        hoverTie('');
+        setCameraView({run,mode:'panned'});
+      }
     }
-    const request = focusCue.current;
-    const focus = request?.armed && entry.kind === 'person' && request.alias === entry.alias;
-    if (focus && !validData) return;
-    if (focus) request.armed = false;
-    scene.current?.present({ cards: graphicCards, directory, alias: entry.alias, active: activeEvent && entry.event, ties, tieFocus: effectiveTieFocus, reduced,
-      onFocusSettled: focus ? () => {
-        if (focusCue.current === request && live.current.run === run) playCue(request.ticket);
-      } : undefined,
-      onSettled: () => { if (live.current.run === run) setSettled(run); } });
-  }, [status, view.spatial, ties, effectiveTieFocus, graphicCards, directory, entry.kind, entry.alias, entry.event, activeEvent, reduced, run, validData, failed]);
+    if(press?.dragging) {
+      scene.current?.dragTo(x,y);
+      canvas.style.cursor='grabbing';
+      return;
+    }
+    const id=scene.current?.pick(x,y);
+    canvas.style.cursor=id ? 'pointer' : '';
+    if(ties && pointerType!=='touch') hoverTie(id || '');
+  }
 
   useLayoutEffect(() => {
     if (((!data || !validData) && !failed) || restored.current === run || (activeEvent && !readyToRead)) return;
@@ -284,18 +344,26 @@ export default function RelationshipMap({ entry, onNavigate, onBack, onDesk, red
           <button type="button" data-map-toggle data-map-focus="toggle" aria-pressed={!view.spatial}
             onClick={event => { event.currentTarget.focus({ preventScroll: true }); update({ spatial: !view.spatial, focus: 'toggle' }); }}>{view.spatial ? '只看列表' : '显示立体地图'}</button>
           <button type="button" data-map-back onClick={back}>{entry.fromAsk ? '回到问路结果' : entry.kind === 'event' ? '回到时间线' : entry.desk ? '回到故事' : entry.fromFeatured ? '回到人物列表' : '返回'}</button>
+          {(inspect || cameraState==='panned') && <button type="button" data-map-overview onClick={overview}>返回全景</button>}
           {onDesk && <button type="button" data-map-desk onClick={onDesk}>回书桌</button>}
         </div>
       </header>
       {view.spatial && <div className="map-viewport" inert={!!readyToRead}>
         <canvas ref={sceneSurface} className="map-canvas" aria-hidden="true"
-          hidden={status !== 'ready'} onPointerDown={event => { pointerDown.current = [event.clientX, event.clientY]; }}
-          onPointerCancel={() => { pointerDown.current = null; }}
-          onPointerMove={event => { event.currentTarget.style.cursor = scene.current?.pick(event.clientX, event.clientY) ? 'pointer' : ''; }}
+          hidden={status !== 'ready'}
+          onPointerDown={event => { if(event.button===0) pointerDown.current={x:event.clientX,y:event.clientY}; }}
+          onPointerUp={() => scene.current?.endDrag()}
+          onPointerCancel={() => { pointerDown.current=null; scene.current?.endDrag(); }}
+          onPointerLeave={event => {
+            if(event.pointerType==='mouse' && !pointerDown.current?.dragging) pointerDown.current=null;
+            event.currentTarget.style.cursor='';
+            hoverTie('');
+          }}
+          onPointerMove={moveOnBoard}
           onClick={event => {
-            const start = pointerDown.current;
-            pointerDown.current = null;
-            if (!start || Math.hypot(start[0] - event.clientX, start[1] - event.clientY) > 9) return;
+            const start=pointerDown.current;
+            pointerDown.current=null;
+            if(!start || start.dragging || Math.hypot(start.x-event.clientX,start.y-event.clientY)>9) return;
             const id = scene.current?.pick(event.clientX, event.clientY);
             if (id) ties ? selectTie(id) : select(id);
           }} />
@@ -308,9 +376,9 @@ export default function RelationshipMap({ entry, onNavigate, onBack, onDesk, red
             </button>
           </div>}
       </div>}
-      {ties && !activeEvent && <TieControls ties={ties} focus={effectiveTieFocus} activate={selectTie} onHover={setHoveredTie} />}
+      {ties && !activeEvent && <TieControls ties={ties} focus={effectiveTieFocus} activate={selectTie} onHover={hoverTie} />}
       {activeEvent && !readyToRead && <p className="a41-map-opening" role="status">正在打开《{activeEvent.title}》</p>}
-      {readyToRead && <EventReader entry={entry} event={activeEvent} records={records} heading={readerHeading} tie={activeTie} onBack={back} onDirectory={openDirectory} />}
+      {readyToRead && <EventReader entry={entry} event={activeEvent} records={records} heading={readerHeading} ties={ties} tie={activeTie} onBack={back} onDirectory={openDirectory} />}
       {data && entry.kind === 'event' && !activeEvent && <div className="map-note"><p role="status">这个事件在当前公开档案中已不可用。</p><button type="button" data-map-directory onClick={openDirectory}>返回人物目录</button></div>}
       {error ? <p className="map-note" role="alert">公开档案加载失败。 <button type="button" onClick={retry}>重试</button></p> : !data ?
         <p className="map-note" role="status">正在读取公开档案…</p> : <div hidden={!!readyToRead} className="map-timeline">
@@ -348,12 +416,12 @@ export default function RelationshipMap({ entry, onNavigate, onBack, onDesk, red
                   data-tie-linked={isTieEvent ? 'true' : undefined}
                   data-tie-highlighted={isTieHighlighted ? 'true' : undefined}
                   aria-current={card.id === anchor ? 'true' : undefined}
-                  onPointerEnter={isTieEvent ? () => setHoveredTie(ties.edges[1].id) : undefined}
-                  onPointerLeave={isTieEvent ? () => setHoveredTie('') : undefined}
-                  onFocus={isTieEvent ? () => setHoveredTie(ties.edges[1].id) : undefined}
-                  onBlur={isTieEvent ? () => setHoveredTie('') : undefined}
+                  onPointerEnter={isTieEvent ? () => hoverTie(ties.edges[1].id) : undefined}
+                  onPointerLeave={isTieEvent ? () => hoverTie('') : undefined}
+                  onFocus={isTieEvent ? () => hoverTie(ties.edges[1].id) : undefined}
+                  onBlur={isTieEvent ? () => hoverTie('') : undefined}
                   onClick={() => select(card.id)}>
-                  <span>{card.note}</span><strong>{card.title}</strong>
+                  <span className={directory ? undefined : "map-date-stamp"}>{card.note}</span><strong>{card.title}</strong>
                   {card.link && !directory ? <small>查看故事</small> : null}
                 </button>
               </li>;

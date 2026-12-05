@@ -299,3 +299,271 @@
   }
 }
 
+
+/* 15.1  The exhibition stage shares the six-space gallery palette. */
+.spaces-shell[data-map-gallery] .relationship-map {
+  max-width: none;
+  border-color: var(--room-line);
+}
+
+.spaces-shell[data-map-gallery] .spaces-aside { padding-block: 0; }
+.spaces-shell[data-map-gallery] .spaces-aside .spaces-tabs {
+  display: flex;
+  flex-flow: row wrap;
+  gap: 4px;
+  padding-block: 5px 0;
+}
+.spaces-shell[data-map-gallery] .spaces-aside .spaces-tabs button {
+  flex: 0 0 auto;
+  width: auto;
+  min-height: 44px;
+  padding: 5px 12px;
+  color: var(--room-ink);
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.spaces-shell[data-map-gallery] .map-header {
+  background: var(--room-rail);
+  color: var(--room-ink);
+  border-radius: 5px 5px 0 0;
+}
+.spaces-shell[data-map-gallery] .map-header h4 { width: fit-content; }
+.spaces-shell[data-map-gallery] .map-header h4:focus-visible {
+  outline: 1px solid var(--room-focus);
+  outline-offset: 3px;
+}
+.spaces-shell[data-map-gallery] .map-header p { color: var(--room-ink); }
+.spaces-shell[data-map-gallery] .map-controls button {
+  color: var(--room-ink);
+  background: var(--room-control);
+  border: 1px solid var(--room-line);
+  border-radius: 4px;
+  backdrop-filter: blur(8px);
+}
+.spaces-shell[data-map-gallery] .map-controls button:hover { border-color: var(--room-accent); }
+.spaces-shell[data-map-gallery] .map-viewport { border-color: var(--room-line); }
+@media (min-width: 1024px) {
+  .map-canvas { height: max(560px,64vh); }
+}
+@media (max-width: 760px) {
+  .spaces-shell[data-map-gallery] .spaces-aside .spaces-tabs { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .spaces-shell[data-map-gallery] .spaces-aside .spaces-tabs button { padding-inline: 6px; }
+}
+
+/* Kraft cover and removable cotton sheet. */
+.spaces-shell[data-map-gallery] .relationship-map {
+  --archive-ink:#2b2119;
+  --archive-note:#30241b;
+  --archive-seam:#a38761;
+  --archive-stock:#c7ac83;
+  --archive-cover:#b7986e;
+  --archive-tab:#d4bc95;
+  --archive-ruling:#526755;
+  --archive-sheet:#f3ead7;
+  --archive-inset:#e9d9bd;
+  --archive-focus:#70462c;
+  --map-paper:var(--archive-sheet);
+  --map-ink:var(--archive-ink);
+  background:var(--archive-stock);
+  color:var(--archive-ink);
+}
+:root:is([data-period=predawn],[data-period=dusk],[data-period=night],[data-period=late_night])
+.spaces-shell[data-map-gallery] .relationship-map {
+  --archive-ink:#f6edde;
+  --archive-note:#ede0ce;
+  --archive-seam:#8d7157;
+  --archive-stock:#362820;
+  --archive-cover:#33241c;
+  --archive-tab:#3c2a20;
+  --archive-ruling:#c6a16d;
+  --archive-sheet:#2c2019;
+  --archive-inset:#33261e;
+  --archive-focus:#f2c387;
+}
+.relationship-map .map-reader {
+  position:relative;
+  box-sizing:border-box;
+  max-width:64rem;
+  margin:clamp(14px,2vw,27px) auto;
+  padding:0 0 12px;
+  width:calc(100% - clamp(16px,5vw,66px));
+  border:1px solid var(--archive-seam);
+  border-radius:2px 4px 4px 2px;
+  background:url('./kraft-fibres.png'),var(--archive-cover);
+  box-shadow:0 3px 0 -1px var(--archive-inset),0 5px 0 -2px var(--archive-seam),0 12px 24px #1d120d35;
+}
+.map-reader::before {
+  content:"";
+  position:absolute;
+  inset:5px auto 5px clamp(6px,1.2vw,14px);
+  width:4px;
+  border-inline:1px solid #22150c47;
+  border-radius:2px;
+  background:linear-gradient(90deg,#17100c38,#ae8e671c);
+  box-shadow:1px 0 #e0c5a336;
+  pointer-events:none;
+}
+.map-folder-tab {
+  display:flex;
+  align-items:center;
+  gap:clamp(7px,1.2vw,14px);
+  box-sizing:border-box;
+  width:fit-content;
+  max-width:100%;
+  min-height:41px;
+  margin-inline-start:clamp(15px,3vw,36px);
+  padding:5px 29px 5px 12px;
+  clip-path:polygon(0 0,calc(100% - 22px) 0,100% 100%,0 100%);
+  background:url('./kraft-fibres.png'),var(--archive-tab);
+  border-top:1px solid var(--archive-seam);
+  color:var(--archive-ink);
+  font-size:.81rem;
+}
+.map-folder-tab strong {
+  border-inline:1px solid var(--archive-seam);
+  padding-inline:clamp(6px,1.05vw,12px);
+  font-family:var(--rd-serif,SimSun,serif);
+  font-size:1.02rem;
+  white-space:nowrap;
+}
+.map-folder-tab span { white-space:nowrap; color:var(--archive-note); }
+.map-dossier-label { font:600 .69rem/1 var(--rd-mono,ui-monospace,monospace); letter-spacing:.08em; }
+.map-folder-paper {
+  position:relative;
+  margin-inline:clamp(16px,3vw,36px) clamp(8px,1.6vw,18px);
+  padding:clamp(16px,3.25vw,46px);
+  border:1px solid var(--archive-seam);
+  background:url('./kraft-fibres.png'),var(--archive-sheet);
+  color:var(--archive-ink);
+  box-shadow:0 2px 0 var(--archive-inset),0 3px 0 var(--archive-seam),0 5px 0 var(--archive-inset),
+    0 6px 0 var(--archive-seam),0 9px 13px #20120845;
+}
+.map-paperclip {
+  position:absolute;
+  inset:-15px clamp(18px,4vw,50px) auto auto;
+  box-sizing:border-box;
+  width:17px;
+  height:46px;
+  padding:2px;
+  border-radius:11px 11px 8px 8px;
+  background:
+    repeating-linear-gradient(98deg,transparent 0 1px,#fff0c249 1px 1.5px,transparent 1.5px 3px),
+    linear-gradient(90deg,#7e5a37,#e7c995 21%,#9c784e 53%,#d2b281 79%,#8a6742);
+  mask:linear-gradient(#fff 0 0) content-box exclude,linear-gradient(#fff 0 0);
+  transform:rotate(11deg);
+  pointer-events:none;
+}
+.map-folder-paper::before,.map-folder-paper::after {
+  content:"";
+  position:absolute;
+  inset:-12px clamp(17px,3.9vw,49px) auto auto;
+  width:15px;
+  height:46px;
+  box-sizing:border-box;
+  border:2px solid #10080475;
+  border-radius:10px;
+  filter:blur(1.5px);
+  transform:rotate(11deg);
+  pointer-events:none;
+}
+.map-folder-paper::after {
+  inset-inline-end:clamp(13px,3.6vw,45px);
+  inset-block-start:-9px;
+  border-color:#1008044a;
+  filter:blur(3px);
+}
+.map-reader .map-reader-head {
+  position:relative;
+  color:var(--archive-note);
+  border-bottom:0;
+  padding-block:11px 0;
+  margin-bottom:clamp(16px,3vw,32px);
+}
+.map-reader-head button { white-space:nowrap; }
+.map-reader .map-folder-paper :is(p,h5) { color:var(--archive-ink); text-wrap:pretty; }
+.map-reader .map-reader-story {
+  background:var(--archive-inset);
+  border-inline-start:2px solid var(--archive-ruling);
+  border-radius:0 2px 2px 0;
+  box-shadow:inset 0 1px #ecd2a52b,0 3px 5px #140a0527;
+  max-width:72ch;
+}
+.map-reader h4 {
+  font-family:var(--rd-serif,"Songti SC",STSong,SimSun,serif);
+  font-size:clamp(1.23rem,3vw,2.2rem);
+  line-height:1.36;
+  color:var(--archive-ink);
+  text-wrap:balance;
+}
+.map-reader h4::after {
+  content:"";
+  display:block;
+  width:2.45rem;
+  height:1px;
+  margin-block:.7em .2em;
+  background:var(--archive-ruling);
+}
+.relationship-map .map-date-stamp {
+  display:inline-block;
+  width:fit-content;
+  padding:3px 6px;
+  border:3px double var(--archive-seam);
+  color:var(--archive-note);
+  font:600 .77rem/1.25 var(--rd-mono,ui-monospace,monospace);
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+.map-reader .map-date-stamp {
+  box-shadow:inset 0 1px 2px #1d120d4a,0 1px #efcf9f40;
+}
+@media(max-width:600px) {
+  .map-reader-head { gap:5px; }
+  .map-reader-head button { padding-inline:7px; font-size:13px; }
+  .map-folder-paper { padding-inline:clamp(10px,3.2vw,16px); }
+  .map-reader .map-date-stamp { font-size:.71rem; padding-inline:4px; }
+}
+.relationship-map :is(.map-timeline,.map-current-strip,.map-fallback) { background:var(--archive-stock); color:var(--archive-ink); }
+.relationship-map :is(.map-filters label,.map-count,.map-empty p) { color:var(--archive-ink); }
+.relationship-map :is(.map-filters input,.map-filters select,.map-timeline button,.map-folder-paper button,.map-current-strip button,.a32-tie-keys button) {
+  background:var(--archive-sheet);
+  color:var(--archive-ink);
+  border-color:var(--archive-seam);
+  border-radius:3px;
+}
+.relationship-map :is(.map-timeline button,.map-folder-paper button,.map-current-strip button) {
+  min-width:44px;
+}
+.relationship-map button:is(:focus-visible,.map-reset-btn:focus-visible),
+.relationship-map :is(input,select):focus-visible {
+  outline:2px solid var(--archive-focus);
+  outline-offset:2px;
+}
+.relationship-map .map-list button {
+  position:relative;
+  border-width:0 0 1px;
+  border-bottom-style:dashed;
+  padding-inline-start:24px;
+}
+.relationship-map .map-list button::before {
+  content:"";
+  position:absolute;
+  inset:17px auto auto 10px;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:radial-gradient(circle at 38% 30%,#dfb77d,#775136 67%,#4b3124);
+  box-shadow:0 1px 2px #130c0690;
+}
+.relationship-map .map-list button :is(span,small) { color:var(--archive-note); }
+.relationship-map .map-list button strong { min-width:0; text-wrap:balance; }
+.relationship-map .map-list button:is([aria-current=true],[data-tie-highlighted=true]) { background:var(--archive-inset); }
+.relationship-map .map-current-strip strong { text-wrap:balance; overflow-wrap:normal; }
+:root:is([data-period=predawn],[data-period=dusk],[data-period=night],[data-period=late_night])
+.relationship-map .map-filters { color-scheme:dark; }
+@media(max-width:600px) {
+  .relationship-map .map-controls { display:flex; flex-wrap:wrap; }
+  .relationship-map .map-controls button { min-width:44px; flex:1 0 auto; padding-inline:6px; }
+  .relationship-map .map-filters { padding-inline:12px; }
+  .relationship-map .map-filters:has([data-map-focus=year]) label:first-child { grid-column:1/-1; }
+  .relationship-map .map-list { max-height:none; }
+}

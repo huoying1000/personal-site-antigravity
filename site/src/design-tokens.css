@@ -4,6 +4,21 @@
    ========================================================================== */
 
 :root {
+  --v17-walnut-deep: #1e1510;
+  --v17-walnut-mid: #3a271b;
+  --v17-walnut-warm: #583c2a;
+  --v17-brass: #c8a258;
+  --v17-brass-soft: rgba(162, 122, 71, .34);
+  --gallery-control-light: #e8e1d5;
+  --gallery-control-light-line: rgba(112, 83, 61, .34);
+  --gallery-control-dark: rgba(36, 26, 20, .72);
+  --gallery-control-dark-line: rgba(224, 198, 162, .24);
+  --gallery-control-dark-ink: #f2eadc;
+  --v17-cinnabar: #9e3b2e;
+  --v17-deckle-paper: #faf4e8;
+  --v17-paper-stack-shadow: 0 1px #d6c4a8, 0 3px #b9a488, 0 5px #e0d0b7, 0 9px 17px #1e151042;
+  --v17-card-lift-shadow: 0 1px #f5dec0, 0 3px #b9a488, 0 5px #e0d0b7, 0 13px 25px #1e151059;
+
   /* 1. 纸木色阶（全部文本组合满足 WCAG AA >= 4.5:1） */
   --paper-ground: #f1ede4;
   --paper-sheet: #faf7f0;

@@ -1,4 +1,4 @@
-import { CylinderGeometry, DoubleSide, Group, Mesh, MeshStandardMaterial, Vector3 } from 'three';
+import { AdditiveBlending, Color, CylinderGeometry, DoubleSide, Group, Mesh, MeshStandardMaterial, ShaderMaterial, Vector3 } from 'three';
 import { lampFixture } from './lighting-presets.js';
 
 export function createDeskLamp() {
@@ -32,4 +32,50 @@ export function createDeskLamp() {
   add('Lamp_Linen_Shade', new CylinderGeometry(.020, .058, .061, 36, 1, true), linen, [sx, sy + .039, sz]);
   add('Lamp_Rim', new CylinderGeometry(.058, .058, .002, 36, 1, true), bronze, [sx, sy + .010, sz]);
   return { group, setGlow: intensity => { linen.emissiveIntensity = .42 * Math.min(1, intensity / .42); } };
+}
+
+// One translucent, depth-tested light volume anchored at the shade's opening.
+export function createLampVolume() {
+  const height = .122;
+  const material = new ShaderMaterial({
+    uniforms: { strength: { value: 0 }, amber: { value: new Color('#e89852') } },
+    vertexShader: `
+      varying vec3 eyeDirection;
+      varying vec3 normalDirection;
+      varying float depth;
+      void main() {
+        vec4 vertex = modelViewMatrix * vec4(position, 1.0);
+        eyeDirection = -vertex.xyz;
+        normalDirection = normalMatrix * normal;
+        depth = 1.0 - uv.y;
+        gl_Position = projectionMatrix * vertex;
+      }
+    `,
+    fragmentShader: `
+      uniform float strength;
+      uniform vec3 amber;
+      varying vec3 eyeDirection;
+      varying vec3 normalDirection;
+      varying float depth;
+      void main() {
+        float edge = abs(dot(normalize(eyeDirection), normalize(normalDirection)));
+        float feather = smoothstep(0.04, 0.83, edge);
+        float falloff = smoothstep(0.0, 0.16, depth) * (1.0 - smoothstep(0.22, 1.0, depth));
+        gl_FragColor = vec4(amber, strength * feather * falloff);
+        #include <colorspace_fragment>
+      }
+    `,
+    transparent: true, depthWrite: false, side: DoubleSide, blending: AdditiveBlending,
+  });
+  material.forceSinglePass = true;
+  const mesh = new Mesh(new CylinderGeometry(.051, .112, height, 40, 1, true), material);
+  mesh.position.fromArray(lampFixture.source);
+  mesh.position.y -= height / 2 + .003;
+  mesh.rotateZ(-.24);
+  mesh.visible = false;
+  return { mesh, illuminate(amount) {
+    const weight = Math.min(1, amount / .42);
+    mesh.visible = weight > .08;
+    material.uniforms.strength.value = .25 * weight ** 2;
+  } };
 }

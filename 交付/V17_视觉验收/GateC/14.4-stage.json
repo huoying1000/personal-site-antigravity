@@ -1,0 +1,1305 @@
+{
+  "browser": [
+    "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+    "158.0.4370.45"
+  ],
+  "1440": {
+    "periods": {
+      "predawn": {
+        "light": {
+          "from": "predawn",
+          "to": "predawn",
+          "weight": 0,
+          "backdrop": "999590",
+          "window": {
+            "color": "ccd9ff",
+            "intensity": 0.6637045282048,
+            "position": [
+              -2.145126165255855,
+              0.39669479345041936,
+              0.3006110044293773
+            ]
+          },
+          "ambient": {
+            "sky": "c3d3eb",
+            "ground": "897e85",
+            "intensity": 0.6892142815998576
+          },
+          "lamp": {
+            "color": "ffc886",
+            "intensity": 0.14487966783074788,
+            "sharedIntensity": 0.118,
+            "position": [
+              0.504,
+              0.438,
+              0.088
+            ],
+            "target": [
+              0.383,
+              0.319,
+              0.143
+            ],
+            "angle": 0.7,
+            "penumbra": 0.75
+          },
+          "shadow": {
+            "window": 0.9546588921282799,
+            "lamp": 0.04534110787172007
+          },
+          "rim": {
+            "color": "a8c6eb",
+            "intensity": 0.17151927808,
+            "position": [
+              -0.64,
+              0.5,
+              0.49
+            ]
+          },
+          "rig": "v17-room",
+          "shadowCasters": 2
+        },
+        "time": "05:15",
+        "glow": true,
+        "shadow": "window:2048x2048",
+        "buffer": "2728x1260",
+        "ambient": 0.68921,
+        "focus": 0,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 2,
+        "geometries": 154,
+        "textures": 15,
+        "submitMs": 507
+      },
+      "morning": {
+        "light": {
+          "from": "morning",
+          "to": "morning",
+          "weight": 0,
+          "backdrop": "cecbc3",
+          "window": {
+            "color": "e6efff",
+            "intensity": 1.5625468996949334,
+            "position": [
+              -2.1627939488022068,
+              0.36575828259141757,
+              0.19453332295607897
+            ]
+          },
+          "ambient": {
+            "sky": "dce8f9",
+            "ground": "b8a38e",
+            "intensity": 0.9987951749406899
+          },
+          "lamp": {
+            "color": "ffcc8b",
+            "intensity": 0.03928940144562655,
+            "sharedIntensity": 0.032,
+            "position": [
+              0.504,
+              0.438,
+              0.088
+            ],
+            "target": [
+              0.383,
+              0.319,
+              0.143
+            ],
+            "angle": 0.7,
+            "penumbra": 0.75
+          },
+          "shadow": {
+            "window": 1,
+            "lamp": 0
+          },
+          "rim": {
+            "color": "a8c6eb",
+            "intensity": 0.1898761210311111,
+            "position": [
+              -0.64,
+              0.5,
+              0.49
+            ]
+          },
+          "rig": "v17-room",
+          "shadowCasters": 1
+        },
+        "time": "07:30",
+        "glow": false,
+        "shadow": "window:2048x2048",
+        "buffer": "2728x1260",
+        "ambient": 0.9988,
+        "focus": 0,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 3,
+        "geometries": 154,
+        "textures": 13,
+        "submitMs": 3
+      },
+      "noon": {
+        "light": {
+          "from": "noon",
+          "to": "noon",
+          "weight": 0,
+          "backdrop": "d8cfc0",
+          "window": {
+            "color": "fff9ee",
+            "intensity": 2.691,
+            "position": [
+              -2.1455519892685206,
+              0.46501845421657595,
+              0.17223384854296514
+            ]
+          },
+          "ambient": {
+            "sky": "fbfcff",
+            "ground": "c2b49f",
+            "intensity": 1.4484000000000001
+          },
+          "lamp": {
+            "color": "ffcc8b",
+            "intensity": 0,
+            "sharedIntensity": 0,
+            "position": [
+              0.504,
+              0.438,
+              0.088
+            ],
+            "target": [
+              0.383,
+              0.319,
+              0.143
+            ],
+            "angle": 0.7,
+            "penumbra": 0.75
+          },
+          "shadow": {
+            "window": 1,
+            "lamp": 0
+          },
+          "rim": {
+            "color": "a8c6eb",
+            "intensity": 0.19,
+            "position": [
+              -0.64,
+              0.5,
+              0.49
+            ]
+          },
+          "rig": "v17-room",
+          "shadowCasters": 1
+        },
+        "time": "12:00",
+        "glow": false,
+        "shadow": "window:2048x2048",
+        "buffer": "2728x1260",
+        "ambient": 1.4484,
+        "focus": 0,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 4,
+        "geometries": 154,
+        "textures": 13,
+        "submitMs": 2
+      },
+      "day": {
+        "light": {
+          "from": "afternoon",
+          "to": "afternoon",
+          "weight": 0,
+          "backdrop": "d5cab6",
+          "window": {
+            "color": "fff4e6",
+            "intensity": 2.4379999999999997,
+            "position": [
+              -2.1564009146782763,
+              0.3966160541163271,
+              0.20477011694064953
+            ]
+          },
+          "ambient": {
+            "sky": "fffaf2",
+            "ground": "c1ad94",
+            "intensity": 1.3668
+          },
+          "lamp": {
+            "color": "ffcc8b",
+            "intensity": 0,
+            "sharedIntensity": 0,
+            "position": [
+              0.504,
+              0.438,
+              0.088
+            ],
+            "target": [
+              0.383,
+              0.319,
+              0.143
+            ],
+            "angle": 0.7,
+            "penumbra": 0.75
+          },
+          "shadow": {
+            "window": 1,
+            "lamp": 0
+          },
+          "rim": {
+            "color": "a8c6eb",
+            "intensity": 0.19,
+            "position": [
+              -0.64,
+              0.5,
+              0.49
+            ]
+          },
+          "rig": "v17-room",
+          "shadowCasters": 1
+        },
+        "time": "15:30",
+        "glow": false,
+        "shadow": "window:2048x2048",
+        "buffer": "2728x1260",
+        "ambient": 1.3668,
+        "focus": 0,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 5,
+        "geometries": 154,
+        "textures": 13,
+        "submitMs": 3
+      },
+      "dusk": {
+        "light": {
+          "from": "dusk",
+          "to": "dusk",
+          "weight": 0,
+          "backdrop": "8f857e",
+          "window": {
+            "color": "ffd8a4",
+            "intensity": 0.7580454815999998,
+            "position": [
+              -2.1378096930772754,
+              0.4070726215621007,
+              0.3366921397351072
+            ]
+          },
+          "ambient": {
+            "sky": "e4d6dc",
+            "ground": "9a7770",
+            "intensity": 0.5377715494629922
+          },
+          "lamp": {
+            "color": "ffc27f",
+            "intensity": 0.2210028831316493,
+            "sharedIntensity": 0.18,
+            "position": [
+              0.504,
+              0.438,
+              0.088
+            ],
+            "target": [
+              0.383,
+              0.319,
+              0.143
+            ],
+            "angle": 0.7,
+            "penumbra": 0.75
+          },
+          "shadow": {
+            "window": 0.39358600583090386,
+            "lamp": 0.6064139941690961
+          },
+          "rim": {
+            "color": "a8c6eb",
+            "intensity": 0.1454437688888889,
+            "position": [
+              -0.64,
+              0.5,
+              0.49
+            ]
+          },
+          "rig": "v17-room",
+          "shadowCasters": 2
+        },
+        "time": "18:15",
+        "glow": true,
+        "shadow": "window:2048x2048",
+        "buffer": "2728x1260",
+        "ambient": 0.53777,
+        "focus": 0,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 6,
+        "geometries": 154,
+        "textures": 15,
+        "submitMs": 3
+      },
+      "night": {
+        "light": {
+          "from": "night",
+          "to": "night",
+          "weight": 0,
+          "backdrop": "313f4f",
+          "window": {
+            "color": "b1c9ff",
+            "intensity": 0.0276,
+            "position": [
+              -1.9297203844425272,
+              0.6468336484164896,
+              0.8408837429414364
+            ]
+          },
+          "ambient": {
+            "sky": "cad7f1",
+            "ground": "968c9e",
+            "intensity": 0.19566456000000002
+          },
+          "lamp": {
+            "color": "ffae66",
+            "intensity": 0.5156733939738484,
+            "sharedIntensity": 0.42,
+            "position": [
+              0.504,
+              0.438,
+              0.088
+            ],
+            "target": [
+              0.383,
+              0.319,
+              0.143
+            ],
+            "angle": 0.7,
+            "penumbra": 0.75
+          },
+          "shadow": {
+            "window": 0,
+            "lamp": 1
+          },
+          "rim": {
+            "color": "a8c6eb",
+            "intensity": 0.07,
+            "position": [
+              -0.64,
+              0.5,
+              0.49
+            ]
+          },
+          "rig": "v17-room",
+          "shadowCasters": 1
+        },
+        "time": "21:30",
+        "glow": true,
+        "shadow": "lamp:2048x2048",
+        "buffer": "2728x1260",
+        "ambient": 0.19566,
+        "focus": 0,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 7,
+        "geometries": 154,
+        "textures": 13,
+        "submitMs": 448
+      },
+      "late_night": {
+        "light": {
+          "from": "late_night",
+          "to": "late_night",
+          "weight": 0,
+          "backdrop": "4c5159",
+          "window": {
+            "color": "a5c9ed",
+            "intensity": 0.06160795946666667,
+            "position": [
+              -2.0283184672199797,
+              0.5653047441716946,
+              0.64471291421172
+            ]
+          },
+          "ambient": {
+            "sky": "aebdd8",
+            "ground": "80716e",
+            "intensity": 0.2654782720920529
+          },
+          "lamp": {
+            "color": "ffb169",
+            "intensity": 0.3192263867457157,
+            "sharedIntensity": 0.26,
+            "position": [
+              0.504,
+              0.438,
+              0.088
+            ],
+            "target": [
+              0.383,
+              0.319,
+              0.143
+            ],
+            "angle": 0.7,
+            "penumbra": 0.75
+          },
+          "shadow": {
+            "window": 0,
+            "lamp": 1
+          },
+          "rim": {
+            "color": "a8c6eb",
+            "intensity": 0.10768775111111112,
+            "position": [
+              -0.64,
+              0.5,
+              0.49
+            ]
+          },
+          "rig": "v17-room",
+          "shadowCasters": 1
+        },
+        "time": "01:30",
+        "glow": true,
+        "shadow": "lamp:2048x2048",
+        "buffer": "2728x1260",
+        "ambient": 0.26548,
+        "focus": 0,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 8,
+        "geometries": 154,
+        "textures": 13,
+        "submitMs": 2
+      }
+    },
+    "make": {
+      "light": {
+        "from": "night",
+        "to": "night",
+        "weight": 0,
+        "backdrop": "313f4f",
+        "window": {
+          "color": "b1c9ff",
+          "intensity": 0.0276,
+          "position": [
+            -1.9297203844425272,
+            0.6468336484164896,
+            0.8408837429414364
+          ]
+        },
+        "ambient": {
+          "sky": "cad7f1",
+          "ground": "968c9e",
+          "intensity": 0.19566456000000002
+        },
+        "lamp": {
+          "color": "ffae66",
+          "intensity": 0.5156733939738484,
+          "sharedIntensity": 0.42,
+          "position": [
+            0.504,
+            0.438,
+            0.088
+          ],
+          "target": [
+            0.383,
+            0.319,
+            0.143
+          ],
+          "angle": 0.7,
+          "penumbra": 0.75
+        },
+        "shadow": {
+          "window": 0,
+          "lamp": 1
+        },
+        "rim": {
+          "color": "a8c6eb",
+          "intensity": 0.07,
+          "position": [
+            -0.64,
+            0.5,
+            0.49
+          ]
+        },
+        "rig": "v17-room",
+        "shadowCasters": 1
+      },
+      "time": "21:30",
+      "glow": true,
+      "shadow": "lamp:2048x2048",
+      "buffer": "1904x1260",
+      "ambient": 0.16044,
+      "focus": 1,
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "frames": 51,
+      "geometries": 154,
+      "textures": 13,
+      "submitMs": 1
+    },
+    "together": {
+      "light": {
+        "from": "night",
+        "to": "night",
+        "weight": 0,
+        "backdrop": "313f4f",
+        "window": {
+          "color": "b1c9ff",
+          "intensity": 0.0276,
+          "position": [
+            -1.9297203844425272,
+            0.6468336484164896,
+            0.8408837429414364
+          ]
+        },
+        "ambient": {
+          "sky": "cad7f1",
+          "ground": "968c9e",
+          "intensity": 0.19566456000000002
+        },
+        "lamp": {
+          "color": "ffae66",
+          "intensity": 0.5156733939738484,
+          "sharedIntensity": 0.42,
+          "position": [
+            0.504,
+            0.438,
+            0.088
+          ],
+          "target": [
+            0.383,
+            0.319,
+            0.143
+          ],
+          "angle": 0.7,
+          "penumbra": 0.75
+        },
+        "shadow": {
+          "window": 0,
+          "lamp": 1
+        },
+        "rim": {
+          "color": "a8c6eb",
+          "intensity": 0.07,
+          "position": [
+            -0.64,
+            0.5,
+            0.49
+          ]
+        },
+        "rig": "v17-room",
+        "shadowCasters": 1
+      },
+      "time": "21:30",
+      "glow": true,
+      "shadow": "lamp:2048x2048",
+      "buffer": "1904x1260",
+      "ambient": 0.16044,
+      "focus": 1,
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "frames": 126,
+      "geometries": 154,
+      "textures": 13,
+      "submitMs": 0
+    },
+    "hover": {
+      "now": {
+        "liftMeters": 0.0055,
+        "beforeReleaseFrame": 181,
+        "afterReleaseFrame": 201
+      },
+      "interest": {
+        "liftMeters": 0.0055,
+        "beforeReleaseFrame": 221,
+        "afterReleaseFrame": 241
+      },
+      "thought": {
+        "liftMeters": 0.0055,
+        "beforeReleaseFrame": 261,
+        "afterReleaseFrame": 281
+      },
+      "make": {
+        "liftMeters": 0.0055,
+        "beforeReleaseFrame": 301,
+        "afterReleaseFrame": 321
+      },
+      "together": {
+        "liftMeters": 0.0055,
+        "beforeReleaseFrame": 341,
+        "afterReleaseFrame": 361
+      },
+      "unfinished": {
+        "liftMeters": 0.0055,
+        "beforeReleaseFrame": 381,
+        "afterReleaseFrame": 401
+      }
+    }
+  },
+  "390": {
+    "periods": {
+      "predawn": {
+        "light": {
+          "from": "predawn",
+          "to": "predawn",
+          "weight": 0,
+          "backdrop": "999590",
+          "window": {
+            "color": "ccd9ff",
+            "intensity": 0.6637045282048,
+            "position": [
+              -2.145126165255855,
+              0.39669479345041936,
+              0.3006110044293773
+            ]
+          },
+          "ambient": {
+            "sky": "c3d3eb",
+            "ground": "897e85",
+            "intensity": 0.6892142815998576
+          },
+          "lamp": {
+            "color": "ffc886",
+            "intensity": 0.14487966783074788,
+            "sharedIntensity": 0.118,
+            "position": [
+              0.504,
+              0.438,
+              0.088
+            ],
+            "target": [
+              0.383,
+              0.319,
+              0.143
+            ],
+            "angle": 0.7,
+            "penumbra": 0.75
+          },
+          "shadow": {
+            "window": 0.9546588921282799,
+            "lamp": 0.04534110787172007
+          },
+          "rim": {
+            "color": "a8c6eb",
+            "intensity": 0.17151927808,
+            "position": [
+              -0.64,
+              0.5,
+              0.49
+            ]
+          },
+          "rig": "v17-room",
+          "shadowCasters": 2
+        },
+        "time": "05:15",
+        "glow": true,
+        "shadow": "window:1024x1024",
+        "buffer": "716x616",
+        "ambient": 0.68921,
+        "focus": 0,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 2,
+        "geometries": 154,
+        "textures": 15,
+        "submitMs": 117
+      },
+      "morning": {
+        "light": {
+          "from": "morning",
+          "to": "morning",
+          "weight": 0,
+          "backdrop": "cecbc3",
+          "window": {
+            "color": "e6efff",
+            "intensity": 1.5625468996949334,
+            "position": [
+              -2.1627939488022068,
+              0.36575828259141757,
+              0.19453332295607897
+            ]
+          },
+          "ambient": {
+            "sky": "dce8f9",
+            "ground": "b8a38e",
+            "intensity": 0.9987951749406899
+          },
+          "lamp": {
+            "color": "ffcc8b",
+            "intensity": 0.03928940144562655,
+            "sharedIntensity": 0.032,
+            "position": [
+              0.504,
+              0.438,
+              0.088
+            ],
+            "target": [
+              0.383,
+              0.319,
+              0.143
+            ],
+            "angle": 0.7,
+            "penumbra": 0.75
+          },
+          "shadow": {
+            "window": 1,
+            "lamp": 0
+          },
+          "rim": {
+            "color": "a8c6eb",
+            "intensity": 0.1898761210311111,
+            "position": [
+              -0.64,
+              0.5,
+              0.49
+            ]
+          },
+          "rig": "v17-room",
+          "shadowCasters": 1
+        },
+        "time": "07:30",
+        "glow": false,
+        "shadow": "window:1024x1024",
+        "buffer": "716x616",
+        "ambient": 0.9988,
+        "focus": 0,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 3,
+        "geometries": 154,
+        "textures": 13,
+        "submitMs": 4
+      },
+      "noon": {
+        "light": {
+          "from": "noon",
+          "to": "noon",
+          "weight": 0,
+          "backdrop": "d8cfc0",
+          "window": {
+            "color": "fff9ee",
+            "intensity": 2.691,
+            "position": [
+              -2.1455519892685206,
+              0.46501845421657595,
+              0.17223384854296514
+            ]
+          },
+          "ambient": {
+            "sky": "fbfcff",
+            "ground": "c2b49f",
+            "intensity": 1.4484000000000001
+          },
+          "lamp": {
+            "color": "ffcc8b",
+            "intensity": 0,
+            "sharedIntensity": 0,
+            "position": [
+              0.504,
+              0.438,
+              0.088
+            ],
+            "target": [
+              0.383,
+              0.319,
+              0.143
+            ],
+            "angle": 0.7,
+            "penumbra": 0.75
+          },
+          "shadow": {
+            "window": 1,
+            "lamp": 0
+          },
+          "rim": {
+            "color": "a8c6eb",
+            "intensity": 0.19,
+            "position": [
+              -0.64,
+              0.5,
+              0.49
+            ]
+          },
+          "rig": "v17-room",
+          "shadowCasters": 1
+        },
+        "time": "12:00",
+        "glow": false,
+        "shadow": "window:1024x1024",
+        "buffer": "716x616",
+        "ambient": 1.4484,
+        "focus": 0,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 4,
+        "geometries": 154,
+        "textures": 13,
+        "submitMs": 2
+      },
+      "day": {
+        "light": {
+          "from": "afternoon",
+          "to": "afternoon",
+          "weight": 0,
+          "backdrop": "d5cab6",
+          "window": {
+            "color": "fff4e6",
+            "intensity": 2.4379999999999997,
+            "position": [
+              -2.1564009146782763,
+              0.3966160541163271,
+              0.20477011694064953
+            ]
+          },
+          "ambient": {
+            "sky": "fffaf2",
+            "ground": "c1ad94",
+            "intensity": 1.3668
+          },
+          "lamp": {
+            "color": "ffcc8b",
+            "intensity": 0,
+            "sharedIntensity": 0,
+            "position": [
+              0.504,
+              0.438,
+              0.088
+            ],
+            "target": [
+              0.383,
+              0.319,
+              0.143
+            ],
+            "angle": 0.7,
+            "penumbra": 0.75
+          },
+          "shadow": {
+            "window": 1,
+            "lamp": 0
+          },
+          "rim": {
+            "color": "a8c6eb",
+            "intensity": 0.19,
+            "position": [
+              -0.64,
+              0.5,
+              0.49
+            ]
+          },
+          "rig": "v17-room",
+          "shadowCasters": 1
+        },
+        "time": "15:30",
+        "glow": false,
+        "shadow": "window:1024x1024",
+        "buffer": "716x616",
+        "ambient": 1.3668,
+        "focus": 0,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 5,
+        "geometries": 154,
+        "textures": 13,
+        "submitMs": 2
+      },
+      "dusk": {
+        "light": {
+          "from": "dusk",
+          "to": "dusk",
+          "weight": 0,
+          "backdrop": "8f857e",
+          "window": {
+            "color": "ffd8a4",
+            "intensity": 0.7580454815999998,
+            "position": [
+              -2.1378096930772754,
+              0.4070726215621007,
+              0.3366921397351072
+            ]
+          },
+          "ambient": {
+            "sky": "e4d6dc",
+            "ground": "9a7770",
+            "intensity": 0.5377715494629922
+          },
+          "lamp": {
+            "color": "ffc27f",
+            "intensity": 0.2210028831316493,
+            "sharedIntensity": 0.18,
+            "position": [
+              0.504,
+              0.438,
+              0.088
+            ],
+            "target": [
+              0.383,
+              0.319,
+              0.143
+            ],
+            "angle": 0.7,
+            "penumbra": 0.75
+          },
+          "shadow": {
+            "window": 0.39358600583090386,
+            "lamp": 0.6064139941690961
+          },
+          "rim": {
+            "color": "a8c6eb",
+            "intensity": 0.1454437688888889,
+            "position": [
+              -0.64,
+              0.5,
+              0.49
+            ]
+          },
+          "rig": "v17-room",
+          "shadowCasters": 2
+        },
+        "time": "18:15",
+        "glow": true,
+        "shadow": "window:1024x1024",
+        "buffer": "716x616",
+        "ambient": 0.53777,
+        "focus": 0,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 6,
+        "geometries": 154,
+        "textures": 15,
+        "submitMs": 3
+      },
+      "night": {
+        "light": {
+          "from": "night",
+          "to": "night",
+          "weight": 0,
+          "backdrop": "313f4f",
+          "window": {
+            "color": "b1c9ff",
+            "intensity": 0.0276,
+            "position": [
+              -1.9297203844425272,
+              0.6468336484164896,
+              0.8408837429414364
+            ]
+          },
+          "ambient": {
+            "sky": "cad7f1",
+            "ground": "968c9e",
+            "intensity": 0.19566456000000002
+          },
+          "lamp": {
+            "color": "ffae66",
+            "intensity": 0.5156733939738484,
+            "sharedIntensity": 0.42,
+            "position": [
+              0.504,
+              0.438,
+              0.088
+            ],
+            "target": [
+              0.383,
+              0.319,
+              0.143
+            ],
+            "angle": 0.7,
+            "penumbra": 0.75
+          },
+          "shadow": {
+            "window": 0,
+            "lamp": 1
+          },
+          "rim": {
+            "color": "a8c6eb",
+            "intensity": 0.07,
+            "position": [
+              -0.64,
+              0.5,
+              0.49
+            ]
+          },
+          "rig": "v17-room",
+          "shadowCasters": 1
+        },
+        "time": "21:30",
+        "glow": true,
+        "shadow": "lamp:1024x1024",
+        "buffer": "716x616",
+        "ambient": 0.19566,
+        "focus": 0,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 7,
+        "geometries": 154,
+        "textures": 13,
+        "submitMs": 109
+      },
+      "late_night": {
+        "light": {
+          "from": "late_night",
+          "to": "late_night",
+          "weight": 0,
+          "backdrop": "4c5159",
+          "window": {
+            "color": "a5c9ed",
+            "intensity": 0.06160795946666667,
+            "position": [
+              -2.0283184672199797,
+              0.5653047441716946,
+              0.64471291421172
+            ]
+          },
+          "ambient": {
+            "sky": "aebdd8",
+            "ground": "80716e",
+            "intensity": 0.2654782720920529
+          },
+          "lamp": {
+            "color": "ffb169",
+            "intensity": 0.3192263867457157,
+            "sharedIntensity": 0.26,
+            "position": [
+              0.504,
+              0.438,
+              0.088
+            ],
+            "target": [
+              0.383,
+              0.319,
+              0.143
+            ],
+            "angle": 0.7,
+            "penumbra": 0.75
+          },
+          "shadow": {
+            "window": 0,
+            "lamp": 1
+          },
+          "rim": {
+            "color": "a8c6eb",
+            "intensity": 0.10768775111111112,
+            "position": [
+              -0.64,
+              0.5,
+              0.49
+            ]
+          },
+          "rig": "v17-room",
+          "shadowCasters": 1
+        },
+        "time": "01:30",
+        "glow": true,
+        "shadow": "lamp:1024x1024",
+        "buffer": "716x616",
+        "ambient": 0.26548,
+        "focus": 0,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 8,
+        "geometries": 154,
+        "textures": 13,
+        "submitMs": 2
+      }
+    },
+    "make": {
+      "light": {
+        "from": "night",
+        "to": "night",
+        "weight": 0,
+        "backdrop": "313f4f",
+        "window": {
+          "color": "b1c9ff",
+          "intensity": 0.0276,
+          "position": [
+            -1.9297203844425272,
+            0.6468336484164896,
+            0.8408837429414364
+          ]
+        },
+        "ambient": {
+          "sky": "cad7f1",
+          "ground": "968c9e",
+          "intensity": 0.19566456000000002
+        },
+        "lamp": {
+          "color": "ffae66",
+          "intensity": 0.5156733939738484,
+          "sharedIntensity": 0.42,
+          "position": [
+            0.504,
+            0.438,
+            0.088
+          ],
+          "target": [
+            0.383,
+            0.319,
+            0.143
+          ],
+          "angle": 0.7,
+          "penumbra": 0.75
+        },
+        "shadow": {
+          "window": 0,
+          "lamp": 1
+        },
+        "rim": {
+          "color": "a8c6eb",
+          "intensity": 0.07,
+          "position": [
+            -0.64,
+            0.5,
+            0.49
+          ]
+        },
+        "rig": "v17-room",
+        "shadowCasters": 1
+      },
+      "time": "21:30",
+      "glow": true,
+      "shadow": "lamp:1024x1024",
+      "buffer": "716x616",
+      "ambient": 0.16044,
+      "focus": 1,
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "frames": 51,
+      "geometries": 154,
+      "textures": 13,
+      "submitMs": 2
+    },
+    "together": {
+      "light": {
+        "from": "night",
+        "to": "night",
+        "weight": 0,
+        "backdrop": "313f4f",
+        "window": {
+          "color": "b1c9ff",
+          "intensity": 0.0276,
+          "position": [
+            -1.9297203844425272,
+            0.6468336484164896,
+            0.8408837429414364
+          ]
+        },
+        "ambient": {
+          "sky": "cad7f1",
+          "ground": "968c9e",
+          "intensity": 0.19566456000000002
+        },
+        "lamp": {
+          "color": "ffae66",
+          "intensity": 0.5156733939738484,
+          "sharedIntensity": 0.42,
+          "position": [
+            0.504,
+            0.438,
+            0.088
+          ],
+          "target": [
+            0.383,
+            0.319,
+            0.143
+          ],
+          "angle": 0.7,
+          "penumbra": 0.75
+        },
+        "shadow": {
+          "window": 0,
+          "lamp": 1
+        },
+        "rim": {
+          "color": "a8c6eb",
+          "intensity": 0.07,
+          "position": [
+            -0.64,
+            0.5,
+            0.49
+          ]
+        },
+        "rig": "v17-room",
+        "shadowCasters": 1
+      },
+      "time": "21:30",
+      "glow": true,
+      "shadow": "lamp:1024x1024",
+      "buffer": "716x616",
+      "ambient": 0.16044,
+      "focus": 1,
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "frames": 126,
+      "geometries": 154,
+      "textures": 13,
+      "submitMs": 0
+    }
+  },
+  "reduced": "six hover offsets remain zero",
+  "resources": [
+    {
+      "cycle": 1,
+      "mounted": [
+        154,
+        13
+      ],
+      "lost": true,
+      "signedOff": true,
+      "rendererAfterDispose": {
+        "geometries": 0,
+        "textures": 1
+      },
+      "fallbackTextures": 4,
+      "sceneTextures": 0,
+      "sceneBuffers": 0
+    },
+    {
+      "cycle": 2,
+      "mounted": [
+        154,
+        13
+      ],
+      "lost": true,
+      "signedOff": true,
+      "rendererAfterDispose": {
+        "geometries": 0,
+        "textures": 1
+      },
+      "fallbackTextures": 4,
+      "sceneTextures": 0,
+      "sceneBuffers": 0
+    },
+    {
+      "cycle": 3,
+      "mounted": [
+        154,
+        13
+      ],
+      "lost": true,
+      "signedOff": true,
+      "rendererAfterDispose": {
+        "geometries": 0,
+        "textures": 1
+      },
+      "fallbackTextures": 4,
+      "sceneTextures": 0,
+      "sceneBuffers": 0
+    },
+    {
+      "cycle": 4,
+      "mounted": [
+        154,
+        13
+      ],
+      "lost": true,
+      "signedOff": true,
+      "rendererAfterDispose": {
+        "geometries": 0,
+        "textures": 1
+      },
+      "fallbackTextures": 4,
+      "sceneTextures": 0,
+      "sceneBuffers": 0
+    },
+    {
+      "cycle": 5,
+      "mounted": [
+        154,
+        13
+      ],
+      "lost": true,
+      "signedOff": true,
+      "rendererAfterDispose": {
+        "geometries": 0,
+        "textures": 1
+      },
+      "fallbackTextures": 4,
+      "sceneTextures": 0,
+      "sceneBuffers": 0
+    }
+  ],
+  "diagnostics": {
+    "warnings": [],
+    "errors": [],
+    "pageErrors": [],
+    "externalRequestLog": []
+  }
+}

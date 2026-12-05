@@ -1,10 +1,10 @@
 {
   "task": "立体手记 · Google Antigravity 整站美术交接",
-  "phase": "Gate 4 作者已审定通过：全站 Phase 0–10（34 个小阶段）与 终版候选_V16.zip（1757 files，SHA-256 00f2fec57718...）正式通过终审；仍停留在 antigravity/redesign 分支，未合并 main、未公网部署，等待作者下一步指令",
-  "date": "2026-12-04",
+  "phase": "V17 · Gate E-r1 等待最终拍板",
+  "date": "2026-12-05",
   "additionalCostCny": 0,
   "deployed": false,
-  "branch": "antigravity/redesign",
+  "branch": "codex/v17-immersion",
   "mainBaseline": "432aeebc997ca79be9657d24426c98e9cf1fec5e",
   "workingStyleRef": "origin/handoff/project-working-style:PROJECT_WORKING_STYLE.md",
   "handoff": {
@@ -17,12 +17,20 @@
     "gate4ApprovedAt": "2026-12-04T02:20:25-08:00",
     "codexModel": "gpt-6.2-astra",
     "codexReasoningEffort": "high",
-    "codexFallbackChain": ["gpt-6.2-astra", "gpt-6.2-sol", "default"],
+    "codexFallbackChain": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "default"
+    ],
     "taskFile": "交付/codex_tasks/10.2-r1.md",
     "candidateBranch": "antigravity/redesign",
     "reviewBranch": "handoff/codex-reviews",
     "reviewPathFormat": "reviews/10.2-r1-<short8>.json",
-    "supportedVerdicts": ["PASS", "FIX", "BLOCKED"],
+    "supportedVerdicts": [
+      "PASS",
+      "FIX",
+      "BLOCKED"
+    ],
     "masterWorkflow": "交付/总控与双AI自动化协作总流程.md",
     "gate1Brief": "交付/Gate1_审核简报.md",
     "gate2Brief": "交付/Gate2_审核简报.md",
@@ -75,7 +83,40 @@
         "verdict": "FIX_ESCALATED_TO_GATE1 (20/20 browser PASS; 390 bottom whitespace -> Gate 1 layout choice, history-forward resume focus queued for Batch 2.1)"
       }
     ],
-    "nextBatch": "Gate 1 作者拍板后进入 自动批次 2（2.1 ~ 4.3，直达 Gate 2）"
+    "nextBatch": "Gate 1 作者拍板后进入 自动批次 2（2.1 ~ 4.3，直达 Gate 2）",
+    "v16CandidateAtHandoff": {
+      "name": "二版整站",
+      "snapshot": "版本快照/二版整站.zip",
+      "snapshotSha256": "eb5e00b60f6ff9233ea1bb5187ff5dff7e60b2e2c7b7b45c0ed80c935818fec0",
+      "snapshotReceipt": "版本快照/二版整站.json",
+      "previewServer": "npm run preview (vite preview --host 127.0.0.1 --port 4285 --strictPort, allowedHosts: true)",
+      "modes": {
+        "unifiedDefault": "http://127.0.0.1:4285/",
+        "physicalComparison": "http://127.0.0.1:4285/?style=physical",
+        "editorialComparison": "http://127.0.0.1:4285/?style=editorial",
+        "v15BaselineComparison": "http://127.0.0.1:4288/"
+      },
+      "modifiedFiles": [
+        "site/vite.config.js",
+        "site/src/desk/a24-b2-quality.mjs",
+        "site/src/desk/a24-hybrid-renderer.mjs",
+        "site/src/desk/DeskHome.jsx",
+        "site/src/desk/desk-home.css",
+        "site/src/lighting/scene-lighting.js",
+        "site/src/scene/room-scene.js",
+        "site/src/scene/map-scene.js",
+        "site/src/redesign-theme.css",
+        "site/src/main.jsx"
+      ],
+      "skillsUsed": [
+        "context-checkpoint（分批读取、多版本快照保存与断点更新）",
+        "frontend-design（首轮双方向对照、场景设置内建一键版式切换、散页/星图与全站中文编辑式排版统一）",
+        "spatial-scene（书桌底板暖光校色、256x256 程序化棉纸纹理、2048/1024 PCFShadowMap 与房间/图谱 2x DPR 清晰度升级）",
+        "web-acceptance（Chromium 1440/390 真机截屏对比、像素采集与 0 报错/0 告警全路线回归）",
+        "reference-motion（保留开卡、P110 126->126 滚动恢复、P105 即点收起与焦点回位契约）",
+        "public-release（复用既有授权素材、零外部新增版权依赖、仅私有回环预览）"
+      ]
+    }
   },
   "input": {
     "frozenSha256": "6d0cc61571d27cf015a4f9077bbf6e7b21aabba33e18028a7d69c00b2e0fa480",
@@ -92,40 +133,16 @@
     "snapshotSha256": "ac3c35c68db7f99d2b52755c9fcb894eb468038e39ad0711dc5e2031a7b6681d"
   },
   "candidate": {
-    "name": "二版整站",
-    "snapshot": "版本快照/二版整站.zip",
-    "snapshotSha256": "eb5e00b60f6ff9233ea1bb5187ff5dff7e60b2e2c7b7b45c0ed80c935818fec0",
-    "snapshotReceipt": "版本快照/二版整站.json",
-    "previewServer": "npm run preview (vite preview --host 127.0.0.1 --port 4285 --strictPort, allowedHosts: true)",
-    "modes": {
-      "unifiedDefault": "http://127.0.0.1:4285/",
-      "physicalComparison": "http://127.0.0.1:4285/?style=physical",
-      "editorialComparison": "http://127.0.0.1:4285/?style=editorial",
-      "v15BaselineComparison": "http://127.0.0.1:4288/"
-    },
-    "modifiedFiles": [
-      "site/vite.config.js",
-      "site/src/desk/a24-b2-quality.mjs",
-      "site/src/desk/a24-hybrid-renderer.mjs",
-      "site/src/desk/DeskHome.jsx",
-      "site/src/desk/desk-home.css",
-      "site/src/lighting/scene-lighting.js",
-      "site/src/scene/room-scene.js",
-      "site/src/scene/map-scene.js",
-      "site/src/redesign-theme.css",
-      "site/src/main.jsx"
-    ],
-    "skillsUsed": [
-      "context-checkpoint（分批读取、多版本快照保存与断点更新）",
-      "frontend-design（首轮双方向对照、场景设置内建一键版式切换、散页/星图与全站中文编辑式排版统一）",
-      "spatial-scene（书桌底板暖光校色、256x256 程序化棉纸纹理、2048/1024 PCFShadowMap 与房间/图谱 2x DPR 清晰度升级）",
-      "web-acceptance（Chromium 1440/390 真机截屏对比、像素采集与 0 报错/0 告警全路线回归）",
-      "reference-motion（保留开卡、P110 126->126 滚动恢复、P105 即点收起与焦点回位契约）",
-      "public-release（复用既有授权素材、零外部新增版权依赖、仅私有回环预览）"
-    ]
+    "name": "立体沉浸_V17",
+    "preview": "http://127.0.0.1:4390/",
+    "dist": "回退预览/17.3-r1/final/dist",
+    "snapshot": "版本快照/立体沉浸_V17.zip",
+    "snapshotReceipt": "交付/V17_终审总检/17.3-r1-snapshot.json",
+    "manifestSha256": "771b72a42d23f258844229aae39c6469c047645091994d2e2cdeeb839d46e557",
+    "snapshotSha256": "ab528078fe0e01af131e08635d151fbffbe4d64dd48e2dd8c1546f15493edc4e"
   },
   "source": "site/",
-  "preview": "http://127.0.0.1:4285/",
+  "preview": "http://127.0.0.1:4390/",
   "author": {
     "wideLayout": null,
     "narrowLayout": null,
@@ -179,10 +196,13 @@
     "scope": "私有 Linux 工作区回环预览实测"
   },
   "pending": [
-    "作者在私有预览中体验全部页面并在「场景设置 → 版式对照」中选定偏好的首页入口形式",
-    "按作者审定结果开展第三轮定向打磨（如书本左页视觉平衡、390 窄屏比例、或 Blender 重烘环境底板/树影）",
-    "真机、移动GPU、Safari、读屏及设备听感验收",
-    "取得针对最终完整散列的单独授权后再考虑公网发布"
+    "Gate E-r1 等待作者最终拍板。公网发布须另行授权。",
+    "iOS/macOS Safari 帧率与触摸惯性",
+    "物理扬声器听感",
+    "VoiceOver/NVDA 真实播报",
+    "低端移动 GPU 热量与降频",
+    "物理打印机输出",
+    "驱动级显存字节"
   ],
   "files": {
     "start": "START_HERE.md",
@@ -190,10 +210,275 @@
     "workingStyle": "origin/handoff/project-working-style:PROJECT_WORKING_STYLE.md",
     "prompt": "启动提示词.txt",
     "result": "交付/README.md",
-    "visualEvidenceDir": "交付/首轮视觉验收/",
-    "verificationReport": "交付/首轮视觉验收/verification_report.json",
-    "summary": "交接核对.md"
+    "visualEvidenceDir": "交付/V17_终审总检",
+    "verificationReport": "交付/V17_终审总检/v17_final_compliance_audit.json",
+    "summary": "交付/V17_GateE_立体沉浸终审与发布授权简报.md"
   },
-  "next": "请作者在预览中体验 二版整站（含场景设置内一键切换融合/实物/编辑三套首页版式）并审阅 交付/首轮视觉验收/ 截屏，确认偏好的方向与第三轮重点优化项。",
-  "scope": "私有 Linux 工作区与回环预览"
+  "next": "Gate E-r1 等待作者最终拍板。公网发布须另行授权。",
+  "scope": "Windows 本机生产构建、回环预览和 codex/v17-immersion 工作分支",
+  "v17": {
+    "sourceSha": "ca7419cae72b75e431ecc228fd78f698eac82394",
+    "v16MainSha": "b8e52a99568763351d521d662b6e72c5bd7f8963",
+    "baseline": "回退预览/V16基线",
+    "workOrderRef": "8b2eddfef51e5584145ac7a5c3b0994323a08217",
+    "additionalCostCny": 0,
+    "stage": "17.3-r1",
+    "status": "awaiting_final_gate_e_r1_decision",
+    "gateA2": {
+      "sha": "40672bb45e618ed3e7a0a82f7c951e1ad6eb3fac",
+      "authorDecision": "approved",
+      "snapshotSha256": "a21460d379b168988180c8bba302ad97183990ea903e946472d02e7f55e57610"
+    },
+    "actualModel": "gpt-6.2-sol",
+    "report": "交付/V17_GateE_立体沉浸终审与发布授权简报.md",
+    "runtimeReport": "交付/V17_视觉验收/17_2_stress_fault_a11y_report.json",
+    "routeReport": "交付/V17_终审总检/17.3-r1-routes.json",
+    "snapshot": "版本快照/立体沉浸_V17.zip",
+    "nextStageRange": [],
+    "preview": "http://127.0.0.1:4390/",
+    "unmeasured": [
+      "iOS/macOS Safari 帧率与触摸惯性",
+      "物理扬声器听感",
+      "VoiceOver/NVDA 真实播报",
+      "低端移动 GPU 热量与降频",
+      "物理打印机输出",
+      "驱动级显存字节"
+    ],
+    "stageBaseSha": "2f8234d1264b2bf85b606a0331fc988b35de206b",
+    "candidateManifestSha256": "771b72a42d23f258844229aae39c6469c047645091994d2e2cdeeb839d46e557",
+    "gateB2": {
+      "sha": "2e11f9d4793a4d3b3601e5a2b7c2fb5c8ee5573a",
+      "authorDecision": "approved",
+      "snapshotSha256": "cad0d9786461c2fcb7ba76bd37dc6027d19cc1c400341af9943d8df2513eb2e8"
+    },
+    "gateC": {
+      "authorDecision": "rework_requested",
+      "antigravityDecision": "pending",
+      "routeChecksPassed": 18,
+      "nightContrast": 6.8125
+    },
+    "gateC2": {
+      "stage": "14.7",
+      "authorDecision": "approved",
+      "antigravityDecision": "approved",
+      "technicalVerdict": "PASS_ROOM_SCOPE",
+      "siteRoutesPassed": 18,
+      "objectHitAndRefocus": {
+        "1440": 6,
+        "390": 6
+      },
+      "releasedContexts": 5,
+      "roomNightContrast": 9.1,
+      "roomLateNightContrast": 8.75,
+      "minUiContrast": 9.51,
+      "minFolioContrast": 8.43,
+      "protectedFilesByteIdentical": 160,
+      "rawFrames": "交付/V17_视觉验收/GateC2/14.7-raw",
+      "sevenClocks": "交付/V17_视觉验收/GateC2/00_room_seven_clocks.png",
+      "laterGateCriteria": [
+        "图谱同位视觉差异、62vh、悬链 TubeGeometry",
+        "散页 3D 跟手 Tilt"
+      ],
+      "approvalSource": "作者在当前对话确认已联合审定通过",
+      "approvedCandidate": "b95165a785ee2fdbe8ade997606bd600afa1791f"
+    },
+    "previewDist": "回退预览/17.3-r1/final/dist",
+    "candidateManifest": "交付/V17_终审总检/17.3-r1-members.json",
+    "snapshotReceipt": "交付/V17_终审总检/17.3-r1-snapshot.json",
+    "rollback": {
+      "14.6": {
+        "commit": "e8f9f1e8fce4f5677eb2fdab2c32deef6cb74aea",
+        "preview": "http://127.0.0.1:4346/#spaces",
+        "dist": "回退预览/14.6/candidate/dist",
+        "snapshot": "版本快照/V17_14.6_七时段摄影棚环幕.zip"
+      },
+      "gateC": {
+        "commit": "b7b6bbe",
+        "preview": "http://127.0.0.1:4344/#spaces",
+        "dist": "回退预览/14.4/交付版"
+      },
+      "v16": {
+        "preview": "http://127.0.0.1:4348/",
+        "dist": "回退预览/V16基线"
+      },
+      "gateC2": {
+        "commit": "b95165a785ee2fdbe8ade997606bd600afa1791f",
+        "preview": "http://127.0.0.1:4347/#spaces",
+        "dist": "回退预览/14.7/final/dist",
+        "snapshot": "版本快照/V17_GateC2_画满级微缩艺廊屋.zip",
+        "snapshotSha256": "2cb5541a8739912da8f00b4b19c13186e08e762af782227c0c85c37bc879e268"
+      },
+      "15.1": {
+        "commit": "6bcba0fea76fd734909f093985decadc4b552ce3",
+        "preview": "http://127.0.0.1:4352/#map/person/052",
+        "dist": "回退预览/15.1/release/dist",
+        "snapshot": "版本快照/V17_15_1_立体软木板与图钉.zip",
+        "snapshotSha256": "6ce1542ed9002d089d7707507863ad3ae9a88566b2cb026c1e5ee3404cbf1054"
+      },
+      "15.2": {
+        "commit": "fa35c0fdc71b426343607407b2d11c652322e250",
+        "preview": "http://127.0.0.1:4356/#map/person/052",
+        "dist": "回退预览/15.2/candidate/dist",
+        "snapshot": "版本快照/V17_15_2_3D垂坠悬链棉线.zip",
+        "snapshotSha256": "fb73288a0cd8f3ae06b99abd162f897d77df8d7475347e43849396ffd9b0eac3"
+      },
+      "15.3": {
+        "commit": "b007854a6c6ae5fb22a5b7017caf304c7a19d5ef",
+        "preview": "http://127.0.0.1:4360/#map/person/052",
+        "dist": "回退预览/15.3/release/dist",
+        "snapshot": "版本快照/V17_15_3_3D飞移聚焦与档案联动.zip",
+        "snapshotSha256": "29a47be3882644a56cc5b4a7160be6b1e91d0537400ce0908ee072fb5721d542"
+      },
+      "gateD": {
+        "commit": "a9c4bf332b4f3027b69c9d7d31a22d578f62ca2a",
+        "preview": "http://127.0.0.1:4362/#map/person/052",
+        "dist": "回退预览/15.4/final/dist",
+        "snapshot": "版本快照/V17_GateD_3D软木悬链案板.zip",
+        "snapshotSha256": "e8e52369d5e785f36df19856ff472c36c8c2b4eb445449fa133877091111d66d"
+      },
+      "15.5": {
+        "commit": "3a7dd88e19dee465b71fa15fbf4112e7fde57d38",
+        "preview": "http://127.0.0.1:4365/#map/person/052",
+        "dist": "回退预览/15.5/final/dist",
+        "snapshot": "版本快照/V17_15_5_艺廊亚麻展板.zip",
+        "snapshotSha256": "3b0525e37dd9fc940e0e649542366568e5bda9d14376d7ec2d1c14d31e5eb3e2"
+      },
+      "15.6": {
+        "commit": "5ae365618f4887fd80884a47fa94f8f5a1775f8a",
+        "preview": "http://127.0.0.1:4366/#map/person/052",
+        "dist": "回退预览/15.6/final/dist",
+        "snapshot": "版本快照/V17_15_6_七时段艺廊柔光.zip",
+        "snapshotSha256": "92a157f83afc2c8ab6d981221e89a933ca88c164456a1264ed71fedc0a00eb39"
+      },
+      "gateD2": {
+        "commit": "3491b5e21f1694e8c7020898b7b00ba5e35bfe92",
+        "preview": "http://127.0.0.1:4367/#map/person/052",
+        "dist": "回退预览/15.7/final/dist",
+        "snapshot": "版本快照/V17_GateD2_艺廊亚麻线索展板.zip",
+        "snapshotSha256": "2029dc4ebc4b9ce04fde2432d16efa98bfd4b92f12d4cd62f78f9a580af120da"
+      },
+      "16.1": {
+        "commit": "8f5dee63f0c0a3b335ec3bda269aa645a5c700c0",
+        "preview": "http://127.0.0.1:4373/#fragments",
+        "dist": "回退预览/16.1/final/release",
+        "snapshot": "版本快照/V17_16_1_散页3D拾卡物理.zip",
+        "snapshotSha256": "51b6f0017547f86b7bbbf8404df92fcf51d55729fef3a1ca3a8e613542dd6239"
+      },
+      "16.2": {
+        "commit": "50b7958a98f74a46337beaaa33843c19f92baf1e",
+        "preview": "http://127.0.0.1:4374/#fragments",
+        "dist": "回退预览/16.2/final/release",
+        "snapshot": "版本快照/V17_16_2_立体纸雕星象盘.zip",
+        "snapshotSha256": "fed96d26b1c8730c5d2460c7a370707e59b8123ebff979b0b1ebc4cff6db7e12"
+      },
+      "16.3": {
+        "commit": "af44be0b16ecaa8f4c62fcb77a0d341643cb78aa",
+        "preview": "http://127.0.0.1:4380/#/content",
+        "dist": "回退预览/16.3/final/gate",
+        "snapshot": "版本快照/V17_16_3_全站器物语言统合.zip",
+        "snapshotSha256": "fc381d2f8b55771a82f0c682761f4f17f24ac9cd236b338a3132434c3cec74e3"
+      },
+      "17.1": {
+        "commit": "cf7ad400d0727a94fdf0de40e7a3f19531da9a81",
+        "preview": "http://127.0.0.1:4383/",
+        "dist": "回退预览/17.1/final/release",
+        "snapshot": "版本快照/V17_17_1_V17性能资产瘦身.zip",
+        "snapshotSha256": "20a7c2c36940ed9ac413abf3278f07d6cc52b32e4c09738b8b8e422bdb9bd14e"
+      },
+      "17.2": {
+        "commit": "af09e6d2a98927754e08cab01ff521b7c8b51298",
+        "snapshot": "版本快照/V17_17_2_极限压测与无障碍总检.zip",
+        "preview": "http://127.0.0.1:4387/",
+        "dist": "回退预览/17.2/final/gate",
+        "snapshotSha256": "44893a82d97d261bdd27287e8a4b9509abee5ca91673d3b2a282f650ff6cba81"
+      },
+      "17.3": {
+        "commit": "2f8234d1264b2bf85b606a0331fc988b35de206b",
+        "preview": "http://127.0.0.1:4388/",
+        "dist": "回退预览/17.3/final/dist",
+        "snapshot": "版本快照/GateE-2f8234d/立体沉浸_V17.zip",
+        "snapshotSha256": "03204d3bfbf45cb12244124615825d803aca3104d261de69459b50bcff07836b"
+      }
+    },
+    "nextModel": null,
+    "gateD": {
+      "stage": "15.4",
+      "status": "rework_requested",
+      "review": "visual_rework",
+      "technicalVerdict": "PASS_GATE_D",
+      "mapHeightVh": 64,
+      "sourceRef": "a495ce19817765f4cd24510f0a6509da902d2c94",
+      "differentAliasesTested": 10,
+      "nightCanvasContrast": 25.11111111111111,
+      "releaseCycles": 5,
+      "archivesSearched": 155,
+      "authorDecision": "rework_requested",
+      "antigravityDecision": "pending",
+      "nightFolderContrast": 10.314672274724373,
+      "minChromeContrast": 11.307888006011613,
+      "siteRoutesPassed": 18,
+      "protectedFilesByteIdentical": 160
+    },
+    "flightReport": "交付/V17_视觉验收/GateD2/15.7-flight.json",
+    "snapshotSha256": "ab528078fe0e01af131e08635d151fbffbe4d64dd48e2dd8c1546f15493edc4e",
+    "snapshotVerifiedFiles": 2129,
+    "gateD2": {
+      "stage": "15.7",
+      "status": "approved",
+      "next": null,
+      "nextModel": null,
+      "siteRoutesPassed": 18,
+      "aliasesSearched": 155,
+      "releaseCycles": 5,
+      "protectedFilesByteIdentical": 160,
+      "nightCanvasContrast": 9.285714285714286,
+      "lateNightCanvasContrast": 11.8,
+      "lightingComparison": "交付/V17_视觉验收/GateD2/15.6-gate-d-lighting.jpg",
+      "yarnReport": "交付/V17_视觉验收/GateD2/15.6-yarn.json",
+      "technicalVerdict": "PASS_GATE_D2",
+      "authorDecision": "approved",
+      "antigravityDecision": "approved",
+      "minDarkChromeContrast": 9.69550459471225,
+      "minDarkDossierContrast": 10.293020829347311,
+      "mapHeightVh": 64,
+      "rawFrames": "回退预览/15.7/final/delivery-visual/raw",
+      "sevenClocks": "交付/V17_视觉验收/GateD2/00_map_seven_clocks.png",
+      "sameCameraPairs": 5,
+      "approvedCandidate": "3491b5e21f1694e8c7020898b7b00ba5e35bfe92",
+      "approvalSource": "作者在当前对话确认已联合审定通过"
+    },
+    "gateE": {
+      "stage": "17.3-r1",
+      "status": "awaiting_final_gate_e_r1_decision",
+      "nextStage": null,
+      "nextModel": null,
+      "siteRoutesPassed": 18,
+      "secondaryStatesTested": 20,
+      "minSecondaryContrast": 5.7039445184906485,
+      "firstVisitAudioRequests": 0,
+      "externalRequests": 0,
+      "entryBytes": 110776,
+      "maxChunkBytes": 352627,
+      "coldVisits": 11,
+      "stressRounds": 10,
+      "releasedWebglContexts": 40,
+      "faultGroupsPassed": 5,
+      "legacyLinks": 11,
+      "minimumContrast": 5.858506436879617,
+      "keyboardChecks": 8,
+      "unlabeledButtons": 0,
+      "authorDecision": "pending_final_decision",
+      "antigravityDecision": "pending",
+      "publicationAuthorized": false,
+      "protectedFiles": 160,
+      "originalFrames": 27,
+      "comparisonGroups": 8,
+      "reviewedGroups": {
+        "01–06": "approved",
+        "07–08": "art approved, r1 layout pending final decision"
+      }
+    },
+    "complianceAudit": "交付/V17_终审总检/v17_final_compliance_audit.json",
+    "layoutReport": "交付/V17_终审总检/17.3-r1-layout.json"
+  }
 }

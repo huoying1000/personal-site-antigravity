@@ -1,12 +1,18 @@
+import { qualityKey, lowSceneQuality } from '../scene-quality.js';
+import GalleryPoster from './GalleryPoster.jsx';
+import {AmbientLife} from './v17-ambient-life.mjs';
+import {galleryBackground} from '../lighting/gallery-periods.js';
+import {currentPlate,deskV17Enabled} from './v17-clock.mjs';
 import {mediaMode,mediaPath,mediaScale} from './a24-media-b1.mjs';
-import React, { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
-import LightingControl from '../lighting/LightingControl.jsx';
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
+import LightingControl, { GalleryHours } from '../lighting/LightingControl.jsx';
 import SoundControl from '../audio/SoundControl.jsx';
 import { lightingStore } from '../lighting/lighting-store.js';
 import { posterAtMinute } from './a22-poster.mjs';
 import { useDeskIntent } from './a23-intent.mjs';
 import { nightMix } from './a24-hybrid-clock.mjs';
 import './desk-home.css';
+import './gallery-home.css';
 
 const base=import.meta.env.BASE_URL;
 const compact=matchMedia('(max-width: 760px)');
@@ -36,11 +42,6 @@ const entries=[
   ['people','人物与事件','查看人物与事件'],
   ['work','近况与作品','查看近况与作品']
 ];
-const qualityKey='v12:desk-quality:1';
-function initialQuality(){
-  try{return localStorage.getItem(qualityKey)==='low'?'low':'default';}
-  catch{return 'default';}
-}
 
 function DeskPoster({clock,fit,primary}){
   const mode=mediaMode();
@@ -57,14 +58,16 @@ function DeskPoster({clock,fit,primary}){
 }
 
 export default function DeskHome({onEntrance,onBrowse,onSearch,onAsk,askLabel,lastVisit,lastVisitTitle,onContinueLastVisit,active,holdScene,storyVisible,reducedMotion}){
-  const {minute}=useSyncExternalStore(lightingStore.subscribe,lightingStore.getSnapshot);
+  const {minute,mode,gallery}=useSyncExternalStore(lightingStore.subscribe,lightingStore.getSnapshot);
   const fit=useSyncExternalStore(subscribeLayout,compactLayout)?'narrow':'wide';
   const density=useSyncExternalStore(subscribeDensity,readDensity);
   const plateDensity=mediaScale('plate',mediaMode(),fit);
+  const [version,setVersion]=useState(()=>deskV17Enabled()?'v17':'v14');
   const [state,setState]=useState('poster');
+  const posterFailed=useCallback(()=>setVersion('v14'),[]);
   const [hover,setHover]=useState(null);
   const [retry,setRetry]=useState(0);
-  const [quality,setQuality]=useState(initialQuality);
+  const [quality,setQuality]=useState(()=>lowSceneQuality()?'low':'default');
   const [pageHidden,setPageHidden]=useState(()=>typeof document!=='undefined'&&document.hidden);
   const canvas=useRef(null);
   const buttons=useRef({});
@@ -82,7 +85,7 @@ export default function DeskHome({onEntrance,onBrowse,onSearch,onAsk,askLabel,la
     document.addEventListener('visibilitychange',sync);
     return ()=>document.removeEventListener('visibilitychange',sync);
   },[]);
-  useEffect(()=>{live.current?.setLight(minute);},[minute]);
+  useEffect(()=>{live.current?.setLight(minute,mode!=='auto');},[minute,mode]);
   useEffect(()=>{live.current?.setQuality(quality);},[quality]);
 
   useLayoutEffect(()=>{
@@ -96,10 +99,20 @@ export default function DeskHome({onEntrance,onBrowse,onSearch,onAsk,askLabel,la
     let attached=false;
     const fail=()=>{
       if(signal.aborted)return;
+      document.documentElement.dataset.deskGraphics='unavailable';
       setState('fallback');
       control.abort();
       live.current=null;
       commit();
+    };
+    const assetFailure=()=>{
+      if(signal.aborted)return;
+      if(version==='v17'){
+        control.abort();
+        live.current=null;
+        setVersion('v14');
+        commit();
+      }else fail();
     };
     async function launch(){
       if (typeof window.v15A1Gate==='function') await window.v15A1Gate();
@@ -109,9 +122,9 @@ export default function DeskHome({onEntrance,onBrowse,onSearch,onAsk,askLabel,la
         const {mountHomeScene}=await import('./home-scene.js');
         signal.throwIfAborted();
         const host=await mountHomeScene(canvas.current,{
-          signal,fit,light:props.current.minute,quality:props.current.quality,
+          signal,fit,version,light:props.current.minute,quality:props.current.quality,
           onSelect:id=>choose(id,buttons.current[id]),
-          onFoldReady:commit,onHover:setHover,onFailure:fail,
+          onFoldReady:commit,onHover:setHover,onFailure:fail,onAssetFailure:assetFailure,
           onFrame:stats=>{
             if(signal.aborted)return;
             clearTimeout(timeout);
@@ -121,13 +134,18 @@ export default function DeskHome({onEntrance,onBrowse,onSearch,onAsk,askLabel,la
         });
         if(signal.aborted) host.dispose();
         else{
+          document.documentElement.dataset.deskGraphics='ready';
           live.current=host;
           host.setLight(props.current.minute);
           host.setQuality(props.current.quality);
           host.syncReading(props.current.storyVisible);
+          if(buttons.current.story?.matches(':focus-visible'))host.setStoryPreview('focus',true);
         }
       }catch(error){
-        if(!signal.aborted)fail();
+        if(!signal.aborted){
+          if(error?.noDeskGraphics)fail();
+          else assetFailure();
+        }
       }
     }
     frameId=requestAnimationFrame(()=>{frameId=requestAnimationFrame(launch);});
@@ -137,14 +155,19 @@ export default function DeskHome({onEntrance,onBrowse,onSearch,onAsk,askLabel,la
       control.abort();
       live.current=null;
     };
-  },[loadScene,retry,fit,plateDensity,choose,commit]);
+  },[loadScene,retry,fit,plateDensity,version,choose,commit]);
 
   function changeQuality(event){
     const next=event.currentTarget.value;
-    setQuality(next);
+    setQuality(navigator.connection?.saveData?'low':next);
     try{localStorage.setItem(qualityKey,next);}catch{}
   }
-  const poster=posterAtMinute(minute);
+  const [arrivalMinute]=useState(minute);
+  const singlePlate=minute===arrivalMinute || quality==='low';
+  const clock=version==='v17'?(singlePlate?currentPlate(gallery):gallery):null;
+  const vignette=clock && new URLSearchParams(location.search).get('atmosphere')!=='off'
+    ? (['night','late_night'].includes(clock.first)?1-clock.mix:0)+(['night','late_night'].includes(clock.second)?clock.mix:0) : 0;
+  const poster=clock?(clock.mix<.5?clock.first:clock.second):posterAtMinute(minute);
   const flags=new URLSearchParams(location.search);
 
   const layoutParam=flags.get('layout');
@@ -177,7 +200,8 @@ export default function DeskHome({onEntrance,onBrowse,onSearch,onAsk,askLabel,la
     people:{hint:'时间线与线索板',tag:'桌面图板'},
     work:{hint:'六空间 · 作品与手记',tag:'书桌下沿'}
   };
-  return <main className="desk-home v14-desk a2-home redesign-desk" data-layout={edition} data-style={styleMode}>
+  return <main className="desk-home v14-desk a2-home redesign-desk" data-layout={edition} data-style={styleMode}
+    data-desk-version={version} data-desk-light={poster} data-gallery-hour={poster} style={clock?{'--gallery-bg':galleryBackground(clock.first,clock.second,clock.mix)}:undefined}>
     <header className="desk-top">
       <div className="a2-masthead">
         <h1>立体手记</h1>
@@ -210,30 +234,48 @@ export default function DeskHome({onEntrance,onBrowse,onSearch,onAsk,askLabel,la
       </div>
     </header>
     <div className="desk-body">
-      <div className="a2-edition">
-      <div ref={frame} className="desk-frame" data-d2="" data-mode={loadScene?state:'poster'}
+      {clock && <GalleryHours />}
+      <div className="a2-edition" data-desk-version={version}>
+      <div ref={frame} className="desk-frame" data-d2="" data-desk-version={version} data-mode={loadScene?state:'poster'}
           data-light={poster} data-atmosphere={atmosphereActive?'on':'off'} data-poster-minute={minute} data-poster-mix={nightMix(minute)} data-hover={hover||''}
-          style={{'--night-mix':nightMix(minute)}}>
+          style={{'--night-mix':nightMix(minute),'--lamp-edge':vignette}}>
         <div className="v14-stage">
         <picture aria-hidden="true">
+          {clock?<GalleryPoster base={base} fit={fit} clock={clock} manual={mode!=='auto'}
+            reduced={reducedMotion} onError={posterFailed} />:<>
           <DeskPoster key={density+fit+'-day'} clock="day" fit={fit} primary={poster==='day'} />
           <DeskPoster key={density+fit+'-night'} clock="night" fit={fit} primary={poster==='night'} />
+          </>}
         </picture>
-        {loadScene&&<canvas key={retry+'-'+fit+'-'+plateDensity} ref={canvas} className="desk-canvas" aria-hidden="true" />}
+        {loadScene&&<canvas key={version+'-'+retry+'-'+fit+'-'+plateDensity} ref={canvas} className="desk-canvas" aria-hidden="true" />}
         <div className="desk-atmosphere" aria-hidden="true" />
+        {clock && <AmbientLife frame={frame} active={atmosphereActive && new URLSearchParams(location.search).get('atmosphere')!=='off'}
+          period={poster} fit={fit} base={base} />}
         {loadScene&&state==='fallback'&&
           <button type="button" className="desk-retry" onClick={()=>setRetry(current=>current+1)}>重试三维</button>}
         </div>
       </div>
         <nav className="desk-entries" aria-label="书桌入口">
-          {entries.map(([id,title,name])=><button type="button" key={id} ref={node=>{buttons.current[id]=node;}}
+          {entries.map(([id,title,name],index)=><button type="button" key={id} ref={node=>{buttons.current[id]=node;}}
             aria-label={name} data-desk-entry={id} data-highlighted={hover===id}
             data-cover-spaces={id==='people'?'':undefined}
             data-cover-content={id==='work'?'':undefined}
-            onPointerEnter={event=>{if(event.pointerType!=='touch')setHover(id);}}
-            onPointerLeave={()=>setHover(null)}
+            onPointerEnter={event=>{
+              if(event.pointerType==='touch')return;
+              setHover(id);
+              if(id==='story')live.current?.setStoryPreview('pointer',true);
+            }}
+            onPointerLeave={()=>{
+              setHover(null);
+              if(id==='story')live.current?.setStoryPreview('pointer',false);
+            }}
+            onFocus={event=>{
+              if(id==='story')live.current?.setStoryPreview('focus',event.currentTarget.matches(':focus-visible'));
+            }}
+            onBlur={()=>{if(id==='story')live.current?.setStoryPreview('focus',false);}}
             onClick={event=>choose(id,event.currentTarget)}>
               <span className="desk-entry-chip">
+                {version==='v17' && styleMode==='editorial' && <span className="gallery-entry-number" aria-hidden="true">0{index+1}</span>}
                 <span className="desk-entry-title">{title}</span>
                 <small className="desk-entry-meta">{entryMeta[id].hint}</small>
                 <span className="desk-entry-arrow" aria-hidden="true">↗</span>

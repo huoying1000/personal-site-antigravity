@@ -99,11 +99,35 @@ export default function BookScenePreview({ state, onOpen, onSettle, onShowText, 
     closeButton.current.focus({ preventScroll: true });
   }
 
-  function onCanvasClick(event) {
+  function beginInspect(event) {
+    if (phase !== 'overview' || !ready || !event.isPrimary || event.button !== 0) return;
+    const [yaw,pitch] = scene.current.getOrbit();
+    startPointer.current = { id:event.pointerId, x:event.clientX, y:event.clientY, yaw, pitch, moved:false };
+    event.currentTarget.setPointerCapture(event.pointerId);
+  }
+
+  function moveInspect(event) {
     const start = startPointer.current;
+    if (!start || start.id !== event.pointerId || phase !== 'overview') return;
+    const dx = event.clientX-start.x, dy = event.clientY-start.y;
+    start.moved ||= Math.hypot(dx,dy) >= 6;
+    if (start.moved) scene.current?.rotate(start.yaw-dx*.36,start.pitch+dy*.27);
+  }
+
+  function inspectWithKeys(event) {
+    const step = { ArrowLeft: [-7,0], ArrowRight: [7,0], ArrowUp: [0,-4], ArrowDown: [0,4] }[event.key];
+    if (!step || phase !== 'overview' || !ready) return;
+    event.preventDefault();
+    const [yaw,pitch] = scene.current.getOrbit();
+    scene.current.rotate(yaw+step[0],pitch+step[1]);
+  }
+
+  function endInspect(event) {
+    const start = startPointer.current;
+    if (!start || start.id !== event.pointerId) return;
     startPointer.current = null;
-    if (phase !== 'overview' || !start || Math.hypot(start.x - event.clientX, start.y - event.clientY) > 8) return;
-    if (scene.current?.hitCard(event.clientX, event.clientY)) onOpen(ready);
+    if (phase !== 'overview' || start.moved || Math.hypot(event.clientX-start.x,event.clientY-start.y) >= 6) return;
+    if (scene.current?.hitCard(event.clientX,event.clientY)) onOpen(ready);
   }
 
   return (
@@ -123,15 +147,13 @@ export default function BookScenePreview({ state, onOpen, onSettle, onShowText, 
           <button ref={closeButton} type="button" className="book-preview-close" onClick={() => onBack(true)}>收起预览</button>
         </div>
       </header>
-      <div className={`book-preview-body ${reading ? 'book-is-reading' : ''} ${ready ? 'book-has-scene' : ''}`}>
+      <div className={`book-preview-body ${shouldLoad ? 'book-has-viewport' : ''} ${reading ? 'book-is-reading' : ''} ${ready ? 'book-has-scene' : ''}`}>
         {shouldLoad && <div className="book-preview-viewport" data-book-status={status} aria-busy={loading && !reading}>
           <canvas key={attempt} ref={canvas} className="book-preview-canvas" role="img" aria-label="手记中的意象插画卡"
-            aria-hidden={!ready} onPointerDown={event => { startPointer.current = { x: event.clientX, y: event.clientY }; }}
+            aria-hidden={!ready} tabIndex={ready && phase === 'overview' ? 0 : undefined}
+            aria-description="拖拽或用方向键调整手记视角。" onKeyDown={inspectWithKeys} onPointerDown={beginInspect} onPointerMove={moveInspect} onPointerUp={endInspect}
             onPointerCancel={() => { startPointer.current = null; }}
-            onPointerMove={event => {
-              if (event.pointerType === 'mouse') event.currentTarget.style.cursor =
-                phase === 'overview' && scene.current?.hitCard(event.clientX, event.clientY) ? 'pointer' : '';
-            }} onClick={onCanvasClick} />
+            onLostPointerCapture={() => { startPointer.current = null; }} />
           {!ready && !reading && <div className="book-preview-message">
             {loading ? <div role="status">正在打开手记…</div> : <>
               <div role="status">{status === 'webgl-error' ? '3D 图形暂时不可用。' : '手记模型暂时无法打开。'}</div>
@@ -140,15 +162,20 @@ export default function BookScenePreview({ state, onOpen, onSettle, onShowText, 
           </div>}
         </div>}
         {children}
+        {phase === 'overview' && <aside className="book-exhibit-label">
+          <h3>先把问题问清楚</h3>
+          {ready && <p>拖拽旋转 · 方向键微调 · 点击右页展开纸雕</p>}
+          <div className="book-preview-controls">
+            {ready && <button type="button" onClick={() => scene.current?.rotate(0,0)}>复位视角</button>}
+            <button ref={storyButton} type="button" className="book-preview-motion" onClick={() => onOpen(ready)}
+              onKeyDown={event => {
+                if (event.key !== 'Enter' && event.key !== ' ') return;
+                event.preventDefault();
+                if (!event.repeat) onOpen(ready);
+              }}>阅读《先把问题问清楚》</button>
+          </div>
+        </aside>}
       </div>
-      {phase === 'overview' && <div className="book-preview-controls">
-        <button ref={storyButton} type="button" className="book-preview-motion" onClick={() => onOpen(ready)}
-          onKeyDown={event => {
-            if (event.key !== 'Enter' && event.key !== ' ') return;
-            event.preventDefault();
-            if (!event.repeat) onOpen(ready);
-          }}>阅读《先把问题问清楚》</button>
-      </div>}
       {phase === 'opening' && loading && <div className="book-preview-controls">
         <button type="button" className="book-preview-direct" onClick={onShowText}>直接阅读</button>
       </div>}

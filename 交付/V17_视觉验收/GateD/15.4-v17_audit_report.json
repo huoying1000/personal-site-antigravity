@@ -1,0 +1,1826 @@
+{
+  "version": "0.2-r1",
+  "startedUtc": "2026-12-05T09:13:13.161354+00:00",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "url": "http://127.0.0.1:4362/",
+  "baselineUrl": "http://127.0.0.1:4348/",
+  "checks": {},
+  "errors": [],
+  "warnings": [],
+  "expectedFaultDiagnostics": [
+    {
+      "check": "F2-no-webgl",
+      "width": 390,
+      "level": "error",
+      "text": "THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context.",
+      "url": "http://127.0.0.1:4362/assets/vendor-three-core-BkYv3J7l.js"
+    },
+    {
+      "check": "F3-image-404",
+      "width": 390,
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "http://127.0.0.1:4362/images/illustrations/card-P105.svg"
+    }
+  ],
+  "pageErrors": [],
+  "externalRequestLog": [],
+  "failedRequests": [
+    {
+      "check": "R8",
+      "width": 1440,
+      "url": "http://127.0.0.1:4362/v17/layers-v17.json",
+      "reason": "net::ERR_ABORTED"
+    },
+    {
+      "check": "R8",
+      "width": 1440,
+      "url": "http://127.0.0.1:4362/v17/desk-v17.glb",
+      "reason": "net::ERR_ABORTED"
+    },
+    {
+      "check": "R8",
+      "width": 1440,
+      "url": "http://127.0.0.1:4362/v17/plates/plate-afternoon-wide.webp",
+      "reason": "net::ERR_ABORTED"
+    },
+    {
+      "check": "R8",
+      "width": 1440,
+      "url": "http://127.0.0.1:4362/v17/lighting-v17.json",
+      "reason": "net::ERR_ABORTED"
+    },
+    {
+      "check": "F3-image-404",
+      "width": 390,
+      "url": "http://127.0.0.1:4362/images/illustrations/card-P105.svg",
+      "status": 404
+    }
+  ],
+  "input": "Chromium automation, desktop mouse / emulated mobile touch",
+  "stage": "15.4",
+  "calibration": false,
+  "captures": {
+    "home_1440_dawn": {
+      "full": {
+        "rgbMad": 0.4108054380497055,
+        "luminanceEmd": 0.3745566554708303,
+        "oneMinusSsim": 0.778743889414845
+      },
+      "main": {
+        "rgbMad": 0.24620730126452894,
+        "luminanceEmd": 0.1847146845674697,
+        "oneMinusSsim": 0.7175899493758071
+      },
+      "roiDevicePx": [
+        200,
+        150,
+        2680,
+        1518
+      ],
+      "baseline": {
+        "cssWidth": 1240,
+        "cssHeight": 667,
+        "canvas": [
+          2480,
+          1334
+        ],
+        "stats": {},
+        "readyMs": 1990,
+        "overflowX": 0,
+        "clock": "05:30",
+        "heightVh": 74.11111111111111,
+        "firstVisitAudioRequests": 0
+      },
+      "candidate": {
+        "cssWidth": 1212.109375,
+        "cssHeight": 651.984375,
+        "canvas": [
+          2424,
+          1304
+        ],
+        "stats": {},
+        "readyMs": 1913,
+        "overflowX": 0,
+        "clock": "05:30",
+        "heightVh": 72.44270833333334,
+        "firstVisitAudioRequests": 0
+      },
+      "V01": "PASS",
+      "V02": {
+        "baseline": {
+          "paperP95": 192,
+          "edgeP10": 58,
+          "scene": {
+            "p10": 87,
+            "p50": 132,
+            "p95": 189
+          },
+          "ratio": 3.310344827586207
+        },
+        "candidate": {
+          "paperP95": 173,
+          "edgeP10": 23,
+          "scene": {
+            "p10": 21,
+            "p50": 76,
+            "p95": 178
+          },
+          "ratio": 7.521739130434782
+        }
+      }
+    },
+    "home_1440_noon": {
+      "full": {
+        "rgbMad": 0.15179977810054063,
+        "luminanceEmd": 0.02817467093318809,
+        "oneMinusSsim": 0.5830595178290938
+      },
+      "main": {
+        "rgbMad": 0.2003501216165898,
+        "luminanceEmd": 0.04564030533454657,
+        "oneMinusSsim": 0.6798844154044614
+      },
+      "roiDevicePx": [
+        200,
+        150,
+        2680,
+        1518
+      ],
+      "baseline": {
+        "cssWidth": 1240,
+        "cssHeight": 667,
+        "canvas": [
+          2480,
+          1334
+        ],
+        "stats": {},
+        "readyMs": 1681,
+        "overflowX": 0,
+        "clock": "12:00",
+        "heightVh": 74.11111111111111,
+        "firstVisitAudioRequests": 0
+      },
+      "candidate": {
+        "cssWidth": 1212.109375,
+        "cssHeight": 651.984375,
+        "canvas": [
+          2424,
+          1304
+        ],
+        "stats": {},
+        "readyMs": 1464,
+        "overflowX": 0,
+        "clock": "12:00",
+        "heightVh": 72.44270833333334,
+        "firstVisitAudioRequests": 0
+      },
+      "V01": "PASS",
+      "V02": {
+        "baseline": {
+          "paperP95": 223,
+          "edgeP10": 78,
+          "scene": {
+            "p10": 121,
+            "p50": 193,
+            "p95": 223
+          },
+          "ratio": 2.858974358974359
+        },
+        "candidate": {
+          "paperP95": 244,
+          "edgeP10": 148,
+          "scene": {
+            "p10": 121,
+            "p50": 201,
+            "p95": 244
+          },
+          "ratio": 1.6486486486486487
+        }
+      }
+    },
+    "home_1440_afternoon": {
+      "full": {
+        "rgbMad": 0.17560064023037197,
+        "luminanceEmd": 0.04192294087388042,
+        "oneMinusSsim": 0.5874653191106156
+      },
+      "main": {
+        "rgbMad": 0.22395126613180644,
+        "luminanceEmd": 0.04097054962807609,
+        "oneMinusSsim": 0.6862005349434742
+      },
+      "roiDevicePx": [
+        200,
+        150,
+        2680,
+        1518
+      ],
+      "baseline": {
+        "cssWidth": 1240,
+        "cssHeight": 667,
+        "canvas": [
+          2480,
+          1334
+        ],
+        "stats": {},
+        "readyMs": 1480,
+        "overflowX": 0,
+        "clock": "15:30",
+        "heightVh": 74.11111111111111,
+        "firstVisitAudioRequests": 0
+      },
+      "candidate": {
+        "cssWidth": 1212.109375,
+        "cssHeight": 651.984375,
+        "canvas": [
+          2424,
+          1304
+        ],
+        "stats": {},
+        "readyMs": 1167,
+        "overflowX": 0,
+        "clock": "15:30",
+        "heightVh": 72.44270833333334,
+        "firstVisitAudioRequests": 0
+      },
+      "V01": "PASS",
+      "V02": {
+        "baseline": {
+          "paperP95": 223,
+          "edgeP10": 78,
+          "scene": {
+            "p10": 121,
+            "p50": 193,
+            "p95": 223
+          },
+          "ratio": 2.858974358974359
+        },
+        "candidate": {
+          "paperP95": 232,
+          "edgeP10": 163,
+          "scene": {
+            "p10": 103,
+            "p50": 189,
+            "p95": 233
+          },
+          "ratio": 1.4233128834355828
+        }
+      }
+    },
+    "home_1440_dusk": {
+      "full": {
+        "rgbMad": 0.17406810396998304,
+        "luminanceEmd": 0.06869061894819656,
+        "oneMinusSsim": 0.5846171523864905
+      },
+      "main": {
+        "rgbMad": 0.2216095299104991,
+        "luminanceEmd": 0.08802877324293233,
+        "oneMinusSsim": 0.6732902021067491
+      },
+      "roiDevicePx": [
+        200,
+        150,
+        2680,
+        1518
+      ],
+      "baseline": {
+        "cssWidth": 1240,
+        "cssHeight": 667,
+        "canvas": [
+          2480,
+          1334
+        ],
+        "stats": {},
+        "readyMs": 1466,
+        "overflowX": 0,
+        "clock": "17:45",
+        "heightVh": 74.11111111111111,
+        "firstVisitAudioRequests": 0
+      },
+      "candidate": {
+        "cssWidth": 1212.109375,
+        "cssHeight": 651.984375,
+        "canvas": [
+          2424,
+          1304
+        ],
+        "stats": {},
+        "readyMs": 1471,
+        "overflowX": 0,
+        "clock": "17:45",
+        "heightVh": 72.44270833333334,
+        "firstVisitAudioRequests": 0
+      },
+      "V01": "PASS",
+      "V02": {
+        "baseline": {
+          "paperP95": 208,
+          "edgeP10": 80,
+          "scene": {
+            "p10": 111,
+            "p50": 163,
+            "p95": 207
+          },
+          "ratio": 2.6
+        },
+        "candidate": {
+          "paperP95": 232,
+          "edgeP10": 163,
+          "scene": {
+            "p10": 103,
+            "p50": 189,
+            "p95": 233
+          },
+          "ratio": 1.4233128834355828
+        }
+      }
+    },
+    "home_1440_night": {
+      "full": {
+        "rgbMad": 0.43580741194626,
+        "luminanceEmd": 0.3798547257020092,
+        "oneMinusSsim": 0.8225969115515116
+      },
+      "main": {
+        "rgbMad": 0.23686384359283547,
+        "luminanceEmd": 0.16635769102019227,
+        "oneMinusSsim": 0.7461690356454411
+      },
+      "roiDevicePx": [
+        200,
+        150,
+        2680,
+        1518
+      ],
+      "baseline": {
+        "cssWidth": 1240,
+        "cssHeight": 667,
+        "canvas": [
+          2480,
+          1334
+        ],
+        "stats": {},
+        "readyMs": 1469,
+        "overflowX": 0,
+        "clock": "22:00",
+        "heightVh": 74.11111111111111,
+        "firstVisitAudioRequests": 0
+      },
+      "candidate": {
+        "cssWidth": 1212.109375,
+        "cssHeight": 651.984375,
+        "canvas": [
+          2424,
+          1304
+        ],
+        "stats": {},
+        "readyMs": 1019,
+        "overflowX": 0,
+        "clock": "22:00",
+        "heightVh": 72.44270833333334,
+        "firstVisitAudioRequests": 0
+      },
+      "V01": "PASS",
+      "V02": {
+        "baseline": {
+          "paperP95": 152,
+          "edgeP10": 42,
+          "scene": {
+            "p10": 52,
+            "p50": 85,
+            "p95": 153
+          },
+          "ratio": 3.619047619047619
+        },
+        "candidate": {
+          "paperP95": 191,
+          "edgeP10": 8,
+          "scene": {
+            "p10": 8,
+            "p50": 32,
+            "p95": 183
+          },
+          "ratio": 23.875
+        }
+      }
+    },
+    "home_390_dawn": {
+      "full": {
+        "rgbMad": 0.545686654429801,
+        "luminanceEmd": 0.5243188060928048,
+        "oneMinusSsim": 0.7174998743643043
+      },
+      "main": {
+        "rgbMad": 0.32698316770320707,
+        "luminanceEmd": 0.2658349433223968,
+        "oneMinusSsim": 0.6927309094055658
+      },
+      "roiDevicePx": [
+        42,
+        207,
+        1128,
+        1401
+      ],
+      "baseline": {
+        "cssWidth": 362,
+        "cssHeight": 320,
+        "canvas": [
+          1086,
+          960
+        ],
+        "stats": {},
+        "readyMs": 1443,
+        "overflowX": 0,
+        "clock": "05:30",
+        "heightVh": 37.91469194312796,
+        "firstVisitAudioRequests": 0
+      },
+      "candidate": {
+        "cssWidth": 362,
+        "cssHeight": 320,
+        "canvas": [
+          1086,
+          960
+        ],
+        "stats": {},
+        "readyMs": 1477,
+        "overflowX": 0,
+        "clock": "05:30",
+        "heightVh": 37.91469194312796,
+        "firstVisitAudioRequests": 0
+      },
+      "V01": "PASS",
+      "V02": {
+        "baseline": {
+          "paperP95": 186,
+          "edgeP10": 86,
+          "scene": {
+            "p10": 112,
+            "p50": 143,
+            "p95": 242
+          },
+          "ratio": 2.1627906976744184
+        },
+        "candidate": {
+          "paperP95": 189,
+          "edgeP10": 38,
+          "scene": {
+            "p10": 33,
+            "p50": 74,
+            "p95": 179
+          },
+          "ratio": 4.973684210526316
+        }
+      }
+    },
+    "home_390_noon": {
+      "full": {
+        "rgbMad": 0.11883634696818106,
+        "luminanceEmd": 0.03194063928754013,
+        "oneMinusSsim": 0.3975404869203597
+      },
+      "main": {
+        "rgbMad": 0.1841814534542338,
+        "luminanceEmd": 0.03364354542727722,
+        "oneMinusSsim": 0.5993028264497413
+      },
+      "roiDevicePx": [
+        42,
+        207,
+        1128,
+        1401
+      ],
+      "baseline": {
+        "cssWidth": 362,
+        "cssHeight": 320,
+        "canvas": [
+          1086,
+          960
+        ],
+        "stats": {},
+        "readyMs": 1450,
+        "overflowX": 0,
+        "clock": "12:00",
+        "heightVh": 37.91469194312796,
+        "firstVisitAudioRequests": 0
+      },
+      "candidate": {
+        "cssWidth": 362,
+        "cssHeight": 320,
+        "canvas": [
+          1086,
+          960
+        ],
+        "stats": {},
+        "readyMs": 986,
+        "overflowX": 0,
+        "clock": "12:00",
+        "heightVh": 37.91469194312796,
+        "firstVisitAudioRequests": 0
+      },
+      "V01": "PASS",
+      "V02": {
+        "baseline": {
+          "paperP95": 219,
+          "edgeP10": 124,
+          "scene": {
+            "p10": 149,
+            "p50": 201,
+            "p95": 242
+          },
+          "ratio": 1.7661290322580645
+        },
+        "candidate": {
+          "paperP95": 244,
+          "edgeP10": 191,
+          "scene": {
+            "p10": 145,
+            "p50": 217,
+            "p95": 244
+          },
+          "ratio": 1.2774869109947644
+        }
+      }
+    },
+    "home_390_afternoon": {
+      "full": {
+        "rgbMad": 0.1376729917830497,
+        "luminanceEmd": 0.06178141177211895,
+        "oneMinusSsim": 0.4025959906515866
+      },
+      "main": {
+        "rgbMad": 0.19728655877839668,
+        "luminanceEmd": 0.05352527572442552,
+        "oneMinusSsim": 0.6143444049141769
+      },
+      "roiDevicePx": [
+        42,
+        207,
+        1128,
+        1401
+      ],
+      "baseline": {
+        "cssWidth": 362,
+        "cssHeight": 320,
+        "canvas": [
+          1086,
+          960
+        ],
+        "stats": {},
+        "readyMs": 1433,
+        "overflowX": 0,
+        "clock": "15:30",
+        "heightVh": 37.91469194312796,
+        "firstVisitAudioRequests": 0
+      },
+      "candidate": {
+        "cssWidth": 362,
+        "cssHeight": 320,
+        "canvas": [
+          1086,
+          960
+        ],
+        "stats": {},
+        "readyMs": 1456,
+        "overflowX": 0,
+        "clock": "15:30",
+        "heightVh": 37.91469194312796,
+        "firstVisitAudioRequests": 0
+      },
+      "V01": "PASS",
+      "V02": {
+        "baseline": {
+          "paperP95": 219,
+          "edgeP10": 124,
+          "scene": {
+            "p10": 149,
+            "p50": 201,
+            "p95": 242
+          },
+          "ratio": 1.7661290322580645
+        },
+        "candidate": {
+          "paperP95": 233,
+          "edgeP10": 169,
+          "scene": {
+            "p10": 114,
+            "p50": 203,
+            "p95": 234
+          },
+          "ratio": 1.378698224852071
+        }
+      }
+    },
+    "home_390_dusk": {
+      "full": {
+        "rgbMad": 0.15245986593104272,
+        "luminanceEmd": 0.06693471280033868,
+        "oneMinusSsim": 0.4074071879172403
+      },
+      "main": {
+        "rgbMad": 0.2310707797786785,
+        "luminanceEmd": 0.07570925560287384,
+        "oneMinusSsim": 0.6180570702436236
+      },
+      "roiDevicePx": [
+        42,
+        207,
+        1128,
+        1401
+      ],
+      "baseline": {
+        "cssWidth": 362,
+        "cssHeight": 320,
+        "canvas": [
+          1086,
+          960
+        ],
+        "stats": {},
+        "readyMs": 1478,
+        "overflowX": 0,
+        "clock": "17:45",
+        "heightVh": 37.91469194312796,
+        "firstVisitAudioRequests": 0
+      },
+      "candidate": {
+        "cssWidth": 362,
+        "cssHeight": 320,
+        "canvas": [
+          1086,
+          960
+        ],
+        "stats": {},
+        "readyMs": 1097,
+        "overflowX": 0,
+        "clock": "17:45",
+        "heightVh": 37.91469194312796,
+        "firstVisitAudioRequests": 0
+      },
+      "V01": "PASS",
+      "V02": {
+        "baseline": {
+          "paperP95": 203,
+          "edgeP10": 113,
+          "scene": {
+            "p10": 140,
+            "p50": 174,
+            "p95": 242
+          },
+          "ratio": 1.7964601769911503
+        },
+        "candidate": {
+          "paperP95": 233,
+          "edgeP10": 169,
+          "scene": {
+            "p10": 114,
+            "p50": 203,
+            "p95": 234
+          },
+          "ratio": 1.378698224852071
+        }
+      }
+    },
+    "home_390_night": {
+      "full": {
+        "rgbMad": 0.6037164965498764,
+        "luminanceEmd": 0.5629168324679894,
+        "oneMinusSsim": 0.8003052172212449
+      },
+      "main": {
+        "rgbMad": 0.3458225831872039,
+        "luminanceEmd": 0.25289035301569535,
+        "oneMinusSsim": 0.7322275177054646
+      },
+      "roiDevicePx": [
+        42,
+        207,
+        1128,
+        1401
+      ],
+      "baseline": {
+        "cssWidth": 362,
+        "cssHeight": 320,
+        "canvas": [
+          1086,
+          960
+        ],
+        "stats": {},
+        "readyMs": 1434,
+        "overflowX": 0,
+        "clock": "22:00",
+        "heightVh": 37.91469194312796,
+        "firstVisitAudioRequests": 0
+      },
+      "candidate": {
+        "cssWidth": 362,
+        "cssHeight": 320,
+        "canvas": [
+          1086,
+          960
+        ],
+        "stats": {},
+        "readyMs": 1441,
+        "overflowX": 0,
+        "clock": "22:00",
+        "heightVh": 37.91469194312796,
+        "firstVisitAudioRequests": 0
+      },
+      "V01": "PASS",
+      "V02": {
+        "baseline": {
+          "paperP95": 154,
+          "edgeP10": 42,
+          "scene": {
+            "p10": 57,
+            "p50": 107,
+            "p95": 242
+          },
+          "ratio": 3.6666666666666665
+        },
+        "candidate": {
+          "paperP95": 217,
+          "edgeP10": 10,
+          "scene": {
+            "p10": 10,
+            "p50": 35,
+            "p95": 189
+          },
+          "ratio": 21.7
+        }
+      }
+    },
+    "home_360_dawn": {
+      "full": {
+        "rgbMad": 0.533979784795689,
+        "luminanceEmd": 0.513876556294857,
+        "oneMinusSsim": 0.7246407258611389
+      },
+      "main": {
+        "rgbMad": 0.3290048107380061,
+        "luminanceEmd": 0.27518284140893495,
+        "oneMinusSsim": 0.685322300093001
+      },
+      "roiDevicePx": [
+        42,
+        207,
+        1038,
+        1321
+      ],
+      "baseline": {
+        "cssWidth": 332,
+        "cssHeight": 293.46875,
+        "canvas": [
+          996,
+          880
+        ],
+        "stats": {},
+        "readyMs": 1449,
+        "overflowX": 0,
+        "clock": "05:30",
+        "heightVh": 39.65793918918919,
+        "firstVisitAudioRequests": 0
+      },
+      "candidate": {
+        "cssWidth": 332,
+        "cssHeight": 293.46875,
+        "canvas": [
+          996,
+          880
+        ],
+        "stats": {},
+        "readyMs": 1353,
+        "overflowX": 0,
+        "clock": "05:30",
+        "heightVh": 39.65793918918919,
+        "firstVisitAudioRequests": 0
+      },
+      "V01": "PASS",
+      "V02": {
+        "baseline": {
+          "paperP95": 186,
+          "edgeP10": 87,
+          "scene": {
+            "p10": 112,
+            "p50": 145,
+            "p95": 247
+          },
+          "ratio": 2.1379310344827585
+        },
+        "candidate": {
+          "paperP95": 188,
+          "edgeP10": 38,
+          "scene": {
+            "p10": 34,
+            "p50": 73,
+            "p95": 179
+          },
+          "ratio": 4.947368421052632
+        }
+      }
+    },
+    "home_360_noon": {
+      "full": {
+        "rgbMad": 0.12427502284419496,
+        "luminanceEmd": 0.032567904505813004,
+        "oneMinusSsim": 0.4232609376975557
+      },
+      "main": {
+        "rgbMad": 0.18058019736919304,
+        "luminanceEmd": 0.030775713124614485,
+        "oneMinusSsim": 0.5974413268779306
+      },
+      "roiDevicePx": [
+        42,
+        207,
+        1038,
+        1321
+      ],
+      "baseline": {
+        "cssWidth": 332,
+        "cssHeight": 293.46875,
+        "canvas": [
+          996,
+          880
+        ],
+        "stats": {},
+        "readyMs": 1418,
+        "overflowX": 0,
+        "clock": "12:00",
+        "heightVh": 39.65793918918919,
+        "firstVisitAudioRequests": 0
+      },
+      "candidate": {
+        "cssWidth": 332,
+        "cssHeight": 293.46875,
+        "canvas": [
+          996,
+          880
+        ],
+        "stats": {},
+        "readyMs": 1451,
+        "overflowX": 0,
+        "clock": "12:00",
+        "heightVh": 39.65793918918919,
+        "firstVisitAudioRequests": 0
+      },
+      "V01": "PASS",
+      "V02": {
+        "baseline": {
+          "paperP95": 219,
+          "edgeP10": 124,
+          "scene": {
+            "p10": 149,
+            "p50": 201,
+            "p95": 247
+          },
+          "ratio": 1.7661290322580645
+        },
+        "candidate": {
+          "paperP95": 244,
+          "edgeP10": 192,
+          "scene": {
+            "p10": 147,
+            "p50": 217,
+            "p95": 244
+          },
+          "ratio": 1.2708333333333333
+        }
+      }
+    },
+    "home_360_afternoon": {
+      "full": {
+        "rgbMad": 0.1424787210958235,
+        "luminanceEmd": 0.06313554240515025,
+        "oneMinusSsim": 0.4299297381848193
+      },
+      "main": {
+        "rgbMad": 0.19355135188552286,
+        "luminanceEmd": 0.05535111544852271,
+        "oneMinusSsim": 0.6129589539962104
+      },
+      "roiDevicePx": [
+        42,
+        207,
+        1038,
+        1321
+      ],
+      "baseline": {
+        "cssWidth": 332,
+        "cssHeight": 293.46875,
+        "canvas": [
+          996,
+          880
+        ],
+        "stats": {},
+        "readyMs": 1441,
+        "overflowX": 0,
+        "clock": "15:30",
+        "heightVh": 39.65793918918919,
+        "firstVisitAudioRequests": 0
+      },
+      "candidate": {
+        "cssWidth": 332,
+        "cssHeight": 293.46875,
+        "canvas": [
+          996,
+          880
+        ],
+        "stats": {},
+        "readyMs": 1432,
+        "overflowX": 0,
+        "clock": "15:30",
+        "heightVh": 39.65793918918919,
+        "firstVisitAudioRequests": 0
+      },
+      "V01": "PASS",
+      "V02": {
+        "baseline": {
+          "paperP95": 219,
+          "edgeP10": 124,
+          "scene": {
+            "p10": 149,
+            "p50": 201,
+            "p95": 247
+          },
+          "ratio": 1.7661290322580645
+        },
+        "candidate": {
+          "paperP95": 233,
+          "edgeP10": 170,
+          "scene": {
+            "p10": 116,
+            "p50": 203,
+            "p95": 233
+          },
+          "ratio": 1.3705882352941177
+        }
+      }
+    },
+    "home_360_dusk": {
+      "full": {
+        "rgbMad": 0.1583138487070949,
+        "luminanceEmd": 0.06746538368433794,
+        "oneMinusSsim": 0.4347683425943254
+      },
+      "main": {
+        "rgbMad": 0.22776928462256107,
+        "luminanceEmd": 0.07520249618886006,
+        "oneMinusSsim": 0.6123826771502723
+      },
+      "roiDevicePx": [
+        42,
+        207,
+        1038,
+        1321
+      ],
+      "baseline": {
+        "cssWidth": 332,
+        "cssHeight": 293.46875,
+        "canvas": [
+          996,
+          880
+        ],
+        "stats": {},
+        "readyMs": 1436,
+        "overflowX": 0,
+        "clock": "17:45",
+        "heightVh": 39.65793918918919,
+        "firstVisitAudioRequests": 0
+      },
+      "candidate": {
+        "cssWidth": 332,
+        "cssHeight": 293.46875,
+        "canvas": [
+          996,
+          880
+        ],
+        "stats": {},
+        "readyMs": 1476,
+        "overflowX": 0,
+        "clock": "17:45",
+        "heightVh": 39.65793918918919,
+        "firstVisitAudioRequests": 0
+      },
+      "V01": "PASS",
+      "V02": {
+        "baseline": {
+          "paperP95": 203,
+          "edgeP10": 114,
+          "scene": {
+            "p10": 140,
+            "p50": 175,
+            "p95": 247
+          },
+          "ratio": 1.780701754385965
+        },
+        "candidate": {
+          "paperP95": 233,
+          "edgeP10": 170,
+          "scene": {
+            "p10": 116,
+            "p50": 203,
+            "p95": 233
+          },
+          "ratio": 1.3705882352941177
+        }
+      }
+    },
+    "home_360_night": {
+      "full": {
+        "rgbMad": 0.5913679125748843,
+        "luminanceEmd": 0.5505573318416456,
+        "oneMinusSsim": 0.8037011082807708
+      },
+      "main": {
+        "rgbMad": 0.35133549063481484,
+        "luminanceEmd": 0.26397866256450453,
+        "oneMinusSsim": 0.7414104830231643
+      },
+      "roiDevicePx": [
+        42,
+        207,
+        1038,
+        1321
+      ],
+      "baseline": {
+        "cssWidth": 332,
+        "cssHeight": 293.46875,
+        "canvas": [
+          996,
+          880
+        ],
+        "stats": {},
+        "readyMs": 1439,
+        "overflowX": 0,
+        "clock": "22:00",
+        "heightVh": 39.65793918918919,
+        "firstVisitAudioRequests": 0
+      },
+      "candidate": {
+        "cssWidth": 332,
+        "cssHeight": 293.46875,
+        "canvas": [
+          996,
+          880
+        ],
+        "stats": {},
+        "readyMs": 1453,
+        "overflowX": 0,
+        "clock": "22:00",
+        "heightVh": 39.65793918918919,
+        "firstVisitAudioRequests": 0
+      },
+      "V01": "PASS",
+      "V02": {
+        "baseline": {
+          "paperP95": 154,
+          "edgeP10": 43,
+          "scene": {
+            "p10": 57,
+            "p50": 109,
+            "p95": 247
+          },
+          "ratio": 3.5813953488372094
+        },
+        "candidate": {
+          "paperP95": 216,
+          "edgeP10": 10,
+          "scene": {
+            "p10": 10,
+            "p50": 34,
+            "p95": 188
+          },
+          "ratio": 21.6
+        }
+      }
+    },
+    "room_1440_afternoon": {
+      "full": {
+        "rgbMad": 0.16922381611595255,
+        "luminanceEmd": 0.141065630295328,
+        "oneMinusSsim": 0.5053016762015468
+      },
+      "main": {
+        "rgbMad": 0.1985658834512408,
+        "luminanceEmd": 0.16314807170831838,
+        "oneMinusSsim": 0.5170275528240289
+      },
+      "roiDevicePx": [
+        76,
+        304,
+        2804,
+        1564
+      ],
+      "baseline": {
+        "cssWidth": 1098,
+        "cssHeight": 423,
+        "canvas": [
+          2196,
+          846
+        ],
+        "stats": {
+          "roomTriangles": "38240",
+          "roomCalls": "245"
+        },
+        "readyMs": 1525,
+        "overflowX": 0,
+        "clock": "15:30",
+        "heightVh": 47.0,
+        "firstVisitAudioRequests": 0
+      },
+      "candidate": {
+        "cssWidth": 1364,
+        "cssHeight": 630,
+        "canvas": [
+          2728,
+          1260
+        ],
+        "stats": {
+          "roomGeometries": "169",
+          "roomTextures": "21",
+          "roomTriangles": "50540",
+          "roomCalls": "171"
+        },
+        "readyMs": 2316,
+        "overflowX": 0,
+        "clock": "15:30",
+        "heightVh": 70.0,
+        "firstVisitAudioRequests": 0
+      },
+      "V01": "PASS",
+      "V02": {
+        "baseline": {
+          "paperP95": 196,
+          "edgeP10": 248,
+          "scene": {
+            "p10": 163,
+            "p50": 196,
+            "p95": 248
+          },
+          "ratio": 0.7903225806451613
+        },
+        "candidate": {
+          "paperP95": 203,
+          "edgeP10": 195,
+          "scene": {
+            "p10": 87,
+            "p50": 195,
+            "p95": 205
+          },
+          "ratio": 1.041025641025641
+        }
+      }
+    },
+    "room_1440_night": {
+      "full": {
+        "rgbMad": 0.6983375201726782,
+        "luminanceEmd": 0.6961640863289761,
+        "oneMinusSsim": 0.89081773323973
+      },
+      "main": {
+        "rgbMad": 0.6390983758551754,
+        "luminanceEmd": 0.6355614722265576,
+        "oneMinusSsim": 0.9125442668508916
+      },
+      "roiDevicePx": [
+        76,
+        304,
+        2804,
+        1564
+      ],
+      "baseline": {
+        "cssWidth": 1098,
+        "cssHeight": 423,
+        "canvas": [
+          2196,
+          846
+        ],
+        "stats": {
+          "roomTriangles": "29448",
+          "roomCalls": "189"
+        },
+        "readyMs": 1493,
+        "overflowX": 0,
+        "clock": "22:00",
+        "heightVh": 47.0,
+        "firstVisitAudioRequests": 0
+      },
+      "candidate": {
+        "cssWidth": 1364,
+        "cssHeight": 630,
+        "canvas": [
+          2728,
+          1260
+        ],
+        "stats": {
+          "roomGeometries": "168",
+          "roomTextures": "21",
+          "roomTriangles": "88028",
+          "roomCalls": "270"
+        },
+        "readyMs": 1454,
+        "overflowX": 0,
+        "clock": "22:00",
+        "heightVh": 70.0,
+        "firstVisitAudioRequests": 0
+      },
+      "V01": "PASS",
+      "V02": {
+        "baseline": {
+          "paperP95": 160,
+          "edgeP10": 248,
+          "scene": {
+            "p10": 108,
+            "p50": 135,
+            "p95": 248
+          },
+          "ratio": 0.6451612903225806
+        },
+        "candidate": {
+          "paperP95": 92,
+          "edgeP10": 10,
+          "scene": {
+            "p10": 7,
+            "p50": 10,
+            "p95": 49
+          },
+          "ratio": 9.2
+        }
+      }
+    },
+    "map_1440_afternoon": {
+      "full": {
+        "rgbMad": 0.2393294511014282,
+        "luminanceEmd": 0.19228101322319052,
+        "oneMinusSsim": 0.5974348677684092
+      },
+      "main": {
+        "rgbMad": 0.3176416597851805,
+        "luminanceEmd": 0.25362042707275156,
+        "oneMinusSsim": 0.6211580352420879
+      },
+      "roiDevicePx": [
+        76,
+        490,
+        2804,
+        1642
+      ],
+      "baseline": {
+        "cssWidth": 1098,
+        "cssHeight": 405,
+        "canvas": [
+          2196,
+          810
+        ],
+        "stats": {
+          "mapTriangles": "3032",
+          "mapDrawCalls": "56",
+          "mapGpuGeometries": "46",
+          "mapGpuTextures": "12"
+        },
+        "readyMs": 1803,
+        "overflowX": 0,
+        "clock": "15:30",
+        "heightVh": 45.0,
+        "firstVisitAudioRequests": 0
+      },
+      "candidate": {
+        "cssWidth": 1364,
+        "cssHeight": 576,
+        "canvas": [
+          2728,
+          1152
+        ],
+        "stats": {
+          "mapTriangles": "14676",
+          "mapDrawCalls": "96",
+          "mapGpuGeometries": "45",
+          "mapGpuTextures": "19"
+        },
+        "readyMs": 2058,
+        "overflowX": 0,
+        "clock": "15:30",
+        "heightVh": 64.0,
+        "firstVisitAudioRequests": 0
+      },
+      "V01": "PASS",
+      "V02": {
+        "baseline": {
+          "paperP95": 201,
+          "edgeP10": 240,
+          "scene": {
+            "p10": 102,
+            "p50": 202,
+            "p95": 248
+          },
+          "ratio": 0.8375
+        },
+        "candidate": {
+          "paperP95": 203,
+          "edgeP10": 138,
+          "scene": {
+            "p10": 65,
+            "p50": 140,
+            "p95": 192
+          },
+          "ratio": 1.4710144927536233
+        }
+      }
+    },
+    "map_1440_night": {
+      "full": {
+        "rgbMad": 0.6084368996106673,
+        "luminanceEmd": 0.5549325276870007,
+        "oneMinusSsim": 0.831551863244584
+      },
+      "main": {
+        "rgbMad": 0.47541138592465876,
+        "luminanceEmd": 0.3863262744359311,
+        "oneMinusSsim": 0.8086876310365185
+      },
+      "roiDevicePx": [
+        76,
+        490,
+        2804,
+        1642
+      ],
+      "baseline": {
+        "cssWidth": 1098,
+        "cssHeight": 405,
+        "canvas": [
+          2196,
+          810
+        ],
+        "stats": {
+          "mapTriangles": "3032",
+          "mapDrawCalls": "56",
+          "mapGpuGeometries": "30",
+          "mapGpuTextures": "10"
+        },
+        "readyMs": 1559,
+        "overflowX": 0,
+        "clock": "22:00",
+        "heightVh": 45.0,
+        "firstVisitAudioRequests": 0
+      },
+      "candidate": {
+        "cssWidth": 1364,
+        "cssHeight": 576,
+        "canvas": [
+          2728,
+          1152
+        ],
+        "stats": {
+          "mapTriangles": "14380",
+          "mapDrawCalls": "90",
+          "mapGpuGeometries": "45",
+          "mapGpuTextures": "19"
+        },
+        "readyMs": 1236,
+        "overflowX": 0,
+        "clock": "22:00",
+        "heightVh": 64.0,
+        "firstVisitAudioRequests": 0
+      },
+      "V01": "PASS",
+      "V02": {
+        "baseline": {
+          "paperP95": 220,
+          "edgeP10": 240,
+          "scene": {
+            "p10": 49,
+            "p50": 107,
+            "p95": 248
+          },
+          "ratio": 0.9166666666666666
+        },
+        "candidate": {
+          "paperP95": 226,
+          "edgeP10": 9,
+          "scene": {
+            "p10": 9,
+            "p50": 15,
+            "p95": 155
+          },
+          "ratio": 25.11111111111111
+        }
+      }
+    },
+    "reader_1440_afternoon": {
+      "full": {
+        "rgbMad": 0.4739837584725249,
+        "luminanceEmd": 0.4561058906741709,
+        "oneMinusSsim": 0.6689157543062247
+      },
+      "main": {
+        "rgbMad": 0.18163147203325775,
+        "luminanceEmd": 0.15154397496177957,
+        "oneMinusSsim": 0.24306613765655827
+      },
+      "roiDevicePx": [
+        2068,
+        805,
+        2740,
+        1533
+      ],
+      "baseline": {
+        "cssWidth": 261.85302734375,
+        "cssHeight": 329.4347839355469,
+        "canvas": null,
+        "stats": {},
+        "readyMs": 1085,
+        "overflowX": 0,
+        "clock": "15:30",
+        "heightVh": 36.60386488172743,
+        "firstVisitAudioRequests": 0
+      },
+      "candidate": {
+        "cssWidth": 326.5809326171875,
+        "cssHeight": 359.5296936035156,
+        "canvas": null,
+        "stats": {},
+        "readyMs": 1124,
+        "overflowX": 0,
+        "clock": "15:30",
+        "heightVh": 39.947743733723954,
+        "firstVisitAudioRequests": 0
+      },
+      "V01": "PASS",
+      "V02": {
+        "baseline": {
+          "paperP95": 238,
+          "edgeP10": 237,
+          "scene": {
+            "p10": 169,
+            "p50": 237,
+            "p95": 246
+          },
+          "ratio": 1.0042194092827004
+        },
+        "candidate": {
+          "paperP95": 243,
+          "edgeP10": 233,
+          "scene": {
+            "p10": 73,
+            "p50": 233,
+            "p95": 243
+          },
+          "ratio": 1.0429184549356223
+        }
+      }
+    },
+    "reader_1440_night": {
+      "full": {
+        "rgbMad": 0.54910778766239,
+        "luminanceEmd": 0.5303618804466231,
+        "oneMinusSsim": 0.7484205964076385
+      },
+      "main": {
+        "rgbMad": 0.2998437780633555,
+        "luminanceEmd": 0.27204327285454794,
+        "oneMinusSsim": 0.37190310929443127
+      },
+      "roiDevicePx": [
+        2143,
+        834,
+        2747,
+        1530
+      ],
+      "baseline": {
+        "cssWidth": 268.49609375,
+        "cssHeight": 332.69439697265625,
+        "canvas": null,
+        "stats": {},
+        "readyMs": 1100,
+        "overflowX": 0,
+        "clock": "22:00",
+        "heightVh": 36.966044108072914,
+        "firstVisitAudioRequests": 0
+      },
+      "candidate": {
+        "cssWidth": 301.8270263671875,
+        "cssHeight": 347.80902099609375,
+        "canvas": null,
+        "stats": {},
+        "readyMs": 1021,
+        "overflowX": 0,
+        "clock": "22:00",
+        "heightVh": 38.64544677734375,
+        "firstVisitAudioRequests": 0
+      },
+      "V01": "PASS",
+      "V02": {
+        "baseline": {
+          "paperP95": 179,
+          "edgeP10": 237,
+          "scene": {
+            "p10": 168,
+            "p50": 179,
+            "p95": 246
+          },
+          "ratio": 0.7552742616033755
+        },
+        "candidate": {
+          "paperP95": 196,
+          "edgeP10": 195,
+          "scene": {
+            "p10": 19,
+            "p50": 195,
+            "p95": 208
+          },
+          "ratio": 1.005128205128205
+        }
+      }
+    }
+  },
+  "routes": {
+    "R1": {
+      "status": "PASS",
+      "detail": {
+        "1440": {
+          "story": {
+            "rect": {
+              "x": 113.9375,
+              "y": 771.984375,
+              "width": 404.03125,
+              "height": 64
+            },
+            "inViewport": true,
+            "destination": "story=P110"
+          },
+          "people": {
+            "rect": {
+              "x": 517.96875,
+              "y": 771.984375,
+              "width": 404.03125,
+              "height": 64
+            },
+            "inViewport": true,
+            "destination": "space=一起走过"
+          },
+          "work": {
+            "rect": {
+              "x": 922,
+              "y": 771.984375,
+              "width": 404.046875,
+              "height": 64
+            },
+            "inViewport": true,
+            "destination": "/content"
+          }
+        },
+        "390": {
+          "story": {
+            "rect": {
+              "x": 14,
+              "y": 480,
+              "width": 362,
+              "height": 54
+            },
+            "inViewport": true,
+            "destination": "story=P110"
+          },
+          "people": {
+            "rect": {
+              "x": 14,
+              "y": 534,
+              "width": 362,
+              "height": 54
+            },
+            "inViewport": true,
+            "destination": "space=一起走过"
+          },
+          "work": {
+            "rect": {
+              "x": 14,
+              "y": 588,
+              "width": 362,
+              "height": 54
+            },
+            "inViewport": true,
+            "destination": "/content"
+          }
+        }
+      }
+    },
+    "R2": {
+      "status": "PASS",
+      "detail": {
+        "requestedScroll": 126,
+        "beforeScroll": 126,
+        "alias": "人物052",
+        "selectedEvent": [
+          "2026-10-29",
+          "活动计分网页与规则确认"
+        ],
+        "afterScroll": 126,
+        "linkFocused": true,
+        "originFocused": "[data-desk-entry=\"story\"]",
+        "returnedHash": ""
+      }
+    },
+    "R3": {
+      "status": "PASS",
+      "detail": {
+        "beforeScroll": 0,
+        "alias": "人物005",
+        "selectedEvent": [
+          "2026-06-22",
+          "整理高校排名表并聊到拼积木"
+        ],
+        "immediateClose": {
+          "x": 319.1015625,
+          "y": 249.25,
+          "hit": true,
+          "at": 2362.199999988079
+        },
+        "originFocused": ".fragment[data-story-id=P105]",
+        "returnedHash": "fragments"
+      }
+    },
+    "R4": {
+      "status": "PASS",
+      "detail": {
+        "canvasBuffer": [
+          2728,
+          1260
+        ],
+        "opened": {
+          "make": "04\n动手",
+          "now": "01\n此刻",
+          "interest": "02\n兴趣",
+          "thought": "03\n思想",
+          "together": "05\n一起走过",
+          "unfinished": "06\n未完待续"
+        }
+      }
+    },
+    "R5": {
+      "status": "PASS",
+      "detail": {
+        "overlapsPx2": [],
+        "indexCards": 12
+      }
+    },
+    "R6": {
+      "status": "PASS",
+      "detail": {
+        "triggerPresent": true,
+        "canvasBuffer": [
+          1866,
+          1284
+        ]
+      }
+    },
+    "R7": {
+      "status": "PASS",
+      "detail": {
+        "opened": "C2-NOW-01"
+      }
+    },
+    "R8": {
+      "status": "PASS",
+      "detail": {
+        "result": "人物052"
+      }
+    },
+    "R9": {
+      "status": "PASS",
+      "detail": {
+        "result": "活动计分网页与规则确认"
+      }
+    },
+    "R10": {
+      "status": "PASS",
+      "detail": {
+        "story=P110": "先把问题问清楚",
+        "space=make": "04 · 动手",
+        "/people/人物052": "人物052",
+        "/content": "选宿舍：把 10–13 号排成三个志愿\n拿 Gemini 的方案去问学长，反复确认志愿顺序和 13 号楼的高峰期。\n日常\n学习"
+      }
+    },
+    "R11": {
+      "status": "PASS",
+      "detail": {
+        "normalAtmosphere": "on",
+        "idleFrameCount": [
+          2,
+          2
+        ],
+        "idleHz": 0.0,
+        "gpuAtmosphere": false,
+        "readingAtmosphere": "off",
+        "lowQualityAtmosphere": "off",
+        "lowIdleFrames": 0,
+        "hiddenAtmosphere": "off",
+        "reducedAtmosphere": "off",
+        "reducedDisplay": "none"
+      }
+    },
+    "F1-reduced-motion": {
+      "status": "PASS",
+      "detail": {
+        "reducedMotion": true
+      }
+    },
+    "F2-no-webgl": {
+      "status": "PASS",
+      "detail": {
+        "homeFallback": "poster + story",
+        "roomFallback": "三维房间暂不可用，栏目可直接打开。"
+      }
+    },
+    "F3-image-404": {
+      "status": "PASS",
+      "detail": {
+        "injected404": "http://127.0.0.1:4362/images/illustrations/card-P105.svg",
+        "bodyCharacters": 20
+      }
+    },
+    "F4-first-visit-audio": {
+      "status": "PASS",
+      "detail": {
+        "initialStorage": 0,
+        "events": [],
+        "windowEndMs": 2794.7000000178814
+      }
+    },
+    "layout-1440": {
+      "status": "PASS",
+      "detail": {
+        "home": {
+          "innerWidth": 1440,
+          "scrollWidth": 1440,
+          "visibleControls": 16,
+          "under44": []
+        },
+        "reader": {
+          "innerWidth": 1440,
+          "scrollWidth": 1440,
+          "visibleControls": 13,
+          "under44": []
+        }
+      }
+    },
+    "layout-390": {
+      "status": "PASS",
+      "detail": {
+        "home": {
+          "innerWidth": 390,
+          "scrollWidth": 390,
+          "visibleControls": 16,
+          "under44": []
+        },
+        "reader": {
+          "innerWidth": 390,
+          "scrollWidth": 390,
+          "visibleControls": 5,
+          "under44": []
+        }
+      }
+    },
+    "layout-360": {
+      "status": "PASS",
+      "detail": {
+        "home": {
+          "innerWidth": 360,
+          "scrollWidth": 360,
+          "visibleControls": 16,
+          "under44": []
+        },
+        "reader": {
+          "innerWidth": 360,
+          "scrollWidth": 360,
+          "visibleControls": 5,
+          "under44": []
+        }
+      }
+    }
+  },
+  "visualThresholds": {
+    "V01": 0.25,
+    "V02": 4.5,
+    "V03": {
+      "room": 65,
+      "map": 62
+    }
+  },
+  "browser": "158.0.4370.45",
+  "chromium": "msedge.exe",
+  "V07": {
+    "people": 156,
+    "protected": 160,
+    "different": [],
+    "pass": true,
+    "maxJsBytes": 352627,
+    "buildWarnings": 0,
+    "relativeBase": true
+  },
+  "strictGateScenes": [
+    "map"
+  ],
+  "issues": [],
+  "verdict": "PASS"
+}
