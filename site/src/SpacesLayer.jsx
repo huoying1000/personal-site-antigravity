@@ -11,7 +11,7 @@ import { firstEvent, firstPersonIntent } from './first-visit.js';
 import { RoomStage, useRoomStage } from './scene/RoomStage.jsx';
 import RelationshipMap from './scene/RelationshipMap.jsx';
 import { isAlias } from './scene/map-data.js';
-import LightingControl, { RoomHours } from './lighting/LightingControl.jsx';
+import { RoomHours } from './lighting/LightingControl.jsx';
 import SoundControl from './audio/SoundControl.jsx';
 import { SPACES } from './space-routes.js';
 
@@ -544,20 +544,19 @@ export default function SpacesLayer({ route, onNavigate, onClose, initialPerson,
 
   return (
     <div className="spaces-overlay" ref={overlayRef} role="dialog" aria-modal="true" aria-label="六个空间">
-      <div className="spaces-shell" data-room-gallery={theatre ? "" : undefined} inert={!!detail}>
+      <div className="spaces-shell" data-room-gallery={theatre ? "" : undefined} data-map-gallery={mapEntry ? "" : undefined} inert={!!detail}>
         <header className="spaces-head">
           <button className="spaces-back" onClick={mapEntry ? onMapBack : room.target ? room.back : onClose}>
             {mapEntry ? (mapEntry.kind === 'event' ? '← 回到时间线' : mapEntry.desk ? '← 回到故事' : mapEntry.fromFeatured ? '← 回到人物列表' : '← 返回')
               : room.target ? '← 回到全景' : fromDesk ? '← 回书桌' : '← 返回'}
           </button>
           <div className="spaces-heading">
-            {!theatre && space?.id !== 'together' && <span className="spaces-kicker">从这里慢慢走</span>}
             <h2>{space?.id === 'together' ? '人物与事件' : '六个空间'}</h2>
           </div>
           <div className="spaces-audio-light">
             {theatre && room.target && <button className="spaces-home" onClick={onClose}>回书桌</button>}
             <button type="button" className="spaces-search" onClick={onOpenSearch} aria-label="搜索全站">搜索</button>
-            {theatre ? <RoomHours /> : <LightingControl />}
+            <RoomHours />
             <SoundControl />
           </div>
         </header>
@@ -604,12 +603,12 @@ export default function SpacesLayer({ route, onNavigate, onClose, initialPerson,
               {!space ? <Overview onNavigate={room.navigate} onOpenSearch={onOpenSearch} /> : (
                 <>
                   {!hasDrawer && spaceImage}
-                  <div className="spaces-space-head">
+                  {!mapEntry && <div className="spaces-space-head">
                     <h3 data-room-reader={room.enabled ? '' : undefined} tabIndex={room.enabled ? -1 : undefined}>
                       {hasDrawer ? <><span className="room-folio-index">{space.index}</span>{space.name}</> : space.index + ' · ' + space.name}
                     </h3>
                     <p>{space.note}</p>
-                  </div>
+                  </div>}
                   {hasDrawer && spaceImage}
                   {space.id === 'now' ? <NowSpace onOpen={openDetail} /> : null}
                   {space.id === 'interest' || space.id === 'make' || space.id === 'unfinished' ? <ListSpace space={space} onOpen={openDetail} /> : null}

@@ -406,7 +406,7 @@ export default function App() {
   const [originLayoutId, setOriginLayoutId] = useState(() => readDeskOrigin() ? undefined : `frame-${readRoute()}`);
   const [trail, setTrail] = useState(() => readRoute() ? [readRoute()] : []);
   const [reading, setReading] = useState(() => !!readRoute());
-  const [spaceRoute, setSpaceRoute] = useState(() => readSpaceHash() || (readPeopleHash() ? { kind: 'space', id: 'together' } : null));
+  const [spaceRoute, setSpaceRoute] = useState(() => readSpaceHash() || ((readPeopleHash() || readMapEntry()) ? { kind: 'space', id: 'together' } : null));
   const [initialPerson, setInitialPerson] = useState(() => readPeopleHash());
   const [mapEntry, setMapEntry] = useState(readMapEntry);
   const lastMap = useRef(mapEntry);
@@ -515,7 +515,7 @@ export default function App() {
       mapReturning.current = false;
       setMapEntry(next);
       const person = readPeopleHash();
-      setSpaceRoute(readSpaceHash() || (person ? { kind: 'space', id: 'together' } : null));
+      setSpaceRoute(readSpaceHash() || ((person || next) ? { kind: 'space', id: 'together' } : null));
       setInitialPerson(person);
       const p = readContentHash();
       setContentRoute(p !== null);

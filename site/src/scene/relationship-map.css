@@ -299,3 +299,53 @@
   }
 }
 
+
+/* 15.1  The exhibition stage shares the six-space gallery palette. */
+.spaces-shell[data-map-gallery] .relationship-map {
+  max-width: none;
+  border-color: var(--room-line);
+}
+
+.spaces-shell[data-map-gallery] .spaces-aside { padding-block: 0; }
+.spaces-shell[data-map-gallery] .spaces-aside .spaces-tabs {
+  display: flex;
+  flex-flow: row wrap;
+  gap: 4px;
+  padding-block: 5px 0;
+}
+.spaces-shell[data-map-gallery] .spaces-aside .spaces-tabs button {
+  flex: 0 0 auto;
+  width: auto;
+  min-height: 44px;
+  padding: 5px 12px;
+  color: var(--room-ink);
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.spaces-shell[data-map-gallery] .map-header {
+  background: var(--room-rail);
+  color: var(--room-ink);
+  border-radius: 5px 5px 0 0;
+}
+.spaces-shell[data-map-gallery] .map-header h4 { width: fit-content; }
+.spaces-shell[data-map-gallery] .map-header h4:focus-visible {
+  outline: 1px solid var(--room-focus);
+  outline-offset: 3px;
+}
+.spaces-shell[data-map-gallery] .map-header p { color: var(--room-ink); }
+.spaces-shell[data-map-gallery] .map-controls button {
+  color: var(--room-ink);
+  background: var(--room-control);
+  border: 1px solid var(--room-line);
+  border-radius: 4px;
+  backdrop-filter: blur(8px);
+}
+.spaces-shell[data-map-gallery] .map-controls button:hover { border-color: var(--room-accent); }
+.spaces-shell[data-map-gallery] .map-viewport { border-color: var(--room-line); }
+@media (min-width: 1024px) {
+  .map-canvas { height: clamp(560px,64vh,740px); }
+}
+@media (max-width: 760px) {
+  .spaces-shell[data-map-gallery] .spaces-aside .spaces-tabs { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .spaces-shell[data-map-gallery] .spaces-aside .spaces-tabs button { padding-inline: 6px; }
+}

@@ -2,12 +2,13 @@ import {
   BoxGeometry, BufferGeometry, CanvasTexture, CubicBezierCurve3, CylinderGeometry, DoubleSide, Float32BufferAttribute,
   ExtrudeGeometry, Group, Mesh, Shape, MeshStandardMaterial, PlaneGeometry, RepeatWrapping, SRGBColorSpace, Vector3,
 } from 'three';
+import { buildPinboard, cardPose, corkSurface, cottonCard, printTexture, stockThickness, turnedPin } from './map-craft.mjs';
 
-const palette={wood:'#584535',mat:'#48554b',edge:'#8b6a4a',paper:'#e7d9b9',ink:'#29352e',blue:'#78929d',brass:'#b89969'};
+const palette={paper:'#e7d9b9',ink:'#29352e',blue:'#78929d',brass:'#b89969'};
 const standard=(color,roughness=.83,metalness=0)=>new MeshStandardMaterial({color,roughness,metalness});
 const bandWidth={public_exchange:.105,person_event:.089,event_story:.073};
 const up=new Vector3(0,1,0);
-const sampling = {"fabric":{"color":"#8aabb8","roughness":0.94,"bump":0.00048},"hardware":{"pad":"#bb9462","cap":"#806341","washer":"#c4a172","rim":"#a1805d","roughness":0.58,"metalness":0.47}};
+const sampling = {"fabric":{"color":"#8aabb8","roughness":0.94,"bump":0.00048},"hardware":{"pad":"#bb9462","cap":"#806341","washer":"#c4a172","roughness":0.58,"metalness":0.47}};
 
 function studyFabric() {
   const yarn = paintTexture(128,256,(ctx,w,h)=>{
@@ -32,24 +33,6 @@ function studyFabric() {
   });
 }
 
-function rolledRim(parent,width,depth,material) {
-  const bevel=.003, radius=.018, x=width/2-bevel, y=depth/2-bevel;
-  const shape=new Shape();
-  shape.moveTo(-x+radius,-y);
-  shape.lineTo(x-radius,-y);
-  shape.quadraticCurveTo(x,-y,x,-y+radius);
-  shape.lineTo(x,y-radius);
-  shape.quadraticCurveTo(x,y,x-radius,y);
-  shape.lineTo(-x+radius,y);
-  shape.quadraticCurveTo(-x,y,-x,y-radius);
-  shape.lineTo(-x,-y+radius);
-  shape.quadraticCurveTo(-x,-y,-x+radius,-y);
-  const geometry=new ExtrudeGeometry(shape,{depth:.004,bevelEnabled:true,bevelSize:bevel,
-    bevelThickness:bevel,bevelSegments:2,curveSegments:4});
-  const rim=mesh(parent,geometry,material,0,.033,0);
-  rim.rotation.x=-Math.PI/2;
-}
-
 export function closestTie(ray, surfaces, hooks){
   return hooks.get(ray.intersectObjects(surfaces,false)[0]?.object) ?? null;
 }
@@ -61,7 +44,7 @@ export function layoutFor(compact){
 }
 
 export function tieCamera(aspect, compact, active=false){
-  const distance=Math.max(1,(compact ? 1.43 : 1.69)/aspect);
+  const distance=Math.max(compact ? 1.23 : 1.21,(compact ? 1.60 : 1.69)/aspect);
   return { eye:[.14*distance,(active?1.05:1.18)*distance,(active?.92:1.17)*distance], at:[0,.08,0], fov:compact?42:35 };
 }
 
@@ -147,20 +130,23 @@ export function solidBand(curve,width,thickness=.016,steps=42){
   return g;
 }
 
-function caption(title,detail,maxAniso=4){
-  const tex=paintTexture(832,456,(ctx,w,h)=>{
-    ctx.fillStyle='#f3e8ce';ctx.fillRect(0,0,w,h);
-    ctx.strokeStyle='#958265';ctx.lineWidth=4;ctx.strokeRect(24,24,w-48,h-48);
-    ctx.strokeStyle='#b49e78';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(80,278);ctx.lineTo(w-80,278);ctx.stroke();
+function caption(title,detail,index,maxAniso) {
+  return printTexture(832,456,(ctx,w,h)=>{
+    ctx.fillStyle=index===1?'#68806a':'#997957';
+    ctx.fillRect(0,0,w,71);
+    ctx.fillStyle='#f4ead7';
+    ctx.font='31px Consolas, monospace';
+    ctx.textAlign='right';
+    ctx.fillText(String(index+1).padStart(2,'0'),w-36,46);
+    ctx.strokeStyle='#9a7a51'; ctx.lineWidth=1.5; ctx.strokeRect(19,17,w-38,h-34);
     ctx.textAlign='center';
-    ctx.fillStyle=palette.ink;ctx.font='600 132px "Songti SC", "STSong", "Microsoft YaHei", serif';
-    ctx.fillText(title,w/2,226,w-96);
-    ctx.fillStyle='#555b46';ctx.font='72px "PingFang SC", "Microsoft YaHei", sans-serif';
-    ctx.fillText(detail,w/2,372,w-92);
-  });
-  tex.colorSpace=SRGBColorSpace;
-  tex.anisotropy=maxAniso;
-  return new MeshStandardMaterial({map:tex,roughness:.92});
+    ctx.fillStyle=palette.ink;
+    ctx.font='600 119px "Songti SC","STSong","Microsoft YaHei",serif';
+    ctx.fillText(title,w/2,276,w-90);
+    ctx.fillStyle='#614e37';
+    ctx.font='57px "Microsoft YaHei",sans-serif';
+    ctx.fillText(detail,w/2,367,w-92);
+  },maxAniso);
 }
 
 function drawMount(parent,at,metal,bolt,size=.068,washer){
@@ -169,34 +155,11 @@ function drawMount(parent,at,metal,bolt,size=.068,washer){
   mesh(parent,new CylinderGeometry(washer?.013:.017,.017,.009,washer?20:12),bolt,at.x,at.y+.013,at.z);
 }
 
-export function createBoardSurface(parent,w,d,refined=false,pbr=null){
-  const oak=standard(palette.wood,.84,0), rim=standard(palette.edge,.78,0), panel=standard(palette.mat,.92,0);
-  if (pbr?.oakNormal) {
-    const oakN = pbr.oakNormal.clone();
-    oakN.needsUpdate = true;
-    oak.normalMap = oakN;
-    oak.normalScale.set(0.28, 0.28);
-  }
-  if (pbr?.clothBump) {
-    const matB = pbr.clothBump.clone();
-    matB.needsUpdate = true;
-    panel.bumpMap = matB;
-    panel.bumpScale = 0.0024;
-  }
-  plate(parent,w,.058,d,oak,0,.003,0);
-  if(refined) {
-    rim.color.set(sampling.hardware.rim);
-    rolledRim(parent,w-.035,d-.035,rim);
-  } else plate(parent,w-.035,.010,d-.035,rim,0,.035,0);
-  plate(parent,w-.095,.012,d-.095,panel,0,.043,0);
-}
-
 export function createTieBoard(config,compact,low,opts=null){
   const maxAniso = opts?.maxAniso || 4;
   const pbr = low ? null : (opts?.pbr || null);
   const group=new Group(), hooks=new Map(), surfaces=[], bands=new Map(), samples=new Map();
   const mount=standard(palette.brass,.42,.56), bolt=standard('#614d30',.44,.42);
-  const liner=standard('#848469'), paper=standard(palette.paper,.93,0);
   const mats=createBandMaterials();
   if (mats.cloth.map) mats.cloth.map.anisotropy = maxAniso;
   if (pbr?.clothBump) {
@@ -223,7 +186,7 @@ export function createTieBoard(config,compact,low,opts=null){
     bolt.color.set(cap);
     washer=standard(sampling.hardware.washer,roughness,metalness);
   }
-  createBoardSurface(group,1.79,compact?1.10:.98,refined,pbr);
+  buildPinboard(group,1.79,compact?1.10:.98,pbr,maxAniso);
   const positions=layoutFor(compact);
   let eventHinge;
   const tabs=[['我','手记'],[config.person.label,'学习与协作'],['事件',config.event.date],
@@ -231,20 +194,27 @@ export function createTieBoard(config,compact,low,opts=null){
   for(let i=0;i<positions.length;i++){
     const [x,z]=positions[i];
     const id=config.edges[Math.max(0,i-1)].id;
-    const width=i===0?.22:.305, depth=.153;
-    const foot=plate(group,width+.016,.019,depth+.015,liner,x,.062,z);
-    let parent=group, tileX=x, tileY=.081, tileZ=z;
-    if (i===2) {
-      eventHinge = new Group();
-      eventHinge.position.set(x,.081,z-depth/2);
-      group.add(eventHinge);
-      parent=eventHinge;
-      tileX=0; tileY=0; tileZ=depth/2;
-    }
-    const tile=plate(parent,width,.021,depth,paper,tileX,tileY,tileZ);
-    const face=mesh(parent,new PlaneGeometry(width-.007,depth-.006),caption(...tabs[i],maxAniso),tileX,tileY+.011,tileZ,false);
-    face.rotation.x=-Math.PI/2;
-    for(const surface of [foot,tile,face]){surfaces.push(surface);hooks.set(surface,id);}
+    const width=i===0?.22:.305, depth=.175;
+    const {offset,tilt}=cardPose(config.person.id+':'+i);
+    const holder=new Group();
+    holder.position.set(x,corkSurface+offset,z + (i===1 || i===3 ? .037 : 0));
+    holder.rotation.y=tilt;
+    const hinge=new Group();
+    hinge.position.z=-depth/2;
+    holder.add(hinge);
+    group.add(holder);
+    if (i===2) eventHinge=hinge;
+    const card=cottonCard(width,depth,caption(...tabs[i],i,maxAniso));
+    card.position.z=depth/2;
+    hinge.add(card);
+    const pin=turnedPin(i<=1,offset+stockThickness+.004);
+    pin.position.set(0,stockThickness,-depth/2+.017);
+    holder.add(pin);
+    pin.traverse(object=>{
+      if(object.isMesh){surfaces.push(object);hooks.set(object,id);}
+    });
+    surfaces.push(card);
+    hooks.set(card,id);
   }
   for(const [i,edge] of config.edges.entries()){
     const [x,z]=positions[i], [tx,tz]=positions[i+1];
@@ -267,7 +237,7 @@ export function createTieBoard(config,compact,low,opts=null){
 
 export function createMaterialSample(variant){
   const root=new Group(), metal=standard(palette.brass,.49,.32), bolt=standard('#614d30',.52,.20);
-  createBoardSurface(root,1.79,1.04);
+  buildPinboard(root,1.79,1.04);
   const a=new Vector3(-.60,.127,.14), b=new Vector3(.57,.127,-.16);
   const curve=bandCurve(a,b,.20,.21);
   const materials=createBandMaterials();

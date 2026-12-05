@@ -1,0 +1,5172 @@
+{
+  "captures": {
+    "052-1440-afternoon": {
+      "old": {
+        "eye": "0.1400,1.1800,1.1700",
+        "render": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "shadow": "window:1536x1536",
+        "clock": "15:30",
+        "body": "人物052",
+        "canvas": [
+          1098,
+          405,
+          2196,
+          810
+        ],
+        "layout": [
+          1440,
+          900,
+          2,
+          0
+        ],
+        "rig": {
+          "from": "afternoon",
+          "to": "dusk",
+          "weight": 0,
+          "backdrop": "d5c9b5",
+          "window": {
+            "color": "fff4e6",
+            "intensity": 2.0352,
+            "position": [
+              -2.625153843396476,
+              2.4356177899572478,
+              1.684141704175894
+            ]
+          },
+          "ambient": {
+            "sky": "fffaf2",
+            "ground": "c1ad94",
+            "intensity": 1.7688
+          },
+          "lamp": {
+            "color": "ffcc8b",
+            "intensity": 0,
+            "sharedIntensity": 0,
+            "position": [
+              0.67,
+              0.68,
+              0.41
+            ],
+            "target": [
+              0.085,
+              0.085,
+              0.016
+            ],
+            "angle": 0.66,
+            "penumbra": 0.8
+          },
+          "shadow": {
+            "window": 1,
+            "lamp": 0
+          },
+          "rim": {
+            "color": "fffaf2",
+            "intensity": 0,
+            "position": [
+              -0.8,
+              0.83,
+              -0.15
+            ]
+          },
+          "rig": "v13-06",
+          "shadowCasters": 1
+        },
+        "geometry": null,
+        "sceneContrast": {
+          "paperP95": 201,
+          "edgeP10": 134,
+          "scene": {
+            "p10": 102,
+            "p50": 202,
+            "p95": 202
+          },
+          "ratio": 1.5
+        }
+      },
+      "candidate": {
+        "eye": "0.1694,1.4278,1.4157",
+        "render": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "shadow": "window:2048x2048",
+        "clock": "15:30",
+        "body": "人物052",
+        "canvas": [
+          1364,
+          576,
+          2728,
+          1152
+        ],
+        "layout": [
+          1440,
+          900,
+          2,
+          0
+        ],
+        "rig": {
+          "from": "afternoon",
+          "to": "afternoon",
+          "weight": 0,
+          "backdrop": "d5c9b5",
+          "window": {
+            "color": "fff4e6",
+            "intensity": 2.4592,
+            "position": [
+              -2.8818868890555573,
+              2.137899676354522,
+              1.6685661307041169
+            ]
+          },
+          "ambient": {
+            "sky": "fffaf2",
+            "ground": "c1ad94",
+            "intensity": 1.938846
+          },
+          "lamp": {
+            "color": "ffcc8b",
+            "intensity": 0,
+            "sharedIntensity": 0,
+            "position": [
+              0.76,
+              0.72,
+              0.44
+            ],
+            "target": [
+              0.1,
+              0.07,
+              0.015
+            ],
+            "angle": 0.71,
+            "penumbra": 0.8
+          },
+          "shadow": {
+            "window": 1,
+            "lamp": 0
+          },
+          "rim": {
+            "color": "fffaf2",
+            "intensity": 0,
+            "position": [
+              -0.8,
+              0.83,
+              -0.15
+            ]
+          },
+          "rig": "v17-pinboard",
+          "shadowCasters": 1
+        },
+        "geometry": {
+          "rails": 4,
+          "corners": 4,
+          "cork": [
+            512,
+            512,
+            true,
+            true
+          ],
+          "cards": [
+            {
+              "thicknessMm": 3.5,
+              "stepMm": 5.44,
+              "tiltDeg": 2.54,
+              "texture": 832,
+              "aniso": 8
+            },
+            {
+              "thicknessMm": 3.5,
+              "stepMm": 10.28,
+              "tiltDeg": -0.58,
+              "texture": 832,
+              "aniso": 8
+            },
+            {
+              "thicknessMm": 3.5,
+              "stepMm": 7.6,
+              "tiltDeg": 2.09,
+              "texture": 832,
+              "aniso": 8
+            },
+            {
+              "thicknessMm": 3.5,
+              "stepMm": 10.41,
+              "tiltDeg": -0.59,
+              "texture": 832,
+              "aniso": 8
+            }
+          ],
+          "cinnabar": 2,
+          "brass": 2,
+          "needles": 4
+        },
+        "UI": [
+          {
+            "text": "← 返回",
+            "color": "rgb(48, 38, 31)",
+            "rects": [
+              [
+                48,
+                33.25,
+                89.921875,
+                52.25
+              ]
+            ],
+            "foreground": [
+              48,
+              38,
+              31
+            ],
+            "ratio": 11.360082198224662,
+            "worstPointCss": [
+              54,
+              37
+            ],
+            "compositedBackground": [
+              232,
+              225,
+              213
+            ]
+          },
+          {
+            "text": "搜索",
+            "color": "rgb(48, 38, 31)",
+            "rects": [
+              [
+                879,
+                33.25,
+                905,
+                52.25
+              ]
+            ],
+            "foreground": [
+              48,
+              38,
+              31
+            ],
+            "ratio": 11.360082198224662,
+            "worstPointCss": [
+              883,
+              37
+            ],
+            "compositedBackground": [
+              232,
+              225,
+              213
+            ]
+          },
+          {
+            "text": "光照",
+            "color": "rgb(48, 38, 31)",
+            "rects": [
+              [
+                931,
+                33.71875,
+                956,
+                52.71875
+              ]
+            ],
+            "foreground": [
+              48,
+              38,
+              31
+            ],
+            "ratio": 11.360082198224662,
+            "worstPointCss": [
+              935,
+              38
+            ],
+            "compositedBackground": [
+              232,
+              225,
+              213
+            ]
+          },
+          {
+            "text": "随时间",
+            "color": "rgb(48, 38, 31)",
+            "rects": [
+              [
+                969,
+                30.625,
+                1008,
+                49.625
+              ]
+            ],
+            "foreground": [
+              48,
+              38,
+              31
+            ],
+            "ratio": 10.059312495537814,
+            "worstPointCss": [
+              975,
+              34
+            ],
+            "compositedBackground": [
+              217,
+              213,
+              201
+            ]
+          },
+          {
+            "text": "黎明",
+            "color": "rgb(48, 38, 31)",
+            "rects": [
+              [
+                1023,
+                30.625,
+                1049,
+                49.625
+              ]
+            ],
+            "foreground": [
+              48,
+              38,
+              31
+            ],
+            "ratio": 11.360082198224662,
+            "worstPointCss": [
+              1027,
+              34
+            ],
+            "compositedBackground": [
+              232,
+              225,
+              213
+            ]
+          },
+          {
+            "text": "清晨",
+            "color": "rgb(48, 38, 31)",
+            "rects": [
+              [
+                1067,
+                30.625,
+                1093,
+                49.625
+              ]
+            ],
+            "foreground": [
+              48,
+              38,
+              31
+            ],
+            "ratio": 11.360082198224662,
+            "worstPointCss": [
+              1071,
+              34
+            ],
+            "compositedBackground": [
+              232,
+              225,
+              213
+            ]
+          },
+          {
+            "text": "正午",
+            "color": "rgb(48, 38, 31)",
+            "rects": [
+              [
+                1111,
+                30.625,
+                1137,
+                49.625
+              ]
+            ],
+            "foreground": [
+              48,
+              38,
+              31
+            ],
+            "ratio": 11.360082198224662,
+            "worstPointCss": [
+              1115,
+              34
+            ],
+            "compositedBackground": [
+              232,
+              225,
+              213
+            ]
+          },
+          {
+            "text": "下午",
+            "color": "rgb(48, 38, 31)",
+            "rects": [
+              [
+                1155,
+                30.625,
+                1181,
+                49.625
+              ]
+            ],
+            "foreground": [
+              48,
+              38,
+              31
+            ],
+            "ratio": 11.360082198224662,
+            "worstPointCss": [
+              1159,
+              34
+            ],
+            "compositedBackground": [
+              232,
+              225,
+              213
+            ]
+          },
+          {
+            "text": "黄昏",
+            "color": "rgb(48, 38, 31)",
+            "rects": [
+              [
+                1199,
+                30.625,
+                1225,
+                49.625
+              ]
+            ],
+            "foreground": [
+              48,
+              38,
+              31
+            ],
+            "ratio": 11.360082198224662,
+            "worstPointCss": [
+              1203,
+              34
+            ],
+            "compositedBackground": [
+              232,
+              225,
+              213
+            ]
+          },
+          {
+            "text": "晚上",
+            "color": "rgb(48, 38, 31)",
+            "rects": [
+              [
+                1243,
+                30.625,
+                1269,
+                49.625
+              ]
+            ],
+            "foreground": [
+              48,
+              38,
+              31
+            ],
+            "ratio": 11.360082198224662,
+            "worstPointCss": [
+              1247,
+              34
+            ],
+            "compositedBackground": [
+              232,
+              225,
+              213
+            ]
+          },
+          {
+            "text": "凌晨",
+            "color": "rgb(48, 38, 31)",
+            "rects": [
+              [
+                1287,
+                30.625,
+                1313,
+                49.625
+              ]
+            ],
+            "foreground": [
+              48,
+              38,
+              31
+            ],
+            "ratio": 11.360082198224662,
+            "worstPointCss": [
+              1291,
+              34
+            ],
+            "compositedBackground": [
+              232,
+              225,
+              213
+            ]
+          },
+          {
+            "text": "开启声音",
+            "color": "rgb(48, 38, 31)",
+            "rects": [
+              [
+                1340,
+                33.25,
+                1392,
+                52.25
+              ]
+            ],
+            "foreground": [
+              48,
+              38,
+              31
+            ],
+            "ratio": 11.360082198224662,
+            "worstPointCss": [
+              1348,
+              37
+            ],
+            "compositedBackground": [
+              232,
+              225,
+              213
+            ]
+          },
+          {
+            "text": "此刻",
+            "color": "rgb(48, 38, 31)",
+            "rects": [
+              [
+                75.375,
+                94.1875,
+                103.375,
+                114.1875
+              ]
+            ],
+            "foreground": [
+              48,
+              38,
+              31
+            ],
+            "ratio": 11.360082198224662,
+            "worstPointCss": [
+              80,
+              98
+            ],
+            "compositedBackground": [
+              232,
+              225,
+              213
+            ]
+          },
+          {
+            "text": "兴趣",
+            "color": "rgb(48, 38, 31)",
+            "rects": [
+              [
+                157.75,
+                94.1875,
+                185.75,
+                114.1875
+              ]
+            ],
+            "foreground": [
+              48,
+              38,
+              31
+            ],
+            "ratio": 11.360082198224662,
+            "worstPointCss": [
+              162,
+              98
+            ],
+            "compositedBackground": [
+              232,
+              225,
+              213
+            ]
+          },
+          {
+            "text": "思想",
+            "color": "rgb(48, 38, 31)",
+            "rects": [
+              [
+                240.125,
+                94.1875,
+                268.125,
+                114.1875
+              ]
+            ],
+            "foreground": [
+              48,
+              38,
+              31
+            ],
+            "ratio": 11.360082198224662,
+            "worstPointCss": [
+              244,
+              98
+            ],
+            "compositedBackground": [
+              232,
+              225,
+              213
+            ]
+          },
+          {
+            "text": "动手",
+            "color": "rgb(48, 38, 31)",
+            "rects": [
+              [
+                322.5,
+                94.1875,
+                350.5,
+                114.1875
+              ]
+            ],
+            "foreground": [
+              48,
+              38,
+              31
+            ],
+            "ratio": 11.360082198224662,
+            "worstPointCss": [
+              327,
+              98
+            ],
+            "compositedBackground": [
+              232,
+              225,
+              213
+            ]
+          },
+          {
+            "text": "一起走过",
+            "color": "rgb(48, 38, 31)",
+            "rects": [
+              [
+                404.875,
+                94.1875,
+                460.875,
+                114.1875
+              ]
+            ],
+            "foreground": [
+              48,
+              38,
+              31
+            ],
+            "ratio": 11.360082198224662,
+            "worstPointCss": [
+              413,
+              98
+            ],
+            "compositedBackground": [
+              232,
+              225,
+              213
+            ]
+          },
+          {
+            "text": "未完待续",
+            "color": "rgb(48, 38, 31)",
+            "rects": [
+              [
+                515.25,
+                94.1875,
+                571.25,
+                114.1875
+              ]
+            ],
+            "foreground": [
+              48,
+              38,
+              31
+            ],
+            "ratio": 11.360082198224662,
+            "worstPointCss": [
+              524,
+              98
+            ],
+            "compositedBackground": [
+              232,
+              225,
+              213
+            ]
+          },
+          {
+            "text": "学习与协作 · 4 条事件",
+            "color": "rgb(48, 38, 31)",
+            "rects": [
+              [
+                53,
+                205.578125,
+                133,
+                229.578125
+              ],
+              [
+                133,
+                205.578125,
+                156.171875,
+                229.578125
+              ],
+              [
+                156.171875,
+                205.578125,
+                165.0625,
+                229.578125
+              ],
+              [
+                165.0625,
+                205.578125,
+                216.65625,
+                229.578125
+              ]
+            ],
+            "foreground": [
+              48,
+              38,
+              31
+            ],
+            "ratio": 11.307888006011613,
+            "worstPointCss": [
+              65,
+              210
+            ],
+            "compositedBackground": [
+              233,
+              224,
+              213
+            ]
+          },
+          {
+            "text": "只看列表",
+            "color": "rgb(48, 38, 31)",
+            "rects": [
+              [
+                1246,
+                178.78125,
+                1310,
+                202.78125
+              ]
+            ],
+            "foreground": [
+              48,
+              38,
+              31
+            ],
+            "ratio": 11.360082198224662,
+            "worstPointCss": [
+              1256,
+              184
+            ],
+            "compositedBackground": [
+              232,
+              225,
+              213
+            ]
+          },
+          {
+            "text": "返回",
+            "color": "rgb(48, 38, 31)",
+            "rects": [
+              [
+                1342,
+                178.78125,
+                1374,
+                202.78125
+              ]
+            ],
+            "foreground": [
+              48,
+              38,
+              31
+            ],
+            "ratio": 11.360082198224662,
+            "worstPointCss": [
+              1347,
+              184
+            ],
+            "compositedBackground": [
+              232,
+              225,
+              213
+            ]
+          }
+        ],
+        "sceneContrast": {
+          "paperP95": 203,
+          "edgeP10": 138,
+          "scene": {
+            "p10": 65,
+            "p50": 140,
+            "p95": 187
+          },
+          "ratio": 1.4710144927536233
+        }
+      },
+      "normalizedCanvasDelta": {
+        "rgbMad": 0.17814202099128876,
+        "luminanceEmd": 0.13015261584235435,
+        "oneMinusSsim": 0.4007689899616492
+      }
+    },
+    "052-1440-night": {
+      "old": {
+        "eye": "0.1400,1.1800,1.1700",
+        "render": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "shadow": "lamp:1536x1536",
+        "clock": "21:30",
+        "body": "人物052",
+        "canvas": [
+          1098,
+          405,
+          2196,
+          810
+        ],
+        "layout": [
+          1440,
+          900,
+          2,
+          0
+        ],
+        "rig": {
+          "from": "dusk",
+          "to": "night",
+          "weight": 0.8571428571428571,
+          "backdrop": "3c3c3f",
+          "window": {
+            "color": "bfcbf5",
+            "intensity": 0.3332571428571429,
+            "position": [
+              -3.505246989303693,
+              1.1259848835043773,
+              1.4510002019631256
+            ]
+          },
+          "ambient": {
+            "sky": "ced7ee",
+            "ground": "978998",
+            "intensity": 0.8263146209434956
+          },
+          "lamp": {
+            "color": "ffcc8b",
+            "intensity": 5.067957420148275,
+            "sharedIntensity": 0.3857142857142857,
+            "position": [
+              0.67,
+              0.68,
+              0.41
+            ],
+            "target": [
+              0.085,
+              0.085,
+              0.016
+            ],
+            "angle": 0.66,
+            "penumbra": 0.8
+          },
+          "shadow": {
+            "window": 0,
+            "lamp": 1
+          },
+          "rim": {
+            "color": "ced7ee",
+            "intensity": 0.2588967757261635,
+            "position": [
+              -0.8,
+              0.83,
+              -0.15
+            ]
+          },
+          "rig": "v13-06",
+          "shadowCasters": 1
+        },
+        "geometry": null,
+        "sceneContrast": {
+          "paperP95": 220,
+          "edgeP10": 60,
+          "scene": {
+            "p10": 47,
+            "p50": 60,
+            "p95": 129
+          },
+          "ratio": 3.6666666666666665
+        }
+      },
+      "candidate": {
+        "eye": "0.1694,1.4278,1.4157",
+        "render": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "shadow": "lamp:2048x2048",
+        "clock": "21:30",
+        "body": "人物052",
+        "canvas": [
+          1364,
+          576,
+          2728,
+          1152
+        ],
+        "layout": [
+          1440,
+          900,
+          2,
+          0
+        ],
+        "rig": {
+          "from": "night",
+          "to": "night",
+          "weight": 0,
+          "backdrop": "2b3239",
+          "window": {
+            "color": "b1c9ff",
+            "intensity": 0.10300799999999999,
+            "position": [
+              -3.4677736092013642,
+              1.162382215374759,
+              1.5110968799871867
+            ]
+          },
+          "ambient": {
+            "sky": "cad7f1",
+            "ground": "968c9e",
+            "intensity": 0.55747692
+          },
+          "lamp": {
+            "color": "ffc687",
+            "intensity": 9.832161028993744,
+            "sharedIntensity": 0.42,
+            "position": [
+              0.76,
+              0.72,
+              0.44
+            ],
+            "target": [
+              0.1,
+              0.07,
+              0.015
+            ],
+            "angle": 0.71,
+            "penumbra": 0.8
+          },
+          "shadow": {
+            "window": 0,
+            "lamp": 1
+          },
+          "rim": {
+            "color": "cad7f1",
+            "intensity": 0.145,
+            "position": [
+              -0.8,
+              0.83,
+              -0.15
+            ]
+          },
+          "rig": "v17-pinboard",
+          "shadowCasters": 1
+        },
+        "geometry": {
+          "rails": 4,
+          "corners": 4,
+          "cork": [
+            512,
+            512,
+            true,
+            true
+          ],
+          "cards": [
+            {
+              "thicknessMm": 3.5,
+              "stepMm": 5.44,
+              "tiltDeg": 2.54,
+              "texture": 832,
+              "aniso": 8
+            },
+            {
+              "thicknessMm": 3.5,
+              "stepMm": 10.28,
+              "tiltDeg": -0.58,
+              "texture": 832,
+              "aniso": 8
+            },
+            {
+              "thicknessMm": 3.5,
+              "stepMm": 7.6,
+              "tiltDeg": 2.09,
+              "texture": 832,
+              "aniso": 8
+            },
+            {
+              "thicknessMm": 3.5,
+              "stepMm": 10.41,
+              "tiltDeg": -0.59,
+              "texture": 832,
+              "aniso": 8
+            }
+          ],
+          "cinnabar": 2,
+          "brass": 2,
+          "needles": 4
+        },
+        "UI": [
+          {
+            "text": "← 返回",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                48,
+                33.25,
+                89.921875,
+                52.25
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.11281317674682,
+            "worstPointCss": [
+              54,
+              37
+            ],
+            "compositedBackground": [
+              37,
+              27,
+              20
+            ]
+          },
+          {
+            "text": "搜索",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                879,
+                33.25,
+                905,
+                52.25
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.11281317674682,
+            "worstPointCss": [
+              883,
+              37
+            ],
+            "compositedBackground": [
+              37,
+              27,
+              20
+            ]
+          },
+          {
+            "text": "光照",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                931,
+                33.71875,
+                956,
+                52.71875
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.11281317674682,
+            "worstPointCss": [
+              935,
+              38
+            ],
+            "compositedBackground": [
+              37,
+              27,
+              20
+            ]
+          },
+          {
+            "text": "随时间",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                969,
+                30.625,
+                1008,
+                49.625
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 11.454786830351495,
+            "worstPointCss": [
+              975,
+              34
+            ],
+            "compositedBackground": [
+              56,
+              43,
+              32
+            ]
+          },
+          {
+            "text": "黎明",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                1023,
+                30.625,
+                1049,
+                49.625
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.11281317674682,
+            "worstPointCss": [
+              1027,
+              34
+            ],
+            "compositedBackground": [
+              37,
+              27,
+              20
+            ]
+          },
+          {
+            "text": "清晨",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                1067,
+                30.625,
+                1093,
+                49.625
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.11281317674682,
+            "worstPointCss": [
+              1071,
+              34
+            ],
+            "compositedBackground": [
+              37,
+              27,
+              20
+            ]
+          },
+          {
+            "text": "正午",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                1111,
+                30.625,
+                1137,
+                49.625
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.11281317674682,
+            "worstPointCss": [
+              1115,
+              34
+            ],
+            "compositedBackground": [
+              37,
+              27,
+              20
+            ]
+          },
+          {
+            "text": "下午",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                1155,
+                30.625,
+                1181,
+                49.625
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.11281317674682,
+            "worstPointCss": [
+              1159,
+              34
+            ],
+            "compositedBackground": [
+              37,
+              27,
+              20
+            ]
+          },
+          {
+            "text": "黄昏",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                1199,
+                30.625,
+                1225,
+                49.625
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.11281317674682,
+            "worstPointCss": [
+              1203,
+              34
+            ],
+            "compositedBackground": [
+              37,
+              27,
+              20
+            ]
+          },
+          {
+            "text": "晚上",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                1243,
+                30.625,
+                1269,
+                49.625
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.11281317674682,
+            "worstPointCss": [
+              1247,
+              34
+            ],
+            "compositedBackground": [
+              37,
+              27,
+              20
+            ]
+          },
+          {
+            "text": "凌晨",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                1287,
+                30.625,
+                1313,
+                49.625
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.11281317674682,
+            "worstPointCss": [
+              1291,
+              34
+            ],
+            "compositedBackground": [
+              37,
+              27,
+              20
+            ]
+          },
+          {
+            "text": "开启声音",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                1340,
+                33.25,
+                1392,
+                52.25
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.11281317674682,
+            "worstPointCss": [
+              1348,
+              37
+            ],
+            "compositedBackground": [
+              37,
+              27,
+              20
+            ]
+          },
+          {
+            "text": "此刻",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                75.375,
+                94.1875,
+                103.375,
+                114.1875
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.40916425995823,
+            "worstPointCss": [
+              80,
+              98
+            ],
+            "compositedBackground": [
+              35,
+              25,
+              19
+            ]
+          },
+          {
+            "text": "兴趣",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                157.75,
+                94.1875,
+                185.75,
+                114.1875
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.40916425995823,
+            "worstPointCss": [
+              162,
+              98
+            ],
+            "compositedBackground": [
+              35,
+              25,
+              19
+            ]
+          },
+          {
+            "text": "思想",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                240.125,
+                94.1875,
+                268.125,
+                114.1875
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.40916425995823,
+            "worstPointCss": [
+              244,
+              98
+            ],
+            "compositedBackground": [
+              35,
+              25,
+              19
+            ]
+          },
+          {
+            "text": "动手",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                322.5,
+                94.1875,
+                350.5,
+                114.1875
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.40916425995823,
+            "worstPointCss": [
+              327,
+              98
+            ],
+            "compositedBackground": [
+              35,
+              25,
+              19
+            ]
+          },
+          {
+            "text": "一起走过",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                404.875,
+                94.1875,
+                460.875,
+                114.1875
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.40916425995823,
+            "worstPointCss": [
+              413,
+              98
+            ],
+            "compositedBackground": [
+              35,
+              25,
+              19
+            ]
+          },
+          {
+            "text": "未完待续",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                515.25,
+                94.1875,
+                571.25,
+                114.1875
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.40916425995823,
+            "worstPointCss": [
+              524,
+              98
+            ],
+            "compositedBackground": [
+              35,
+              25,
+              19
+            ]
+          },
+          {
+            "text": "学习与协作 · 4 条事件",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                53,
+                205.578125,
+                133,
+                229.578125
+              ],
+              [
+                133,
+                205.578125,
+                156.171875,
+                229.578125
+              ],
+              [
+                156.171875,
+                205.578125,
+                165.0625,
+                229.578125
+              ],
+              [
+                165.0625,
+                205.578125,
+                216.65625,
+                229.578125
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.07044087274973,
+            "worstPointCss": [
+              65,
+              210
+            ],
+            "compositedBackground": [
+              38,
+              27,
+              20
+            ]
+          },
+          {
+            "text": "只看列表",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                1246,
+                178.78125,
+                1310,
+                202.78125
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.11281317674682,
+            "worstPointCss": [
+              1256,
+              184
+            ],
+            "compositedBackground": [
+              37,
+              27,
+              20
+            ]
+          },
+          {
+            "text": "返回",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                1342,
+                178.78125,
+                1374,
+                202.78125
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.11281317674682,
+            "worstPointCss": [
+              1347,
+              184
+            ],
+            "compositedBackground": [
+              37,
+              27,
+              20
+            ]
+          }
+        ],
+        "sceneContrast": {
+          "paperP95": 226,
+          "edgeP10": 9,
+          "scene": {
+            "p10": 9,
+            "p50": 15,
+            "p95": 149
+          },
+          "ratio": 25.11111111111111
+        }
+      },
+      "normalizedCanvasDelta": {
+        "rgbMad": 0.17644337906473734,
+        "luminanceEmd": 0.13279091672449156,
+        "oneMinusSsim": 0.6478045375944865
+      }
+    },
+    "005-1440-afternoon": {
+      "old": {
+        "eye": "0.1400,1.1800,1.1700",
+        "render": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "shadow": "window:1536x1536",
+        "clock": "15:30",
+        "body": "人物005",
+        "canvas": [
+          1098,
+          405,
+          2196,
+          810
+        ],
+        "layout": [
+          1440,
+          900,
+          2,
+          0
+        ],
+        "rig": {
+          "from": "afternoon",
+          "to": "dusk",
+          "weight": 0,
+          "backdrop": "d5c9b5",
+          "window": {
+            "color": "fff4e6",
+            "intensity": 2.0352,
+            "position": [
+              -2.625153843396476,
+              2.4356177899572478,
+              1.684141704175894
+            ]
+          },
+          "ambient": {
+            "sky": "fffaf2",
+            "ground": "c1ad94",
+            "intensity": 1.7688
+          },
+          "lamp": {
+            "color": "ffcc8b",
+            "intensity": 0,
+            "sharedIntensity": 0,
+            "position": [
+              0.67,
+              0.68,
+              0.41
+            ],
+            "target": [
+              0.085,
+              0.085,
+              0.016
+            ],
+            "angle": 0.66,
+            "penumbra": 0.8
+          },
+          "shadow": {
+            "window": 1,
+            "lamp": 0
+          },
+          "rim": {
+            "color": "fffaf2",
+            "intensity": 0,
+            "position": [
+              -0.8,
+              0.83,
+              -0.15
+            ]
+          },
+          "rig": "v13-06",
+          "shadowCasters": 1
+        },
+        "geometry": null,
+        "sceneContrast": {
+          "paperP95": 201,
+          "edgeP10": 134,
+          "scene": {
+            "p10": 102,
+            "p50": 202,
+            "p95": 202
+          },
+          "ratio": 1.5
+        }
+      },
+      "candidate": {
+        "eye": "0.1694,1.4278,1.4157",
+        "render": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "shadow": "window:2048x2048",
+        "clock": "15:30",
+        "body": "人物005",
+        "canvas": [
+          1364,
+          576,
+          2728,
+          1152
+        ],
+        "layout": [
+          1440,
+          900,
+          2,
+          0
+        ],
+        "rig": {
+          "from": "afternoon",
+          "to": "afternoon",
+          "weight": 0,
+          "backdrop": "d5c9b5",
+          "window": {
+            "color": "fff4e6",
+            "intensity": 2.4592,
+            "position": [
+              -2.8818868890555573,
+              2.137899676354522,
+              1.6685661307041169
+            ]
+          },
+          "ambient": {
+            "sky": "fffaf2",
+            "ground": "c1ad94",
+            "intensity": 1.938846
+          },
+          "lamp": {
+            "color": "ffcc8b",
+            "intensity": 0,
+            "sharedIntensity": 0,
+            "position": [
+              0.76,
+              0.72,
+              0.44
+            ],
+            "target": [
+              0.1,
+              0.07,
+              0.015
+            ],
+            "angle": 0.71,
+            "penumbra": 0.8
+          },
+          "shadow": {
+            "window": 1,
+            "lamp": 0
+          },
+          "rim": {
+            "color": "fffaf2",
+            "intensity": 0,
+            "position": [
+              -0.8,
+              0.83,
+              -0.15
+            ]
+          },
+          "rig": "v17-pinboard",
+          "shadowCasters": 1
+        },
+        "geometry": {
+          "rails": 4,
+          "corners": 4,
+          "cork": [
+            512,
+            512,
+            true,
+            true
+          ],
+          "cards": [
+            {
+              "thicknessMm": 3.5,
+              "stepMm": 6.86,
+              "tiltDeg": 1.05,
+              "texture": 832,
+              "aniso": 8
+            },
+            {
+              "thicknessMm": 3.5,
+              "stepMm": 5.71,
+              "tiltDeg": -2.4,
+              "texture": 832,
+              "aniso": 8
+            },
+            {
+              "thicknessMm": 3.5,
+              "stepMm": 9.48,
+              "tiltDeg": -0.12,
+              "texture": 832,
+              "aniso": 8
+            },
+            {
+              "thicknessMm": 3.5,
+              "stepMm": 5.48,
+              "tiltDeg": 1.77,
+              "texture": 832,
+              "aniso": 8
+            }
+          ],
+          "cinnabar": 2,
+          "brass": 2,
+          "needles": 4
+        },
+        "UI": [
+          {
+            "text": "← 返回",
+            "color": "rgb(48, 38, 31)",
+            "rects": [
+              [
+                48,
+                33.25,
+                89.921875,
+                52.25
+              ]
+            ],
+            "foreground": [
+              48,
+              38,
+              31
+            ],
+            "ratio": 11.360082198224662,
+            "worstPointCss": [
+              54,
+              37
+            ],
+            "compositedBackground": [
+              232,
+              225,
+              213
+            ]
+          },
+          {
+            "text": "搜索",
+            "color": "rgb(48, 38, 31)",
+            "rects": [
+              [
+                879,
+                33.25,
+                905,
+                52.25
+              ]
+            ],
+            "foreground": [
+              48,
+              38,
+              31
+            ],
+            "ratio": 11.360082198224662,
+            "worstPointCss": [
+              883,
+              37
+            ],
+            "compositedBackground": [
+              232,
+              225,
+              213
+            ]
+          },
+          {
+            "text": "光照",
+            "color": "rgb(48, 38, 31)",
+            "rects": [
+              [
+                931,
+                33.71875,
+                956,
+                52.71875
+              ]
+            ],
+            "foreground": [
+              48,
+              38,
+              31
+            ],
+            "ratio": 11.360082198224662,
+            "worstPointCss": [
+              935,
+              38
+            ],
+            "compositedBackground": [
+              232,
+              225,
+              213
+            ]
+          },
+          {
+            "text": "随时间",
+            "color": "rgb(48, 38, 31)",
+            "rects": [
+              [
+                969,
+                30.625,
+                1008,
+                49.625
+              ]
+            ],
+            "foreground": [
+              48,
+              38,
+              31
+            ],
+            "ratio": 10.059312495537814,
+            "worstPointCss": [
+              975,
+              34
+            ],
+            "compositedBackground": [
+              217,
+              213,
+              201
+            ]
+          },
+          {
+            "text": "黎明",
+            "color": "rgb(48, 38, 31)",
+            "rects": [
+              [
+                1023,
+                30.625,
+                1049,
+                49.625
+              ]
+            ],
+            "foreground": [
+              48,
+              38,
+              31
+            ],
+            "ratio": 11.360082198224662,
+            "worstPointCss": [
+              1027,
+              34
+            ],
+            "compositedBackground": [
+              232,
+              225,
+              213
+            ]
+          },
+          {
+            "text": "清晨",
+            "color": "rgb(48, 38, 31)",
+            "rects": [
+              [
+                1067,
+                30.625,
+                1093,
+                49.625
+              ]
+            ],
+            "foreground": [
+              48,
+              38,
+              31
+            ],
+            "ratio": 11.360082198224662,
+            "worstPointCss": [
+              1071,
+              34
+            ],
+            "compositedBackground": [
+              232,
+              225,
+              213
+            ]
+          },
+          {
+            "text": "正午",
+            "color": "rgb(48, 38, 31)",
+            "rects": [
+              [
+                1111,
+                30.625,
+                1137,
+                49.625
+              ]
+            ],
+            "foreground": [
+              48,
+              38,
+              31
+            ],
+            "ratio": 11.360082198224662,
+            "worstPointCss": [
+              1115,
+              34
+            ],
+            "compositedBackground": [
+              232,
+              225,
+              213
+            ]
+          },
+          {
+            "text": "下午",
+            "color": "rgb(48, 38, 31)",
+            "rects": [
+              [
+                1155,
+                30.625,
+                1181,
+                49.625
+              ]
+            ],
+            "foreground": [
+              48,
+              38,
+              31
+            ],
+            "ratio": 11.360082198224662,
+            "worstPointCss": [
+              1159,
+              34
+            ],
+            "compositedBackground": [
+              232,
+              225,
+              213
+            ]
+          },
+          {
+            "text": "黄昏",
+            "color": "rgb(48, 38, 31)",
+            "rects": [
+              [
+                1199,
+                30.625,
+                1225,
+                49.625
+              ]
+            ],
+            "foreground": [
+              48,
+              38,
+              31
+            ],
+            "ratio": 11.360082198224662,
+            "worstPointCss": [
+              1203,
+              34
+            ],
+            "compositedBackground": [
+              232,
+              225,
+              213
+            ]
+          },
+          {
+            "text": "晚上",
+            "color": "rgb(48, 38, 31)",
+            "rects": [
+              [
+                1243,
+                30.625,
+                1269,
+                49.625
+              ]
+            ],
+            "foreground": [
+              48,
+              38,
+              31
+            ],
+            "ratio": 11.360082198224662,
+            "worstPointCss": [
+              1247,
+              34
+            ],
+            "compositedBackground": [
+              232,
+              225,
+              213
+            ]
+          },
+          {
+            "text": "凌晨",
+            "color": "rgb(48, 38, 31)",
+            "rects": [
+              [
+                1287,
+                30.625,
+                1313,
+                49.625
+              ]
+            ],
+            "foreground": [
+              48,
+              38,
+              31
+            ],
+            "ratio": 11.360082198224662,
+            "worstPointCss": [
+              1291,
+              34
+            ],
+            "compositedBackground": [
+              232,
+              225,
+              213
+            ]
+          },
+          {
+            "text": "开启声音",
+            "color": "rgb(48, 38, 31)",
+            "rects": [
+              [
+                1340,
+                33.25,
+                1392,
+                52.25
+              ]
+            ],
+            "foreground": [
+              48,
+              38,
+              31
+            ],
+            "ratio": 11.360082198224662,
+            "worstPointCss": [
+              1348,
+              37
+            ],
+            "compositedBackground": [
+              232,
+              225,
+              213
+            ]
+          },
+          {
+            "text": "此刻",
+            "color": "rgb(48, 38, 31)",
+            "rects": [
+              [
+                75.375,
+                94.1875,
+                103.375,
+                114.1875
+              ]
+            ],
+            "foreground": [
+              48,
+              38,
+              31
+            ],
+            "ratio": 11.360082198224662,
+            "worstPointCss": [
+              80,
+              98
+            ],
+            "compositedBackground": [
+              232,
+              225,
+              213
+            ]
+          },
+          {
+            "text": "兴趣",
+            "color": "rgb(48, 38, 31)",
+            "rects": [
+              [
+                157.75,
+                94.1875,
+                185.75,
+                114.1875
+              ]
+            ],
+            "foreground": [
+              48,
+              38,
+              31
+            ],
+            "ratio": 11.360082198224662,
+            "worstPointCss": [
+              162,
+              98
+            ],
+            "compositedBackground": [
+              232,
+              225,
+              213
+            ]
+          },
+          {
+            "text": "思想",
+            "color": "rgb(48, 38, 31)",
+            "rects": [
+              [
+                240.125,
+                94.1875,
+                268.125,
+                114.1875
+              ]
+            ],
+            "foreground": [
+              48,
+              38,
+              31
+            ],
+            "ratio": 11.360082198224662,
+            "worstPointCss": [
+              244,
+              98
+            ],
+            "compositedBackground": [
+              232,
+              225,
+              213
+            ]
+          },
+          {
+            "text": "动手",
+            "color": "rgb(48, 38, 31)",
+            "rects": [
+              [
+                322.5,
+                94.1875,
+                350.5,
+                114.1875
+              ]
+            ],
+            "foreground": [
+              48,
+              38,
+              31
+            ],
+            "ratio": 11.360082198224662,
+            "worstPointCss": [
+              327,
+              98
+            ],
+            "compositedBackground": [
+              232,
+              225,
+              213
+            ]
+          },
+          {
+            "text": "一起走过",
+            "color": "rgb(48, 38, 31)",
+            "rects": [
+              [
+                404.875,
+                94.1875,
+                460.875,
+                114.1875
+              ]
+            ],
+            "foreground": [
+              48,
+              38,
+              31
+            ],
+            "ratio": 11.360082198224662,
+            "worstPointCss": [
+              413,
+              98
+            ],
+            "compositedBackground": [
+              232,
+              225,
+              213
+            ]
+          },
+          {
+            "text": "未完待续",
+            "color": "rgb(48, 38, 31)",
+            "rects": [
+              [
+                515.25,
+                94.1875,
+                571.25,
+                114.1875
+              ]
+            ],
+            "foreground": [
+              48,
+              38,
+              31
+            ],
+            "ratio": 11.360082198224662,
+            "worstPointCss": [
+              524,
+              98
+            ],
+            "compositedBackground": [
+              232,
+              225,
+              213
+            ]
+          },
+          {
+            "text": "学习与协作 · 39 条事件",
+            "color": "rgb(48, 38, 31)",
+            "rects": [
+              [
+                53,
+                205.578125,
+                133,
+                229.578125
+              ],
+              [
+                133,
+                205.578125,
+                156.171875,
+                229.578125
+              ],
+              [
+                156.171875,
+                205.578125,
+                173.9375,
+                229.578125
+              ],
+              [
+                173.9375,
+                205.578125,
+                225.53125,
+                229.578125
+              ]
+            ],
+            "foreground": [
+              48,
+              38,
+              31
+            ],
+            "ratio": 11.307888006011613,
+            "worstPointCss": [
+              65,
+              210
+            ],
+            "compositedBackground": [
+              233,
+              224,
+              213
+            ]
+          },
+          {
+            "text": "只看列表",
+            "color": "rgb(48, 38, 31)",
+            "rects": [
+              [
+                1246,
+                178.78125,
+                1310,
+                202.78125
+              ]
+            ],
+            "foreground": [
+              48,
+              38,
+              31
+            ],
+            "ratio": 11.360082198224662,
+            "worstPointCss": [
+              1256,
+              184
+            ],
+            "compositedBackground": [
+              232,
+              225,
+              213
+            ]
+          },
+          {
+            "text": "返回",
+            "color": "rgb(48, 38, 31)",
+            "rects": [
+              [
+                1342,
+                178.78125,
+                1374,
+                202.78125
+              ]
+            ],
+            "foreground": [
+              48,
+              38,
+              31
+            ],
+            "ratio": 11.360082198224662,
+            "worstPointCss": [
+              1347,
+              184
+            ],
+            "compositedBackground": [
+              232,
+              225,
+              213
+            ]
+          }
+        ],
+        "sceneContrast": {
+          "paperP95": 203,
+          "edgeP10": 138,
+          "scene": {
+            "p10": 65,
+            "p50": 140,
+            "p95": 187
+          },
+          "ratio": 1.4710144927536233
+        }
+      },
+      "normalizedCanvasDelta": {
+        "rgbMad": 0.1782396240497178,
+        "luminanceEmd": 0.13013306101574282,
+        "oneMinusSsim": 0.40165616398690895
+      }
+    },
+    "005-1440-night": {
+      "old": {
+        "eye": "0.1400,1.1800,1.1700",
+        "render": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "shadow": "lamp:1536x1536",
+        "clock": "21:30",
+        "body": "人物005",
+        "canvas": [
+          1098,
+          405,
+          2196,
+          810
+        ],
+        "layout": [
+          1440,
+          900,
+          2,
+          0
+        ],
+        "rig": {
+          "from": "dusk",
+          "to": "night",
+          "weight": 0.8571428571428571,
+          "backdrop": "3c3c3f",
+          "window": {
+            "color": "bfcbf5",
+            "intensity": 0.3332571428571429,
+            "position": [
+              -3.505246989303693,
+              1.1259848835043773,
+              1.4510002019631256
+            ]
+          },
+          "ambient": {
+            "sky": "ced7ee",
+            "ground": "978998",
+            "intensity": 0.8263146209434956
+          },
+          "lamp": {
+            "color": "ffcc8b",
+            "intensity": 5.067957420148275,
+            "sharedIntensity": 0.3857142857142857,
+            "position": [
+              0.67,
+              0.68,
+              0.41
+            ],
+            "target": [
+              0.085,
+              0.085,
+              0.016
+            ],
+            "angle": 0.66,
+            "penumbra": 0.8
+          },
+          "shadow": {
+            "window": 0,
+            "lamp": 1
+          },
+          "rim": {
+            "color": "ced7ee",
+            "intensity": 0.2588967757261635,
+            "position": [
+              -0.8,
+              0.83,
+              -0.15
+            ]
+          },
+          "rig": "v13-06",
+          "shadowCasters": 1
+        },
+        "geometry": null,
+        "sceneContrast": {
+          "paperP95": 220,
+          "edgeP10": 60,
+          "scene": {
+            "p10": 47,
+            "p50": 60,
+            "p95": 129
+          },
+          "ratio": 3.6666666666666665
+        }
+      },
+      "candidate": {
+        "eye": "0.1694,1.4278,1.4157",
+        "render": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "shadow": "lamp:2048x2048",
+        "clock": "21:30",
+        "body": "人物005",
+        "canvas": [
+          1364,
+          576,
+          2728,
+          1152
+        ],
+        "layout": [
+          1440,
+          900,
+          2,
+          0
+        ],
+        "rig": {
+          "from": "night",
+          "to": "night",
+          "weight": 0,
+          "backdrop": "2b3239",
+          "window": {
+            "color": "b1c9ff",
+            "intensity": 0.10300799999999999,
+            "position": [
+              -3.4677736092013642,
+              1.162382215374759,
+              1.5110968799871867
+            ]
+          },
+          "ambient": {
+            "sky": "cad7f1",
+            "ground": "968c9e",
+            "intensity": 0.55747692
+          },
+          "lamp": {
+            "color": "ffc687",
+            "intensity": 9.832161028993744,
+            "sharedIntensity": 0.42,
+            "position": [
+              0.76,
+              0.72,
+              0.44
+            ],
+            "target": [
+              0.1,
+              0.07,
+              0.015
+            ],
+            "angle": 0.71,
+            "penumbra": 0.8
+          },
+          "shadow": {
+            "window": 0,
+            "lamp": 1
+          },
+          "rim": {
+            "color": "cad7f1",
+            "intensity": 0.145,
+            "position": [
+              -0.8,
+              0.83,
+              -0.15
+            ]
+          },
+          "rig": "v17-pinboard",
+          "shadowCasters": 1
+        },
+        "geometry": {
+          "rails": 4,
+          "corners": 4,
+          "cork": [
+            512,
+            512,
+            true,
+            true
+          ],
+          "cards": [
+            {
+              "thicknessMm": 3.5,
+              "stepMm": 6.86,
+              "tiltDeg": 1.05,
+              "texture": 832,
+              "aniso": 8
+            },
+            {
+              "thicknessMm": 3.5,
+              "stepMm": 5.71,
+              "tiltDeg": -2.4,
+              "texture": 832,
+              "aniso": 8
+            },
+            {
+              "thicknessMm": 3.5,
+              "stepMm": 9.48,
+              "tiltDeg": -0.12,
+              "texture": 832,
+              "aniso": 8
+            },
+            {
+              "thicknessMm": 3.5,
+              "stepMm": 5.48,
+              "tiltDeg": 1.77,
+              "texture": 832,
+              "aniso": 8
+            }
+          ],
+          "cinnabar": 2,
+          "brass": 2,
+          "needles": 4
+        },
+        "UI": [
+          {
+            "text": "← 返回",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                48,
+                33.25,
+                89.921875,
+                52.25
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.11281317674682,
+            "worstPointCss": [
+              54,
+              37
+            ],
+            "compositedBackground": [
+              37,
+              27,
+              20
+            ]
+          },
+          {
+            "text": "搜索",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                879,
+                33.25,
+                905,
+                52.25
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.11281317674682,
+            "worstPointCss": [
+              883,
+              37
+            ],
+            "compositedBackground": [
+              37,
+              27,
+              20
+            ]
+          },
+          {
+            "text": "光照",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                931,
+                33.71875,
+                956,
+                52.71875
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.11281317674682,
+            "worstPointCss": [
+              935,
+              38
+            ],
+            "compositedBackground": [
+              37,
+              27,
+              20
+            ]
+          },
+          {
+            "text": "随时间",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                969,
+                30.625,
+                1008,
+                49.625
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 11.454786830351495,
+            "worstPointCss": [
+              975,
+              34
+            ],
+            "compositedBackground": [
+              56,
+              43,
+              32
+            ]
+          },
+          {
+            "text": "黎明",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                1023,
+                30.625,
+                1049,
+                49.625
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.11281317674682,
+            "worstPointCss": [
+              1027,
+              34
+            ],
+            "compositedBackground": [
+              37,
+              27,
+              20
+            ]
+          },
+          {
+            "text": "清晨",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                1067,
+                30.625,
+                1093,
+                49.625
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.11281317674682,
+            "worstPointCss": [
+              1071,
+              34
+            ],
+            "compositedBackground": [
+              37,
+              27,
+              20
+            ]
+          },
+          {
+            "text": "正午",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                1111,
+                30.625,
+                1137,
+                49.625
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.11281317674682,
+            "worstPointCss": [
+              1115,
+              34
+            ],
+            "compositedBackground": [
+              37,
+              27,
+              20
+            ]
+          },
+          {
+            "text": "下午",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                1155,
+                30.625,
+                1181,
+                49.625
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.11281317674682,
+            "worstPointCss": [
+              1159,
+              34
+            ],
+            "compositedBackground": [
+              37,
+              27,
+              20
+            ]
+          },
+          {
+            "text": "黄昏",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                1199,
+                30.625,
+                1225,
+                49.625
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.11281317674682,
+            "worstPointCss": [
+              1203,
+              34
+            ],
+            "compositedBackground": [
+              37,
+              27,
+              20
+            ]
+          },
+          {
+            "text": "晚上",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                1243,
+                30.625,
+                1269,
+                49.625
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.11281317674682,
+            "worstPointCss": [
+              1247,
+              34
+            ],
+            "compositedBackground": [
+              37,
+              27,
+              20
+            ]
+          },
+          {
+            "text": "凌晨",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                1287,
+                30.625,
+                1313,
+                49.625
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.11281317674682,
+            "worstPointCss": [
+              1291,
+              34
+            ],
+            "compositedBackground": [
+              37,
+              27,
+              20
+            ]
+          },
+          {
+            "text": "开启声音",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                1340,
+                33.25,
+                1392,
+                52.25
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.11281317674682,
+            "worstPointCss": [
+              1348,
+              37
+            ],
+            "compositedBackground": [
+              37,
+              27,
+              20
+            ]
+          },
+          {
+            "text": "此刻",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                75.375,
+                94.1875,
+                103.375,
+                114.1875
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.40916425995823,
+            "worstPointCss": [
+              80,
+              98
+            ],
+            "compositedBackground": [
+              35,
+              25,
+              19
+            ]
+          },
+          {
+            "text": "兴趣",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                157.75,
+                94.1875,
+                185.75,
+                114.1875
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.40916425995823,
+            "worstPointCss": [
+              162,
+              98
+            ],
+            "compositedBackground": [
+              35,
+              25,
+              19
+            ]
+          },
+          {
+            "text": "思想",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                240.125,
+                94.1875,
+                268.125,
+                114.1875
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.40916425995823,
+            "worstPointCss": [
+              244,
+              98
+            ],
+            "compositedBackground": [
+              35,
+              25,
+              19
+            ]
+          },
+          {
+            "text": "动手",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                322.5,
+                94.1875,
+                350.5,
+                114.1875
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.40916425995823,
+            "worstPointCss": [
+              327,
+              98
+            ],
+            "compositedBackground": [
+              35,
+              25,
+              19
+            ]
+          },
+          {
+            "text": "一起走过",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                404.875,
+                94.1875,
+                460.875,
+                114.1875
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.40916425995823,
+            "worstPointCss": [
+              413,
+              98
+            ],
+            "compositedBackground": [
+              35,
+              25,
+              19
+            ]
+          },
+          {
+            "text": "未完待续",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                515.25,
+                94.1875,
+                571.25,
+                114.1875
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.40916425995823,
+            "worstPointCss": [
+              524,
+              98
+            ],
+            "compositedBackground": [
+              35,
+              25,
+              19
+            ]
+          },
+          {
+            "text": "学习与协作 · 39 条事件",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                53,
+                205.578125,
+                133,
+                229.578125
+              ],
+              [
+                133,
+                205.578125,
+                156.171875,
+                229.578125
+              ],
+              [
+                156.171875,
+                205.578125,
+                173.9375,
+                229.578125
+              ],
+              [
+                173.9375,
+                205.578125,
+                225.53125,
+                229.578125
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.07044087274973,
+            "worstPointCss": [
+              65,
+              210
+            ],
+            "compositedBackground": [
+              38,
+              27,
+              20
+            ]
+          },
+          {
+            "text": "只看列表",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                1246,
+                178.78125,
+                1310,
+                202.78125
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.11281317674682,
+            "worstPointCss": [
+              1256,
+              184
+            ],
+            "compositedBackground": [
+              37,
+              27,
+              20
+            ]
+          },
+          {
+            "text": "返回",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                1342,
+                178.78125,
+                1374,
+                202.78125
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.11281317674682,
+            "worstPointCss": [
+              1347,
+              184
+            ],
+            "compositedBackground": [
+              37,
+              27,
+              20
+            ]
+          }
+        ],
+        "sceneContrast": {
+          "paperP95": 226,
+          "edgeP10": 9,
+          "scene": {
+            "p10": 9,
+            "p50": 15,
+            "p95": 149
+          },
+          "ratio": 25.11111111111111
+        }
+      },
+      "normalizedCanvasDelta": {
+        "rgbMad": 0.17655505384183623,
+        "luminanceEmd": 0.13271275596543045,
+        "oneMinusSsim": 0.6483980219485349
+      }
+    },
+    "052-390-dusk": {
+      "old": {
+        "eye": "0.1510,1.2729,1.2621",
+        "render": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "shadow": "window:1024x1024",
+        "clock": "18:15",
+        "body": "人物052",
+        "canvas": [
+          346,
+          261,
+          692,
+          522
+        ],
+        "layout": [
+          390,
+          844,
+          3,
+          0
+        ],
+        "rig": {
+          "from": "afternoon",
+          "to": "dusk",
+          "weight": 0.9166666666666666,
+          "backdrop": "ae9f90",
+          "window": {
+            "color": "ffdbab",
+            "intensity": 1.0408,
+            "position": [
+              -3.4312616435604837,
+              1.5520681443873752,
+              1.2155360992617783
+            ]
+          },
+          "ambient": {
+            "sky": "e6d9de",
+            "ground": "9e7d74",
+            "intensity": 1.0054857540835556
+          },
+          "lamp": {
+            "color": "ffcc8b",
+            "intensity": 2.1679595630634285,
+            "sharedIntensity": 0.16499999999999998,
+            "position": [
+              0.67,
+              0.68,
+              0.41
+            ],
+            "target": [
+              0.085,
+              0.085,
+              0.016
+            ],
+            "angle": 0.66,
+            "penumbra": 0.8
+          },
+          "shadow": {
+            "window": 0.5534803206997088,
+            "lamp": 0.4465196793002913
+          },
+          "rim": {
+            "color": "e6d9de",
+            "intensity": 0.08165679407407406,
+            "position": [
+              -0.8,
+              0.83,
+              -0.15
+            ]
+          },
+          "rig": "v13-06",
+          "shadowCasters": 2
+        },
+        "geometry": null,
+        "sceneContrast": {
+          "paperP95": 192,
+          "edgeP10": 62,
+          "scene": {
+            "p10": 60,
+            "p50": 126,
+            "p95": 162
+          },
+          "ratio": 3.096774193548387
+        }
+      },
+      "candidate": {
+        "eye": "0.1722,1.4514,1.4391",
+        "render": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "shadow": "window:1024x1024",
+        "clock": "18:15",
+        "body": "人物052",
+        "canvas": [
+          358,
+          261,
+          716,
+          522
+        ],
+        "layout": [
+          390,
+          844,
+          3,
+          0
+        ],
+        "rig": {
+          "from": "dusk",
+          "to": "dusk",
+          "weight": 0,
+          "backdrop": "a8998b",
+          "window": {
+            "color": "ffd8a4",
+            "intensity": 0.8797660270079999,
+            "position": [
+              -3.595849578031718,
+              1.2128077519579168,
+              1.1220352797304993
+            ]
+          },
+          "ambient": {
+            "sky": "e4d6dc",
+            "ground": "9a7770",
+            "intensity": 0.8819011903935867
+          },
+          "lamp": {
+            "color": "ffca8a",
+            "intensity": 4.213783298140176,
+            "sharedIntensity": 0.18,
+            "position": [
+              0.76,
+              0.72,
+              0.44
+            ],
+            "target": [
+              0.1,
+              0.07,
+              0.015
+            ],
+            "angle": 0.71,
+            "penumbra": 0.8
+          },
+          "shadow": {
+            "window": 0.39358600583090386,
+            "lamp": 0.6064139941690961
+          },
+          "rim": {
+            "color": "e4d6dc",
+            "intensity": 0.053838779259259256,
+            "position": [
+              -0.8,
+              0.83,
+              -0.15
+            ]
+          },
+          "rig": "v17-pinboard",
+          "shadowCasters": 2
+        },
+        "geometry": {
+          "rails": 4,
+          "corners": 4,
+          "cork": [
+            512,
+            512,
+            true,
+            true
+          ],
+          "cards": [
+            {
+              "thicknessMm": 3.5,
+              "stepMm": 5.44,
+              "tiltDeg": 2.54,
+              "texture": 832,
+              "aniso": 8
+            },
+            {
+              "thicknessMm": 3.5,
+              "stepMm": 10.28,
+              "tiltDeg": -0.58,
+              "texture": 832,
+              "aniso": 8
+            },
+            {
+              "thicknessMm": 3.5,
+              "stepMm": 7.6,
+              "tiltDeg": 2.09,
+              "texture": 832,
+              "aniso": 8
+            },
+            {
+              "thicknessMm": 3.5,
+              "stepMm": 10.41,
+              "tiltDeg": -0.59,
+              "texture": 832,
+              "aniso": 8
+            }
+          ],
+          "cinnabar": 2,
+          "brass": 2,
+          "needles": 4
+        },
+        "UI": [
+          {
+            "text": "← 返回",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                26,
+                26.65625,
+                67.921875,
+                45.65625
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 13.601449735240983,
+            "worstPointCss": [
+              32,
+              30
+            ],
+            "compositedBackground": [
+              41,
+              30,
+              23
+            ]
+          },
+          {
+            "text": "搜索",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                189,
+                75.65625,
+                215,
+                94.65625
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 13.601449735240983,
+            "worstPointCss": [
+              193,
+              79
+            ],
+            "compositedBackground": [
+              41,
+              30,
+              23
+            ]
+          },
+          {
+            "text": "光照",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                260,
+                75.65625,
+                286,
+                94.65625
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 13.601449735240983,
+            "worstPointCss": [
+              264,
+              79
+            ],
+            "compositedBackground": [
+              41,
+              30,
+              23
+            ]
+          },
+          {
+            "text": "开启声音",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                312,
+                75.65625,
+                364,
+                94.65625
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 13.601449735240983,
+            "worstPointCss": [
+              320,
+              79
+            ],
+            "compositedBackground": [
+              41,
+              30,
+              23
+            ]
+          },
+          {
+            "text": "此刻",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                43.375,
+                135.65625,
+                69.375,
+                154.65625
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 13.442645980675362,
+            "worstPointCss": [
+              47,
+              139
+            ],
+            "compositedBackground": [
+              42,
+              31,
+              24
+            ]
+          },
+          {
+            "text": "兴趣",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                164.703125,
+                135.65625,
+                190.703125,
+                154.65625
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 13.442645980675362,
+            "worstPointCss": [
+              169,
+              139
+            ],
+            "compositedBackground": [
+              42,
+              31,
+              24
+            ]
+          },
+          {
+            "text": "思想",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                286.03125,
+                135.65625,
+                312.03125,
+                154.65625
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 13.442645980675362,
+            "worstPointCss": [
+              290,
+              139
+            ],
+            "compositedBackground": [
+              42,
+              31,
+              24
+            ]
+          },
+          {
+            "text": "动手",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                43.375,
+                183.65625,
+                69.375,
+                202.65625
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 13.442645980675362,
+            "worstPointCss": [
+              47,
+              187
+            ],
+            "compositedBackground": [
+              42,
+              31,
+              24
+            ]
+          },
+          {
+            "text": "一起走过",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                164.703125,
+                183.65625,
+                216.703125,
+                202.65625
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 13.442645980675362,
+            "worstPointCss": [
+              173,
+              187
+            ],
+            "compositedBackground": [
+              42,
+              31,
+              24
+            ]
+          },
+          {
+            "text": "未完待续",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                286.03125,
+                183.65625,
+                338.03125,
+                202.65625
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 13.442645980675362,
+            "worstPointCss": [
+              294,
+              187
+            ],
+            "compositedBackground": [
+              42,
+              31,
+              24
+            ]
+          },
+          {
+            "text": "学习与协作 · 4 条事件",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                196.34375,
+                241,
+                276.34375,
+                265
+              ],
+              [
+                276.34375,
+                241,
+                299.515625,
+                265
+              ],
+              [
+                299.515625,
+                241,
+                308.40625,
+                265
+              ],
+              [
+                308.40625,
+                241,
+                360,
+                265
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 11.91125385435737,
+            "worstPointCss": [
+              208,
+              246
+            ],
+            "compositedBackground": [
+              53,
+              40,
+              32
+            ]
+          },
+          {
+            "text": "只看列表",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                57,
+                295.3125,
+                109,
+                314.3125
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 13.601449735240983,
+            "worstPointCss": [
+              65,
+              299
+            ],
+            "compositedBackground": [
+              41,
+              30,
+              23
+            ]
+          },
+          {
+            "text": "返回",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                182,
+                295.3125,
+                208,
+                314.3125
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 13.601449735240983,
+            "worstPointCss": [
+              186,
+              299
+            ],
+            "compositedBackground": [
+              41,
+              30,
+              23
+            ]
+          }
+        ],
+        "sceneContrast": {
+          "paperP95": 208,
+          "edgeP10": 19,
+          "scene": {
+            "p10": 19,
+            "p50": 33,
+            "p95": 139
+          },
+          "ratio": 10.947368421052632
+        }
+      },
+      "normalizedCanvasDelta": {
+        "rgbMad": 0.30238933840350013,
+        "luminanceEmd": 0.2601010248821644,
+        "oneMinusSsim": 0.6865461516409197
+      }
+    },
+    "052-390-night": {
+      "old": {
+        "eye": "0.1510,1.2729,1.2621",
+        "render": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "shadow": "lamp:1024x1024",
+        "clock": "21:30",
+        "body": "人物052",
+        "canvas": [
+          346,
+          261,
+          692,
+          522
+        ],
+        "layout": [
+          390,
+          844,
+          3,
+          0
+        ],
+        "rig": {
+          "from": "dusk",
+          "to": "night",
+          "weight": 0.8571428571428571,
+          "backdrop": "3c3c3f",
+          "window": {
+            "color": "bfcbf5",
+            "intensity": 0.3332571428571429,
+            "position": [
+              -3.505246989303693,
+              1.1259848835043773,
+              1.4510002019631256
+            ]
+          },
+          "ambient": {
+            "sky": "ced7ee",
+            "ground": "978998",
+            "intensity": 0.8263146209434956
+          },
+          "lamp": {
+            "color": "ffcc8b",
+            "intensity": 5.067957420148275,
+            "sharedIntensity": 0.3857142857142857,
+            "position": [
+              0.67,
+              0.68,
+              0.41
+            ],
+            "target": [
+              0.085,
+              0.085,
+              0.016
+            ],
+            "angle": 0.66,
+            "penumbra": 0.8
+          },
+          "shadow": {
+            "window": 0,
+            "lamp": 1
+          },
+          "rim": {
+            "color": "ced7ee",
+            "intensity": 0.2588967757261635,
+            "position": [
+              -0.8,
+              0.83,
+              -0.15
+            ]
+          },
+          "rig": "v13-06",
+          "shadowCasters": 1
+        },
+        "geometry": null,
+        "sceneContrast": {
+          "paperP95": 209,
+          "edgeP10": 47,
+          "scene": {
+            "p10": 47,
+            "p50": 60,
+            "p95": 148
+          },
+          "ratio": 4.446808510638298
+        }
+      },
+      "candidate": {
+        "eye": "0.1722,1.4514,1.4391",
+        "render": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "shadow": "lamp:1024x1024",
+        "clock": "21:30",
+        "body": "人物052",
+        "canvas": [
+          358,
+          261,
+          716,
+          522
+        ],
+        "layout": [
+          390,
+          844,
+          3,
+          0
+        ],
+        "rig": {
+          "from": "night",
+          "to": "night",
+          "weight": 0,
+          "backdrop": "2b3239",
+          "window": {
+            "color": "b1c9ff",
+            "intensity": 0.10300799999999999,
+            "position": [
+              -3.4677736092013642,
+              1.162382215374759,
+              1.5110968799871867
+            ]
+          },
+          "ambient": {
+            "sky": "cad7f1",
+            "ground": "968c9e",
+            "intensity": 0.55747692
+          },
+          "lamp": {
+            "color": "ffc687",
+            "intensity": 9.832161028993744,
+            "sharedIntensity": 0.42,
+            "position": [
+              0.76,
+              0.72,
+              0.44
+            ],
+            "target": [
+              0.1,
+              0.07,
+              0.015
+            ],
+            "angle": 0.71,
+            "penumbra": 0.8
+          },
+          "shadow": {
+            "window": 0,
+            "lamp": 1
+          },
+          "rim": {
+            "color": "cad7f1",
+            "intensity": 0.145,
+            "position": [
+              -0.8,
+              0.83,
+              -0.15
+            ]
+          },
+          "rig": "v17-pinboard",
+          "shadowCasters": 1
+        },
+        "geometry": {
+          "rails": 4,
+          "corners": 4,
+          "cork": [
+            512,
+            512,
+            true,
+            true
+          ],
+          "cards": [
+            {
+              "thicknessMm": 3.5,
+              "stepMm": 5.44,
+              "tiltDeg": 2.54,
+              "texture": 832,
+              "aniso": 8
+            },
+            {
+              "thicknessMm": 3.5,
+              "stepMm": 10.28,
+              "tiltDeg": -0.58,
+              "texture": 832,
+              "aniso": 8
+            },
+            {
+              "thicknessMm": 3.5,
+              "stepMm": 7.6,
+              "tiltDeg": 2.09,
+              "texture": 832,
+              "aniso": 8
+            },
+            {
+              "thicknessMm": 3.5,
+              "stepMm": 10.41,
+              "tiltDeg": -0.59,
+              "texture": 832,
+              "aniso": 8
+            }
+          ],
+          "cinnabar": 2,
+          "brass": 2,
+          "needles": 4
+        },
+        "UI": [
+          {
+            "text": "← 返回",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                26,
+                26.65625,
+                67.921875,
+                45.65625
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.11281317674682,
+            "worstPointCss": [
+              32,
+              30
+            ],
+            "compositedBackground": [
+              37,
+              27,
+              20
+            ]
+          },
+          {
+            "text": "搜索",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                189,
+                75.65625,
+                215,
+                94.65625
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.11281317674682,
+            "worstPointCss": [
+              193,
+              79
+            ],
+            "compositedBackground": [
+              37,
+              27,
+              20
+            ]
+          },
+          {
+            "text": "光照",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                260,
+                75.65625,
+                286,
+                94.65625
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.11281317674682,
+            "worstPointCss": [
+              264,
+              79
+            ],
+            "compositedBackground": [
+              37,
+              27,
+              20
+            ]
+          },
+          {
+            "text": "开启声音",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                312,
+                75.65625,
+                364,
+                94.65625
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.11281317674682,
+            "worstPointCss": [
+              320,
+              79
+            ],
+            "compositedBackground": [
+              37,
+              27,
+              20
+            ]
+          },
+          {
+            "text": "此刻",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                43.375,
+                135.65625,
+                69.375,
+                154.65625
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.40916425995823,
+            "worstPointCss": [
+              47,
+              139
+            ],
+            "compositedBackground": [
+              35,
+              25,
+              19
+            ]
+          },
+          {
+            "text": "兴趣",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                164.703125,
+                135.65625,
+                190.703125,
+                154.65625
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.40916425995823,
+            "worstPointCss": [
+              169,
+              139
+            ],
+            "compositedBackground": [
+              35,
+              25,
+              19
+            ]
+          },
+          {
+            "text": "思想",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                286.03125,
+                135.65625,
+                312.03125,
+                154.65625
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.40916425995823,
+            "worstPointCss": [
+              290,
+              139
+            ],
+            "compositedBackground": [
+              35,
+              25,
+              19
+            ]
+          },
+          {
+            "text": "动手",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                43.375,
+                183.65625,
+                69.375,
+                202.65625
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.40916425995823,
+            "worstPointCss": [
+              47,
+              187
+            ],
+            "compositedBackground": [
+              35,
+              25,
+              19
+            ]
+          },
+          {
+            "text": "一起走过",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                164.703125,
+                183.65625,
+                216.703125,
+                202.65625
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.40916425995823,
+            "worstPointCss": [
+              173,
+              187
+            ],
+            "compositedBackground": [
+              35,
+              25,
+              19
+            ]
+          },
+          {
+            "text": "未完待续",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                286.03125,
+                183.65625,
+                338.03125,
+                202.65625
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.40916425995823,
+            "worstPointCss": [
+              294,
+              187
+            ],
+            "compositedBackground": [
+              35,
+              25,
+              19
+            ]
+          },
+          {
+            "text": "学习与协作 · 4 条事件",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                196.34375,
+                241,
+                276.34375,
+                265
+              ],
+              [
+                276.34375,
+                241,
+                299.515625,
+                265
+              ],
+              [
+                299.515625,
+                241,
+                308.40625,
+                265
+              ],
+              [
+                308.40625,
+                241,
+                360,
+                265
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.07044087274973,
+            "worstPointCss": [
+              208,
+              246
+            ],
+            "compositedBackground": [
+              38,
+              27,
+              20
+            ]
+          },
+          {
+            "text": "只看列表",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                57,
+                295.3125,
+                109,
+                314.3125
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.11281317674682,
+            "worstPointCss": [
+              65,
+              299
+            ],
+            "compositedBackground": [
+              37,
+              27,
+              20
+            ]
+          },
+          {
+            "text": "返回",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                182,
+                295.3125,
+                208,
+                314.3125
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.11281317674682,
+            "worstPointCss": [
+              186,
+              299
+            ],
+            "compositedBackground": [
+              37,
+              27,
+              20
+            ]
+          }
+        ],
+        "sceneContrast": {
+          "paperP95": 227,
+          "edgeP10": 8,
+          "scene": {
+            "p10": 9,
+            "p50": 21,
+            "p95": 149
+          },
+          "ratio": 28.375
+        }
+      },
+      "normalizedCanvasDelta": {
+        "rgbMad": 0.16968864551394516,
+        "luminanceEmd": 0.11934669603741156,
+        "oneMinusSsim": 0.6579592790961903
+      }
+    },
+    "005-360-night": {
+      "old": {
+        "eye": "0.1527,1.2869,1.2760",
+        "render": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "shadow": "lamp:1024x1024",
+        "clock": "21:30",
+        "body": "人物005",
+        "canvas": [
+          316,
+          241,
+          632,
+          482
+        ],
+        "layout": [
+          360,
+          740,
+          3,
+          0
+        ],
+        "rig": {
+          "from": "dusk",
+          "to": "night",
+          "weight": 0.8571428571428571,
+          "backdrop": "3c3c3f",
+          "window": {
+            "color": "bfcbf5",
+            "intensity": 0.3332571428571429,
+            "position": [
+              -3.505246989303693,
+              1.1259848835043773,
+              1.4510002019631256
+            ]
+          },
+          "ambient": {
+            "sky": "ced7ee",
+            "ground": "978998",
+            "intensity": 0.8263146209434956
+          },
+          "lamp": {
+            "color": "ffcc8b",
+            "intensity": 5.067957420148275,
+            "sharedIntensity": 0.3857142857142857,
+            "position": [
+              0.67,
+              0.68,
+              0.41
+            ],
+            "target": [
+              0.085,
+              0.085,
+              0.016
+            ],
+            "angle": 0.66,
+            "penumbra": 0.8
+          },
+          "shadow": {
+            "window": 0,
+            "lamp": 1
+          },
+          "rim": {
+            "color": "ced7ee",
+            "intensity": 0.2588967757261635,
+            "position": [
+              -0.8,
+              0.83,
+              -0.15
+            ]
+          },
+          "rig": "v13-06",
+          "shadowCasters": 1
+        },
+        "geometry": null,
+        "sceneContrast": {
+          "paperP95": 208,
+          "edgeP10": 47,
+          "scene": {
+            "p10": 47,
+            "p50": 60,
+            "p95": 142
+          },
+          "ratio": 4.425531914893617
+        }
+      },
+      "candidate": {
+        "eye": "0.1722,1.4514,1.4391",
+        "render": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "shadow": "lamp:1024x1024",
+        "clock": "21:30",
+        "body": "人物005",
+        "canvas": [
+          328,
+          241,
+          656,
+          482
+        ],
+        "layout": [
+          360,
+          740,
+          3,
+          0
+        ],
+        "rig": {
+          "from": "night",
+          "to": "night",
+          "weight": 0,
+          "backdrop": "2b3239",
+          "window": {
+            "color": "b1c9ff",
+            "intensity": 0.10300799999999999,
+            "position": [
+              -3.4677736092013642,
+              1.162382215374759,
+              1.5110968799871867
+            ]
+          },
+          "ambient": {
+            "sky": "cad7f1",
+            "ground": "968c9e",
+            "intensity": 0.55747692
+          },
+          "lamp": {
+            "color": "ffc687",
+            "intensity": 9.832161028993744,
+            "sharedIntensity": 0.42,
+            "position": [
+              0.76,
+              0.72,
+              0.44
+            ],
+            "target": [
+              0.1,
+              0.07,
+              0.015
+            ],
+            "angle": 0.71,
+            "penumbra": 0.8
+          },
+          "shadow": {
+            "window": 0,
+            "lamp": 1
+          },
+          "rim": {
+            "color": "cad7f1",
+            "intensity": 0.145,
+            "position": [
+              -0.8,
+              0.83,
+              -0.15
+            ]
+          },
+          "rig": "v17-pinboard",
+          "shadowCasters": 1
+        },
+        "geometry": {
+          "rails": 4,
+          "corners": 4,
+          "cork": [
+            512,
+            512,
+            true,
+            true
+          ],
+          "cards": [
+            {
+              "thicknessMm": 3.5,
+              "stepMm": 6.86,
+              "tiltDeg": 1.05,
+              "texture": 832,
+              "aniso": 8
+            },
+            {
+              "thicknessMm": 3.5,
+              "stepMm": 5.71,
+              "tiltDeg": -2.4,
+              "texture": 832,
+              "aniso": 8
+            },
+            {
+              "thicknessMm": 3.5,
+              "stepMm": 9.48,
+              "tiltDeg": -0.12,
+              "texture": 832,
+              "aniso": 8
+            },
+            {
+              "thicknessMm": 3.5,
+              "stepMm": 5.48,
+              "tiltDeg": 1.77,
+              "texture": 832,
+              "aniso": 8
+            }
+          ],
+          "cinnabar": 2,
+          "brass": 2,
+          "needles": 4
+        },
+        "UI": [
+          {
+            "text": "← 返回",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                26,
+                26.65625,
+                67.921875,
+                45.65625
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.11281317674682,
+            "worstPointCss": [
+              32,
+              30
+            ],
+            "compositedBackground": [
+              37,
+              27,
+              20
+            ]
+          },
+          {
+            "text": "搜索",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                159,
+                75.65625,
+                185,
+                94.65625
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.11281317674682,
+            "worstPointCss": [
+              163,
+              79
+            ],
+            "compositedBackground": [
+              37,
+              27,
+              20
+            ]
+          },
+          {
+            "text": "光照",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                230,
+                75.65625,
+                256,
+                94.65625
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.11281317674682,
+            "worstPointCss": [
+              234,
+              79
+            ],
+            "compositedBackground": [
+              37,
+              27,
+              20
+            ]
+          },
+          {
+            "text": "开启声音",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                282,
+                75.65625,
+                334,
+                94.65625
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.11281317674682,
+            "worstPointCss": [
+              290,
+              79
+            ],
+            "compositedBackground": [
+              37,
+              27,
+              20
+            ]
+          },
+          {
+            "text": "此刻",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                43.375,
+                135.65625,
+                69.375,
+                154.65625
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.40916425995823,
+            "worstPointCss": [
+              47,
+              139
+            ],
+            "compositedBackground": [
+              35,
+              25,
+              19
+            ]
+          },
+          {
+            "text": "兴趣",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                154.703125,
+                135.65625,
+                180.703125,
+                154.65625
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.40916425995823,
+            "worstPointCss": [
+              159,
+              139
+            ],
+            "compositedBackground": [
+              35,
+              25,
+              19
+            ]
+          },
+          {
+            "text": "思想",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                266.03125,
+                135.65625,
+                292.03125,
+                154.65625
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.40916425995823,
+            "worstPointCss": [
+              270,
+              139
+            ],
+            "compositedBackground": [
+              35,
+              25,
+              19
+            ]
+          },
+          {
+            "text": "动手",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                43.375,
+                183.65625,
+                69.375,
+                202.65625
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.40916425995823,
+            "worstPointCss": [
+              47,
+              187
+            ],
+            "compositedBackground": [
+              35,
+              25,
+              19
+            ]
+          },
+          {
+            "text": "一起走过",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                154.703125,
+                183.65625,
+                206.703125,
+                202.65625
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.40916425995823,
+            "worstPointCss": [
+              163,
+              187
+            ],
+            "compositedBackground": [
+              35,
+              25,
+              19
+            ]
+          },
+          {
+            "text": "未完待续",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                266.03125,
+                183.65625,
+                318.03125,
+                202.65625
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.40916425995823,
+            "worstPointCss": [
+              274,
+              187
+            ],
+            "compositedBackground": [
+              35,
+              25,
+              19
+            ]
+          },
+          {
+            "text": "学习与协作 · 39 条事件",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                157.46875,
+                241,
+                237.46875,
+                265
+              ],
+              [
+                237.46875,
+                241,
+                260.640625,
+                265
+              ],
+              [
+                260.640625,
+                241,
+                278.40625,
+                265
+              ],
+              [
+                278.40625,
+                241,
+                330,
+                265
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.07044087274973,
+            "worstPointCss": [
+              169,
+              246
+            ],
+            "compositedBackground": [
+              38,
+              27,
+              20
+            ]
+          },
+          {
+            "text": "只看列表",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                52,
+                295.3125,
+                104,
+                314.3125
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.11281317674682,
+            "worstPointCss": [
+              60,
+              299
+            ],
+            "compositedBackground": [
+              37,
+              27,
+              20
+            ]
+          },
+          {
+            "text": "返回",
+            "color": "rgb(242, 234, 220)",
+            "rects": [
+              [
+                167,
+                295.3125,
+                193,
+                314.3125
+              ]
+            ],
+            "foreground": [
+              242,
+              234,
+              220
+            ],
+            "ratio": 14.11281317674682,
+            "worstPointCss": [
+              171,
+              299
+            ],
+            "compositedBackground": [
+              37,
+              27,
+              20
+            ]
+          }
+        ],
+        "sceneContrast": {
+          "paperP95": 228,
+          "edgeP10": 8,
+          "scene": {
+            "p10": 9,
+            "p50": 22,
+            "p95": 149
+          },
+          "ratio": 28.5
+        }
+      },
+      "normalizedCanvasDelta": {
+        "rgbMad": 0.17138045491214918,
+        "luminanceEmd": 0.11887929005282599,
+        "oneMinusSsim": 0.6837281019632859
+      }
+    }
+  },
+  "clockSamples": {
+    "predawn": {
+      "time": "05:15",
+      "center": [
+        48,
+        50,
+        59
+      ],
+      "edge": [
+        24,
+        28,
+        36
+      ],
+      "yCssPx": 72
+    },
+    "morning": {
+      "time": "07:30",
+      "center": [
+        197,
+        192,
+        181
+      ],
+      "edge": [
+        170,
+        166,
+        158
+      ],
+      "yCssPx": 72
+    },
+    "noon": {
+      "time": "12:00",
+      "center": [
+        206,
+        196,
+        183
+      ],
+      "edge": [
+        178,
+        168,
+        154
+      ],
+      "yCssPx": 72
+    },
+    "afternoon": {
+      "time": "15:30",
+      "center": [
+        195,
+        180,
+        159
+      ],
+      "edge": [
+        159,
+        140,
+        119
+      ],
+      "yCssPx": 72
+    },
+    "dusk": {
+      "time": "18:15",
+      "center": [
+        60,
+        45,
+        34
+      ],
+      "edge": [
+        27,
+        18,
+        13
+      ],
+      "yCssPx": 72
+    },
+    "night": {
+      "time": "21:30",
+      "center": [
+        38,
+        26,
+        19
+      ],
+      "edge": [
+        12,
+        8,
+        6
+      ],
+      "yCssPx": 72
+    },
+    "late_night": {
+      "time": "01:30",
+      "center": [
+        27,
+        20,
+        16
+      ],
+      "edge": [
+        9,
+        6,
+        5
+      ],
+      "yCssPx": 72
+    }
+  },
+  "browser": [
+    "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+    "158.0.4370.45"
+  ],
+  "input": {
+    "390": {
+      "alias": "052",
+      "filter": "活动计分网页与规则确认",
+      "directHash": "map/person/052",
+      "textMode": true,
+      "returnFocus": true,
+      "keyboardHours": true
+    },
+    "360": {
+      "alias": "005",
+      "filter": "整理高校排名表并聊到拼积木",
+      "directHash": "map/person/005",
+      "textMode": true,
+      "returnFocus": true,
+      "keyboardHours": true
+    },
+    "directory": {
+      "rails": 4,
+      "corners": 4,
+      "cork": [
+        512,
+        512,
+        true,
+        true
+      ],
+      "cards": [
+        {
+          "thicknessMm": 3.5,
+          "stepMm": 5.55,
+          "tiltDeg": 0.96,
+          "texture": 832,
+          "aniso": 8
+        },
+        {
+          "thicknessMm": 3.5,
+          "stepMm": 9.15,
+          "tiltDeg": 2.22,
+          "texture": 832,
+          "aniso": 8
+        },
+        {
+          "thicknessMm": 3.5,
+          "stepMm": 9.61,
+          "tiltDeg": 2.39,
+          "texture": 832,
+          "aniso": 8
+        },
+        {
+          "thicknessMm": 3.5,
+          "stepMm": 8.52,
+          "tiltDeg": 1.1,
+          "texture": 832,
+          "aniso": 8
+        },
+        {
+          "thicknessMm": 3.5,
+          "stepMm": 5.5,
+          "tiltDeg": 1.24,
+          "texture": 832,
+          "aniso": 8
+        }
+      ],
+      "cinnabar": 5,
+      "brass": 0,
+      "needles": 5
+    }
+  },
+  "release": {
+    "lost": true,
+    "sceneBuffers": 0,
+    "sceneTextures": 0,
+    "rendererDefaults": 4
+  },
+  "diagnostics": {
+    "errors": [],
+    "warnings": [],
+    "pageErrors": [],
+    "externalRequestLog": []
+  },
+  "detailCropPoints": [
+    {
+      "label": "黄铜斜接角码",
+      "frame": "052-1440-afternoon-candidate.png",
+      "boundsPx": [
+        259,
+        819,
+        641,
+        1062
+      ]
+    },
+    {
+      "label": "朱砂红漆与纸切口",
+      "frame": "052-1440-afternoon-candidate.png",
+      "boundsPx": [
+        949,
+        384,
+        1369,
+        569
+      ]
+    },
+    {
+      "label": "黄铜车削针与针影",
+      "frame": "052-1440-afternoon-candidate.png",
+      "boundsPx": [
+        1394,
+        569,
+        1820,
+        804
+      ]
+    }
+  ]
+}

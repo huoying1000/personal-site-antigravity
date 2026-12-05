@@ -22,7 +22,7 @@ const planeVertex = `
     gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
   }`;
 
-function background() {
+export function createCycloramaBackdrop() {
   const material = new ShaderMaterial({
     uniforms:{ inner:{value:new Color()}, outer:{value:new Color()} },
     depthTest:false, depthWrite:false, toneMapped:false,
@@ -132,7 +132,7 @@ function motes() {
 }
 
 export function createRoomCyclorama(scene) {
-  const wall=background(), floor=groundShadow(), beam=shaft(), dust=motes();
+  const wall=createCycloramaBackdrop(), floor=groundShadow(), beam=shaft(), dust=motes();
   scene.add(wall,floor,beam,dust);
   let stirredUntil=0, lastTime=null, phase=0;
   let current=null, fadeStart=0, fading=false;

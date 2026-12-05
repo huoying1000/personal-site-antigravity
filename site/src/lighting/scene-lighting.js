@@ -15,9 +15,9 @@ const roomGrades = {
 };
 const roomWindow = new Vector3(-1.42,.83,-.24).normalize();
 const mapProfile={
-  windowBias:[-1.04,1.40,.54], windowGain:.96, ambientGain:.88,
-  source:[.67,.68,.41],target:[.085,.085,.016],gain:1.52,angle:.66,
-  cool:[-.80,.83,-.15],coolPower:.26,dark:'#252e34',day:'#cec4b2',
+  windowBias:[-1.40,1.05,.54], windowGain:1.16, ambientGain:.91,
+  source:[.76,.72,.44],target:[.10,.07,.015],gain:2.22,angle:.71,
+  cool:[-.80,.83,-.15],coolPower:.145,dark:'#252e34',day:'#cec4b2',
 };
 const study={room:roomProfile,map:mapProfile};
 
@@ -30,7 +30,7 @@ const fixtures = {
   room: { windowDistance: Math.hypot(1.26, 1.56, .91), source: lampFixture.source, target: lampFixture.target,
     gain: 1, angle: lampFixture.angle, penumbra: lampFixture.penumbra, desktopShadow: 2048 },
   map: { windowDistance: Math.hypot(1.7, 3.4, 1.1), source: [.75, .63, .41], target: [.22, .070, .06],
-    gain: .82, angle: .62, penumbra: .80, desktopShadow: 1536 },
+    gain: .82, angle: .62, penumbra: .80, desktopShadow: 2048 },
 };
 
 export function shadowWeights(sharedLamp) {
@@ -147,6 +147,10 @@ export function connectSceneLighting({ kind, scene, sky, windowLight, canvas, in
         // 3100 K sunset swatch; the practical reaches half the 21:30 reference power.
         lamp.intensity+=sunset*(.42*.5-.18)*scale**lamp.decay*fixture.gain;
         roomAmbient = sky.intensity;
+      } else if (kind === 'map') {
+        sky.intensity *= MathUtils.lerp(1.06,.66,night);
+        windowLight.intensity *= MathUtils.lerp(1,.37,night);
+        lamp.color.lerp(tint.set('#ffc184'),night*.58);
       }
     }
     const shadowBlend=MathUtils.smoothstep(source.intensity,.10,.24);
@@ -155,7 +159,7 @@ export function connectSceneLighting({ kind, scene, sky, windowLight, canvas, in
     try { low = !!profile && localStorage.getItem('v12:desk-quality:1') === 'low'; } catch {}
     const resolution = pixels => low ? Math.max(512, pixels / 2) : pixels;
     tuneShadow(windowLight, weights.window, resolution(compact ? 1024 : fixture.desktopShadow), compact ? (profile?2.2:1.5) : (profile?2.85:2.2));
-    tuneShadow(lamp, weights.lamp, resolution(compact ? 1024 : isRoom ? 2048 : 1536), compact ? (profile?2.1:1.5) : (profile?2.55:2.2));
+    tuneShadow(lamp, weights.lamp, resolution(compact ? 1024 : isRoom || kind === 'map' ? 2048 : 1536), compact ? (profile?2.1:1.5) : (profile?2.55:2.2));
     Object.assign(canvas.dataset, {
       lightScene: kind, lightTime: next.time, lightMode: next.mode,
       lightApplied: JSON.stringify({
@@ -168,7 +172,7 @@ export function connectSceneLighting({ kind, scene, sky, windowLight, canvas, in
           angle: lamp.angle, penumbra: lamp.penumbra },
         shadow: weights,
         rim: coldRim?{color:coldRim.color.getHexString(),intensity:coldRim.intensity,position:coldRim.position.toArray()}:null,
-        rig: isRoom ? 'v17-room' : profile ? 'v13-06' : kind,
+        rig: isRoom ? 'v17-room' : kind === 'map' ? 'v17-pinboard' : kind,
         shadowCasters:Number(windowLight.castShadow)+Number(lamp.castShadow),
       }),
     });

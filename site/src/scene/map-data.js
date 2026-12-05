@@ -38,19 +38,29 @@ export function subscribeMap(listener) {
   return () => window.removeEventListener(changeEvent, listener);
 }
 
+function mapPerson(hash) {
+  const match=/^#map\/person\/(\d{3})$/.exec(hash);
+  return match ? '人物'+match[1] : null;
+}
+
 export function readMapEntry() {
   const entry = history.state?.v11Map;
-  if (entry?.v !== 1 || typeof entry.key !== 'string' || entry.hash !== location.hash) return null;
+  const direct = mapPerson(location.hash);
+  if (entry?.v !== 1 || typeof entry.key !== 'string' || entry.hash !== location.hash) {
+    return direct ? {v:1,kind:'person',alias:direct,key:location.hash,hash:location.hash} : null;
+  }
   if (entry.kind === 'directory' && (entry.hash === '#people' || new URLSearchParams(entry.hash.slice(1)).get('space') === 'together' ||
       new URLSearchParams(entry.hash.slice(1)).get('space') === '一起走过')) return entry;
-  if (!isAlias(entry.alias) || entry.hash !== personHash(entry.alias)) return null;
+  if (!isAlias(entry.alias) || (entry.hash !== personHash(entry.alias) && direct !== entry.alias)) return null;
   if (entry.kind === 'person' || (entry.kind === 'event' && typeof entry.event === 'string')) return { ...entry, desk: deskSnapshot(entry) };
   return null;
 }
 
 export function writeMapEntry(intent, replace = false) {
   const previous = readMapEntry();
-  const hash = intent.kind === 'directory' ? (intent.fromUnavailable ? '#space=together' : location.hash) : personHash(intent.alias);
+  const fromDirect = mapPerson(location.hash) === intent.alias && isAlias(intent.alias);
+  const hash = intent.kind === 'directory' ? (intent.fromUnavailable ? '#space=together' : location.hash)
+    : fromDirect ? location.hash : personHash(intent.alias);
   const parent = replace ? previous?.parent ?? null : {
     hash: location.hash, key: previous?.key ?? null,
   };

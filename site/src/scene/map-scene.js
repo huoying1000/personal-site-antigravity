@@ -1,10 +1,12 @@
 import {
-  DirectionalLight, Group, HemisphereLight, MathUtils, AgXToneMapping, NoColorSpace, PCFShadowMap,
-  PerspectiveCamera, Raycaster, RepeatWrapping, Scene, SRGBColorSpace, Texture, Vector2, Vector3, WebGLRenderer,
+  CanvasTexture, DirectionalLight, Group, HemisphereLight, MathUtils, AgXToneMapping, NoColorSpace, PCFShadowMap,
+  PerspectiveCamera, Raycaster, RepeatWrapping, Scene, SRGBColorSpace, Vector2, Vector3, WebGLRenderer,
 } from 'three';
 import { createDemandFrames, sampleTransition } from './demand-frames.js';
 import { disposeModel } from './dispose-model.js';
 import { createMapCard, createMapTable } from './map-model.js';
+import { corkSurface, createMapStudio, dressMapWood } from './map-craft.mjs';
+import { lightingStore } from '../lighting/lighting-store.js';
 import { closestTie, createTieBoard, tieCamera } from './a32-tie-board.mjs';
 import { connectSceneLighting } from '../lighting/scene-lighting.js';
 
@@ -16,7 +18,7 @@ export function mountMapScene(canvas, signal, onFailure) {
   const renderer = new WebGLRenderer({ canvas, context });
   renderer.outputColorSpace = SRGBColorSpace;
   renderer.toneMapping = AgXToneMapping;
-    renderer.toneMappingExposure = 1.38;
+  renderer.toneMappingExposure = 1.38;
   renderer.shadowMap.type = PCFShadowMap;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.autoUpdate = false;
@@ -31,7 +33,9 @@ export function mountMapScene(canvas, signal, onFailure) {
   sunlight.shadow.camera.updateProjectionMatrix();
   sunlight.shadow.normalBias = .0018;
   sunlight.shadow.bias = -.00016;
-  const { table, rail } = createMapTable();
+  const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy?.() || 1);
+  const { table, rail } = createMapTable(maxAniso);
+  const lightStudio = createMapStudio(scene);
   const pile = new Group();
   scene.add(fill, sunlight, table, pile);
 
@@ -107,6 +111,7 @@ export function mountMapScene(canvas, signal, onFailure) {
     camera.position.copy(eye);
     camera.lookAt(at);
     const lightChanged = lightClock.apply();
+    if (lightChanged) lightStudio(lightingStore.getSnapshot().gallery);
     renderer.shadowMap.needsUpdate = dirty || !!move || lightChanged;
     try { renderer.render(scene, camera); }
     catch { lose('load-failed'); return false; }
@@ -123,6 +128,7 @@ export function mountMapScene(canvas, signal, onFailure) {
       targets[id] = [(projection.x + 1) / 2, (1 - projection.y) / 2];
     }
     Object.assign(canvas.dataset, {
+      mapBuild: 'v17-pinboard',
       mapFrames: ++rendered, mapTriangles: renderer.info.render.triangles,
       mapDrawCalls: renderer.info.render.calls, mapGpuGeometries: renderer.info.memory.geometries,
       mapGpuTextures: renderer.info.memory.textures, mapSubmitMs: (performance.now()-startDraw).toFixed(2),
@@ -144,7 +150,6 @@ export function mountMapScene(canvas, signal, onFailure) {
   const lightClock = connectSceneLighting({ kind: 'map', scene, sky: fill, windowLight: sunlight, canvas, invalidate: frames.invalidate });
   const resize = new ResizeObserver(fit);
 
-  const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy?.() || 1);
   let pbrAssets = null;
   let pbrVersion = 0;
   async function loadMapPbr() {
@@ -152,31 +157,36 @@ export function mountMapScene(canvas, signal, onFailure) {
     try { low = localStorage.getItem('v12:desk-quality:1') === 'low'; } catch {}
     canvas.dataset.mapAniso = String(maxAniso);
     if (low) { canvas.dataset.mapPbr = 'low'; return; }
-    const load = async (url, repeat) => {
+    const load = async (url, srgb=false) => {
       const res = await fetch(url, { signal });
       if (!res.ok) return null;
       const blob = await res.blob();
       if (disposed || signal.aborted) return null;
       const bitmap = await createImageBitmap(blob);
       if (disposed || signal.aborted) { bitmap.close?.(); return null; }
-      const tex = new Texture(bitmap);
-      tex.flipY = false;
-      tex.colorSpace = NoColorSpace;
+      const source = document.createElement('canvas');
+      source.width = bitmap.width;
+      source.height = bitmap.height;
+      source.getContext('2d').drawImage(bitmap,0,0);
+      bitmap.close?.();
+      const tex = new CanvasTexture(source);
+      tex.colorSpace = srgb ? SRGBColorSpace : NoColorSpace;
       tex.wrapS = tex.wrapT = RepeatWrapping;
-      tex.repeat.set(repeat, repeat);
       tex.anisotropy = maxAniso;
-      tex.needsUpdate = true;
       return tex;
     };
-    const [oakNormal, clothBump] = await Promise.all([
-      load('./v13/oak-face-normal.png', 2).catch(() => null),
-      load('./v13/cloth-base.png', 3).catch(() => null),
+    const [oakBase, oakNormal, oakOrm, clothBump] = await Promise.all([
+      load('./v13/oak-face-base.png', true).catch(() => null),
+      load('./v13/oak-face-normal.png').catch(() => null),
+      load('./v13/oak-face-orm.png').catch(() => null),
+      load('./v13/cloth-base.png').catch(() => null),
     ]);
     if (disposed || signal.aborted) {
-      for (const t of [oakNormal, clothBump]) { t?.dispose(); t?.image?.close?.(); }
+      for (const texture of [oakBase, oakNormal, oakOrm, clothBump]) texture?.dispose();
       return;
     }
-    pbrAssets = { oakNormal, clothBump };
+    pbrAssets = { oakBase, oakNormal, oakOrm, clothBump };
+    dressMapWood(table,pbrAssets);
     pbrVersion++;
     canvas.dataset.mapPbr = 'v13-pbr';
     if (current) present(current, true);
@@ -199,11 +209,36 @@ export function mountMapScene(canvas, signal, onFailure) {
       if (ties) pile.add(ties.group);
       else intent.cards.forEach((card, i) => {
         const position = intent.directory ? peoplePositions[i] : [(i - (intent.cards.length - 1) / 2) * .298, .024, 0];
-        const object = createMapCard(card, position, intent.directory);
+        const object = createMapCard(card, position, intent.directory, maxAniso);
         pile.add(object.group);
         object.group.traverse(child => { if (child.isMesh) clickable.set(child, card.id); });
         objects.set(card.id, object);
       });
+      const build = { rails:0,corners:0,cork:null,cards:[],cinnabar:0,brass:0,needles:0 };
+      for (const root of (ties ? [ties.group] : [table,pile])) root.traverse(object=>{
+        if(object.name==='Walnut_Miter_45') build.rails++;
+        if(object.name==='Brushed_Brass_Corner') build.corners++;
+        if(object.name==='Cork_512_Grain'){
+          const {map,normalMap,roughnessMap}=object.material;
+          build.cork=[map.image.width,map.image.height,!!normalMap,!!roughnessMap];
+        }
+        if(object.name==='Curved_Cotton_3.5mm'){
+          const {position}=object.geometry.attributes;
+          // Opposite vertices at the binding edge, before object rotation.
+          const bottom=object.geometry.userData.bottomStart;
+          build.cards.push({
+            thicknessMm:+((position.getY(0)-position.getY(bottom))*1000).toFixed(2),
+            stepMm:+((object.parent.parent.position.y-corkSurface)*1000).toFixed(2),
+            tiltDeg:+MathUtils.radToDeg(object.parent.parent.rotation.y).toFixed(2),
+            texture:object.material[0].map.image.width,
+            aniso:object.material[0].map.anisotropy,
+          });
+        }
+        if(object.name==='Lathed_Cinnabar') build.cinnabar++;
+        if(object.name==='Lathed_Brass') build.brass++;
+        if(object.name==='Pin_Needle') build.needles++;
+      });
+      canvas.dataset.mapConstruction=JSON.stringify(build);
       dirty = true;
     }
     rail.visible = !intent.directory;
