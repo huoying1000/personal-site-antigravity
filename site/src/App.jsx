@@ -1,3 +1,4 @@
+import { lowSceneQuality } from './scene-quality.js';
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
@@ -46,8 +47,8 @@ const contentPanel = deferredPanel(() => import('./ContentLayer.jsx'));
 
 if (typeof window !== 'undefined') {
   const warmPanels = () => {
-    if (document.hidden || navigator.connection?.saveData) return;
     const run = () => {
+      if (document.hidden || lowSceneQuality()) return;
       spacesPanel.load().catch(() => {});
       contentPanel.load().catch(() => {});
     };

@@ -1,7 +1,9 @@
+import { lowSceneQuality } from '../scene-quality.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import {bindPageCurl,pageDive} from './v17-page-turn.mjs';
 import {bindPaperMotion,filament} from './v17-desk-motion.mjs';
 import {createAtmosphere} from './v17-atmosphere.mjs';
-import {v17LightAt,v17MediaPath} from './v17-clock.mjs';
+import {currentPlate,v17LightAt,v17MediaPath} from './v17-clock.mjs';
 import {deskPixels,grade,motionBuffer,paperLight,shadowSize} from './a24-b2-quality.mjs';
 import {mediaMode,mediaPath,mediaScale} from './a24-media-b1.mjs';
 import * as T from 'three';
@@ -64,7 +66,7 @@ export async function prepare(canvas, fit, signal, {version,minute,onFailure,onL
       catch(error){if(scale===0||signal.aborted)throw error;}
     }
   }
-  const firstLight=isV17?v17LightAt(minute):{first:'day',second:'night'};
+  const firstLight=isV17?currentPlate(v17LightAt(minute)):{first:'day',second:'night'};
   const bitmapJobs=new Map();
   let disposed=false;
   function getImage(clock){
@@ -139,7 +141,7 @@ export async function prepare(canvas, fit, signal, {version,minute,onFailure,onL
   const sight=new T.Vector3();
   const orbit=new T.Spherical();
   const restOrbit=new T.Spherical().setFromVector3(zero.clone().sub(target));
-  const gltf = await new GLTFLoader().parseAsync(model, base);
+  const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(model, base);
   scene.add(gltf.scene);
   signal.throwIfAborted();
   const decoderFinished = performance.now();
@@ -724,7 +726,8 @@ export async function prepare(canvas, fit, signal, {version,minute,onFailure,onL
 
   function setClock(minute, manual=false){
     if(!isV17||requestedClock?.minute===minute)return;
-    const next={minute,...v17LightAt(minute)};
+    const clock=v17LightAt(minute);
+    const next={minute,...(!requestedClock || lowSceneQuality()?currentPlate(clock):clock)};
     requestedClock=next;
     const previous=appliedClock && (appliedClock.mix>=.5?appliedClock.second:appliedClock.first);
     clockFade=null;
@@ -744,11 +747,6 @@ export async function prepare(canvas, fit, signal, {version,minute,onFailure,onL
     }).catch(error=>{
       if(!disposed&&!signal.aborted&&requestedClock===next)onFailure(error);
     });
-    if(!manual && next.preload && next.preload!==next.second){
-      void getImage(next.preload).catch(()=>{
-        bitmapJobs.delete(next.preload);
-      });
-    }
   }
   function configure(amount,quality,dusk=0) {
     if(lastWeight===amount&&lastDusk===dusk&&lastQuality===quality)return;

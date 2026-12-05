@@ -1,0 +1,3294 @@
+{
+  "browser": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+  "version": "158.0.4370.45",
+  "entryBytes": 110776,
+  "maxChunkBytes": 352627,
+  "chunks": {
+    "a34-lookup-BX_3Ispd.js": 6814,
+    "book-scene-C9uyD8vS.js": 8659,
+    "ContentLayer-C1RFoCpd.js": 54165,
+    "dispose-model-ByfM9wMC.js": 421,
+    "FirstVisitCard-CRgaSEJU.js": 38103,
+    "gallery-periods-BUgJNShP.js": 666,
+    "home-scene-BvC6Yyqk.js": 42622,
+    "index-COHUE6yc.js": 110776,
+    "lighting-store-Bsb7N7aL.js": 4460,
+    "map-scene-LOspwqKa.js": 31566,
+    "meshopt-decoder-DDLmvpjg.js": 26473,
+    "rolldown-runtime-XKyaHtl9.js": 726,
+    "room-cyclorama-CFc0k83A.js": 5284,
+    "room-scene-CrL0UwFa.js": 15376,
+    "scene-lighting-Cgt7Vx03.js": 6485,
+    "scene-model-ByQ3KMaK.js": 398,
+    "SpacesLayer-5H3BYvG7.js": 57833,
+    "vendor-motion-BbSiqxew.js": 158473,
+    "vendor-react-C1iE8mnY.js": 218754,
+    "vendor-three-addons-lMLuAfPE.js": 52339,
+    "vendor-three-core-DjVOPw85.js": 257664,
+    "vendor-three-webgl-CWb-pKJh.js": 352627
+  },
+  "assets": [
+    {
+      "file": "desk-v17.glb",
+      "before": 2196360,
+      "after": 1409556,
+      "verifiedAccessors": 531
+    },
+    {
+      "file": "room-v17.glb",
+      "before": 2394300,
+      "after": 1659376,
+      "verifiedAccessors": 639
+    },
+    {
+      "file": "plates/plate-afternoon-narrow.webp",
+      "before": 50076,
+      "after": 50076,
+      "changed": false,
+      "psnrDb": null
+    },
+    {
+      "file": "plates/plate-afternoon-wide.webp",
+      "before": 112530,
+      "after": 112530,
+      "changed": false,
+      "psnrDb": null
+    },
+    {
+      "file": "plates/plate-dawn-narrow.webp",
+      "before": 33100,
+      "after": 26082,
+      "changed": true,
+      "psnrDb": 45.661
+    },
+    {
+      "file": "plates/plate-dawn-wide.webp",
+      "before": 74404,
+      "after": 58026,
+      "changed": true,
+      "psnrDb": 46.449
+    },
+    {
+      "file": "plates/plate-dusk-narrow.webp",
+      "before": 50214,
+      "after": 50214,
+      "changed": false,
+      "psnrDb": null
+    },
+    {
+      "file": "plates/plate-dusk-wide.webp",
+      "before": 114594,
+      "after": 114594,
+      "changed": false,
+      "psnrDb": null
+    },
+    {
+      "file": "plates/plate-late_night-narrow.webp",
+      "before": 36224,
+      "after": 36224,
+      "changed": false,
+      "psnrDb": null
+    },
+    {
+      "file": "plates/plate-late_night-wide.webp",
+      "before": 80056,
+      "after": 62130,
+      "changed": true,
+      "psnrDb": 46.2
+    },
+    {
+      "file": "plates/plate-morning-narrow.webp",
+      "before": 48008,
+      "after": 48008,
+      "changed": false,
+      "psnrDb": null
+    },
+    {
+      "file": "plates/plate-morning-wide.webp",
+      "before": 109918,
+      "after": 109918,
+      "changed": false,
+      "psnrDb": null
+    },
+    {
+      "file": "plates/plate-night-narrow.webp",
+      "before": 44082,
+      "after": 44082,
+      "changed": false,
+      "psnrDb": null
+    },
+    {
+      "file": "plates/plate-night-wide.webp",
+      "before": 93596,
+      "after": 73534,
+      "changed": true,
+      "psnrDb": 45.217
+    },
+    {
+      "file": "plates/plate-noon-narrow.webp",
+      "before": 46426,
+      "after": 46426,
+      "changed": false,
+      "psnrDb": null
+    },
+    {
+      "file": "plates/plate-noon-wide.webp",
+      "before": 107636,
+      "after": 107636,
+      "changed": false,
+      "psnrDb": null
+    },
+    {
+      "file": "plates/plate-predawn-narrow.webp",
+      "before": 45834,
+      "after": 45834,
+      "changed": false,
+      "psnrDb": null
+    },
+    {
+      "file": "plates/plate-predawn-wide.webp",
+      "before": 99284,
+      "after": 83050,
+      "changed": true,
+      "psnrDb": 45.254
+    },
+    {
+      "file": "plates/poster-afternoon-narrow.webp",
+      "before": 55278,
+      "after": 55278,
+      "changed": false,
+      "psnrDb": null
+    },
+    {
+      "file": "plates/poster-afternoon-wide.webp",
+      "before": 122866,
+      "after": 115040,
+      "changed": true,
+      "psnrDb": 45.447
+    },
+    {
+      "file": "plates/poster-dawn-narrow.webp",
+      "before": 45402,
+      "after": 45402,
+      "changed": false,
+      "psnrDb": null
+    },
+    {
+      "file": "plates/poster-dawn-wide.webp",
+      "before": 106964,
+      "after": 106964,
+      "changed": false,
+      "psnrDb": null
+    },
+    {
+      "file": "plates/poster-dusk-narrow.webp",
+      "before": 54226,
+      "after": 54226,
+      "changed": false,
+      "psnrDb": null
+    },
+    {
+      "file": "plates/poster-dusk-wide.webp",
+      "before": 128676,
+      "after": 128676,
+      "changed": false,
+      "psnrDb": null
+    },
+    {
+      "file": "plates/poster-late_night-narrow.webp",
+      "before": 38708,
+      "after": 38708,
+      "changed": false,
+      "psnrDb": null
+    },
+    {
+      "file": "plates/poster-late_night-wide.webp",
+      "before": 80742,
+      "after": 66494,
+      "changed": true,
+      "psnrDb": 46.621
+    },
+    {
+      "file": "plates/poster-morning-narrow.webp",
+      "before": 52642,
+      "after": 52642,
+      "changed": false,
+      "psnrDb": null
+    },
+    {
+      "file": "plates/poster-morning-wide.webp",
+      "before": 123538,
+      "after": 123538,
+      "changed": false,
+      "psnrDb": null
+    },
+    {
+      "file": "plates/poster-night-narrow.webp",
+      "before": 43936,
+      "after": 43936,
+      "changed": false,
+      "psnrDb": null
+    },
+    {
+      "file": "plates/poster-night-wide.webp",
+      "before": 92746,
+      "after": 76424,
+      "changed": true,
+      "psnrDb": 45.834
+    },
+    {
+      "file": "plates/poster-noon-narrow.webp",
+      "before": 51234,
+      "after": 51234,
+      "changed": false,
+      "psnrDb": null
+    },
+    {
+      "file": "plates/poster-noon-wide.webp",
+      "before": 129682,
+      "after": 129682,
+      "changed": false,
+      "psnrDb": null
+    },
+    {
+      "file": "plates/poster-predawn-narrow.webp",
+      "before": 49736,
+      "after": 49736,
+      "changed": false,
+      "psnrDb": null
+    },
+    {
+      "file": "plates/poster-predawn-wide.webp",
+      "before": 111948,
+      "after": 93324,
+      "changed": true,
+      "psnrDb": 45.663
+    }
+  ],
+  "coldVisits": [
+    {
+      "time": "06:00",
+      "width": 1440,
+      "mode": "default",
+      "period": "predawn",
+      "info": {
+        "version": "v17",
+        "clock": {
+          "minute": 360,
+          "first": "predawn",
+          "second": "predawn",
+          "mix": 0
+        },
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "shadows": 2048,
+        "motes": 24,
+        "quality": "default"
+      },
+      "plates": [
+        "/v17/plates/plate-predawn-wide.webp",
+        "/v17/plates/poster-predawn-wide.webp"
+      ],
+      "idlePanelRequests": [
+        "/assets/SpacesLayer-5H3BYvG7.js",
+        "/assets/ContentLayer-C1RFoCpd.js"
+      ],
+      "switch": null,
+      "waterfall": [
+        {
+          "path": "/",
+          "startMs": 0.0,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 3436,
+          "durationMs": 857.51,
+          "transferBytes": 3623
+        },
+        {
+          "path": "/assets/index-COHUE6yc.js",
+          "startMs": 863.14,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 110776,
+          "durationMs": 5.51,
+          "transferBytes": 110978
+        },
+        {
+          "path": "/assets/rolldown-runtime-XKyaHtl9.js",
+          "startMs": 863.32,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 726,
+          "durationMs": 6.59,
+          "transferBytes": 925
+        },
+        {
+          "path": "/assets/vendor-react-C1iE8mnY.js",
+          "startMs": 863.36,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 218754,
+          "durationMs": 8.41,
+          "transferBytes": 218956
+        },
+        {
+          "path": "/assets/vendor-motion-BbSiqxew.js",
+          "startMs": 863.39,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 158473,
+          "durationMs": 6.97,
+          "transferBytes": 158675
+        },
+        {
+          "path": "/assets/gallery-periods-BUgJNShP.js",
+          "startMs": 863.41,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 666,
+          "durationMs": 8.14,
+          "transferBytes": 865
+        },
+        {
+          "path": "/assets/lighting-store-Bsb7N7aL.js",
+          "startMs": 863.44,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 4460,
+          "durationMs": 10.11,
+          "transferBytes": 4660
+        },
+        {
+          "path": "/assets/index-_h97mZog.css",
+          "startMs": 863.47,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 206049,
+          "durationMs": 9.85,
+          "transferBytes": 206237
+        },
+        {
+          "path": "/v17/plates/poster-predawn-wide.webp",
+          "startMs": 897.37,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 93324,
+          "durationMs": 2.47,
+          "transferBytes": 93513
+        },
+        {
+          "path": "/assets/home-scene-BvC6Yyqk.js",
+          "startMs": 944.7,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 42622,
+          "durationMs": 2.83,
+          "transferBytes": 42823
+        },
+        {
+          "path": "/assets/vendor-three-core-DjVOPw85.js",
+          "startMs": 944.94,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 257664,
+          "durationMs": 6.39,
+          "transferBytes": 257866
+        },
+        {
+          "path": "/assets/meshopt-decoder-DDLmvpjg.js",
+          "startMs": 945.0,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 26473,
+          "durationMs": 5.11,
+          "transferBytes": 26674
+        },
+        {
+          "path": "/assets/vendor-three-webgl-CWb-pKJh.js",
+          "startMs": 945.05,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 352627,
+          "durationMs": 6.55,
+          "transferBytes": 352829
+        },
+        {
+          "path": "/assets/vendor-three-addons-lMLuAfPE.js",
+          "startMs": 945.09,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 52339,
+          "durationMs": 5.69,
+          "transferBytes": 52540
+        },
+        {
+          "path": "/assets/dispose-model-ByfM9wMC.js",
+          "startMs": 945.13,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 421,
+          "durationMs": 6.92,
+          "transferBytes": 620
+        },
+        {
+          "path": "/v17/layers-v17.json",
+          "startMs": 961.98,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 12041,
+          "durationMs": 3.16,
+          "transferBytes": 12236
+        },
+        {
+          "path": "/v17/desk-v17.glb",
+          "startMs": 962.09,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 1409556,
+          "durationMs": 7.11,
+          "transferBytes": 1409754
+        },
+        {
+          "path": "/v17/plates/plate-predawn-wide.webp",
+          "startMs": 962.24,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 83050,
+          "durationMs": 4.22,
+          "transferBytes": 83239
+        },
+        {
+          "path": "/v17/lighting-v17.json",
+          "startMs": 962.3,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 117235,
+          "durationMs": 5.12,
+          "transferBytes": 117431
+        },
+        {
+          "path": "/v17/masks/index.json",
+          "startMs": 1397.83,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 3875,
+          "durationMs": 1.94,
+          "transferBytes": 4069
+        },
+        {
+          "path": "/v17/masks/curtain_mask-wide.webp",
+          "startMs": 1401.65,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 152,
+          "durationMs": 1.75,
+          "transferBytes": 339
+        },
+        {
+          "path": "/v17/plates/plate-predawn-wide.webp",
+          "startMs": 1401.75,
+          "status": 200,
+          "diskCache": true,
+          "bytesInFile": 83050,
+          "durationMs": 1.51,
+          "transferBytes": 0
+        },
+        {
+          "path": "/v17/masks/cup_mask-wide.webp",
+          "startMs": 1401.9,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 82,
+          "durationMs": 2.71,
+          "transferBytes": 268
+        },
+        {
+          "path": "/assets/SpacesLayer-5H3BYvG7.js",
+          "startMs": 2737.09,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 57833,
+          "durationMs": 3.19,
+          "transferBytes": 58034
+        },
+        {
+          "path": "/assets/FirstVisitCard-CRgaSEJU.js",
+          "startMs": 2737.34,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 38103,
+          "durationMs": 4.89,
+          "transferBytes": 38304
+        },
+        {
+          "path": "/assets/FirstVisitCard-DI100pn4.css",
+          "startMs": 2737.42,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 7386,
+          "durationMs": 4.49,
+          "transferBytes": 7572
+        },
+        {
+          "path": "/assets/SpacesLayer-DyqwAoxk.css",
+          "startMs": 2737.53,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 19130,
+          "durationMs": 4.19,
+          "transferBytes": 19317
+        },
+        {
+          "path": "/assets/ContentLayer-C1RFoCpd.js",
+          "startMs": 2737.66,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 54165,
+          "durationMs": 5.74,
+          "transferBytes": 54366
+        }
+      ],
+      "firstVisitAudioRequests": 0,
+      "externalRequests": 0,
+      "errors": []
+    },
+    {
+      "time": "09:00",
+      "width": 390,
+      "mode": "default",
+      "period": "morning",
+      "info": {
+        "version": "v17",
+        "clock": {
+          "minute": 540,
+          "first": "morning",
+          "second": "morning",
+          "mix": 0
+        },
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "shadows": 2048,
+        "motes": 32,
+        "quality": "default"
+      },
+      "plates": [
+        "/v17/plates/plate-morning-narrow.webp",
+        "/v17/plates/poster-morning-narrow.webp"
+      ],
+      "idlePanelRequests": [
+        "/assets/SpacesLayer-5H3BYvG7.js",
+        "/assets/ContentLayer-C1RFoCpd.js"
+      ],
+      "switch": null,
+      "waterfall": [
+        {
+          "path": "/",
+          "startMs": 0.0,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 3436,
+          "durationMs": 890.99,
+          "transferBytes": 3623
+        },
+        {
+          "path": "/assets/index-COHUE6yc.js",
+          "startMs": 898.14,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 110776,
+          "durationMs": 5.04,
+          "transferBytes": 110978
+        },
+        {
+          "path": "/assets/rolldown-runtime-XKyaHtl9.js",
+          "startMs": 898.31,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 726,
+          "durationMs": 6.73,
+          "transferBytes": 925
+        },
+        {
+          "path": "/assets/vendor-react-C1iE8mnY.js",
+          "startMs": 898.35,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 218754,
+          "durationMs": 7.96,
+          "transferBytes": 218956
+        },
+        {
+          "path": "/assets/vendor-motion-BbSiqxew.js",
+          "startMs": 898.37,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 158473,
+          "durationMs": 7.6,
+          "transferBytes": 158675
+        },
+        {
+          "path": "/assets/gallery-periods-BUgJNShP.js",
+          "startMs": 898.4,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 666,
+          "durationMs": 8.1,
+          "transferBytes": 865
+        },
+        {
+          "path": "/assets/lighting-store-Bsb7N7aL.js",
+          "startMs": 898.43,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 4460,
+          "durationMs": 8.8,
+          "transferBytes": 4660
+        },
+        {
+          "path": "/assets/index-_h97mZog.css",
+          "startMs": 898.45,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 206049,
+          "durationMs": 8.64,
+          "transferBytes": 206237
+        },
+        {
+          "path": "/v17/plates/poster-morning-narrow.webp",
+          "startMs": 932.24,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 52642,
+          "durationMs": 2.79,
+          "transferBytes": 52831
+        },
+        {
+          "path": "/assets/home-scene-BvC6Yyqk.js",
+          "startMs": 980.85,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 42622,
+          "durationMs": 3.27,
+          "transferBytes": 42823
+        },
+        {
+          "path": "/assets/vendor-three-core-DjVOPw85.js",
+          "startMs": 981.15,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 257664,
+          "durationMs": 5.57,
+          "transferBytes": 257866
+        },
+        {
+          "path": "/assets/meshopt-decoder-DDLmvpjg.js",
+          "startMs": 981.21,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 26473,
+          "durationMs": 4.99,
+          "transferBytes": 26674
+        },
+        {
+          "path": "/assets/vendor-three-webgl-CWb-pKJh.js",
+          "startMs": 981.25,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 352627,
+          "durationMs": 6.35,
+          "transferBytes": 352829
+        },
+        {
+          "path": "/assets/vendor-three-addons-lMLuAfPE.js",
+          "startMs": 981.29,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 52339,
+          "durationMs": 6.0,
+          "transferBytes": 52540
+        },
+        {
+          "path": "/assets/dispose-model-ByfM9wMC.js",
+          "startMs": 981.34,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 421,
+          "durationMs": 6.4,
+          "transferBytes": 620
+        },
+        {
+          "path": "/v17/layers-v17.json",
+          "startMs": 998.11,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 12041,
+          "durationMs": 3.64,
+          "transferBytes": 12236
+        },
+        {
+          "path": "/v17/desk-v17.glb",
+          "startMs": 998.26,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 1409556,
+          "durationMs": 8.05,
+          "transferBytes": 1409754
+        },
+        {
+          "path": "/v17/plates/plate-morning-narrow.webp",
+          "startMs": 998.48,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 48008,
+          "durationMs": 5.35,
+          "transferBytes": 48197
+        },
+        {
+          "path": "/v17/lighting-v17.json",
+          "startMs": 998.59,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 117235,
+          "durationMs": 5.66,
+          "transferBytes": 117431
+        },
+        {
+          "path": "/v17/masks/index.json",
+          "startMs": 1132.82,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 3875,
+          "durationMs": 2.7,
+          "transferBytes": 4069
+        },
+        {
+          "path": "/v17/masks/curtain_mask-narrow.webp",
+          "startMs": 1139.44,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 132,
+          "durationMs": 2.56,
+          "transferBytes": 319
+        },
+        {
+          "path": "/v17/plates/plate-morning-narrow.webp",
+          "startMs": 1139.56,
+          "status": 200,
+          "diskCache": true,
+          "bytesInFile": 48008,
+          "durationMs": 2.11,
+          "transferBytes": 0
+        },
+        {
+          "path": "/v17/masks/leaf_shadow_mask-morning-narrow.webp",
+          "startMs": 1139.69,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 342,
+          "durationMs": 3.94,
+          "transferBytes": 529
+        },
+        {
+          "path": "/v17/masks/sunbeam_mask-morning-narrow.webp",
+          "startMs": 1139.74,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 5888,
+          "durationMs": 3.65,
+          "transferBytes": 6076
+        },
+        {
+          "path": "/v17/masks/cup_mask-narrow.webp",
+          "startMs": 1139.84,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 78,
+          "durationMs": 4.08,
+          "transferBytes": 264
+        },
+        {
+          "path": "/assets/SpacesLayer-5H3BYvG7.js",
+          "startMs": 2770.02,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 57833,
+          "durationMs": 3.69,
+          "transferBytes": 58034
+        },
+        {
+          "path": "/assets/FirstVisitCard-CRgaSEJU.js",
+          "startMs": 2770.32,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 38103,
+          "durationMs": 5.1,
+          "transferBytes": 38304
+        },
+        {
+          "path": "/assets/FirstVisitCard-DI100pn4.css",
+          "startMs": 2770.43,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 7386,
+          "durationMs": 5.23,
+          "transferBytes": 7572
+        },
+        {
+          "path": "/assets/SpacesLayer-DyqwAoxk.css",
+          "startMs": 2770.59,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 19130,
+          "durationMs": 4.6,
+          "transferBytes": 19317
+        },
+        {
+          "path": "/assets/ContentLayer-C1RFoCpd.js",
+          "startMs": 2770.76,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 54165,
+          "durationMs": 5.68,
+          "transferBytes": 54366
+        }
+      ],
+      "firstVisitAudioRequests": 0,
+      "externalRequests": 0,
+      "errors": []
+    },
+    {
+      "time": "12:00",
+      "width": 1440,
+      "mode": "default",
+      "period": "noon",
+      "info": {
+        "version": "v17",
+        "clock": {
+          "minute": 720,
+          "first": "noon",
+          "second": "noon",
+          "mix": 0
+        },
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "shadows": 2048,
+        "motes": 40,
+        "quality": "default"
+      },
+      "plates": [
+        "/v17/plates/plate-noon-wide.webp",
+        "/v17/plates/poster-noon-wide.webp"
+      ],
+      "idlePanelRequests": [
+        "/assets/SpacesLayer-5H3BYvG7.js",
+        "/assets/ContentLayer-C1RFoCpd.js"
+      ],
+      "switch": null,
+      "waterfall": [
+        {
+          "path": "/",
+          "startMs": 0.0,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 3436,
+          "durationMs": 917.53,
+          "transferBytes": 3623
+        },
+        {
+          "path": "/assets/index-COHUE6yc.js",
+          "startMs": 922.56,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 110776,
+          "durationMs": 6.29,
+          "transferBytes": 110978
+        },
+        {
+          "path": "/assets/rolldown-runtime-XKyaHtl9.js",
+          "startMs": 922.74,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 726,
+          "durationMs": 6.7,
+          "transferBytes": 925
+        },
+        {
+          "path": "/assets/vendor-react-C1iE8mnY.js",
+          "startMs": 922.78,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 218754,
+          "durationMs": 7.3,
+          "transferBytes": 218956
+        },
+        {
+          "path": "/assets/vendor-motion-BbSiqxew.js",
+          "startMs": 922.82,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 158473,
+          "durationMs": 7.37,
+          "transferBytes": 158675
+        },
+        {
+          "path": "/assets/gallery-periods-BUgJNShP.js",
+          "startMs": 922.85,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 666,
+          "durationMs": 7.61,
+          "transferBytes": 865
+        },
+        {
+          "path": "/assets/lighting-store-Bsb7N7aL.js",
+          "startMs": 922.87,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 4460,
+          "durationMs": 9.22,
+          "transferBytes": 4660
+        },
+        {
+          "path": "/assets/index-_h97mZog.css",
+          "startMs": 922.9,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 206049,
+          "durationMs": 8.93,
+          "transferBytes": 206237
+        },
+        {
+          "path": "/v17/plates/poster-noon-wide.webp",
+          "startMs": 955.79,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 129682,
+          "durationMs": 3.32,
+          "transferBytes": 129872
+        },
+        {
+          "path": "/assets/home-scene-BvC6Yyqk.js",
+          "startMs": 1016.7,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 42622,
+          "durationMs": 3.18,
+          "transferBytes": 42823
+        },
+        {
+          "path": "/assets/vendor-three-core-DjVOPw85.js",
+          "startMs": 1017.04,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 257664,
+          "durationMs": 5.96,
+          "transferBytes": 257866
+        },
+        {
+          "path": "/assets/meshopt-decoder-DDLmvpjg.js",
+          "startMs": 1017.11,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 26473,
+          "durationMs": 4.92,
+          "transferBytes": 26674
+        },
+        {
+          "path": "/assets/vendor-three-webgl-CWb-pKJh.js",
+          "startMs": 1017.16,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 352627,
+          "durationMs": 7.14,
+          "transferBytes": 352829
+        },
+        {
+          "path": "/assets/vendor-three-addons-lMLuAfPE.js",
+          "startMs": 1017.21,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 52339,
+          "durationMs": 6.23,
+          "transferBytes": 52540
+        },
+        {
+          "path": "/assets/dispose-model-ByfM9wMC.js",
+          "startMs": 1017.25,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 421,
+          "durationMs": 6.56,
+          "transferBytes": 620
+        },
+        {
+          "path": "/v17/layers-v17.json",
+          "startMs": 1034.57,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 12041,
+          "durationMs": 2.74,
+          "transferBytes": 12236
+        },
+        {
+          "path": "/v17/desk-v17.glb",
+          "startMs": 1034.71,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 1409556,
+          "durationMs": 7.28,
+          "transferBytes": 1409754
+        },
+        {
+          "path": "/v17/plates/plate-noon-wide.webp",
+          "startMs": 1034.88,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 107636,
+          "durationMs": 4.8,
+          "transferBytes": 107826
+        },
+        {
+          "path": "/v17/lighting-v17.json",
+          "startMs": 1034.95,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 117235,
+          "durationMs": 4.59,
+          "transferBytes": 117431
+        },
+        {
+          "path": "/v17/masks/index.json",
+          "startMs": 1200.99,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 3875,
+          "durationMs": 2.76,
+          "transferBytes": 4069
+        },
+        {
+          "path": "/v17/masks/curtain_mask-wide.webp",
+          "startMs": 1211.4,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 152,
+          "durationMs": 3.06,
+          "transferBytes": 339
+        },
+        {
+          "path": "/v17/plates/plate-noon-wide.webp",
+          "startMs": 1211.8,
+          "status": 200,
+          "diskCache": true,
+          "bytesInFile": 107636,
+          "durationMs": 2.91,
+          "transferBytes": 0
+        },
+        {
+          "path": "/v17/masks/leaf_shadow_mask-noon-wide.webp",
+          "startMs": 1211.96,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 330,
+          "durationMs": 4.12,
+          "transferBytes": 517
+        },
+        {
+          "path": "/v17/masks/sunbeam_mask-noon-wide.webp",
+          "startMs": 1212.03,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 6930,
+          "durationMs": 3.8,
+          "transferBytes": 7118
+        },
+        {
+          "path": "/assets/SpacesLayer-5H3BYvG7.js",
+          "startMs": 2791.85,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 57833,
+          "durationMs": 4.11,
+          "transferBytes": 58034
+        },
+        {
+          "path": "/assets/FirstVisitCard-CRgaSEJU.js",
+          "startMs": 2792.24,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 38103,
+          "durationMs": 5.43,
+          "transferBytes": 38304
+        },
+        {
+          "path": "/assets/FirstVisitCard-DI100pn4.css",
+          "startMs": 2792.39,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 7386,
+          "durationMs": 4.6,
+          "transferBytes": 7572
+        },
+        {
+          "path": "/assets/SpacesLayer-DyqwAoxk.css",
+          "startMs": 2792.53,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 19130,
+          "durationMs": 4.71,
+          "transferBytes": 19317
+        },
+        {
+          "path": "/assets/ContentLayer-C1RFoCpd.js",
+          "startMs": 2792.65,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 54165,
+          "durationMs": 5.85,
+          "transferBytes": 54366
+        }
+      ],
+      "firstVisitAudioRequests": 0,
+      "externalRequests": 0,
+      "errors": []
+    },
+    {
+      "time": "16:00",
+      "width": 1440,
+      "mode": "default",
+      "period": "afternoon",
+      "info": {
+        "version": "v17",
+        "clock": {
+          "minute": 960,
+          "first": "afternoon",
+          "second": "afternoon",
+          "mix": 0
+        },
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "shadows": 2048,
+        "motes": 40,
+        "quality": "default"
+      },
+      "plates": [
+        "/v17/plates/plate-afternoon-wide.webp",
+        "/v17/plates/poster-afternoon-wide.webp"
+      ],
+      "idlePanelRequests": [
+        "/assets/SpacesLayer-5H3BYvG7.js",
+        "/assets/ContentLayer-C1RFoCpd.js"
+      ],
+      "switch": {
+        "newAssets": [
+          "/v17/plates/plate-night-wide.webp",
+          "/v17/plates/poster-night-wide.webp"
+        ],
+        "decodedPeriods": [
+          "afternoon",
+          "night"
+        ]
+      },
+      "waterfall": [
+        {
+          "path": "/",
+          "startMs": 0.0,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 3436,
+          "durationMs": 906.82,
+          "transferBytes": 3623
+        },
+        {
+          "path": "/assets/index-COHUE6yc.js",
+          "startMs": 911.2,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 110776,
+          "durationMs": 5.21,
+          "transferBytes": 110978
+        },
+        {
+          "path": "/assets/rolldown-runtime-XKyaHtl9.js",
+          "startMs": 911.41,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 726,
+          "durationMs": 6.64,
+          "transferBytes": 925
+        },
+        {
+          "path": "/assets/vendor-react-C1iE8mnY.js",
+          "startMs": 911.45,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 218754,
+          "durationMs": 7.67,
+          "transferBytes": 218956
+        },
+        {
+          "path": "/assets/vendor-motion-BbSiqxew.js",
+          "startMs": 911.48,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 158473,
+          "durationMs": 8.66,
+          "transferBytes": 158675
+        },
+        {
+          "path": "/assets/gallery-periods-BUgJNShP.js",
+          "startMs": 911.51,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 666,
+          "durationMs": 8.31,
+          "transferBytes": 865
+        },
+        {
+          "path": "/assets/lighting-store-Bsb7N7aL.js",
+          "startMs": 911.54,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 4460,
+          "durationMs": 9.2,
+          "transferBytes": 4660
+        },
+        {
+          "path": "/assets/index-_h97mZog.css",
+          "startMs": 911.57,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 206049,
+          "durationMs": 9.06,
+          "transferBytes": 206237
+        },
+        {
+          "path": "/v17/plates/poster-afternoon-wide.webp",
+          "startMs": 944.41,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 115040,
+          "durationMs": 2.57,
+          "transferBytes": 115230
+        },
+        {
+          "path": "/assets/home-scene-BvC6Yyqk.js",
+          "startMs": 998.84,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 42622,
+          "durationMs": 3.26,
+          "transferBytes": 42823
+        },
+        {
+          "path": "/assets/vendor-three-core-DjVOPw85.js",
+          "startMs": 999.11,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 257664,
+          "durationMs": 5.1,
+          "transferBytes": 257866
+        },
+        {
+          "path": "/assets/meshopt-decoder-DDLmvpjg.js",
+          "startMs": 999.18,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 26473,
+          "durationMs": 4.91,
+          "transferBytes": 26674
+        },
+        {
+          "path": "/assets/vendor-three-webgl-CWb-pKJh.js",
+          "startMs": 999.22,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 352627,
+          "durationMs": 6.53,
+          "transferBytes": 352829
+        },
+        {
+          "path": "/assets/vendor-three-addons-lMLuAfPE.js",
+          "startMs": 999.26,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 52339,
+          "durationMs": 5.59,
+          "transferBytes": 52540
+        },
+        {
+          "path": "/assets/dispose-model-ByfM9wMC.js",
+          "startMs": 999.4,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 421,
+          "durationMs": 5.78,
+          "transferBytes": 620
+        },
+        {
+          "path": "/v17/layers-v17.json",
+          "startMs": 1014.77,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 12041,
+          "durationMs": 2.89,
+          "transferBytes": 12236
+        },
+        {
+          "path": "/v17/desk-v17.glb",
+          "startMs": 1014.89,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 1409556,
+          "durationMs": 29.88,
+          "transferBytes": 1409754
+        },
+        {
+          "path": "/v17/plates/plate-afternoon-wide.webp",
+          "startMs": 1015.06,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 112530,
+          "durationMs": 5.12,
+          "transferBytes": 112720
+        },
+        {
+          "path": "/v17/lighting-v17.json",
+          "startMs": 1015.12,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 117235,
+          "durationMs": 4.77,
+          "transferBytes": 117431
+        },
+        {
+          "path": "/v17/masks/index.json",
+          "startMs": 1168.89,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 3875,
+          "durationMs": 2.43,
+          "transferBytes": 4069
+        },
+        {
+          "path": "/v17/masks/curtain_mask-wide.webp",
+          "startMs": 1174.44,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 152,
+          "durationMs": 3.27,
+          "transferBytes": 339
+        },
+        {
+          "path": "/v17/plates/plate-afternoon-wide.webp",
+          "startMs": 1174.57,
+          "status": 200,
+          "diskCache": true,
+          "bytesInFile": 112530,
+          "durationMs": 2.44,
+          "transferBytes": 0
+        },
+        {
+          "path": "/v17/masks/leaf_shadow_mask-afternoon-wide.webp",
+          "startMs": 1174.69,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 426,
+          "durationMs": 3.58,
+          "transferBytes": 613
+        },
+        {
+          "path": "/v17/masks/sunbeam_mask-afternoon-wide.webp",
+          "startMs": 1174.75,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 5954,
+          "durationMs": 4.05,
+          "transferBytes": 6142
+        },
+        {
+          "path": "/assets/SpacesLayer-5H3BYvG7.js",
+          "startMs": 2780.36,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 57833,
+          "durationMs": 3.97,
+          "transferBytes": 58034
+        },
+        {
+          "path": "/assets/FirstVisitCard-CRgaSEJU.js",
+          "startMs": 2780.6,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 38103,
+          "durationMs": 5.1,
+          "transferBytes": 38304
+        },
+        {
+          "path": "/assets/FirstVisitCard-DI100pn4.css",
+          "startMs": 2780.66,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 7386,
+          "durationMs": 4.79,
+          "transferBytes": 7572
+        },
+        {
+          "path": "/assets/SpacesLayer-DyqwAoxk.css",
+          "startMs": 2780.78,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 19130,
+          "durationMs": 4.8,
+          "transferBytes": 19317
+        },
+        {
+          "path": "/assets/ContentLayer-C1RFoCpd.js",
+          "startMs": 2780.9,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 54165,
+          "durationMs": 5.94,
+          "transferBytes": 54366
+        }
+      ],
+      "firstVisitAudioRequests": 0,
+      "externalRequests": 0,
+      "errors": []
+    },
+    {
+      "time": "19:00",
+      "width": 390,
+      "mode": "default",
+      "period": "dusk",
+      "info": {
+        "version": "v17",
+        "clock": {
+          "minute": 1140,
+          "first": "dusk",
+          "second": "dusk",
+          "mix": 0
+        },
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "shadows": 2048,
+        "motes": 20,
+        "quality": "default"
+      },
+      "plates": [
+        "/v17/plates/plate-dusk-narrow.webp",
+        "/v17/plates/poster-dusk-narrow.webp"
+      ],
+      "idlePanelRequests": [
+        "/assets/SpacesLayer-5H3BYvG7.js",
+        "/assets/ContentLayer-C1RFoCpd.js"
+      ],
+      "switch": null,
+      "waterfall": [
+        {
+          "path": "/",
+          "startMs": 0.0,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 3436,
+          "durationMs": 878.83,
+          "transferBytes": 3623
+        },
+        {
+          "path": "/assets/index-COHUE6yc.js",
+          "startMs": 886.15,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 110776,
+          "durationMs": 6.05,
+          "transferBytes": 110978
+        },
+        {
+          "path": "/assets/rolldown-runtime-XKyaHtl9.js",
+          "startMs": 886.34,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 726,
+          "durationMs": 7.89,
+          "transferBytes": 925
+        },
+        {
+          "path": "/assets/vendor-react-C1iE8mnY.js",
+          "startMs": 886.38,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 218754,
+          "durationMs": 8.98,
+          "transferBytes": 218956
+        },
+        {
+          "path": "/assets/vendor-motion-BbSiqxew.js",
+          "startMs": 886.4,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 158473,
+          "durationMs": 9.1,
+          "transferBytes": 158675
+        },
+        {
+          "path": "/assets/gallery-periods-BUgJNShP.js",
+          "startMs": 886.44,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 666,
+          "durationMs": 9.21,
+          "transferBytes": 865
+        },
+        {
+          "path": "/assets/lighting-store-Bsb7N7aL.js",
+          "startMs": 886.46,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 4460,
+          "durationMs": 10.25,
+          "transferBytes": 4660
+        },
+        {
+          "path": "/assets/index-_h97mZog.css",
+          "startMs": 886.49,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 206049,
+          "durationMs": 9.79,
+          "transferBytes": 206237
+        },
+        {
+          "path": "/v17/plates/poster-dusk-narrow.webp",
+          "startMs": 921.65,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 54226,
+          "durationMs": 3.16,
+          "transferBytes": 54415
+        },
+        {
+          "path": "/assets/home-scene-BvC6Yyqk.js",
+          "startMs": 982.37,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 42622,
+          "durationMs": 3.28,
+          "transferBytes": 42823
+        },
+        {
+          "path": "/assets/vendor-three-core-DjVOPw85.js",
+          "startMs": 982.63,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 257664,
+          "durationMs": 5.17,
+          "transferBytes": 257866
+        },
+        {
+          "path": "/assets/meshopt-decoder-DDLmvpjg.js",
+          "startMs": 982.68,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 26473,
+          "durationMs": 4.76,
+          "transferBytes": 26674
+        },
+        {
+          "path": "/assets/vendor-three-webgl-CWb-pKJh.js",
+          "startMs": 982.72,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 352627,
+          "durationMs": 5.55,
+          "transferBytes": 352829
+        },
+        {
+          "path": "/assets/vendor-three-addons-lMLuAfPE.js",
+          "startMs": 982.76,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 52339,
+          "durationMs": 5.98,
+          "transferBytes": 52540
+        },
+        {
+          "path": "/assets/dispose-model-ByfM9wMC.js",
+          "startMs": 982.79,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 421,
+          "durationMs": 6.18,
+          "transferBytes": 620
+        },
+        {
+          "path": "/v17/layers-v17.json",
+          "startMs": 1000.53,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 12041,
+          "durationMs": 3.3,
+          "transferBytes": 12236
+        },
+        {
+          "path": "/v17/desk-v17.glb",
+          "startMs": 1000.64,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 1409556,
+          "durationMs": 31.01,
+          "transferBytes": 1409754
+        },
+        {
+          "path": "/v17/plates/plate-dusk-narrow.webp",
+          "startMs": 1000.8,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 50214,
+          "durationMs": 4.26,
+          "transferBytes": 50403
+        },
+        {
+          "path": "/v17/lighting-v17.json",
+          "startMs": 1000.86,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 117235,
+          "durationMs": 5.02,
+          "transferBytes": 117431
+        },
+        {
+          "path": "/v17/masks/index.json",
+          "startMs": 1149.8,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 3875,
+          "durationMs": 2.62,
+          "transferBytes": 4069
+        },
+        {
+          "path": "/v17/masks/curtain_mask-narrow.webp",
+          "startMs": 1156.96,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 132,
+          "durationMs": 3.01,
+          "transferBytes": 319
+        },
+        {
+          "path": "/v17/plates/plate-dusk-narrow.webp",
+          "startMs": 1157.14,
+          "status": 200,
+          "diskCache": true,
+          "bytesInFile": 50214,
+          "durationMs": 1.98,
+          "transferBytes": 0
+        },
+        {
+          "path": "/v17/masks/leaf_shadow_mask-dusk-narrow.webp",
+          "startMs": 1157.26,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 138,
+          "durationMs": 3.38,
+          "transferBytes": 325
+        },
+        {
+          "path": "/v17/masks/sunbeam_mask-dusk-narrow.webp",
+          "startMs": 1157.32,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 5484,
+          "durationMs": 3.5,
+          "transferBytes": 5672
+        },
+        {
+          "path": "/assets/SpacesLayer-5H3BYvG7.js",
+          "startMs": 2761.65,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 57833,
+          "durationMs": 3.52,
+          "transferBytes": 58034
+        },
+        {
+          "path": "/assets/FirstVisitCard-CRgaSEJU.js",
+          "startMs": 2761.91,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 38103,
+          "durationMs": 5.18,
+          "transferBytes": 38304
+        },
+        {
+          "path": "/assets/FirstVisitCard-DI100pn4.css",
+          "startMs": 2761.99,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 7386,
+          "durationMs": 3.6,
+          "transferBytes": 7572
+        },
+        {
+          "path": "/assets/SpacesLayer-DyqwAoxk.css",
+          "startMs": 2762.1,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 19130,
+          "durationMs": 4.05,
+          "transferBytes": 19317
+        },
+        {
+          "path": "/assets/ContentLayer-C1RFoCpd.js",
+          "startMs": 2762.21,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 54165,
+          "durationMs": 5.82,
+          "transferBytes": 54366
+        }
+      ],
+      "firstVisitAudioRequests": 0,
+      "externalRequests": 0,
+      "errors": []
+    },
+    {
+      "time": "22:00",
+      "width": 1440,
+      "mode": "default",
+      "period": "night",
+      "info": {
+        "version": "v17",
+        "clock": {
+          "minute": 1320,
+          "first": "night",
+          "second": "night",
+          "mix": 0
+        },
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "shadows": 2048,
+        "motes": 0,
+        "quality": "default"
+      },
+      "plates": [
+        "/v17/plates/plate-night-wide.webp",
+        "/v17/plates/poster-night-wide.webp"
+      ],
+      "idlePanelRequests": [
+        "/assets/SpacesLayer-5H3BYvG7.js",
+        "/assets/ContentLayer-C1RFoCpd.js"
+      ],
+      "switch": null,
+      "waterfall": [
+        {
+          "path": "/",
+          "startMs": 0.0,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 3436,
+          "durationMs": 919.5,
+          "transferBytes": 3623
+        },
+        {
+          "path": "/assets/index-COHUE6yc.js",
+          "startMs": 923.67,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 110776,
+          "durationMs": 5.44,
+          "transferBytes": 110978
+        },
+        {
+          "path": "/assets/rolldown-runtime-XKyaHtl9.js",
+          "startMs": 923.88,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 726,
+          "durationMs": 7.87,
+          "transferBytes": 925
+        },
+        {
+          "path": "/assets/vendor-react-C1iE8mnY.js",
+          "startMs": 923.92,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 218754,
+          "durationMs": 9.13,
+          "transferBytes": 218956
+        },
+        {
+          "path": "/assets/vendor-motion-BbSiqxew.js",
+          "startMs": 923.95,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 158473,
+          "durationMs": 8.96,
+          "transferBytes": 158675
+        },
+        {
+          "path": "/assets/gallery-periods-BUgJNShP.js",
+          "startMs": 923.98,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 666,
+          "durationMs": 8.44,
+          "transferBytes": 865
+        },
+        {
+          "path": "/assets/lighting-store-Bsb7N7aL.js",
+          "startMs": 924.03,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 4460,
+          "durationMs": 10.03,
+          "transferBytes": 4660
+        },
+        {
+          "path": "/assets/index-_h97mZog.css",
+          "startMs": 924.05,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 206049,
+          "durationMs": 9.74,
+          "transferBytes": 206237
+        },
+        {
+          "path": "/v17/plates/poster-night-wide.webp",
+          "startMs": 960.71,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 76424,
+          "durationMs": 2.96,
+          "transferBytes": 76613
+        },
+        {
+          "path": "/assets/home-scene-BvC6Yyqk.js",
+          "startMs": 1014.17,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 42622,
+          "durationMs": 3.58,
+          "transferBytes": 42823
+        },
+        {
+          "path": "/assets/vendor-three-core-DjVOPw85.js",
+          "startMs": 1014.42,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 257664,
+          "durationMs": 5.23,
+          "transferBytes": 257866
+        },
+        {
+          "path": "/assets/meshopt-decoder-DDLmvpjg.js",
+          "startMs": 1014.48,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 26473,
+          "durationMs": 5.86,
+          "transferBytes": 26674
+        },
+        {
+          "path": "/assets/vendor-three-webgl-CWb-pKJh.js",
+          "startMs": 1014.52,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 352627,
+          "durationMs": 6.45,
+          "transferBytes": 352829
+        },
+        {
+          "path": "/assets/vendor-three-addons-lMLuAfPE.js",
+          "startMs": 1014.56,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 52339,
+          "durationMs": 6.08,
+          "transferBytes": 52540
+        },
+        {
+          "path": "/assets/dispose-model-ByfM9wMC.js",
+          "startMs": 1014.6,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 421,
+          "durationMs": 6.5,
+          "transferBytes": 620
+        },
+        {
+          "path": "/v17/layers-v17.json",
+          "startMs": 1032.29,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 12041,
+          "durationMs": 2.72,
+          "transferBytes": 12236
+        },
+        {
+          "path": "/v17/desk-v17.glb",
+          "startMs": 1032.4,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 1409556,
+          "durationMs": 6.48,
+          "transferBytes": 1409754
+        },
+        {
+          "path": "/v17/plates/plate-night-wide.webp",
+          "startMs": 1032.55,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 73534,
+          "durationMs": 4.9,
+          "transferBytes": 73723
+        },
+        {
+          "path": "/v17/lighting-v17.json",
+          "startMs": 1032.62,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 117235,
+          "durationMs": 4.47,
+          "transferBytes": 117431
+        },
+        {
+          "path": "/v17/masks/index.json",
+          "startMs": 1182.63,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 3875,
+          "durationMs": 3.02,
+          "transferBytes": 4069
+        },
+        {
+          "path": "/v17/masks/curtain_mask-wide.webp",
+          "startMs": 1188.96,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 152,
+          "durationMs": 2.42,
+          "transferBytes": 339
+        },
+        {
+          "path": "/v17/plates/plate-night-wide.webp",
+          "startMs": 1189.09,
+          "status": 200,
+          "diskCache": true,
+          "bytesInFile": 73534,
+          "durationMs": 1.18,
+          "transferBytes": 0
+        },
+        {
+          "path": "/assets/SpacesLayer-5H3BYvG7.js",
+          "startMs": 2795.87,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 57833,
+          "durationMs": 3.53,
+          "transferBytes": 58034
+        },
+        {
+          "path": "/assets/FirstVisitCard-CRgaSEJU.js",
+          "startMs": 2796.14,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 38103,
+          "durationMs": 5.5,
+          "transferBytes": 38304
+        },
+        {
+          "path": "/assets/FirstVisitCard-DI100pn4.css",
+          "startMs": 2796.23,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 7386,
+          "durationMs": 5.22,
+          "transferBytes": 7572
+        },
+        {
+          "path": "/assets/SpacesLayer-DyqwAoxk.css",
+          "startMs": 2796.43,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 19130,
+          "durationMs": 4.67,
+          "transferBytes": 19317
+        },
+        {
+          "path": "/assets/ContentLayer-C1RFoCpd.js",
+          "startMs": 2796.61,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 54165,
+          "durationMs": 5.4,
+          "transferBytes": 54366
+        }
+      ],
+      "firstVisitAudioRequests": 0,
+      "externalRequests": 0,
+      "errors": []
+    },
+    {
+      "time": "02:00",
+      "width": 390,
+      "mode": "default",
+      "period": "late_night",
+      "info": {
+        "version": "v17",
+        "clock": {
+          "minute": 120,
+          "first": "late_night",
+          "second": "late_night",
+          "mix": 0
+        },
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "shadows": 2048,
+        "motes": 0,
+        "quality": "default"
+      },
+      "plates": [
+        "/v17/plates/plate-late_night-narrow.webp",
+        "/v17/plates/poster-late_night-narrow.webp"
+      ],
+      "idlePanelRequests": [
+        "/assets/SpacesLayer-5H3BYvG7.js",
+        "/assets/ContentLayer-C1RFoCpd.js"
+      ],
+      "switch": null,
+      "waterfall": [
+        {
+          "path": "/",
+          "startMs": 0.0,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 3436,
+          "durationMs": 888.57,
+          "transferBytes": 3623
+        },
+        {
+          "path": "/assets/index-COHUE6yc.js",
+          "startMs": 896.03,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 110776,
+          "durationMs": 5.29,
+          "transferBytes": 110978
+        },
+        {
+          "path": "/assets/rolldown-runtime-XKyaHtl9.js",
+          "startMs": 896.25,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 726,
+          "durationMs": 8.33,
+          "transferBytes": 925
+        },
+        {
+          "path": "/assets/vendor-react-C1iE8mnY.js",
+          "startMs": 896.3,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 218754,
+          "durationMs": 9.01,
+          "transferBytes": 218956
+        },
+        {
+          "path": "/assets/vendor-motion-BbSiqxew.js",
+          "startMs": 896.33,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 158473,
+          "durationMs": 8.61,
+          "transferBytes": 158675
+        },
+        {
+          "path": "/assets/gallery-periods-BUgJNShP.js",
+          "startMs": 896.36,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 666,
+          "durationMs": 8.71,
+          "transferBytes": 865
+        },
+        {
+          "path": "/assets/lighting-store-Bsb7N7aL.js",
+          "startMs": 896.39,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 4460,
+          "durationMs": 9.67,
+          "transferBytes": 4660
+        },
+        {
+          "path": "/assets/index-_h97mZog.css",
+          "startMs": 896.42,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 206049,
+          "durationMs": 9.48,
+          "transferBytes": 206237
+        },
+        {
+          "path": "/v17/plates/poster-late_night-narrow.webp",
+          "startMs": 931.63,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 38708,
+          "durationMs": 3.04,
+          "transferBytes": 38897
+        },
+        {
+          "path": "/assets/home-scene-BvC6Yyqk.js",
+          "startMs": 993.64,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 42622,
+          "durationMs": 3.1,
+          "transferBytes": 42823
+        },
+        {
+          "path": "/assets/vendor-three-core-DjVOPw85.js",
+          "startMs": 993.88,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 257664,
+          "durationMs": 4.25,
+          "transferBytes": 257866
+        },
+        {
+          "path": "/assets/meshopt-decoder-DDLmvpjg.js",
+          "startMs": 993.95,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 26473,
+          "durationMs": 3.88,
+          "transferBytes": 26674
+        },
+        {
+          "path": "/assets/vendor-three-webgl-CWb-pKJh.js",
+          "startMs": 993.99,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 352627,
+          "durationMs": 5.48,
+          "transferBytes": 352829
+        },
+        {
+          "path": "/assets/vendor-three-addons-lMLuAfPE.js",
+          "startMs": 994.02,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 52339,
+          "durationMs": 5.26,
+          "transferBytes": 52540
+        },
+        {
+          "path": "/assets/dispose-model-ByfM9wMC.js",
+          "startMs": 994.08,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 421,
+          "durationMs": 5.74,
+          "transferBytes": 620
+        },
+        {
+          "path": "/v17/layers-v17.json",
+          "startMs": 1008.93,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 12041,
+          "durationMs": 2.37,
+          "transferBytes": 12236
+        },
+        {
+          "path": "/v17/desk-v17.glb",
+          "startMs": 1009.04,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 1409556,
+          "durationMs": 6.44,
+          "transferBytes": 1409754
+        },
+        {
+          "path": "/v17/plates/plate-late_night-narrow.webp",
+          "startMs": 1009.19,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 36224,
+          "durationMs": 3.8,
+          "transferBytes": 36413
+        },
+        {
+          "path": "/v17/lighting-v17.json",
+          "startMs": 1009.25,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 117235,
+          "durationMs": 4.51,
+          "transferBytes": 117431
+        },
+        {
+          "path": "/v17/masks/index.json",
+          "startMs": 1144.97,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 3875,
+          "durationMs": 2.85,
+          "transferBytes": 4069
+        },
+        {
+          "path": "/v17/masks/curtain_mask-narrow.webp",
+          "startMs": 1149.67,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 132,
+          "durationMs": 2.86,
+          "transferBytes": 319
+        },
+        {
+          "path": "/v17/plates/plate-late_night-narrow.webp",
+          "startMs": 1149.9,
+          "status": 200,
+          "diskCache": true,
+          "bytesInFile": 36224,
+          "durationMs": 1.81,
+          "transferBytes": 0
+        },
+        {
+          "path": "/assets/SpacesLayer-5H3BYvG7.js",
+          "startMs": 2766.87,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 57833,
+          "durationMs": 3.26,
+          "transferBytes": 58034
+        },
+        {
+          "path": "/assets/FirstVisitCard-CRgaSEJU.js",
+          "startMs": 2767.16,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 38103,
+          "durationMs": 4.16,
+          "transferBytes": 38304
+        },
+        {
+          "path": "/assets/FirstVisitCard-DI100pn4.css",
+          "startMs": 2767.27,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 7386,
+          "durationMs": 3.74,
+          "transferBytes": 7572
+        },
+        {
+          "path": "/assets/SpacesLayer-DyqwAoxk.css",
+          "startMs": 2767.42,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 19130,
+          "durationMs": 3.77,
+          "transferBytes": 19317
+        },
+        {
+          "path": "/assets/ContentLayer-C1RFoCpd.js",
+          "startMs": 2767.54,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 54165,
+          "durationMs": 4.8,
+          "transferBytes": 54366
+        }
+      ],
+      "firstVisitAudioRequests": 0,
+      "externalRequests": 0,
+      "errors": []
+    },
+    {
+      "time": "18:00",
+      "width": 1440,
+      "mode": "default",
+      "period": "afternoon",
+      "info": {
+        "version": "v17",
+        "clock": {
+          "minute": 1080,
+          "first": "afternoon",
+          "second": "afternoon",
+          "mix": 0
+        },
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "shadows": 2048,
+        "motes": 40,
+        "quality": "default"
+      },
+      "plates": [
+        "/v17/plates/plate-afternoon-wide.webp",
+        "/v17/plates/poster-afternoon-wide.webp"
+      ],
+      "idlePanelRequests": [
+        "/assets/SpacesLayer-5H3BYvG7.js",
+        "/assets/ContentLayer-C1RFoCpd.js"
+      ],
+      "switch": null,
+      "waterfall": [
+        {
+          "path": "/",
+          "startMs": 0.0,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 3436,
+          "durationMs": 904.87,
+          "transferBytes": 3623
+        },
+        {
+          "path": "/assets/index-COHUE6yc.js",
+          "startMs": 909.13,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 110776,
+          "durationMs": 7.07,
+          "transferBytes": 110978
+        },
+        {
+          "path": "/assets/rolldown-runtime-XKyaHtl9.js",
+          "startMs": 909.29,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 726,
+          "durationMs": 8.44,
+          "transferBytes": 925
+        },
+        {
+          "path": "/assets/vendor-react-C1iE8mnY.js",
+          "startMs": 909.31,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 218754,
+          "durationMs": 9.27,
+          "transferBytes": 218956
+        },
+        {
+          "path": "/assets/vendor-motion-BbSiqxew.js",
+          "startMs": 909.34,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 158473,
+          "durationMs": 10.17,
+          "transferBytes": 158675
+        },
+        {
+          "path": "/assets/gallery-periods-BUgJNShP.js",
+          "startMs": 909.37,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 666,
+          "durationMs": 10.58,
+          "transferBytes": 865
+        },
+        {
+          "path": "/assets/lighting-store-Bsb7N7aL.js",
+          "startMs": 909.4,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 4460,
+          "durationMs": 11.12,
+          "transferBytes": 4660
+        },
+        {
+          "path": "/assets/index-_h97mZog.css",
+          "startMs": 909.42,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 206049,
+          "durationMs": 10.95,
+          "transferBytes": 206237
+        },
+        {
+          "path": "/v17/plates/poster-afternoon-wide.webp",
+          "startMs": 946.86,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 115040,
+          "durationMs": 2.25,
+          "transferBytes": 115230
+        },
+        {
+          "path": "/assets/home-scene-BvC6Yyqk.js",
+          "startMs": 996.34,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 42622,
+          "durationMs": 3.46,
+          "transferBytes": 42823
+        },
+        {
+          "path": "/assets/vendor-three-core-DjVOPw85.js",
+          "startMs": 996.56,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 257664,
+          "durationMs": 4.59,
+          "transferBytes": 257866
+        },
+        {
+          "path": "/assets/meshopt-decoder-DDLmvpjg.js",
+          "startMs": 996.62,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 26473,
+          "durationMs": 6.0,
+          "transferBytes": 26674
+        },
+        {
+          "path": "/assets/vendor-three-webgl-CWb-pKJh.js",
+          "startMs": 996.66,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 352627,
+          "durationMs": 6.64,
+          "transferBytes": 352829
+        },
+        {
+          "path": "/assets/vendor-three-addons-lMLuAfPE.js",
+          "startMs": 996.73,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 52339,
+          "durationMs": 6.14,
+          "transferBytes": 52540
+        },
+        {
+          "path": "/assets/dispose-model-ByfM9wMC.js",
+          "startMs": 996.85,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 421,
+          "durationMs": 6.89,
+          "transferBytes": 620
+        },
+        {
+          "path": "/v17/layers-v17.json",
+          "startMs": 1014.98,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 12041,
+          "durationMs": 3.43,
+          "transferBytes": 12236
+        },
+        {
+          "path": "/v17/desk-v17.glb",
+          "startMs": 1015.13,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 1409556,
+          "durationMs": 8.16,
+          "transferBytes": 1409754
+        },
+        {
+          "path": "/v17/plates/plate-afternoon-wide.webp",
+          "startMs": 1015.32,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 112530,
+          "durationMs": 5.66,
+          "transferBytes": 112720
+        },
+        {
+          "path": "/v17/lighting-v17.json",
+          "startMs": 1015.39,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 117235,
+          "durationMs": 5.37,
+          "transferBytes": 117431
+        },
+        {
+          "path": "/v17/masks/index.json",
+          "startMs": 1164.89,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 3875,
+          "durationMs": 2.74,
+          "transferBytes": 4069
+        },
+        {
+          "path": "/v17/masks/curtain_mask-wide.webp",
+          "startMs": 1170.23,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 152,
+          "durationMs": 2.51,
+          "transferBytes": 339
+        },
+        {
+          "path": "/v17/plates/plate-afternoon-wide.webp",
+          "startMs": 1170.54,
+          "status": 200,
+          "diskCache": true,
+          "bytesInFile": 112530,
+          "durationMs": 2.43,
+          "transferBytes": 0
+        },
+        {
+          "path": "/v17/masks/leaf_shadow_mask-afternoon-wide.webp",
+          "startMs": 1170.76,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 426,
+          "durationMs": 3.44,
+          "transferBytes": 613
+        },
+        {
+          "path": "/v17/masks/sunbeam_mask-afternoon-wide.webp",
+          "startMs": 1170.87,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 5954,
+          "durationMs": 3.22,
+          "transferBytes": 6142
+        },
+        {
+          "path": "/assets/SpacesLayer-5H3BYvG7.js",
+          "startMs": 2778.54,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 57833,
+          "durationMs": 3.7,
+          "transferBytes": 58034
+        },
+        {
+          "path": "/assets/FirstVisitCard-CRgaSEJU.js",
+          "startMs": 2778.76,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 38103,
+          "durationMs": 4.86,
+          "transferBytes": 38304
+        },
+        {
+          "path": "/assets/FirstVisitCard-DI100pn4.css",
+          "startMs": 2778.84,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 7386,
+          "durationMs": 3.8,
+          "transferBytes": 7572
+        },
+        {
+          "path": "/assets/SpacesLayer-DyqwAoxk.css",
+          "startMs": 2778.96,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 19130,
+          "durationMs": 4.08,
+          "transferBytes": 19317
+        },
+        {
+          "path": "/assets/ContentLayer-C1RFoCpd.js",
+          "startMs": 2779.06,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 54165,
+          "durationMs": 5.2,
+          "transferBytes": 54366
+        }
+      ],
+      "firstVisitAudioRequests": 0,
+      "externalRequests": 0,
+      "errors": []
+    },
+    {
+      "time": "18:10",
+      "width": 1440,
+      "mode": "default",
+      "period": "dusk",
+      "info": {
+        "version": "v17",
+        "clock": {
+          "minute": 1090,
+          "first": "dusk",
+          "second": "dusk",
+          "mix": 0
+        },
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "shadows": 2048,
+        "motes": 40,
+        "quality": "default"
+      },
+      "plates": [
+        "/v17/plates/plate-dusk-wide.webp",
+        "/v17/plates/poster-dusk-wide.webp"
+      ],
+      "idlePanelRequests": [
+        "/assets/SpacesLayer-5H3BYvG7.js",
+        "/assets/ContentLayer-C1RFoCpd.js"
+      ],
+      "switch": null,
+      "waterfall": [
+        {
+          "path": "/",
+          "startMs": 0.0,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 3436,
+          "durationMs": 906.14,
+          "transferBytes": 3623
+        },
+        {
+          "path": "/assets/index-COHUE6yc.js",
+          "startMs": 911.16,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 110776,
+          "durationMs": 6.04,
+          "transferBytes": 110978
+        },
+        {
+          "path": "/assets/rolldown-runtime-XKyaHtl9.js",
+          "startMs": 911.37,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 726,
+          "durationMs": 7.74,
+          "transferBytes": 925
+        },
+        {
+          "path": "/assets/vendor-react-C1iE8mnY.js",
+          "startMs": 911.41,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 218754,
+          "durationMs": 9.06,
+          "transferBytes": 218956
+        },
+        {
+          "path": "/assets/vendor-motion-BbSiqxew.js",
+          "startMs": 911.44,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 158473,
+          "durationMs": 8.8,
+          "transferBytes": 158675
+        },
+        {
+          "path": "/assets/gallery-periods-BUgJNShP.js",
+          "startMs": 911.48,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 666,
+          "durationMs": 9.13,
+          "transferBytes": 865
+        },
+        {
+          "path": "/assets/lighting-store-Bsb7N7aL.js",
+          "startMs": 911.51,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 4460,
+          "durationMs": 10.01,
+          "transferBytes": 4660
+        },
+        {
+          "path": "/assets/index-_h97mZog.css",
+          "startMs": 911.54,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 206049,
+          "durationMs": 9.78,
+          "transferBytes": 206237
+        },
+        {
+          "path": "/v17/plates/poster-dusk-wide.webp",
+          "startMs": 948.47,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 128676,
+          "durationMs": 3.33,
+          "transferBytes": 128866
+        },
+        {
+          "path": "/assets/home-scene-BvC6Yyqk.js",
+          "startMs": 998.57,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 42622,
+          "durationMs": 3.09,
+          "transferBytes": 42823
+        },
+        {
+          "path": "/assets/vendor-three-core-DjVOPw85.js",
+          "startMs": 998.86,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 257664,
+          "durationMs": 6.66,
+          "transferBytes": 257866
+        },
+        {
+          "path": "/assets/meshopt-decoder-DDLmvpjg.js",
+          "startMs": 998.94,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 26473,
+          "durationMs": 5.42,
+          "transferBytes": 26674
+        },
+        {
+          "path": "/assets/vendor-three-webgl-CWb-pKJh.js",
+          "startMs": 998.98,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 352627,
+          "durationMs": 7.02,
+          "transferBytes": 352829
+        },
+        {
+          "path": "/assets/vendor-three-addons-lMLuAfPE.js",
+          "startMs": 999.01,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 52339,
+          "durationMs": 6.03,
+          "transferBytes": 52540
+        },
+        {
+          "path": "/assets/dispose-model-ByfM9wMC.js",
+          "startMs": 999.04,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 421,
+          "durationMs": 6.32,
+          "transferBytes": 620
+        },
+        {
+          "path": "/v17/layers-v17.json",
+          "startMs": 1016.78,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 12041,
+          "durationMs": 2.53,
+          "transferBytes": 12236
+        },
+        {
+          "path": "/v17/desk-v17.glb",
+          "startMs": 1016.89,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 1409556,
+          "durationMs": 7.01,
+          "transferBytes": 1409754
+        },
+        {
+          "path": "/v17/plates/plate-dusk-wide.webp",
+          "startMs": 1017.05,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 114594,
+          "durationMs": 4.94,
+          "transferBytes": 114784
+        },
+        {
+          "path": "/v17/lighting-v17.json",
+          "startMs": 1017.11,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 117235,
+          "durationMs": 5.17,
+          "transferBytes": 117431
+        },
+        {
+          "path": "/v17/masks/index.json",
+          "startMs": 1166.09,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 3875,
+          "durationMs": 3.38,
+          "transferBytes": 4069
+        },
+        {
+          "path": "/v17/masks/curtain_mask-wide.webp",
+          "startMs": 1173.45,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 152,
+          "durationMs": 3.04,
+          "transferBytes": 339
+        },
+        {
+          "path": "/v17/plates/plate-dusk-wide.webp",
+          "startMs": 1173.63,
+          "status": 200,
+          "diskCache": true,
+          "bytesInFile": 114594,
+          "durationMs": 3.11,
+          "transferBytes": 0
+        },
+        {
+          "path": "/v17/masks/leaf_shadow_mask-dusk-wide.webp",
+          "startMs": 1173.76,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 158,
+          "durationMs": 4.15,
+          "transferBytes": 345
+        },
+        {
+          "path": "/v17/masks/sunbeam_mask-dusk-wide.webp",
+          "startMs": 1173.83,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 6054,
+          "durationMs": 4.46,
+          "transferBytes": 6242
+        },
+        {
+          "path": "/assets/SpacesLayer-5H3BYvG7.js",
+          "startMs": 2781.32,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 57833,
+          "durationMs": 3.74,
+          "transferBytes": 58034
+        },
+        {
+          "path": "/assets/FirstVisitCard-CRgaSEJU.js",
+          "startMs": 2781.53,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 38103,
+          "durationMs": 5.32,
+          "transferBytes": 38304
+        },
+        {
+          "path": "/assets/FirstVisitCard-DI100pn4.css",
+          "startMs": 2781.61,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 7386,
+          "durationMs": 4.38,
+          "transferBytes": 7572
+        },
+        {
+          "path": "/assets/SpacesLayer-DyqwAoxk.css",
+          "startMs": 2781.71,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 19130,
+          "durationMs": 4.39,
+          "transferBytes": 19317
+        },
+        {
+          "path": "/assets/ContentLayer-C1RFoCpd.js",
+          "startMs": 2781.81,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 54165,
+          "durationMs": 5.46,
+          "transferBytes": 54366
+        }
+      ],
+      "firstVisitAudioRequests": 0,
+      "externalRequests": 0,
+      "errors": []
+    },
+    {
+      "time": "16:00",
+      "width": 1440,
+      "mode": "low",
+      "period": "afternoon",
+      "info": {
+        "version": "v17",
+        "clock": {
+          "minute": 960,
+          "first": "afternoon",
+          "second": "afternoon",
+          "mix": 0
+        },
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "shadows": 1024,
+        "motes": 0,
+        "quality": "low"
+      },
+      "plates": [
+        "/v17/plates/plate-afternoon-wide.webp",
+        "/v17/plates/poster-afternoon-wide.webp"
+      ],
+      "idlePanelRequests": [],
+      "switch": null,
+      "waterfall": [
+        {
+          "path": "/",
+          "startMs": 0.0,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 3436,
+          "durationMs": 2.08,
+          "transferBytes": 3623
+        },
+        {
+          "path": "/assets/index-COHUE6yc.js",
+          "startMs": 6.22,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 110776,
+          "durationMs": 5.41,
+          "transferBytes": 110978
+        },
+        {
+          "path": "/assets/rolldown-runtime-XKyaHtl9.js",
+          "startMs": 6.43,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 726,
+          "durationMs": 8.6,
+          "transferBytes": 925
+        },
+        {
+          "path": "/assets/vendor-react-C1iE8mnY.js",
+          "startMs": 6.48,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 218754,
+          "durationMs": 9.64,
+          "transferBytes": 218956
+        },
+        {
+          "path": "/assets/vendor-motion-BbSiqxew.js",
+          "startMs": 6.53,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 158473,
+          "durationMs": 7.89,
+          "transferBytes": 158675
+        },
+        {
+          "path": "/assets/gallery-periods-BUgJNShP.js",
+          "startMs": 6.57,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 666,
+          "durationMs": 8.85,
+          "transferBytes": 865
+        },
+        {
+          "path": "/assets/lighting-store-Bsb7N7aL.js",
+          "startMs": 6.59,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 4460,
+          "durationMs": 9.37,
+          "transferBytes": 4660
+        },
+        {
+          "path": "/assets/index-_h97mZog.css",
+          "startMs": 6.62,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 206049,
+          "durationMs": 9.12,
+          "transferBytes": 206237
+        },
+        {
+          "path": "/v17/plates/poster-afternoon-wide.webp",
+          "startMs": 39.52,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 115040,
+          "durationMs": 2.88,
+          "transferBytes": 115230
+        },
+        {
+          "path": "/assets/home-scene-BvC6Yyqk.js",
+          "startMs": 86.07,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 42622,
+          "durationMs": 3.24,
+          "transferBytes": 42823
+        },
+        {
+          "path": "/assets/vendor-three-core-DjVOPw85.js",
+          "startMs": 86.32,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 257664,
+          "durationMs": 6.21,
+          "transferBytes": 257866
+        },
+        {
+          "path": "/assets/meshopt-decoder-DDLmvpjg.js",
+          "startMs": 86.37,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 26473,
+          "durationMs": 5.49,
+          "transferBytes": 26674
+        },
+        {
+          "path": "/assets/vendor-three-webgl-CWb-pKJh.js",
+          "startMs": 86.41,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 352627,
+          "durationMs": 6.98,
+          "transferBytes": 352829
+        },
+        {
+          "path": "/assets/vendor-three-addons-lMLuAfPE.js",
+          "startMs": 86.45,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 52339,
+          "durationMs": 6.53,
+          "transferBytes": 52540
+        },
+        {
+          "path": "/assets/dispose-model-ByfM9wMC.js",
+          "startMs": 86.49,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 421,
+          "durationMs": 6.69,
+          "transferBytes": 620
+        },
+        {
+          "path": "/v17/layers-v17.json",
+          "startMs": 104.36,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 12041,
+          "durationMs": 2.47,
+          "transferBytes": 12236
+        },
+        {
+          "path": "/v17/desk-v17.glb",
+          "startMs": 104.47,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 1409556,
+          "durationMs": 6.17,
+          "transferBytes": 1409754
+        },
+        {
+          "path": "/v17/plates/plate-afternoon-wide.webp",
+          "startMs": 104.62,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 112530,
+          "durationMs": 3.89,
+          "transferBytes": 112720
+        },
+        {
+          "path": "/v17/lighting-v17.json",
+          "startMs": 104.68,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 117235,
+          "durationMs": 4.2,
+          "transferBytes": 117431
+        }
+      ],
+      "firstVisitAudioRequests": 0,
+      "externalRequests": 0,
+      "errors": []
+    },
+    {
+      "time": "16:00",
+      "width": 1440,
+      "mode": "saveData",
+      "period": "afternoon",
+      "info": {
+        "version": "v17",
+        "clock": {
+          "minute": 960,
+          "first": "afternoon",
+          "second": "afternoon",
+          "mix": 0
+        },
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "shadows": 1024,
+        "motes": 0,
+        "quality": "low"
+      },
+      "plates": [
+        "/v17/plates/plate-afternoon-wide.webp",
+        "/v17/plates/poster-afternoon-wide.webp"
+      ],
+      "idlePanelRequests": [],
+      "switch": null,
+      "waterfall": [
+        {
+          "path": "/",
+          "startMs": 0.0,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 3436,
+          "durationMs": 910.5,
+          "transferBytes": 3623
+        },
+        {
+          "path": "/assets/index-COHUE6yc.js",
+          "startMs": 915.13,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 110776,
+          "durationMs": 5.7,
+          "transferBytes": 110978
+        },
+        {
+          "path": "/assets/rolldown-runtime-XKyaHtl9.js",
+          "startMs": 915.32,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 726,
+          "durationMs": 6.72,
+          "transferBytes": 925
+        },
+        {
+          "path": "/assets/vendor-react-C1iE8mnY.js",
+          "startMs": 915.36,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 218754,
+          "durationMs": 6.79,
+          "transferBytes": 218956
+        },
+        {
+          "path": "/assets/vendor-motion-BbSiqxew.js",
+          "startMs": 915.54,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 158473,
+          "durationMs": 8.22,
+          "transferBytes": 158675
+        },
+        {
+          "path": "/assets/gallery-periods-BUgJNShP.js",
+          "startMs": 915.63,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 666,
+          "durationMs": 7.98,
+          "transferBytes": 865
+        },
+        {
+          "path": "/assets/lighting-store-Bsb7N7aL.js",
+          "startMs": 915.7,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 4460,
+          "durationMs": 9.68,
+          "transferBytes": 4660
+        },
+        {
+          "path": "/assets/index-_h97mZog.css",
+          "startMs": 915.76,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 206049,
+          "durationMs": 9.05,
+          "transferBytes": 206237
+        },
+        {
+          "path": "/v17/plates/poster-afternoon-wide.webp",
+          "startMs": 948.66,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 115040,
+          "durationMs": 3.33,
+          "transferBytes": 115230
+        },
+        {
+          "path": "/assets/home-scene-BvC6Yyqk.js",
+          "startMs": 999.26,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 42622,
+          "durationMs": 3.38,
+          "transferBytes": 42823
+        },
+        {
+          "path": "/assets/vendor-three-core-DjVOPw85.js",
+          "startMs": 999.53,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 257664,
+          "durationMs": 6.38,
+          "transferBytes": 257866
+        },
+        {
+          "path": "/assets/meshopt-decoder-DDLmvpjg.js",
+          "startMs": 999.59,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 26473,
+          "durationMs": 5.94,
+          "transferBytes": 26674
+        },
+        {
+          "path": "/assets/vendor-three-webgl-CWb-pKJh.js",
+          "startMs": 999.63,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 352627,
+          "durationMs": 7.0,
+          "transferBytes": 352829
+        },
+        {
+          "path": "/assets/vendor-three-addons-lMLuAfPE.js",
+          "startMs": 999.66,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 52339,
+          "durationMs": 6.48,
+          "transferBytes": 52540
+        },
+        {
+          "path": "/assets/dispose-model-ByfM9wMC.js",
+          "startMs": 999.7,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 421,
+          "durationMs": 6.63,
+          "transferBytes": 620
+        },
+        {
+          "path": "/v17/layers-v17.json",
+          "startMs": 1017.11,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 12041,
+          "durationMs": 2.98,
+          "transferBytes": 12236
+        },
+        {
+          "path": "/v17/desk-v17.glb",
+          "startMs": 1017.25,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 1409556,
+          "durationMs": 6.58,
+          "transferBytes": 1409754
+        },
+        {
+          "path": "/v17/plates/plate-afternoon-wide.webp",
+          "startMs": 1017.41,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 112530,
+          "durationMs": 4.6,
+          "transferBytes": 112720
+        },
+        {
+          "path": "/v17/lighting-v17.json",
+          "startMs": 1017.48,
+          "status": 200,
+          "diskCache": false,
+          "bytesInFile": 117235,
+          "durationMs": 4.83,
+          "transferBytes": 117431
+        }
+      ],
+      "firstVisitAudioRequests": 0,
+      "externalRequests": 0,
+      "errors": []
+    }
+  ],
+  "roomAsset": "v17",
+  "externalRequests": 0,
+  "firstVisitAudioRequests": 0
+}

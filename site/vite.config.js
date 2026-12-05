@@ -26,6 +26,7 @@ export default defineConfig({
             { name: 'vendor-motion', test: /node_modules[\\/](motion|framer-motion|motion-dom|motion-utils)[\\/]/, priority: 25 },
             { name: 'vendor-three-core', test: /node_modules[\\/]three[\\/]build[\\/]three\.core\.js/, priority: 20 },
             { name: 'vendor-three-webgl', test: /node_modules[\\/]three[\\/]build[\\/]three\.module\.js/, priority: 20 },
+            { name: 'meshopt-decoder', test: /meshopt_decoder\.module\.js$/, priority: 21 },
             { name: 'vendor-three-addons', test: /node_modules[\\/]three[\\/]examples[\\/]/, priority: 15 },
           ],
         },

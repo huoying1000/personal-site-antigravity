@@ -1,3 +1,4 @@
+import { lowSceneQuality } from '../scene-quality.js';
 import { Color, DirectionalLight, LinearSRGBColorSpace, MathUtils, SpotLight, Vector3 } from 'three';
 import { lampFixture } from './lighting-presets.js';
 import { lightingStore } from './lighting-store.js';
@@ -96,8 +97,7 @@ export function connectSceneLighting({ kind, scene, sky, windowLight, canvas, in
       qualityDirty = true;
       invalidate();
     }
-    let low = false;
-    try { low = localStorage.getItem('v12:desk-quality:1') === 'low'; } catch {}
+    const low = lowSceneQuality();
     const cap = low ? 1 : 2;
     return Math.min(window.devicePixelRatio || 1, cap);
   }
@@ -182,8 +182,7 @@ export function connectSceneLighting({ kind, scene, sky, windowLight, canvas, in
       weights.window*=.48;
       weights.lamp*=.46;
     }
-    let low = false;
-    try { low = !!profile && localStorage.getItem('v12:desk-quality:1') === 'low'; } catch {}
+    const low = lowSceneQuality();
     const resolution = pixels => low ? Math.max(512, pixels / 2) : pixels;
     tuneShadow(windowLight, weights.window, resolution(compact ? 1024 : fixture.desktopShadow), compact ? (profile?2.2:1.5) : (profile?2.85:2.2));
     tuneShadow(lamp, weights.lamp, resolution(compact ? 1024 : isRoom || kind === 'map' ? 2048 : 1536), compact ? (profile?2.1:1.5) : (profile?2.55:2.2));

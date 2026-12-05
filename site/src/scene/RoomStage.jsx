@@ -1,3 +1,4 @@
+import { lowSceneQuality } from '../scene-quality.js';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { beginCue, cancelCue } from '../audio/site-audio.js';
 import { SPACES } from '../space-routes.js';
@@ -9,7 +10,7 @@ const isRoomTarget = id => Object.hasOwn(roomHotspots, id);
 function shouldAutoOpenRoom(reducedMotion) {
   if (typeof window === 'undefined' || window.innerWidth < 960 || reducedMotion) return false;
   try {
-    if (localStorage.getItem('v12:desk-quality:1') === 'low') return false;
+    if (lowSceneQuality()) return false;
     if (sessionStorage.getItem('v16:room-closed:1') === '1') return false;
   } catch {}
   return true;

@@ -1,7 +1,8 @@
+import { qualityKey, lowSceneQuality } from '../scene-quality.js';
 import GalleryPoster from './GalleryPoster.jsx';
 import {AmbientLife} from './v17-ambient-life.mjs';
 import {galleryBackground} from '../lighting/gallery-periods.js';
-import {deskV17Enabled} from './v17-clock.mjs';
+import {currentPlate,deskV17Enabled} from './v17-clock.mjs';
 import {mediaMode,mediaPath,mediaScale} from './a24-media-b1.mjs';
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 import LightingControl, { GalleryHours } from '../lighting/LightingControl.jsx';
@@ -41,11 +42,6 @@ const entries=[
   ['people','人物与事件','查看人物与事件'],
   ['work','近况与作品','查看近况与作品']
 ];
-const qualityKey='v12:desk-quality:1';
-function initialQuality(){
-  try{return localStorage.getItem(qualityKey)==='low'?'low':'default';}
-  catch{return 'default';}
-}
 
 function DeskPoster({clock,fit,primary}){
   const mode=mediaMode();
@@ -71,7 +67,7 @@ export default function DeskHome({onEntrance,onBrowse,onSearch,onAsk,askLabel,la
   const posterFailed=useCallback(()=>setVersion('v14'),[]);
   const [hover,setHover]=useState(null);
   const [retry,setRetry]=useState(0);
-  const [quality,setQuality]=useState(initialQuality);
+  const [quality,setQuality]=useState(()=>lowSceneQuality()?'low':'default');
   const [pageHidden,setPageHidden]=useState(()=>typeof document!=='undefined'&&document.hidden);
   const canvas=useRef(null);
   const buttons=useRef({});
@@ -163,10 +159,12 @@ export default function DeskHome({onEntrance,onBrowse,onSearch,onAsk,askLabel,la
 
   function changeQuality(event){
     const next=event.currentTarget.value;
-    setQuality(next);
+    setQuality(navigator.connection?.saveData?'low':next);
     try{localStorage.setItem(qualityKey,next);}catch{}
   }
-  const clock=version==='v17'?gallery:null;
+  const [arrivalMinute]=useState(minute);
+  const singlePlate=minute===arrivalMinute || quality==='low';
+  const clock=version==='v17'?(singlePlate?currentPlate(gallery):gallery):null;
   const vignette=clock && new URLSearchParams(location.search).get('atmosphere')!=='off'
     ? (['night','late_night'].includes(clock.first)?1-clock.mix:0)+(['night','late_night'].includes(clock.second)?clock.mix:0) : 0;
   const poster=clock?(clock.mix<.5?clock.first:clock.second):posterAtMinute(minute);

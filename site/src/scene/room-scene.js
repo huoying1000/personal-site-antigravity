@@ -1,3 +1,4 @@
+import { lowSceneQuality } from '../scene-quality.js';
 import {
   CanvasTexture, DirectionalLight, HemisphereLight, MathUtils, AgXToneMapping, NoColorSpace,
   PCFShadowMap, PointLight, PerspectiveCamera, Raycaster, RepeatWrapping, Scene, SRGBColorSpace, Texture,
@@ -18,9 +19,6 @@ import { lightingStore } from '../lighting/lighting-store.js';
 
 const roomV17Url = import.meta.env.BASE_URL + 'v17/room-v17.glb';
 
-function isLowQuality() {
-  try { return localStorage.getItem('v12:desk-quality:1') === 'low'; } catch { return false; }
-}
 
 function createCottonBumpTexture() {
   const c = document.createElement('canvas');
@@ -396,7 +394,7 @@ export async function mountRoomScene(canvas, { signal, onFailure }) {
     }
     parts = { landmarks, motion, hem: requireNode('Screen_Hem'), roll: requireNode('Screen_Roll'),
       rightWing: requireNode('Board_Right_Hinge') };
-    const lowQuality = isLowQuality();
+    const lowQuality = lowSceneQuality();
     const maxAniso = Math.min(4, renderer.capabilities.getMaxAnisotropy?.() || 1);
     let pbr = null;
     if (!lowQuality) {

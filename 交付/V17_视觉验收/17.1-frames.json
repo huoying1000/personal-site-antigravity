@@ -1,0 +1,212 @@
+{
+  "before": "回退预览/16.3/final/gate-audit",
+  "after": "回退预览/17.1/final/release-audit",
+  "frames": {
+    "home_1440_afternoon_candidate.png": {
+      "size": [
+        2880,
+        1800
+      ],
+      "identicalPixels": true,
+      "meanAbsRgb8": 0.0
+    },
+    "home_1440_dawn_candidate.png": {
+      "size": [
+        2880,
+        1800
+      ],
+      "identicalPixels": false,
+      "meanAbsRgb8": 0.302162
+    },
+    "home_1440_dusk_candidate.png": {
+      "size": [
+        2880,
+        1800
+      ],
+      "identicalPixels": false,
+      "meanAbsRgb8": 6e-06
+    },
+    "home_1440_night_candidate.png": {
+      "size": [
+        2880,
+        1800
+      ],
+      "identicalPixels": false,
+      "meanAbsRgb8": 0.227486
+    },
+    "home_1440_noon_candidate.png": {
+      "size": [
+        2880,
+        1800
+      ],
+      "identicalPixels": false,
+      "meanAbsRgb8": 5e-06
+    },
+    "home_360_afternoon_candidate.png": {
+      "size": [
+        1080,
+        2220
+      ],
+      "identicalPixels": true,
+      "meanAbsRgb8": 0.0
+    },
+    "home_360_dawn_candidate.png": {
+      "size": [
+        1080,
+        2220
+      ],
+      "identicalPixels": true,
+      "meanAbsRgb8": 0.0
+    },
+    "home_360_dusk_candidate.png": {
+      "size": [
+        1080,
+        2220
+      ],
+      "identicalPixels": true,
+      "meanAbsRgb8": 0.0
+    },
+    "home_360_night_candidate.png": {
+      "size": [
+        1080,
+        2220
+      ],
+      "identicalPixels": true,
+      "meanAbsRgb8": 0.0
+    },
+    "home_360_noon_candidate.png": {
+      "size": [
+        1080,
+        2220
+      ],
+      "identicalPixels": true,
+      "meanAbsRgb8": 0.0
+    },
+    "home_390_afternoon_candidate.png": {
+      "size": [
+        1170,
+        2532
+      ],
+      "identicalPixels": true,
+      "meanAbsRgb8": 0.0
+    },
+    "home_390_dawn_candidate.png": {
+      "size": [
+        1170,
+        2532
+      ],
+      "identicalPixels": true,
+      "meanAbsRgb8": 0.0
+    },
+    "home_390_dusk_candidate.png": {
+      "size": [
+        1170,
+        2532
+      ],
+      "identicalPixels": true,
+      "meanAbsRgb8": 0.0
+    },
+    "home_390_night_candidate.png": {
+      "size": [
+        1170,
+        2532
+      ],
+      "identicalPixels": true,
+      "meanAbsRgb8": 0.0
+    },
+    "home_390_noon_candidate.png": {
+      "size": [
+        1170,
+        2532
+      ],
+      "identicalPixels": true,
+      "meanAbsRgb8": 0.0
+    },
+    "map_1440_afternoon_candidate.png": {
+      "size": [
+        2880,
+        1800
+      ],
+      "identicalPixels": false,
+      "meanAbsRgb8": 4e-06
+    },
+    "map_1440_night_candidate.png": {
+      "size": [
+        2880,
+        1800
+      ],
+      "identicalPixels": true,
+      "meanAbsRgb8": 0.0
+    },
+    "reader_1440_afternoon_candidate.png": {
+      "size": [
+        2880,
+        1800
+      ],
+      "identicalPixels": false,
+      "meanAbsRgb8": 21.359099
+    },
+    "reader_1440_night_candidate.png": {
+      "size": [
+        2880,
+        1800
+      ],
+      "identicalPixels": false,
+      "meanAbsRgb8": 6.042383
+    },
+    "room_1440_afternoon_candidate.png": {
+      "size": [
+        2880,
+        1800
+      ],
+      "identicalPixels": false,
+      "meanAbsRgb8": 3.3e-05
+    },
+    "room_1440_night_candidate.png": {
+      "size": [
+        2880,
+        1800
+      ],
+      "identicalPixels": false,
+      "meanAbsRgb8": 1e-06
+    }
+  },
+  "settledReader": {
+    "16:00": {
+      "files": [
+        "回退预览\\17.1\\final\\reader-1600-4380.png",
+        "回退预览\\17.1\\final\\reader-1600-4383.png"
+      ],
+      "bounds": {
+        "x": 175,
+        "y": 100,
+        "width": 1090,
+        "height": 721
+      },
+      "maxChannelError": [
+        1,
+        1,
+        1
+      ],
+      "meanAbsRgb8": 3.67798353909465e-05
+    },
+    "22:00": {
+      "files": [
+        "回退预览\\17.1\\final\\reader-2200-4380.png",
+        "回退预览\\17.1\\final\\reader-2200-4383.png"
+      ],
+      "bounds": {
+        "x": 175,
+        "y": 100,
+        "width": 1090,
+        "height": 721
+      },
+      "maxChannelError": [
+        1,
+        1,
+        1
+      ],
+      "meanAbsRgb8": 1.710390946502058e-05
+    }
+  }
+}

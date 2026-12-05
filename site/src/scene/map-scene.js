@@ -1,3 +1,4 @@
+import { lowSceneQuality } from '../scene-quality.js';
 import {
   CanvasTexture, DirectionalLight, Group, HemisphereLight, MathUtils, AgXToneMapping, NoColorSpace, PCFShadowMap,
   PerspectiveCamera, Raycaster, RepeatWrapping, Scene, SRGBColorSpace, Vector2, Vector3, WebGLRenderer,
@@ -70,8 +71,7 @@ export function mountMapScene(canvas, signal, onFailure) {
     if (!canvas.clientWidth || !canvas.clientHeight) return;
     const width = canvas.clientWidth, height = canvas.clientHeight;
     const baseDpr = lightClock.fit();
-    let low = false;
-    try { low = localStorage.getItem('v12:desk-quality:1') === 'low'; } catch {}
+    const low = lowSceneQuality();
     const dpr = low ? Math.min(width < 500 ? .8 : .85,baseDpr) : baseDpr;
     const key = `${width}:${height}:${dpr}`;
     if (sizeKey === key) return;
@@ -197,8 +197,7 @@ export function mountMapScene(canvas, signal, onFailure) {
   let pbrAssets = null;
   let pbrVersion = 0;
   async function loadMapPbr() {
-    let low = false;
-    try { low = localStorage.getItem('v12:desk-quality:1') === 'low'; } catch {}
+    const low = lowSceneQuality();
     canvas.dataset.mapAniso = String(maxAniso);
     if (low) { canvas.dataset.mapPbr = 'low'; return; }
     const load = async (url, srgb=false) => {
