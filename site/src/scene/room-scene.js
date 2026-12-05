@@ -1,6 +1,6 @@
 import {
   CanvasTexture, DirectionalLight, HemisphereLight, MathUtils, AgXToneMapping, NoColorSpace,
-  PCFShadowMap, PerspectiveCamera, Raycaster, RepeatWrapping, Scene, SRGBColorSpace, Texture,
+  PCFShadowMap, PointLight, PerspectiveCamera, Raycaster, RepeatWrapping, Scene, SRGBColorSpace, Texture,
   Vector2, Vector3, WebGLRenderer,
 } from 'three';
 import roomUrl from './assets/room-c2.glb?url';
@@ -11,7 +11,7 @@ import { roomHotspots } from './room-hotspots.js';
 import { parseSceneModel } from './scene-model.js';
 import { disposeModel } from './dispose-model.js';
 import { connectSceneLighting } from '../lighting/scene-lighting.js';
-import { createDeskLamp } from '../lighting/desk-lamp.js';
+import { createDeskLamp, createLampVolume } from '../lighting/desk-lamp.js';
 import { PropertyBinding } from 'three';
 import { lightingStore } from '../lighting/lighting-store.js';
 
@@ -90,12 +90,20 @@ export async function mountRoomScene(canvas, { signal, onFailure }) {
   if (!context) throw new Error('webgl-unavailable');
   let renderer, model, sizeObserver, frames, action, parts, lightClock, deskLamp;
   let disposed = false;
+  let volume;
+  let hovered = null;
+  let hoverTime = null;
+  const hoverParts = new Map();
+  const replacedMaterials = new Set();
   let latest = 0;
   let count = 0;
   let lastSize = '';
   const scene = new Scene();
   const camera = new PerspectiveCamera(36, 1, .03, 38);
   const lighting = new DirectionalLight();
+  const sky = new HemisphereLight();
+  const focusLight = new PointLight('#ffc794', 0, .56, 2);
+  scene.add(focusLight);
   const orbit = createRoomOrbit();
   let orbiting = false, selected = false, quiet = false;
   const pose = { ...overview, framing: 0, amounts: Object.fromEntries(ids.map(id => [id, actions[id].closed])) };
@@ -116,14 +124,28 @@ export async function mountRoomScene(canvas, { signal, onFailure }) {
     action = null;
     signal.removeEventListener('abort', dispose);
     canvas.removeEventListener('webglcontextlost', contextLost);
-    disposeModel(model);
-    disposeModel(deskLamp?.group);
+    const attachedTextures = new Set();
+    const activeMaterials = new Set();
+    model?.traverse(node => {
+      if (!node.material) return;
+      for (const mat of [node.material].flat()) {
+        activeMaterials.add(mat);
+        for (const value of Object.values(mat)) {
+          if (value?.isTexture) attachedTextures.add(value);
+        }
+      }
+    });
+    if (model && model.parent !== scene) disposeModel(model);
+    disposeModel(scene);
+    for (const material of replacedMaterials) if (!activeMaterials.has(material)) material.dispose();
     for (const tex of extraTextures) {
+      if (attachedTextures.has(tex)) continue;
       tex?.dispose();
       tex?.image?.close?.();
     }
     extraTextures.length = 0;
     lighting.shadow.dispose();
+    if (renderer) canvas.dataset.roomReleased = JSON.stringify(renderer.info.memory);
     renderer?.dispose();
     context.getExtension('WEBGL_lose_context')?.loseContext();
   }
@@ -198,7 +220,31 @@ export async function mountRoomScene(canvas, { signal, onFailure }) {
       camera.projectionMatrix.elements[8] = shift;
       camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
     }
+    const dt = hoverTime === null ? 16 : Math.min(48, time - hoverTime);
+    let hoverMoving = false;
+    let hoverMoved = false;
+    for (const [id, part] of hoverParts) {
+      const target = id === hovered ? .0055 : 0;
+      const prior = part.lift;
+      // Critically damped spring in closed form, independent of frame rate.
+      const error = prior - target;
+      const w = .023;
+      const step = (part.velocity + w * error) * dt;
+      const decay = Math.exp(-w * dt);
+      part.lift = target + (error + step) * decay;
+      part.velocity = (part.velocity - w * step) * decay;
+      const moving = Math.abs(part.lift - target) > .000035 || Math.abs(part.velocity) > .000001;
+      if (!moving) { part.lift = target; part.velocity = 0; }
+      hoverMoving ||= moving;
+      hoverMoved ||= prior !== part.lift;
+      part.node.position.y = part.y + part.lift;
+      for (const material of part.materials) material.emissiveIntensity = .075 * (part.lift / .0055);
+    }
+    hoverTime = hoverMoving ? time : null;
     const lightChanged = lightClock.apply();
+    lightClock.focus(pose.framing);
+    focusLight.position.set(pose.at[0] + .055, pose.at[1] + .19, pose.at[2] + .162);
+    focusLight.intensity = .30 * pose.framing;
     if (lightChanged) {
       const { minute } = lightingStore.getSnapshot();
       const narrow = document.documentElement.clientWidth <= 600;
@@ -208,7 +254,7 @@ export async function mountRoomScene(canvas, { signal, onFailure }) {
         material.color.copy(original).multiplyScalar(1 + (gain - 1) * blend);
       canvas.dataset.roomAfternoonBlend = String(blend);
     }
-    renderer.shadowMap.needsUpdate = !!pending || !count || lightChanged;
+    renderer.shadowMap.needsUpdate = !!pending || hoverMoved || !count || lightChanged;
     try {
       renderer.render(scene, camera);
     } catch {
@@ -219,6 +265,11 @@ export async function mountRoomScene(canvas, { signal, onFailure }) {
     lightClock.recordFrame();
     Object.assign(canvas.dataset, {
 
+      roomHover: hovered ?? '',
+      roomLift: JSON.stringify(Object.fromEntries([...hoverParts].map(([id, part]) => [id, part.lift]))),
+      roomFocus: pose.framing.toFixed(4), roomAmbient: sky.intensity.toFixed(5),
+      roomGlow: String(!!volume?.mesh.visible),
+      roomGeometries: renderer.info.memory.geometries, roomTextures: renderer.info.memory.textures,
       roomFrames: String(++count), roomTriangles: String(renderer.info.render.triangles),
       roomCalls:renderer.info.render.calls, roomSubmitMs:(performance.now()-startSubmit).toFixed(2),
       roomCloth: pose.amounts.interest.toFixed(4), roomDrawer: pose.amounts.make.toFixed(4),
@@ -238,7 +289,7 @@ export async function mountRoomScene(canvas, { signal, onFailure }) {
       action = null;
       pending.onSettled();
     }
-    return !!action || orbiting;
+    return !!action || orbiting || hoverMoving;
   }
 
   function move({ target, id, reduced, onSettled, cue }) {
@@ -247,6 +298,14 @@ export async function mountRoomScene(canvas, { signal, onFailure }) {
     latest = id;
     selected = target !== 'overview';
     quiet = reduced;
+    hovered = null;
+    if (quiet) {
+      for (const part of hoverParts.values()) {
+        part.node.position.y = part.y;
+        part.lift = part.velocity = 0;
+        for (const material of part.materials) material.emissiveIntensity = 0;
+      }
+    }
     orbit.reset();
     orbiting = false;
     const distance = Math.hypot(...pose.eye.map((value,i) => value-to.eye[i]));
@@ -281,14 +340,13 @@ export async function mountRoomScene(canvas, { signal, onFailure }) {
     const info = context.getExtension('WEBGL_debug_renderer_info');
     canvas.dataset.roomRenderer = context.getParameter(info?.UNMASKED_RENDERER_WEBGL ?? context.RENDERER);
 
-    const sky = new HemisphereLight();
     scene.add(sky, lighting);
     lighting.castShadow = true;
     lighting.shadow.mapSize.set(1024, 1024);
     Object.assign(lighting.shadow.camera, { left: -1.15, right: 1.15, top: 1.11, bottom: -1.11, near: .4, far: 4.5 });
     lighting.shadow.camera.updateProjectionMatrix();
-    lighting.shadow.normalBias = .0015;
-    lighting.shadow.bias = -.00025;
+    lighting.shadow.normalBias = .00105;
+    lighting.shadow.bias = -.00017;
 
     async function load(url) {
       const response = await fetch(url, { signal });
@@ -353,7 +411,7 @@ export async function mountRoomScene(canvas, { signal, onFailure }) {
     const upgradedMats = new Set();
     model.traverse(node => {
       if (!node.isMesh) return;
-      node.castShadow = node.name !== 'Shadow_Sweep';
+      node.castShadow = node.name !== 'Shadow_Sweep' && node.material?.name !== 'Glazing';
       node.receiveShadow = true;
       const mat = node.material;
       if (!mat || upgradedMats.has(mat)) return;
@@ -403,16 +461,49 @@ export async function mountRoomScene(canvas, { signal, onFailure }) {
       surfaceTones.push({ material, original: material.color.clone(), gain });
       surface.material = material;
     }
+    for (const [id, { group }] of Object.entries(roomHotspots)) {
+      const node = requireNode(group);
+      const clones = new Map();
+      node.traverse(child => {
+        if (!child.isMesh) return;
+        const tint = material => {
+          if (!material.emissive || material.emissive.getHex() !== 0) return material;
+          if (!clones.has(material)) {
+            const clone = material.clone();
+            clone.emissive.set('#f3ae66');
+            clone.emissiveIntensity = 0;
+            clones.set(material, clone);
+            replacedMaterials.add(material);
+          }
+          return clones.get(material);
+        };
+        child.material = Array.isArray(child.material) ? child.material.map(tint) : tint(child.material);
+      });
+      hoverParts.set(id, { node, y: node.position.y, lift: 0, velocity: 0, materials: [...clones.values()] });
+    }
     scene.add(model);
+    volume = createLampVolume();
+    scene.add(volume.mesh);
+    const shade = [...upgradedMats].find(material => material.name === 'Flax linen');
+    if (shade) {
+      shade.emissive.set('#ffb261');
+      shade.emissiveIntensity = 0;
+    }
     if (!workshop) {
       deskLamp = createDeskLamp();
       scene.add(deskLamp.group);
     }
     frames = createDemandFrames(draw, () => {
       if (action) action.last = null;
+      hoverTime = null;
+      hovered = null;
     }, visibility => { canvas.dataset.roomVisibility = visibility; });
     lightClock = connectSceneLighting({ kind: 'room', scene, sky, windowLight: lighting, canvas,
-      invalidate: frames.invalidate, onLamp: deskLamp?.setGlow });
+      invalidate: frames.invalidate, onLamp: strength => {
+        deskLamp?.setGlow(strength);
+        volume.illuminate(strength);
+        if (shade) shade.emissiveIntensity = .72 * MathUtils.smoothstep(strength, .18, .42);
+      } });
     if(new URLSearchParams(location.search).has('v13proof'))canvas.v13PaperOcclusion=()=>{
       parts.landmarks.papers.getWorldPosition(center).project(camera);
       pointer.set(center.x,center.y);
@@ -424,6 +515,12 @@ export async function mountRoomScene(canvas, { signal, onFailure }) {
     sizeObserver.observe(canvas);
     size();
     return { move, pick, dispose,
+      hover(id) {
+        const next = !quiet && !selected && !action && !orbiting ? id : null;
+        if (next === hovered) return;
+        hovered = next;
+        frames.invalidate();
+      },
       orbit(dx, dy) {
         if (selected || action || quiet) return;
         orbit.drag(dx, dy);

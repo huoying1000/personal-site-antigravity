@@ -4,9 +4,9 @@ import { lightingStore } from './lighting-store.js';
 
 
 const roomProfile={
-  windowBias:[-.95,1.35,.72], windowGain:.94, ambientGain:.86,
-  target:[.305,.221,.249], gain:1.62, angle:.60,
-  cool:[-.64,.50,.49], coolPower:.22, dark:'#2a3238', day:'#cfc5b4',
+  windowBias:[-1.48,.235,.10], windowGain:1.15, ambientGain:.68,
+  source:[.504,.438,.088], target:[.383,.319,.143], gain:3.8, angle:.70,
+  cool:[-.64,.50,.49], coolPower:.07, dark:'#313f50', day:'#cfc5b4',
 };
 const mapProfile={
   windowBias:[-1.04,1.40,.54], windowGain:.96, ambientGain:.88,
@@ -39,6 +39,7 @@ function setColor(color, components) {
 }
 
 export function connectSceneLighting({ kind, scene, sky, windowLight, canvas, invalidate, onLamp }) {
+  const isRoom = kind === 'room';
   const profile=study[kind];
   const fixture={...fixtures[kind],...profile};
   const coldRim=profile?new DirectionalLight():null;
@@ -66,6 +67,7 @@ export function connectSceneLighting({ kind, scene, sky, windowLight, canvas, in
   scene.add(lamp, lamp.target, windowLight.target);
 
   let applied;
+  let roomAmbient = 0;
   let compact;
   let qualityDirty = true;
   const unsubscribe = lightingStore.subscribe(invalidate);
@@ -115,11 +117,20 @@ export function connectSceneLighting({ kind, scene, sky, windowLight, canvas, in
     if(profile){
       night=MathUtils.smoothstep(source.intensity,.025,.40);
       backdropColor.lerp(tint.copy(day).lerp(dark,night),.62);
-      windowLight.position.normalize().lerp(bias,.36*(1-night)).normalize().multiplyScalar(fixture.windowDistance);
+      windowLight.position.normalize().lerp(bias,(isRoom ? .94 : .36)*(1-night)).normalize().multiplyScalar(fixture.windowDistance);
       windowLight.intensity*=profile.windowGain;
       sky.intensity*=profile.ambientGain*(1-.09*night);
       setColor(coldRim.color,next.light.ambient.sky);
       coldRim.intensity=profile.coolPower*night;
+      if (isRoom) {
+        backdropColor.lerp(dark, night * .90);
+        windowLight.intensity *= MathUtils.lerp(1, .10, night);
+        sky.intensity *= MathUtils.lerp(1, .31, night);
+        coldRim.color.set('#a8c6eb');
+        coldRim.intensity += .19 * (1-night);
+        lamp.color.lerp(tint.set('#ffae66'), night);
+        roomAmbient = sky.intensity;
+      }
     }
     const shadowBlend=MathUtils.smoothstep(source.intensity,.10,.24);
     const weights=profile?{window:1-shadowBlend,lamp:shadowBlend}:shadowWeights(source.intensity);
@@ -127,7 +138,7 @@ export function connectSceneLighting({ kind, scene, sky, windowLight, canvas, in
     try { low = !!profile && localStorage.getItem('v12:desk-quality:1') === 'low'; } catch {}
     const resolution = pixels => low ? Math.max(512, pixels / 2) : pixels;
     tuneShadow(windowLight, weights.window, resolution(compact ? 1024 : fixture.desktopShadow), compact ? (profile?2.2:1.5) : (profile?2.85:2.2));
-    tuneShadow(lamp, weights.lamp, resolution(compact ? 1024 : 1536), compact ? (profile?2.1:1.5) : (profile?2.55:2.2));
+    tuneShadow(lamp, weights.lamp, resolution(compact ? 1024 : isRoom ? 2048 : 1536), compact ? (profile?2.1:1.5) : (profile?2.55:2.2));
     Object.assign(canvas.dataset, {
       lightScene: kind, lightTime: next.time, lightMode: next.mode,
       lightApplied: JSON.stringify({
@@ -140,7 +151,7 @@ export function connectSceneLighting({ kind, scene, sky, windowLight, canvas, in
           angle: lamp.angle, penumbra: lamp.penumbra },
         shadow: weights,
         rim: coldRim?{color:coldRim.color.getHexString(),intensity:coldRim.intensity,position:coldRim.position.toArray()}:null,
-        rig: profile?'v13-06':kind,
+        rig: isRoom ? 'v17-room' : profile ? 'v13-06' : kind,
         shadowCasters:Number(windowLight.castShadow)+Number(lamp.castShadow),
       }),
     });
@@ -155,5 +166,5 @@ export function connectSceneLighting({ kind, scene, sky, windowLight, canvas, in
   }
 
   function dispose() { unsubscribe(); lamp.shadow.dispose(); }
-  return { fit, apply, recordFrame, dispose };
+  return { fit, apply, recordFrame, dispose, focus: amount => { sky.intensity = roomAmbient * (1 - .18 * amount); } };
 }

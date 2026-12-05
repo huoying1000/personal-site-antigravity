@@ -45,7 +45,7 @@ def angles(position):
     return [math.degrees(math.atan2(x,z)),math.degrees(math.asin(y/r)),r/math.hypot(1.13,.874,1.775)]
 
 
-def main(dist,raw):
+def main(dist,raw,output=None):
     raw.mkdir(exist_ok=True,parents=True)
     data={}
     with ExitStack() as stack, sync_playwright() as pw:
@@ -182,13 +182,14 @@ def main(dist,raw):
             grid.paste(image,(x+(420-image.width)//2,y))
             draw.text((x+10,y+272),labels[idx],font=font,fill="#fff1d2")
         suffix="" if width==1440 else "_390"
-        grid.save(OUT.parent/f"14_3_six_objects_closeup_grid{suffix}.png")
-    (OUT/"14.3-camera.json").write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding="utf8")
+        grid.save((output or OUT.parent)/f"14_3_six_objects_closeup_grid{suffix}.png")
+    ((output or OUT)/"14.3-camera.json").write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding="utf8")
 
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dist",type=Path,default=ROOT/"site/dist")
     parser.add_argument("--raw",type=Path,default=ROOT/"回退预览/14.3/机位原图")
+    parser.add_argument("--output",type=Path)
     args=parser.parse_args()
-    main(args.dist,args.raw)
+    main(args.dist,args.raw,args.output)

@@ -259,7 +259,7 @@ def main():
     audit = Audit(args)
     report = audit.report
     report.update(stage=args.stage,calibration=args.stage=="11.1" and not args.strict_delta,
-                  captures={}, routes={}, visualThresholds={"V01":.18,"V02":4.5,"V03":{"room":65,"map":62}})
+                  captures={}, routes={}, visualThresholds={"V01":.25 if args.stage=="14.4" else .18,"V02":4.5,"V03":{"room":65,"map":62}})
     cases = [("home",width,clock) for width in VIEWPORTS for clock in CLOCKS]
     cases += [(scene,1440,clock) for scene in ("room","map","reader") for clock in ("afternoon","night")]
     issues = []
@@ -316,9 +316,9 @@ def main():
     for name,item in report["captures"].items():
         scene,width,clock = name.split("_")
         if args.strict_delta and scene in gate_scenes and width=="1440" and clock in {"afternoon","night"}:
-            if item["V01"]!="PASS":
+            if item["main"]["oneMinusSsim"]<report["visualThresholds"]["V01"]:
                 issues.append(name+" V01")
-            if scene=="home" and clock=="night" and item["V02"]["candidate"]["ratio"]<4.5:
+            if (scene=="home" or (scene=="room" and args.stage=="14.4")) and clock=="night" and item["V02"]["candidate"]["ratio"]<report["visualThresholds"]["V02"]:
                 issues.append(name+" V02")
             if scene in {"room","map"} and item["candidate"]["heightVh"]<report["visualThresholds"]["V03"][scene]:
                 issues.append(name+" V03")

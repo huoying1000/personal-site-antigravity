@@ -126,6 +126,7 @@ export function useRoomStage({ route, onNavigate, overlayRef, reducedMotion }) {
     const cancel = () => {
       gesture.current = null;
       delete surface.dataset.dragging;
+      engine.current?.hover(null);
     };
     surface.addEventListener('wheel', wheel, { passive: false });
     window.addEventListener('blur', cancel);
@@ -201,6 +202,7 @@ export function useRoomStage({ route, onNavigate, overlayRef, reducedMotion }) {
   function pointerDown(event) {
     if (!event.isPrimary || event.button !== 0) return;
     const { pointerId, clientX: x, clientY: y } = event;
+    engine.current?.hover(null);
     gesture.current = { pointerId, startX:x, startY:y, x, y, dragged:false };
     event.currentTarget.setPointerCapture(pointerId);
   }
@@ -208,8 +210,11 @@ export function useRoomStage({ route, onNavigate, overlayRef, reducedMotion }) {
   function pointerMove(event) {
     const g = gesture.current;
     if (!g || g.pointerId !== event.pointerId) {
-      if (!g && event.pointerType === 'mouse')
-        event.currentTarget.dataset.hit = engine.current?.pick(event.clientX, event.clientY) || '';
+      if (!g && event.pointerType === 'mouse') {
+        const hit = engine.current?.pick(event.clientX, event.clientY);
+        event.currentTarget.dataset.hit = hit || '';
+        engine.current?.hover(hit);
+      }
       return;
     }
     const { clientX:x, clientY:y } = event;
@@ -234,7 +239,10 @@ export function useRoomStage({ route, onNavigate, overlayRef, reducedMotion }) {
   }
 
   return { enabled, target, shown, status, phase, root, canvas, launch, userActivated, activate, go, back, close, navigate, reset, escape,
-    pointerDown, pointerMove, release, zoom: factor => engine.current?.zoom(factor) };
+    pointerDown, pointerMove, release, leave: event => {
+      delete event.currentTarget.dataset.hit;
+      engine.current?.hover(null);
+    }, zoom: factor => engine.current?.zoom(factor) };
 }
 
 // A tap immediately after a touch orbit can finish without a compatibility click.
@@ -298,7 +306,7 @@ export function RoomStage({ room, drawer, onToggle, withDrawer }) {
     <div className="room-window" data-drawer={withDrawer ? 'open' : undefined}>
       <canvas ref={room.canvas} className="room-canvas" data-phase={room.phase} aria-hidden="true" hidden={failed}
         onPointerDown={room.pointerDown} onPointerMove={room.pointerMove} onPointerUp={room.release}
-        onPointerCancel={room.release} onLostPointerCapture={room.release} onDoubleClick={room.reset} />
+        onPointerLeave={room.leave} onPointerCancel={room.release} onLostPointerCapture={room.release} onDoubleClick={room.reset} />
       {failed && <div className="room-portrait" role="img" aria-label="微缩房间全开静帧" />}
       {room.status !== 'ready' ? <p className="room-message" role="status">
         {failed ? '三维房间暂不可用，栏目可直接打开。' : '正在载入纸木房间…'}
