@@ -1,0 +1,232 @@
+.workspace .atlas-panel.astrolabe-panel.panel {
+  --dial-ink:#332920;
+  --dial-frame:#573a2c;
+  --dial-edge:#a7855e;
+  --dial-stock:#d8c8ab;
+  --dial-aperture:#eae1cf;
+  --dial-fade:#b3a188;
+  --dial-light:#fff4da;
+  --dial-cut:#f3ead8;
+  --dial-rope:#6e6e5c;
+  --dial-weave:#dfcaa9;
+  --dial-lit:#814e2f;
+  --dial-focus:#3b5e4b;
+  height:auto;
+  overflow:visible;
+  color:var(--dial-ink);
+  background:radial-gradient(ellipse at 24% 15%,var(--dial-light),transparent 64%),var(--dial-stock);
+  border:1px solid var(--dial-edge);
+}
+:root:is([data-period=predawn],[data-period=dusk],[data-period=night],[data-period=late_night])
+.workspace .atlas-panel.astrolabe-panel.panel {
+  --dial-ink:#f4e9d8;
+  --dial-frame:#30211c;
+  --dial-edge:#a88762;
+  --dial-stock:#2d211b;
+  --dial-aperture:#41362e;
+  --dial-fade:#22191b;
+  --dial-light:#5d3a28;
+  --dial-cut:#463328;
+  --dial-rope:#b39e80;
+  --dial-weave:#d7c098;
+  --dial-lit:#f8c979;
+  --dial-focus:#f2cca1;
+}
+:root[data-period=predawn] .workspace .atlas-panel.astrolabe-panel.panel { --dial-light:#404656; --dial-aperture:#424453; }
+:root[data-period=morning] .workspace .atlas-panel.astrolabe-panel.panel { --dial-light:#f0f3ec; --dial-aperture:#e8dfcb; }
+:root[data-period=noon] .workspace .atlas-panel.astrolabe-panel.panel { --dial-light:#fff9eb; --dial-aperture:#eee4ce; }
+:root[data-period=dusk] .workspace .atlas-panel.astrolabe-panel.panel { --dial-light:#6b4a33; --dial-aperture:#51392e; }
+:root[data-period=late_night] .workspace .atlas-panel.astrolabe-panel.panel { --dial-light:#462a20; --dial-aperture:#3a2c2b; }
+.astrolabe-panel .signature { padding:28px clamp(16px,4vw,38px) 15px; }
+.astrolabe-panel :is(.signature h1,.signature-note,.atlas-footer p,.random-link) { color:var(--dial-ink); }
+.astrolabe-panel .signature-dot { background:var(--dial-edge); }
+.astrolabe-instrument { margin:auto 0; padding:10px 0 0; }
+.astrolabe-panel .astrolabe {
+  position:relative;
+  inset:auto;
+  margin:0 auto;
+  width:min(85%,440px);
+  isolation:isolate;
+  perspective:1000px;
+}
+.astrolabe :is(.astrolabe-bed,.astrolabe-tracks,.astrolabe-stars) {
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  transform:translate3d(calc(var(--dial-x,0px)*var(--depth)),calc(var(--dial-y,0px)*var(--depth)),0);
+}
+.astrolabe-bed {
+  --depth:.35;
+  border-radius:50%;
+  background:
+    radial-gradient(circle at 35% 15%,#f6d59845,transparent 52%),
+    linear-gradient(145deg,#34221966,#80583a46 50%,#140c077a),
+    url('/v13/oak-face-base.png') center/620px auto,
+    var(--dial-frame);
+  background-blend-mode:soft-light,multiply,luminosity,normal;
+  border:1px solid var(--dial-edge);
+  box-shadow:0 2px 0 #20150e,0 4px 0 #745637,0 6px 0 #302017,0 17px 29px -11px #160e09bf,
+    inset 0 1px 2px #e1b988a0,inset 0 -4px 9px #1d120fb3;
+}
+.astrolabe-aperture {
+  position:absolute;
+  inset:4.5%;
+  border:1px solid var(--dial-edge);
+  border-radius:50%;
+  background:repeating-linear-gradient(102deg,#4f361312 0 1px,transparent 1px 4px),
+    radial-gradient(ellipse at 36% 32%,var(--dial-aperture) 32%,var(--dial-fade) 91%);
+  box-shadow:inset 0 7px 12px #28170ea0,inset 0 1px 0 #211810,
+    inset 0 -1px 1px #f1d3a492,0 2px 0 #f1d3a43c;
+}
+.astrolabe-aperture::before,.astrolabe-aperture::after {
+  content:"";
+  position:absolute;
+  inset:9%;
+  border:1px solid color-mix(in srgb,var(--dial-edge) 70%,transparent);
+  border-radius:50%;
+  box-shadow:inset 0 1px #3d28142d,0 1px #f6e2ba54;
+}
+.astrolabe-aperture::after { inset:17%; border-style:dashed; opacity:.68; }
+.astrolabe-ticks {
+  position:absolute;
+  inset:6%;
+  border-radius:50%;
+  background:repeating-conic-gradient(var(--dial-edge) 0 .55deg,transparent .55deg 3deg);
+  mask:radial-gradient(transparent 0 64%,#000 64.5% 69%,transparent 69.5%);
+  filter:drop-shadow(0 1px 0 #5c3a22a6);
+}
+.astrolabe-rose {
+  position:absolute;
+  inset:21%;
+  opacity:.86;
+  font:500 clamp(10px,1vw,13px)/1 var(--rd-mono,monospace);
+  color:var(--dial-ink);
+}
+.astrolabe-rose::before {
+  content:"";
+  position:absolute;
+  inset:12%;
+  background:conic-gradient(from 45deg,#94714718 0 25%,#e0c9a53b 25% 50%,#94714718 50% 75%,#e0c9a53b 75%);
+  clip-path:polygon(50% 0,58% 38%,86% 14%,62% 42%,100% 50%,62% 58%,86% 86%,58% 62%,50% 100%,42% 62%,14% 86%,38% 58%,0 50%,38% 42%,14% 14%,42% 38%);
+}
+.astrolabe-rose span { position:absolute; }
+.astrolabe-rose span:nth-child(1) { left:50%; top:0; translate:-50% 0; }
+.astrolabe-rose span:nth-child(2) { right:0; top:50%; translate:0 -50%; }
+.astrolabe-rose span:nth-child(3) { left:50%; bottom:0; translate:-50% 0; }
+.astrolabe-rose span:nth-child(4) { left:0; top:50%; translate:0 -50%; }
+.astrolabe-tracks { --depth:.70; }
+.astrolabe-stars { --depth:1.15; }
+.astrolabe-tracks path { fill:none; stroke-linecap:round; }
+.astrolabe-tracks g { transition:opacity 210ms ease; }
+.atlas-thread-shadow { stroke:#25160f80; stroke-width:3.6; transform:translate(0px,1.3px); }
+.atlas-thread { stroke:var(--dial-rope); stroke-width:2.6; }
+.atlas-thread-weave { stroke:var(--dial-weave); stroke-width:1.25; stroke-dasharray:.42 .55; opacity:.64; }
+.atlas-pulse { stroke:var(--dial-lit); stroke-width:1.65; stroke-dasharray:2 98; opacity:0; }
+.astrolabe-tracks g[data-lit] .atlas-thread { stroke:var(--dial-lit); }
+.astrolabe-tracks g[data-lit] .atlas-pulse { opacity:.84; animation:atlas-orbit 5.8s linear infinite; }
+.astrolabe-tracks g[data-muted] { opacity:.36; }
+@keyframes atlas-orbit { from {stroke-dashoffset:0} to {stroke-dashoffset:-100} }
+.atlas-hub { fill:var(--dial-edge); stroke:#5b3c2d; stroke-width:1.5; }
+.atlas-hub-core { fill:var(--dial-cut); }
+.astrolabe .atlas-node {
+  display:grid;
+  place-items:center;
+  min-width:44px;
+  min-height:44px;
+  width:44px;
+  height:44px;
+  padding:0;
+  pointer-events:auto;
+  transition:opacity 190ms ease;
+}
+.astrolabe .atlas-node[data-muted] { opacity:.63; }
+.astrolabe .atlas-node > .astrolabe-medallion:first-child {
+  width:24px;
+  height:24px;
+  border:1px solid var(--dial-edge);
+  background:
+    radial-gradient(circle at 42% 36%,#f0c990 0 6%,#b48151 7% 17%,#735032 18% 23%,transparent 24%),
+    radial-gradient(circle,var(--dial-cut) 0 41%,var(--dial-edge) 42% 45%,var(--dial-cut) 46% 59%,var(--dial-frame) 60%);
+  box-shadow:0 1px 0 #e8ca9457,0 3px 0 #302019,0 5px 7px #2b180e9c;
+  transition:transform 190ms ease,box-shadow 190ms ease;
+}
+.astrolabe .atlas-node:is(.is-active,:hover,:focus-visible) > .astrolabe-medallion {
+  transform:translateY(-2px) scale(1.08);
+  box-shadow:0 0 0 2px var(--dial-focus),0 4px 0 #38271e,0 8px 10px #25140d9b;
+}
+.astrolabe-panel :focus-visible { outline:2px solid var(--dial-focus); outline-offset:2px; }
+.astrolabe-caption {
+  display:grid;
+  place-items:center;
+  min-height:84px;
+  margin:12px auto 0;
+  padding-inline:10px;
+  text-align:center;
+}
+.astrolabe-caption p { margin:0; font:15px/1.5 var(--rd-serif,serif); }
+.astrolabe-ticket {
+  position:relative;
+  display:grid;
+  grid-template-columns:auto 1fr;
+  align-items:baseline;
+  gap:2px 12px;
+  max-width:100%;
+  text-align:left;
+  padding:9px 26px 9px 11px;
+  line-height:1.35;
+  color:var(--dial-ink);
+  filter:drop-shadow(0 3px 2px #1c110e55);
+}
+.astrolabe-ticket::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  background:linear-gradient(142deg,#efd4a621,transparent 60%),var(--dial-cut);
+  border:1px solid var(--dial-edge);
+  clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%);
+}
+.astrolabe-ticket span,.astrolabe-index button span { font:600 11px/1 var(--rd-mono,monospace); }
+.astrolabe-ticket strong { font:600 17px/1.35 var(--rd-serif,serif); text-wrap:balance; }
+.astrolabe-ticket small { grid-column:2; font-size:13px; text-wrap:pretty; }
+.astrolabe-index {
+  margin:2px clamp(16px,5vw,45px);
+  border-block:1px solid color-mix(in srgb,var(--dial-edge) 68%,transparent);
+}
+.astrolabe-index summary { min-height:44px; align-content:center; cursor:pointer; font-size:13px; }
+.astrolabe-index ul { list-style:none; margin:0; padding:0 0 8px; }
+.astrolabe-index button {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:6px;
+  min-height:44px;
+  width:100%;
+  text-align:left;
+  color:var(--dial-ink);
+  border-bottom:1px dashed color-mix(in srgb,var(--dial-edge) 52%,transparent);
+}
+.astrolabe-panel .atlas-footer { padding:14px clamp(16px,4vw,38px) 19px; }
+.astrolabe-panel .atlas-last-visit { margin:0 clamp(16px,4vw,38px); }
+.astrolabe-panel :is(.atlas-last-continue,.atlas-last-clear,.random-link) {
+  background:var(--dial-cut);
+  border:1px solid var(--dial-edge);
+  border-radius:4px;
+  padding-inline:9px;
+  color:var(--dial-ink);
+}
+@media(max-width:760px) {
+  .workspace .atlas-panel.astrolabe-panel.panel { min-height:0; }
+  .astrolabe-panel .signature { padding:12px 16px 6px; }
+  .astrolabe-panel .astrolabe { width:min(calc(100% - 28px),344px); }
+  .astrolabe-panel .atlas-footer { position:static; max-width:none; flex-direction:row; gap:8px; }
+  .astrolabe-panel .atlas-footer p { font-size:12px; }
+  .astrolabe-caption { min-height:66px; margin-top:9px; }
+}
+.astrolabe[data-quiet] :is(.astrolabe-bed,.astrolabe-tracks,.astrolabe-stars) { transform:none; }
+.astrolabe[data-quiet] .atlas-pulse { animation:none; }
+@media (prefers-reduced-motion:reduce) {
+  .astrolabe :is(.astrolabe-bed,.astrolabe-tracks,.astrolabe-stars) { transform:none; }
+  .astrolabe .atlas-pulse { animation:none; }
+  .astrolabe :is(.atlas-node,.astrolabe-medallion,g) { transition:none; }
+}

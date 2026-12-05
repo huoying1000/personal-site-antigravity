@@ -1,6 +1,6 @@
 {
   "task": "立体手记 · Google Antigravity 整站美术交接",
-  "phase": "V17 批次 E · 16.1",
+  "phase": "V17 批次 E · 16.2",
   "date": "2026-12-05",
   "additionalCostCny": 0,
   "deployed": false,
@@ -133,7 +133,7 @@
     ]
   },
   "source": "site/",
-  "preview": "http://127.0.0.1:4373/#fragments",
+  "preview": "http://127.0.0.1:4374/#fragments",
   "author": {
     "wideLayout": null,
     "narrowLayout": null,
@@ -199,10 +199,10 @@
     "prompt": "启动提示词.txt",
     "result": "交付/README.md",
     "visualEvidenceDir": "交付/V17_视觉验收",
-    "verificationReport": "交付/V17_视觉验收/16.1-audit.json",
-    "summary": "交付/V17_视觉验收/16.1.md"
+    "verificationReport": "交付/V17_视觉验收/16.2-audit.json",
+    "summary": "交付/V17_视觉验收/16.2.md"
   },
-  "next": "同档连跑 16.2 立体纸雕星象盘。",
+  "next": "等待手动切换至 gpt-6.2-sol / medium 并回复「继续」，随后执行 16.3。",
   "scope": "Windows 本机生产构建、回环预览和 codex/v17-immersion 工作分支",
   "v17": {
     "sourceSha": "ca7419cae72b75e431ecc228fd78f698eac82394",
@@ -210,8 +210,8 @@
     "baseline": "回退预览/V16基线",
     "workOrderRef": "8b2eddfef51e5584145ac7a5c3b0994323a08217",
     "additionalCostCny": 0,
-    "stage": "16.1",
-    "status": "same_model_continue",
+    "stage": "16.2",
+    "status": "awaiting_manual_model_switch",
     "gateA2": {
       "sha": "40672bb45e618ed3e7a0a82f7c951e1ad6eb3fac",
       "authorDecision": "approved",
@@ -219,14 +219,14 @@
     },
     "actualModel": "gpt-6.2-sol",
     "actualEffort": "high",
-    "report": "交付/V17_视觉验收/16.1.md",
-    "runtimeReport": "交付/V17_视觉验收/16.1-scatter.json",
-    "routeReport": "交付/V17_视觉验收/16.1-audit.json",
-    "snapshot": "版本快照/V17_16_1_散页3D拾卡物理.zip",
+    "report": "交付/V17_视觉验收/16.2.md",
+    "runtimeReport": "交付/V17_视觉验收/16.2-atlas.json",
+    "routeReport": "交付/V17_视觉验收/16.2-audit.json",
+    "snapshot": "版本快照/V17_16_2_立体纸雕星象盘.zip",
     "nextStageRange": [
-      "16.2"
+      "16.3"
     ],
-    "preview": "http://127.0.0.1:4373/#fragments",
+    "preview": "http://127.0.0.1:4374/#fragments",
     "unmeasured": [
       "移动真机及其 GPU",
       "Safari／WebKit",
@@ -234,8 +234,8 @@
       "真实扬声器听感",
       "驱动进程级显存字节"
     ],
-    "stageBaseSha": "3491b5e21f1694e8c7020898b7b00ba5e35bfe92",
-    "candidateManifestSha256": "518f0f2e11db701f4a6fab084bf50be240f35b376279b25e6e429aeefbac2ef7",
+    "stageBaseSha": "8f5dee63f0c0a3b335ec3bda269aa645a5c700c0",
+    "candidateManifestSha256": "5e97230d8b176a9c9fa022a00b59f32e6e900fd83cbb9463558945af1e1c6b8e",
     "gateB2": {
       "sha": "2e11f9d4793a4d3b3601e5a2b7c2fb5c8ee5573a",
       "authorDecision": "approved",
@@ -272,9 +272,9 @@
       "approvalSource": "作者在当前对话确认已联合审定通过",
       "approvedCandidate": "b95165a785ee2fdbe8ade997606bd600afa1791f"
     },
-    "previewDist": "回退预览/16.1/final/release",
-    "candidateManifest": "交付/V17_视觉验收/16.1-members.json",
-    "snapshotReceipt": "交付/V17_视觉验收/16.1-snapshot.json",
+    "previewDist": "回退预览/16.2/final/release",
+    "candidateManifest": "交付/V17_视觉验收/16.2-members.json",
+    "snapshotReceipt": "交付/V17_视觉验收/16.2-snapshot.json",
     "rollback": {
       "14.6": {
         "commit": "e8f9f1e8fce4f5677eb2fdab2c32deef6cb74aea",
@@ -346,9 +346,16 @@
         "dist": "回退预览/15.7/final/dist",
         "snapshot": "版本快照/V17_GateD2_艺廊亚麻线索展板.zip",
         "snapshotSha256": "2029dc4ebc4b9ce04fde2432d16efa98bfd4b92f12d4cd62f78f9a580af120da"
+      },
+      "16.1": {
+        "commit": "8f5dee63f0c0a3b335ec3bda269aa645a5c700c0",
+        "preview": "http://127.0.0.1:4373/#fragments",
+        "dist": "回退预览/16.1/final/release",
+        "snapshot": "版本快照/V17_16_1_散页3D拾卡物理.zip",
+        "snapshotSha256": "51b6f0017547f86b7bbbf8404df92fcf51d55729fef3a1ca3a8e613542dd6239"
       }
     },
-    "nextModel": "gpt-6.2-sol / high",
+    "nextModel": "gpt-6.2-sol / medium",
     "gateD": {
       "stage": "15.4",
       "status": "rework_requested",
@@ -368,8 +375,8 @@
       "protectedFilesByteIdentical": 160
     },
     "flightReport": "交付/V17_视觉验收/GateD2/15.7-flight.json",
-    "snapshotSha256": "51b6f0017547f86b7bbbf8404df92fcf51d55729fef3a1ca3a8e613542dd6239",
-    "snapshotVerifiedFiles": 2072,
+    "snapshotSha256": "fed96d26b1c8730c5d2460c7a370707e59b8123ebff979b0b1ebc4cff6db7e12",
+    "snapshotVerifiedFiles": 2084,
     "gateD2": {
       "stage": "15.7",
       "status": "approved",
@@ -396,10 +403,10 @@
       "approvalSource": "作者在当前对话确认已联合审定通过"
     },
     "gateE": {
-      "stage": "16.1",
-      "status": "same_model_continue",
-      "nextStage": "16.2",
-      "nextModel": "gpt-6.2-sol / high"
+      "stage": "16.2",
+      "status": "awaiting_manual_model_switch",
+      "nextStage": "16.3",
+      "nextModel": "gpt-6.2-sol / medium"
     }
   }
 }

@@ -13,6 +13,7 @@ import { readSpaceHash, spaceHash } from './space-routes.js';
 import './spaces.css';
 import './content.css';
 import './scatter.css';
+import Atlas from './Atlas.jsx';
 import GlobalSearch from './GlobalSearch.jsx';
 import BookScenePreview from './scene/BookScenePreview.jsx';
 import { BOOK_STORY_ID, useBookStory } from './scene/useBookStory.js';
@@ -104,12 +105,6 @@ const readRoute = () => {
   return BY_ID.has(id) ? id : null;
 };
 const SPRING = { type: 'spring', stiffness: 285, damping: 30, mass: 0.85 };
-const ATLAS_LABELS = ['两条路', '手边', '声音', '一起'];
-const POINTS = [
-  [53, 12], [79, 20], [90, 43], [83, 69], [66, 86], [43, 91],
-  [22, 80], [9, 59], [12, 34], [28, 16], [68, 47], [34, 57],
-];
-
 function Photo({ story, className = '', priority = false }) {
   const [failed, setFailed] = useState(false);
   const hasImage = !!(story.image || '');
@@ -238,41 +233,6 @@ function Sticker({ quiet, onOpen, onHover, hidden }) {
     <span className="sticker-fold" aria-hidden="true" />
     <span id="sticker-help" className="sr-only">可轻拖贴纸，也可以直接点击或按回车打开故事。</span>
   </motion.button>;
-}
-
-function Atlas({ hovered, quiet, onOpen, onHover, onRandom, lastVisit, lastVisitTitle, onContinueLastVisit, onClearLastVisit }) {
-  const active = BY_ID.get(hovered);
-  return <aside className="atlas-panel panel" aria-label="探索线索">
-    <header className="signature"><span className="signature-dot" aria-hidden="true" /><h1>{content.name}</h1><span className="signature-note">一页未完的旁枝</span></header>
-    <div className={`atlas ${active ? 'atlas--active' : ''}`}>
-      <svg viewBox="0 0 400 400" className="atlas-lines" aria-hidden="true">
-        {STORIES.map((story, i) => {
-          const [x, y] = POINTS[i].map(n => n * 4);
-          const curve = `M 200 204 C ${90 + (i % 4) * 54} ${88 + (i % 3) * 82}, ${x * 0.75 + 50} ${y * 0.82 + 22}, ${x} ${y}`;
-          const lit = hovered === story.id || (active?.related.includes(story.id));
-          return <motion.path key={story.id} d={curve} fill="none" strokeWidth={lit ? 1.6 : 0.85}
-            animate={{ stroke: lit ? '#3a5742' : '#827664', opacity: lit ? 0.92 : active ? 0.24 : 0.44 }} transition={{ duration: quiet ? 0 : 0.22 }} />;
-        })}
-        <circle cx="200" cy="204" r="6.5" fill="#f7f3ea" stroke="#8b5a3c" strokeWidth="1" opacity="0.72" />
-        <circle cx="200" cy="204" r="3.4" fill="#8b5a3c" />
-      </svg>
-      {STORIES.map((story, i) => <button key={story.id} className={`atlas-node ${hovered === story.id ? 'is-active' : ''}`}
-        style={{ left: `${POINTS[i][0]}%`, top: `${POINTS[i][1]}%` }}
-        aria-label={`${ATLAS_LABELS[i] ? ATLAS_LABELS[i] + ' · ' : ''}沿线打开：${story.title}`} onClick={e => onOpen(story.id, e.currentTarget)}
-        onPointerEnter={() => onHover(story.id)} onPointerLeave={() => onHover(null)}
-        onFocus={() => onHover(story.id)} onBlur={() => onHover(null)}><span /><span className="atlas-node-label">{ATLAS_LABELS[i] || ''}</span></button>)}
-      <div className="atlas-center"><span>{active ? active.thread : '每一段，都可以走近一点'}</span></div>
-      <AnimatePresence mode="wait"><motion.div className="atlas-current" key={hovered || 'none'}
-        initial={{ opacity: 0, y: quiet ? 0 : 5 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: quiet ? 0 : 0.14 }}>
-        {active ? active.label : <span className="atlas-whisper">没有规定的起点。</span>}
-      </motion.div></AnimatePresence>
-    </div>
-    {lastVisit && lastVisitTitle && <div className="atlas-last-visit">
-      <button type="button" className="atlas-last-continue" onClick={onContinueLastVisit}>上次翻到《{lastVisitTitle}》 · 继续 <span aria-hidden="true">↗</span></button>
-      <button type="button" className="atlas-last-clear" onClick={onClearLastVisit} aria-label="清除上次阅读位置">清除</button>
-    </div>}
-    <footer className="atlas-footer"><p>有些在尝试，有些还只是一个念头。<br />都先放在这里。</p><button className="random-link" onClick={onRandom}>替我翻一页 <span aria-hidden="true">↗</span></button></footer>
-  </aside>;
 }
 
 function Reader({ deskTurn = false, story, originId, originLayoutId, quiet, trail, onPrevious, onRelated, onClose, onExit, onAssociation, associationFocus, associationScroll, embedded = false }) {
@@ -972,7 +932,7 @@ export default function App() {
           lastVisit={lastVisit} lastVisitTitle={lastVisitTitle} onContinueLastVisit={continueLastVisit}
           onEntrance={openDeskEntry} onBrowse={hideCover} onSearch={openSearch} onAsk={askEnabled ? openAsk : undefined} askLabel={askLabel} />
       </div> : <div className={`workspace ${reading ? 'workspace--reading' : ''}`} ref={workspace} inert={blocked} style={contentRoute ? { display: 'none' } : undefined}>
-        <Atlas hovered={hovered} quiet={lessMotion} onOpen={openStory} onHover={setHovered} onRandom={randomStory} lastVisit={lastVisit} lastVisitTitle={lastVisitTitle} onContinueLastVisit={continueLastVisit} onClearLastVisit={clearLastVisit} />
+        <Atlas name={content.name} stories={STORIES} hovered={hovered} quiet={lessMotion} onOpen={openStory} onHover={setHovered} onRandom={randomStory} lastVisit={lastVisit} lastVisitTitle={lastVisitTitle} onContinueLastVisit={continueLastVisit} onClearLastVisit={clearLastVisit} />
         {lastVisit && lastVisitTitle && <div className="atlas-last-visit atlas-last-visit--mobile">
           <button type="button" className="atlas-last-continue" onClick={continueLastVisit}>上次翻到《{lastVisitTitle}》 · 继续 <span aria-hidden="true">↗</span></button>
           <button type="button" className="atlas-last-clear" onClick={clearLastVisit} aria-label="清除上次阅读位置">清除</button>
