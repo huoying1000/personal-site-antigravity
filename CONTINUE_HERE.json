@@ -1,6 +1,6 @@
 {
   "task": "立体手记 · Google Antigravity 整站美术交接",
-  "phase": "V17 自动批次 D · 15.2 完成，等待模型切换",
+  "phase": "V17 自动批次 D · 15.3 完成，等待模型切换",
   "date": "2026-12-05",
   "additionalCostCny": 0,
   "deployed": false,
@@ -133,7 +133,7 @@
     ]
   },
   "source": "site/",
-  "preview": "http://127.0.0.1:4356/#map/person/052",
+  "preview": "http://127.0.0.1:4360/#map/person/052",
   "author": {
     "wideLayout": null,
     "narrowLayout": null,
@@ -199,10 +199,10 @@
     "prompt": "启动提示词.txt",
     "result": "交付/README.md",
     "visualEvidenceDir": "交付/V17_视觉验收/GateD",
-    "verificationReport": "交付/V17_视觉验收/GateD/15.2-v17_audit_report.json",
-    "summary": "交付/V17_视觉验收/GateD/15.2.md"
+    "verificationReport": "交付/V17_视觉验收/GateD/15.3-v17_audit_report.json",
+    "summary": "交付/V17_视觉验收/GateD/15.3.md"
   },
-  "next": "15.2 已完成。请切至 gpt-6.2-sol / high 并回复「继续」，再执行 15.3 飞移聚焦与档案联动。",
+  "next": "15.3 已完成。请切至 gpt-6.2-sol / medium 并回复「继续」，再执行 15.4 档案袋、390／360 精修及 Gate D 交付。",
   "scope": "Windows 本机生产构建、回环预览和 codex/v17-immersion 工作分支",
   "v17": {
     "sourceSha": "ca7419cae72b75e431ecc228fd78f698eac82394",
@@ -210,23 +210,23 @@
     "baseline": "回退预览/V16基线",
     "workOrderRef": "a495ce19817765f4cd24510f0a6509da902d2c94",
     "additionalCostCny": 0,
-    "stage": "15.2",
+    "stage": "15.3",
     "status": "awaiting_model_switch",
     "gateA2": {
       "sha": "40672bb45e618ed3e7a0a82f7c951e1ad6eb3fac",
       "authorDecision": "approved",
       "snapshotSha256": "a21460d379b168988180c8bba302ad97183990ea903e946472d02e7f55e57610"
     },
-    "actualModel": "gpt-6.2-astra",
+    "actualModel": "gpt-6.2-sol",
     "actualEffort": "high",
-    "report": "交付/V17_视觉验收/GateD/15.2.md",
-    "runtimeReport": "交付/V17_视觉验收/GateD/15.2-yarn.json",
-    "routeReport": "交付/V17_视觉验收/GateD/15.2-v17_audit_report.json",
-    "snapshot": "版本快照/V17_15_2_3D垂坠悬链棉线.zip",
+    "report": "交付/V17_视觉验收/GateD/15.3.md",
+    "runtimeReport": "交付/V17_视觉验收/GateD/15.3-flight.json",
+    "routeReport": "交付/V17_视觉验收/GateD/15.3-v17_audit_report.json",
+    "snapshot": "版本快照/V17_15_3_3D飞移聚焦与档案联动.zip",
     "nextStageRange": [
-      "15.3"
+      "15.4"
     ],
-    "preview": "http://127.0.0.1:4356/#map/person/052",
+    "preview": "http://127.0.0.1:4360/#map/person/052",
     "unmeasured": [
       "移动真机及其 GPU",
       "Safari／WebKit",
@@ -234,8 +234,8 @@
       "真实扬声器听感",
       "驱动进程级显存字节"
     ],
-    "stageBaseSha": "6bcba0fea76fd734909f093985decadc4b552ce3",
-    "candidateManifestSha256": "8de198c267cbdd7db7ae582247d90d18d74dca7614d0ea3f544d2ec8a150d34a",
+    "stageBaseSha": "fa35c0fdc71b426343607407b2d11c652322e250",
+    "candidateManifestSha256": "58a69bd1f0c92cc5124316a25478b7ace6e1844016766c1d67d0a45ef8c5d529",
     "gateB2": {
       "sha": "2e11f9d4793a4d3b3601e5a2b7c2fb5c8ee5573a",
       "authorDecision": "approved",
@@ -272,9 +272,9 @@
       "approvalSource": "作者在当前对话确认已联合审定通过",
       "approvedCandidate": "b95165a785ee2fdbe8ade997606bd600afa1791f"
     },
-    "previewDist": "回退预览/15.2/candidate/dist",
-    "candidateManifest": "交付/V17_视觉验收/GateD/15.2-members.json",
-    "snapshotReceipt": "交付/V17_视觉验收/GateD/15.2-snapshot.json",
+    "previewDist": "回退预览/15.3/release/dist",
+    "candidateManifest": "交付/V17_视觉验收/GateD/15.3-members.json",
+    "snapshotReceipt": "交付/V17_视觉验收/GateD/15.3-snapshot.json",
     "rollback": {
       "14.6": {
         "commit": "e8f9f1e8fce4f5677eb2fdab2c32deef6cb74aea",
@@ -304,20 +304,29 @@
         "dist": "回退预览/15.1/release/dist",
         "snapshot": "版本快照/V17_15_1_立体软木板与图钉.zip",
         "snapshotSha256": "6ce1542ed9002d089d7707507863ad3ae9a88566b2cb026c1e5ee3404cbf1054"
+      },
+      "15.2": {
+        "commit": "fa35c0fdc71b426343607407b2d11c652322e250",
+        "preview": "http://127.0.0.1:4356/#map/person/052",
+        "dist": "回退预览/15.2/candidate/dist",
+        "snapshot": "版本快照/V17_15_2_3D垂坠悬链棉线.zip",
+        "snapshotSha256": "fb73288a0cd8f3ae06b99abd162f897d77df8d7475347e43849396ffd9b0eac3"
       }
     },
-    "nextModel": "gpt-6.2-sol / high",
+    "nextModel": "gpt-6.2-sol / medium",
     "gateD": {
-      "stage": "15.2",
+      "stage": "15.3",
       "status": "awaiting_model_switch",
       "review": "pending",
-      "technicalVerdict": "PASS_15_2",
+      "technicalVerdict": "PASS_15_3",
       "mapHeightVh": 64,
       "sourceRef": "a495ce19817765f4cd24510f0a6509da902d2c94",
       "differentAliasesTested": 10,
-      "nightCanvasContrast": 25.22
+      "nightCanvasContrast": 25.11111111111111,
+      "releaseCycles": 5,
+      "archivesSearched": 155
     },
-    "snapshotSha256": "fb73288a0cd8f3ae06b99abd162f897d77df8d7475347e43849396ffd9b0eac3",
-    "snapshotVerifiedFiles": 2009
+    "snapshotSha256": "29a47be3882644a56cc5b4a7160be6b1e91d0537400ce0908ee072fb5721d542",
+    "snapshotVerifiedFiles": 2015
   }
 }

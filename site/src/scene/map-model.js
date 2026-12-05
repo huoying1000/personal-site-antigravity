@@ -69,9 +69,9 @@ export function createMapCard(record, position, directory, maxAniso) {
   group.rotation.y=tilt;
   const pivot=new Group();
   pivot.name='Paper_Hinge';
-  pivot.position.z=-d/2;
+  pivot.position.z=-d/2+.020;
   const paper=cottonCard(w,d,cardPrint(record,maxAniso));
-  paper.position.z=d/2;
+  paper.position.z=d/2-.020;
   const pin=turnedPin(directory,offset+stockThickness+.004);
   pin.position.set(0,stockThickness,-d/2+.020);
   pivot.add(paper);

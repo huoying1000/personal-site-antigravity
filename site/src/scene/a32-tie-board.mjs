@@ -115,7 +115,7 @@ function caption(title,detail,index,maxAniso) {
     ctx.strokeStyle='#9a7a51'; ctx.lineWidth=1.5; ctx.strokeRect(19,17,w-38,h-34);
     ctx.textAlign='center';
     ctx.fillStyle=palette.ink;
-    ctx.font='600 119px "Songti SC","STSong","Microsoft YaHei",serif';
+    ctx.font='600 '+(index===2 ? 70 : 119)+'px "Songti SC","STSong","Microsoft YaHei",serif';
     ctx.fillText(title,w/2,276,w-90);
     ctx.fillStyle='#614e37';
     ctx.font='57px "Microsoft YaHei",sans-serif';
@@ -224,8 +224,10 @@ function hangYarn(group,from,to,kind,maxAniso,papers) {
   return {tube,loops,rest,across,shade,muted,sample,offset:0,focus:0,fade:0,fromFocus:0,fromFade:0};
 }
 
-export function focusYarn(board,id,reduced) {
-  if(board.focus===id && board.reduced===reduced) return;
+export function focusYarn(board,id,reduced,related) {
+  if(board.focus===id && board.reduced===reduced && board.related===related) return;
+  board.related=related;
+  board.relatedIds=new Set(related?.split(' '));
   board.focus=id;
   board.reduced=reduced;
   board.started=null;
@@ -242,14 +244,17 @@ export function animateYarn(board,time) {
   const t=(time-board.started)/1000;
   const mix=board.reduced ? 1 : Math.min(1,t/.16);
   for(const [id,yarn] of board.yarns) {
-    const selected=id===board.focus, other=!!board.focus&&!selected;
-    yarn.focus=yarn.fromFocus+(Number(selected)-yarn.fromFocus)*mix;
-    yarn.fade=yarn.fromFade+(Number(other)-yarn.fromFade)*mix;
+    const hovered=id===board.focus;
+    const linked=board.relatedIds.has(id);
+    const focus=hovered ? 1 : linked ? .18 : 0;
+    const fade=board.related ? (linked ? 0 : .52) : Number(!!board.focus&&!hovered);
+    yarn.focus=yarn.fromFocus+(focus-yarn.fromFocus)*mix;
+    yarn.fade=yarn.fromFade+(fade-yarn.fromFade)*mix;
     const {material,geometry}=yarn.tube;
     material.emissiveIntensity=.42*yarn.focus;
     material.opacity=1-.68*yarn.fade;
     material.color.copy(yarn.shade).lerp(yarn.muted,yarn.fade);
-    const offset=selected&&!board.reduced&&t<.48 ? .003*Math.exp(-6*t)*Math.sin(26*t) : 0;
+    const offset=hovered&&!board.reduced&&t<.48 ? .003*Math.exp(-6*t)*Math.sin(26*t) : 0;
     if(offset===yarn.offset) continue;
     yarn.offset=offset;
     const pos=geometry.attributes.position;
@@ -274,8 +279,8 @@ export function createTieBoard(config,compact,low,opts=null){
   const necks=[], papers=[];
   buildPinboard(group,1.79,compact?1.10:.98,pbr,maxAniso);
   const positions=layoutFor(compact);
-  let eventHinge;
-  const tabs=[['我','手记'],[config.person.label,'学习与协作'],['事件',config.event.date],
+  const cards=[];
+  const tabs=[['我','手记'],[config.person.label,'学习与协作'],[config.event.label,config.event.date],
     [config.story.id.slice('story:'.length),'故事']];
   for(let i=0;i<positions.length;i++){
     const [x,z]=positions[i];
@@ -286,13 +291,13 @@ export function createTieBoard(config,compact,low,opts=null){
     holder.position.set(x,corkSurface+offset,z + (i===1 || i===3 ? .037 : 0));
     holder.rotation.y=tilt;
     const hinge=new Group();
-    hinge.position.z=-depth/2;
+    hinge.position.z=-depth/2+.017;
     holder.add(hinge);
     group.add(holder);
-    if (i===2) eventHinge=hinge;
     const card=cottonCard(width,depth,caption(...tabs[i],i,maxAniso));
-    card.position.z=depth/2;
+    card.position.z=depth/2-.017;
     hinge.add(card);
+    cards.push({pivot:hinge,paper:card,group:holder});
     const pin=turnedPin(i<=1,offset+stockThickness+.004);
     const pinX=compact && (i===1 || i===2) ? width/2-.022 : 0;
     pin.position.set(pinX,stockThickness,-depth/2+.017);
@@ -317,7 +322,7 @@ export function createTieBoard(config,compact,low,opts=null){
   }
   // Every visible opaque tabletop object participates in nearest-hit occlusion.
   group.traverse(item=> { if(item.isMesh&&!surfaces.includes(item))surfaces.push(item); });
-  return {group,hooks,surfaces,yarns,samples,eventHinge};
+  return {group,hooks,surfaces,yarns,samples,cards};
 }
 
 export function createMaterialSample(variant){

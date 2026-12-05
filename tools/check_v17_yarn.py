@@ -6,7 +6,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 from PIL import Image, ImageChops, ImageDraw, ImageFont
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 from check_v17_pinboard import CLOCKS, fixed_time, route_input, settled, texture_resources
 from site_audit import Audit, launch, local_url
@@ -75,7 +75,7 @@ def hover_checks(page, canvas, reduced, out):
     page.wait_for_function("id=>document.querySelector('.map-canvas').dataset.mapSelection===id",arg=event_id)
     page.mouse.move(1,1)
     controls.last.focus()
-    assert controls.last.get_attribute("aria-current")=="true"
+    expect(controls.last).to_have_attribute("aria-current", "true")
     return rows
 
 

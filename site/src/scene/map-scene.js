@@ -2,7 +2,7 @@ import {
   CanvasTexture, DirectionalLight, Group, HemisphereLight, MathUtils, AgXToneMapping, NoColorSpace, PCFShadowMap,
   PerspectiveCamera, Raycaster, RepeatWrapping, Scene, SRGBColorSpace, Vector2, Vector3, WebGLRenderer,
 } from 'three';
-import { createDemandFrames, sampleTransition } from './demand-frames.js';
+import { createDemandFrames } from './demand-frames.js';
 import { disposeModel } from './dispose-model.js';
 import { createMapCard, createMapTable } from './map-model.js';
 import { corkSurface, createMapStudio, dressMapWood } from './map-craft.mjs';
@@ -10,6 +10,8 @@ import { lightingStore } from '../lighting/lighting-store.js';
 import { animateYarn, focusYarn, closestTie, createTieBoard, tieCamera } from './a32-tie-board.mjs';
 import { connectSceneLighting } from '../lighting/scene-lighting.js';
 
+const flightMs=500;
+const personEdges=[0,1], eventEdges=[1,2];
 const peoplePositions = [[-.50, -.187, -.075], [0, -.216, .035], [.50, -.160, .082], [-.257, .165, .061], [.273, .173, -.066]];
 
 export function mountMapScene(canvas, signal, onFailure) {
@@ -57,6 +59,12 @@ export function mountMapScene(canvas, signal, onFailure) {
   let sizeKey = '';
   let dirty = true;
   let disposed = false;
+  let flyFov=34;
+  let aimCard;
+  let drag;
+  const lookOffset=new Vector2();
+  const viewEye=new Vector3();
+  const viewAt=new Vector3();
 
   function fit() {
     if (!canvas.clientWidth || !canvas.clientHeight) return;
@@ -79,20 +87,32 @@ export function mountMapScene(canvas, signal, onFailure) {
 
   function aim(intent, immediate = false) {
     const isSmall = canvas.clientWidth < 500;
-    const targetX = objects.get(intent.active)?.group.position.x ?? 0;
-    const close = !!intent.active && objects.has(intent.active);
-    const fixed = intent.ties && tieCamera(camera.aspect,isSmall,!!intent.active);
-    const nextEye = fixed ? new Vector3(...fixed.eye) : close ? new Vector3(targetX + .21, .84, 1.05) : intent.directory
-      ? new Vector3(.28, isSmall ? 1.48 : 1.37, isSmall ? 1.44 : 1.28)
-      : new Vector3(.15, isSmall ? 1.46 : 1.16, isSmall ? 1.52 : 1.29);
-    const nextAt = new Vector3(...(fixed?.at ?? [targetX,.065,close ? .111 : -.01]));
+    const fixed = intent.ties && tieCamera(camera.aspect,isSmall);
+    const nextEye = new Vector3(...(fixed?.eye ?? (intent.directory
+      ? [.28,isSmall ? 1.48 : 1.37,isSmall ? 1.44 : 1.28]
+      : [.15,isSmall ? 1.46 : 1.16,isSmall ? 1.52 : 1.29])));
+    const nextAt = new Vector3(...(fixed?.at ?? [0,.065,-.01]));
+    const goal=intent.active || intent.inspect || intent.departure;
+    aimCard=ties ? (intent.active ? ties.cards[2] : intent.inspect ? ties.cards[1] : null) : objects.get(goal);
+    const related=intent.active ? ties?.cards[1] : null;
+    const deck=ties?.cards ?? [...objects.values()];
+    const angle=intent.active ? -.72 : -.68;
+    if(aimCard) {
+      const center=aimCard.group.position;
+      // Look slightly below the hinges to keep the raised face and nearby yarn in frame.
+      nextAt.set(center.x,center.y+.063,center.z-.015);
+      const distance=isSmall ? Math.max(.93,.86/camera.aspect) : 1.01;
+      nextEye.copy(nextAt).add(new Vector3(.15,.93,.34).multiplyScalar(distance));
+    }
     transition = {
       fromEye: eye.clone(), fromAt: at.clone(), nextEye, nextAt, elapsed: 0, last: null,
-      angles: [...objects].map(([id, object]) => [object.pivot, object.pivot.rotation.x, id === intent.active ? -.94 : 0])
-        .concat(ties?.eventHinge ? [[ties.eventHinge, ties.eventHinge.rotation.x, intent.active ? -.94 : 0]] : []),
-      duration: immediate || intent.reduced ? 0 : isSmall ? 320 : 460,
+      fromFov:flyFov, nextFov:isSmall ? (aimCard ? 38 : 43) : (aimCard ? 31 : 34),
+      fromDrag:lookOffset.clone(), resetDrag:!!aimCard || !!intent.resetDrag,
+      arc:aimCard?.group.position.x<0 ? -.11 : .11,
+      cards:deck.map(card=>[card,card.pivot.rotation.x,card===aimCard ? angle : card===related ? -.46 : 0,
+        card.paper.material[0].color.r,aimCard && card!==aimCard && card!==related ? .65 : 1]),
+      duration: immediate || intent.reduced ? 0 : flightMs,
       onSettled: intent.onSettled,
-      onFocusSettled: intent.onFocusSettled,
     };
     frames.invalidate();
   }
@@ -103,13 +123,28 @@ export function mountMapScene(canvas, signal, onFailure) {
     const move = transition;
     let mix = 0;
     if (move) {
-      mix = sampleTransition(move, time);
-      eye.lerpVectors(move.fromEye, move.nextEye, mix);
-      at.lerpVectors(move.fromAt, move.nextAt, mix);
-      for (const [pivot, from, to] of move.angles) pivot.rotation.x = MathUtils.lerp(from, to, mix);
+      move.elapsed+=move.last===null ? 0 : time-move.last;
+      move.last=time;
+      const progress=move.duration ? Math.min(1,move.elapsed/move.duration) : 1;
+      mix=progress===1 ? 1 : 1-2**(-10*progress);
+      eye.lerpVectors(move.fromEye,move.nextEye,mix);
+      const arc=Math.sin(Math.PI*mix);
+      eye.x+=move.arc*arc;
+      eye.y+=.17*arc;
+      at.lerpVectors(move.fromAt,move.nextAt,mix);
+      flyFov=MathUtils.lerp(move.fromFov,move.nextFov,mix);
+      if(move.resetDrag) lookOffset.copy(move.fromDrag).multiplyScalar(1-mix);
+      for(const [card,from,to,fromShade,toShade] of move.cards) {
+        card.pivot.rotation.x=MathUtils.lerp(from,to,mix);
+        card.paper.material[0].color.setScalar(MathUtils.lerp(fromShade,toShade,mix));
+      }
     }
-    camera.position.copy(eye);
-    camera.lookAt(at);
+    if(camera.fov!==flyFov) {
+      camera.fov=flyFov;
+      camera.updateProjectionMatrix();
+    }
+    camera.position.copy(viewEye.copy(eye).add(new Vector3(lookOffset.x,lookOffset.y,0)));
+    camera.lookAt(viewAt.copy(at).add(new Vector3(lookOffset.x*.48,0,lookOffset.y*.32)));
     const lightChanged = lightClock.apply();
     if (lightChanged) lightStudio(lightingStore.getSnapshot().gallery);
     const yarnChanged=!!ties?.animating;
@@ -134,8 +169,13 @@ export function mountMapScene(canvas, signal, onFailure) {
       mapFrames: ++rendered, mapTriangles: renderer.info.render.triangles,
       mapDrawCalls: renderer.info.render.calls, mapGpuGeometries: renderer.info.memory.geometries,
       mapGpuTextures: renderer.info.memory.textures, mapSubmitMs: (performance.now()-startDraw).toFixed(2),
-      mapTargets: JSON.stringify(targets), mapCamera: eye.toArray().map(value => value.toFixed(4)).join(','),
-      mapAngle: (ties?.eventHinge.rotation.x ?? objects.get(current?.active)?.pivot.rotation.x ?? 0).toFixed(4),
+      mapTargets: JSON.stringify(targets), mapCamera: camera.position.toArray().map(value => value.toFixed(4)).join(','),
+      mapAngle: (aimCard?.pivot.rotation.x ?? 0).toFixed(4),
+      mapFov: camera.fov.toFixed(3), mapLookAt:viewAt.toArray().map(x=>x.toFixed(4)).join(','),
+      mapFlightTarget: current?.active || current?.inspect || current?.departure || '',
+      mapCards: JSON.stringify((ties?.cards ?? [...objects.values()]).map(({pivot,paper})=>[
+        +pivot.rotation.x.toFixed(4), +paper.material[0].color.r.toFixed(3),
+      ])),
       mapFrameAt: time.toFixed(2), mapMoving: String(!!move && mix < 1),
       mapSelection: current?.tieFocus ?? '',
       mapYarnState: JSON.stringify(Array.from(ties?.yarns ?? [],([id,yarn])=>[
@@ -144,8 +184,7 @@ export function mountMapScene(canvas, signal, onFailure) {
     });
     if (move && mix === 1 && transition === move) {
       transition = null;
-      if (move.duration) move.onFocusSettled?.();
-      move.onSettled();
+      move.onSettled?.();
     }
     return !!transition || yarnMoving;
   }
@@ -193,7 +232,7 @@ export function mountMapScene(canvas, signal, onFailure) {
     if(table) dressMapWood(table,pbrAssets);
     pbrVersion++;
     canvas.dataset.mapPbr = 'v13-pbr';
-    if (current) present(current, true);
+    if (current) present(current, !transition);
   }
   loadMapPbr();
 
@@ -263,22 +302,46 @@ export function mountMapScene(canvas, signal, onFailure) {
       dirty = true;
     }
     if(rail) rail.visible = !intent.directory;
-    if(ties) focusYarn(ties,intent.tieFocus || '',intent.reduced);
-    if(!rebuilt && !immediate && unchanged && current.active===intent.active &&
-      current.reduced===intent.reduced && !intent.onFocusSettled &&
-      current.tieFocus!==intent.tieFocus) {
+    const sameTarget=unchanged && current.active===intent.active && current.inspect===intent.inspect &&
+      current.departure===intent.departure && current.reduced===intent.reduced;
+    if(ties) {
+      const edges=intent.active ? eventEdges : intent.inspect ? personEdges : null;
+      const related=edges?.map(i=>intent.ties.edges[i].id).join(' ');
+      focusYarn(ties,intent.tieFocus || '',intent.reduced,related);
+    }
+    if(!rebuilt && !immediate && sameTarget && !intent.resetDrag) {
       current=intent;
       frames.invalidate();
       return;
     }
-    const alreadyAtOverview = unchanged && !current.active && !intent.active &&
-      !(transition?.duration > 0) && !intent.onFocusSettled;
-    const firstBoardForAlias = !!intent.ties && !current?.ties && !current?.directory &&
-      (!current || current.alias === intent.alias) && !intent.active;
-    const snap = unchanged && current.active === intent.active && !transition && !intent.onFocusSettled;
-    current = intent;
-    aim(intent, !rendered || firstBoardForAlias || alreadyAtOverview || immediate || snap);
+    const firstBoardForAlias=!!intent.ties && !current?.ties && !current?.directory &&
+      (!current || current.alias===intent.alias) && !intent.active && !intent.inspect;
+    const nextAlias=!!current && !unchanged;
+    if(nextAlias || intent.reduced) {
+      lookOffset.set(0,0);
+      drag=null;
+    }
+    const completingDeparture=nextAlias && current?.departure && !intent.active;
+    current=intent;
+    aim(intent,!rendered || immediate || firstBoardForAlias || completingDeparture || (sameTarget && !transition && !intent.resetDrag));
   }
+
+  function startDrag(x,y) {
+    if(aimCard || current?.reduced || disposed) return false;
+    drag={x,y,offset:lookOffset.clone()};
+    return true;
+  }
+
+  function dragTo(x,y) {
+    if(!drag) return;
+    lookOffset.set(
+      MathUtils.clamp(drag.offset.x-(x-drag.x)*.0011,-.22,.22),
+      MathUtils.clamp(drag.offset.y+(y-drag.y)*.00075,-.11,.11),
+    );
+    frames.invalidate();
+  }
+
+  function endDrag() { drag=null; }
 
   function pick(x, y) {
     if (disposed || !rendered) return null;
@@ -325,5 +388,5 @@ export function mountMapScene(canvas, signal, onFailure) {
   signal.addEventListener('abort', dispose, { once: true });
   resize.observe(canvas);
   fit();
-  return { present, pick };
+  return { present, pick, startDrag, dragTo, endDrag };
 }
