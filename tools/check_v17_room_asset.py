@@ -137,7 +137,7 @@ def probe(audit,base,width,clock,variant):
                 assert abs(after-opened)<.0001,(key,after)
                 if key in ('make','interest'):
                     canvas.screenshot(path=RAW/(name+'-'+key+'.png'))
-                page.locator('.room-caption button').click()
+                page.locator(".room-caption").get_by_role("button", name="← 回到全景", exact=True).click()
                 page.locator('.room-stage[data-phase=overview]').wait_for()
                 page.wait_for_function("k=>document.activeElement.dataset.roomHotspot===k",arg=key)
                 back=float(canvas.evaluate('(c,k)=>c.dataset[k]',meter))

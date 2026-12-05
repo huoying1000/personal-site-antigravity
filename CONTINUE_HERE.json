@@ -1,6 +1,6 @@
 {
   "task": "立体手记 · Google Antigravity 整站美术交接",
-  "phase": "V17 批次 C · 14.1 完成，等待切换至 14.2",
+  "phase": "V17 批次 C · 14.2 完成，等待切换至 14.3",
   "date": "2026-12-05",
   "additionalCostCny": 0,
   "deployed": false,
@@ -202,7 +202,7 @@
     "verificationReport": "交付/首轮视觉验收/verification_report.json",
     "summary": "交接核对.md"
   },
-  "next": "手动切换 gpt-6.2-sol / medium 后接 14.2 六空间巨幕舞台与厚棉纸册抽屉。",
+  "next": "手动切换 gpt-6.2-astra / high 后接 14.3 自由环视与六物件弧线推镜。",
   "scope": "私有 Linux 工作区与回环预览",
   "v17": {
     "sourceSha": "ca7419cae72b75e431ecc228fd78f698eac82394",
@@ -210,32 +210,32 @@
     "baseline": "回退预览/V16基线",
     "workOrderRef": "5e2c41406950ae8f83cfbaa0cc74eb8d6de3d3f1",
     "additionalCostCny": 0,
-    "stage": "14.1",
+    "stage": "14.2",
     "status": "awaiting_model_switch",
     "gateA2": {
       "sha": "40672bb45e618ed3e7a0a82f7c951e1ad6eb3fac",
       "authorDecision": "approved",
       "snapshotSha256": "a21460d379b168988180c8bba302ad97183990ea903e946472d02e7f55e57610"
     },
-    "actualModel": "gpt-6.2-astra",
-    "actualEffort": "high",
-    "report": "交付/V17_视觉验收/GateC/14.1.md",
-    "runtimeReport": "交付/V17_视觉验收/GateC/14.1-model-and-browser.json",
-    "routeReport": "交付/V17_视觉验收/GateC/14.1-routes.json",
-    "snapshot": "版本快照/V17_14_1_微缩屋模型精雕.zip",
+    "actualModel": "gpt-6.2-sol",
+    "actualEffort": "medium",
+    "report": "交付/V17_视觉验收/GateC/14.2.md",
+    "runtimeReport": "交付/V17_视觉验收/GateC/14.2-stage.json",
+    "routeReport": "交付/V17_视觉验收/GateC/14.2-routes.json",
+    "snapshot": "版本快照/V17_14_2_六空间巨幕舞台.zip",
     "nextStageRange": [
-      "14.2"
+      "14.3"
     ],
-    "nextModel": "gpt-6.2-sol",
-    "nextEffort": "medium",
-    "preview": "http://127.0.0.1:4339/#spaces",
+    "nextModel": "gpt-6.2-astra",
+    "nextEffort": "high",
+    "preview": "http://127.0.0.1:4340/#spaces",
     "unmeasured": [
       "移动真机、Safari、实机读屏",
-      "新舞台布局、运镜和双光域在 14.2–14.4 复验",
-      "Gate C 作者与 Antigravity 联合审定"
+      "14.3 自由环视及六物件推镜",
+      "14.4 夜间双光域和 5 轮资源回收"
     ],
-    "stageBaseSha": "2e11f9d4793a4d3b3601e5a2b7c2fb5c8ee5573a",
-    "candidateManifestSha256": "e6e6c45546456798deb756b1e4deacb9d5f1a98859c499c3a220a98b28940fe2",
+    "stageBaseSha": "922335ea59132585d684b17db17c11e0b354f6d6",
+    "candidateManifestSha256": "41db727440492e707c46029d1ec8358d0d43d26cbd923cfbe20e795f08851094",
     "gateB2": {
       "sha": "2e11f9d4793a4d3b3601e5a2b7c2fb5c8ee5573a",
       "authorDecision": "approved",

@@ -488,6 +488,7 @@ export default function SpacesLayer({ route, onNavigate, onClose, initialPerson,
   mapEntry, onMap, onMapBack, onDesk, quiet, fromDesk }) {
   const reducedMotion = useReducedMotion();
   const [detail, setDetail] = useState(null);
+  const [foldedFor, setFoldedFor] = useState(null);
   const tabRefs = useRef({});
   const overlayRef = useRef(null);
   const detailTrigger = useRef(null);
@@ -495,6 +496,10 @@ export default function SpacesLayer({ route, onNavigate, onClose, initialPerson,
   const room = useRoomStage({ route, onNavigate, overlayRef, reducedMotion: quiet || !!reducedMotion });
   const visibleId = mapEntry ? 'together' : room.enabled ? room.shown : route.id;
   const space = visibleId ? spaceById(visibleId) : null;
+  const theatre = !mapEntry;
+  const hasDrawer = theatre && room.enabled && !!room.target;
+  const drawerOpen = hasDrawer && foldedFor !== room.target;
+  useEffect(() => { setFoldedFor(null); }, [room.target]);
   const openDetail = (id, trigger) => { if (!detail) detailTrigger.current = trigger || document.activeElement; setDetail(id); };
   const closeDetail = () => { setDetail(null); requestAnimationFrame(() => detailTrigger.current?.focus({ preventScroll: true })); };
 
@@ -537,7 +542,7 @@ export default function SpacesLayer({ route, onNavigate, onClose, initialPerson,
 
   return (
     <div className="spaces-overlay" ref={overlayRef} role="dialog" aria-modal="true" aria-label="六个空间">
-      <div className="spaces-shell" inert={!!detail}>
+      <div className="spaces-shell" data-room-gallery={theatre ? "" : undefined} inert={!!detail}>
         <header className="spaces-head">
           <button className="spaces-back" onClick={mapEntry ? onMapBack : room.target ? room.back : onClose}>
             {mapEntry ? (mapEntry.kind === 'event' ? '← 回到时间线' : mapEntry.desk ? '← 回到故事' : mapEntry.fromFeatured ? '← 回到人物列表' : '← 返回')
@@ -548,6 +553,7 @@ export default function SpacesLayer({ route, onNavigate, onClose, initialPerson,
             <h2>{space?.id === 'together' ? '人物与事件' : '六个空间'}</h2>
           </div>
           <button type="button" className="spaces-search" onClick={onOpenSearch} aria-label="搜索全站">搜索</button>
+          {theatre && room.target && <button className="spaces-home" onClick={onClose}>回书桌</button>}
           <div className="spaces-audio-light"><LightingControl /><SoundControl /></div>
         </header>
         <div className="spaces-layout">
@@ -576,8 +582,13 @@ export default function SpacesLayer({ route, onNavigate, onClose, initialPerson,
         </nav>
           <p className="spaces-aside-note">从 01 读到 06，也可以跳着看。没有规定的起点。</p>
         </aside>
-        <main className="spaces-body">
-          {room.enabled || route.kind === 'overview' ? <div hidden={!!mapEntry}><RoomStage room={room} /></div> : null}
+        <main className="spaces-body" data-room-drawer={drawerOpen ? 'open' : undefined}>
+          {room.enabled || theatre ? <div className="room-stage-host" hidden={!!mapEntry}>
+            <RoomStage room={room} drawer={drawerOpen} withDrawer={drawerOpen}
+              onToggle={() => setFoldedFor(drawerOpen ? room.target : null)} />
+          </div> : null}
+          <div id="room-paper-drawer" className={hasDrawer ? 'room-paper-drawer' : undefined}
+            hidden={hasDrawer && !drawerOpen}>
           <AnimatePresence initial={false} mode={room.enabled ? 'sync' : 'wait'}>
             <motion.div key={space?.id || 'overview'} className="space-view"
               inert={room.enabled && (room.phase === 'opening' || room.phase === 'returning')}
@@ -602,6 +613,7 @@ export default function SpacesLayer({ route, onNavigate, onClose, initialPerson,
               )}
             </motion.div>
           </AnimatePresence>
+          </div>
         </main>
         </div>
         <footer className="spaces-foot">

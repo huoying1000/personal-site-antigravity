@@ -14,6 +14,8 @@ import { createDeskLamp } from '../lighting/desk-lamp.js';
 import { PropertyBinding } from 'three';
 import { lightingStore } from '../lighting/lighting-store.js';
 
+const roomV17Url = import.meta.env.BASE_URL + 'v17/room-v17.glb';
+
 function isLowQuality() {
   try { return localStorage.getItem('v12:desk-quality:1') === 'low'; } catch { return false; }
 }
@@ -235,7 +237,7 @@ export async function mountRoomScene(canvas, { signal, onFailure }) {
     const rect = canvas.getBoundingClientRect();
     pointer.set((x - rect.left) * 2 / rect.width - 1, 1 - (y - rect.top) * 2 / rect.height);
     ray.setFromCamera(pointer, camera);
-    const hit = ray.intersectObjects([model, deskLamp.group], true)[0]?.object;
+    const hit = ray.intersectObjects(deskLamp ? [model, deskLamp.group] : [model], true)[0]?.object;
     return pickGroups.get(hit) ?? null;
   }
 
@@ -261,11 +263,25 @@ export async function mountRoomScene(canvas, { signal, onFailure }) {
     lighting.shadow.normalBias = .0015;
     lighting.shadow.bias = -.00025;
 
-    const response = await fetch(roomUrl, { signal });
-    if (!response.ok) throw new Error('model-http');
-    const buffer = await response.arrayBuffer();
-    signal.throwIfAborted();
-    model = (await parseSceneModel(buffer)).scene;
+    async function load(url) {
+      const response = await fetch(url, { signal });
+      if (!response.ok) throw new Error('model-http');
+      const buffer = await response.arrayBuffer();
+      signal.throwIfAborted();
+      return (await parseSceneModel(buffer)).scene;
+    }
+    let workshop = true;
+    try {
+      model = await load(roomV17Url);
+      if (!model.getObjectByName('V17_C1_Room_workshop')) throw new Error('workshop-contract');
+    } catch {
+      disposeModel(model);
+      model = null;
+      signal.throwIfAborted();
+      workshop = false;
+      model = await load(roomUrl);
+    }
+    canvas.dataset.roomAsset = workshop ? 'v17' : 'c2';
     if (disposed) {
       disposeModel(model);
       throw new Error('scene-cancelled');
@@ -360,13 +376,16 @@ export async function mountRoomScene(canvas, { signal, onFailure }) {
       surfaceTones.push({ material, original: material.color.clone(), gain });
       surface.material = material;
     }
-    deskLamp = createDeskLamp();
-    scene.add(model, deskLamp.group);
+    scene.add(model);
+    if (!workshop) {
+      deskLamp = createDeskLamp();
+      scene.add(deskLamp.group);
+    }
     frames = createDemandFrames(draw, () => {
       if (action) action.last = null;
     }, visibility => { canvas.dataset.roomVisibility = visibility; });
     lightClock = connectSceneLighting({ kind: 'room', scene, sky, windowLight: lighting, canvas,
-      invalidate: frames.invalidate, onLamp: deskLamp.setGlow });
+      invalidate: frames.invalidate, onLamp: deskLamp?.setGlow });
     if(new URLSearchParams(location.search).has('v13proof'))canvas.v13PaperOcclusion=()=>{
       parts.landmarks.papers.getWorldPosition(center).project(camera);
       pointer.set(center.x,center.y);

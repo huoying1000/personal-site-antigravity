@@ -144,7 +144,7 @@ def rooms(audit, detail):
             page.wait_for_function("""label => document.querySelector('[data-room-reader]')?.textContent.includes(label)
                && document.querySelector('.room-stage').dataset.phase==='reading'""", arg=label)
             detail["opened"][target] = reader.inner_text()
-            page.locator(".room-caption button").click()
+            page.locator(".room-caption").get_by_role("button", name="← 回到全景", exact=True).click()
             shown(page, '.room-stage[data-phase="overview"]')
 
 

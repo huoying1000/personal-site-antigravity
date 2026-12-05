@@ -473,3 +473,70 @@
   }
 }
 
+.spaces-shell[data-room-gallery] {
+  --room-ink: #332920;
+  --room-stock: #f4ebda;
+  --room-case: color-mix(in srgb, #f4e9d7 62%, var(--gallery-boot-bg,#d2c5b3));
+  --room-rule: #694c383c;
+  --room-folio: clamp(360px, 28vw, 400px);
+  color: var(--room-ink);
+  background: var(--gallery-boot-bg,#d2c5b3);
+  transition: background-color 480ms ease;
+}
+:root:is([data-period=predawn],[data-period=dusk],[data-period=night],[data-period=late_night])
+ .spaces-shell[data-room-gallery] {
+  --room-ink: #f5e8d3;
+  --room-stock: #33261d;
+  --room-case: color-mix(in srgb, #47342a 62%, var(--gallery-boot-bg,#201711));
+  --room-rule: #d1a98055;
+}
+.spaces-shell[data-room-gallery] :is(.spaces-head,.spaces-foot) { color: var(--room-ink); }
+.spaces-shell[data-room-gallery] .spaces-kicker { color: inherit; }
+.spaces-home { background: var(--room-stock); color: var(--room-ink); border: 1px solid var(--room-rule); border-radius: 5px; padding-inline: 12px; }
+.spaces-shell[data-room-gallery] .spaces-layout { display: block; }
+.spaces-shell[data-room-gallery] .spaces-layout::before { display: none; }
+.spaces-shell[data-room-gallery] .spaces-aside { border: 0; }
+.spaces-shell[data-room-gallery] .spaces-aside p { display: none; }
+.spaces-shell[data-room-gallery]:has(.room-stage) .spaces-aside { display: none; }
+.spaces-shell[data-room-gallery] .spaces-body { position: relative; padding: 0 clamp(10px,2.1vw,30px) 26px; }
+.spaces-shell[data-room-gallery] .space-view { min-width: 0; }
+.spaces-shell[data-room-gallery] .space-view:has(.spaces-overview),
+.spaces-shell[data-room-gallery] .space-view:has(.spaces-space-head) {
+  background: #f4ebda;
+  color: #332920;
+  border: 1px solid #876a4d50;
+  border-radius: 4px;
+  padding: clamp(14px,2vw,26px);
+  margin-block: 16px 8px;
+}
+.spaces-shell[data-room-gallery] .spaces-space-head { min-width: 0; }
+.room-paper-drawer .space-hero-img { max-height: 114px; }
+.room-paper-drawer .space-cards { grid-template-columns: minmax(0, 1fr); }
+.room-paper-drawer .relation-stats--split, .room-paper-drawer .person-related { grid-template-columns: minmax(0,1fr); }
+.room-paper-drawer .space-view { box-shadow: inset 4px 0 #dec7a5, 0 5px #bba27e, 0 8px #eee0c6, 0 16px 28px #21130e55; }
+@media (min-width:1024px) {
+ .room-paper-drawer {
+   width: var(--room-folio);
+   position: absolute;
+   inset-inline-end: calc(clamp(10px,2.1vw,30px) + 10px);
+   /* The drawer starts below the stage title and exhibit labels. */
+   inset-block-start: 138px;
+   max-height: calc(clamp(585px, 70vh, 780px) - 32px);
+   overflow: auto;
+   overscroll-behavior: contain;
+   scrollbar-gutter: stable;
+   padding: 0 5px 14px;
+ }
+ .room-paper-drawer .space-view:has(.spaces-space-head) { margin: 0 0 12px; }
+}
+@media (max-width: 600px) {
+ .spaces-shell[data-room-gallery] .spaces-heading { min-width: 0; }
+ .spaces-shell[data-room-gallery] .spaces-tabs { padding-inline: 0; }
+ .room-paper-drawer .space-view { overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) {
+ .spaces-shell[data-room-gallery] { transition: none; }
+}
+
+.spaces-shell[data-room-gallery] :is(.spaces-heading h2,.spaces-back) { color: var(--room-ink); }
+.spaces-shell[data-room-gallery] .spaces-back { border-color: var(--room-rule); }

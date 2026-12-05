@@ -87,7 +87,9 @@ export function useRoomStage({ route, onNavigate, overlayRef, reducedMotion }) {
       if (phase === 'reading' && target) {
         const heading = overlayRef.current?.querySelector('[data-room-reader]');
         heading?.focus({ preventScroll: true });
-        heading?.scrollIntoView({ block: 'start', behavior: 'instant' });
+        const drawer = heading?.closest('.room-paper-drawer');
+        if (drawer && matchMedia('(min-width: 1024px)').matches) drawer.scrollTop = 0;
+        else heading?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
       } else if (phase === 'overview' && origin.current) {
         const previous = origin.current;
         const trigger = previous.trigger?.isConnected ? previous.trigger
@@ -160,6 +162,12 @@ export function useRoomStage({ route, onNavigate, overlayRef, reducedMotion }) {
     onNavigate(id);
   }
 
+  function reset() {
+    if (target) return back();
+    engine.current?.move({ target: 'overview', id: ++sequence.current,
+      reduced: !!reducedMotion, onSettled() {} });
+  }
+
   function escape() {
     if (!enabled) return false;
     if (target || history.state?.v11Room) back();
@@ -173,10 +181,10 @@ export function useRoomStage({ route, onNavigate, overlayRef, reducedMotion }) {
     else if (id) go(id, root.current?.querySelector(`[data-room-hotspot="${id}"]`));
   }
 
-  return { enabled, target, shown, status, phase, root, canvas, launch, userActivated, activate, go, back, close, navigate, escape, pointer };
+  return { enabled, target, shown, status, phase, root, canvas, launch, userActivated, activate, go, back, close, navigate, reset, escape, pointer };
 }
 
-export function RoomStage({ room }) {
+export function RoomStage({ room, drawer, onToggle, withDrawer }) {
   useEffect(() => {
     if (room.enabled && room.userActivated.current) {
       room.userActivated.current = false;
@@ -190,24 +198,30 @@ export function RoomStage({ room }) {
   const failed = room.status !== 'ready' && room.status !== 'loading';
   return <section ref={room.root} className="room-stage" aria-label="纸木房间" data-phase={room.phase} data-status={room.status}>
     <div className="room-caption">
-      <p>{room.target ? roomHotspots[room.target].label : '纸木房间'}</p>
-      {room.target || room.phase === 'returning'
-        ? <button type="button" onClick={room.back} disabled={!room.target}>← 回到全景</button>
-        : <button type="button" onClick={room.close}>关闭 3D</button>}
-    </div>
-    <div className="room-window">
-      <canvas ref={room.canvas} className="room-canvas" data-phase={room.phase} aria-hidden="true" hidden={failed}
-        onClick={event => room.pointer(event, false)}
-        onPointerMove={event => room.pointer(event, true)} />
-      {room.status !== 'ready' ? <p className="room-message" role="status">
-        {failed ? '三维房间暂不可用，栏目可直接打开。' : '正在载入纸木房间…'}
-      </p> : null}
+      <p>纸木房间</p>
+      <div className="room-tools">
+        {room.target && <button type="button" aria-controls="room-paper-drawer" aria-expanded={drawer}
+          onClick={onToggle}>{drawer ? '收起文案' : '显示文案'}</button>}
+        {!room.target && <button type="button" onClick={room.reset}>复位视角</button>}
+        {room.target || room.phase === 'returning'
+          ? <button type="button" onClick={room.back} disabled={!room.target}>← 回到全景</button>
+          : <button type="button" onClick={room.close}>关闭 3D</button>}
+      </div>
     </div>
     <div className="room-hotspots" role="group" aria-label="房间的六个入口">
       {Object.entries(roomHotspots).map(([id, { label, object }]) => <button key={id} type="button" data-room-hotspot={id}
         aria-pressed={room.target === id} onClick={event => room.go(id, event.currentTarget)}>
         {label}<span aria-hidden="true">{object}</span>
       </button>)}
+    </div>
+    <div className="room-window" data-drawer={withDrawer ? 'open' : undefined}>
+      <canvas ref={room.canvas} className="room-canvas" data-phase={room.phase} aria-hidden="true" hidden={failed}
+        onClick={event => room.pointer(event, false)}
+        onPointerMove={event => room.pointer(event, true)} />
+      {failed && <div className="room-portrait" role="img" aria-label="微缩房间全开静帧" />}
+      {room.status !== 'ready' ? <p className="room-message" role="status">
+        {failed ? '三维房间暂不可用，栏目可直接打开。' : '正在载入纸木房间…'}
+      </p> : null}
     </div>
   </section>;
 }
