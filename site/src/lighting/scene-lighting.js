@@ -50,7 +50,8 @@ export function connectSceneLighting({ kind, scene, sky, windowLight, canvas, in
     coldRim.position.fromArray(profile.cool);
     scene.add(coldRim);
   }
-  scene.background = new Color();
+  const backdropColor = new Color();
+  if (kind !== 'book') scene.background = backdropColor;
   const lamp = new SpotLight();
   lamp.position.fromArray(fixture.source);
   lamp.target.position.fromArray(fixture.target);
@@ -100,7 +101,7 @@ export function connectSceneLighting({ kind, scene, sky, windowLight, canvas, in
     applied = next;
     qualityDirty = false;
     const { backdrop, window, ambient, lamp: source } = next.light;
-    setColor(scene.background, backdrop);
+    setColor(backdropColor, backdrop);
     setColor(windowLight.color, window.color);
     windowLight.position.fromArray(window.position).normalize().multiplyScalar(fixture.windowDistance);
     windowLight.intensity = window.intensity;
@@ -113,7 +114,7 @@ export function connectSceneLighting({ kind, scene, sky, windowLight, canvas, in
     let night=0;
     if(profile){
       night=MathUtils.smoothstep(source.intensity,.025,.40);
-      scene.background.lerp(tint.copy(day).lerp(dark,night),.62);
+      backdropColor.lerp(tint.copy(day).lerp(dark,night),.62);
       windowLight.position.normalize().lerp(bias,.36*(1-night)).normalize().multiplyScalar(fixture.windowDistance);
       windowLight.intensity*=profile.windowGain;
       sky.intensity*=profile.ambientGain*(1-.09*night);
@@ -131,7 +132,7 @@ export function connectSceneLighting({ kind, scene, sky, windowLight, canvas, in
       lightScene: kind, lightTime: next.time, lightMode: next.mode,
       lightApplied: JSON.stringify({
         from: next.light.from, to: next.light.to, weight: next.light.weight,
-        backdrop: scene.background.getHexString(),
+        backdrop: backdropColor.getHexString(),
         window: { color: windowLight.color.getHexString(), intensity: windowLight.intensity, position: windowLight.position.toArray() },
         ambient: { sky: sky.color.getHexString(), ground: sky.groundColor.getHexString(), intensity: sky.intensity },
         lamp: { color: lamp.color.getHexString(), intensity: lamp.intensity, sharedIntensity: source.intensity,

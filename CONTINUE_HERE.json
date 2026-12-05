@@ -202,7 +202,7 @@
     "verificationReport": "交付/首轮视觉验收/verification_report.json",
     "summary": "交接核对.md"
   },
-  "next": "手动切换至 gpt-6.2-sol / high 后回复继续，执行 13.7。",
+  "next": "等待作者与 Antigravity 联合审定 Gate B-2。",
   "scope": "私有 Linux 工作区与回环预览",
   "v17": {
     "sourceSha": "ca7419cae72b75e431ecc228fd78f698eac82394",
@@ -210,25 +210,23 @@
     "baseline": "回退预览/V16基线",
     "workOrderRef": "5e2c41406950ae8f83cfbaa0cc74eb8d6de3d3f1",
     "additionalCostCny": 0,
-    "stage": "13.6",
-    "status": "awaiting_manual_model_switch",
+    "stage": "13.7",
+    "status": "awaiting_gate_b2_review",
     "gateA2": {
       "sha": "40672bb45e618ed3e7a0a82f7c951e1ad6eb3fac",
       "authorDecision": "approved",
       "snapshotSha256": "a21460d379b168988180c8bba302ad97183990ea903e946472d02e7f55e57610"
     },
-    "actualModel": "gpt-6.2-astra",
+    "actualModel": "gpt-6.2-sol",
     "actualEffort": "high",
-    "report": "交付/V17_视觉验收/GateB2/13.6.md",
-    "runtimeReport": "交付/V17_视觉验收/GateB2/turn.json",
-    "routeReport": "交付/V17_视觉验收/GateB2/13.6-routes.json",
-    "snapshot": "版本快照/V17_13_6_书脊真翻页.zip",
-    "nextStageRange": [
-      "13.7"
-    ],
-    "nextModel": "gpt-6.2-sol",
-    "nextEffort": "high",
-    "preview": "http://127.0.0.1:4337/",
+    "report": "交付/V17_GateB2_电影级案台阅读与3D翻页_审核简报.md",
+    "runtimeReport": "交付/V17_视觉验收/GateB2/reader-micro.json",
+    "routeReport": "交付/V17_视觉验收/GateB2/13.7-routes.json",
+    "snapshot": "版本快照/V17_GateB2_案台精装与真翻页.zip",
+    "nextStageRange": [],
+    "nextModel": null,
+    "nextEffort": null,
+    "preview": "http://127.0.0.1:4338/",
     "unmeasured": [
       "移动真机与 GPU",
       "Safari",
@@ -236,7 +234,7 @@
       "驱动显存与长时内存",
       "作者和 Antigravity 审定"
     ],
-    "stageBaseSha": "5f64990f5ae0062446e2829c279b84d6da83b019",
-    "candidateManifestSha256": "2b944340f15ca57b30d8ca38f4761ffaeeb862160ad6acdc520c3af967e816ab"
+    "stageBaseSha": "af6f318f4b459721ae11263f57e8ec2cf87b4896",
+    "candidateManifestSha256": "2981adf632036b10a2c2d265e7de4faf8625a0c8f5ee53b04b540fbbb5b0e9bb"
   }
 }

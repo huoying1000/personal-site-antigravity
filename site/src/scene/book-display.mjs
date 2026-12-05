@@ -1,5 +1,5 @@
 import {
-  CanvasTexture, Color, ExtrudeGeometry, Mesh, MeshStandardMaterial, Path, PlaneGeometry, Shape, SRGBColorSpace,
+  CanvasTexture, ExtrudeGeometry, Mesh, MeshStandardMaterial, Path, PlaneGeometry, Shape, ShadowMaterial, SRGBColorSpace,
 } from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
@@ -33,7 +33,7 @@ export function mountBookDisplay(scene, bounds) {
   deck.name = 'Walnut display tray';
   deck.position.set(centerX, bounds.min.y - .01355, centerZ);
   deck.receiveShadow = deck.castShadow = true;
-  const floor = new Mesh(new PlaneGeometry(64, 64), new MeshStandardMaterial({color: new Color('#31251b'), roughness: .96}));
+  const floor = new Mesh(new PlaneGeometry(64, 64), new ShadowMaterial({color:'#241913',opacity:.36}));
   floor.rotation.x = -Math.PI / 2;
   floor.position.y = bounds.min.y - .029;
   floor.receiveShadow = true;

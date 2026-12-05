@@ -23,7 +23,7 @@ const ANCHORS = {
 
 export async function mountBookScene(canvas, { signal, reducedMotion = false, onSettled, onFailure }) {
   signal.throwIfAborted();
-  const context = canvas.getContext('webgl2', { antialias: true, alpha: false });
+  const context = canvas.getContext('webgl2', { antialias: true, alpha: true });
   if (!context) throw new Error('webgl-unavailable');
 
   let renderer;
@@ -247,7 +247,7 @@ export async function mountBookScene(canvas, { signal, reducedMotion = false, on
   canvas.addEventListener('webglcontextlost', onContextLost);
   signal.addEventListener('abort', dispose, { once: true });
   try {
-    renderer = new WebGLRenderer({ canvas, context });
+    renderer = new WebGLRenderer({ canvas, context, alpha: true });
     renderer.outputColorSpace = SRGBColorSpace;
     renderer.toneMapping = AgXToneMapping;
     renderer.toneMappingExposure = 1.04;
@@ -286,7 +286,9 @@ export async function mountBookScene(canvas, { signal, reducedMotion = false, on
     hinge = model.getObjectByName('P110_Card_Hinge');
     paper = model.getObjectByName('P110_UpperCard_Stock');
     if (!hinge || !paper || !parsed.animations.some(clip => clip.name === 'P110_OpenReturn')) throw new Error('model-contract');
-    const bounds = new Box3().setFromObject(model);
+    const oldDesk = model.getObjectByName('Oak_Table');
+    if (oldDesk) oldDesk.visible = false;
+    const bounds = new Box3().setFromObject(model.getObjectByName('Book_Pivot') ?? model);
     if (bounds.isEmpty() || ![...bounds.min, ...bounds.max].every(Number.isFinite)) throw new Error('model-bounds');
     paperGrainTexture = createCottonPaperGrain();
     model.traverse(node => {

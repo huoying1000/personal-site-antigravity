@@ -27,7 +27,7 @@ const galleryOptions = [
   daylight[0],
 ];
 
-export function GalleryHours() {
+export function GalleryHours({label = "书房时段"}) {
   const { mode } = useSyncExternalStore(lightingStore.subscribe, lightingStore.getSnapshot);
   const selected = mode === 'day' ? 'afternoon' : mode;
   const buttons = useRef([]);
@@ -47,7 +47,7 @@ export function GalleryHours() {
     select(galleryOptions[destination].id);
   }
   return <div className="gallery-hours">
-    <div className="gallery-hours-options" role="radiogroup" aria-label="书房时段">
+    <div className="gallery-hours-options" role="radiogroup" aria-label={label}>
       {galleryOptions.map(({id,label},index)=><button key={id} type="button" role="radio"
         aria-checked={selected===id} tabIndex={selected===id?0:-1}
         ref={button=>{buttons.current[index]=button;}} onKeyDown={event=>navigate(event,index)}

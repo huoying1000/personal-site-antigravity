@@ -18,6 +18,7 @@ import { BOOK_STORY_ID, useBookStory } from './scene/useBookStory.js';
 import { eventKey, hasMapParent, isAlias, leaveMapEntry, readMapEntry, storyLink, subscribeMap, writeMapEntry } from './scene/map-data.js';
 import LightingControl from './lighting/LightingControl.jsx';
 import SoundControl from './audio/SoundControl.jsx';
+import ReaderDesk, { ReaderHours, PrintInspect } from './reader/ReaderDesk.jsx';
 import useLastVisit from './useLastVisit.js';
 import { routeTransition } from './route-transition.js';
 
@@ -241,6 +242,14 @@ function Reader({ deskTurn = false, story, originId, originLayoutId, quiet, trai
   const readerHeading = useRef(null);
   const present = useIsPresent();
   const [sweep, setSweep] = useState(null);
+  const [inspected, setInspected] = useState(null);
+  const [printReady, setPrintReady] = useState(null);
+  const printTrigger = useRef(null);
+  const printSource = useRef(null);
+  function putBackPrint() {
+    setInspected(null);
+    printTrigger.current?.focus({preventScroll:true});
+  }
   const [deskFade] = useState(() => deskTurn &&
     !document.documentElement.style.getPropertyValue('--desk-read-mix'));
   const changeLeaf = id => {
@@ -287,7 +296,7 @@ function Reader({ deskTurn = false, story, originId, originLayoutId, quiet, trai
   const handleKeys = event => {
     if (event.key === 'Escape') { event.preventDefault(); onClose(); return; }
     if (event.key !== 'Tab') return;
-    const focusable = [...panel.current.querySelectorAll('button,a[href],summary,[tabindex="0"]')].filter(e => !e.disabled && e.getClientRects().length);
+    const focusable = [...panel.current.querySelectorAll('button,a[href],summary,[tabindex="0"]')].filter(e => !e.disabled && e.tabIndex >= 0 && e.getClientRects().length);
     const first = focusable[0], last = focusable.at(-1);
     if (event.shiftKey && (document.activeElement === first || !panel.current.contains(document.activeElement))) { event.preventDefault(); last?.focus(); }
     else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
@@ -310,20 +319,40 @@ function Reader({ deskTurn = false, story, originId, originLayoutId, quiet, trai
   }
   return <motion.div className="reader-overlay" data-desk-turn={deskTurn || undefined} data-desk-fade={deskFade || undefined} inert={!present} layoutRoot initial={{ backgroundColor: 'rgba(36,41,35,0)' }} animate={{ backgroundColor: 'rgba(36,41,35,0.33)' }} exit={{ backgroundColor: 'rgba(36,41,35,0)' }}
     transition={{ duration: quiet ? 0 : 0.2 }} onPointerDown={event => { if (event.target === event.currentTarget) onClose(); }}>
+    <ReaderDesk quiet={quiet} present={present} />
     <motion.article ref={panel} className="reader-panel" role="dialog" aria-modal="true" aria-labelledby="reader-title" aria-describedby="reader-body"
       data-story-id={story.id} onKeyDown={handleKeys} layoutId={quiet ? undefined : originLayoutId}
       initial={quiet || deskTurn || originLayoutId ? false : { opacity: 0, scale: .982 }}
       animate={{ opacity: 1, scale: 1 }}
       exit={quiet || originLayoutId ? undefined : { opacity: 0, scale: 0.986 }}
       transition={quiet ? { duration: 0 } : originLayoutId ? SPRING : { duration: deskTurn ? .168 : .18, ease: [0.22, 1, 0.36, 1] }} style={{ y: dragY, '--reader-depth': progress.value }} onAnimationComplete={onExit}>
+      <ReaderHours />
       {progress.visible && <span className="reader-ribbon" aria-hidden="true" />}
+      <span className="reader-paper-corner" aria-hidden="true" />
+      <span className="reader-paper-light" aria-hidden="true" />
       <motion.div className={`reader-photo reader-photo--${story.tone}`} layoutId={quiet || !originLayoutId || originLayoutId.startsWith('sticker-') ? undefined : `photo-${originId}`}>
-        <AnimatePresence initial={false} mode="sync"><motion.div className="reader-photo-layer" key={story.image} initial={deskTurn ? false : { opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: quiet ? 0 : 0.2 }}><Photo story={story} priority /></motion.div></AnimatePresence>
-        <span className="image-caption">意象配图 · 非本人经历照片</span>
+        <AnimatePresence initial={false} mode="sync">
+          <motion.div className="reader-photo-layer" key={story.id}
+            initial={deskTurn ? false : {opacity:0}} animate={{opacity:1}} exit={{opacity:0}}
+            transition={{duration:quiet ? 0 : .18}}>
+            <div className="reader-print-mount" onLoadCapture={() => setPrintReady(story.id)}>
+              <Photo story={story} priority />
+              {printReady === story.id && <button ref={printTrigger} className="reader-print-trigger"
+                type="button" aria-label="放大意象配图" onClick={event => {
+                  printSource.current = event.currentTarget.getBoundingClientRect();
+                  setInspected(story.id);
+                }} />}
+            </div>
+          </motion.div>
+        </AnimatePresence>
+        <div className="reader-plate-label"><span>PLATE · {story.id}</span>
+          <span>意象配图 · 非本人经历照片</span>
+        </div>
         <motion.div className="reader-drag-handle" aria-hidden="true" drag={quiet ? false : 'y'} dragConstraints={{ top: 0, bottom: 0 }} dragElastic={0.25}
           onDrag={(_, info) => dragY.set(Math.max(0, info.offset.y) * 0.35)} onDragEnd={(_, info) => { if (info.offset.y > 115 || info.velocity.y > 900) onClose(); else animate(dragY, 0, SPRING); }}><span /></motion.div>
       </motion.div>
       {storyCopy}
+      {present && inspected === story.id && <PrintInspect story={story} quiet={quiet} sourceBox={printSource.current} onClose={putBackPrint} />}
       {sweep === story.id && present && <span key={sweep} className="reader-leaf-sweep" aria-hidden="true"
         onAnimationEnd={() => setSweep(null)} />}
     </motion.article>

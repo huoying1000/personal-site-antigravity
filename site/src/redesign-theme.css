@@ -1575,23 +1575,3 @@ html[data-motion="reduced"] .route-pending::before {
 @media (prefers-reduced-motion: reduce) {
   .reader-overlay .reader-photo-layer > img { rotate: none; }
 }
-
-/* Optical desk plates share the active gallery period; only the displayed plate is requested. */
-:root[data-period="predawn"] { --reading-desk: url("/v17/reader-plates/predawn.webp"); --reading-rim: url("/v17/reader-plates/predawn-rim.webp"); }
-:root[data-period="morning"] { --reading-desk: url("/v17/reader-plates/morning.webp"); --reading-rim: url("/v17/reader-plates/morning-rim.webp"); }
-:root[data-period="noon"] { --reading-desk: url("/v17/reader-plates/noon.webp"); --reading-rim: url("/v17/reader-plates/noon-rim.webp"); }
-:root[data-period="afternoon"] { --reading-desk: url("/v17/reader-plates/afternoon.webp"); --reading-rim: url("/v17/reader-plates/afternoon-rim.webp"); }
-:root[data-period="dusk"] { --reading-desk: url("/v17/reader-plates/dusk.webp"); --reading-rim: url("/v17/reader-plates/dusk-rim.webp"); }
-:root[data-period="night"] { --reading-desk: url("/v17/reader-plates/night.webp"); --reading-rim: url("/v17/reader-plates/night-rim.webp"); }
-:root[data-period="late_night"] { --reading-desk: url("/v17/reader-plates/late_night.webp"); --reading-rim: url("/v17/reader-plates/late_night-rim.webp"); }
-
-@media screen {
-  .reader-overlay::before {
-    background: var(--desk-wood) var(--reading-desk, none) center / cover no-repeat;
-  }
-}
-@media screen and (max-width: 760px) {
-  .reader-overlay::before {
-    background: var(--desk-wood) var(--reading-rim, none) center top / 100% auto no-repeat;
-  }
-}

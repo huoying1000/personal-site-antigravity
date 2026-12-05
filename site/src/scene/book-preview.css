@@ -256,3 +256,70 @@
 .book-preview[data-book-phase=overview] .book-preview-canvas:active { cursor: grabbing; }
 .book-preview-controls { gap: 9px; flex-wrap: wrap; }
 .book-preview-canvas:focus-visible { outline: 3px solid #f0cd91; outline-offset: -5px; }
+
+.book-preview {
+  --exhibit-base: var(--gallery-boot-bg,#e4dacf);
+  --exhibit-ink: #342920;
+  --exhibit-card: #fff9eb82;
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100dvh;
+  max-width:none;
+  max-height:none;
+  padding:clamp(18px,3vw,48px) clamp(20px,5vw,84px);
+  border:0;
+  border-radius:0;
+  background:radial-gradient(ellipse at 30% 42%,#dabd9036,transparent 67%),var(--exhibit-base);
+  color:var(--exhibit-ink);
+  box-shadow:none;
+  transition:background-color 480ms ease,color 480ms ease;
+}
+:root:is([data-period=predawn],[data-period=dusk],[data-period=night],[data-period=late_night]) .book-preview {
+  --exhibit-ink:#f5e6ce;
+  --exhibit-card:#835a352e;
+}
+.book-preview-header h2,.book-preview .book-preview-close { color:inherit; }
+.book-preview .book-preview-close { background:var(--exhibit-card); border-color:currentColor; }
+.book-preview-header { border-color:color-mix(in srgb,var(--exhibit-ink) 29%,transparent); }
+.book-preview .book-preview-viewport {
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  background:transparent;
+}
+.book-preview .book-preview-message { background:var(--exhibit-card); color:inherit; }
+.book-exhibit-label {
+  padding:clamp(24px,3.1vw,48px);
+  border-top:1px solid color-mix(in srgb,currentColor 32%,transparent);
+  background:var(--exhibit-card);
+  backdrop-filter:blur(12px);
+  align-self:center;
+}
+.book-exhibit-label h3 {
+  font-family:var(--rd-serif);
+  font-weight:500;
+  letter-spacing:.065em;
+  font-size:clamp(21px,1.96vw,32px);
+  text-wrap:balance;
+  margin:0 0 18px;
+}
+.book-exhibit-label p { font-size:13px; line-height:1.8; }
+.book-exhibit-label .book-preview-controls { justify-content:flex-start; }
+@media(min-width:1024px) {
+  .book-preview[data-book-phase=overview] .book-has-viewport {
+    display:grid;
+    grid-template-columns:72% minmax(0,1fr);
+    gap:clamp(18px,2.4vw,42px);
+  }
+  .book-preview .book-preview-viewport {
+    aspect-ratio:16/11;
+    max-height:74dvh;
+  }
+}
+@media(max-width:760px) {
+  .book-preview[data-book-phase=overview] .book-preview-viewport { max-height:48dvh; }
+  .book-exhibit-label { padding:16px 14px; }
+  .book-exhibit-label h3 { margin-bottom:8px; }
+  .book-lighting-actions { gap:6px; }
+}

@@ -4,5 +4,6 @@ import App from './App.jsx';
 import './design-tokens.css';
 import './style.css';
 import './redesign-theme.css';
+import './reader/reader-desk.css';
 
 createRoot(document.getElementById('root')).render(<App />);

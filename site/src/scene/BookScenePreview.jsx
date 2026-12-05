@@ -147,7 +147,7 @@ export default function BookScenePreview({ state, onOpen, onSettle, onShowText, 
           <button ref={closeButton} type="button" className="book-preview-close" onClick={() => onBack(true)}>收起预览</button>
         </div>
       </header>
-      <div className={`book-preview-body ${reading ? 'book-is-reading' : ''} ${ready ? 'book-has-scene' : ''}`}>
+      <div className={`book-preview-body ${shouldLoad ? 'book-has-viewport' : ''} ${reading ? 'book-is-reading' : ''} ${ready ? 'book-has-scene' : ''}`}>
         {shouldLoad && <div className="book-preview-viewport" data-book-status={status} aria-busy={loading && !reading}>
           <canvas key={attempt} ref={canvas} className="book-preview-canvas" role="img" aria-label="手记中的意象插画卡"
             aria-hidden={!ready} tabIndex={ready && phase === 'overview' ? 0 : undefined}
@@ -162,16 +162,20 @@ export default function BookScenePreview({ state, onOpen, onSettle, onShowText, 
           </div>}
         </div>}
         {children}
+        {phase === 'overview' && <aside className="book-exhibit-label">
+          <h3>先把问题问清楚</h3>
+          {ready && <p>拖拽旋转 · 方向键微调 · 点击右页展开纸雕</p>}
+          <div className="book-preview-controls">
+            {ready && <button type="button" onClick={() => scene.current?.rotate(0,0)}>复位视角</button>}
+            <button ref={storyButton} type="button" className="book-preview-motion" onClick={() => onOpen(ready)}
+              onKeyDown={event => {
+                if (event.key !== 'Enter' && event.key !== ' ') return;
+                event.preventDefault();
+                if (!event.repeat) onOpen(ready);
+              }}>阅读《先把问题问清楚》</button>
+          </div>
+        </aside>}
       </div>
-      {phase === 'overview' && <div className="book-preview-controls">
-        {ready && <button type="button" onClick={() => scene.current?.rotate(0,0)}>复位视角</button>}
-        <button ref={storyButton} type="button" className="book-preview-motion" onClick={() => onOpen(ready)}
-          onKeyDown={event => {
-            if (event.key !== 'Enter' && event.key !== ' ') return;
-            event.preventDefault();
-            if (!event.repeat) onOpen(ready);
-          }}>阅读《先把问题问清楚》</button>
-      </div>}
       {phase === 'opening' && loading && <div className="book-preview-controls">
         <button type="button" className="book-preview-direct" onClick={onShowText}>直接阅读</button>
       </div>}
