@@ -266,13 +266,13 @@ export function mountMapScene(canvas, signal, onFailure) {
         object.group.traverse(child => { if (child.isMesh) clickable.set(child, card.id); });
         objects.set(card.id, object);
       });
-      const build = { rails:0,corners:0,cork:null,cards:[],cinnabar:0,brass:0,needles:0 };
+      const build = { rails:0,inlays:0,linen:null,cards:[],cinnabar:0,brass:0,needles:0 };
       for (const root of (ties ? [ties.group] : [table,pile])) root.traverse(object=>{
         if(object.name==='Walnut_Miter_45') build.rails++;
-        if(object.name==='Brushed_Brass_Corner') build.corners++;
-        if(object.name==='Cork_512_Grain'){
-          const {map,normalMap,roughnessMap}=object.material;
-          build.cork=[map.image.width,map.image.height,!!normalMap,!!roughnessMap];
+        if(object.name==='Brass_Inlay') build.inlays++;
+        if(object.name==='Mounted_Herringbone_Linen'){
+          const {map,normalMap,roughness}=object.material;
+          build.linen={colorSize:map.image.width,normalSize:normalMap.image.width,roughness};
         }
         if(object.name==='Curved_Cotton_3.5mm'){
           const {position}=object.geometry.attributes;

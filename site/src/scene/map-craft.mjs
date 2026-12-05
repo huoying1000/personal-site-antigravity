@@ -5,85 +5,15 @@ import {
 } from 'three';
 import { createCycloramaBackdrop } from './room-cyclorama.js';
 
+import { mountedLinen, brassSurface } from './gallery-surfaces.mjs';
+import { createWorkbench, mountEphemera } from './gallery-still-life.mjs';
+
 export const corkSurface = .049;
 export const stockThickness = .0035;
-const railWidth = .048;
+const railWidth = .038;
 const railDepth = .036;
 
-const clampByte = value => Math.max(0, Math.min(255, value));
 const prng = seed => () => ((seed = (Math.imul(seed,1664525)+1013904223) >>> 0) / 4294967296);
-
-function raster(size, paint) {
-  const canvas = document.createElement('canvas');
-  canvas.width = canvas.height = size;
-  const ctx = canvas.getContext('2d');
-  const pixels = ctx.createImageData(size,size);
-  paint(pixels.data);
-  ctx.putImageData(pixels,0,0);
-  return canvas;
-}
-
-let corkImages;
-function makeCork() {
-  const size = 512;
-  const rand = prng(2327619);
-  const grit = new Float32Array(size*size);
-  const shade = new Float32Array(size*size);
-  const grid = 88;
-  const cells = Array.from({length:grid*grid}, () => [rand(),rand(),rand()]);
-  for (let y=0; y<size; y++) for (let x=0; x<size; x++) {
-    const px=x*grid/size, py=y*grid/size;
-    const ix=Math.floor(px), iy=Math.floor(py);
-    let best=Infinity, second=Infinity, tone=0;
-    for (let dy=-1; dy<=1; dy++) for (let dx=-1; dx<=1; dx++) {
-      const cx=ix+dx, cy=iy+dy;
-      const cell=cells[((cy+grid)%grid)*grid+(cx+grid)%grid];
-      const d=(px-cx-cell[0])**2+(py-cy-cell[1])**2;
-      if (d<best) { second=best; best=d; tone=cell[2]; }
-      else if (d<second) second=d;
-    }
-    const seam=Math.min(1,(second-best)*4.2);
-    const mottling=Math.sin(x*.038+y*.024)*Math.sin(y*.030-x*.018);
-    const pore=rand();
-    const at=y*size+x;
-    grit[at]=seam*(.52+tone*.34)+mottling*.055-(pore<.045?.26:pore*.10);
-    shade[at]=(tone-.5)*41+seam*21-13+mottling*8+(pore-.5)*14-(pore<.045?17:0);
-  }
-  const at=(x,y)=>grit[((y+size)%size)*size+(x+size)%size];
-  return {
-    color:raster(size,pixels=>{
-      for (let i=0;i<shade.length;i++) pixels.set([
-        clampByte(140+shade[i]),clampByte(95+shade[i]*.91),clampByte(57+shade[i]*.73),255,
-      ],i*4);
-    }),
-    normal:raster(size,pixels=>{
-      for (let y=0;y<size;y++) for(let x=0;x<size;x++){
-        const nx=(at(x-1,y)-at(x+1,y))*.48, ny=(at(x,y+1)-at(x,y-1))*.48;
-        const len=Math.hypot(nx,ny,1);
-        pixels.set([128+127*nx/len,128+127*ny/len,128+127/len,255],(y*size+x)*4);
-      }
-    }),
-    roughness:raster(size,pixels=>{
-      for (let i=0;i<grit.length;i++) {
-        const rough=209+Math.round(Math.max(0,Math.min(1,grit[i]))*31);
-        pixels.set([rough,rough,rough,255],i*4);
-      }
-    }),
-  };
-}
-
-function mapCork(maxAniso) {
-  corkImages ??= makeCork();
-  const maps=Object.fromEntries(Object.entries(corkImages).map(([name,image])=>{
-    const texture=new CanvasTexture(image);
-    texture.anisotropy=maxAniso;
-    if(name==='color') texture.colorSpace=SRGBColorSpace;
-    return [name,texture];
-  }));
-  return new MeshStandardMaterial({
-    color:'#e2ba96', map:maps.color, normalMap:maps.normal, roughnessMap:maps.roughness, roughness:1,
-  });
-}
 
 function solid(parent, geometry, material, x=0, y=0, z=0) {
   const mesh=new Mesh(geometry,material);
@@ -125,11 +55,11 @@ export function dressMapWood(board, pbr) {
 export function buildPinboard(board,w,d,pbr,maxAniso=8) {
   const wood=new MeshStandardMaterial({color:'#3e2820',roughness:.58});
   const back=new MeshStandardMaterial({color:'#38251e',roughness:.74});
-  const brass=new MeshStandardMaterial({color:'#bf9557',metalness:.76,roughness:.38});
+  const brass=brassSurface(maxAniso);
   const x=w/2, z=d/2, r=railWidth;
   solid(board,new BoxGeometry(w-.011,.055,d-.011),back,0,.002);
-  const panel=solid(board,new BoxGeometry(w-r*2+.002,.019,d-r*2+.002),mapCork(maxAniso),0,corkSurface-.0095);
-  panel.name='Cork_512_Grain';
+  const panel=solid(board,new BoxGeometry(w-r*2+.002,.019,d-r*2+.002),mountedLinen(maxAniso),0,corkSurface-.0095);
+  panel.name='Mounted_Herringbone_Linen';
   const rails=[
     {points:[[-x,-z],[x,-z],[x-r,-z+r],[-x+r,-z+r]],horizontal:true},
     {points:[[x,-z],[x,z],[x-r,z-r],[x-r,-z+r]],horizontal:false},
@@ -154,15 +84,11 @@ export function buildPinboard(board,w,d,pbr,maxAniso=8) {
     solid(board,new BoxGeometry(w-r*2,.007,.007),grooveMat,0,.054,side*(z-r+.002));
     solid(board,new BoxGeometry(.007,.007,d-r*2),grooveMat,side*(x-r+.002),.054,0);
   }
-  const leg=.056, strip=.011, inset=.008;
-  for(const sx of [-1,1]) for(const sz of [-1,1]) {
-    const corner=[[0,0],[leg,0],[leg,strip],[strip,strip],[strip,leg],[0,leg]]
-      .map(([a,b])=>[sx*(x-inset-a),sz*(z-inset-b)]);
-    const cap=solid(board,planShape(corner,.003,.0006),brass,0,.0655);
-    cap.name='Brushed_Brass_Corner';
-    for(const [a,b] of [[.041,.0055],[.0055,.041]])
-      solid(board,new CylinderGeometry(.0024,.0024,.0012,10),back,sx*(x-inset-a),.069,sz*(z-inset-b));
+  for(const side of [-1,1]) {
+    solid(board,new BoxGeometry(w-2*r+.014,.002,.004),brass,0,.0668,side*(z-r+.009)).name='Brass_Inlay';
+    solid(board,new BoxGeometry(.004,.002,d-2*r+.022),brass,side*(x-r+.009),.0668,0).name='Brass_Inlay';
   }
+  mountEphemera(board,w,d,corkSurface);
   dressMapWood(board,pbr);
   return board;
 }
@@ -172,17 +98,12 @@ export function printTexture(width,height,draw,maxAniso=8) {
   canvas.width=width;
   canvas.height=height;
   const ctx=canvas.getContext('2d');
-  ctx.fillStyle='#f2e4c8';
+  ctx.fillStyle='#f6f1e6';
   ctx.fillRect(0,0,width,height);
   const rand=prng(185931);
   for(let i=0;i<10200;i++){
-    ctx.fillStyle=i%3 ? '#5c3b1d15' : '#fff8de65';
+    ctx.fillStyle=i%3 ? '#695b4910' : '#fffdf695';
     ctx.fillRect(rand()*width,rand()*height,1+4*rand(),1);
-  }
-  ctx.strokeStyle='#76573221';
-  ctx.lineWidth=1;
-  for(let y=84;y<height-24;y+=22){
-    ctx.beginPath();ctx.moveTo(29,y+.5);ctx.lineTo(width-29,y+.5);ctx.stroke();
   }
   draw(ctx,width,height);
   const texture=new CanvasTexture(canvas);
@@ -241,7 +162,7 @@ export function cottonCard(w,d,texture) {
   geo.computeVertexNormals();
   const card=new Mesh(geo,[
     new MeshStandardMaterial({map:texture,roughness:.87}),
-    new MeshStandardMaterial({color:'#b79265',roughness:.90}),
+    new MeshStandardMaterial({color:'#baaf9e',roughness:.90}),
   ]);
   card.name='Curved_Cotton_3.5mm';
   card.castShadow=card.receiveShadow=true;
@@ -270,6 +191,7 @@ const swatches = {
 };
 const stops=Object.fromEntries(Object.entries(swatches).map(([key,colors])=>[key,colors.map(c=>new Color(c))]));
 export function createMapStudio(scene) {
+  const illuminateShade=createWorkbench(scene);
   const backdrop=createCycloramaBackdrop();
   const ground = new Mesh(new PlaneGeometry(3.4,2.8),new ShaderMaterial({
     transparent:true,depthWrite:false,toneMapped:false,
@@ -292,6 +214,8 @@ export function createMapStudio(scene) {
   scene.add(ground);
   scene.add(backdrop);
   return ({first,second,mix})=>{
+    const lampOutput={predawn:.28,morning:0,noon:0,afternoon:0,dusk:.5,night:1,late_night:.62};
+    illuminateShade(lampOutput[first]*(1-mix)+lampOutput[second]*mix);
     const {inner,outer}=backdrop.material.uniforms;
     inner.value.copy(stops[first][0]).lerp(stops[second][0],mix);
     outer.value.copy(stops[first][1]).lerp(stops[second][1],mix);

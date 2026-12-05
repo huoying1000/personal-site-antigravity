@@ -35,6 +35,8 @@ def settled(page, newer):
         (!candidate || c.dataset.mapBuild==='v17-pinboard' && c.dataset.mapPbr==='v13-pbr');
     }""",arg=newer)
     page.evaluate("document.fonts.ready")
+    # The PBR-ready flag precedes the demand frame that uploads its three maps.
+    page.evaluate("new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))")
     return canvas
 
 

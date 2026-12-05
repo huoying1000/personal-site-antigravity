@@ -105,21 +105,23 @@ export function solidBand(curve,width,thickness=.016,steps=42){
 }
 
 function caption(title,detail,index,maxAniso) {
-  return printTexture(832,456,(ctx,w,h)=>{
-    ctx.fillStyle=index===1?'#68806a':'#997957';
-    ctx.fillRect(0,0,w,71);
-    ctx.fillStyle='#f4ead7';
-    ctx.font='31px Consolas, monospace';
-    ctx.textAlign='right';
-    ctx.fillText(String(index+1).padStart(2,'0'),w-36,46);
-    ctx.strokeStyle='#9a7a51'; ctx.lineWidth=1.5; ctx.strokeRect(19,17,w-38,h-34);
-    ctx.textAlign='center';
-    ctx.fillStyle=palette.ink;
-    ctx.font='600 '+(index===2 ? 70 : 119)+'px "Songti SC","STSong","Microsoft YaHei",serif';
-    ctx.fillText(title,w/2,276,w-90);
-    ctx.fillStyle='#614e37';
-    ctx.font='57px "Microsoft YaHei",sans-serif';
-    ctx.fillText(detail,w/2,367,w-92);
+  const labels=['01 · ARCHIVE','02 · PERSON','03 · EVENT','04 · STORY'];
+  return printTexture(1024,640,(ctx,w,h)=>{
+    ctx.strokeStyle='#918a766e';ctx.lineWidth=1;
+    ctx.strokeRect(20.5,20.5,w-41,h-41);ctx.strokeRect(29.5,29.5,w-59,h-59);
+    ctx.fillStyle='#575548';ctx.font='42px Consolas, monospace';
+    ctx.fillText(labels[index],70,118);
+    ctx.fillRect(70,147,w-140,1);
+    ctx.fillStyle='#242822';
+    ctx.font='600 '+(index===2?'96':'136')+'px "Songti SC","SimSun","Noto Serif CJK SC",serif';
+    ctx.fillText(title,69,354,w-135);
+    ctx.fillStyle='#605d51';ctx.font='48px "SimSun",serif';
+    ctx.fillText(detail,73,474,w-170);
+    ctx.fillStyle=index%2?'#4d6658':'#97534b';
+    ctx.fillRect(72,516,62,3);
+    ctx.strokeStyle=ctx.fillStyle;ctx.lineWidth=3;
+    ctx.strokeRect(w-111,h-107,31,34);
+    ctx.fillRect(w-105,h-100,3,18);ctx.fillRect(w-96,h-95,10,3);
   },maxAniso);
 }
 
@@ -285,8 +287,9 @@ export function createTieBoard(config,compact,low,opts=null){
   for(let i=0;i<positions.length;i++){
     const [x,z]=positions[i];
     const id=config.edges[Math.max(0,i-1)].id;
-    const width=i===0?.22:.305, depth=.175;
-    const {offset,tilt}=cardPose(config.person.id+':'+i);
+    const width=i===0?.265:.346, depth=.200;
+    const {offset}=cardPose(config.person.id+':'+i);
+    const tilt=[-1.6,1.2,-.8,1.5][i]*Math.PI/180;
     const holder=new Group();
     holder.position.set(x,corkSurface+offset,z + (i===1 || i===3 ? .037 : 0));
     holder.rotation.y=tilt;
