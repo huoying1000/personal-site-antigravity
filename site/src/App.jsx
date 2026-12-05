@@ -12,6 +12,7 @@ import content from './content.json';
 import { readSpaceHash, spaceHash } from './space-routes.js';
 import './spaces.css';
 import './content.css';
+import './scatter.css';
 import GlobalSearch from './GlobalSearch.jsx';
 import BookScenePreview from './scene/BookScenePreview.jsx';
 import { BOOK_STORY_ID, useBookStory } from './scene/useBookStory.js';
@@ -139,15 +140,51 @@ function useTactile(quiet) {
   };
 }
 
+function usePaperTilt(quiet) {
+  const frame = useRef(0);
+  const stop = useCallback(node => {
+    cancelAnimationFrame(frame.current);
+    frame.current = 0;
+    if (node) delete node.dataset.paperLift;
+  }, []);
+  useEffect(() => () => stop(), [stop]);
+  return {
+    onPointerMove(event) {
+      if (quiet || event.pointerType !== 'mouse' || event.buttons ||
+          !matchMedia('(min-width: 761px) and (hover: hover) and (pointer: fine)').matches) return;
+      const node = event.currentTarget;
+      const { clientX, clientY } = event;
+      cancelAnimationFrame(frame.current);
+      frame.current = requestAnimationFrame(() => {
+        const rect = node.getBoundingClientRect();
+        const x = Math.max(-1, Math.min(1, (clientX - rect.left) / rect.width * 2 - 1));
+        const y = Math.max(-1, Math.min(1, (clientY - rect.top) / rect.height * 2 - 1));
+        node.style.setProperty('--tilt-x', `${-y * 6.5}deg`);
+        node.style.setProperty('--tilt-y', `${x * 6.5}deg`);
+        node.style.setProperty('--glare-x', `${50 + 38 * x}%`);
+        node.style.setProperty('--glare-y', `${50 + 38 * y}%`);
+        node.style.setProperty('--shadow-x', `${-8 * x}px`);
+        node.style.setProperty('--shadow-y', `${10 - 5 * y}px`);
+        node.dataset.paperLift = '';
+      });
+    },
+    stop,
+  };
+}
+
 function Fragment({ story, index, quiet, onOpen, onHover, hidden, pageMovesAsGroup }) {
   const tactile = useTactile(quiet);
   const rotation = [-7, 6, -3, 4][index];
+  const tilt = usePaperTilt(quiet);
   return <div className={`fragment-slot fragment-slot--${index}`}>
     <motion.button
-      className={`fragment fragment--${story.tone}`} data-story-id={story.id}
+      className={`fragment fragment--${story.tone}`} data-story-id={story.id} data-paper-still={quiet || undefined}
       aria-label={`${story.label} ${story.tags[0]} · 打开故事：${story.title}`} onClick={event => tactile.mayOpen() && onOpen(story.id, event.currentTarget)}
       onKeyDown={event => { if (!event.repeat && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); onOpen(story.id, event.currentTarget); } }}
-      onPointerEnter={() => onHover(story.id)} onPointerLeave={() => onHover(null)}
+      onPointerEnter={() => onHover(story.id)} onPointerMove={tilt.onPointerMove}
+      onPointerLeave={event => { tilt.stop(event.currentTarget); onHover(null); }}
+      onPointerCancel={event => tilt.stop(event.currentTarget)}
+      onPointerDown={event => tilt.stop(event.currentTarget)}
       onFocus={() => onHover(story.id)} onBlur={() => onHover(null)}
       style={{ x: tactile.x, y: tactile.y, visibility: hidden ? 'hidden' : 'visible', touchAction: 'pan-y' }}
       initial={pageMovesAsGroup ? false : { opacity: 0, y: quiet ? 0 : 16, rotate: quiet ? 0 : rotation - 3 }}
@@ -160,6 +197,7 @@ function Fragment({ story, index, quiet, onOpen, onHover, hidden, pageMovesAsGro
       transition={{ ...SPRING, opacity: { duration: quiet ? 0 : 0.22 } }}
       {...tactile.dragProps}
     >
+      <div className="fragment-lift">
       <motion.div className="fragment-frame" layoutId={quiet ? undefined : `frame-${story.id}`} transition={quiet ? { duration: 0 } : SPRING}>
         <motion.div className="fragment-photo" layoutId={quiet ? undefined : `photo-${story.id}`}>
           <Photo story={story} priority />
@@ -167,6 +205,7 @@ function Fragment({ story, index, quiet, onOpen, onHover, hidden, pageMovesAsGro
         </motion.div>
         <div className="fragment-caption"><span>{story.label}</span><small>{story.tags[0]}</small></div>
       </motion.div>
+      </div>
     </motion.button>
   </div>;
 }
@@ -196,6 +235,7 @@ function Sticker({ quiet, onOpen, onHover, hidden }) {
       <span className="sticker-small">还没想完</span><span className="sticker-question">有思路，<br />然后呢？</span><span className="sticker-hint">揭开看看</span>
     </motion.span>
     <motion.span className="sticker-curl" style={{ width: quiet ? 15 : peel, height: quiet ? 15 : peel }} aria-hidden="true" />
+    <span className="sticker-fold" aria-hidden="true" />
     <span id="sticker-help" className="sr-only">可轻拖贴纸，也可以直接点击或按回车打开故事。</span>
   </motion.button>;
 }
