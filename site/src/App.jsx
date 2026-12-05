@@ -18,7 +18,7 @@ import GlobalSearch from './GlobalSearch.jsx';
 import BookScenePreview from './scene/BookScenePreview.jsx';
 import { BOOK_STORY_ID, useBookStory } from './scene/useBookStory.js';
 import { eventKey, hasMapParent, isAlias, leaveMapEntry, readMapEntry, storyLink, subscribeMap, writeMapEntry } from './scene/map-data.js';
-import LightingControl from './lighting/LightingControl.jsx';
+import { RoomHours } from './lighting/LightingControl.jsx';
 import SoundControl from './audio/SoundControl.jsx';
 import ReaderDesk, { ReaderHours, PrintInspect } from './reader/ReaderDesk.jsx';
 import useLastVisit from './useLastVisit.js';
@@ -458,7 +458,7 @@ export default function App() {
   useEffect(() => {
     if (!searchOpen) return;
     const onEscape = (event) => {
-      if (event.key !== 'Escape') return;
+      if (event.key !== 'Escape' || event.target?.closest?.('.search-panel .room-hours[data-open=true]')) return;
       event.preventDefault();
       event.stopImmediatePropagation();
       closeSearch();
@@ -957,12 +957,11 @@ export default function App() {
             </motion.div>
             <p className="stage-aside" aria-hidden="true">随手翻翻。<br />碰到哪一页，就从哪一页开始。</p>
           </div> : <motion.div key="index" className="story-index" aria-label="全部十二个片段" initial={{ opacity: 0, y: lessMotion ? 0 : 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: lessMotion ? 0 : 0.24 }}>{STORIES.map((story, i) => <button key={story.id} data-story-id={story.id} onClick={e => openStory(story.id, e.currentTarget)} onPointerEnter={() => setHovered(story.id)} onPointerLeave={() => setHovered(null)} onFocus={() => setHovered(story.id)} onBlur={() => setHovered(null)}><span className="index-position">{String(i + 1).padStart(2, '0')}</span><span>{story.label}</span><small>{story.tags[0]}</small><span aria-hidden="true">↗</span></button>)}</motion.div>}
-          <footer className="fragments-footer"><div className="page-controls">{mode === 'scattered' ? <><button onClick={() => turnPage(page - 1)} aria-label="上一组故事"><span aria-hidden="true">←</span></button><span>{String(page + 1).padStart(2, '0')} <span className="page-total">/ 03</span></span><button onClick={() => turnPage(page + 1)} aria-label="下一组故事"><span aria-hidden="true">→</span></button></> : <span className="index-count">12 个片段</span>}</div><div className="footer-links"><button className="mode-toggle" onClick={() => setMode(mode === 'scattered' ? 'index' : 'scattered')}>{mode === 'scattered' ? '目录' : '散页'}</button><button aria-pressed={lessMotion} onClick={() => setQuiet(q => !q)}>{lessMotion ? '已经静下来了' : '静一点'}</button><a href="./stories.html">文字版</a><LightingControl /><SoundControl /></div></footer>
+          <footer className="fragments-footer"><div className="page-controls">{mode === 'scattered' ? <><button onClick={() => turnPage(page - 1)} aria-label="上一组故事"><span aria-hidden="true">←</span></button><span>{String(page + 1).padStart(2, '0')} <span className="page-total">/ 03</span></span><button onClick={() => turnPage(page + 1)} aria-label="下一组故事"><span aria-hidden="true">→</span></button></> : <span className="index-count">12 个片段</span>}</div><div className="footer-links"><button className="mode-toggle" onClick={() => setMode(mode === 'scattered' ? 'index' : 'scattered')}>{mode === 'scattered' ? '目录' : '散页'}</button><button aria-pressed={lessMotion} onClick={() => setQuiet(q => !q)}>{lessMotion ? '已经静下来了' : '静一点'}</button><a href="./stories.html">文字版</a><div className="secondary-hours"><RoomHours /></div><SoundControl /></div></footer>
         </main>
       </div>)}
       {spaceRoute && <RoutePanel panel={spacesPanel} label="六空间" onClose={mapEntry ? backMap : closeSpaces}>{SpacesLayer => <SpacesLayer route={spaceRoute} fromDesk={cover} initialPerson={initialPerson} onOpenContent={openContent} onOpenSearch={openSearch} onNavigate={openSpaces} onClose={closeSpaces}
         mapEntry={mapEntry} onMap={navigateMap} onMapBack={backMap} onDesk={mapEntry?.desk ? backToDesk : undefined} quiet={lessMotion} />}</RoutePanel>}
-      {contentRoute && <button type="button" className="global-search-fab" onClick={(event) => openSearch(event)} aria-label="搜索">搜索</button>}
       {AskPanel && ask && <AskPanel visible={askVisible} onDismiss={closeAsk}
         onSearch={() => { closeAsk(false); openSearch({ currentTarget: askControl() }); }}
         onDirectory={() => { closeAsk(false); hideCover(); setMode('index'); }}
@@ -973,7 +972,7 @@ export default function App() {
           else writeMapEntry({ kind: 'person', alias: item.id, fromAsk: true });
         }} />}
       <GlobalSearch open={searchOpen} onClose={closeSearch} onOpenContent={openContent} onOpenPerson={openPerson} onOpenSpace={openSpaces} />
-      {contentRoute && <RoutePanel panel={contentPanel} label="内容试写" onClose={closeContent}>{ContentLayer => <ContentLayer onClose={closeContent} fromDesk={cover} returnToAsk={ask?.contentId === contentPiece ? closeContent : undefined} pieceId={contentPiece} onOpenPiece={openContent} onIndex={() => { const depth = history.state?.contentIndexDepth; if (depth > 0) history.go(-depth); else { history.replaceState({ content: true }, '', '#/content'); setContentPiece(null); } }} />}</RoutePanel>}
+      {contentRoute && <RoutePanel panel={contentPanel} label="内容试写" onClose={closeContent}>{ContentLayer => <ContentLayer onOpenSearch={openSearch} onClose={closeContent} fromDesk={cover} returnToAsk={ask?.contentId === contentPiece ? closeContent : undefined} pieceId={contentPiece} onOpenPiece={openContent} onIndex={() => { const depth = history.state?.contentIndexDepth; if (depth > 0) history.go(-depth); else { history.replaceState({ content: true }, '', '#/content'); setContentPiece(null); } }} />}</RoutePanel>}
       {bookState && !reading && !spaceRoute && !contentRoute && !searchOpen && (
         <BookScenePreview state={bookState} onOpen={sound => book.read(undefined, sound)} onSettle={book.settle} onShowText={book.showText}
           onBack={book.back} onRestore={restoreBookOrigin} reducedMotion={lessMotion}>

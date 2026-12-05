@@ -1,3 +1,4 @@
+import { RoomHours } from './lighting/LightingControl.jsx';
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import contentSite from './content-site.json';
 import { SPACES } from './space-routes.js';
@@ -106,7 +107,8 @@ export default function GlobalSearch({ open, onClose, onOpenContent, onOpenPerso
     if (event.key === 'Tab') {
       const nodes = panelRef.current?.querySelectorAll('button, input, [tabindex]:not([tabindex="-1"])');
       if (!nodes?.length) return;
-      const list = [...nodes].filter(n => !n.disabled);
+      const list = [...nodes].filter(n => !n.disabled && n.tabIndex >= 0 && n.getClientRects().length);
+      if (!list.length) return;
       const first = list[0], last = list[list.length - 1];
       if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
@@ -132,6 +134,7 @@ export default function GlobalSearch({ open, onClose, onOpenContent, onOpenPerso
           />
           <button type="button" className="search-close" aria-label="关闭搜索" onClick={() => onClose()}>关闭</button>
         </div>
+        <div className="search-clock"><div className="secondary-hours"><RoomHours /></div></div>
         <div className="search-body">
           {!query && <div className="search-initial">
             <p className="search-hint">输入关键词即可跨内容、155 份化名档案与六个空间检索。↑↓ 选择，Enter 打开，Esc 关闭。</p>

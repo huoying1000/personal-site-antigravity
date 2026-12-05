@@ -1,3 +1,4 @@
+import { RoomHours } from '../lighting/LightingControl.jsx';
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { lookup, topicButtons } from './a34-search.mjs';
@@ -89,6 +90,7 @@ export default function AskDesk({visible,onDismiss,onResult,onSearch,onDirectory
         <h2 id="ask-title">问路</h2>
         <button type="button" data-ask-close onClick={()=>leave(()=>onDismiss())}>收回问路台</button>
       </header>
+      <div className="ask-clock"><div className="secondary-hours"><RoomHours /></div></div>
       <form onSubmit={event=>{event.preventDefault();if(query.trim()) void submit();}}>
         <label htmlFor="ask-query">想找哪篇故事、人物或手记？</label>
         <div className="ask-slot">
