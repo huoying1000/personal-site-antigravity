@@ -119,7 +119,8 @@ export default function RelationshipMap({ entry, onNavigate, onBack, onDesk, red
   const effectiveTieFocus = hoveredTie || selectedTie;
   const hasActiveFilter = !!(view.query || view.group || view.theme || view.year || view.level);
   const anchor = entry.event ?? entry.highlight;
-  const focusedIndex = directory ? -1 : filterItems.findIndex(event => eventKey(event) === anchor);
+  const initialEvent = anchor ?? ties?.eventKey;
+  const focusedIndex = directory ? -1 : filterItems.findIndex(event => eventKey(event) === initialEvent);
   const maxPage = Math.max(0, Math.ceil(filterItems.length / pageSize) - 1);
   const page = Math.min(maxPage, view.page ?? Math.max(0, Math.floor(focusedIndex / pageSize)));
   const entries = useMemo(() => filterItems.slice(page * pageSize, (page + 1) * pageSize), [filterItems, page, pageSize]);
@@ -291,7 +292,12 @@ export default function RelationshipMap({ entry, onNavigate, onBack, onDesk, red
         <canvas ref={sceneSurface} className="map-canvas" aria-hidden="true"
           hidden={status !== 'ready'} onPointerDown={event => { pointerDown.current = [event.clientX, event.clientY]; }}
           onPointerCancel={() => { pointerDown.current = null; }}
-          onPointerMove={event => { event.currentTarget.style.cursor = scene.current?.pick(event.clientX, event.clientY) ? 'pointer' : ''; }}
+          onPointerLeave={() => setHoveredTie('')}
+          onPointerMove={event => {
+            const id=scene.current?.pick(event.clientX,event.clientY);
+            event.currentTarget.style.cursor=id ? 'pointer' : '';
+            if(ties && event.pointerType!=='touch') setHoveredTie(id || '');
+          }}
           onClick={event => {
             const start = pointerDown.current;
             pointerDown.current = null;

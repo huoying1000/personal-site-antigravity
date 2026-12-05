@@ -7,7 +7,7 @@ import { disposeModel } from './dispose-model.js';
 import { createMapCard, createMapTable } from './map-model.js';
 import { corkSurface, createMapStudio, dressMapWood } from './map-craft.mjs';
 import { lightingStore } from '../lighting/lighting-store.js';
-import { closestTie, createTieBoard, tieCamera } from './a32-tie-board.mjs';
+import { animateYarn, focusYarn, closestTie, createTieBoard, tieCamera } from './a32-tie-board.mjs';
 import { connectSceneLighting } from '../lighting/scene-lighting.js';
 
 const peoplePositions = [[-.50, -.187, -.075], [0, -.216, .035], [.50, -.160, .082], [-.257, .165, .061], [.273, .173, -.066]];
@@ -34,10 +34,10 @@ export function mountMapScene(canvas, signal, onFailure) {
   sunlight.shadow.normalBias = .0018;
   sunlight.shadow.bias = -.00016;
   const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy?.() || 1);
-  const { table, rail } = createMapTable(maxAniso);
+  let table, rail;
   const lightStudio = createMapStudio(scene);
   const pile = new Group();
-  scene.add(fill, sunlight, table, pile);
+  scene.add(fill, sunlight, pile);
 
   const ray = new Raycaster();
   const point = new Vector2();
@@ -112,7 +112,9 @@ export function mountMapScene(canvas, signal, onFailure) {
     camera.lookAt(at);
     const lightChanged = lightClock.apply();
     if (lightChanged) lightStudio(lightingStore.getSnapshot().gallery);
-    renderer.shadowMap.needsUpdate = dirty || !!move || lightChanged;
+    const yarnChanged=!!ties?.animating;
+    const yarnMoving=animateYarn(ties,time);
+    renderer.shadowMap.needsUpdate = dirty || !!move || lightChanged || yarnChanged;
     try { renderer.render(scene, camera); }
     catch { lose('load-failed'); return false; }
     if (context.isContextLost()) return false;
@@ -136,13 +138,16 @@ export function mountMapScene(canvas, signal, onFailure) {
       mapAngle: (ties?.eventHinge.rotation.x ?? objects.get(current?.active)?.pivot.rotation.x ?? 0).toFixed(4),
       mapFrameAt: time.toFixed(2), mapMoving: String(!!move && mix < 1),
       mapSelection: current?.tieFocus ?? '',
+      mapYarnState: JSON.stringify(Array.from(ties?.yarns ?? [],([id,yarn])=>[
+        id, yarn.tube.material.emissiveIntensity, yarn.tube.material.opacity, yarn.offset,
+      ])),
     });
     if (move && mix === 1 && transition === move) {
       transition = null;
       if (move.duration) move.onFocusSettled?.();
       move.onSettled();
     }
-    return !!transition;
+    return !!transition || yarnMoving;
   }
 
   const frames = createDemandFrames(draw, () => { if (transition) transition.last = null; },
@@ -175,18 +180,17 @@ export function mountMapScene(canvas, signal, onFailure) {
       tex.anisotropy = maxAniso;
       return tex;
     };
-    const [oakBase, oakNormal, oakOrm, clothBump] = await Promise.all([
+    const [oakBase, oakNormal, oakOrm] = await Promise.all([
       load('./v13/oak-face-base.png', true).catch(() => null),
       load('./v13/oak-face-normal.png').catch(() => null),
       load('./v13/oak-face-orm.png').catch(() => null),
-      load('./v13/cloth-base.png').catch(() => null),
     ]);
     if (disposed || signal.aborted) {
-      for (const texture of [oakBase, oakNormal, oakOrm, clothBump]) texture?.dispose();
+      for (const texture of [oakBase, oakNormal, oakOrm]) texture?.dispose();
       return;
     }
-    pbrAssets = { oakBase, oakNormal, oakOrm, clothBump };
-    dressMapWood(table,pbrAssets);
+    pbrAssets = { oakBase, oakNormal, oakOrm };
+    if(table) dressMapWood(table,pbrAssets);
     pbrVersion++;
     canvas.dataset.mapPbr = 'v13-pbr';
     if (current) present(current, true);
@@ -197,14 +201,23 @@ export function mountMapScene(canvas, signal, onFailure) {
     const unchanged = current?.directory === intent.directory && current?.alias === intent.alias;
     const compact=canvas.clientWidth<500;
     const key = intent.ties ? `${intent.ties.person.id}:${compact}:${renderer.getPixelRatio()}:${pbrVersion}` : JSON.stringify(intent.cards);
-    if (itemsKey !== key) {
+    const rebuilt=itemsKey!==key;
+    if (rebuilt) {
       for (const object of pile.children) disposeModel(object);
       pile.clear();
       objects = new Map();
       clickable = new Map();
       itemsKey = key;
       ties = intent.ties ? createTieBoard(intent.ties,compact,renderer.getPixelRatio()<1,{ pbr: pbrAssets, maxAniso }) : null;
-      table.visible = !ties;
+      if(ties && table) {
+        scene.remove(table);
+        disposeModel(table);
+        table=rail=null;
+      } else if(!ties && !table) {
+        ({table,rail}=createMapTable(maxAniso));
+        dressMapWood(table,pbrAssets);
+        scene.add(table);
+      }
       canvas.dataset.tieBoard = ties ? intent.ties.person.label : '';
       if (ties) pile.add(ties.group);
       else intent.cards.forEach((card, i) => {
@@ -238,14 +251,25 @@ export function mountMapScene(canvas, signal, onFailure) {
         if(object.name==='Lathed_Brass') build.brass++;
         if(object.name==='Pin_Needle') build.needles++;
       });
+      build.yarns=Array.from(ties?.yarns ?? [],([id,{tube,loops}])=>{
+        const {path,radius,tubularSegments,radialSegments}=tube.geometry.parameters;
+        const a=path.getPoint(0), b=path.getPoint(1), mid=path.getPoint(.5);
+        return {id,type:tube.geometry.type,radius,tubularSegments,radialSegments,
+          span:Math.hypot(b.x-a.x,b.z-a.z),drop:mid.z-(a.z+b.z)/2,anchors:loops.map(k=>k.position.toArray()),
+          knots:loops.length,shadow:tube.castShadow,color:tube.material.color.getHexString(),
+          albedo:tube.material.map.image.width,bump:tube.material.bumpMap.image.width};
+      });
       canvas.dataset.mapConstruction=JSON.stringify(build);
       dirty = true;
     }
-    rail.visible = !intent.directory;
-    for(const [id,band] of ties?.bands ?? []) {
-      const chosen=id===intent.tieFocus;
-      band.material.emissive.setHex(chosen ? 0x2a2319 : 0);
-      band.material.emissiveIntensity = chosen ? .55 : 0;
+    if(rail) rail.visible = !intent.directory;
+    if(ties) focusYarn(ties,intent.tieFocus || '',intent.reduced);
+    if(!rebuilt && !immediate && unchanged && current.active===intent.active &&
+      current.reduced===intent.reduced && !intent.onFocusSettled &&
+      current.tieFocus!==intent.tieFocus) {
+      current=intent;
+      frames.invalidate();
+      return;
     }
     const alreadyAtOverview = unchanged && !current.active && !intent.active &&
       !(transition?.duration > 0) && !intent.onFocusSettled;
@@ -259,9 +283,21 @@ export function mountMapScene(canvas, signal, onFailure) {
   function pick(x, y) {
     if (disposed || !rendered) return null;
     const rect = canvas.getBoundingClientRect();
-    point.set((x - rect.left) / rect.width * 2 - 1, 1 - (y - rect.top) / rect.height * 2);
-    ray.setFromCamera(point, camera);
-    return ties ? closestTie(ray,ties.surfaces,ties.hooks) : clickable.get(ray.intersectObject(pile, true)[0]?.object) ?? null;
+    function hit(dx,dy) {
+      point.set((x+dx-rect.left)/rect.width*2-1,1-(y+dy-rect.top)/rect.height*2);
+      ray.setFromCamera(point,camera);
+      if(!ties) return clickable.get(ray.intersectObject(pile,true)[0]?.object) ?? null;
+      return closestTie(ray,ties.surfaces,ties.hooks);
+    }
+    const direct=hit(0,0);
+    if(direct || !ties) return direct;
+    // A thin strand remains reachable on a low-DPR/touch viewport.
+    const slop=rect.width<500 ? 5 : 3;
+    for(const [dx,dy] of [[0,-slop],[0,slop],[-slop,0],[slop,0]]) {
+      const nearby=hit(dx,dy);
+      if(nearby) return nearby;
+    }
+    return null;
   }
 
   function dispose() {

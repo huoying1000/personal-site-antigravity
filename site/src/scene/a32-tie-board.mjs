@@ -1,38 +1,12 @@
 import {
-  BoxGeometry, BufferGeometry, CanvasTexture, CubicBezierCurve3, CylinderGeometry, DoubleSide, Float32BufferAttribute,
-  ExtrudeGeometry, Group, Mesh, Shape, MeshStandardMaterial, PlaneGeometry, RepeatWrapping, SRGBColorSpace, Vector3,
+  BoxGeometry, BufferGeometry, CanvasTexture, CatmullRomCurve3, Color, CubicBezierCurve3, CylinderGeometry, DoubleSide, Float32BufferAttribute,
+  ExtrudeGeometry, Group, Mesh, Shape, MeshStandardMaterial, TorusGeometry, TubeGeometry, RepeatWrapping, SRGBColorSpace, Vector3,
 } from 'three';
 import { buildPinboard, cardPose, corkSurface, cottonCard, printTexture, stockThickness, turnedPin } from './map-craft.mjs';
 
 const palette={paper:'#e7d9b9',ink:'#29352e',blue:'#78929d',brass:'#b89969'};
 const standard=(color,roughness=.83,metalness=0)=>new MeshStandardMaterial({color,roughness,metalness});
-const bandWidth={public_exchange:.105,person_event:.089,event_story:.073};
 const up=new Vector3(0,1,0);
-const sampling = {"fabric":{"color":"#8aabb8","roughness":0.94,"bump":0.00048},"hardware":{"pad":"#bb9462","cap":"#806341","washer":"#c4a172","roughness":0.58,"metalness":0.47}};
-
-function studyFabric() {
-  const yarn = paintTexture(128,256,(ctx,w,h)=>{
-    ctx.fillStyle='#d9d9d9';
-    ctx.fillRect(0,0,w,h);
-    for(let x=0;x<w;x+=4) {
-      ctx.fillStyle=x%12?'#c7c7c7':'#cecece';
-      ctx.fillRect(x,0,1,h);
-    }
-    for(let y=0;y<h;y+=4) {
-      ctx.fillStyle=y%8?'#dedede':'#e2e2e2';
-      for(let x=y%8?2:0;x<w;x+=4)ctx.fillRect(x,y,3,1);
-    }
-    ctx.fillStyle='#b7b7b7';
-    for(let y=1;y<h;y+=8)for(const x of [5,w-8])ctx.fillRect(x,y,2,4);
-  });
-  yarn.wrapT=RepeatWrapping;
-  yarn.repeat.y=2;
-  return new MeshStandardMaterial({
-    color:sampling.fabric.color,map:yarn,bumpMap:yarn,bumpScale:sampling.fabric.bump,
-    roughness:sampling.fabric.roughness,metalness:0,side:DoubleSide,
-  });
-}
-
 export function closestTie(ray, surfaces, hooks){
   return hooks.get(ray.intersectObjects(surfaces,false)[0]?.object) ?? null;
 }
@@ -155,37 +129,149 @@ function drawMount(parent,at,metal,bolt,size=.068,washer){
   mesh(parent,new CylinderGeometry(washer?.013:.017,.017,.009,washer?20:12),bolt,at.x,at.y+.013,at.z);
 }
 
+const yarnTypes = {
+  public_exchange: { color:'#9e3528', radius:.0042 },
+  person_event: { color:'#a8875a', radius:.0036 },
+  event_story: { color:'#496250', radius:.0028 },
+};
+
+function spunCotton(bump, repeat, maxAniso) {
+  const texture=paintTexture(128,128,(ctx,w,h)=>{
+    const pixels=ctx.createImageData(w,h);
+    for(let y=0;y<h;y++) for(let x=0;x<w;x++) {
+      const twist=2*Math.PI*(x/w+3*y/h);
+      const strand=.5+.5*Math.cos(twist);
+      const fiber=Math.sin(8*twist+2*Math.sin(2*Math.PI*y/h));
+      const gray=bump ? 70+140*strand+15*fiber : 208+39*strand+7*fiber;
+      const i=4*(y*w+x);
+      pixels.data.set([gray,gray,gray,255],i);
+    }
+    ctx.putImageData(pixels,0,0);
+  });
+  texture.wrapS=texture.wrapT=RepeatWrapping;
+  texture.repeat.x=repeat;
+  texture.anisotropy=maxAniso;
+  if(!bump) texture.colorSpace=SRGBColorSpace;
+  return texture;
+}
+
+// +Z points down the displayed pinboard. +Y is relief away from the paper.
+// Solve the catenary parameter for the prescribed midpoint drop.
+function hangingSpine(start,end,radius,papers) {
+  const span=Math.hypot(end.x-start.x,end.z-start.z);
+  const sag=Math.min(.055,.014+.085*span);
+  let lo=.01, hi=30;
+  for(let k=0;k<30;k++) {
+    const a=(lo+hi)/2;
+    if(a*(Math.cosh(span/(2*a))-1)>sag) lo=a;
+    else hi=a;
+  }
+  const a=(lo+hi)/2, rim=Math.cosh(span/(2*a));
+  const points=Array.from({length:19},(_,i)=>{
+    const t=i/18, drop=a*(rim-Math.cosh(span*(t-.5)/a));
+    const v=start.clone().lerp(end,t);
+    v.z+=drop;
+    // The neck is 10 mm above the stock. Let the free span settle
+    // towards its surface, preserving a 3.5 mm gap beneath the yarn.
+    v.y+=(corkSurface+radius+.0035-v.y)*Math.sin(Math.PI*t);
+    for(const {holder,width,depth} of papers) {
+      const local=holder.worldToLocal(v.clone());
+      const along=Math.max(0,Math.min(1,(local.z+.025)/depth+.5));
+      const curl=.0045*along**3;
+      const outside=Math.max(0,Math.abs(local.x)-width/2,Math.abs(local.z)-depth/2);
+      // Support near the curled edge. Fade over two spine intervals so
+      // the interpolated tube keeps its clearance as it crosses the edge.
+      const weight=1-Math.min(1,Math.max(0,outside-.025)/.055);
+      const floor=holder.position.y+stockThickness+curl+radius+.0028;
+      v.y+=Math.max(0,floor-v.y)*weight;
+    }
+    return v;
+  });
+  return new CatmullRomCurve3(points);
+}
+
+function hangYarn(group,from,to,kind,maxAniso,papers) {
+  const {color,radius}=yarnTypes[kind];
+  const direction=to.clone().sub(from);
+  direction.y=0;
+  direction.normalize();
+  const loopRadius=.0042+radius*.75;
+  const start=from.clone().addScaledVector(direction,loopRadius);
+  const end=to.clone().addScaledVector(direction,-loopRadius);
+  const curve=hangingSpine(start,end,radius,papers);
+  const repeats=Math.round(curve.getLength()/.010);
+  const material=new MeshStandardMaterial({
+    color, emissive:'#eab374', emissiveIntensity:0, roughness:.92,
+    map:spunCotton(false,repeats,maxAniso), bumpMap:spunCotton(true,repeats,maxAniso),
+    bumpScale:.00048, transparent:true,
+  });
+  const tube=mesh(group,new TubeGeometry(curve,20,radius,7,false),material,0,0,0);
+  const shade=new Color(color);
+  const muted=shade.clone();
+  const gray=.2126*shade.r+.7152*shade.g+.0722*shade.b;
+  muted.lerp(new Color(gray,gray,gray),.6);
+  const rest=tube.geometry.attributes.position.array.slice();
+  const across=new Vector3(-direction.z,0,direction.x);
+  const loops=[from,to].map(neck=>{
+    const knot=mesh(group,new TorusGeometry(loopRadius,radius*.74,7,18),material,...neck.toArray());
+    knot.rotation.x=Math.PI/2;
+    return knot;
+  });
+  // Bounds include the maximum deflection so picking never depends on render order.
+  tube.geometry.computeBoundingSphere();
+  tube.geometry.boundingSphere.radius+=.003;
+  const sample=curve.getPointAt(.5);
+  return {tube,loops,rest,across,shade,muted,sample,offset:0,focus:0,fade:0,fromFocus:0,fromFade:0};
+}
+
+export function focusYarn(board,id,reduced) {
+  if(board.focus===id && board.reduced===reduced) return;
+  board.focus=id;
+  board.reduced=reduced;
+  board.started=null;
+  board.animating=true;
+  for(const yarn of board.yarns.values()) {
+    yarn.fromFocus=yarn.focus;
+    yarn.fromFade=yarn.fade;
+  }
+}
+
+export function animateYarn(board,time) {
+  if(!board?.animating) return false;
+  board.started??=time;
+  const t=(time-board.started)/1000;
+  const mix=board.reduced ? 1 : Math.min(1,t/.16);
+  for(const [id,yarn] of board.yarns) {
+    const selected=id===board.focus, other=!!board.focus&&!selected;
+    yarn.focus=yarn.fromFocus+(Number(selected)-yarn.fromFocus)*mix;
+    yarn.fade=yarn.fromFade+(Number(other)-yarn.fromFade)*mix;
+    const {material,geometry}=yarn.tube;
+    material.emissiveIntensity=.42*yarn.focus;
+    material.opacity=1-.68*yarn.fade;
+    material.color.copy(yarn.shade).lerp(yarn.muted,yarn.fade);
+    const offset=selected&&!board.reduced&&t<.48 ? .003*Math.exp(-6*t)*Math.sin(26*t) : 0;
+    if(offset===yarn.offset) continue;
+    yarn.offset=offset;
+    const pos=geometry.attributes.position;
+    for(let ring=0;ring<=20;ring++) {
+      const move=ring===20 ? 0 : offset*Math.sin(Math.PI*ring/20);
+      for(let j=0;j<=7;j++) {
+        const k=(ring*8+j)*3;
+        pos.array[k]=yarn.rest[k]+yarn.across.x*move;
+        pos.array[k+2]=yarn.rest[k+2]+yarn.across.z*move;
+      }
+    }
+    pos.needsUpdate=true;
+  }
+  board.animating=!board.reduced && t<(board.focus ? .48 : .16);
+  return board.animating;
+}
+
 export function createTieBoard(config,compact,low,opts=null){
   const maxAniso = opts?.maxAniso || 4;
   const pbr = low ? null : (opts?.pbr || null);
-  const group=new Group(), hooks=new Map(), surfaces=[], bands=new Map(), samples=new Map();
-  const mount=standard(palette.brass,.42,.56), bolt=standard('#614d30',.44,.42);
-  const mats=createBandMaterials();
-  if (mats.cloth.map) mats.cloth.map.anisotropy = maxAniso;
-  if (pbr?.clothBump) {
-    const clothB = pbr.clothBump.clone();
-    clothB.needsUpdate = true;
-    mats.cloth.bumpMap = clothB;
-    mats.cloth.bumpScale = 0.0024;
-    mats.cloth.roughness = 0.88;
-  }
-  const mode=new URLSearchParams(location.search).get('ties');
-  const approved=['story:P110','story:P105'].includes(config.story.id);
-  const refined=approved&&mode==='e3';
-  if(approved&&(refined||mode==='e3-cloth')){
-    mats.cloth.map.dispose();
-    mats.cloth.dispose();
-    mats.cloth=studyFabric();
-  }
-  let washer;
-  if(refined){
-    const {pad,cap,roughness,metalness}=sampling.hardware;
-    mount.color.set(pad);
-    mount.roughness=roughness;
-    mount.metalness=metalness;
-    bolt.color.set(cap);
-    washer=standard(sampling.hardware.washer,roughness,metalness);
-  }
+  const group=new Group(), hooks=new Map(), surfaces=[], yarns=new Map(), samples=new Map();
+  const necks=[], papers=[];
   buildPinboard(group,1.79,compact?1.10:.98,pbr,maxAniso);
   const positions=layoutFor(compact);
   let eventHinge;
@@ -208,8 +294,11 @@ export function createTieBoard(config,compact,low,opts=null){
     card.position.z=depth/2;
     hinge.add(card);
     const pin=turnedPin(i<=1,offset+stockThickness+.004);
-    pin.position.set(0,stockThickness,-depth/2+.017);
+    const pinX=compact && (i===1 || i===2) ? width/2-.022 : 0;
+    pin.position.set(pinX,stockThickness,-depth/2+.017);
     holder.add(pin);
+    papers.push({holder,width,depth});
+    necks.push(pin.localToWorld(new Vector3(0,.010,0)));
     pin.traverse(object=>{
       if(object.isMesh){surfaces.push(object);hooks.set(object,id);}
     });
@@ -217,22 +306,18 @@ export function createTieBoard(config,compact,low,opts=null){
     hooks.set(card,id);
   }
   for(const [i,edge] of config.edges.entries()){
-    const [x,z]=positions[i], [tx,tz]=positions[i+1];
-    const delta=new Vector3(tx-x,0,tz-z).normalize();
-    const a=new Vector3(x,.112,z).addScaledVector(delta,.103);
-    const b=new Vector3(tx,.112,tz).addScaledVector(delta,-.103);
-    const curve=bandCurve(a,b,i===0?.113:.077,(compact && i===1)?-.083:(i===0?.115:.088));
-    drawMount(group,a,mount,bolt,undefined,washer);drawMount(group,b,mount,bolt,undefined,washer);
-    const material=(i===0?mats.cloth:i===1?mats.metal:mats.paper).clone();
-    const ribbon=mesh(group,solidBand(curve,bandWidth[edge.kind],i===0?.019:.013,low?24:42),material,0,0,0);
-    if(refined&&new URLSearchParams(location.search).get('e3proof')==='shadow-off')ribbon.castShadow=false;
-    hooks.set(ribbon,edge.id);surfaces.push(ribbon);bands.set(edge.id,ribbon);
-    samples.set(edge.id,curve.getPoint(.47));
+    const yarn=hangYarn(group,necks[i],necks[i+1],edge.kind,maxAniso,papers);
+    for(const part of [yarn.tube,...yarn.loops]) {
+      part.castShadow=new URLSearchParams(location.search).get('e3proof')!=='shadow-off';
+      hooks.set(part,edge.id);
+      surfaces.push(part);
+    }
+    yarns.set(edge.id,yarn);
+    samples.set(edge.id,yarn.sample);
   }
-  Object.values(mats).forEach(material=>material.dispose());
   // Every visible opaque tabletop object participates in nearest-hit occlusion.
   group.traverse(item=> { if(item.isMesh&&!surfaces.includes(item))surfaces.push(item); });
-  return {group,hooks,surfaces,bands,samples,eventHinge};
+  return {group,hooks,surfaces,yarns,samples,eventHinge};
 }
 
 export function createMaterialSample(variant){
