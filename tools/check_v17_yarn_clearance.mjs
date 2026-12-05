@@ -41,7 +41,7 @@ for(const person of graph.nodes.filter(node=>node.kind==='person')) {
     board.group.updateMatrixWorld(true);
     const cards=board.surfaces.filter(mesh=>mesh.name==='Curved_Cotton_3.5mm');
     const minimumGapMm=Array.from(board.yarns.values(),({tube})=>clearance(tube,cards));
-    assert(minimumGapMm.every(gap=>gap>=2 && gap<=4),JSON.stringify({person,compact,minimumGapMm}));
+    assert(minimumGapMm.every(gap=>gap>=2.8 && gap<=3.6),JSON.stringify({person,compact,minimumGapMm}));
     rows.push({alias:person.label,compact,minimumGapMm});
   }
 }

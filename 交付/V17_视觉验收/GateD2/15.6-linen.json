@@ -1,0 +1,1803 @@
+{
+  "browser": [
+    "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+    "158.0.4370.45"
+  ],
+  "frames": {
+    "1440-predawn": {
+      "camera": "0.1694,1.4278,1.4157",
+      "clock": "05:15",
+      "css": [
+        1364,
+        576
+      ],
+      "buffer": [
+        2728,
+        1152
+      ],
+      "construction": {
+        "rails": 4,
+        "inlays": 4,
+        "linen": {
+          "colorSize": 1024,
+          "normalSize": 1024,
+          "roughness": 0.88
+        },
+        "cards": [
+          {
+            "thicknessMm": 3.5,
+            "stepMm": 5.44,
+            "tiltDeg": -1.6,
+            "texture": 1024,
+            "aniso": 8
+          },
+          {
+            "thicknessMm": 3.5,
+            "stepMm": 10.28,
+            "tiltDeg": 1.2,
+            "texture": 1024,
+            "aniso": 8
+          },
+          {
+            "thicknessMm": 3.5,
+            "stepMm": 7.6,
+            "tiltDeg": -0.8,
+            "texture": 1024,
+            "aniso": 8
+          },
+          {
+            "thicknessMm": 3.5,
+            "stepMm": 10.41,
+            "tiltDeg": 1.5,
+            "texture": 1024,
+            "aniso": 8
+          }
+        ],
+        "cinnabar": 2,
+        "brass": 2,
+        "needles": 4,
+        "yarns": [
+          {
+            "id": "public_exchange:author>person:人物052",
+            "type": "TubeGeometry",
+            "radius": 0.0042,
+            "tubularSegments": 20,
+            "radialSegments": 7,
+            "span": 0.4708142941070393,
+            "drop": 0.05401921466970676,
+            "anchors": [
+              [
+                -0.6676825039859439,
+                0.067942,
+                -0.0029676395483494156
+              ],
+              [
+                -0.24173822085031862,
+                0.072779,
+                -0.23598179672841219
+              ]
+            ],
+            "knots": 2,
+            "shadow": true,
+            "color": "9e3b33",
+            "albedo": 128,
+            "bump": 128,
+            "roughness": 128
+          },
+          {
+            "id": "person_event:person:人物052>event:人物052/2026-10-29/1",
+            "type": "TubeGeometry",
+            "radius": 0.0036,
+            "tubularSegments": 20,
+            "radialSegments": 7,
+            "span": 0.5478355773626599,
+            "drop": 0.05500000030859685,
+            "anchors": [
+              [
+                -0.24173822085031862,
+                0.072779,
+                -0.23598179672841219
+              ],
+              [
+                0.23115886096814905,
+                0.07009800000000001,
+                0.06700809050722774
+              ]
+            ],
+            "knots": 2,
+            "shadow": true,
+            "color": "c8b89d",
+            "albedo": 128,
+            "bump": 128,
+            "roughness": 128
+          },
+          {
+            "id": "event_story:event:人物052/2026-10-29/1>story:P110",
+            "type": "TubeGeometry",
+            "radius": 0.0028,
+            "tubularSegments": 20,
+            "radialSegments": 7,
+            "span": 0.4642713651225598,
+            "drop": 0.05346306701575424,
+            "anchors": [
+              [
+                0.23115886096814905,
+                0.07009800000000001,
+                0.06700809050722774
+              ],
+              [
+                0.6578273132904465,
+                0.072912,
+                -0.14597155797297126
+              ]
+            ],
+            "knots": 2,
+            "shadow": true,
+            "color": "3d6356",
+            "albedo": 128,
+            "bump": 128,
+            "roughness": 128
+          }
+        ]
+      },
+      "rig": {
+        "from": "predawn",
+        "to": "predawn",
+        "weight": 0,
+        "backdrop": "a29c95",
+        "window": {
+          "color": "adc2da",
+          "intensity": 0.72,
+          "position": [
+            -2.5812629735803956,
+            2.776813198851637,
+            -1.134191306573204
+          ]
+        },
+        "ambient": {
+          "sky": "bccde0",
+          "ground": "746259",
+          "intensity": 1.05
+        },
+        "lamp": {
+          "color": "ffcf9c",
+          "intensity": 3.8508257532689023,
+          "sharedIntensity": 0.118,
+          "position": [
+            -0.98,
+            0.89,
+            -0.59
+          ],
+          "target": [
+            0.27,
+            0.045,
+            0.12
+          ],
+          "angle": 1.08,
+          "penumbra": 0.93
+        },
+        "shadow": {
+          "window": 0.45823626822157437,
+          "lamp": 0.020856909620991234
+        },
+        "rim": {
+          "color": "abcad3",
+          "intensity": 0.18,
+          "position": [
+            1.35,
+            0.72,
+            1.05
+          ]
+        },
+        "rig": "v17-pinboard",
+        "shadowCasters": 2
+      },
+      "measure": {
+        "paperP95": 179,
+        "edgeP10": 67,
+        "scene": {
+          "p10": 57,
+          "p50": 74,
+          "p95": 180
+        },
+        "ratio": 2.671641791044776
+      }
+    },
+    "1440-morning": {
+      "camera": "0.1694,1.4278,1.4157",
+      "clock": "07:30",
+      "css": [
+        1364,
+        576
+      ],
+      "buffer": [
+        2728,
+        1152
+      ],
+      "construction": {
+        "rails": 4,
+        "inlays": 4,
+        "linen": {
+          "colorSize": 1024,
+          "normalSize": 1024,
+          "roughness": 0.88
+        },
+        "cards": [
+          {
+            "thicknessMm": 3.5,
+            "stepMm": 5.44,
+            "tiltDeg": -1.6,
+            "texture": 1024,
+            "aniso": 8
+          },
+          {
+            "thicknessMm": 3.5,
+            "stepMm": 10.28,
+            "tiltDeg": 1.2,
+            "texture": 1024,
+            "aniso": 8
+          },
+          {
+            "thicknessMm": 3.5,
+            "stepMm": 7.6,
+            "tiltDeg": -0.8,
+            "texture": 1024,
+            "aniso": 8
+          },
+          {
+            "thicknessMm": 3.5,
+            "stepMm": 10.41,
+            "tiltDeg": 1.5,
+            "texture": 1024,
+            "aniso": 8
+          }
+        ],
+        "cinnabar": 2,
+        "brass": 2,
+        "needles": 4,
+        "yarns": [
+          {
+            "id": "public_exchange:author>person:人物052",
+            "type": "TubeGeometry",
+            "radius": 0.0042,
+            "tubularSegments": 20,
+            "radialSegments": 7,
+            "span": 0.4708142941070393,
+            "drop": 0.05401921466970676,
+            "anchors": [
+              [
+                -0.6676825039859439,
+                0.067942,
+                -0.0029676395483494156
+              ],
+              [
+                -0.24173822085031862,
+                0.072779,
+                -0.23598179672841219
+              ]
+            ],
+            "knots": 2,
+            "shadow": true,
+            "color": "9e3b33",
+            "albedo": 128,
+            "bump": 128,
+            "roughness": 128
+          },
+          {
+            "id": "person_event:person:人物052>event:人物052/2026-10-29/1",
+            "type": "TubeGeometry",
+            "radius": 0.0036,
+            "tubularSegments": 20,
+            "radialSegments": 7,
+            "span": 0.5478355773626599,
+            "drop": 0.05500000030859685,
+            "anchors": [
+              [
+                -0.24173822085031862,
+                0.072779,
+                -0.23598179672841219
+              ],
+              [
+                0.23115886096814905,
+                0.07009800000000001,
+                0.06700809050722774
+              ]
+            ],
+            "knots": 2,
+            "shadow": true,
+            "color": "c8b89d",
+            "albedo": 128,
+            "bump": 128,
+            "roughness": 128
+          },
+          {
+            "id": "event_story:event:人物052/2026-10-29/1>story:P110",
+            "type": "TubeGeometry",
+            "radius": 0.0028,
+            "tubularSegments": 20,
+            "radialSegments": 7,
+            "span": 0.4642713651225598,
+            "drop": 0.05346306701575424,
+            "anchors": [
+              [
+                0.23115886096814905,
+                0.07009800000000001,
+                0.06700809050722774
+              ],
+              [
+                0.6578273132904465,
+                0.072912,
+                -0.14597155797297126
+              ]
+            ],
+            "knots": 2,
+            "shadow": true,
+            "color": "3d6356",
+            "albedo": 128,
+            "bump": 128,
+            "roughness": 128
+          }
+        ]
+      },
+      "rig": {
+        "from": "morning",
+        "to": "morning",
+        "weight": 0,
+        "backdrop": "cecac2",
+        "window": {
+          "color": "fff1db",
+          "intensity": 1.62,
+          "position": [
+            -2.5812629735803956,
+            2.776813198851637,
+            -1.134191306573204
+          ]
+        },
+        "ambient": {
+          "sky": "f0f4f4",
+          "ground": "c6bfb3",
+          "intensity": 1.95
+        },
+        "lamp": {
+          "color": "ffcf9c",
+          "intensity": 0,
+          "sharedIntensity": 0.032,
+          "position": [
+            -0.98,
+            0.89,
+            -0.59
+          ],
+          "target": [
+            0.27,
+            0.045,
+            0.12
+          ],
+          "angle": 1.08,
+          "penumbra": 0.93
+        },
+        "shadow": {
+          "window": 0.48,
+          "lamp": 0
+        },
+        "rim": {
+          "color": "abcad3",
+          "intensity": 0.12,
+          "position": [
+            1.35,
+            0.72,
+            1.05
+          ]
+        },
+        "rig": "v17-pinboard",
+        "shadowCasters": 1
+      },
+      "measure": {
+        "paperP95": 204,
+        "edgeP10": 110,
+        "scene": {
+          "p10": 82,
+          "p50": 116,
+          "p95": 193
+        },
+        "ratio": 1.8545454545454545
+      }
+    },
+    "1440-noon": {
+      "camera": "0.1694,1.4278,1.4157",
+      "clock": "12:00",
+      "css": [
+        1364,
+        576
+      ],
+      "buffer": [
+        2728,
+        1152
+      ],
+      "construction": {
+        "rails": 4,
+        "inlays": 4,
+        "linen": {
+          "colorSize": 1024,
+          "normalSize": 1024,
+          "roughness": 0.88
+        },
+        "cards": [
+          {
+            "thicknessMm": 3.5,
+            "stepMm": 5.44,
+            "tiltDeg": -1.6,
+            "texture": 1024,
+            "aniso": 8
+          },
+          {
+            "thicknessMm": 3.5,
+            "stepMm": 10.28,
+            "tiltDeg": 1.2,
+            "texture": 1024,
+            "aniso": 8
+          },
+          {
+            "thicknessMm": 3.5,
+            "stepMm": 7.6,
+            "tiltDeg": -0.8,
+            "texture": 1024,
+            "aniso": 8
+          },
+          {
+            "thicknessMm": 3.5,
+            "stepMm": 10.41,
+            "tiltDeg": 1.5,
+            "texture": 1024,
+            "aniso": 8
+          }
+        ],
+        "cinnabar": 2,
+        "brass": 2,
+        "needles": 4,
+        "yarns": [
+          {
+            "id": "public_exchange:author>person:人物052",
+            "type": "TubeGeometry",
+            "radius": 0.0042,
+            "tubularSegments": 20,
+            "radialSegments": 7,
+            "span": 0.4708142941070393,
+            "drop": 0.05401921466970676,
+            "anchors": [
+              [
+                -0.6676825039859439,
+                0.067942,
+                -0.0029676395483494156
+              ],
+              [
+                -0.24173822085031862,
+                0.072779,
+                -0.23598179672841219
+              ]
+            ],
+            "knots": 2,
+            "shadow": true,
+            "color": "9e3b33",
+            "albedo": 128,
+            "bump": 128,
+            "roughness": 128
+          },
+          {
+            "id": "person_event:person:人物052>event:人物052/2026-10-29/1",
+            "type": "TubeGeometry",
+            "radius": 0.0036,
+            "tubularSegments": 20,
+            "radialSegments": 7,
+            "span": 0.5478355773626599,
+            "drop": 0.05500000030859685,
+            "anchors": [
+              [
+                -0.24173822085031862,
+                0.072779,
+                -0.23598179672841219
+              ],
+              [
+                0.23115886096814905,
+                0.07009800000000001,
+                0.06700809050722774
+              ]
+            ],
+            "knots": 2,
+            "shadow": true,
+            "color": "c8b89d",
+            "albedo": 128,
+            "bump": 128,
+            "roughness": 128
+          },
+          {
+            "id": "event_story:event:人物052/2026-10-29/1>story:P110",
+            "type": "TubeGeometry",
+            "radius": 0.0028,
+            "tubularSegments": 20,
+            "radialSegments": 7,
+            "span": 0.4642713651225598,
+            "drop": 0.05346306701575424,
+            "anchors": [
+              [
+                0.23115886096814905,
+                0.07009800000000001,
+                0.06700809050722774
+              ],
+              [
+                0.6578273132904465,
+                0.072912,
+                -0.14597155797297126
+              ]
+            ],
+            "knots": 2,
+            "shadow": true,
+            "color": "3d6356",
+            "albedo": 128,
+            "bump": 128,
+            "roughness": 128
+          }
+        ]
+      },
+      "rig": {
+        "from": "noon",
+        "to": "noon",
+        "weight": 0,
+        "backdrop": "d7cfbf",
+        "window": {
+          "color": "fff9ee",
+          "intensity": 1.95,
+          "position": [
+            -2.5812629735803956,
+            2.776813198851637,
+            -1.134191306573204
+          ]
+        },
+        "ambient": {
+          "sky": "f4f6f5",
+          "ground": "d0c9bd",
+          "intensity": 2.18
+        },
+        "lamp": {
+          "color": "ffcf9c",
+          "intensity": 0,
+          "sharedIntensity": 0,
+          "position": [
+            -0.98,
+            0.89,
+            -0.59
+          ],
+          "target": [
+            0.27,
+            0.045,
+            0.12
+          ],
+          "angle": 1.08,
+          "penumbra": 0.93
+        },
+        "shadow": {
+          "window": 0.48,
+          "lamp": 0
+        },
+        "rim": {
+          "color": "abcad3",
+          "intensity": 0.1,
+          "position": [
+            1.35,
+            0.72,
+            1.05
+          ]
+        },
+        "rig": "v17-pinboard",
+        "shadowCasters": 1
+      },
+      "measure": {
+        "paperP95": 210,
+        "edgeP10": 119,
+        "scene": {
+          "p10": 89,
+          "p50": 125,
+          "p95": 199
+        },
+        "ratio": 1.7647058823529411
+      }
+    },
+    "1440-afternoon": {
+      "camera": "0.1694,1.4278,1.4157",
+      "clock": "15:30",
+      "css": [
+        1364,
+        576
+      ],
+      "buffer": [
+        2728,
+        1152
+      ],
+      "construction": {
+        "rails": 4,
+        "inlays": 4,
+        "linen": {
+          "colorSize": 1024,
+          "normalSize": 1024,
+          "roughness": 0.88
+        },
+        "cards": [
+          {
+            "thicknessMm": 3.5,
+            "stepMm": 5.44,
+            "tiltDeg": -1.6,
+            "texture": 1024,
+            "aniso": 8
+          },
+          {
+            "thicknessMm": 3.5,
+            "stepMm": 10.28,
+            "tiltDeg": 1.2,
+            "texture": 1024,
+            "aniso": 8
+          },
+          {
+            "thicknessMm": 3.5,
+            "stepMm": 7.6,
+            "tiltDeg": -0.8,
+            "texture": 1024,
+            "aniso": 8
+          },
+          {
+            "thicknessMm": 3.5,
+            "stepMm": 10.41,
+            "tiltDeg": 1.5,
+            "texture": 1024,
+            "aniso": 8
+          }
+        ],
+        "cinnabar": 2,
+        "brass": 2,
+        "needles": 4,
+        "yarns": [
+          {
+            "id": "public_exchange:author>person:人物052",
+            "type": "TubeGeometry",
+            "radius": 0.0042,
+            "tubularSegments": 20,
+            "radialSegments": 7,
+            "span": 0.4708142941070393,
+            "drop": 0.05401921466970676,
+            "anchors": [
+              [
+                -0.6676825039859439,
+                0.067942,
+                -0.0029676395483494156
+              ],
+              [
+                -0.24173822085031862,
+                0.072779,
+                -0.23598179672841219
+              ]
+            ],
+            "knots": 2,
+            "shadow": true,
+            "color": "9e3b33",
+            "albedo": 128,
+            "bump": 128,
+            "roughness": 128
+          },
+          {
+            "id": "person_event:person:人物052>event:人物052/2026-10-29/1",
+            "type": "TubeGeometry",
+            "radius": 0.0036,
+            "tubularSegments": 20,
+            "radialSegments": 7,
+            "span": 0.5478355773626599,
+            "drop": 0.05500000030859685,
+            "anchors": [
+              [
+                -0.24173822085031862,
+                0.072779,
+                -0.23598179672841219
+              ],
+              [
+                0.23115886096814905,
+                0.07009800000000001,
+                0.06700809050722774
+              ]
+            ],
+            "knots": 2,
+            "shadow": true,
+            "color": "c8b89d",
+            "albedo": 128,
+            "bump": 128,
+            "roughness": 128
+          },
+          {
+            "id": "event_story:event:人物052/2026-10-29/1>story:P110",
+            "type": "TubeGeometry",
+            "radius": 0.0028,
+            "tubularSegments": 20,
+            "radialSegments": 7,
+            "span": 0.4642713651225598,
+            "drop": 0.05346306701575424,
+            "anchors": [
+              [
+                0.23115886096814905,
+                0.07009800000000001,
+                0.06700809050722774
+              ],
+              [
+                0.6578273132904465,
+                0.072912,
+                -0.14597155797297126
+              ]
+            ],
+            "knots": 2,
+            "shadow": true,
+            "color": "3d6356",
+            "albedo": 128,
+            "bump": 128,
+            "roughness": 128
+          }
+        ]
+      },
+      "rig": {
+        "from": "afternoon",
+        "to": "afternoon",
+        "weight": 0,
+        "backdrop": "d5c9b5",
+        "window": {
+          "color": "fff1dc",
+          "intensity": 1.88,
+          "position": [
+            -2.5812629735803956,
+            2.776813198851637,
+            -1.134191306573204
+          ]
+        },
+        "ambient": {
+          "sky": "eef3f4",
+          "ground": "c1bbae",
+          "intensity": 1.94
+        },
+        "lamp": {
+          "color": "ffcf9c",
+          "intensity": 0,
+          "sharedIntensity": 0,
+          "position": [
+            -0.98,
+            0.89,
+            -0.59
+          ],
+          "target": [
+            0.27,
+            0.045,
+            0.12
+          ],
+          "angle": 1.08,
+          "penumbra": 0.93
+        },
+        "shadow": {
+          "window": 0.48,
+          "lamp": 0
+        },
+        "rim": {
+          "color": "abcad3",
+          "intensity": 0.15,
+          "position": [
+            1.35,
+            0.72,
+            1.05
+          ]
+        },
+        "rig": "v17-pinboard",
+        "shadowCasters": 1
+      },
+      "measure": {
+        "paperP95": 205,
+        "edgeP10": 114,
+        "scene": {
+          "p10": 84,
+          "p50": 119,
+          "p95": 194
+        },
+        "ratio": 1.7982456140350878
+      }
+    },
+    "1440-dusk": {
+      "camera": "0.1694,1.4278,1.4157",
+      "clock": "18:15",
+      "css": [
+        1364,
+        576
+      ],
+      "buffer": [
+        2728,
+        1152
+      ],
+      "construction": {
+        "rails": 4,
+        "inlays": 4,
+        "linen": {
+          "colorSize": 1024,
+          "normalSize": 1024,
+          "roughness": 0.88
+        },
+        "cards": [
+          {
+            "thicknessMm": 3.5,
+            "stepMm": 5.44,
+            "tiltDeg": -1.6,
+            "texture": 1024,
+            "aniso": 8
+          },
+          {
+            "thicknessMm": 3.5,
+            "stepMm": 10.28,
+            "tiltDeg": 1.2,
+            "texture": 1024,
+            "aniso": 8
+          },
+          {
+            "thicknessMm": 3.5,
+            "stepMm": 7.6,
+            "tiltDeg": -0.8,
+            "texture": 1024,
+            "aniso": 8
+          },
+          {
+            "thicknessMm": 3.5,
+            "stepMm": 10.41,
+            "tiltDeg": 1.5,
+            "texture": 1024,
+            "aniso": 8
+          }
+        ],
+        "cinnabar": 2,
+        "brass": 2,
+        "needles": 4,
+        "yarns": [
+          {
+            "id": "public_exchange:author>person:人物052",
+            "type": "TubeGeometry",
+            "radius": 0.0042,
+            "tubularSegments": 20,
+            "radialSegments": 7,
+            "span": 0.4708142941070393,
+            "drop": 0.05401921466970676,
+            "anchors": [
+              [
+                -0.6676825039859439,
+                0.067942,
+                -0.0029676395483494156
+              ],
+              [
+                -0.24173822085031862,
+                0.072779,
+                -0.23598179672841219
+              ]
+            ],
+            "knots": 2,
+            "shadow": true,
+            "color": "9e3b33",
+            "albedo": 128,
+            "bump": 128,
+            "roughness": 128
+          },
+          {
+            "id": "person_event:person:人物052>event:人物052/2026-10-29/1",
+            "type": "TubeGeometry",
+            "radius": 0.0036,
+            "tubularSegments": 20,
+            "radialSegments": 7,
+            "span": 0.5478355773626599,
+            "drop": 0.05500000030859685,
+            "anchors": [
+              [
+                -0.24173822085031862,
+                0.072779,
+                -0.23598179672841219
+              ],
+              [
+                0.23115886096814905,
+                0.07009800000000001,
+                0.06700809050722774
+              ]
+            ],
+            "knots": 2,
+            "shadow": true,
+            "color": "c8b89d",
+            "albedo": 128,
+            "bump": 128,
+            "roughness": 128
+          },
+          {
+            "id": "event_story:event:人物052/2026-10-29/1>story:P110",
+            "type": "TubeGeometry",
+            "radius": 0.0028,
+            "tubularSegments": 20,
+            "radialSegments": 7,
+            "span": 0.4642713651225598,
+            "drop": 0.05346306701575424,
+            "anchors": [
+              [
+                0.23115886096814905,
+                0.07009800000000001,
+                0.06700809050722774
+              ],
+              [
+                0.6578273132904465,
+                0.072912,
+                -0.14597155797297126
+              ]
+            ],
+            "knots": 2,
+            "shadow": true,
+            "color": "3d6356",
+            "albedo": 128,
+            "bump": 128,
+            "roughness": 128
+          }
+        ]
+      },
+      "rig": {
+        "from": "dusk",
+        "to": "dusk",
+        "weight": 0,
+        "backdrop": "a8998b",
+        "window": {
+          "color": "ffb578",
+          "intensity": 1.31,
+          "position": [
+            -3.4251751672424673,
+            1.289630347060232,
+            -1.505001209848963
+          ]
+        },
+        "ambient": {
+          "sky": "c6b3a8",
+          "ground": "8e7361",
+          "intensity": 1.02
+        },
+        "lamp": {
+          "color": "ffcf9c",
+          "intensity": 6.876474559408752,
+          "sharedIntensity": 0.18,
+          "position": [
+            -0.98,
+            0.89,
+            -0.59
+          ],
+          "target": [
+            0.27,
+            0.045,
+            0.12
+          ],
+          "angle": 1.08,
+          "penumbra": 0.93
+        },
+        "shadow": {
+          "window": 0.18892128279883386,
+          "lamp": 0.27895043731778424
+        },
+        "rim": {
+          "color": "abcad3",
+          "intensity": 0.16,
+          "position": [
+            1.35,
+            0.72,
+            1.05
+          ]
+        },
+        "rig": "v17-pinboard",
+        "shadowCasters": 2
+      },
+      "measure": {
+        "paperP95": 186,
+        "edgeP10": 67,
+        "scene": {
+          "p10": 54,
+          "p50": 77,
+          "p95": 193
+        },
+        "ratio": 2.7761194029850746
+      }
+    },
+    "1440-night": {
+      "camera": "0.1694,1.4278,1.4157",
+      "clock": "21:30",
+      "css": [
+        1364,
+        576
+      ],
+      "buffer": [
+        2728,
+        1152
+      ],
+      "construction": {
+        "rails": 4,
+        "inlays": 4,
+        "linen": {
+          "colorSize": 1024,
+          "normalSize": 1024,
+          "roughness": 0.88
+        },
+        "cards": [
+          {
+            "thicknessMm": 3.5,
+            "stepMm": 5.44,
+            "tiltDeg": -1.6,
+            "texture": 1024,
+            "aniso": 8
+          },
+          {
+            "thicknessMm": 3.5,
+            "stepMm": 10.28,
+            "tiltDeg": 1.2,
+            "texture": 1024,
+            "aniso": 8
+          },
+          {
+            "thicknessMm": 3.5,
+            "stepMm": 7.6,
+            "tiltDeg": -0.8,
+            "texture": 1024,
+            "aniso": 8
+          },
+          {
+            "thicknessMm": 3.5,
+            "stepMm": 10.41,
+            "tiltDeg": 1.5,
+            "texture": 1024,
+            "aniso": 8
+          }
+        ],
+        "cinnabar": 2,
+        "brass": 2,
+        "needles": 4,
+        "yarns": [
+          {
+            "id": "public_exchange:author>person:人物052",
+            "type": "TubeGeometry",
+            "radius": 0.0042,
+            "tubularSegments": 20,
+            "radialSegments": 7,
+            "span": 0.4708142941070393,
+            "drop": 0.05401921466970676,
+            "anchors": [
+              [
+                -0.6676825039859439,
+                0.067942,
+                -0.0029676395483494156
+              ],
+              [
+                -0.24173822085031862,
+                0.072779,
+                -0.23598179672841219
+              ]
+            ],
+            "knots": 2,
+            "shadow": true,
+            "color": "9e3b33",
+            "albedo": 128,
+            "bump": 128,
+            "roughness": 128
+          },
+          {
+            "id": "person_event:person:人物052>event:人物052/2026-10-29/1",
+            "type": "TubeGeometry",
+            "radius": 0.0036,
+            "tubularSegments": 20,
+            "radialSegments": 7,
+            "span": 0.5478355773626599,
+            "drop": 0.05500000030859685,
+            "anchors": [
+              [
+                -0.24173822085031862,
+                0.072779,
+                -0.23598179672841219
+              ],
+              [
+                0.23115886096814905,
+                0.07009800000000001,
+                0.06700809050722774
+              ]
+            ],
+            "knots": 2,
+            "shadow": true,
+            "color": "c8b89d",
+            "albedo": 128,
+            "bump": 128,
+            "roughness": 128
+          },
+          {
+            "id": "event_story:event:人物052/2026-10-29/1>story:P110",
+            "type": "TubeGeometry",
+            "radius": 0.0028,
+            "tubularSegments": 20,
+            "radialSegments": 7,
+            "span": 0.4642713651225598,
+            "drop": 0.05346306701575424,
+            "anchors": [
+              [
+                0.23115886096814905,
+                0.07009800000000001,
+                0.06700809050722774
+              ],
+              [
+                0.6578273132904465,
+                0.072912,
+                -0.14597155797297126
+              ]
+            ],
+            "knots": 2,
+            "shadow": true,
+            "color": "3d6356",
+            "albedo": 128,
+            "bump": 128,
+            "roughness": 128
+          }
+        ]
+      },
+      "rig": {
+        "from": "night",
+        "to": "night",
+        "weight": 0,
+        "backdrop": "2b3239",
+        "window": {
+          "color": "a3bbcd",
+          "intensity": 0.13,
+          "position": [
+            -2.5812629735803956,
+            2.776813198851637,
+            -1.134191306573204
+          ]
+        },
+        "ambient": {
+          "sky": "ac9180",
+          "ground": "605045",
+          "intensity": 0.43
+        },
+        "lamp": {
+          "color": "ffcf9c",
+          "intensity": 13.752949118817504,
+          "sharedIntensity": 0.42,
+          "position": [
+            -0.98,
+            0.89,
+            -0.59
+          ],
+          "target": [
+            0.27,
+            0.045,
+            0.12
+          ],
+          "angle": 1.08,
+          "penumbra": 0.93
+        },
+        "shadow": {
+          "window": 0,
+          "lamp": 0.46
+        },
+        "rim": {
+          "color": "abcad3",
+          "intensity": 0.26,
+          "position": [
+            1.35,
+            0.72,
+            1.05
+          ]
+        },
+        "rig": "v17-pinboard",
+        "shadowCasters": 1
+      },
+      "measure": {
+        "paperP95": 195,
+        "edgeP10": 21,
+        "scene": {
+          "p10": 21,
+          "p50": 70,
+          "p95": 210
+        },
+        "ratio": 9.285714285714286
+      }
+    },
+    "1440-late_night": {
+      "camera": "0.1694,1.4278,1.4157",
+      "clock": "01:30",
+      "css": [
+        1364,
+        576
+      ],
+      "buffer": [
+        2728,
+        1152
+      ],
+      "construction": {
+        "rails": 4,
+        "inlays": 4,
+        "linen": {
+          "colorSize": 1024,
+          "normalSize": 1024,
+          "roughness": 0.88
+        },
+        "cards": [
+          {
+            "thicknessMm": 3.5,
+            "stepMm": 5.44,
+            "tiltDeg": -1.6,
+            "texture": 1024,
+            "aniso": 8
+          },
+          {
+            "thicknessMm": 3.5,
+            "stepMm": 10.28,
+            "tiltDeg": 1.2,
+            "texture": 1024,
+            "aniso": 8
+          },
+          {
+            "thicknessMm": 3.5,
+            "stepMm": 7.6,
+            "tiltDeg": -0.8,
+            "texture": 1024,
+            "aniso": 8
+          },
+          {
+            "thicknessMm": 3.5,
+            "stepMm": 10.41,
+            "tiltDeg": 1.5,
+            "texture": 1024,
+            "aniso": 8
+          }
+        ],
+        "cinnabar": 2,
+        "brass": 2,
+        "needles": 4,
+        "yarns": [
+          {
+            "id": "public_exchange:author>person:人物052",
+            "type": "TubeGeometry",
+            "radius": 0.0042,
+            "tubularSegments": 20,
+            "radialSegments": 7,
+            "span": 0.4708142941070393,
+            "drop": 0.05401921466970676,
+            "anchors": [
+              [
+                -0.6676825039859439,
+                0.067942,
+                -0.0029676395483494156
+              ],
+              [
+                -0.24173822085031862,
+                0.072779,
+                -0.23598179672841219
+              ]
+            ],
+            "knots": 2,
+            "shadow": true,
+            "color": "9e3b33",
+            "albedo": 128,
+            "bump": 128,
+            "roughness": 128
+          },
+          {
+            "id": "person_event:person:人物052>event:人物052/2026-10-29/1",
+            "type": "TubeGeometry",
+            "radius": 0.0036,
+            "tubularSegments": 20,
+            "radialSegments": 7,
+            "span": 0.5478355773626599,
+            "drop": 0.05500000030859685,
+            "anchors": [
+              [
+                -0.24173822085031862,
+                0.072779,
+                -0.23598179672841219
+              ],
+              [
+                0.23115886096814905,
+                0.07009800000000001,
+                0.06700809050722774
+              ]
+            ],
+            "knots": 2,
+            "shadow": true,
+            "color": "c8b89d",
+            "albedo": 128,
+            "bump": 128,
+            "roughness": 128
+          },
+          {
+            "id": "event_story:event:人物052/2026-10-29/1>story:P110",
+            "type": "TubeGeometry",
+            "radius": 0.0028,
+            "tubularSegments": 20,
+            "radialSegments": 7,
+            "span": 0.4642713651225598,
+            "drop": 0.05346306701575424,
+            "anchors": [
+              [
+                0.23115886096814905,
+                0.07009800000000001,
+                0.06700809050722774
+              ],
+              [
+                0.6578273132904465,
+                0.072912,
+                -0.14597155797297126
+              ]
+            ],
+            "knots": 2,
+            "shadow": true,
+            "color": "3d6356",
+            "albedo": 128,
+            "bump": 128,
+            "roughness": 128
+          }
+        ]
+      },
+      "rig": {
+        "from": "late_night",
+        "to": "late_night",
+        "weight": 0,
+        "backdrop": "66635c",
+        "window": {
+          "color": "8caabe",
+          "intensity": 0.12,
+          "position": [
+            -2.5812629735803956,
+            2.776813198851637,
+            -1.134191306573204
+          ]
+        },
+        "ambient": {
+          "sky": "a18677",
+          "ground": "51443c",
+          "intensity": 0.42
+        },
+        "lamp": {
+          "color": "ffcf9c",
+          "intensity": 8.526828453666853,
+          "sharedIntensity": 0.26,
+          "position": [
+            -0.98,
+            0.89,
+            -0.59
+          ],
+          "target": [
+            0.27,
+            0.045,
+            0.12
+          ],
+          "angle": 1.08,
+          "penumbra": 0.93
+        },
+        "shadow": {
+          "window": 0,
+          "lamp": 0.46
+        },
+        "rim": {
+          "color": "abcad3",
+          "intensity": 0.18,
+          "position": [
+            1.35,
+            0.72,
+            1.05
+          ]
+        },
+        "rig": "v17-pinboard",
+        "shadowCasters": 1
+      },
+      "measure": {
+        "paperP95": 177,
+        "edgeP10": 15,
+        "scene": {
+          "p10": 15,
+          "p50": 53,
+          "p95": 193
+        },
+        "ratio": 11.8
+      }
+    },
+    "390-night": {
+      "camera": "0.1722,1.4514,1.4391",
+      "clock": "21:30",
+      "css": [
+        358,
+        261
+      ],
+      "buffer": [
+        716,
+        522
+      ],
+      "construction": {
+        "rails": 4,
+        "inlays": 4,
+        "linen": {
+          "colorSize": 1024,
+          "normalSize": 1024,
+          "roughness": 0.88
+        },
+        "cards": [
+          {
+            "thicknessMm": 3.5,
+            "stepMm": 5.44,
+            "tiltDeg": -1.6,
+            "texture": 1024,
+            "aniso": 8
+          },
+          {
+            "thicknessMm": 3.5,
+            "stepMm": 10.28,
+            "tiltDeg": 1.2,
+            "texture": 1024,
+            "aniso": 8
+          },
+          {
+            "thicknessMm": 3.5,
+            "stepMm": 7.6,
+            "tiltDeg": -0.8,
+            "texture": 1024,
+            "aniso": 8
+          },
+          {
+            "thicknessMm": 3.5,
+            "stepMm": 10.41,
+            "tiltDeg": 1.5,
+            "texture": 1024,
+            "aniso": 8
+          }
+        ],
+        "cinnabar": 2,
+        "brass": 2,
+        "needles": 4,
+        "yarns": [
+          {
+            "id": "public_exchange:author>person:人物052",
+            "type": "TubeGeometry",
+            "radius": 0.0042,
+            "tubularSegments": 20,
+            "radialSegments": 7,
+            "span": 1.0728660603736773,
+            "drop": 0.05500000023785695,
+            "anchors": [
+              [
+                -0.5080315244699884,
+                0.067942,
+                -0.31047251311034496
+              ],
+              [
+                0.5789949385916907,
+                0.072779,
+                -0.2762175239797547
+              ]
+            ],
+            "knots": 2,
+            "shadow": true,
+            "color": "9e3b33",
+            "albedo": 128,
+            "bump": 128,
+            "roughness": 128
+          },
+          {
+            "id": "person_event:person:人物052>event:人物052/2026-10-29/1",
+            "type": "TubeGeometry",
+            "radius": 0.0036,
+            "tubularSegments": 20,
+            "radialSegments": 7,
+            "span": 0.4448976105979934,
+            "drop": 0.051816296525579585,
+            "anchors": [
+              [
+                0.5789949385916907,
+                0.072779,
+                -0.2762175239797547
+              ],
+              [
+                0.611471613097124,
+                0.07009800000000001,
+                0.1813289365916025
+              ]
+            ],
+            "knots": 2,
+            "shadow": true,
+            "color": "c8b89d",
+            "albedo": 128,
+            "bump": 128,
+            "roughness": 128
+          },
+          {
+            "id": "event_story:event:人物052/2026-10-29/1>story:P110",
+            "type": "TubeGeometry",
+            "radius": 0.0028,
+            "tubularSegments": 20,
+            "radialSegments": 7,
+            "span": 1.0626953028181887,
+            "drop": 0.054999999826961854,
+            "anchors": [
+              [
+                0.611471613097124,
+                0.07009800000000001,
+                0.1813289365916025
+              ],
+              [
+                -0.4618454748557051,
+                0.072912,
+                0.24652415858922322
+              ]
+            ],
+            "knots": 2,
+            "shadow": true,
+            "color": "3d6356",
+            "albedo": 128,
+            "bump": 128,
+            "roughness": 128
+          }
+        ]
+      },
+      "rig": {
+        "from": "night",
+        "to": "night",
+        "weight": 0,
+        "backdrop": "2b3239",
+        "window": {
+          "color": "a3bbcd",
+          "intensity": 0.13,
+          "position": [
+            -2.5812629735803956,
+            2.776813198851637,
+            -1.134191306573204
+          ]
+        },
+        "ambient": {
+          "sky": "ac9180",
+          "ground": "605045",
+          "intensity": 0.43
+        },
+        "lamp": {
+          "color": "ffcf9c",
+          "intensity": 13.752949118817504,
+          "sharedIntensity": 0.42,
+          "position": [
+            -0.98,
+            0.89,
+            -0.59
+          ],
+          "target": [
+            0.27,
+            0.045,
+            0.12
+          ],
+          "angle": 1.08,
+          "penumbra": 0.93
+        },
+        "shadow": {
+          "window": 0,
+          "lamp": 0.46
+        },
+        "rim": {
+          "color": "abcad3",
+          "intensity": 0.26,
+          "position": [
+            1.35,
+            0.72,
+            1.05
+          ]
+        },
+        "rig": "v17-pinboard",
+        "shadowCasters": 1
+      },
+      "measure": {
+        "paperP95": 186,
+        "edgeP10": 19,
+        "scene": {
+          "p10": 18,
+          "p50": 86,
+          "p95": 208
+        },
+        "ratio": 9.789473684210526
+      }
+    },
+    "360-night": {
+      "camera": "0.1722,1.4514,1.4391",
+      "clock": "21:30",
+      "css": [
+        328,
+        241
+      ],
+      "buffer": [
+        656,
+        482
+      ],
+      "construction": {
+        "rails": 4,
+        "inlays": 4,
+        "linen": {
+          "colorSize": 1024,
+          "normalSize": 1024,
+          "roughness": 0.88
+        },
+        "cards": [
+          {
+            "thicknessMm": 3.5,
+            "stepMm": 5.44,
+            "tiltDeg": -1.6,
+            "texture": 1024,
+            "aniso": 8
+          },
+          {
+            "thicknessMm": 3.5,
+            "stepMm": 10.28,
+            "tiltDeg": 1.2,
+            "texture": 1024,
+            "aniso": 8
+          },
+          {
+            "thicknessMm": 3.5,
+            "stepMm": 7.6,
+            "tiltDeg": -0.8,
+            "texture": 1024,
+            "aniso": 8
+          },
+          {
+            "thicknessMm": 3.5,
+            "stepMm": 10.41,
+            "tiltDeg": 1.5,
+            "texture": 1024,
+            "aniso": 8
+          }
+        ],
+        "cinnabar": 2,
+        "brass": 2,
+        "needles": 4,
+        "yarns": [
+          {
+            "id": "public_exchange:author>person:人物052",
+            "type": "TubeGeometry",
+            "radius": 0.0042,
+            "tubularSegments": 20,
+            "radialSegments": 7,
+            "span": 1.0728660603736773,
+            "drop": 0.05500000023785695,
+            "anchors": [
+              [
+                -0.5080315244699884,
+                0.067942,
+                -0.31047251311034496
+              ],
+              [
+                0.5789949385916907,
+                0.072779,
+                -0.2762175239797547
+              ]
+            ],
+            "knots": 2,
+            "shadow": true,
+            "color": "9e3b33",
+            "albedo": 128,
+            "bump": 128,
+            "roughness": 128
+          },
+          {
+            "id": "person_event:person:人物052>event:人物052/2026-10-29/1",
+            "type": "TubeGeometry",
+            "radius": 0.0036,
+            "tubularSegments": 20,
+            "radialSegments": 7,
+            "span": 0.4448976105979934,
+            "drop": 0.051816296525579585,
+            "anchors": [
+              [
+                0.5789949385916907,
+                0.072779,
+                -0.2762175239797547
+              ],
+              [
+                0.611471613097124,
+                0.07009800000000001,
+                0.1813289365916025
+              ]
+            ],
+            "knots": 2,
+            "shadow": true,
+            "color": "c8b89d",
+            "albedo": 128,
+            "bump": 128,
+            "roughness": 128
+          },
+          {
+            "id": "event_story:event:人物052/2026-10-29/1>story:P110",
+            "type": "TubeGeometry",
+            "radius": 0.0028,
+            "tubularSegments": 20,
+            "radialSegments": 7,
+            "span": 1.0626953028181887,
+            "drop": 0.054999999826961854,
+            "anchors": [
+              [
+                0.611471613097124,
+                0.07009800000000001,
+                0.1813289365916025
+              ],
+              [
+                -0.4618454748557051,
+                0.072912,
+                0.24652415858922322
+              ]
+            ],
+            "knots": 2,
+            "shadow": true,
+            "color": "3d6356",
+            "albedo": 128,
+            "bump": 128,
+            "roughness": 128
+          }
+        ]
+      },
+      "rig": {
+        "from": "night",
+        "to": "night",
+        "weight": 0,
+        "backdrop": "2b3239",
+        "window": {
+          "color": "a3bbcd",
+          "intensity": 0.13,
+          "position": [
+            -2.5812629735803956,
+            2.776813198851637,
+            -1.134191306573204
+          ]
+        },
+        "ambient": {
+          "sky": "ac9180",
+          "ground": "605045",
+          "intensity": 0.43
+        },
+        "lamp": {
+          "color": "ffcf9c",
+          "intensity": 13.752949118817504,
+          "sharedIntensity": 0.42,
+          "position": [
+            -0.98,
+            0.89,
+            -0.59
+          ],
+          "target": [
+            0.27,
+            0.045,
+            0.12
+          ],
+          "angle": 1.08,
+          "penumbra": 0.93
+        },
+        "shadow": {
+          "window": 0,
+          "lamp": 0.46
+        },
+        "rim": {
+          "color": "abcad3",
+          "intensity": 0.26,
+          "position": [
+            1.35,
+            0.72,
+            1.05
+          ]
+        },
+        "rig": "v17-pinboard",
+        "shadowCasters": 1
+      },
+      "measure": {
+        "paperP95": 186,
+        "edgeP10": 19,
+        "scene": {
+          "p10": 18,
+          "p50": 87,
+          "p95": 208
+        },
+        "ratio": 9.789473684210526
+      }
+    }
+  },
+  "errors": [],
+  "warnings": [],
+  "pageErrors": [],
+  "externalRequestLog": []
+}

@@ -1,5 +1,5 @@
 import { BoxGeometry, CanvasTexture, CatmullRomCurve3, CylinderGeometry, DoubleSide,
-  BufferGeometry, Float32BufferAttribute, Group, LatheGeometry, Mesh, MeshPhysicalMaterial,
+  BufferGeometry, Float32BufferAttribute, Group, LatheGeometry, Mesh, MeshBasicMaterial, MeshPhysicalMaterial,
   MeshStandardMaterial, PlaneGeometry, Shape, ShapeGeometry, SphereGeometry, SRGBColorSpace,
   TorusGeometry, TubeGeometry, Vector2, Vector3 } from 'three';
 import { brassSurface, walnutSurface } from './gallery-surfaces.mjs';
@@ -96,7 +96,46 @@ export function mountEphemera(group,w,d,height) {
   }
 }
 
+// A defocused branch silhouette on the linen. The two passes represent the
+// nearby leaves and the broader penumbra from a second, higher spray.
+function leafProjection(scene) {
+  const c=document.createElement('canvas');c.width=768;c.height=384;
+  const ctx=c.getContext('2d');
+  const leaf=(x,y,length,width,angle)=>{
+    ctx.save();ctx.translate(x,y);ctx.rotate(angle);
+    ctx.beginPath();ctx.ellipse(0,0,length,width,0,0,Math.PI*2);ctx.fill();
+    ctx.restore();
+  };
+  for(const [dx,dy,blur,opacity] of [[0,0,6,.60],[-74,24,13,.30]]) {
+    ctx.save();ctx.translate(dx,dy);
+    ctx.filter='blur('+blur+'px)';
+    ctx.fillStyle='rgba(48,57,47,'+opacity+')';
+    ctx.strokeStyle=ctx.fillStyle;ctx.lineWidth=3;
+    ctx.beginPath();ctx.moveTo(819,9);ctx.bezierCurveTo(623,23,525,179,244,233);ctx.stroke();
+    for(const [x,y,l,w,angle] of [[658,57,42,16,-.97],[610,104,45,17,.53],
+      [566,118,36,16,-1.19],[509,161,42,18,.61],[461,161,32,14,-1.25],
+      [400,203,36,17,.64],[351,209,30,12,-1.04],[291,226,26,11,-.61]]) leaf(x,y,l,w,angle);
+    ctx.restore();
+  }
+  // The shadow plane ends inside the frame; feather its crop into the linen.
+  ctx.globalCompositeOperation='destination-in';
+  const fade=ctx.createLinearGradient(0,0,c.width,0);
+  fade.addColorStop(0,'transparent');fade.addColorStop(.16,'black');
+  fade.addColorStop(.88,'black');fade.addColorStop(1,'transparent');
+  ctx.fillStyle=fade;ctx.fillRect(0,0,c.width,c.height);
+  const fadeY=ctx.createLinearGradient(0,0,0,c.height);
+  fadeY.addColorStop(0,'transparent');fadeY.addColorStop(.20,'black');fadeY.addColorStop(1,'black');
+  ctx.fillStyle=fadeY;ctx.fillRect(0,0,c.width,c.height);
+  const texture=new CanvasTexture(c);texture.colorSpace=SRGBColorSpace;
+  const mat=new MeshBasicMaterial({map:texture,color:'#4f5145',transparent:true,depthWrite:false,toneMapped:false});
+  const geo=new PlaneGeometry(.78,.39);geo.rotateX(-Math.PI/2);
+  const shadow=put(scene,geo,mat,.49,.0497,-.263);
+  shadow.castShadow=shadow.receiveShadow=false;
+  return shadow;
+}
+
 export function createWorkbench(scene) {
+  const dapple=leafProjection(scene);
   const desk=assembly(scene,0,-.034,0);
   const wood=walnutSurface(8), brass=brassSurface();
   const top=new PlaneGeometry(9,6);top.rotateX(-Math.PI/2);
@@ -105,7 +144,7 @@ export function createWorkbench(scene) {
   const profile=[[0,0],[.121,0],[.132,.009],[.131,.018],[.107,.028],[.076,.034],
     [.039,.038],[.027,.058],[.017,.063],[.015,.296],[.030,.308],[0,.315]];
   put(lamp,new LatheGeometry(profile.map(([x,y])=>new Vector2(x,y)),56),brass,0,0,0);
-  const shade=stock('#d8c5a0',.73);shade.side=DoubleSide;
+  const shade=stock('#c7b28c',.63);shade.side=DoubleSide;shade.flatShading=true;
   const points=[],indices=[];
   for(let i=0;i<=96;i++){
     const a=i*Math.PI/48, pleat=i%2?.94:1;
@@ -167,5 +206,9 @@ export function createWorkbench(scene) {
   rod(pencil,[0,0,-.17],[0,0,.13],.009,wood,.009,6);
   rod(pencil,[0,0,.13],[0,0,.161],.009,stock('#c7aa80'),.0023,6);
   rod(pencil,[0,0,.161],[0,0,.171],.0023,stock('#333530'),0,8);
-  return strength=>{shade.emissive.set('#edb879');shade.emissiveIntensity=strength;};
+  return (strength,daylight)=>{
+    shade.emissive.set('#edb879'); shade.emissiveIntensity=strength*.34;
+    dapple.visible=daylight>.001;
+    dapple.material.opacity=.22*daylight;
+  };
 }

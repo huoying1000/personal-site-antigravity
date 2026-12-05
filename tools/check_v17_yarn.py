@@ -156,7 +156,10 @@ def main():
             with audit.page(width) as page:
                 c=board(audit,page,alias,clock)
                 data=metric(c,"construction")["yarns"]
-                assert [r["color"] for r in data]==["9e3528","a8875a","496250"]
+                palette=["9e3b33","c8b89d","3d6356"] if "roughness" in data[0] else ["9e3528","a8875a","496250"]
+                assert [r["color"] for r in data]==palette
+                if "roughness" in data[0]:
+                    assert all(r["roughness"]==128 for r in data)
                 for r in data:
                     assert r["type"]=="TubeGeometry" and r["knots"]==2 and r["shadow"]
                     assert (r["tubularSegments"],r["radialSegments"],r["albedo"],r["bump"])==(20,7,128,128)

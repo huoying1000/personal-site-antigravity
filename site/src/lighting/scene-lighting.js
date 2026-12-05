@@ -16,9 +16,20 @@ const roomGrades = {
 const roomWindow = new Vector3(-1.42,.83,-.24).normalize();
 const mapProfile={
   windowBias:[-1.40,1.05,.54], windowGain:1.16, ambientGain:.91,
-  source:[.76,.72,.44],target:[.10,.07,.015],gain:2.22,angle:.71,
-  cool:[-.80,.83,-.15],coolPower:.145,dark:'#252e34',day:'#cec4b2',
+  source:[-.98,.89,-.59],target:[.27,.045,.12],gain:1.16,angle:1.08,penumbra:.93,
+  cool:[1.35,.72,1.05],coolPower:.145,dark:'#252e34',day:'#cec4b2',
 };
+// Sky, reflected wood, window, sky/window power, practical fraction, moon rim.
+const mapGrades={
+  predawn:    ['#bccde0','#746259','#adc2da',1.05,.72,.28,.18],
+  morning:    ['#f0f4f4','#c6bfb3','#fff1db',1.95,1.62,0,.12],
+  noon:       ['#f4f6f5','#d0c9bd','#fff9ee',2.18,1.95,0,.10],
+  afternoon:  ['#eef3f4','#c1bbae','#fff1dc',1.94,1.88,0,.15],
+  dusk:       ['#c6b3a8','#8e7361','#ffb578',1.02,1.31,.50,.16],
+  night:      ['#ac9180','#605045','#a3bbcd',.43,.13,1,.26],
+  late_night: ['#a18677','#51443c','#8caabe',.42,.12,.62,.18],
+};
+const galleryWindow=new Vector3(-1.32,1.42,-.58).normalize();
 const study={room:roomProfile,map:mapProfile};
 
 const roomLampDistance = Math.hypot(...lampFixture.source.map((value, i) => value - lampFixture.target[i]));
@@ -148,13 +159,29 @@ export function connectSceneLighting({ kind, scene, sky, windowLight, canvas, in
         lamp.intensity+=sunset*(.42*.5-.18)*scale**lamp.decay*fixture.gain;
         roomAmbient = sky.intensity;
       } else if (kind === 'map') {
-        sky.intensity *= MathUtils.lerp(1.06,.66,night);
-        windowLight.intensity *= MathUtils.lerp(1,.37,night);
-        lamp.color.lerp(tint.set('#ffc184'),night*.58);
+        const {first,second,mix}=next.gallery;
+        const a=mapGrades[first], b=mapGrades[second];
+        sky.color.set(a[0]).lerp(tint.set(b[0]),mix);
+        sky.groundColor.set(a[1]).lerp(tint.set(b[1]),mix);
+        windowLight.color.set(a[2]).lerp(tint.set(b[2]),mix);
+        sky.intensity=MathUtils.lerp(a[3],b[3],mix);
+        windowLight.intensity=MathUtils.lerp(a[4],b[4],mix);
+        const sunset=(first==='dusk'?1-mix:0)+(second==='dusk'?mix:0);
+        windowLight.position.copy(galleryWindow);
+        windowLight.position.y*=1-.65*sunset;
+        windowLight.position.normalize().multiplyScalar(fixture.windowDistance);
+        lamp.intensity=.42*MathUtils.lerp(a[5],b[5],mix)*scale**lamp.decay*fixture.gain;
+        lamp.color.set('#ffcf9c');
+        coldRim.color.set('#abcad3');
+        coldRim.intensity=MathUtils.lerp(a[6],b[6],mix);
       }
     }
     const shadowBlend=MathUtils.smoothstep(source.intensity,.10,.24);
     const weights=profile?{window:1-shadowBlend,lamp:shadowBlend}:shadowWeights(source.intensity);
+    if(kind==='map') {
+      weights.window*=.48;
+      weights.lamp*=.46;
+    }
     let low = false;
     try { low = !!profile && localStorage.getItem('v12:desk-quality:1') === 'low'; } catch {}
     const resolution = pixels => low ? Math.max(512, pixels / 2) : pixels;

@@ -54,7 +54,7 @@ export function dressMapWood(board, pbr) {
 
 export function buildPinboard(board,w,d,pbr,maxAniso=8) {
   const wood=new MeshStandardMaterial({color:'#3e2820',roughness:.58});
-  const back=new MeshStandardMaterial({color:'#38251e',roughness:.74});
+  const back=new MeshStandardMaterial({color:'#483a30',emissive:'#372e26',emissiveIntensity:.21,roughness:.74});
   const brass=brassSurface(maxAniso);
   const x=w/2, z=d/2, r=railWidth;
   solid(board,new BoxGeometry(w-.011,.055,d-.011),back,0,.002);
@@ -215,7 +215,8 @@ export function createMapStudio(scene) {
   scene.add(backdrop);
   return ({first,second,mix})=>{
     const lampOutput={predawn:.28,morning:0,noon:0,afternoon:0,dusk:.5,night:1,late_night:.62};
-    illuminateShade(lampOutput[first]*(1-mix)+lampOutput[second]*mix);
+    const sun={predawn:0,morning:1,noon:0,afternoon:.87,dusk:0,night:0,late_night:0};
+    illuminateShade(lampOutput[first]*(1-mix)+lampOutput[second]*mix,sun[first]*(1-mix)+sun[second]*mix);
     const {inner,outer}=backdrop.material.uniforms;
     inner.value.copy(stops[first][0]).lerp(stops[second][0],mix);
     outer.value.copy(stops[first][1]).lerp(stops[second][1],mix);

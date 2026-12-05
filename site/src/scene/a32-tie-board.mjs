@@ -132,9 +132,9 @@ function drawMount(parent,at,metal,bolt,size=.068,washer){
 }
 
 const yarnTypes = {
-  public_exchange: { color:'#9e3528', radius:.0042 },
-  person_event: { color:'#a8875a', radius:.0036 },
-  event_story: { color:'#496250', radius:.0028 },
+  public_exchange: { color:'#9e3b33', radius:.0042 },
+  person_event: { color:'#c8b89d', radius:.0036 },
+  event_story: { color:'#3d6356', radius:.0028 },
 };
 
 function spunCotton(bump, repeat, maxAniso) {
@@ -144,7 +144,7 @@ function spunCotton(bump, repeat, maxAniso) {
       const twist=2*Math.PI*(x/w+3*y/h);
       const strand=.5+.5*Math.cos(twist);
       const fiber=Math.sin(8*twist+2*Math.sin(2*Math.PI*y/h));
-      const gray=bump ? 70+140*strand+15*fiber : 208+39*strand+7*fiber;
+      const gray=bump ? 152+82*strand+11*fiber : 208+39*strand+7*fiber;
       const i=4*(y*w+x);
       pixels.data.set([gray,gray,gray,255],i);
     }
@@ -202,10 +202,11 @@ function hangYarn(group,from,to,kind,maxAniso,papers) {
   const end=to.clone().addScaledVector(direction,-loopRadius);
   const curve=hangingSpine(start,end,radius,papers);
   const repeats=Math.round(curve.getLength()/.010);
+  const twist=spunCotton(true,repeats,maxAniso);
   const material=new MeshStandardMaterial({
     color, emissive:'#eab374', emissiveIntensity:0, roughness:.92,
-    map:spunCotton(false,repeats,maxAniso), bumpMap:spunCotton(true,repeats,maxAniso),
-    bumpScale:.00048, transparent:true,
+    map:spunCotton(false,repeats,maxAniso), bumpMap:twist, roughnessMap:twist,
+    bumpScale:.00068, transparent:true,
   });
   const tube=mesh(group,new TubeGeometry(curve,20,radius,7,false),material,0,0,0);
   const shade=new Color(color);
@@ -287,7 +288,8 @@ export function createTieBoard(config,compact,low,opts=null){
   for(let i=0;i<positions.length;i++){
     const [x,z]=positions[i];
     const id=config.edges[Math.max(0,i-1)].id;
-    const width=i===0?.265:.346, depth=.200;
+    const width=i===0?(compact?.22:.265):(compact?.305:.346);
+    const depth=compact?.175:.200;
     const {offset}=cardPose(config.person.id+':'+i);
     const tilt=[-1.6,1.2,-.8,1.5][i]*Math.PI/180;
     const holder=new Group();

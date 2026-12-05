@@ -296,7 +296,7 @@ export function mountMapScene(canvas, signal, onFailure) {
         return {id,type:tube.geometry.type,radius,tubularSegments,radialSegments,
           span:Math.hypot(b.x-a.x,b.z-a.z),drop:mid.z-(a.z+b.z)/2,anchors:loops.map(k=>k.position.toArray()),
           knots:loops.length,shadow:tube.castShadow,color:tube.material.color.getHexString(),
-          albedo:tube.material.map.image.width,bump:tube.material.bumpMap.image.width};
+          albedo:tube.material.map.image.width,bump:tube.material.bumpMap.image.width,roughness:tube.material.roughnessMap?.image.width};
       });
       canvas.dataset.mapConstruction=JSON.stringify(build);
       dirty = true;

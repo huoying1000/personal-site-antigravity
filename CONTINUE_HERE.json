@@ -1,6 +1,6 @@
 {
   "task": "立体手记 · Google Antigravity 整站美术交接",
-  "phase": "V17 Gate D-2 返工 · 15.5",
+  "phase": "V17 Gate D-2 返工 · 15.6",
   "date": "2026-12-05",
   "additionalCostCny": 0,
   "deployed": false,
@@ -133,7 +133,7 @@
     ]
   },
   "source": "site/",
-  "preview": "http://127.0.0.1:4365/#map/person/052",
+  "preview": "http://127.0.0.1:4366/#map/person/052",
   "author": {
     "wideLayout": null,
     "narrowLayout": null,
@@ -199,10 +199,10 @@
     "prompt": "启动提示词.txt",
     "result": "交付/README.md",
     "visualEvidenceDir": "交付/V17_视觉验收/GateD2",
-    "verificationReport": "交付/V17_视觉验收/GateD2/15.5-audit.json",
-    "summary": "交付/V17_视觉验收/GateD2/15.5.md"
+    "verificationReport": "交付/V17_视觉验收/GateD2/15.6-audit.json",
+    "summary": "交付/V17_视觉验收/GateD2/15.6.md"
   },
-  "next": "同档进入 15.6 七时段柔光与悬链精修。",
+  "next": "等待作者手动切换至 gpt-6.2-sol / high 并回复「继续」，随后执行 15.7。",
   "scope": "Windows 本机生产构建、回环预览和 codex/v17-immersion 工作分支",
   "v17": {
     "sourceSha": "ca7419cae72b75e431ecc228fd78f698eac82394",
@@ -210,8 +210,8 @@
     "baseline": "回退预览/V16基线",
     "workOrderRef": "8b2eddfef51e5584145ac7a5c3b0994323a08217",
     "additionalCostCny": 0,
-    "stage": "15.5",
-    "status": "same_model_continue",
+    "stage": "15.6",
+    "status": "awaiting_manual_model_switch",
     "gateA2": {
       "sha": "40672bb45e618ed3e7a0a82f7c951e1ad6eb3fac",
       "authorDecision": "approved",
@@ -219,14 +219,14 @@
     },
     "actualModel": "gpt-6.2-astra",
     "actualEffort": "high",
-    "report": "交付/V17_视觉验收/GateD2/15.5.md",
-    "runtimeReport": "交付/V17_视觉验收/GateD2/15.5-linen.json",
-    "routeReport": "交付/V17_视觉验收/GateD2/15.5-audit.json",
-    "snapshot": "版本快照/V17_15_5_艺廊亚麻展板.zip",
+    "report": "交付/V17_视觉验收/GateD2/15.6.md",
+    "runtimeReport": "交付/V17_视觉验收/GateD2/15.6-linen.json",
+    "routeReport": "交付/V17_视觉验收/GateD2/15.6-audit.json",
+    "snapshot": "版本快照/V17_15_6_七时段艺廊柔光.zip",
     "nextStageRange": [
-      "15.6"
+      "15.7"
     ],
-    "preview": "http://127.0.0.1:4365/#map/person/052",
+    "preview": "http://127.0.0.1:4366/#map/person/052",
     "unmeasured": [
       "移动真机及其 GPU",
       "Safari／WebKit",
@@ -234,8 +234,8 @@
       "真实扬声器听感",
       "驱动进程级显存字节"
     ],
-    "stageBaseSha": "a9c4bf332b4f3027b69c9d7d31a22d578f62ca2a",
-    "candidateManifestSha256": "6b5f29582841ec1f741dc707d88b94fe3ee4cfd96e789f4e7dc449a8c3f54e6d",
+    "stageBaseSha": "3a7dd88e19dee465b71fa15fbf4112e7fde57d38",
+    "candidateManifestSha256": "02816e9c2198c4d8092231d623efbbe2ac3dc8c180532f916bb6cfe7849add77",
     "gateB2": {
       "sha": "2e11f9d4793a4d3b3601e5a2b7c2fb5c8ee5573a",
       "authorDecision": "approved",
@@ -272,9 +272,9 @@
       "approvalSource": "作者在当前对话确认已联合审定通过",
       "approvedCandidate": "b95165a785ee2fdbe8ade997606bd600afa1791f"
     },
-    "previewDist": "回退预览/15.5/final/dist",
-    "candidateManifest": "交付/V17_视觉验收/GateD2/15.5-members.json",
-    "snapshotReceipt": "交付/V17_视觉验收/GateD2/15.5-snapshot.json",
+    "previewDist": "回退预览/15.6/final/dist",
+    "candidateManifest": "交付/V17_视觉验收/GateD2/15.6-members.json",
+    "snapshotReceipt": "交付/V17_视觉验收/GateD2/15.6-snapshot.json",
     "rollback": {
       "14.6": {
         "commit": "e8f9f1e8fce4f5677eb2fdab2c32deef6cb74aea",
@@ -325,9 +325,16 @@
         "dist": "回退预览/15.4/final/dist",
         "snapshot": "版本快照/V17_GateD_3D软木悬链案板.zip",
         "snapshotSha256": "e8e52369d5e785f36df19856ff472c36c8c2b4eb445449fa133877091111d66d"
+      },
+      "15.5": {
+        "commit": "3a7dd88e19dee465b71fa15fbf4112e7fde57d38",
+        "preview": "http://127.0.0.1:4365/#map/person/052",
+        "dist": "回退预览/15.5/final/dist",
+        "snapshot": "版本快照/V17_15_5_艺廊亚麻展板.zip",
+        "snapshotSha256": "3b0525e37dd9fc940e0e649542366568e5bda9d14376d7ec2d1c14d31e5eb3e2"
       }
     },
-    "nextModel": "gpt-6.2-astra / high",
+    "nextModel": "gpt-6.2-sol / high",
     "gateD": {
       "stage": "15.4",
       "status": "rework_requested",
@@ -346,8 +353,22 @@
       "siteRoutesPassed": 18,
       "protectedFilesByteIdentical": 160
     },
-    "flightReport": "交付/V17_视觉验收/GateD2/15.5-flight.json",
-    "snapshotSha256": "3b0525e37dd9fc940e0e649542366568e5bda9d14376d7ec2d1c14d31e5eb3e2",
-    "snapshotVerifiedFiles": 2038
+    "flightReport": "交付/V17_视觉验收/GateD2/15.6-flight.json",
+    "snapshotSha256": "92a157f83afc2c8ab6d981221e89a933ca88c164456a1264ed71fedc0a00eb39",
+    "snapshotVerifiedFiles": 2048,
+    "gateD2": {
+      "stage": "15.6",
+      "status": "awaiting_manual_model_switch",
+      "next": "15.7",
+      "nextModel": "gpt-6.2-sol / high",
+      "siteRoutesPassed": 18,
+      "aliasesSearched": 155,
+      "releaseCycles": 5,
+      "protectedFilesByteIdentical": 160,
+      "nightCanvasContrast": 9.285714285714286,
+      "lateNightCanvasContrast": 11.8,
+      "lightingComparison": "交付/V17_视觉验收/GateD2/15.6-gate-d-lighting.jpg",
+      "yarnReport": "交付/V17_视觉验收/GateD2/15.6-yarn.json"
+    }
   }
 }
