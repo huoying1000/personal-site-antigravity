@@ -202,31 +202,33 @@
     "verificationReport": "交付/首轮视觉验收/verification_report.json",
     "summary": "交接核对.md"
   },
-  "next": "作者与 Antigravity 联合过目翻书、阅读及独立手记，再明确放行下一批次。",
+  "next": "同档继续 13.6 真实翻页。",
   "scope": "私有 Linux 工作区与回环预览",
   "v17": {
     "sourceSha": "ca7419cae72b75e431ecc228fd78f698eac82394",
     "v16MainSha": "b8e52a99568763351d521d662b6e72c5bd7f8963",
     "baseline": "回退预览/V16基线",
-    "workOrderRef": "f35f76f345f33b46718a23ebe39740c2d1f08ceb",
+    "workOrderRef": "5e2c41406950ae8f83cfbaa0cc74eb8d6de3d3f1",
     "additionalCostCny": 0,
-    "stage": "13.4",
-    "status": "awaiting_gate_b_review",
+    "stage": "13.5",
+    "status": "ready_for_13_6",
     "gateA2": {
       "sha": "40672bb45e618ed3e7a0a82f7c951e1ad6eb3fac",
       "authorDecision": "approved",
       "snapshotSha256": "a21460d379b168988180c8bba302ad97183990ea903e946472d02e7f55e57610"
     },
-    "actualModel": "gpt-6.2-sol",
-    "actualEffort": "medium",
-    "report": "交付/V17_GateB_翻书转场与桌案阅读_审核简报.md",
-    "runtimeReport": "交付/V17_视觉验收/GateB/targeted.json",
-    "routeReport": "交付/V17_视觉验收/GateB/v17_audit_report.json",
-    "snapshot": "版本快照/V17_GateB_翻书与立体阅读.zip",
-    "nextStageRange": [],
-    "nextModel": null,
-    "nextEffort": null,
-    "preview": "http://127.0.0.1:4336/",
+    "actualModel": "gpt-6.2-astra",
+    "actualEffort": "high",
+    "report": "交付/V17_视觉验收/GateB2/13.5.md",
+    "runtimeReport": "交付/V17_视觉验收/GateB2/reader-requests.json",
+    "routeReport": "交付/V17_视觉验收/GateB2/13.5-routes.json",
+    "snapshot": "版本快照/V17_13_5_七时段实景阅读案台.zip",
+    "nextStageRange": [
+      "13.6"
+    ],
+    "nextModel": "gpt-6.2-astra",
+    "nextEffort": "high",
+    "preview": null,
     "unmeasured": [
       "移动真机与 GPU",
       "Safari",
@@ -234,7 +236,7 @@
       "驱动显存与长时内存",
       "作者和 Antigravity 审定"
     ],
-    "stageBaseSha": "cb5921943dcde67d19d221a9072bc8e86a90d99e",
-    "candidateManifestSha256": "eb34528a091e33361914b70a76552f63fa61c448f8115a1c581d8a3cd4d4501c"
+    "stageBaseSha": "a2f9b5d8811f71292359ed0f3ae5c15822126b1e",
+    "candidateManifestSha256": "a6d86a077003cbe05d9a243d2d50537007ca043e55e7f7b58e84990c4d903379"
   }
 }
