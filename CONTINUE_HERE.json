@@ -1,6 +1,6 @@
 {
   "task": "立体手记 · Google Antigravity 整站美术交接",
-  "phase": "V17 批次 C · Gate C 技术验收完成，待联合审定",
+  "phase": "V17 14.7 · Gate C-2 等待作者与 Antigravity 联合复审",
   "date": "2026-12-05",
   "additionalCostCny": 0,
   "deployed": false,
@@ -133,7 +133,7 @@
     ]
   },
   "source": "site/",
-  "preview": "http://127.0.0.1:4285/",
+  "preview": "http://127.0.0.1:4347/#spaces",
   "author": {
     "wideLayout": null,
     "narrowLayout": null,
@@ -198,42 +198,42 @@
     "workingStyle": "origin/handoff/project-working-style:PROJECT_WORKING_STYLE.md",
     "prompt": "启动提示词.txt",
     "result": "交付/README.md",
-    "visualEvidenceDir": "交付/首轮视觉验收/",
-    "verificationReport": "交付/首轮视觉验收/verification_report.json",
-    "summary": "交接核对.md"
+    "visualEvidenceDir": "交付/V17_视觉验收/GateC2",
+    "verificationReport": "交付/V17_视觉验收/GateC2/14.7-v17_audit_report.json",
+    "summary": "交付/V17_GateC2_电影级微缩艺廊屋_审核简报.md"
   },
-  "next": "作者和 Antigravity 联合审定 Gate C。通过后读取卷四和下一阶段 15.1 的执行档位。",
-  "scope": "私有 Linux 工作区与回环预览",
+  "next": "请作者与 Antigravity 联合复审 Gate C-2。收到明确通过后再开始后续批次。",
+  "scope": "Windows 本机生产构建、回环预览和 codex/v17-immersion 工作分支",
   "v17": {
     "sourceSha": "ca7419cae72b75e431ecc228fd78f698eac82394",
     "v16MainSha": "b8e52a99568763351d521d662b6e72c5bd7f8963",
     "baseline": "回退预览/V16基线",
     "workOrderRef": "a495ce19817765f4cd24510f0a6509da902d2c94",
     "additionalCostCny": 0,
-    "stage": "14.6",
-    "status": "awaiting_model_switch",
+    "stage": "14.7",
+    "status": "awaiting_joint_review",
     "gateA2": {
       "sha": "40672bb45e618ed3e7a0a82f7c951e1ad6eb3fac",
       "authorDecision": "approved",
       "snapshotSha256": "a21460d379b168988180c8bba302ad97183990ea903e946472d02e7f55e57610"
     },
-    "actualModel": "gpt-6.2-astra",
+    "actualModel": "gpt-6.2-sol",
     "actualEffort": "high",
-    "report": "交付/V17_视觉验收/GateC2/14.6.md",
-    "runtimeReport": "交付/V17_视觉验收/GateC2/14.6-lighting.json",
-    "routeReport": "交付/V17_视觉验收/GateC2/14.6-v17_audit_report.json",
-    "snapshot": "版本快照/V17_14.6_七时段摄影棚环幕.zip",
-    "nextStageRange": [
-      "14.7"
-    ],
-    "preview": "http://127.0.0.1:4346/#spaces",
+    "report": "交付/V17_GateC2_电影级微缩艺廊屋_审核简报.md",
+    "runtimeReport": "交付/V17_视觉验收/GateC2/14.7-all.json",
+    "routeReport": "交付/V17_视觉验收/GateC2/14.7-v17_audit_report.json",
+    "snapshot": "版本快照/V17_GateC2_画满级微缩艺廊屋.zip",
+    "nextStageRange": [],
+    "preview": "http://127.0.0.1:4347/#spaces",
     "unmeasured": [
-      "移动真机、Safari、实机读屏",
-      "驱动进程级显存字节",
-      "14.7 及 Gate C-2 联合复审"
+      "移动真机及其 GPU",
+      "Safari／WebKit",
+      "实机读屏",
+      "真实扬声器听感",
+      "驱动进程级显存字节"
     ],
-    "stageBaseSha": "424268f0fa92fee8dd6b5aca8615049a6fb040a5",
-    "candidateManifestSha256": "fdc71a2efb6584a3008cd6036ebe4ad4aba31e5b509702c9b02ccd9892c08e2d",
+    "stageBaseSha": "e8f9f1e8fce4f5677eb2fdab2c32deef6cb74aea",
+    "candidateManifestSha256": "0c227e276f7806ba2e1e3790b1dfdd191c58e37122c7eead0bcbf4c555fa8963",
     "gateB2": {
       "sha": "2e11f9d4793a4d3b3601e5a2b7c2fb5c8ee5573a",
       "authorDecision": "approved",
@@ -246,9 +246,49 @@
       "nightContrast": 6.8125
     },
     "gateC2": {
-      "stage": "14.6",
-      "nextModel": "gpt-6.2-sol / high",
-      "authorDecision": "pending"
-    }
+      "stage": "14.7",
+      "authorDecision": "pending",
+      "antigravityDecision": "pending",
+      "technicalVerdict": "PASS_ROOM_SCOPE",
+      "siteRoutesPassed": 18,
+      "objectHitAndRefocus": {
+        "1440": 6,
+        "390": 6
+      },
+      "releasedContexts": 5,
+      "roomNightContrast": 9.1,
+      "roomLateNightContrast": 8.75,
+      "minUiContrast": 9.51,
+      "minFolioContrast": 8.43,
+      "protectedFilesByteIdentical": 160,
+      "rawFrames": "交付/V17_视觉验收/GateC2/14.7-raw",
+      "sevenClocks": "交付/V17_视觉验收/GateC2/00_room_seven_clocks.png",
+      "laterGateCriteria": [
+        "图谱同位视觉差异、62vh、悬链 TubeGeometry",
+        "散页 3D 跟手 Tilt"
+      ]
+    },
+    "previewDist": "回退预览/14.7/final/dist",
+    "candidateManifest": "交付/V17_视觉验收/GateC2/14.7-members.json",
+    "snapshotReceipt": "交付/V17_视觉验收/GateC2/14.7-snapshot.json",
+    "rollback": {
+      "14.6": {
+        "commit": "e8f9f1e8fce4f5677eb2fdab2c32deef6cb74aea",
+        "preview": "http://127.0.0.1:4346/#spaces",
+        "dist": "回退预览/14.6/candidate/dist",
+        "snapshot": "版本快照/V17_14.6_七时段摄影棚环幕.zip"
+      },
+      "gateC": {
+        "commit": "b7b6bbe",
+        "preview": "http://127.0.0.1:4344/#spaces",
+        "dist": "回退预览/14.4/交付版"
+      },
+      "v16": {
+        "preview": "http://127.0.0.1:4348/",
+        "dist": "回退预览/V16基线"
+      }
+    },
+    "snapshotSha256": "2cb5541a8739912da8f00b4b19c13186e08e762af782227c0c85c37bc879e268",
+    "snapshotVerifiedFiles": 1982
   }
 }

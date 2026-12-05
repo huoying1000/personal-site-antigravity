@@ -1,4 +1,4 @@
-import { useRef, useSyncExternalStore } from 'react';
+import { useEffect, useId, useRef, useState, useSyncExternalStore } from 'react';
 import { lightingStore } from './lighting-store.js';
 import { daylight } from './lighting-presets.js';
 import './lighting-control.css';
@@ -27,7 +27,7 @@ const galleryOptions = [
   daylight[0],
 ];
 
-export function GalleryHours({label = "书房时段"}) {
+export function GalleryHours({label = "书房时段", onChoose}) {
   const { mode } = useSyncExternalStore(lightingStore.subscribe, lightingStore.getSnapshot);
   const selected = mode === 'day' ? 'afternoon' : mode;
   const buttons = useRef([]);
@@ -49,11 +49,58 @@ export function GalleryHours({label = "书房时段"}) {
   return <div className="gallery-hours">
     <div className="gallery-hours-options" role="radiogroup" aria-label={label}>
       {galleryOptions.map(({id,label},index)=><button key={id} type="button" role="radio"
-        aria-checked={selected===id} tabIndex={selected===id?0:-1}
+        data-light-option={id} aria-checked={selected===id} tabIndex={selected===id?0:-1}
         ref={button=>{buttons.current[index]=button;}} onKeyDown={event=>navigate(event,index)}
-        onClick={()=>select(id)}>{label}</button>)}
+        onClick={()=>{ select(id); onChoose?.(); }}>{label}</button>)}
     </div>
     <span className="gallery-announce" role="status">{selected==='auto'?''
       : '已切换至'+galleryOptions.find(option=>option.id===selected)?.label}</span>
+  </div>;
+}
+
+export function RoomHours() {
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  const picker = useRef(null);
+  const trigger = useRef(null);
+
+  function close() {
+    setOpen(false);
+    trigger.current?.focus({ preventScroll: true });
+  }
+
+  useEffect(() => {
+    if (!open) return;
+    const outside = event => {
+      if (!picker.current?.contains(event.target)) setOpen(false);
+    };
+    document.addEventListener('pointerdown', outside);
+    return () => document.removeEventListener('pointerdown', outside);
+  }, [open]);
+
+  useEffect(() => {
+    if (open && trigger.current?.getClientRects().length) {
+      picker.current?.querySelector('[aria-checked="true"]')?.focus({ preventScroll: true });
+    }
+  }, [open]);
+
+  return <div className="room-hours" ref={picker} data-open={open}
+    onBlur={event => {
+      if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+    }}
+    onKeyDown={event => {
+      if (!open || event.key !== 'Escape') return;
+      event.preventDefault();
+      event.stopPropagation();
+      close();
+    }}>
+    <button type="button" className="room-hours-trigger" ref={trigger} onClick={() => setOpen(!open)}
+      aria-expanded={open} aria-controls={id}>
+      <span className="room-clock-icon" aria-hidden="true" />光照
+    </button>
+    <div className="room-hours-panel" id={id}>
+      <span className="room-hours-label" aria-hidden="true">光照</span>
+      <GalleryHours label="场景光照" onChoose={open ? close : undefined} />
+    </div>
   </div>;
 }

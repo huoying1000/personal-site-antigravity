@@ -10,7 +10,7 @@ from PIL import Image, ImageDraw, ImageFont
 from playwright.sync_api import sync_playwright
 
 from check_v17_room_asset import physical_point
-from check_v17_room_stage import OUT, ROOT, TARGETS, present
+from check_v17_room_stage import OUT, ROOT, TARGETS, present, select_room_light
 from blender.check_v17_assets import serve
 from site_audit import Audit, launch
 
@@ -28,8 +28,8 @@ def idle(page,canvas):
     return int(canvas.get_attribute("data-room-frames"))
 
 
-def enter(audit,page):
-    audit.goto(page,"spaces")
+def enter(audit,page,*,base=None):
+    audit.goto(page,"spaces",base=base)
     page.locator(".room-launch,.room-stage").first.wait_for()
     if page.locator(".room-launch").is_visible():
         page.locator(".room-launch").click()
@@ -57,7 +57,7 @@ def main(dist,raw,output=None):
             audit.current=f"camera-{width}"
             with audit.page(width) as page:
                 c=enter(audit,page)
-                page.locator('.spaces-overlay select[aria-label="场景光照"]').select_option("day")
+                select_room_light(page, "day")
                 row=data[str(width)]={"gpu":c.get_attribute("data-room-renderer"),"objects":{}}
                 home=eye(c)
                 if width==1440:

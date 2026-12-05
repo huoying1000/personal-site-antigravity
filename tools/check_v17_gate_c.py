@@ -12,7 +12,7 @@ from playwright.sync_api import sync_playwright
 from blender.check_v17_assets import serve
 from check_v17_room_asset import physical_point
 from check_v17_room_camera import enter, idle
-from check_v17_room_stage import OUT, ROOT, TARGETS
+from check_v17_room_stage import OUT, ROOT, TARGETS, select_room_light
 from site_audit import Audit, launch
 from v17_visual_audit import montage
 
@@ -63,7 +63,7 @@ def collect(page, canvas):
 
 
 def clock(page, mode):
-    page.locator('.spaces-overlay select[aria-label="场景光照"]').select_option(mode)
+    select_room_light(page, mode)
     canvas=page.locator('.room-stage[data-status=ready] canvas')
     if canvas.count() and canvas.get_attribute('data-beam') is not None:
         page.wait_for_function("mode=>document.querySelector('.room-canvas')?.dataset.lightMode===mode",arg=mode)
@@ -142,12 +142,16 @@ def resource_cycles(audit, exercise_day=False):
                 c = page.locator(".room-stage[data-status=ready] canvas")
                 c.wait_for()
                 page.wait_for_function("Number(document.querySelector('.room-canvas')?.dataset.roomFrames)>0")
+            daylight_assets = {}
             if exercise_day:
                 # Allocate the daylight shaft and mote buffers on every visit,
                 # including visits which restored the preceding manual night setting.
                 clock(page,"day")
                 page.wait_for_function("document.querySelector('.room-canvas')?.dataset.dust==='24'")
                 idle(page,c)
+                beam, dust = c.evaluate("c=>[+c.dataset.beam,+c.dataset.dust]")
+                assert beam > 0 and dust == 24, (beam, dust)
+                daylight_assets = {"dayBeam": beam, "dayDust": dust}
             clock(page,"night")
             open_target(page, "make")
             assert page.url.endswith("#space=make")
@@ -162,7 +166,7 @@ def resource_cycles(audit, exercise_day=False):
                 sceneBuffers:r.buffers.size
             })).at(-1)""")
             assert gpu["rendererAfterDispose"]["geometries"] == 0 and gpu["sceneTextures"] == gpu["sceneBuffers"] == 0, gpu
-            samples.append({"cycle":cycle+1,"mounted":[counts["geometries"],counts["textures"]],**gpu})
+            samples.append({"cycle":cycle+1,"mounted":[counts["geometries"],counts["textures"]],**daylight_assets,**gpu})
         assert len({tuple(row["mounted"]) for row in samples}) == 1,samples
         return samples
 

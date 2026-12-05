@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { beginCue, cancelCue } from '../audio/site-audio.js';
+import { SPACES } from '../space-routes.js';
 import { roomHotspots } from './room-hotspots.js';
 import './room-stage.css';
 
@@ -283,8 +284,13 @@ export function RoomStage({ room, drawer, onToggle, withDrawer }) {
   const failed = room.status !== 'ready' && room.status !== 'loading';
   return <section ref={room.root} className="room-stage" aria-label="纸木房间" data-phase={room.phase} data-status={room.status}>
     <div className="room-caption">
-      <p>纸木房间</p>
-      <div className="room-tools">
+      <nav className="room-hotspots" aria-label="房间的六个入口">
+        {SPACES.map(({ id, index, name }) => <button key={id} type="button" data-room-hotspot={id}
+          aria-pressed={room.target === id} onClick={event => room.go(id, event.currentTarget)}>
+          <span aria-hidden="true">{index}</span>{name}
+        </button>)}
+      </nav>
+      <div className="room-tools" role="group" aria-label="房间操作">
         {room.target && <button type="button" aria-controls="room-paper-drawer" aria-expanded={drawer}
           onClick={onToggle}>{drawer ? '收起文案' : '显示文案'}</button>}
         {!room.target && room.status === 'ready' && <>
@@ -296,12 +302,6 @@ export function RoomStage({ room, drawer, onToggle, withDrawer }) {
           ? <button type="button" onClick={room.back} disabled={!room.target}>← 回到全景</button>
           : <button type="button" onClick={room.close}>关闭 3D</button>}
       </div>
-    </div>
-    <div className="room-hotspots" role="group" aria-label="房间的六个入口">
-      {Object.entries(roomHotspots).map(([id, { label, object }]) => <button key={id} type="button" data-room-hotspot={id}
-        aria-pressed={room.target === id} onClick={event => room.go(id, event.currentTarget)}>
-        {label}<span aria-hidden="true">{object}</span>
-      </button>)}
     </div>
     <div className="room-window" data-drawer={withDrawer ? 'open' : undefined}>
       <canvas ref={room.canvas} className="room-canvas" data-phase={room.phase} aria-hidden="true" hidden={failed}

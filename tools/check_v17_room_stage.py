@@ -15,6 +15,20 @@ OUT = ROOT / "交付/V17_视觉验收/GateC"
 TARGETS = ("now", "interest", "thought", "make", "together", "unfinished")
 
 
+def select_room_light(page, period):
+    """Use the gallery strip or the original native picker on frozen builds."""
+    hours = page.locator(".room-hours")
+    if hours.count():
+        trigger = hours.locator(".room-hours-trigger")
+        if trigger.is_visible() and trigger.get_attribute("aria-expanded") == "false":
+            trigger.click()
+        option_id = "afternoon" if period == "day" else period
+        option = hours.locator(f'[data-light-option="{option_id}"]')
+        option.click()
+    else:
+        page.locator('.spaces-overlay select[aria-label="场景光照"]').select_option(period)
+
+
 def present(page):
     page.locator(".room-stage").wait_for()
     canvas = page.locator(".room-stage[data-status=ready] canvas")
@@ -62,7 +76,7 @@ def run(dist):
                     assert len({x["y"] for x in geometry["dims"]})==2
                 row = result[str(width)] = {"geometry":geometry,"routes":[]}
                 if width!=360:
-                    page.locator('.spaces-overlay select[aria-label="场景光照"]').select_option("day")
+                    select_room_light(page, "day")
                     page.screenshot(path=OUT/f"14.2-{width}-afternoon.jpg",quality=87)
                 for target in TARGETS:
                     btn = page.locator(f'[data-room-hotspot="{target}"]')
@@ -78,7 +92,7 @@ def run(dist):
                     if target=="make":
                         if width==1440:
                             assert canvas.bounding_box()["x"]+canvas.bounding_box()["width"] <= drawer.bounding_box()["x"]+1
-                        page.locator('.spaces-overlay select[aria-label="场景光照"]').select_option("night")
+                        select_room_light(page, "night")
                         page.locator(".spaces-shell").evaluate("async e=>{await Promise.all(e.getAnimations().map(a=>a.finished.catch(()=>{})))}")
                         if width!=360:
                             page.screenshot(path=OUT/f"14.2-{width}-night-drawer.jpg",quality=87)
@@ -92,9 +106,8 @@ def run(dist):
                     row["routes"].append(target)
                 if width==1440:
                     css=[]
-                    select=page.locator('.spaces-overlay select[aria-label="场景光照"]')
                     for period in ("predawn","morning","noon","day","dusk","night","late_night"):
-                        select.select_option(period)
+                        select_room_light(page, period)
                         css.append(page.locator("html").get_attribute("data-period"))
                     assert len(set(css))==7
                     row["periods"]=css

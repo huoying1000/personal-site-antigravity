@@ -337,8 +337,7 @@ body {
 }
 
 .spaces-index button,
-.room-object-buttons button,
-.room-hotspots button {
+.room-object-buttons button {
   font-family: var(--rd-sans);
   border-color: var(--rd-rule-strong);
   background: var(--rd-sheet);
@@ -348,26 +347,17 @@ body {
 }
 
 .spaces-index button:hover,
-.room-object-buttons button:hover,
-.room-hotspots button:hover {
+.room-object-buttons button:hover {
   background: #f5f0e5;
   border-color: var(--rd-accent);
 }
 
 .spaces-index button[aria-current="true"],
 .spaces-index button.is-active,
-.room-hotspots button[aria-pressed="true"],
-.room-hotspots button.is-active {
+.room-object-buttons button[aria-pressed="true"] {
   background: #e6eee7;
   border-color: var(--rd-accent);
   color: #213727;
-}
-
-.room-stage {
-  background: var(--rd-sheet);
-  border: 1px solid var(--rd-rule);
-  border-radius: 6px;
-  box-shadow: 0 8px 26px rgba(38, 30, 20, 0.06);
 }
 
 /* ==========================================================================

@@ -11,7 +11,7 @@ import { firstEvent, firstPersonIntent } from './first-visit.js';
 import { RoomStage, useRoomStage } from './scene/RoomStage.jsx';
 import RelationshipMap from './scene/RelationshipMap.jsx';
 import { isAlias } from './scene/map-data.js';
-import LightingControl from './lighting/LightingControl.jsx';
+import LightingControl, { RoomHours } from './lighting/LightingControl.jsx';
 import SoundControl from './audio/SoundControl.jsx';
 import { SPACES } from './space-routes.js';
 
@@ -499,6 +499,8 @@ export default function SpacesLayer({ route, onNavigate, onClose, initialPerson,
   const theatre = !mapEntry;
   const hasDrawer = theatre && room.enabled && !!room.target;
   const drawerOpen = hasDrawer && foldedFor !== room.target;
+  const spaceImage = space && !mapEntry &&
+    <SlotImage slotId={`space-${space.id}`} ratio="3:1" className="space-hero-img" />;
   useEffect(() => { setFoldedFor(null); }, [room.target]);
   const openDetail = (id, trigger) => { if (!detail) detailTrigger.current = trigger || document.activeElement; setDetail(id); };
   const closeDetail = () => { setDetail(null); requestAnimationFrame(() => detailTrigger.current?.focus({ preventScroll: true })); };
@@ -549,12 +551,15 @@ export default function SpacesLayer({ route, onNavigate, onClose, initialPerson,
               : room.target ? '← 回到全景' : fromDesk ? '← 回书桌' : '← 返回'}
           </button>
           <div className="spaces-heading">
-            {space?.id !== 'together' && <span className="spaces-kicker">从这里慢慢走</span>}
+            {!theatre && space?.id !== 'together' && <span className="spaces-kicker">从这里慢慢走</span>}
             <h2>{space?.id === 'together' ? '人物与事件' : '六个空间'}</h2>
           </div>
-          <button type="button" className="spaces-search" onClick={onOpenSearch} aria-label="搜索全站">搜索</button>
-          {theatre && room.target && <button className="spaces-home" onClick={onClose}>回书桌</button>}
-          <div className="spaces-audio-light"><LightingControl /><SoundControl /></div>
+          <div className="spaces-audio-light">
+            {theatre && room.target && <button className="spaces-home" onClick={onClose}>回书桌</button>}
+            <button type="button" className="spaces-search" onClick={onOpenSearch} aria-label="搜索全站">搜索</button>
+            {theatre ? <RoomHours /> : <LightingControl />}
+            <SoundControl />
+          </div>
         </header>
         <div className="spaces-layout">
         <aside className="spaces-aside">
@@ -598,11 +603,14 @@ export default function SpacesLayer({ route, onNavigate, onClose, initialPerson,
               transition={{ duration: reducedMotion || room.enabled ? 0 : 0.21, ease: [0.22, 1, 0.36, 1] }}>
               {!space ? <Overview onNavigate={room.navigate} onOpenSearch={onOpenSearch} /> : (
                 <>
-                  {!mapEntry && <SlotImage slotId={`space-${space.id}`} ratio="3:1" className="space-hero-img" />}
+                  {!hasDrawer && spaceImage}
                   <div className="spaces-space-head">
-                    <h3 data-room-reader={room.enabled ? '' : undefined} tabIndex={room.enabled ? -1 : undefined}>{space.index} · {space.name}</h3>
+                    <h3 data-room-reader={room.enabled ? '' : undefined} tabIndex={room.enabled ? -1 : undefined}>
+                      {hasDrawer ? <><span className="room-folio-index">{space.index}</span>{space.name}</> : space.index + ' · ' + space.name}
+                    </h3>
                     <p>{space.note}</p>
                   </div>
+                  {hasDrawer && spaceImage}
                   {space.id === 'now' ? <NowSpace onOpen={openDetail} /> : null}
                   {space.id === 'interest' || space.id === 'make' || space.id === 'unfinished' ? <ListSpace space={space} onOpen={openDetail} /> : null}
                   {space.id === 'thought' ? <ThoughtSpace onOpen={openDetail} /> : null}

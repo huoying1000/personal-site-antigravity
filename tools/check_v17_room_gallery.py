@@ -8,7 +8,7 @@ from playwright.sync_api import sync_playwright
 from blender.check_v17_assets import serve
 from check_v17_gate_c import clock, inspect_lights, resource_cycles
 from check_v17_room_camera import enter, idle
-from check_v17_room_stage import ROOT
+from check_v17_room_stage import ROOT, select_room_light
 from site_audit import Audit, launch
 from PIL import Image
 from v17_visual_audit import contrast
@@ -67,14 +67,14 @@ def verify_lighting(stage,raw,published,dist):
                 # The shared clock hands off across the 20 minutes before dusk.
                 page.context.new_cdp_session(page).send("Emulation.setTimezoneOverride",{"timezoneId":"Asia/Shanghai"})
                 page.clock.set_fixed_time(datetime.fromisoformat("2026-06-15T18:05:00+08:00"))
-                page.locator('.spaces-overlay select[aria-label="场景光照"]').select_option('auto')
+                select_room_light(page, 'auto')
                 idle(page,c)
                 actual=json.loads(c.get_attribute('data-light-applied'))
                 assert (actual['from'],actual['to'])==('afternoon','dusk') and abs(actual['weight']-.5)<.001
                 data['automaticHandoff']=actual
             with audit.page(390,reduced=True) as page:
                 c=enter(audit,page)
-                page.locator('.spaces-overlay select[aria-label="场景光照"]').select_option('day')
+                select_room_light(page, 'day')
                 idle(page,c)
                 data['reduced']=c.evaluate('c=>[c.dataset.beam,c.dataset.dust]')
                 assert data['reduced']==['0','0']
@@ -89,7 +89,7 @@ def verify_lighting(stage,raw,published,dist):
                 portrait.wait_for()
                 data['fallbackImages']={}
                 for mode in ('day','night'):
-                    page.locator('.spaces-overlay select[aria-label="场景光照"]').select_option(mode)
+                    select_room_light(page, mode)
                     expected=f'/room-{mode}-small.webp'
                     portrait.page.wait_for_function("suffix=>getComputedStyle(document.querySelector('.room-portrait')).backgroundImage.includes(suffix)",arg=expected)
                     result=portrait.evaluate("""async e=>{
