@@ -1,6 +1,6 @@
 {
   "task": "立体手记 · Google Antigravity 整站美术交接",
-  "phase": "V17 自动批次 D · 15.3 完成，等待模型切换",
+  "phase": "V17 自动批次 D · Gate D 等待联合审定",
   "date": "2026-12-05",
   "additionalCostCny": 0,
   "deployed": false,
@@ -133,7 +133,7 @@
     ]
   },
   "source": "site/",
-  "preview": "http://127.0.0.1:4360/#map/person/052",
+  "preview": "http://127.0.0.1:4362/#map/person/052",
   "author": {
     "wideLayout": null,
     "narrowLayout": null,
@@ -199,10 +199,10 @@
     "prompt": "启动提示词.txt",
     "result": "交付/README.md",
     "visualEvidenceDir": "交付/V17_视觉验收/GateD",
-    "verificationReport": "交付/V17_视觉验收/GateD/15.3-v17_audit_report.json",
-    "summary": "交付/V17_视觉验收/GateD/15.3.md"
+    "verificationReport": "交付/V17_视觉验收/GateD/15.4-v17_audit_report.json",
+    "summary": "交付/V17_GateD_人物3D软木悬链案板_审核简报.md"
   },
-  "next": "15.3 已完成。请切至 gpt-6.2-sol / medium 并回复「继续」，再执行 15.4 档案袋、390／360 精修及 Gate D 交付。",
+  "next": "Gate D 待作者与 Antigravity 联合审定。明确通过后再启动批次 E。",
   "scope": "Windows 本机生产构建、回环预览和 codex/v17-immersion 工作分支",
   "v17": {
     "sourceSha": "ca7419cae72b75e431ecc228fd78f698eac82394",
@@ -210,23 +210,21 @@
     "baseline": "回退预览/V16基线",
     "workOrderRef": "a495ce19817765f4cd24510f0a6509da902d2c94",
     "additionalCostCny": 0,
-    "stage": "15.3",
-    "status": "awaiting_model_switch",
+    "stage": "15.4",
+    "status": "awaiting_joint_review",
     "gateA2": {
       "sha": "40672bb45e618ed3e7a0a82f7c951e1ad6eb3fac",
       "authorDecision": "approved",
       "snapshotSha256": "a21460d379b168988180c8bba302ad97183990ea903e946472d02e7f55e57610"
     },
     "actualModel": "gpt-6.2-sol",
-    "actualEffort": "high",
-    "report": "交付/V17_视觉验收/GateD/15.3.md",
-    "runtimeReport": "交付/V17_视觉验收/GateD/15.3-flight.json",
-    "routeReport": "交付/V17_视觉验收/GateD/15.3-v17_audit_report.json",
-    "snapshot": "版本快照/V17_15_3_3D飞移聚焦与档案联动.zip",
-    "nextStageRange": [
-      "15.4"
-    ],
-    "preview": "http://127.0.0.1:4360/#map/person/052",
+    "actualEffort": "medium",
+    "report": "交付/V17_GateD_人物3D软木悬链案板_审核简报.md",
+    "runtimeReport": "交付/V17_视觉验收/GateD/15.4-folder.json",
+    "routeReport": "交付/V17_视觉验收/GateD/15.4-v17_audit_report.json",
+    "snapshot": "版本快照/V17_GateD_3D软木悬链案板.zip",
+    "nextStageRange": [],
+    "preview": "http://127.0.0.1:4362/#map/person/052",
     "unmeasured": [
       "移动真机及其 GPU",
       "Safari／WebKit",
@@ -234,8 +232,8 @@
       "真实扬声器听感",
       "驱动进程级显存字节"
     ],
-    "stageBaseSha": "fa35c0fdc71b426343607407b2d11c652322e250",
-    "candidateManifestSha256": "58a69bd1f0c92cc5124316a25478b7ace6e1844016766c1d67d0a45ef8c5d529",
+    "stageBaseSha": "b007854a6c6ae5fb22a5b7017caf304c7a19d5ef",
+    "candidateManifestSha256": "a46ab0dda59f4f494d3677f0e94c776c25ad41b985962cbbbabfae87babf035b",
     "gateB2": {
       "sha": "2e11f9d4793a4d3b3601e5a2b7c2fb5c8ee5573a",
       "authorDecision": "approved",
@@ -272,9 +270,9 @@
       "approvalSource": "作者在当前对话确认已联合审定通过",
       "approvedCandidate": "b95165a785ee2fdbe8ade997606bd600afa1791f"
     },
-    "previewDist": "回退预览/15.3/release/dist",
-    "candidateManifest": "交付/V17_视觉验收/GateD/15.3-members.json",
-    "snapshotReceipt": "交付/V17_视觉验收/GateD/15.3-snapshot.json",
+    "previewDist": "回退预览/15.4/final/dist",
+    "candidateManifest": "交付/V17_视觉验收/GateD/15.4-members.json",
+    "snapshotReceipt": "交付/V17_视觉验收/GateD/15.4-snapshot.json",
     "rollback": {
       "14.6": {
         "commit": "e8f9f1e8fce4f5677eb2fdab2c32deef6cb74aea",
@@ -311,22 +309,36 @@
         "dist": "回退预览/15.2/candidate/dist",
         "snapshot": "版本快照/V17_15_2_3D垂坠悬链棉线.zip",
         "snapshotSha256": "fb73288a0cd8f3ae06b99abd162f897d77df8d7475347e43849396ffd9b0eac3"
+      },
+      "15.3": {
+        "commit": "b007854a6c6ae5fb22a5b7017caf304c7a19d5ef",
+        "preview": "http://127.0.0.1:4360/#map/person/052",
+        "dist": "回退预览/15.3/release/dist",
+        "snapshot": "版本快照/V17_15_3_3D飞移聚焦与档案联动.zip",
+        "snapshotSha256": "29a47be3882644a56cc5b4a7160be6b1e91d0537400ce0908ee072fb5721d542"
       }
     },
-    "nextModel": "gpt-6.2-sol / medium",
+    "nextModel": null,
     "gateD": {
-      "stage": "15.3",
-      "status": "awaiting_model_switch",
+      "stage": "15.4",
+      "status": "awaiting_joint_review",
       "review": "pending",
-      "technicalVerdict": "PASS_15_3",
+      "technicalVerdict": "PASS_GATE_D",
       "mapHeightVh": 64,
       "sourceRef": "a495ce19817765f4cd24510f0a6509da902d2c94",
       "differentAliasesTested": 10,
       "nightCanvasContrast": 25.11111111111111,
       "releaseCycles": 5,
-      "archivesSearched": 155
+      "archivesSearched": 155,
+      "authorDecision": "pending",
+      "antigravityDecision": "pending",
+      "nightFolderContrast": 10.314672274724373,
+      "minChromeContrast": 11.307888006011613,
+      "siteRoutesPassed": 18,
+      "protectedFilesByteIdentical": 160
     },
-    "snapshotSha256": "29a47be3882644a56cc5b4a7160be6b1e91d0537400ce0908ee072fb5721d542",
-    "snapshotVerifiedFiles": 2015
+    "flightReport": "交付/V17_视觉验收/GateD/15.4-flight.json",
+    "snapshotSha256": "e8e52369d5e785f36df19856ff472c36c8c2b4eb445449fa133877091111d66d",
+    "snapshotVerifiedFiles": 2028
   }
 }

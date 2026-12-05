@@ -48,23 +48,28 @@ function useSmallMap() {
   return small;
 }
 
-function EventReader({ entry, event, records, onBack, onDirectory, tie, heading }) {
+function EventReader({ entry, event, records, onBack, onDirectory, ties, tie, heading }) {
   const story = linkedStory(entry.alias, event, records);
   return (
     <article className="map-reader" aria-labelledby="map-reader-title" data-map-event={entry.event} data-linked-story={story?.id}>
-      <div className="map-reader-head">
-        <time>{event.date || '时间不明'}</time>
-        <button type="button" data-map-close-reading onClick={onBack}>{entry.fromAsk ? '回到问路结果' : '回到时间线'}</button>
+      <header className="map-folder-tab">
+        <strong>{entry.alias}</strong><span>{ties ? `${ties.edges.length} 条纽带` : `${records.length} 条事件`}</span>
+      </header>
+      <div className="map-folder-paper">
+        <div className="map-reader-head">
+          <time className="map-date-stamp" dateTime={event.date || undefined}>{event.date || '时间不明'}</time>
+          <button type="button" data-map-close-reading onClick={onBack}>{entry.fromAsk ? '回到问路结果' : '回到时间线'}</button>
+        </div>
+        <h4 id="map-reader-title" ref={heading} tabIndex={-1} data-map-focus="event-heading">{event.title}</h4>
+        {event.before && <p><strong>前因</strong> {event.before}</p>}
+        {event.what && <p><strong>经过</strong> {event.what}</p>}
+        {event.outcome && <p><strong>结果</strong> {event.outcome}</p>}
+        {tie && <p className="map-reader-basis" data-map-basis>公开关联 · {tie.label}</p>}
+        {story ? <section className="map-reader-story">
+          <h5>{story.title}</h5>
+          <p>{story.body}</p>
+        </section> : <div className="map-note">这条事件暂无关联故事。 <button type="button" data-map-directory onClick={onDirectory}>返回人物目录</button></div>}
       </div>
-      <h4 id="map-reader-title" ref={heading} tabIndex={-1} data-map-focus="event-heading">{event.title}</h4>
-      {event.before && <p><strong>前因</strong> {event.before}</p>}
-      {event.what && <p><strong>经过</strong> {event.what}</p>}
-      {event.outcome && <p><strong>结果</strong> {event.outcome}</p>}
-      {tie && <p className="map-reader-basis" data-map-basis>公开关联 · {tie.label}</p>}
-      {story ? <section className="map-reader-story">
-        <h5>{story.title}</h5>
-        <p>{story.body}</p>
-      </section> : <div className="map-note">这条事件暂无关联故事。 <button type="button" data-map-directory onClick={onDirectory}>返回人物目录</button></div>}
     </article>
   );
 }
@@ -371,7 +376,7 @@ export default function RelationshipMap({ entry, onNavigate, onBack, onDesk, red
       </div>}
       {ties && !activeEvent && <TieControls ties={ties} focus={effectiveTieFocus} activate={selectTie} onHover={hoverTie} />}
       {activeEvent && !readyToRead && <p className="a41-map-opening" role="status">正在打开《{activeEvent.title}》</p>}
-      {readyToRead && <EventReader entry={entry} event={activeEvent} records={records} heading={readerHeading} tie={activeTie} onBack={back} onDirectory={openDirectory} />}
+      {readyToRead && <EventReader entry={entry} event={activeEvent} records={records} heading={readerHeading} ties={ties} tie={activeTie} onBack={back} onDirectory={openDirectory} />}
       {data && entry.kind === 'event' && !activeEvent && <div className="map-note"><p role="status">这个事件在当前公开档案中已不可用。</p><button type="button" data-map-directory onClick={openDirectory}>返回人物目录</button></div>}
       {error ? <p className="map-note" role="alert">公开档案加载失败。 <button type="button" onClick={retry}>重试</button></p> : !data ?
         <p className="map-note" role="status">正在读取公开档案…</p> : <div hidden={!!readyToRead} className="map-timeline">
@@ -414,7 +419,7 @@ export default function RelationshipMap({ entry, onNavigate, onBack, onDesk, red
                   onFocus={isTieEvent ? () => hoverTie(ties.edges[1].id) : undefined}
                   onBlur={isTieEvent ? () => hoverTie('') : undefined}
                   onClick={() => select(card.id)}>
-                  <span>{card.note}</span><strong>{card.title}</strong>
+                  <span className={directory ? undefined : "map-date-stamp"}>{card.note}</span><strong>{card.title}</strong>
                   {card.link && !directory ? <small>查看故事</small> : null}
                 </button>
               </li>;
