@@ -1,6 +1,6 @@
 {
   "task": "立体手记 · Google Antigravity 整站美术交接",
-  "phase": "V18 · Gate 18 等待联合审定",
+  "phase": "V18 · Gate 18 返工 R1 · 18.3b-r1 待作者选字",
   "date": "2026-12-06",
   "additionalCostCny": 0,
   "deployed": false,
@@ -214,7 +214,7 @@
     "verificationReport": "交付/V17_终审总检/v17_final_compliance_audit.json",
     "summary": "交付/V17_GateE_立体沉浸终审与发布授权简报.md"
   },
-  "next": "🔁【接力卡 · Gate 18 美术审图】\n- 下一步找：Antigravity。请看字体样张与程序化样张，按卷一四条美术项审图；回复 PASS 或给出版画 id 与参数改值。美术 PASS 后作者回复「Gate 18 通过」。",
+  "next": "🔁【接力卡 · 18.3b-r1 作者选字】\n- 甲：现行五字族；乙：朱雀仿宋标题＋Cormorant Garamond；丙：得意黑标题＋朱雀仿宋界面。\n- 请打开交付/V18_视觉验收/18.3b-r1/font-compare.webp。回复「甲」「乙」，或「丙 + Fraunces / Instrument Serif」中的一个英文题注选项。\n- 选定后，同档 gpt-6.2-sol / high 继续 18.3b-r1 接入，并完成字体管线验收后再停。",
   "scope": "Windows 本机生产构建、回环预览和 codex/v17-immersion 工作分支",
   "v17": {
     "sourceSha": "ca7419cae72b75e431ecc228fd78f698eac82394",
@@ -484,19 +484,19 @@
   "v18": {
     "schemaVersion": 1,
     "constitution": "交付/V18_总控与双AI自动化协作总宪法_A1.md",
-    "constitutionBlob": "cce4c60caafcccc1ca519545c1e142e99a684c57",
+    "constitutionBlob": "4eccc31e591f5ecb9b9effe8524d3e71f51c47c7",
     "branch": "codex/v18-realms",
     "volume": "卷一",
-    "stage": "18.4",
-    "stageStatus": "gate_stop",
-    "lastCommit": "a86a91d24d02490cc33f2ba39b9b0e66adb63ab5",
-    "lastSnapshot": "V18_Gate18",
+    "stage": "18.3b-r1",
+    "stageStatus": "waiting_author",
+    "lastCommit": "553e947ef4ffbe4191c30dc3844c65faf777f2ca",
+    "lastSnapshot": "V18_18.3b-r1_font-compare",
     "codexModel": "gpt-6.2-sol",
-    "codexEffort": "medium",
+    "codexEffort": "high",
     "gates": {
       "passed": [],
       "pending": [
-        "Gate 18"
+        "Gate 18 · R1 等待作者选字"
       ]
     },
     "redlines": {
@@ -533,10 +533,18 @@
     },
     "schedule": {
       "sessionsPerWeek": null,
-      "sessionsUsed": 8,
-      "minutesUsed": 41.8,
+      "sessionsUsed": 9,
+      "minutesUsed": 45.5,
       "estimateWeeks": null
     },
-    "relayCard": "🔁【接力卡 · Gate 18 美术审图】\n- 下一步找：Antigravity。请看字体样张与程序化样张，按卷一四条美术项审图；回复 PASS 或给出版画 id 与参数改值。美术 PASS 后作者回复「Gate 18 通过」。"
+    "relayCard": "🔁【接力卡 · 18.3b-r1 作者选字】\n- 甲：现行五字族；乙：朱雀仿宋标题＋Cormorant Garamond；丙：得意黑标题＋朱雀仿宋界面。\n- 请打开交付/V18_视觉验收/18.3b-r1/font-compare.webp。回复「甲」「乙」，或「丙 + Fraunces / Instrument Serif」中的一个英文题注选项。\n- 选定后，同档 gpt-6.2-sol / high 继续 18.3b-r1 接入，并完成字体管线验收后再停。",
+    "fontCompare": {
+      "path": "交付/V18_视觉验收/18.3b-r1/font-compare.webp",
+      "sha256": "2493d5bc9e07090a78c93cf5e24b134139c14d10dc3ee1c22cb80e81a2e5d542",
+      "receipt": "交付/V18_视觉验收/18.3b-r1/font-compare.json",
+      "baseSnapshot": "V18_Gate18",
+      "planningCommit": "1b248e14f27b2b699abb94011573d2fdcddd2f9b",
+      "choice": null
+    }
   }
 }
