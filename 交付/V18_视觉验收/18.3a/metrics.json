@@ -1,0 +1,91 @@
+{
+  "tier": null,
+  "viewport": null,
+  "firstScreenBytes": null,
+  "posterMs": null,
+  "domEntryMs": null,
+  "firstFrameMs": null,
+  "tris": null,
+  "drawCalls": null,
+  "textureMiB": null,
+  "gpuResidentMiB": null,
+  "handoffPeakMiB": null,
+  "frameWorkP95": null,
+  "ledgerAfterRelease": null,
+  "rafPer10sIdle": null,
+  "overflowX": null,
+  "minTouchPx": null,
+  "contrastMin": null,
+  "faults": null,
+  "packSync": {
+    "schemaCount": 10,
+    "searchDocs": 202,
+    "searchGzipBytes": 11749,
+    "searchTruncated": 0,
+    "privacySegments": 553,
+    "answersGzipBytes": 0,
+    "maxImage1600Bytes": 0,
+    "totalBytes": 48706,
+    "checkExit": 0,
+    "checkMs": 91,
+    "checkSamplesMs": [
+      106,
+      90,
+      91
+    ],
+    "corpusSha256": "cf9cc790ce643e60f7b6e46ad460315112766ca0db266333ff32f7591f43f51b",
+    "corpusBytes": 304988,
+    "corpusLines": 6566
+  },
+  "aigc": null,
+  "stage": "18.3a",
+  "commit": "3ea9f547dcda29c1c3e394180bd69f5b85a54134",
+  "protected160": "160/160",
+  "protectedSha": "183fd4f8a02752054a05751b9d30341c54aeac659314e0af830accceca3d76f0",
+  "routes": "v17-regression-pass",
+  "routeChecks": 14,
+  "routeReport": "v17-routes/audit_report.json",
+  "build": {
+    "errors": 0,
+    "chunkWarnings": 0,
+    "base": "./"
+  },
+  "distLedger": {
+    "v17": 21111382,
+    "packs": 48706,
+    "fonts": 0,
+    "v18": 0,
+    "lightmaps": 0,
+    "posters": 0,
+    "magazine": 0,
+    "total": 21160088,
+    "jsCssBytes": 1688655,
+    "packsVideoBytes": 0,
+    "maxPackVideoBytes": 0,
+    "posterCount": 0,
+    "maxPosterBytes": 0,
+    "posterMeanBytes": 0
+  },
+  "disk": {
+    "b0Bytes": 4033513826,
+    "currentBytes": 4675583863,
+    "incrementBytes": 642070037,
+    "incrementNoNodeModulesBytes": 619550575,
+    "gitPackDeltaBytes": 9633792,
+    "cDriveDeltaBytes": 1421312
+  },
+  "identicalV17DistFiles": 792,
+  "cost": "¥0",
+  "outbound": "无",
+  "tests": {
+    "passed": 12,
+    "failed": 0
+  },
+  "dependencies": {
+    "sharp": {
+      "version": "0.35.6",
+      "license": "Apache-2.0"
+    }
+  },
+  "planningCommit": "1cc89688bc63a7b407fe98914a4b97c2c79098a1"
+}

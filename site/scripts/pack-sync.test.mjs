@@ -5,8 +5,11 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { test } from 'node:test';
+import { gzipSync, gunzipSync } from 'node:zlib';
+import sharp from 'sharp';
 import { validators } from './pack-sync.mjs';
 
+const flat = width => sharp({ create: { width, height: 800, channels: 3, background: '#a88f6b' } });
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const launcher = join(root, 'site/scripts/pack-sync.mjs');
 const date = '2026-12-06';
@@ -41,7 +44,7 @@ function fixture() {
     const path = line.slice(line.indexOf(' ') + 1);
     put(path, readFileSync(join(root, path)));
   }
-  for (const path of ['tools/protected-160.blobs', 'tools/protected-160.sha256']) {
+  for (const path of ['tools/protected-160.blobs', 'tools/protected-160.sha256', 'tools/v17-public-corpus.txt.gz']) {
     put(path, readFileSync(join(root, path)));
   }
   mkdirSync(join(repo, 'tools/pack-schemas'), { recursive: true });
@@ -62,20 +65,22 @@ function fixture() {
 
 test('ten approved schemas compile; default static configuration validates', () => {
   assert.equal(validators().size, 10);
-  fixture().run(0, '--check');
+  const f = fixture();
+  f.run();
+  f.run(0, '--check');
 });
 
-test('minimal files for each of the eight content categories', () => {
+test('minimal files for each of the eight content categories', async () => {
   const f = fixture();
   f.content('volumes/vol-test/volume.json', volume());
   f.content('artifacts/art-test/artifact.json', {
     ...item('artifact', 'art-test'), kind: 'frame', status: 'prototype', role: '作者角色', images: [image()],
   });
-  f.content('artifacts/art-test/cover.jpg', 'dummy for validation-only stage');
+  f.content('artifacts/art-test/cover.jpg', await flat(1200).jpeg().toBuffer());
   f.content('lighttable/lt-test/set.json', {
     ...item('lighttable', 'lt-test'), programNote: '节目题注', items: [{ medium: 'painting', image: image() }],
   });
-  f.content('lighttable/lt-test/cover.jpg', 'dummy for validation-only stage');
+  f.content('lighttable/lt-test/cover.jpg', await flat(1200).jpeg().toBuffer());
   f.content('ephemera/eph-test.json', { ...item('ephemera', 'eph-test'), kind: 'note', medium: 'book', date, text: '文字' });
   f.content('postcards/approved.json', postcard);
   f.content('now.json', '\uFEFF' + JSON.stringify({ schema: 'v18/now@1', updated: date, items: [{ label: '在读', text: '一页纸' }] }));
@@ -83,6 +88,7 @@ test('minimal files for each of the eight content categories', () => {
   f.content('_drafts/broken.json', '{');
   f.content('captions.en.json', { realm: 'The Reading Room' });
   f.content('empty-states.json', { realm: '再等一枚展签' });
+  f.run();
   f.run(0, '--check');
 });
 
@@ -120,17 +126,17 @@ test('changing the protected copy halts step one', () => {
   assert.match(f.run(3).stderr, /步1.*site\/src\/content.json/);
 });
 
-test('lighttable rejects owner-original and permitted notices are idempotent', () => {
+test('lighttable rejects owner-original and permitted notices are idempotent', async () => {
   const f = fixture();
   const set = kind => ({ ...item('lighttable', 'lt-test'), programNote: '节目题注',
     items: [{ medium: 'painting', image: image(kind) }] });
   f.content('lighttable/lt-test/set.json', set('author-original'));
-  f.content('lighttable/lt-test/cover.jpg', 'dummy');
+  f.content('lighttable/lt-test/cover.jpg', await flat(1200).jpeg().toBuffer());
   assert.match(f.run(4).stderr, /看片台图片/);
   f.content('lighttable/lt-test/set.json', set('CC-BY-4.0'));
   const notices = join(f.repo, 'site/public/third-party-notices.txt');
   const before = readFileSync(notices);
-  f.run(0, '--check');
+  f.run(7, '--check');
   assert.deepEqual(readFileSync(notices), before);
   f.run();
   const written = readFileSync(notices);
@@ -150,4 +156,88 @@ test('story, person, pack and answer citations must resolve', () => {
   for (const path of ['/refs/stories/0','/refs/people/0','/refs/packs/0','/items/0/cites/stories/0']) {
     assert.ok(r.stderr.includes(path));
   }
+});
+
+function imagePack(f) {
+  f.content('volumes/vol-test/volume.json', volume({ pages: [{ title: '一页', image: image() }] }));
+}
+
+test('WebP widths, EXIF stripping, proof of cache, dominant color and LQIP', async () => {
+  const f = fixture();
+  imagePack(f);
+  const source = await sharp({ create: { width: 2400, height: 1600, channels: 3, background: '#a88f6b' } })
+    .jpeg().withExif({ IFD3: { GPSLatitudeRef: 'N', GPSLatitude: '1/1 2/1 3/1' } }).toBuffer();
+  assert.ok((await sharp(source).metadata()).exif);
+  f.content('volumes/vol-test/cover.jpg', source);
+  const receipt = JSON.parse(f.run().stdout);
+  assert.equal(receipt.privacySegments, 553);
+  assert.ok(receipt.maxImage1600Bytes > 0);
+  for (const width of [480, 960, 1600]) {
+    const meta = await sharp(readFileSync(join(f.repo, 'site/public/packs/img/vol-test/cover-' + width + '.webp'))).metadata();
+    assert.equal(meta.width, width);
+    assert.equal(meta.exif, undefined);
+    assert.equal(meta.xmp, undefined);
+  }
+  const manifest = JSON.parse(readFileSync(join(f.repo, 'site/public/packs/manifest.v1.json'), 'utf8'));
+  assert.equal(manifest.protectedSha, receipt.protectedSha);
+  const { dominant, lqip } = manifest.volumes[0].cover;
+  assert.match(dominant, /^#[0-9a-f]{6}$/);
+  assert.match(lqip, /^data:image\/webp;base64,/);
+  assert.ok(lqip.length <= 600);
+  const meta = await sharp(Buffer.from(lqip.split(',')[1], 'base64')).metadata();
+  assert.deepEqual([meta.width, meta.height], [16, 16]);
+  assert.equal(JSON.parse(f.run().stdout).updated, 0);
+  f.run(0, '--check');
+  f.content('volumes/vol-test/volume.json', volume({ title: '另一份卷名' }));
+  f.run(7, '--check');
+  const cleaned = JSON.parse(f.run().stdout);
+  assert.equal(cleaned.deleted, 3);
+  imagePack(f);
+  f.run(7, '--check');
+});
+
+test('source width 1200 stays 1200; 800 fails step 5', async () => {
+  const f = fixture();
+  imagePack(f);
+  f.content('volumes/vol-test/cover.jpg', await flat(1200).png().toBuffer());
+  f.run();
+  const data = JSON.parse(readFileSync(join(f.repo, 'site/public/packs/data/vol-test.v1.json'), 'utf8'));
+  assert.equal(data.pages[0].image.derived.w, 1200);
+  assert.equal(data.pages[0].image.derived.dominant, '#a88f6b');
+  f.content('volumes/vol-test/cover.jpg', await flat(800).png().toBuffer());
+  assert.match(f.run(5).stderr, /图片太小/);
+});
+
+test('incompressible WebP supplies the final size and rejects quality 70', async () => {
+  const f = fixture();
+  imagePack(f);
+  const raw = { width: 1600, height: 1600, channels: 3 };
+  const noise = Buffer.alloc(raw.width * raw.height * raw.channels);
+  let seeded = 19;
+  for (let n = 0; n < noise.length; n++) {
+    seeded = (Math.imul(1664525, seeded) + 1013904223) >>> 0;
+    noise[n] = seeded >>> 24;
+  }
+  f.content('volumes/vol-test/cover.jpg', await sharp(noise, { raw }).png().toBuffer());
+  assert.match(f.run(5).stderr, /质量 70 .* B/);
+});
+
+test('public-only documents and absent proof return exit 6', () => {
+  const f = fixture();
+  f.content('postcards/approved.json', postcard);
+  f.run();
+  const docs = JSON.parse(readFileSync(join(f.repo, 'site/public/packs/search-index.v1.json'), 'utf8')).docs;
+  const allowed = new Set(JSON.parse(readFileSync(join(f.repo, 'site/src/public-content.json'), 'utf8')).cards.map(card => card.id));
+  assert.ok(docs.filter(d => d.kind === 'story').every(doc => allowed.has(doc.id.split(':')[1])));
+  assert.ok(docs.every(d => !d.id.startsWith('pc-') && !d.text.includes(postcard.items[0].body)));
+  const corpus = gunzipSync(readFileSync(join(root, 'tools/v17-public-corpus.txt.gz'))).toString('utf8').trimEnd().split('\n');
+  const first = docs.find(d => d.kind === 'story').id.split(':')[1];
+  const source = JSON.parse(readFileSync(join(f.repo, 'site/src/content.json'), 'utf8')).stories.find(s => s.id === first);
+  const candidate = [...source.body.normalize('NFC').trim().replace(/\s+/gu, ' ')].slice(0, 60).join('');
+  const header = corpus.shift();
+  const short = corpus.filter(line => !line.includes(candidate));
+  assert.ok(short.length < corpus.length);
+  const altered = f.put('test-corpus.gz', gzipSync(header.replace(/lines=\d+$/, 'lines=' + short.length) +
+    '\n' + short.join('\n') + '\n'));
+  assert.match(f.run(6, '--corpus', altered).stderr, /公开语料未命中/);
 });

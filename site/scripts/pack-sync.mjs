@@ -4,6 +4,7 @@ import { basename, dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import Ajv2020 from 'ajv/dist/2020.js';
+import { applyOutputs, planOutputs } from './pack-sync/outputs.mjs';
 import { checkProtected } from './protected-guard.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
@@ -253,7 +254,7 @@ function parse(argv) {
   return parseArgs({ args: argv, options: {
     check: { type: 'boolean' }, receipt: { type: 'string' }, verbose: { type: 'boolean' },
     'repo-root': { type: 'string' }, 'packs-dir': { type: 'string' },
-    'out-dir': { type: 'string' }, notices: { type: 'string' },
+    'out-dir': { type: 'string' }, corpus: { type: 'string' }, notices: { type: 'string' },
   }}).values;
 }
 
@@ -291,11 +292,26 @@ export async function run(argv = process.argv.slice(2)) {
     if (!issues.length) {
       const previous = readOptional(notices).toString('utf8');
       const next = replaceNotices(previous, credits);
-      if (!options.check && next !== previous) writeAtomic(notices, next);
+      const corpusFile = resolve(options.corpus ?? join(repoRoot, 'tools/v17-public-corpus.txt.gz'));
+      const err = (...args) => new PackError(...args);
+      let plan;
+      try {
+        plan = await planOutputs({ repo: repoRoot, dir: outDir, entries, check: options.check,
+          guard, validate: validate.get('pack-manifest'), err, corpusFile });
+      } catch (error) {
+        if (!(error instanceof PackError)) throw error;
+        console.error(error.message);
+        return error.code;
+      }
+      if (!options.check) {
+        applyOutputs(outDir, plan, writeAtomic);
+        if (next !== previous) writeAtomic(notices, next);
+      }
       const config = entries.find(entry => entry.key === 'postbox-config')?.data;
       const receipt = { exit: 0, mode: options.check ? 'check' : 'write', entries: ids.size,
         schemaCount: validate.size, protectedSha: guard.total, postboxMode: config?.mode ?? null,
-        authorizedOn: config?.authorizedOn ?? null, elapsedMs: Math.round(performance.now() - started) };
+        authorizedOn: config?.authorizedOn ?? null, ...plan.stats, elapsedMs: Math.round(performance.now() - started) };
+      if (options.check) receipt.checkMs = receipt.elapsedMs;
       if (options.receipt) writeAtomic(resolve(options.receipt), JSON.stringify(receipt) + '\n');
       console.log(JSON.stringify(receipt));
       return 0;

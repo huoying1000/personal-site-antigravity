@@ -22,6 +22,11 @@
     {"key": "disk.gitPackDeltaBytes", "op": "le", "value": 300, "unit": "MB", "clause": "§5.3", "fromStage": "18.1a"},
     {"key": "packSync.schemaCount", "op": "eq", "value": 10, "clause": "卷一", "fromStage": "18.2b"},
     {"key": "packSync.checkExit", "op": "eq", "value": 0, "clause": "卷一", "fromStage": "18.2b"},
-    {"key": "packSync.checkMs", "op": "le", "value": 3, "unit": "s", "clause": "卷一", "fromStage": "18.2b"}
+    {"key": "packSync.checkMs", "op": "le", "value": 3, "unit": "s", "clause": "卷一", "fromStage": "18.2b"},
+    {"key": "packSync.searchDocs", "op": "le", "value": 1500, "clause": "§4.3", "fromStage": "18.3a"},
+    {"key": "packSync.searchGzipBytes", "op": "le", "value": 250000, "clause": "卷一", "fromStage": "18.3a"},
+    {"key": "packSync.answersGzipBytes", "op": "le", "value": 40000, "clause": "卷一", "fromStage": "18.3a"},
+    {"key": "packSync.maxImage1600Bytes", "op": "le", "value": 350000, "clause": "卷一", "fromStage": "18.3a"},
+    {"key": "packSync.corpusBytes", "op": "le", "value": 1.5, "unit": "MB", "clause": "卷一", "fromStage": "18.3a"}
   ]
 }

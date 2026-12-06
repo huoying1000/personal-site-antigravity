@@ -1,0 +1,35 @@
+{
+  "stage": "18.3a",
+  "result": "FAIL",
+  "clause": "A1 §5.1",
+  "firstSession": {
+    "beforeBytes": 37953527808,
+    "afterBytes": 34408992768,
+    "deltaBytes": 3544535040,
+    "limitBytes": 50000000
+  },
+  "observedConcurrentWrites": {
+    "application": "Claude Desktop",
+    "file": "rootfs.vhdx.tmp",
+    "observations": [
+      {
+        "clientTime": "2026-12-06 16:30:44",
+        "fileBytes": 5771362304
+      },
+      {
+        "clientTime": "2026-12-06 16:30:59",
+        "fileBytes": 6006243328
+      },
+      {
+        "clientTime": "2026-12-06 16:32:16",
+        "fileBytes": 6710886400
+      }
+    ]
+  },
+  "checks": {
+    "pipelineTestsPassed": 12,
+    "routeChecksPassed": 14,
+    "unchangedV17Files": 792,
+    "unchangedProtectedFiles": 160
+  }
+}
