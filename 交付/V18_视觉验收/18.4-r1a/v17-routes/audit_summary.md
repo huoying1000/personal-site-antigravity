@@ -109,7 +109,7 @@ http://127.0.0.1:4285/
     "x": 319.1015625,
     "y": 249.25,
     "hit": true,
-    "at": 2353.5
+    "at": 2312.4000000059605
   },
   "originFocused": ".fragment[data-story-id=P105]",
   "returnedHash": "fragments"
@@ -266,4 +266,35 @@ http://127.0.0.1:4285/
     "under44": []
   }
 }
+```
+
+## failedRequests
+
+```json
+[
+  {
+    "check": "R8",
+    "width": 1440,
+    "url": "http://127.0.0.1:4285/v17/layers-v17.json",
+    "reason": "net::ERR_ABORTED"
+  },
+  {
+    "check": "R8",
+    "width": 1440,
+    "url": "http://127.0.0.1:4285/v17/desk-v17.glb",
+    "reason": "net::ERR_ABORTED"
+  },
+  {
+    "check": "R8",
+    "width": 1440,
+    "url": "http://127.0.0.1:4285/v17/plates/plate-dusk-wide.webp",
+    "reason": "net::ERR_ABORTED"
+  },
+  {
+    "check": "R8",
+    "width": 1440,
+    "url": "http://127.0.0.1:4285/v17/lighting-v17.json",
+    "reason": "net::ERR_ABORTED"
+  }
+]
 ```

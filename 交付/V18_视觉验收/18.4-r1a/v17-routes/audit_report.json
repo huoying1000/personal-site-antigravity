@@ -1,6 +1,6 @@
 {
   "version": "0.2-r1",
-  "startedUtc": "2026-12-06T10:37:37.948094+00:00",
+  "startedUtc": "2026-12-06T11:06:03.589876+00:00",
   "platform": "Windows-11-10.0.26300-SP0",
   "url": "http://127.0.0.1:4285/",
   "baselineUrl": null,
@@ -73,7 +73,7 @@
           }
         }
       },
-      "durationSec": 6.524
+      "durationSec": 6.245
     },
     "R2": {
       "status": "PASS",
@@ -90,7 +90,7 @@
         "originFocused": "[data-desk-entry=\"story\"]",
         "returnedHash": ""
       },
-      "durationSec": 3.449
+      "durationSec": 3.64
     },
     "R3": {
       "status": "PASS",
@@ -105,12 +105,12 @@
           "x": 319.1015625,
           "y": 249.25,
           "hit": true,
-          "at": 2353.5
+          "at": 2312.4000000059605
         },
         "originFocused": ".fragment[data-story-id=P105]",
         "returnedHash": "fragments"
       },
-      "durationSec": 2.521
+      "durationSec": 2.474
     },
     "R4": {
       "status": "PASS",
@@ -128,7 +128,7 @@
           "unfinished": "06\n未完待续"
         }
       },
-      "durationSec": 12.196
+      "durationSec": 12.317
     },
     "R5": {
       "status": "PASS",
@@ -136,7 +136,7 @@
         "overlapsPx2": [],
         "indexCards": 12
       },
-      "durationSec": 0.397
+      "durationSec": 0.401
     },
     "R6": {
       "status": "PASS",
@@ -147,28 +147,28 @@
           1284
         ]
       },
-      "durationSec": 0.674
+      "durationSec": 0.827
     },
     "R7": {
       "status": "PASS",
       "detail": {
         "opened": "C2-NOW-01"
       },
-      "durationSec": 0.641
+      "durationSec": 0.675
     },
     "R8": {
       "status": "PASS",
       "detail": {
         "result": "人物052"
       },
-      "durationSec": 0.323
+      "durationSec": 0.34
     },
     "R9": {
       "status": "PASS",
       "detail": {
         "result": "活动计分网页与规则确认"
       },
-      "durationSec": 0.557
+      "durationSec": 0.543
     },
     "R10": {
       "status": "PASS",
@@ -178,7 +178,7 @@
         "/people/人物052": "人物052",
         "/content": "选宿舍：把 10–13 号排成三个志愿\n拿 Gemini 的方案去问学长，反复确认志愿顺序和 13 号楼的高峰期。\n日常\n学习"
       },
-      "durationSec": 1.353
+      "durationSec": 1.366
     },
     "R11": {
       "status": "PASS",
@@ -197,7 +197,7 @@
         "reducedAtmosphere": "off",
         "reducedDisplay": "none"
       },
-      "durationSec": 3.935
+      "durationSec": 4.059
     },
     "layout-1440": {
       "status": "PASS",
@@ -215,7 +215,7 @@
           "under44": []
         }
       },
-      "durationSec": 1.476
+      "durationSec": 1.365
     },
     "layout-390": {
       "status": "PASS",
@@ -233,7 +233,7 @@
           "under44": []
         }
       },
-      "durationSec": 1.428
+      "durationSec": 1.341
     },
     "layout-360": {
       "status": "PASS",
@@ -251,7 +251,7 @@
           "under44": []
         }
       },
-      "durationSec": 1.46
+      "durationSec": 1.4
     }
   },
   "errors": [],
@@ -259,13 +259,38 @@
   "expectedFaultDiagnostics": [],
   "pageErrors": [],
   "externalRequestLog": [],
-  "failedRequests": [],
+  "failedRequests": [
+    {
+      "check": "R8",
+      "width": 1440,
+      "url": "http://127.0.0.1:4285/v17/layers-v17.json",
+      "reason": "net::ERR_ABORTED"
+    },
+    {
+      "check": "R8",
+      "width": 1440,
+      "url": "http://127.0.0.1:4285/v17/desk-v17.glb",
+      "reason": "net::ERR_ABORTED"
+    },
+    {
+      "check": "R8",
+      "width": 1440,
+      "url": "http://127.0.0.1:4285/v17/plates/plate-dusk-wide.webp",
+      "reason": "net::ERR_ABORTED"
+    },
+    {
+      "check": "R8",
+      "width": 1440,
+      "url": "http://127.0.0.1:4285/v17/lighting-v17.json",
+      "reason": "net::ERR_ABORTED"
+    }
+  ],
   "input": "Chromium automation, desktop mouse / emulated mobile touch",
   "executable": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
   "browser": "158.0.4370.61",
   "consoleErrors": 0,
   "rawConsoleErrors": 0,
   "externalRequests": 0,
-  "durationSec": 37.903,
+  "durationSec": 37.918,
   "verdict": "PASS"
 }

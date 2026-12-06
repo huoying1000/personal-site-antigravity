@@ -92,6 +92,7 @@ h1{font-size:62px;font-weight:400;margin:0 0 17px}h2{font-size:37px;font-weight:
 figure{min-width:0;margin:0;break-inside:avoid}
 .picture{height:253px;background:#e1d7c4;display:flex;align-items:center;justify-content:center}
 .picture img{width:100%;height:100%;object-fit:contain}
+.pick .picture{outline:4px solid #a66742;outline-offset:3px}
 figcaption{padding:8px 2px 0;min-height:117px}
 .id{font:17px/1.3 Consolas,monospace;color:#65503e}
 .title{font-size:22px;margin:3px 0}
@@ -103,10 +104,17 @@ figcaption{padding:8px 2px 0;min-height:117px}
         for row in (r for r in registry["prints"] if r["group"]==key):
             url = data_url((root/row["preview"]["path"]).read_bytes(),"image/webp")
             credit = " · ".join([row["artist"],row["date"]])
-            html.append(f'<figure><div class=picture><img src="{url}"></div><figcaption>'
+            highlight = 'pick' if row['id'] in registry.get('wallSelection', {}) else ''
+            html.append(f'<figure class="{highlight}"><div class=picture><img src="{url}"></div><figcaption>'
                         f'<div class=id>{escape(row["id"])}</div><div class=title>{escape(row["title"])}</div>'
                         f'<div class=credit>{escape(credit)}</div></figcaption></figure>')
         html.append("</div></section>")
+    for name, title in (("material-review.webp","材质 · 15° 与 45°"),
+                        ("wall-review.webp","八幅挂墙 · 整幅预览")):
+        path=evidence/name
+        if path.is_file():
+            url=data_url(path.read_bytes(),"image/webp")
+            html.append(f'<section><h2>{title}</h2><img style="display:block;width:100%" src="{url}"></section>')
     with sync_playwright() as p:
         browser = p.chromium.launch(channel="msedge",args=["--disable-background-networking","--disable-crash-reporter"])
         page = browser.new_page(viewport={"width":2400,"height":900},device_scale_factor=1,offline=True)

@@ -1,6 +1,6 @@
 {
   "task": "立体手记 · Google Antigravity 整站美术交接",
-  "phase": "V18 · 18.4-r1a 候选库已入库，待美术选定",
+  "phase": "V18 · 18.4-r1a 色差复核停顿",
   "date": "2026-12-06",
   "additionalCostCny": 0,
   "deployed": false,
@@ -214,7 +214,7 @@
     "verificationReport": "交付/V17_终审总检/v17_final_compliance_audit.json",
     "summary": "交付/V17_GateE_立体沉浸终审与发布授权简报.md"
   },
-  "next": "🔁【接力卡 · 18.4-r1a 候选库入库】\n- 48 幅版画已入库，作者逐件勾选已取消。\n- 下一步找 Antigravity：在 prints.md 每组推荐 2 件并各写一句理由，在 textures.md 每类选 1 款。\n- 拿到推荐后，Codex 按卷一重取 8 幅、制作双尺寸与正式材质、两角度渲染和挂墙预览，再进入 18.4-r1b。",
+  "next": "🔁【接力卡 · 18.4-r1a 版画色差复核】\n- 48 件用途标注与 11 件 excluded 已登记，24 张正式材质贴图与两角度渲染完成，八幅整图挂墙审阅件已出。\n- 6 幅整幅图的 CIE76 ΔE 超过 3；三件细线稿以无损编码重测，单纯缩放已经超限。\n- 请作者确认是否请 Claude 勘误颜色判定口径，或请 Antigravity 从候选库改荐超限作品。确认后再完成八幅上站及 18.4-r1b。",
   "scope": "Windows 本机生产构建、回环预览和 codex/v17-immersion 工作分支",
   "v17": {
     "sourceSha": "ca7419cae72b75e431ecc228fd78f698eac82394",
@@ -489,14 +489,14 @@
     "volume": "卷一",
     "stage": "18.4-r1a",
     "stageStatus": "rework",
-    "lastCommit": "8582814129274357db46372603f649772410a11a",
-    "lastSnapshot": "V18_18.4-r1a_print-library",
+    "lastCommit": "8f5fa433cf27f9d148b34f0ad0cef3c4dc42bb91",
+    "lastSnapshot": "V18_18.4-r1a_selected-review",
     "codexModel": "gpt-6.2-sol",
     "codexEffort": "high",
     "gates": {
       "passed": [],
       "pending": [
-        "Gate 18 · R1 等待 Antigravity 推荐与材质选定"
+        "Gate 18 · R1 版画色差复核"
       ]
     },
     "redlines": {
@@ -507,8 +507,8 @@
       "G3": null,
       "G4": null,
       "G5": null,
-      "distMB": 23.422124,
-      "v18IncrementGB": 1.110706992,
+      "distMB": 25.07001,
+      "v18IncrementGB": 1.151920454,
       "cDriveDeltaMB": 0.0,
       "INV-06": true,
       "INV-07": true
@@ -520,7 +520,7 @@
       "b0At": "2026-12-06T15:46:36+08:00"
     },
     "blockers": [
-      "等待 Antigravity 提供挂墙推荐（每组 2 件）和材质选定（每类 1 款）。"
+      "原尺寸回采平均色差 ΔE ≤ 3 未通过：8 幅中 6 幅；等待批准勘误或替换。"
     ],
     "materials": {
       "lighttable": "未开始",
@@ -529,7 +529,7 @@
       "now": "未开始",
       "contentMap": "未开始",
       "faq50": "未开始",
-      "textures": "四类各三款，待 Antigravity 选定",
+      "textures": "四款已处理入构建，双角度 Blender 证据就绪",
       "hdri": "未开始",
       "audio": "未开始"
     },
@@ -539,7 +539,7 @@
       "minutesUsed": 56.8,
       "estimateWeeks": null
     },
-    "relayCard": "🔁【接力卡 · 18.4-r1a 候选库入库】\n- 48 幅版画已入库，作者逐件勾选已取消。\n- 下一步找 Antigravity：在 prints.md 每组推荐 2 件并各写一句理由，在 textures.md 每类选 1 款。\n- 拿到推荐后，Codex 按卷一重取 8 幅、制作双尺寸与正式材质、两角度渲染和挂墙预览，再进入 18.4-r1b。",
+    "relayCard": "🔁【接力卡 · 18.4-r1a 版画色差复核】\n- 48 件用途标注与 11 件 excluded 已登记，24 张正式材质贴图与两角度渲染完成，八幅整图挂墙审阅件已出。\n- 6 幅整幅图的 CIE76 ΔE 超过 3；三件细线稿以无损编码重测，单纯缩放已经超限。\n- 请作者确认是否请 Claude 勘误颜色判定口径，或请 Antigravity 从候选库改荐超限作品。确认后再完成八幅上站及 18.4-r1b。",
     "fontCompare": {
       "path": "交付/V18_视觉验收/18.3b-r1/font-compare.webp",
       "sha256": "2493d5bc9e07090a78c93cf5e24b134139c14d10dc3ee1c22cb80e81a2e5d542",
@@ -553,13 +553,52 @@
       "prints": "交付/V18_素材候选/prints.md",
       "textures": "交付/V18_素材候选/textures.md",
       "contactSheet": "交付/V18_视觉验收/18.4-r1a/contact-sheet.webp",
-      "sampleSha256": "86a78095b549319fabf433f92509a4d9df81682712b28ce7c65d939f9fdae9ac",
+      "sampleSha256": "e73578df6f90084bbc25efabd2a1ea20f7738f7ca5b8741cdb86719ad30e4611",
       "catalogLock": "交付/V18_素材候选/prints.lock.json",
-      "catalogSha256": "3c360538e3d41830321c95f9de20c9a63e163ef13471860629edb4943d558fb9",
+      "catalogSha256": "4b1b3c745584bec92b97656b3d0d09397da030ca53ced84fb2cd412f939cb820",
       "catalogEntries": 48,
-      "wallSelection": null,
-      "materialSelection": null,
-      "planningCommit": "9f9de5c90da3449d74f453cc78180c76afc20275"
+      "wallSelection": [
+        "print-rijks-rpp1953185",
+        "print-rijks-rpp19133589",
+        "print-rijks-rpp2004508a2",
+        "print-cma-1955144",
+        "print-rijks-rppob83136",
+        "print-rijks-rppao29112",
+        "print-rijks-rppob39617",
+        "print-rijks-rppob50830"
+      ],
+      "materialSelection": {
+        "paper-cotton": {
+          "id": "Paper001",
+          "reason": "浅象牙底细纤维起伏均匀柔和，掠射光下呈细密棉浆纸颗粒而不干扰思源宋体与 Fraunces 字面；无大块折痕或暗斑，平铺不易显重复；中性浅底与群青、胭脂、黛青等矿色墙面反差利落。",
+          "url": "https://ambientcg.com/view?id=Paper001",
+          "license": "CC0-1.0",
+          "sourceTechnique": "Approximation"
+        },
+        "paper-laid": {
+          "id": "Paper004",
+          "reason": "三候选中唯一具备清晰均匀横帘直纹的实拍图，掠射光下细棱起伏规整耐看；纹理频率细密一致，平铺无明显块状重复；浅暖香色调与朱雀仿宋、霞鹜文楷及香色、蜜棕、黛青色板自然衔接。",
+          "url": "https://ambientcg.com/view?id=Paper004",
+          "license": "CC0-1.0",
+          "sourceTechnique": "Approximation"
+        },
+        "linen": {
+          "id": "rough_linen",
+          "reason": "平纹经纬编织带天然麻纱粗节，掠射光下有真实织物微起伏而无 `Fabric061` 的机械网点或 `Fabric082A` 的光滑化纤感；平铺无生硬接缝；亚麻肌理与思源宋体、IBM Plex Mono 及群青、黛青、蜜棕精装书脊匹配。",
+          "url": "https://polyhaven.com/a/rough_linen",
+          "license": "CC0-1.0",
+          "sourceTechnique": "按 Poly Haven 官方页登记"
+        },
+        "kraft": {
+          "id": "Paper002",
+          "reason": "保留细碎天然纤维杂点与克制哑光微起伏，掠射光下呈档案牛皮卡纸触感，避开 `Paper005` 重折痕带来的平铺重复与字面扭曲；颗粒分布均匀；暖灰香底能衬清霞鹜文楷手写与 IBM Plex Mono 编号，配蜜棕、胭脂、黛青皆稳。",
+          "url": "https://ambientcg.com/view?id=Paper002",
+          "license": "CC0-1.0",
+          "sourceTechnique": "Approximation"
+        }
+      },
+      "planningCommit": "61ae33af398f2516a44cdb17b61678a440d2a63e",
+      "selectedReview": "交付/V18_视觉验收/18.4-r1a/selected-review.md"
     }
   }
 }

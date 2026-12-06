@@ -156,7 +156,7 @@
     ]
   },
   "stage": "18.4-r1a",
-  "commit": "8582814129274357db46372603f649772410a11a",
+  "commit": "8f5fa433cf27f9d148b34f0ad0cef3c4dc42bb91",
   "protected160": "160/160",
   "protectedSha": "183fd4f8a02752054a05751b9d30341c54aeac659314e0af830accceca3d76f0",
   "routes": "v17-regression-pass",
@@ -171,11 +171,11 @@
     "v17": 21116986,
     "packs": 48706,
     "fonts": 1861666,
-    "v18": 394766,
+    "v18": 2042652,
     "lightmaps": 0,
     "posters": 0,
     "magazine": 0,
-    "total": 23422124,
+    "total": 25070010,
     "jsCssBytes": 1713749,
     "packsVideoBytes": 0,
     "maxPackVideoBytes": 0,
@@ -185,12 +185,12 @@
   },
   "disk": {
     "b0Bytes": 4033513826,
-    "currentBytes": 5144220818,
-    "incrementBytes": 1110706992,
-    "incrementNoNodeModulesBytes": 1080062043,
-    "gitPackDeltaBytes": 19240960,
+    "currentBytes": 5185434280,
+    "incrementBytes": 1151920454,
+    "incrementNoNodeModulesBytes": 1121275505,
+    "gitPackDeltaBytes": 20485120,
     "cDriveDeltaBytes": 0,
-    "cDriveFreeDeltaBytes": 27004928,
+    "cDriveFreeDeltaBytes": 9412608,
     "cTempHitBytes": 0,
     "envRedirectOk": true
   },
@@ -203,7 +203,7 @@
     "skipped": 0
   },
   "specimen": null,
-  "planningCommit": "9f9de5c90da3449d74f453cc78180c76afc20275",
+  "planningCommit": "61ae33af398f2516a44cdb17b61678a440d2a63e",
   "gate18DiskPrecheck": {
     "b0Bytes": 4033513826,
     "currentBytes": 4907879313,
@@ -268,9 +268,9 @@
       "kraft": 3
     },
     "selected": null,
-    "siteFiles": 0,
+    "siteFiles": 24,
     "sourceNotes": "CMA CC0 and Rijksmuseum Public Domain Mark (recorded individually)",
-    "sampleSha256": "86a78095b549319fabf433f92509a4d9df81682712b28ce7c65d939f9fdae9ac",
+    "sampleSha256": "e73578df6f90084bbc25efabd2a1ea20f7738f7ca5b8741cdb86719ad30e4611",
     "sampleDimensions": [
       2400,
       4181
@@ -282,20 +282,68 @@
       "note": "预筛临时传输副本已释放。入围稿保留馆方原图地址与 SHA-256；选定后按需下载并逐字节核对。既有快照、回退预览、验收证据保留。"
     },
     "pending": [
-      "Antigravity 每组推荐 2 件及理由",
-      "Antigravity 每类材质选 1 款",
-      "重取推荐原图，制作双尺寸上站文件并校验色差",
-      "正式材质贴图、无缝校验、两角度渲染与挂墙预览"
+      "整幅高频版画在规定分辨率回采原尺寸后超色差线，需作者批准验收勘误或替换超限作品。",
+      "版画尚未写入生产目录，等待统一上站。正式贴图已入生产构建，旧法线停用延后至整段通过。",
+      "18.4-r1b 待本段通过。"
     ],
     "catalogEntries": 48,
     "catalogLock": "交付/V18_素材候选/prints.lock.json",
     "catalogSha256": "3c360538e3d41830321c95f9de20c9a63e163ef13471860629edb4943d558fb9",
-    "wallSelection": null,
-    "materialSelection": null,
-    "curatedSiteBytes": 0,
-    "aigcAndCuratedSiteBytes": 394766,
-    "siteLimitBytes": 3500000
+    "wallSelection": [
+      "print-rijks-rpp1953185",
+      "print-rijks-rpp19133589",
+      "print-rijks-rpp2004508a2",
+      "print-cma-1955144",
+      "print-rijks-rppob83136",
+      "print-rijks-rppao29112",
+      "print-rijks-rppob39617",
+      "print-rijks-rppob50830"
+    ],
+    "materialSelection": {
+      "paper-cotton": {
+        "id": "Paper001",
+        "reason": "浅象牙底细纤维起伏均匀柔和，掠射光下呈细密棉浆纸颗粒而不干扰思源宋体与 Fraunces 字面；无大块折痕或暗斑，平铺不易显重复；中性浅底与群青、胭脂、黛青等矿色墙面反差利落。",
+        "url": "https://ambientcg.com/view?id=Paper001",
+        "license": "CC0-1.0",
+        "sourceTechnique": "Approximation"
+      },
+      "paper-laid": {
+        "id": "Paper004",
+        "reason": "三候选中唯一具备清晰均匀横帘直纹的实拍图，掠射光下细棱起伏规整耐看；纹理频率细密一致，平铺无明显块状重复；浅暖香色调与朱雀仿宋、霞鹜文楷及香色、蜜棕、黛青色板自然衔接。",
+        "url": "https://ambientcg.com/view?id=Paper004",
+        "license": "CC0-1.0",
+        "sourceTechnique": "Approximation"
+      },
+      "linen": {
+        "id": "rough_linen",
+        "reason": "平纹经纬编织带天然麻纱粗节，掠射光下有真实织物微起伏而无 `Fabric061` 的机械网点或 `Fabric082A` 的光滑化纤感；平铺无生硬接缝；亚麻肌理与思源宋体、IBM Plex Mono 及群青、黛青、蜜棕精装书脊匹配。",
+        "url": "https://polyhaven.com/a/rough_linen",
+        "license": "CC0-1.0",
+        "sourceTechnique": "按 Poly Haven 官方页登记"
+      },
+      "kraft": {
+        "id": "Paper002",
+        "reason": "保留细碎天然纤维杂点与克制哑光微起伏，掠射光下呈档案牛皮卡纸触感，避开 `Paper005` 重折痕带来的平铺重复与字面扭曲；颗粒分布均匀；暖灰香底能衬清霞鹜文楷手写与 IBM Plex Mono 编号，配蜜棕、胭脂、黛青皆稳。",
+        "url": "https://ambientcg.com/view?id=Paper002",
+        "license": "CC0-1.0",
+        "sourceTechnique": "Approximation"
+      }
+    },
+    "curatedSiteBytes": 1647886,
+    "aigcAndCuratedSiteBytes": 2042652,
+    "siteLimitBytes": 3500000,
+    "previewReceipt": "交付/V18_视觉验收/18.4-r1a/selected-review.json",
+    "maxPrintDeltaE": 8.01264805125884,
+    "failedPrints": [
+      "print-cma-1955144",
+      "print-rijks-rpp1953185",
+      "print-rijks-rppao29112",
+      "print-rijks-rppob39617",
+      "print-rijks-rppob50830",
+      "print-rijks-rppob83136"
+    ],
+    "printGate": "FAIL"
   },
   "model": "gpt-6.2-sol / high",
-  "planningVolumeSha256": "5e722e1614645c702142fd2db0154e6f045f3bd72800d80df0751997c675e54a"
+  "planningVolumeSha256": "7e52b2f1d125a1b4d668aef2afd4c38ace7517743ea82d46e1d3ec816634f79c"
 }

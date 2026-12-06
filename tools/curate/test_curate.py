@@ -54,9 +54,11 @@ class CandidateTests(unittest.TestCase):
         self.assertEqual(data["schema"], "v18/prints-lock@1")
         self.assertEqual(len(rows), 48)
         self.assertEqual([row["id"] for row in rows], sorted({row["id"] for row in rows}))
+        self.assertEqual(sum(row["usage"]=="excluded" for row in rows),11)
+        self.assertTrue(all(row["scene"] and row["palettes"] and row["note"] for row in rows))
         source = {row["id"]:row for row in self.registry["prints"]}
         for row in rows:
-            self.assertEqual(set(row), {"id","group","title","imageUrl","originalSha256","sourceRights","license"})
+            self.assertEqual(set(row), {"id","group","title","imageUrl","originalSha256","sourceRights","license","scene","palettes","usage","note"})
             self.assertEqual(row, {key:source[row["id"]][key] for key in row})
             self.assertTrue(re.fullmatch(r"[0-9a-f]{64}", row["originalSha256"]))
             self.assertEqual(urlsplit(row["imageUrl"]).scheme, "https")
@@ -71,8 +73,31 @@ class CandidateTests(unittest.TestCase):
                 self.assertEqual(row["license"],"CC0-1.0")
                 self.assertEqual(digest((ROOT/row["preview"]).read_bytes()),row["sha256"])
 
-    def test_no_candidate_is_installed_in_site(self):
-        self.assertFalse((ROOT/"site/public/v18/curated").exists())
+    def test_only_validated_selected_outputs_are_installed(self):
+        folder = ROOT/"site/public/v18/curated"
+        records = self.registry.get("outputs", [])
+        self.assertEqual({p.relative_to(ROOT).as_posix() for p in folder.rglob("*") if p.is_file()},
+                         {row["path"] for row in records})
+        picks = self.registry["wallSelection"]
+        self.assertEqual(len(picks),8)
+        for group in GROUPS:
+            self.assertEqual(sum(row["id"] in picks for row in self.registry["prints"] if row["group"]==group),2)
+        for row in records:
+            path=ROOT/row["path"]
+            self.assertEqual(digest(path.read_bytes()),row["sha256"])
+            self.assertEqual(path.stat().st_size,row["bytes"])
+            if "/prints/" in row["path"]:
+                self.assertIn(row["id"],picks)
+                self.assertIsNone(row["crop"])
+                self.assertLessEqual(row["deltaE"],3)
+            elif "/textures/" in row["path"]:
+                self.assertLessEqual(max(row["seamRatios"]),1.5)
+                self.assertLessEqual(row["bytes"],160_000 if row["dimensions"][0]==1024 else 50_000)
+        counts = {kind:sum(f"/{kind}/" in row["path"] for row in records) for kind in ("prints","textures")}
+        self.assertIn(counts["prints"],(0,16))
+        self.assertIn(counts["textures"],(0,24))
+        total = sum(p.stat().st_size for base in (folder,folder.with_name("aigc")) for p in base.rglob("*") if p.is_file())
+        self.assertLessEqual(total,3_500_000)
 
 
 if __name__ == "__main__":
