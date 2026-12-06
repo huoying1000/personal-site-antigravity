@@ -214,7 +214,7 @@
     "verificationReport": "交付/V17_终审总检/v17_final_compliance_audit.json",
     "summary": "交付/V17_GateE_立体沉浸终审与发布授权简报.md"
   },
-  "next": "🔁【接力卡 · 卷二开工前】\n- 卷一 Gate 18 R1 已签认结项，结项提交 10c7e344。\n- 卷二 Phase 19 规划书已获作者批准，规划分支 e427140。等待 Orca 正式启动。\n- 只读补测见 交付/V18_接力/19.0_Orca试跑前补测.md。卷二 doc-lint 退出 3；空 Run 盘测待补。\n2026-12-06 作者认可卷二原型 R1/R2；Orca 10 项设置已改完（Claude 参数为 --permission-mode acceptEdits）",
+  "next": "🔁【接力卡 · 19.0 → 19.1a】\n- 刚完成：19.0 已验收并推送 fdaf6f0，快照 V18_19.0_preflight，G1 校准 7/7，INV-01 160/160，Edge 14/14。\n- 下一步找：Codex\n- 模型与强度：gpt-6.2-astra / high\n- 复制下面这段发给它：\n  「读取卷二 19.1a，施工境宿主状态机、资源账本与串行队列，并按 A2 §6.13.4 回报。」\n- 需要一起给它的文件：交付/V18_规划书/卷二_Phase19_渲染内核.md、交付/V18_视觉验收/19.0/metrics.json\n- 你（作者）需要做的事：无，由 Orca 连跑。",
   "scope": "Windows 本机生产构建、回环预览和 codex/v17-immersion 工作分支",
   "v17": {
     "sourceSha": "ca7419cae72b75e431ecc228fd78f698eac82394",
@@ -486,13 +486,13 @@
     "constitution": "交付/V18_总控与双AI自动化协作总宪法_A1.md",
     "constitutionBlob": "6d25e8602b6de4fdd4ecb1161bd7d5e47ac7b005",
     "branch": "codex/v18-realms",
-    "volume": "卷一",
-    "stage": "18.4-r1b",
+    "volume": "卷二",
+    "stage": "19.0",
     "stageStatus": "done",
-    "lastCommit": "10c7e344674282b51078c6c3e47c6f67d287d542",
-    "lastSnapshot": "V18_Gate18_R1_highlights",
+    "lastCommit": "fdaf6f0fc58a33195a45a38cf961957d66d64314",
+    "lastSnapshot": "V18_19.0_preflight",
     "codexModel": "gpt-6.2-sol",
-    "codexEffort": "high",
+    "codexEffort": "medium",
     "gates": {
       "passed": [
         "Gate 18 R1"
@@ -508,7 +508,7 @@
       "G4": null,
       "G5": null,
       "distMB": 26.499413,
-      "v18IncrementGB": 0.070420156,
+      "v18IncrementGB": 0.116770952,
       "cDriveDeltaMB": 0.0,
       "INV-06": true,
       "INV-07": true
