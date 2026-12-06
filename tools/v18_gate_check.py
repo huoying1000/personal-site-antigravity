@@ -3,8 +3,11 @@ import argparse
 import json
 import math
 import operator
+import os
 from pathlib import Path
 import re
+import subprocess
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "交付/V18_视觉验收"
@@ -40,7 +43,7 @@ def comparable(value, expected):
     return type(expected) is type(value)
 
 
-def evaluate(stage, metrics, items):
+def evaluate(stage, metrics, items, mode="stage"):
     rows = []
     for item in items:
         key, op = item["key"], item["op"]
@@ -49,7 +52,7 @@ def evaluate(stage, metrics, items):
         expected = target * SCALES[unit] if unit else target
         limit = f"{SYMBOLS[op]} {target}" + (f" {unit}" if unit else "")
         actual = lookup(metrics, key)
-        if order(stage) < order(item["fromStage"]):
+        if item.get("scope", "stage") != mode or order(stage) < order(item["fromStage"]):
             verdict = "N/A"
         elif actual is None:
             verdict = "FAIL（未测）"
@@ -104,6 +107,17 @@ def main(argv=None):
                 rows = evaluate(stage, metrics, items)
             failed |= any(row[-1].startswith("FAIL") for row in rows)
             sections.append(render(stage, rows))
+        if args.gate:
+            result_disk = subprocess.run(
+                [sys.executable, str(ROOT / "tools/v18_disk_budget.py"), "report", "--gate", args.gate, "--json"],
+                capture_output=True, text=True, encoding="utf8",
+                env={**os.environ, "PYTHONIOENCODING": "utf-8"}, check=False,
+            )
+            budget = json.loads(result_disk.stdout)
+            gate_items = [item for item in items if item.get("scope") == "gate"]
+            rows = evaluate(max(stages, key=order), budget, gate_items, mode="gate")
+            failed |= any(row[-1].startswith("FAIL") for row in rows)
+            sections.append(render("Gate " + args.gate + " 预计磁盘增量", rows))
         result = "# 机测核对\n\n" + "\n".join(sections)
         print(result, end="")
         if args.gate:

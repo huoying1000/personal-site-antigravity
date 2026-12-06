@@ -3,6 +3,7 @@ import argparse
 from datetime import datetime
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 import stat
@@ -15,8 +16,8 @@ CACHE = HANDOFF / "website-cache" / "tmp"
 CHECKPOINT = ROOT / "CONTINUE_HERE.json"
 DIST_LIMITS = dict(v17=23_000_000, packs=17_000_000, fonts=4_500_000, v18=8_000_000,
                    lightmaps=4_000_000, posters=2_500_000, magazine=1_000_000, total=60_000_000)
-DISK_LIMITS = dict(incrementBytes=1_500_000_000, incrementNoNodeModulesBytes=800_000_000,
-                   gitPackDeltaBytes=300_000_000)
+DISK_LIMITS = dict(incrementNoNodeModulesBytes=1_200_000_000, gitPackDeltaBytes=300_000_000)
+GATE_LIMITS = dict(projectedIncrementBytes=1_500_000_000, projectedIncrementNoNodeModulesBytes=800_000_000)
 VIDEO_SUFFIXES = {".mp4", ".webm", ".mov", ".m4v", ".ogv"}
 
 
@@ -57,6 +58,31 @@ def current():
     sizes = {key: int(value) for line in stats.splitlines()
              for key, _, value in [line.partition(":")] if key in {"size", "size-pack"}}
     return total, node, (sizes["size"] + sizes["size-pack"]) * 1024
+
+
+
+def pending_cleanup(gate):
+    """Count this volume's temporary stage artifacts without altering them."""
+    stage = rf"{gate}\.\d+[a-z]?(?:-r\d+)?"
+    files = []
+    snapshots = ROOT / "版本快照"
+    previews = ROOT / "回退预览"
+    for folder, pattern in (
+        (snapshots, rf"V18_{stage}_.+\.zip"),
+        (previews, stage),
+    ):
+        if not folder.is_dir() or folder.is_symlink() or folder.is_junction():
+            continue
+        for entry in folder.iterdir():
+            if not re.fullmatch(pattern, entry.name) or entry.is_symlink() or entry.is_junction():
+                continue
+            if entry.is_file() and folder == snapshots:
+                files.append((entry, entry.stat().st_size))
+            elif entry.is_dir() and folder == previews:
+                files.extend(iter_files(entry))
+    total = sum(size for _, size in files)
+    non_node = sum(size for path, size in files if "node_modules" not in path.relative_to(ROOT).parts)
+    return total, non_node
 
 
 def classify(path):
@@ -121,8 +147,10 @@ def main():
     sub = parser.add_subparsers(dest="command", required=True)
     init = sub.add_parser("init")
     init.add_argument("--force", action="store_true")
-    for command in ("report", "ledger"):
-        sub.add_parser(command).add_argument("--json", action="store_true")
+    report = sub.add_parser("report")
+    report.add_argument("--json", action="store_true")
+    report.add_argument("--gate", choices=[str(n) for n in range(18, 28)])
+    sub.add_parser("ledger").add_argument("--json", action="store_true")
     args = parser.parse_args()
 
     if args.command == "init":
@@ -159,6 +187,13 @@ def main():
         result["disk"] = disk
         issues.update({key: {"actual": disk[key], "limit": limit}
                        for key, limit in DISK_LIMITS.items() if disk[key] > limit})
+        if args.gate:
+            cleanup, cleanup_no_node = pending_cleanup(args.gate)
+            disk.update(pendingCleanupBytes=cleanup, pendingCleanupNoNodeModulesBytes=cleanup_no_node,
+                        projectedIncrementBytes=disk["incrementBytes"] - cleanup,
+                        projectedIncrementNoNodeModulesBytes=disk["incrementNoNodeModulesBytes"] - cleanup_no_node)
+            issues.update({key: {"actual": disk[key], "limit": limit}
+                           for key, limit in GATE_LIMITS.items() if disk[key] > limit})
         if disk["cDriveDeltaBytes"] is not None and abs(disk["cDriveDeltaBytes"]) > 50_000_000:
             issues["cDriveDeltaBytes"] = {"actual": disk["cDriveDeltaBytes"], "absoluteLimit": 50_000_000}
     result.update(ok=not issues, breaches=issues)

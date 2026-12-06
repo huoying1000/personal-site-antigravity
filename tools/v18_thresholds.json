@@ -17,8 +17,9 @@
     {"key": "distLedger.lightmaps", "op": "le", "value": 4, "unit": "MB", "clause": "§5.3", "fromStage": "18.1a"},
     {"key": "distLedger.posters", "op": "le", "value": 2.5, "unit": "MB", "clause": "§5.3", "fromStage": "18.1a"},
     {"key": "distLedger.magazine", "op": "le", "value": 1.0, "unit": "MB", "clause": "§5.3", "fromStage": "18.1a"},
-    {"key": "disk.incrementBytes", "op": "le", "value": 1.5, "unit": "GB", "clause": "§5.3", "fromStage": "18.1a"},
-    {"key": "disk.incrementNoNodeModulesBytes", "op": "le", "value": 800, "unit": "MB", "clause": "§5.3", "fromStage": "18.1a"},
+    {"key": "disk.projectedIncrementBytes", "op": "le", "value": 1.5, "unit": "GB", "clause": "§5.3", "fromStage": "18.1a", "scope": "gate"},
+    {"key": "disk.projectedIncrementNoNodeModulesBytes", "op": "le", "value": 800, "unit": "MB", "clause": "§5.3", "fromStage": "18.1a", "scope": "gate"},
+    {"key": "disk.incrementNoNodeModulesBytes", "op": "le", "value": 1.2, "unit": "GB", "clause": "卷一 18.1b", "fromStage": "18.1a"},
     {"key": "disk.gitPackDeltaBytes", "op": "le", "value": 300, "unit": "MB", "clause": "§5.3", "fromStage": "18.1a"},
     {"key": "packSync.schemaCount", "op": "eq", "value": 10, "clause": "卷一", "fromStage": "18.2b"},
     {"key": "packSync.checkExit", "op": "eq", "value": 0, "clause": "卷一", "fromStage": "18.2b"},
@@ -27,6 +28,12 @@
     {"key": "packSync.searchGzipBytes", "op": "le", "value": 250000, "clause": "卷一", "fromStage": "18.3a"},
     {"key": "packSync.answersGzipBytes", "op": "le", "value": 40000, "clause": "卷一", "fromStage": "18.3a"},
     {"key": "packSync.maxImage1600Bytes", "op": "le", "value": 350000, "clause": "卷一", "fromStage": "18.3a"},
-    {"key": "packSync.corpusBytes", "op": "le", "value": 1.5, "unit": "MB", "clause": "卷一", "fromStage": "18.3a"}
+    {"key": "packSync.corpusBytes", "op": "le", "value": 1.5, "unit": "MB", "clause": "卷一", "fromStage": "18.3a"},
+    {"key": "packSync.fontsBytes", "op": "le", "value": 4.5, "unit": "MB", "clause": "§4.7", "fromStage": "18.3b"},
+    {"key": "packSync.firstScreenFontBytes", "op": "le", "value": 60, "unit": "kB", "clause": "§4.7", "fromStage": "18.3b"},
+    {"key": "packSync.maxFontSliceBytes", "op": "le", "value": 60, "unit": "kB", "clause": "§4.7", "fromStage": "18.3b"},
+    {"key": "packSync.packsBytes", "op": "le", "value": 17, "unit": "MB", "clause": "§3.4", "fromStage": "18.3b"},
+    {"key": "packSync.videoBytes", "op": "le", "value": 6, "unit": "MB", "clause": "§3.4", "fromStage": "18.3b"},
+    {"key": "tests.skipped", "op": "eq", "value": 0, "clause": "卷一 18.3b", "fromStage": "18.3b"}
   ]
 }
