@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:liti-shouji:v18:postcards",
+  "type": "object",
+  "required": [
+    "schema",
+    "updated",
+    "items"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "v18/postcards@1"
+    },
+    "updated": {
+      "$ref": "urn:liti-shouji:v18:common#/$defs/fullDate"
+    },
+    "items": {
+      "type": "array",
+      "maxItems": 500,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "paper",
+          "stamp",
+          "seal",
+          "body",
+          "signature",
+          "date"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^pc-\\d{8}-[a-z0-9]{4}$"
+          },
+          "paper": {
+            "enum": [
+              "ivory",
+              "kraft",
+              "sage",
+              "dusk-blue",
+              "rose-clay",
+              "graphite"
+            ]
+          },
+          "stamp": {
+            "enum": [
+              "st-window",
+              "st-leaf",
+              "st-bird",
+              "st-cat",
+              "st-book",
+              "st-lamp"
+            ]
+          },
+          "seal": {
+            "enum": [
+              "wax-oxblood",
+              "wax-forest",
+              "wax-ink",
+              "none"
+            ]
+          },
+          "body": {
+            "type": "string",
+            "minLength": 4,
+            "maxLength": 280
+          },
+          "signature": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24
+          },
+          "date": {
+            "$ref": "urn:liti-shouji:v18:common#/$defs/fullDate"
+          },
+          "reply": {
+            "type": "string",
+            "maxLength": 280
+          }
+        }
+      }
+    }
+  }
+}

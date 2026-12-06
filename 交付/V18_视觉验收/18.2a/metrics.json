@@ -1,0 +1,73 @@
+{
+  "tier": null,
+  "viewport": null,
+  "firstScreenBytes": null,
+  "posterMs": null,
+  "domEntryMs": null,
+  "firstFrameMs": null,
+  "tris": null,
+  "drawCalls": null,
+  "textureMiB": null,
+  "gpuResidentMiB": null,
+  "handoffPeakMiB": null,
+  "frameWorkP95": null,
+  "ledgerAfterRelease": null,
+  "rafPer10sIdle": null,
+  "overflowX": null,
+  "minTouchPx": null,
+  "contrastMin": null,
+  "faults": null,
+  "packSync": null,
+  "aigc": null,
+  "stage": "18.2a",
+  "commit": "0df11ba03011763d78b9a3204f89638aeff79080",
+  "protected160": "160/160",
+  "protectedSha": "183fd4f8a02752054a05751b9d30341c54aeac659314e0af830accceca3d76f0",
+  "routes": "v17-regression-pass",
+  "routeChecks": 14,
+  "routeReport": "v17-routes/audit_report.json",
+  "build": {
+    "errors": 0,
+    "chunkWarnings": 0,
+    "base": "./"
+  },
+  "distLedger": {
+    "v17": 21111382,
+    "packs": 0,
+    "fonts": 0,
+    "v18": 0,
+    "lightmaps": 0,
+    "posters": 0,
+    "magazine": 0,
+    "total": 21111382,
+    "jsCssBytes": 1688655,
+    "packsVideoBytes": 0,
+    "maxPackVideoBytes": 0,
+    "posterCount": 0,
+    "maxPosterBytes": 0,
+    "posterMeanBytes": 0
+  },
+  "disk": {
+    "b0Bytes": 4033513826,
+    "currentBytes": 4338417383,
+    "incrementBytes": 304903557,
+    "incrementNoNodeModulesBytes": 304903557,
+    "gitPackDeltaBytes": 189440,
+    "cDriveDeltaBytes": 3231744
+  },
+  "identicalV17DistFiles": 792,
+  "cost": "¥0",
+  "outbound": "无",
+  "tests": {
+    "passed": 10,
+    "failed": 0
+  },
+  "schemas": {
+    "matching": 8,
+    "valid202012": 8
+  },
+  "errata": {
+    "commit": "b942a1063dc15ae74ff946336a921044aff9f7df",
+    "docLintExit": 0
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:liti-shouji:v18:now",
+  "type": "object",
+  "required": [
+    "schema",
+    "updated",
+    "items"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "v18/now@1"
+    },
+    "updated": {
+      "$ref": "urn:liti-shouji:v18:common#/$defs/fullDate"
+    },
+    "staleAfterDays": {
+      "type": "integer",
+      "minimum": 7,
+      "maximum": 365,
+      "default": 45
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "required": [
+          "label",
+          "text"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "enum": [
+              "在读",
+              "在做",
+              "在想",
+              "在听",
+              "在学"
+            ]
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "refs": {
+            "$ref": "urn:liti-shouji:v18:common#/$defs/refs"
+          }
+        }
+      }
+    }
+  }
+}

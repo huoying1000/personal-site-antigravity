@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:liti-shouji:v18:volume",
+  "allOf": [
+    {
+      "$ref": "urn:liti-shouji:v18:common#/$defs/base"
+    }
+  ],
+  "required": [
+    "schema",
+    "id",
+    "spine",
+    "shelf",
+    "pages"
+  ],
+  "properties": {
+    "schema": {
+      "const": "v18/volume@1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^vol-"
+    },
+    "spine": {
+      "type": "object",
+      "required": [
+        "color",
+        "material"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "color": {
+          "$ref": "urn:liti-shouji:v18:common#/$defs/hex"
+        },
+        "material": {
+          "enum": [
+            "linen",
+            "kraft",
+            "cloth",
+            "board"
+          ]
+        }
+      }
+    },
+    "shelf": {
+      "type": "object",
+      "required": [
+        "bay"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "bay": {
+          "$ref": "urn:liti-shouji:v18:common#/$defs/spaceId"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 999
+        }
+      }
+    },
+    "summary": {
+      "type": "string",
+      "maxLength": 240
+    },
+    "pages": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 120,
+      "items": {
+        "type": "object",
+        "required": [
+          "title"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "$ref": "urn:liti-shouji:v18:common#/$defs/shortText"
+          },
+          "body": {
+            "$ref": "urn:liti-shouji:v18:common#/$defs/bodyText"
+          },
+          "image": {
+            "$ref": "urn:liti-shouji:v18:common#/$defs/image"
+          },
+          "date": {
+            "$ref": "urn:liti-shouji:v18:common#/$defs/isoDate"
+          }
+        }
+      }
+    }
+  },
+  "unevaluatedProperties": false
+}

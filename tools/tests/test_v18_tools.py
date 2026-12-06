@@ -1,6 +1,8 @@
 """Fixtures for document lint, machine thresholds, and deterministic boards."""
 import json
 import os
+import re
+import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -103,6 +105,31 @@ class BoardTests(unittest.TestCase):
             output.write_text("过期", encoding="utf8")
             self.assertEqual(board.main([*args, "--check"]), 1)
             self.assertEqual(output.read_text("utf8"), "过期")
+
+
+class ConstitutionSchemaTests(unittest.TestCase):
+    def test_exported_schemas_match_approved_constitution(self):
+        root = Path(__file__).resolve().parents[2]
+        ref = "origin/antigravity/redesign:交付/V18_总控与双AI自动化协作总宪法_A1.md"
+        constitution = subprocess.check_output(["git", "show", ref], cwd=root).decode("utf8")
+        approved = {}
+        for block in re.findall(r"^```json\s*\n(.*?)^```", constitution, re.MULTILINE | re.DOTALL):
+            if '"$id": "urn:liti-shouji:v18:' in block:
+                shape = json.loads(block)
+                approved[shape["$id"].rsplit(":", 1)[1]] = shape
+        self.assertEqual(len(approved), 10)
+        files = {p.name.removesuffix(".schema.json"): p for p in (root / "tools/pack-schemas").glob("*.schema.json")}
+        missing = set(approved) - files.keys()
+        self.assertIn(missing, (set(), {"postbox-config", "pack-manifest"}))
+        self.assertFalse(files.keys() - approved.keys())
+        for name, path in files.items():
+            with self.subTest(schema=name):
+                raw = path.read_bytes()
+                self.assertNotIn(b"\r", raw)
+                self.assertTrue(raw.endswith(b"\n") and not raw.endswith(b"\n\n"))
+                value = json.loads(raw.decode("utf8"))
+                self.assertEqual(value["$schema"], "https://json-schema.org/draft/2020-12/schema")
+                self.assertEqual(value, approved[name])
 
 
 if __name__ == "__main__":
