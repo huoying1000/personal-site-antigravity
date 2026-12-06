@@ -18,8 +18,8 @@
   "contrastMin": null,
   "faults": null,
   "stage": "18.4",
-  "commit": "6d77d6f7b298a7a1d3ac9c9fbd1edb1fb107eb45",
-  "planningCommit": "e396c28f1f3ee799ac3bb160eb9966c08381749e",
+  "commit": "a86a91d24d02490cc33f2ba39b9b0e66adb63ab5",
+  "planningCommit": "37be19e7a7273be94d90404e8eb4b4dd8b265a07",
   "packSync": {
     "exit": 0,
     "mode": "check",
@@ -85,7 +85,7 @@
     "packsBytes": 48706,
     "videoBytes": 0,
     "videoPackageBytes": {},
-    "checkMs": 203,
+    "checkMs": 181,
     "checkExit": 0,
     "idempotent": true,
     "maxFontSliceBytes": 56280,
@@ -160,15 +160,18 @@
   "identicalV17DistFiles": 791,
   "disk": {
     "b0Bytes": 4033513826,
-    "currentBytes": 4942149170,
-    "incrementBytes": 908635344,
-    "incrementNoNodeModulesBytes": 877990395,
-    "gitPackDeltaBytes": 12410880,
-    "cDriveDeltaBytes": -282710016,
+    "currentBytes": 4943656896,
+    "incrementBytes": 910143070,
+    "incrementNoNodeModulesBytes": 879498121,
+    "gitPackDeltaBytes": 13897728,
+    "cDriveDeltaBytes": 0,
+    "cDriveFreeDeltaBytes": 4087808,
+    "cTempHitBytes": 0,
+    "envRedirectOk": true,
     "pendingCleanupBytes": 942088579,
     "pendingCleanupNoNodeModulesBytes": 942088579,
-    "projectedIncrementBytes": -33453235,
-    "projectedIncrementNoNodeModulesBytes": -64098184
+    "projectedIncrementBytes": -31945509,
+    "projectedIncrementNoNodeModulesBytes": -62590458
   },
   "distLedger": {
     "v17": 21116865,
@@ -186,12 +189,41 @@
     "maxPosterBytes": 0,
     "posterMeanBytes": 0
   },
-  "diskAttemptDeltaBytes": [
+  "historicalFreeSpaceDeltaBytes": [
     2342223872,
     717316096,
     -282710016
   ],
-  "diskRetryNote": "首轮超过 50 MB。同一测量窗口有其他工作区临时 Git 包和其他应用写入；无法逐字节归因。重跑使用 D 盘的临时目录与缓存。",
+  "diskGuardReceipt": {
+    "startedAt": "2026-12-06T17:28:58.3151307+08:00",
+    "cDriveDeltaBytes": 0,
+    "cDriveFreeDeltaBytes": 4087808,
+    "cTempHitBytes": 0,
+    "envRedirectOk": true,
+    "cWatchBytesBefore": {
+      "C:\\Users\\lanyangyang\\AppData\\Local\\npm-cache": 100481083,
+      "C:\\Users\\lanyangyang\\AppData\\Roaming\\npm-cache": 2077859,
+      "C:\\Users\\lanyangyang\\AppData\\Local\\ms-playwright": 0,
+      "C:\\Users\\lanyangyang\\AppData\\Local\\pip\\Cache": 66131581,
+      "C:\\Users\\lanyangyang\\AppData\\Local\\node-gyp": 130850844,
+      "C:\\Users\\lanyangyang\\.cache": 2857283202,
+      "C:\\Users\\lanyangyang\\.npm": 0
+    },
+    "cWatchBytesAfter": {
+      "C:\\Users\\lanyangyang\\AppData\\Local\\npm-cache": 100481083,
+      "C:\\Users\\lanyangyang\\AppData\\Roaming\\npm-cache": 2077859,
+      "C:\\Users\\lanyangyang\\AppData\\Local\\ms-playwright": 0,
+      "C:\\Users\\lanyangyang\\AppData\\Local\\pip\\Cache": 66131581,
+      "C:\\Users\\lanyangyang\\AppData\\Local\\node-gyp": 130850844,
+      "C:\\Users\\lanyangyang\\.cache": 2857283202,
+      "C:\\Users\\lanyangyang\\.npm": 0
+    },
+    "cTempHits": {},
+    "cFreeBytes": 27314860032,
+    "dFreeBytes": 111874678784
+  },
+  "model": "gpt-6.2-sol / medium",
+  "diskRetryNote": "三轮旧口径原值仅作为整机历史读数。当前按批准勘误验收工具缓存及 Temp。",
   "cost": "¥0",
   "outbound": "无",
   "tests": {

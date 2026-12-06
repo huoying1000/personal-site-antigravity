@@ -52,7 +52,8 @@ def evaluate(stage, metrics, items, mode="stage"):
         expected = target * SCALES[unit] if unit else target
         limit = f"{SYMBOLS[op]} {target}" + (f" {unit}" if unit else "")
         actual = lookup(metrics, key)
-        if item.get("scope", "stage") != mode or order(stage) < order(item["fromStage"]):
+        if item.get("scope", "stage") != mode or order(stage) < order(item["fromStage"]) or (
+                "throughStage" in item and order(stage) > order(item["throughStage"])):
             verdict = "N/A"
         elif actual is None:
             verdict = "FAIL（未测）"

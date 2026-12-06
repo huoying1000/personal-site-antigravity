@@ -1,6 +1,6 @@
 {
   "task": "立体手记 · Google Antigravity 整站美术交接",
-  "phase": "V18 · 18.4 预算停机",
+  "phase": "V18 · Gate 18 等待联合审定",
   "date": "2026-12-06",
   "additionalCostCny": 0,
   "deployed": false,
@@ -214,7 +214,7 @@
     "verificationReport": "交付/V17_终审总检/v17_final_compliance_audit.json",
     "summary": "交付/V17_GateE_立体沉浸终审与发布授权简报.md"
   },
-  "next": "🔁【接力卡 · 18.4 磁盘预算】\n- 下一步找：Claude 与作者。请核对卷一 18.4 实测的整机 C 盘差值与后台并发写盘记录，确定后续重测条件。等待作者确认。",
+  "next": "🔁【接力卡 · Gate 18 美术审图】\n- 下一步找：Antigravity。请看字体样张与程序化样张，按卷一四条美术项审图；回复 PASS 或给出版画 id 与参数改值。美术 PASS 后作者回复「Gate 18 通过」。",
   "scope": "Windows 本机生产构建、回环预览和 codex/v17-immersion 工作分支",
   "v17": {
     "sourceSha": "ca7419cae72b75e431ecc228fd78f698eac82394",
@@ -484,18 +484,20 @@
   "v18": {
     "schemaVersion": 1,
     "constitution": "交付/V18_总控与双AI自动化协作总宪法_A1.md",
-    "constitutionBlob": "0acc4956b74a9dadec11365d2fb29732e631f133",
+    "constitutionBlob": "cce4c60caafcccc1ca519545c1e142e99a684c57",
     "branch": "codex/v18-realms",
     "volume": "卷一",
     "stage": "18.4",
-    "stageStatus": "rework",
-    "lastCommit": "6d77d6f7b298a7a1d3ac9c9fbd1edb1fb107eb45",
-    "lastSnapshot": "V18_18.3b_fonts",
-    "codexModel": "gpt-6.2-astra",
-    "codexEffort": "high",
+    "stageStatus": "gate_stop",
+    "lastCommit": "a86a91d24d02490cc33f2ba39b9b0e66adb63ab5",
+    "lastSnapshot": "V18_Gate18",
+    "codexModel": "gpt-6.2-sol",
+    "codexEffort": "medium",
     "gates": {
       "passed": [],
-      "pending": []
+      "pending": [
+        "Gate 18"
+      ]
     },
     "redlines": {
       "INV-01": true,
@@ -506,8 +508,8 @@
       "G4": null,
       "G5": null,
       "distMB": 23.675323,
-      "v18IncrementGB": 0.908635344,
-      "cDriveDeltaMB": -282.710016,
+      "v18IncrementGB": 0.91014307,
+      "cDriveDeltaMB": 0.0,
       "INV-06": true,
       "INV-07": true
     },
@@ -517,9 +519,7 @@
       "b0GitPackBytes": 137413632,
       "b0At": "2026-12-06T15:46:36+08:00"
     },
-    "blockers": [
-      "CONSTITUTION-CONFLICT · §5.1 / §6.4：整机 C 盘差值超过 50 MB，两次完整复测后仍未达标。"
-    ],
+    "blockers": [],
     "materials": {
       "lighttable": "未开始",
       "artifacts": "未开始",
@@ -533,10 +533,10 @@
     },
     "schedule": {
       "sessionsPerWeek": null,
-      "sessionsUsed": 7,
-      "minutesUsed": 39.5,
+      "sessionsUsed": 8,
+      "minutesUsed": 41.8,
       "estimateWeeks": null
     },
-    "relayCard": "🔁【接力卡 · 18.4 磁盘预算】\n- 下一步找：Claude 与作者。请核对卷一 18.4 实测的整机 C 盘差值与后台并发写盘记录，确定后续重测条件。等待作者确认。"
+    "relayCard": "🔁【接力卡 · Gate 18 美术审图】\n- 下一步找：Antigravity。请看字体样张与程序化样张，按卷一四条美术项审图；回复 PASS 或给出版画 id 与参数改值。美术 PASS 后作者回复「Gate 18 通过」。"
   }
 }

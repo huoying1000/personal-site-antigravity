@@ -9,6 +9,9 @@
 | INV-08 | build.chunkWarnings | = 0 | 0 | PASS |
 | INV-08 | build.base | = ./ | ./ | PASS |
 | §5.1 | disk.cDriveDeltaBytes | ≤ 50 MB | 4046848 | PASS |
+| §5.1 | disk.cDriveDeltaBytes | ≤ 50 MB | 4046848 | N/A |
+| 卷一 18.1a | disk.cTempHitBytes | ≤ 1 MB | — | N/A |
+| §5.1 | disk.envRedirectOk | = True | — | N/A |
 | §5.3 | distLedger.total | ≤ 60 MB | 21111382 | PASS |
 | 卷一 | routes | = v17-regression-pass | v17-regression-pass | PASS |
 | INV-06 | cost | = ¥0 | ¥0 | PASS |
@@ -62,6 +65,9 @@
 | INV-08 | build.chunkWarnings | = 0 | 0 | PASS |
 | INV-08 | build.base | = ./ | ./ | PASS |
 | §5.1 | disk.cDriveDeltaBytes | ≤ 50 MB | 8818688 | PASS |
+| §5.1 | disk.cDriveDeltaBytes | ≤ 50 MB | 8818688 | N/A |
+| 卷一 18.1a | disk.cTempHitBytes | ≤ 1 MB | — | N/A |
+| §5.1 | disk.envRedirectOk | = True | — | N/A |
 | §5.3 | distLedger.total | ≤ 60 MB | 21111382 | PASS |
 | 卷一 | routes | = v17-regression-pass | v17-regression-pass | PASS |
 | INV-06 | cost | = ¥0 | ¥0 | PASS |
@@ -115,6 +121,9 @@
 | INV-08 | build.chunkWarnings | = 0 | 0 | PASS |
 | INV-08 | build.base | = ./ | ./ | PASS |
 | §5.1 | disk.cDriveDeltaBytes | ≤ 50 MB | 3231744 | PASS |
+| §5.1 | disk.cDriveDeltaBytes | ≤ 50 MB | 3231744 | N/A |
+| 卷一 18.1a | disk.cTempHitBytes | ≤ 1 MB | — | N/A |
+| §5.1 | disk.envRedirectOk | = True | — | N/A |
 | §5.3 | distLedger.total | ≤ 60 MB | 21111382 | PASS |
 | 卷一 | routes | = v17-regression-pass | v17-regression-pass | PASS |
 | INV-06 | cost | = ¥0 | ¥0 | PASS |
@@ -168,6 +177,9 @@
 | INV-08 | build.chunkWarnings | = 0 | 0 | PASS |
 | INV-08 | build.base | = ./ | ./ | PASS |
 | §5.1 | disk.cDriveDeltaBytes | ≤ 50 MB | 4558848 | PASS |
+| §5.1 | disk.cDriveDeltaBytes | ≤ 50 MB | 4558848 | N/A |
+| 卷一 18.1a | disk.cTempHitBytes | ≤ 1 MB | — | N/A |
+| §5.1 | disk.envRedirectOk | = True | — | N/A |
 | §5.3 | distLedger.total | ≤ 60 MB | 21111382 | PASS |
 | 卷一 | routes | = v17-regression-pass | v17-regression-pass | PASS |
 | INV-06 | cost | = ¥0 | ¥0 | PASS |
@@ -221,6 +233,9 @@
 | INV-08 | build.chunkWarnings | = 0 | 0 | PASS |
 | INV-08 | build.base | = ./ | ./ | PASS |
 | §5.1 | disk.cDriveDeltaBytes | ≤ 50 MB | 1421312 | PASS |
+| §5.1 | disk.cDriveDeltaBytes | ≤ 50 MB | 1421312 | N/A |
+| 卷一 18.1a | disk.cTempHitBytes | ≤ 1 MB | — | N/A |
+| §5.1 | disk.envRedirectOk | = True | — | N/A |
 | §5.3 | distLedger.total | ≤ 60 MB | 21160088 | PASS |
 | 卷一 | routes | = v17-regression-pass | v17-regression-pass | PASS |
 | INV-06 | cost | = ¥0 | ¥0 | PASS |
@@ -274,6 +289,9 @@
 | INV-08 | build.chunkWarnings | = 0 | 0 | PASS |
 | INV-08 | build.base | = ./ | ./ | PASS |
 | §5.1 | disk.cDriveDeltaBytes | ≤ 50 MB | 6049792 | PASS |
+| §5.1 | disk.cDriveDeltaBytes | ≤ 50 MB | 6049792 | N/A |
+| 卷一 18.1a | disk.cTempHitBytes | ≤ 1 MB | — | N/A |
+| §5.1 | disk.envRedirectOk | = True | — | N/A |
 | §5.3 | distLedger.total | ≤ 60 MB | 23280557 | PASS |
 | 卷一 | routes | = v17-regression-pass | v17-regression-pass | PASS |
 | INV-06 | cost | = ¥0 | ¥0 | PASS |
@@ -326,7 +344,10 @@
 | INV-08 | build.errors | = 0 | 0 | PASS |
 | INV-08 | build.chunkWarnings | = 0 | 0 | PASS |
 | INV-08 | build.base | = ./ | ./ | PASS |
-| §5.1 | disk.cDriveDeltaBytes | ≤ 50 MB | -282710016 | FAIL |
+| §5.1 | disk.cDriveDeltaBytes | ≤ 50 MB | 0 | N/A |
+| §5.1 | disk.cDriveDeltaBytes | ≤ 50 MB | 0 | PASS |
+| 卷一 18.1a | disk.cTempHitBytes | ≤ 1 MB | 0 | PASS |
+| §5.1 | disk.envRedirectOk | = True | True | PASS |
 | §5.3 | distLedger.total | ≤ 60 MB | 23675323 | PASS |
 | 卷一 | routes | = v17-regression-pass | v17-regression-pass | PASS |
 | INV-06 | cost | = ¥0 | ¥0 | PASS |
@@ -338,13 +359,13 @@
 | §5.3 | distLedger.lightmaps | ≤ 4 MB | 0 | PASS |
 | §5.3 | distLedger.posters | ≤ 2.5 MB | 0 | PASS |
 | §5.3 | distLedger.magazine | ≤ 1.0 MB | 0 | PASS |
-| §5.3 | disk.projectedIncrementBytes | ≤ 1.5 GB | -33453235 | N/A |
-| §5.3 | disk.projectedIncrementNoNodeModulesBytes | ≤ 800 MB | -64098184 | N/A |
-| 卷一 18.1b | disk.incrementNoNodeModulesBytes | ≤ 1.2 GB | 877990395 | PASS |
-| §5.3 | disk.gitPackDeltaBytes | ≤ 300 MB | 12410880 | PASS |
+| §5.3 | disk.projectedIncrementBytes | ≤ 1.5 GB | -31945509 | N/A |
+| §5.3 | disk.projectedIncrementNoNodeModulesBytes | ≤ 800 MB | -62590458 | N/A |
+| 卷一 18.1b | disk.incrementNoNodeModulesBytes | ≤ 1.2 GB | 879498121 | PASS |
+| §5.3 | disk.gitPackDeltaBytes | ≤ 300 MB | 13897728 | PASS |
 | 卷一 | packSync.schemaCount | = 10 | 10 | PASS |
 | 卷一 | packSync.checkExit | = 0 | 0 | PASS |
-| 卷一 | packSync.checkMs | ≤ 3 s | 203 | PASS |
+| 卷一 | packSync.checkMs | ≤ 3 s | 181 | PASS |
 | §4.3 | packSync.searchDocs | ≤ 1500 | 202 | PASS |
 | 卷一 | packSync.searchGzipBytes | ≤ 250000 | 11749 | PASS |
 | 卷一 | packSync.answersGzipBytes | ≤ 40000 | 0 | PASS |
@@ -375,5 +396,5 @@
 
 | 条款 | 指标 | 阈值 | 实测 | 结果 |
 |---|---|---|---|---|
-| §5.3 | disk.projectedIncrementBytes | ≤ 1.5 GB | -33453218 | PASS |
-| §5.3 | disk.projectedIncrementNoNodeModulesBytes | ≤ 800 MB | -64098167 | PASS |
+| §5.3 | disk.projectedIncrementBytes | ≤ 1.5 GB | -31944228 | PASS |
+| §5.3 | disk.projectedIncrementNoNodeModulesBytes | ≤ 800 MB | -62589177 | PASS |

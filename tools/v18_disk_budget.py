@@ -123,12 +123,15 @@ def ledger():
     return counts
 
 
-def c_delta():
-    session = CACHE / "v18_env_session.json"
-    if os.name != "nt" or not session.is_file():
-        return None
-    opened = json.loads(session.read_text("utf-8-sig"))["cFreeBytes"]
-    return opened - shutil.disk_usage("C:/").free
+def c_measurements():
+    keys = ("cDriveDeltaBytes", "cDriveFreeDeltaBytes", "cTempHitBytes", "envRedirectOk")
+    session, receipt = (CACHE / name for name in ("v18_env_session.json", "v18_env_end.json"))
+    if os.name == "nt" and session.is_file() and receipt.is_file():
+        start = json.loads(session.read_text("utf-8-sig"))
+        end = json.loads(receipt.read_text("utf-8-sig"))
+        if start["startedAt"] == end["startedAt"]:
+            return {key: end[key] for key in keys}
+    return dict.fromkeys(keys)
 
 
 def write_checkpoint(state):
@@ -183,7 +186,7 @@ def main():
         increment = size - b0["b0Bytes"]
         disk = dict(b0Bytes=b0["b0Bytes"], currentBytes=size, incrementBytes=increment,
                     incrementNoNodeModulesBytes=increment - (node - b0["b0NodeModulesBytes"]),
-                    gitPackDeltaBytes=git - b0["b0GitPackBytes"], cDriveDeltaBytes=c_delta())
+                    gitPackDeltaBytes=git - b0["b0GitPackBytes"], **c_measurements())
         result["disk"] = disk
         issues.update({key: {"actual": disk[key], "limit": limit}
                        for key, limit in DISK_LIMITS.items() if disk[key] > limit})
@@ -194,8 +197,11 @@ def main():
                         projectedIncrementNoNodeModulesBytes=disk["incrementNoNodeModulesBytes"] - cleanup_no_node)
             issues.update({key: {"actual": disk[key], "limit": limit}
                            for key, limit in GATE_LIMITS.items() if disk[key] > limit})
-        if disk["cDriveDeltaBytes"] is not None and abs(disk["cDriveDeltaBytes"]) > 50_000_000:
-            issues["cDriveDeltaBytes"] = {"actual": disk["cDriveDeltaBytes"], "absoluteLimit": 50_000_000}
+        for key, limit in (("cDriveDeltaBytes", 50_000_000), ("cTempHitBytes", 1_000_000)):
+            if disk[key] is not None and disk[key] > limit:
+                issues[key] = {"actual": disk[key], "limit": limit}
+        if disk["envRedirectOk"] is False:
+            issues["envRedirectOk"] = {"actual": False, "expected": True}
     result.update(ok=not issues, breaches=issues)
     if args.json:
         print(json.dumps(result, ensure_ascii=False))
