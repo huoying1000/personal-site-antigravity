@@ -21,11 +21,11 @@ SCALES = {"kB": 1_000, "MB": 1_000_000, "GB": 1_000_000_000, "MiB": 1_048_576,
 
 
 def order(stage):
-    m = re.fullmatch(r"(\d+)\.(\d+)([a-z]?)(?:-r(\d+))?", stage)
+    m = re.fullmatch(r"(\d+)\.(\d+)([a-z]?)(?:-r(\d+)([a-z]?))?", stage)
     if not m:
         raise ValueError(f"无效阶段号：{stage}")
-    volume, number, part, revision = m.groups()
-    return int(volume), int(number), part, int(revision or 0)
+    volume, number, part, revision, revision_part = m.groups()
+    return int(volume), int(number), part, int(revision or 0), revision_part or ""
 
 
 def lookup(document, key):
@@ -79,7 +79,7 @@ def stages_for_gate(gate):
     if gate == "18":
         return PHASE_18
     return sorted((p.name for p in EVIDENCE.iterdir() if p.is_dir() and re.fullmatch(
-        rf"{gate}\.\d+[a-z]?(?:-r\d+)?", p.name)), key=order)
+        rf"{gate}\.\d+[a-z]?(?:-r\d+[a-z]?)?", p.name)), key=order)
 
 
 def main(argv=None):

@@ -63,7 +63,7 @@ def current():
 
 def pending_cleanup(gate):
     """Count this volume's temporary stage artifacts without altering them."""
-    stage = rf"{gate}\.\d+[a-z]?(?:-r\d+)?"
+    stage = rf"{gate}\.\d+[a-z]?(?:-r\d+[a-z]?)?"
     files = []
     snapshots = ROOT / "版本快照"
     previews = ROOT / "回退预览"

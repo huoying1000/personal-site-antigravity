@@ -51,6 +51,8 @@
     {"key":"aigc.maxSeamRatio","op":"le","value":1.5,"clause":"卷一 18.4","fromStage":"18.4"},
     {"key":"aigc.testsPassed","op":"eq","value":5,"clause":"卷一 18.4","fromStage":"18.4"},
     {"key":"aigc.licenseIntegration","op":"eq","value":true,"clause":"卷一 18.4","fromStage":"18.4"},
-    {"key":"packSync.idempotent","op":"eq","value":true,"clause":"卷一 18.4","fromStage":"18.4"}
+    {"key":"packSync.idempotent","op":"eq","value":true,"clause":"卷一 18.4","fromStage":"18.4"},
+    {"key":"curated.total","op":"ge","value":48,"clause":"卷一 18.4-r1a","fromStage":"18.4-r1a"},
+    {"key":"curated.minPerGroup","op":"ge","value":12,"clause":"卷一 18.4-r1a","fromStage":"18.4-r1a"}
   ]
 }

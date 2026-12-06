@@ -76,5 +76,53 @@ def generate(root=ROOT):
     save(root/EVIDENCE/"contact-sheet.webp",output.getvalue())
 
 
+def curated_preview(root):
+    """Set the unselected museum images side by side in a local browser."""
+    from html import escape
+
+    evidence = root / "交付/V18_视觉验收/18.4-r1a"
+    registry = json.loads((root/"tools/curate/registry.json").read_bytes())
+    groups = {"study":"书房 · 文房清供", "flora":"花房 · 花鸟草木", "stars":"档案馆 · 星图", "objects":"长廊 · 器物"}
+    style = """
+*{box-sizing:border-box}
+body{margin:0;padding:66px 84px;background:#eee8dc;color:#31281e;font:25px/1.42 Georgia,'Microsoft YaHei',serif}
+header{border-bottom:2px solid #9d8d75;display:flex;align-items:baseline;justify-content:space-between}
+h1{font-size:62px;font-weight:400;margin:0 0 17px}h2{font-size:37px;font-weight:400;margin:34px 0 15px}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:26px}
+figure{min-width:0;margin:0;break-inside:avoid}
+.picture{height:253px;background:#e1d7c4;display:flex;align-items:center;justify-content:center}
+.picture img{width:100%;height:100%;object-fit:contain}
+figcaption{padding:8px 2px 0;min-height:117px}
+.id{font:17px/1.3 Consolas,monospace;color:#65503e}
+.title{font-size:22px;margin:3px 0}
+.credit{font-size:18px;color:#574634;line-height:1.27}
+"""
+    html = [f"<meta charset=utf-8><style>{style}</style><header><h1>馆藏版画选目</h1><span>立体手记 · 每组选择两件</span></header>"]
+    for key, label in groups.items():
+        html.append(f"<section><h2>{label}</h2><div class=grid>")
+        for row in (r for r in registry["prints"] if r["group"]==key):
+            url = data_url((root/row["preview"]["path"]).read_bytes(),"image/webp")
+            credit = " · ".join([row["artist"],row["date"]])
+            html.append(f'<figure><div class=picture><img src="{url}"></div><figcaption>'
+                        f'<div class=id>{escape(row["id"])}</div><div class=title>{escape(row["title"])}</div>'
+                        f'<div class=credit>{escape(credit)}</div></figcaption></figure>')
+        html.append("</div></section>")
+    with sync_playwright() as p:
+        browser = p.chromium.launch(channel="msedge",args=["--disable-background-networking","--disable-crash-reporter"])
+        page = browser.new_page(viewport={"width":2400,"height":900},device_scale_factor=1,offline=True)
+        page.set_content("".join(html),wait_until="load")
+        page.evaluate("Promise.all(Array.from(document.images, image => image.decode()))")
+        assert page.locator("figure").count()==len(registry["prints"])
+        assert page.evaluate("document.documentElement.scrollWidth") == 2400
+        frame = page.screenshot(full_page=True,animations="disabled",timeout=60000)
+        browser.close()
+    buf=io.BytesIO()
+    Image.open(io.BytesIO(frame)).convert("RGB").save(buf,"WEBP",quality=90,method=6)
+    save(evidence/"contact-sheet.webp",buf.getvalue())
+
+
 if __name__=="__main__":
-    generate(parser().parse_args().root)
+    cli=parser()
+    cli.add_argument("--curated-preview",action="store_true")
+    args=cli.parse_args()
+    (curated_preview if args.curated_preview else generate)(args.root)

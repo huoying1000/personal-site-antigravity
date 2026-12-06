@@ -1,6 +1,6 @@
 {
   "task": "立体手记 · Google Antigravity 整站美术交接",
-  "phase": "V18 · Gate 18 R1 · 字体已选定",
+  "phase": "V18 · Gate 18 R1 · 18.4-r1a 待勾选馆藏",
   "date": "2026-12-06",
   "additionalCostCny": 0,
   "deployed": false,
@@ -214,7 +214,7 @@
     "verificationReport": "交付/V17_终审总检/v17_final_compliance_audit.json",
     "summary": "交付/V17_GateE_立体沉浸终审与发布授权简报.md"
   },
-  "next": "🔁【接力卡 · 18.3b-r1 已接入 → 18.4-r1a】\n- 字体选定丙 + Fraunces。按卷一制作开放馆藏候选、列出实拍材质候选，等待选定。Gate 18 在返工。",
+  "next": "🔁【接力卡 · 18.4-r1a 待选馆藏】\n- 刚完成：48 幅馆藏版画候选，以及 4 种材质各 3 个官方候选；丙套 + Fraunces 已接入。\n- 你需要做的事：打开 交付/V18_素材候选/prints.md，每组勾选 2 件，共 8 件；请 Antigravity 在 textures.md 每种选 1 款。\n- 选择回传后，同档 gpt-6.2-sol / high 继续 18.4-r1a。Gate 18 仍在返工。",
   "scope": "Windows 本机生产构建、回环预览和 codex/v17-immersion 工作分支",
   "v17": {
     "sourceSha": "ca7419cae72b75e431ecc228fd78f698eac82394",
@@ -487,16 +487,16 @@
     "constitutionBlob": "e8cf17029c48be311ff1b22805c44da4186995ef",
     "branch": "codex/v18-realms",
     "volume": "卷一",
-    "stage": "18.3b-r1",
-    "stageStatus": "done",
-    "lastCommit": "2b8e9fb8a93b06faf76b9feef857a8f1201e25b3",
-    "lastSnapshot": "V18_18.3b-r1_fonts-selected",
+    "stage": "18.4-r1a",
+    "stageStatus": "waiting_author",
+    "lastCommit": "6b351ad0e7f2cf22fb3bf940c64e90e279651c97",
+    "lastSnapshot": "V18_18.4-r1a_print-candidates",
     "codexModel": "gpt-6.2-sol",
     "codexEffort": "high",
     "gates": {
       "passed": [],
       "pending": [
-        "Gate 18 · R1"
+        "Gate 18 · R1 等待作者勾选"
       ]
     },
     "redlines": {
@@ -508,7 +508,7 @@
       "G4": null,
       "G5": null,
       "distMB": 23.422124,
-      "v18IncrementGB": 1.021366811,
+      "v18IncrementGB": 1.072652727,
       "cDriveDeltaMB": 0.0,
       "INV-06": true,
       "INV-07": true
@@ -527,17 +527,17 @@
       "now": "未开始",
       "contentMap": "未开始",
       "faq50": "未开始",
-      "textures": "四种材质法线已生成，待美术审图",
+      "textures": "四类各三款，待 Antigravity 选定",
       "hdri": "未开始",
       "audio": "未开始"
     },
     "schedule": {
       "sessionsPerWeek": null,
-      "sessionsUsed": 9,
-      "minutesUsed": 45.5,
+      "sessionsUsed": 10,
+      "minutesUsed": 55.7,
       "estimateWeeks": null
     },
-    "relayCard": "🔁【接力卡 · 18.3b-r1 已接入 → 18.4-r1a】\n- 字体选定丙 + Fraunces。按卷一制作开放馆藏候选、列出实拍材质候选，等待选定。Gate 18 在返工。",
+    "relayCard": "🔁【接力卡 · 18.4-r1a 待选馆藏】\n- 刚完成：48 幅馆藏版画候选，以及 4 种材质各 3 个官方候选；丙套 + Fraunces 已接入。\n- 你需要做的事：打开 交付/V18_素材候选/prints.md，每组勾选 2 件，共 8 件；请 Antigravity 在 textures.md 每种选 1 款。\n- 选择回传后，同档 gpt-6.2-sol / high 继续 18.4-r1a。Gate 18 仍在返工。",
     "fontCompare": {
       "path": "交付/V18_视觉验收/18.3b-r1/font-compare.webp",
       "sha256": "2493d5bc9e07090a78c93cf5e24b134139c14d10dc3ee1c22cb80e81a2e5d542",
@@ -546,6 +546,13 @@
       "planningCommit": "1b248e14f27b2b699abb94011573d2fdcddd2f9b",
       "choice": "丙 + Fraunces",
       "productionReceipt": "交付/V18_视觉验收/18.3b-r1/metrics.json"
+    },
+    "curateReview": {
+      "prints": "交付/V18_素材候选/prints.md",
+      "textures": "交付/V18_素材候选/textures.md",
+      "contactSheet": "交付/V18_视觉验收/18.4-r1a/contact-sheet.webp",
+      "sampleSha256": "2b015d9934cf7739c5386457db5f1204f604b02cf224ac27691c6edcd761c35d",
+      "selection": null
     }
   }
 }
