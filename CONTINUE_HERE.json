@@ -214,7 +214,7 @@
     "verificationReport": "交付/V17_终审总检/v17_final_compliance_audit.json",
     "summary": "交付/V17_GateE_立体沉浸终审与发布授权简报.md"
   },
-  "next": "🔁【接力卡 · 19.0 → 19.1a】\n- 刚完成：19.0 已验收并推送 fdaf6f0，快照 V18_19.0_preflight，G1 校准 7/7，INV-01 160/160，Edge 14/14。\n- 下一步找：Codex\n- 模型与强度：gpt-6.2-astra / high\n- 复制下面这段发给它：\n  「读取卷二 19.1a，施工境宿主状态机、资源账本与串行队列，并按 A2 §6.13.4 回报。」\n- 需要一起给它的文件：交付/V18_规划书/卷二_Phase19_渲染内核.md、交付/V18_视觉验收/19.0/metrics.json\n- 你（作者）需要做的事：无，由 Orca 连跑。",
+  "next": "🔁【接力卡 · 19.1a → 19.1b】\n- 刚完成：19.1a 已验收并推送 19f1996，快照 V18_19.1a_host-ledger，宿主测试 14/14，状态边 28/28，INV-01 160/160，Edge 14/14。\n- 下一步找：Codex\n- 模型与强度：gpt-6.2-astra / high\n- 复制下面这段发给它：\n  「读取卷二 19.1b，施工定格覆盖层、两个临时境与配色过渡，校准 G2，回执列出 Claude 复核截图路径。」\n- 需要一起给它的文件：卷二规划书、桌面 V18_资料/原型/卷二/ 下的 R1 与 R2 原型\n- 你（作者）需要做的事：无，由 Orca 连跑。",
   "scope": "Windows 本机生产构建、回环预览和 codex/v17-immersion 工作分支",
   "v17": {
     "sourceSha": "ca7419cae72b75e431ecc228fd78f698eac82394",
@@ -487,12 +487,12 @@
     "constitutionBlob": "6d25e8602b6de4fdd4ecb1161bd7d5e47ac7b005",
     "branch": "codex/v18-realms",
     "volume": "卷二",
-    "stage": "19.0",
+    "stage": "19.1a",
     "stageStatus": "done",
-    "lastCommit": "fdaf6f0fc58a33195a45a38cf961957d66d64314",
-    "lastSnapshot": "V18_19.0_preflight",
-    "codexModel": "gpt-6.2-sol",
-    "codexEffort": "medium",
+    "lastCommit": "19f199659ced74d92a1f2c032e80e885c73b0ea1",
+    "lastSnapshot": "V18_19.1a_host-ledger",
+    "codexModel": "gpt-6.2-astra",
+    "codexEffort": "high",
     "gates": {
       "passed": [
         "Gate 18 R1"
@@ -508,7 +508,7 @@
       "G4": null,
       "G5": null,
       "distMB": 26.499413,
-      "v18IncrementGB": 0.116770952,
+      "v18IncrementGB": 0.117292343,
       "cDriveDeltaMB": 0.0,
       "INV-06": true,
       "INV-07": true
