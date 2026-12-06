@@ -34,6 +34,20 @@
     {"key": "packSync.maxFontSliceBytes", "op": "le", "value": 60, "unit": "kB", "clause": "§4.7", "fromStage": "18.3b"},
     {"key": "packSync.packsBytes", "op": "le", "value": 17, "unit": "MB", "clause": "§3.4", "fromStage": "18.3b"},
     {"key": "packSync.videoBytes", "op": "le", "value": 6, "unit": "MB", "clause": "§3.4", "fromStage": "18.3b"},
-    {"key": "tests.skipped", "op": "eq", "value": 0, "clause": "卷一 18.3b", "fromStage": "18.3b"}
+    {"key": "tests.skipped", "op": "eq", "value": 0, "clause": "卷一 18.3b", "fromStage": "18.3b"},
+    {"key":"aigc.totalBytes","op":"le","value":1500000,"clause":"卷一 18.4","fromStage":"18.4"},
+    {"key":"aigc.candidates","op":"eq","value":36,"clause":"卷一 18.4","fromStage":"18.4"},
+    {"key":"aigc.selected","op":"eq","value":8,"clause":"卷一 18.4","fromStage":"18.4"},
+    {"key":"aigc.normalCount","op":"eq","value":4,"clause":"卷一 18.4","fromStage":"18.4"},
+    {"key":"aigc.exlibris","op":"eq","value":12,"clause":"卷一 18.4","fromStage":"18.4"},
+    {"key":"aigc.postmarks","op":"eq","value":6,"clause":"卷一 18.4","fromStage":"18.4"},
+    {"key":"aigc.stubs","op":"eq","value":4,"clause":"卷一 18.4","fromStage":"18.4"},
+    {"key":"aigc.deterministic","op":"eq","value":true,"clause":"卷一 18.4","fromStage":"18.4"},
+    {"key":"aigc.registryComplete","op":"eq","value":true,"clause":"卷一 18.4","fromStage":"18.4"},
+    {"key":"aigc.maxErrorDeg","op":"le","value":2,"clause":"卷一 18.4","fromStage":"18.4"},
+    {"key":"aigc.maxSeamRatio","op":"le","value":1.5,"clause":"卷一 18.4","fromStage":"18.4"},
+    {"key":"aigc.testsPassed","op":"eq","value":5,"clause":"卷一 18.4","fromStage":"18.4"},
+    {"key":"aigc.licenseIntegration","op":"eq","value":true,"clause":"卷一 18.4","fromStage":"18.4"},
+    {"key":"packSync.idempotent","op":"eq","value":true,"clause":"卷一 18.4","fromStage":"18.4"}
   ]
 }

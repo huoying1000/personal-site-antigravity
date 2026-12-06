@@ -274,3 +274,20 @@ test('videos and captions copy byte for byte; missing captions exit 2; each vide
   f.content(root + 'set.json', program);
   assert.match(f.run(5).stderr, /视频单件或合计超过 6 MB/);
 });
+
+test('procedural-original resolves a real edition ID and rejects an unknown ID', () => {
+  const f = fixture();
+  const seeds = readFileSync(join(root, 'tools/aigc/seeds.json'));
+  const plate = JSON.parse(seeds).find(row => row.params.selected);
+  const output = plate.outputs.find(row => row.path.endsWith('-960.webp'));
+  f.put('tools/aigc/seeds.json', seeds);
+  f.content('volumes/vol-test/plate.webp', readFileSync(join(root, output.path)));
+  const make = source => volume({ pages: [{ title: '页一', image: {
+    file: 'plate.webp', alt: '原创版画', license: { kind: 'procedural-original', source },
+  } }] });
+  f.content('volumes/vol-test/volume.json', make(plate.id));
+  f.run();
+  f.run(0, '--check');
+  f.content('volumes/vol-test/volume.json', make('aigc-print-unregistered-9999'));
+  assert.match(f.run(4).stderr, /制作编号未在程序化素材清单登记/);
+});

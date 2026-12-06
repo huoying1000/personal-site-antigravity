@@ -1,6 +1,6 @@
 {
   "task": "立体手记 · Google Antigravity 整站美术交接",
-  "phase": "V18 · 18.3b 模型切换停顿",
+  "phase": "V18 · 18.4 预算停机",
   "date": "2026-12-06",
   "additionalCostCny": 0,
   "deployed": false,
@@ -214,7 +214,7 @@
     "verificationReport": "交付/V17_终审总检/v17_final_compliance_audit.json",
     "summary": "交付/V17_GateE_立体沉浸终审与发布授权简报.md"
   },
-  "next": "Gate E-r1 等待作者最终拍板。公网发布须另行授权。",
+  "next": "🔁【接力卡 · 18.4 磁盘预算】\n- 下一步找：Claude 与作者。请核对卷一 18.4 实测的整机 C 盘差值与后台并发写盘记录，确定后续重测条件。等待作者确认。",
   "scope": "Windows 本机生产构建、回环预览和 codex/v17-immersion 工作分支",
   "v17": {
     "sourceSha": "ca7419cae72b75e431ecc228fd78f698eac82394",
@@ -487,11 +487,11 @@
     "constitutionBlob": "0acc4956b74a9dadec11365d2fb29732e631f133",
     "branch": "codex/v18-realms",
     "volume": "卷一",
-    "stage": "18.3b",
-    "stageStatus": "paused_model_switch",
-    "lastCommit": "000fdc69f7528303b2cd5a9d4b119084a87ad836",
+    "stage": "18.4",
+    "stageStatus": "rework",
+    "lastCommit": "6d77d6f7b298a7a1d3ac9c9fbd1edb1fb107eb45",
     "lastSnapshot": "V18_18.3b_fonts",
-    "codexModel": "gpt-6.2-sol",
+    "codexModel": "gpt-6.2-astra",
     "codexEffort": "high",
     "gates": {
       "passed": [],
@@ -505,9 +505,11 @@
       "G3": null,
       "G4": null,
       "G5": null,
-      "distMB": 23.280557,
-      "v18IncrementGB": 0.874365487,
-      "cDriveDeltaMB": 6.049792
+      "distMB": 23.675323,
+      "v18IncrementGB": 0.908635344,
+      "cDriveDeltaMB": -282.710016,
+      "INV-06": true,
+      "INV-07": true
     },
     "disk": {
       "b0Bytes": 4033513826,
@@ -515,7 +517,9 @@
       "b0GitPackBytes": 137413632,
       "b0At": "2026-12-06T15:46:36+08:00"
     },
-    "blockers": [],
+    "blockers": [
+      "CONSTITUTION-CONFLICT · §5.1 / §6.4：整机 C 盘差值超过 50 MB，两次完整复测后仍未达标。"
+    ],
     "materials": {
       "lighttable": "未开始",
       "artifacts": "未开始",
@@ -523,16 +527,16 @@
       "now": "未开始",
       "contentMap": "未开始",
       "faq50": "未开始",
-      "textures": "未开始",
+      "textures": "四种材质法线已生成，待美术审图",
       "hdri": "未开始",
       "audio": "未开始"
     },
     "schedule": {
       "sessionsPerWeek": null,
-      "sessionsUsed": 6,
-      "minutesUsed": 25.9,
+      "sessionsUsed": 7,
+      "minutesUsed": 39.5,
       "estimateWeeks": null
     },
-    "relayCard": "🔁【接力卡 · 18.3b → 18.4】\n- 刚完成：18.3b 已完成构建、保护校验和 V17 回归。\n- 下一步找：Codex\n- 模型与强度：gpt-6.2-astra / high\n- 复制下面这段发给它：\n  「读取进度看板与卷一，执行 18.4。」\n- 需要一起给它的文件：无\n- 你（作者）需要做的事：手动切换模型，再回复「继续」。"
+    "relayCard": "🔁【接力卡 · 18.4 磁盘预算】\n- 下一步找：Claude 与作者。请核对卷一 18.4 实测的整机 C 盘差值与后台并发写盘记录，确定后续重测条件。等待作者确认。"
   }
 }
