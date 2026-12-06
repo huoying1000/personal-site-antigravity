@@ -190,7 +190,7 @@ flowchart LR
 
 ### 1.6 渲染宿主状态机（RealmHost，全站唯一）
 
-宿主位于 `site/src/realms/host/realm-host.mjs`（新建），持有唯一 `<canvas>`、唯一 `WebGLRenderer`、调度器、时段与导航状态；React 层只通过 `host.request(intent)` 发意图。
+宿主位于 `site/src/realms/host/realm-host.mjs`（新建），持有唯一 `<canvas>`、唯一 `WebGLRenderer`、调度器、时段、当前配色（§4.8）与导航状态；React 层只通过 `host.request(intent)` 发意图。
 
 ```mermaid
 stateDiagram-v2
@@ -1337,7 +1337,7 @@ C 盘零写入：Codex 每次会话开头执行 `tools/v18_env.ps1`（新建）�
 
 | 项 | 上限 | 检测 |
 |---|---|---|
-| `site/dist` | ≤ 60 MB，且下方分账表逐项达标 | 每阶段步骤 3 |
+| `site/dist` | ≤ 63.5 MB，且下方分账表逐项达标 | 每阶段步骤 3 |
 | **V18 增量**：18.1 记录基线 `B0`（`v17-immersion/` + `website-archives/` 字节），终态 − B0 | ≤ 1.5 GB（含 `website-archives/V18/`） | `tools/v18_disk_budget.py`（新建）每 Gate 输出 B0、当前值、增量 |
 | 同上，不含 `node_modules` 增量 | ≤ 800 MB | 同上 |
 | 判定时点（A1 勘误） | 上两行在每个 Gate 按「§5.4 清理后」口径判定，并在终态判定；Gate 之间各阶段的实时值只报告（各段快照属于待清理的临时件） | 同上 |
@@ -1352,11 +1352,12 @@ C 盘零写入：Codex 每次会话开头执行 `tools/v18_env.ps1`（新建）�
 | V17 继承（现有 `site/public` + V17 chunk，冻结；A1 实测 `site/dist` = 23 MB） | 23 MB |
 | `public/packs/`（其中视频合计 ≤ 6 MB、单个 ≤ 6 MB） | 17 MB |
 | `public/fonts/` 自托管字体分片（§4.7） | 4.5 MB |
-| `public/v18/` 三境 GLB + 色图（桌面 + 移动）+ 本地 AIGC 产物 | 8 MB |
+| `public/v18/` 三境 GLB + 色图（桌面 + 移动）+ 本地 AIGC 产物（不含 `curated/`） | 8 MB |
+| `public/v18/curated/` 卷一馆藏版画、实拍纸布贴图、立体票证（2026-12-06 新增） | 3.5 MB |
 | 三境 × 七时段 lightmap（桌面 1024² + 移动 512²） | 4 MB |
 | Poster（3 境 × 7 时段 × 2 视口，均值 ≤ 60 kB，单张 ≤ 140 kB） | 2.5 MB |
 | `#/magazine` 纯读档静图 | 1.0 MB |
-| **合计** | **60 MB** |
+| **合计** | **63.5 MB** |
 
 单位口径（A1 勘误）：本宪法 kB = 1,000 字节、MB = 1,000,000 字节、GB = 10⁹ 字节（与 Vite 构建日志一致）；MiB 仅用于显存。
 
@@ -1454,7 +1455,7 @@ C 盘零写入：Codex 每次会话开头执行 `tools/v18_env.ps1`（新建）�
 
 1. **读卷定位**：只读本宪法被引用条款 + 当前小阶段章节 + 改动文件；先输出参数摘要（相机、材质、预算）再动手。
 2. **实现**：Blender 离线脚本（`tools/blender/v18_*.py`）→ 资产输出 `site/public/v18/` → Three.js / GLSL / React / CSS。
-3. **构建门禁**：`site/` 内 `npm run pack:sync -- --check && npm run build`；0 错误、0 条 `>500 kB` 告警、`base: './'`；`site/scripts/protected-guard.mjs` 通过；`site/dist ≤ 60 MB` 且 §5.3 分账表逐项达标。
+3. **构建门禁**：`site/` 内 `npm run pack:sync -- --check && npm run build`；0 错误、0 条 `>500 kB` 告警、`base: './'`；`site/scripts/protected-guard.mjs` 通过；`site/dist ≤ 63.5 MB` 且 §5.3 分账表逐项达标。
 4. **机测**：`python3 tools/v18_perf_gate.py --stage <X.Y>`（G1–G4 指标 + 预算表）与 `python3 tools/v18_route_audit.py`（INV-02/03）；采集 1440×900 与 390×844 的 15:30 / 21:30、360×780 21:30，及七时段条带；输出 `交付/V18_视觉验收/<X.Y>/metrics.json`。
 5. **自查**：任何一项超阈值 → 原地修正后复测，单阶段最多 2 轮；2 轮仍超 → 写 `CONSTITUTION-CONFLICT` 并停机。
 6. **快照与停顿判定**：`python3 tools/version.py save V18_<X.Y>_<短名>`；语义化 commit 推送 `codex/v18-realms`；查 §6.5：同档 → 直接进入下一阶段；跨档 → 输出 §6.6 停顿模板并停机；到达 Gate → 产出 Gate 简报并停机。
@@ -1469,9 +1470,10 @@ C 盘零写入：Codex 每次会话开头执行 `tools/v18_env.ps1`（新建）�
 | | 18.2 | `site/content-packs/` 目录、10 份 Schema（§3.1）、`pack:sync` 步骤 1–4 | `gpt-6.2-sol / high` | 连跑 | `astra / high` |
 | | 18.3 | `pack:sync` 步骤 5–10：WebP 三宽、主色、LQIP、字体子集分片（§4.7）、`manifest` 与详情数据、检索索引、答案库产物、`--check` 过期检测 | `gpt-6.2-sol / high` | ⏸️ → `astra / high` | `astra / high` |
 | | 18.4 | 本地程序化 AIGC：版画、纸纹 / 布纹法线、藏书票、邮戳 + `seeds.json` | `gpt-6.2-astra / high` | **Gate 18 停机** | 保持 |
-| **卷二 Phase 19** 渲染内核 | 19.1 | `realm-host.mjs` + `resource-ledger.mjs` + 定格覆盖层 + 串行切境（先以 V17 书桌与 V17 微缩屋作两个临时境验证） | `gpt-6.2-astra / high` | 连跑 | 保持 |
+| **卷二 Phase 19** 渲染内核 | 19.0 | 开工前检查 + G1 测法自证 + `site/dist` 分账实测（2026-12-06 新增） | `gpt-6.2-sol / medium` | 连跑 | `sol / high` |
+| | 19.1 | `realm-host.mjs` + `resource-ledger.mjs` + 定格覆盖层 + 串行切境（先以 V17 书桌与 V17 微缩屋作两个临时境验证） | `gpt-6.2-astra / high` | 连跑 | 保持 |
 | | 19.2 | `tier-probe.mjs` 三档 + 运行时降档 + `scheduler.mjs` 0 fps + KTX2 评估 | `gpt-6.2-astra / high` | ⏸️ → `sol / high` | 保持 |
-| | 19.3 | 首屏骨架：`index.html` 静态 DOM 入口、Poster **管线**（先用 V17 书桌渲染临时 Poster 验证 G1；正式境一 Poster 由 20.1b 输出，Gate 20 复测 G1）、分包与预取、`v18-routes.mjs` 旧深链映射 + 意图分派表 | `gpt-6.2-sol / high` | 连跑 | `astra / high` |
+| | 19.3 | 首屏骨架：`index.html` 静态 DOM 入口、Poster **管线**（先用卷一素材在 Blender 摆临时书房角落渲染 Poster 验证 G1，作者看样后再继续；正式境一 Poster 由 20.1b 输出，Gate 20 复测 G1）、分包与预取、`v18-routes.mjs` 旧深链映射 + 意图分派表 | `gpt-6.2-sol / high` | 连跑 | `astra / high` |
 | | 19.4 | `v18_gate_check.py` 补齐 G1–G5 阈值 + 纯读档 `#/magazine` 双视图（静图槽位先用 V17 原帧，三境静图由 20.1b / 22.1b / 23.1b 补齐）、5 类故障注入、30 轮压测工装（先用 19.1 两个临时境跑通）+ `?debug=hud` | `gpt-6.2-sol / high` | **Gate 19 停机** | `astra / high` |
 | **卷三 Phase 20** 境一 采光书房 | 20.1 | a：Blender 建景 + 境一 GLB + 竖屏 `portrait` pose 与境一快捷栏；b：七时段 Cycles lightmap 分片烘焙 + 正式 Poster + 纯读档静图 | `gpt-6.2-astra / high` | 连跑 | 保持 |
 | | 20.2 | 实时动态件（窗影、台灯、茶汽、挂钟 1 fps）+ 首访 3.5–5 s 入场漫游（跳过按钮、回访与 reduced-motion 跳过）+ 450 ms 亚麻纱帘显影 | `gpt-6.2-astra / high` | ⏸️ → `sol / high` | 保持 |
@@ -1501,7 +1503,7 @@ C 盘零写入：Codex 每次会话开头执行 `tools/v18_env.ps1`（新建）�
 | | 26.2 | `worker.js` + 防刷 + 先审后显 + `postbox_moderate.py` + 5 分钟指南（不部署） | `gpt-6.2-sol / high` | 连跑 | `astra / high` |
 | | 26.3 | 三境竖屏一致性回归 + 360 补测 + 手势阈值（各境竖屏 pose 与快捷栏已在 20.1a / 22.1a / 23.1a 交付） | `gpt-6.2-sol / high` | ⏸️ → `sol / medium` | `astra / high` |
 | | 26.4 | 瑞士杂志双视图收口 + `@media print` 画册折页 PDF | `gpt-6.2-sol / medium` | **Gate 26 停机** | `sol / high` |
-| **卷十 Phase 27** 压测与封包 | 27.1 | 体积瘦身、分包再平衡、`site/dist ≤ 60 MB` | `gpt-6.2-astra / high` | ⏸️ → `sol / high` | 保持 |
+| **卷十 Phase 27** 压测与封包 | 27.1 | 体积瘦身、分包再平衡、`site/dist ≤ 63.5 MB` | `gpt-6.2-astra / high` | ⏸️ → `sol / high` | 保持 |
 | | 27.2 | 三境 30 轮 + 15 分钟停留 + 5 类故障注入（WebKit 自动 + 作者 iPhone 清单） | `gpt-6.2-sol / high` | 连跑 | `astra / high` |
 | | 27.3 | WCAG 2.2 AA、键盘、读屏、旧深链、160 份、V15 / V17 / V18 三代对照 | `gpt-6.2-sol / high` | ⏸️ → `sol / medium` | `astra / high` |
 | | 27.4 | V18 封包 + D 盘终态校验 + 发布候选（公网发布另行授权）+ 回滚预案（`v17-final` 标签可在 10 分钟内重新部署，步骤写入简报）+《上线后维护手册》（作者如何加内容、勾素材、跑 `pack:sync`，每步一张截图） | `gpt-6.2-sol / medium` | **Gate 27 终审停机** | `sol / high` |
@@ -1666,3 +1668,5 @@ Gate 停机模板：
 | 2026-12-06 | 待推送 | §4.8（新增） | 作者要求「色彩不定死，按不同页面与场景搭配」：新增色谱库与界面默认搭配；增加或调整配色只需作者在会话中同意，不需修宪 |
 | 2026-12-06 | 待推送 | §4.7 | 作者选定字体丙套 + Fraunces：标题得意黑、正文思源宋体、界面朱雀仿宋、手写霞鹜文楷、英文 Fraunces、编号 IBM Plex Mono；字族上限由 5 改为 6（第 6 个只收拉丁字母与数字），同屏 ≤ 3 与体积上限不变 |
 | 2026-12-06 | 待推送 | §6.2 | 作者决定 Claude 多做前端审美：新增原型与审美复核职责、每卷最多 2 轮、额度紧时只看截图；新增《V18 审美与决策备忘》为各方开工必读；作者可随时调整分工 |
+| 2026-12-06 | 待推送 | §1.6、§5.3、§6.4、§6.5 | 随卷二批准：宿主持有当前配色；`site/dist` 新增 `public/v18/curated/` 一栏 3.5 MB、总上限 60 → 63.5 MB（作者选方案丙：卷一素材已占 3.47 MB，原 `public/v18/` 8 MB 余量装不下三境）；§6.5 新增 19.0 行，19.3 临时 Poster 改用卷一素材的临时书房角落并加作者看样 |
+| 2026-12-06 | 待推送 | §6.13、S-2 | 修订 A2：新增 Orca 编排模式（协调者 Codex，施工工人 Codex，Claude 工人做审美复核、原型与经作者同意的逻辑返工，Antigravity 不进 Orca）；按 Codex 只读核查校正设置与命令；⏸️ 自动切模型；8 类停机条件；自卷二试点，卷一不切换；不改任何红线与审定权 |
