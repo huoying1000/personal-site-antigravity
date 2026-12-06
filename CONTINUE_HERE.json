@@ -1,6 +1,6 @@
 {
   "task": "立体手记 · Google Antigravity 整站美术交接",
-  "phase": "V18 · Gate 18 R1 · 18.4-r1a 待勾选馆藏",
+  "phase": "V18 · 18.4-r1a 候选库已入库，待美术选定",
   "date": "2026-12-06",
   "additionalCostCny": 0,
   "deployed": false,
@@ -214,7 +214,7 @@
     "verificationReport": "交付/V17_终审总检/v17_final_compliance_audit.json",
     "summary": "交付/V17_GateE_立体沉浸终审与发布授权简报.md"
   },
-  "next": "🔁【接力卡 · 18.4-r1a 待选馆藏】\n- 刚完成：48 幅馆藏版画候选，以及 4 种材质各 3 个官方候选；丙套 + Fraunces 已接入。\n- 你需要做的事：打开 交付/V18_素材候选/prints.md，每组勾选 2 件，共 8 件；请 Antigravity 在 textures.md 每种选 1 款。\n- 选择回传后，同档 gpt-6.2-sol / high 继续 18.4-r1a。Gate 18 仍在返工。",
+  "next": "🔁【接力卡 · 18.4-r1a 候选库入库】\n- 48 幅版画已入库，作者逐件勾选已取消。\n- 下一步找 Antigravity：在 prints.md 每组推荐 2 件并各写一句理由，在 textures.md 每类选 1 款。\n- 拿到推荐后，Codex 按卷一重取 8 幅、制作双尺寸与正式材质、两角度渲染和挂墙预览，再进入 18.4-r1b。",
   "scope": "Windows 本机生产构建、回环预览和 codex/v17-immersion 工作分支",
   "v17": {
     "sourceSha": "ca7419cae72b75e431ecc228fd78f698eac82394",
@@ -488,15 +488,15 @@
     "branch": "codex/v18-realms",
     "volume": "卷一",
     "stage": "18.4-r1a",
-    "stageStatus": "waiting_author",
-    "lastCommit": "6b351ad0e7f2cf22fb3bf940c64e90e279651c97",
-    "lastSnapshot": "V18_18.4-r1a_print-candidates",
+    "stageStatus": "rework",
+    "lastCommit": "8582814129274357db46372603f649772410a11a",
+    "lastSnapshot": "V18_18.4-r1a_print-library",
     "codexModel": "gpt-6.2-sol",
     "codexEffort": "high",
     "gates": {
       "passed": [],
       "pending": [
-        "Gate 18 · R1 等待作者勾选"
+        "Gate 18 · R1 等待 Antigravity 推荐与材质选定"
       ]
     },
     "redlines": {
@@ -508,7 +508,7 @@
       "G4": null,
       "G5": null,
       "distMB": 23.422124,
-      "v18IncrementGB": 1.072652727,
+      "v18IncrementGB": 1.110706992,
       "cDriveDeltaMB": 0.0,
       "INV-06": true,
       "INV-07": true
@@ -519,7 +519,9 @@
       "b0GitPackBytes": 137413632,
       "b0At": "2026-12-06T15:46:36+08:00"
     },
-    "blockers": [],
+    "blockers": [
+      "等待 Antigravity 提供挂墙推荐（每组 2 件）和材质选定（每类 1 款）。"
+    ],
     "materials": {
       "lighttable": "未开始",
       "artifacts": "未开始",
@@ -533,11 +535,11 @@
     },
     "schedule": {
       "sessionsPerWeek": null,
-      "sessionsUsed": 10,
-      "minutesUsed": 55.7,
+      "sessionsUsed": 11,
+      "minutesUsed": 56.8,
       "estimateWeeks": null
     },
-    "relayCard": "🔁【接力卡 · 18.4-r1a 待选馆藏】\n- 刚完成：48 幅馆藏版画候选，以及 4 种材质各 3 个官方候选；丙套 + Fraunces 已接入。\n- 你需要做的事：打开 交付/V18_素材候选/prints.md，每组勾选 2 件，共 8 件；请 Antigravity 在 textures.md 每种选 1 款。\n- 选择回传后，同档 gpt-6.2-sol / high 继续 18.4-r1a。Gate 18 仍在返工。",
+    "relayCard": "🔁【接力卡 · 18.4-r1a 候选库入库】\n- 48 幅版画已入库，作者逐件勾选已取消。\n- 下一步找 Antigravity：在 prints.md 每组推荐 2 件并各写一句理由，在 textures.md 每类选 1 款。\n- 拿到推荐后，Codex 按卷一重取 8 幅、制作双尺寸与正式材质、两角度渲染和挂墙预览，再进入 18.4-r1b。",
     "fontCompare": {
       "path": "交付/V18_视觉验收/18.3b-r1/font-compare.webp",
       "sha256": "2493d5bc9e07090a78c93cf5e24b134139c14d10dc3ee1c22cb80e81a2e5d542",
@@ -551,8 +553,13 @@
       "prints": "交付/V18_素材候选/prints.md",
       "textures": "交付/V18_素材候选/textures.md",
       "contactSheet": "交付/V18_视觉验收/18.4-r1a/contact-sheet.webp",
-      "sampleSha256": "2b015d9934cf7739c5386457db5f1204f604b02cf224ac27691c6edcd761c35d",
-      "selection": null
+      "sampleSha256": "86a78095b549319fabf433f92509a4d9df81682712b28ce7c65d939f9fdae9ac",
+      "catalogLock": "交付/V18_素材候选/prints.lock.json",
+      "catalogSha256": "3c360538e3d41830321c95f9de20c9a63e163ef13471860629edb4943d558fb9",
+      "catalogEntries": 48,
+      "wallSelection": null,
+      "materialSelection": null,
+      "planningCommit": "9f9de5c90da3449d74f453cc78180c76afc20275"
     }
   }
 }

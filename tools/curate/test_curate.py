@@ -1,11 +1,13 @@
 """Validate the author-review state. Selected site outputs have a later acceptance step."""
 from collections import Counter
+import re
+from urllib.parse import urlsplit
 import json
 import unittest
 from PIL import Image
 
 from fetch_museum import GROUPS, REGISTRY, ROOT, CC0, PDM, digest
-from process_prints import CATALOG, EVIDENCE
+from process_prints import CATALOG, EVIDENCE, LOCK
 
 
 class CandidateTests(unittest.TestCase):
@@ -27,7 +29,7 @@ class CandidateTests(unittest.TestCase):
             self.assertIn(row["institution"], ("Cleveland Museum of Art","Rijksmuseum"))
             self.assertGreaterEqual(max(row["originalDimensions"]),1600)
 
-    def test_traceable_thumbnails_and_unchecked_selection(self):
+    def test_traceable_thumbnails_and_catalog_status(self):
         md = CATALOG.read_text("utf8")
         for row in self.registry["prints"]:
             p = row["preview"]
@@ -38,12 +40,27 @@ class CandidateTests(unittest.TestCase):
             with Image.open(file) as image:
                 self.assertEqual(list(image.size),p["dimensions"])
                 self.assertLessEqual(max(image.size),360)
-            self.assertIn("- [ ] **"+row["id"]+"**",md)
-        self.assertEqual(md.count("- [ ] "),len(self.registry["prints"]))
+            self.assertIn("- **入库** · `"+row["id"]+"`",md)
+        self.assertEqual(md.count("- **入库**"),len(self.registry["prints"]))
+        self.assertNotIn("- [ ] ",md)
         self.assertEqual({file.name for file in (EVIDENCE/"thumbs").glob("*.webp")},
                          {row["id"]+".webp" for row in self.registry["prints"]})
         with Image.open(EVIDENCE/"contact-sheet.webp") as sheet:
             self.assertEqual(sheet.width,2400)
+
+    def test_metadata_lock_matches_all_48_records(self):
+        data = json.loads(LOCK.read_bytes())
+        rows = data["prints"]
+        self.assertEqual(data["schema"], "v18/prints-lock@1")
+        self.assertEqual(len(rows), 48)
+        self.assertEqual([row["id"] for row in rows], sorted({row["id"] for row in rows}))
+        source = {row["id"]:row for row in self.registry["prints"]}
+        for row in rows:
+            self.assertEqual(set(row), {"id","group","title","imageUrl","originalSha256","sourceRights","license"})
+            self.assertEqual(row, {key:source[row["id"]][key] for key in row})
+            self.assertTrue(re.fullmatch(r"[0-9a-f]{64}", row["originalSha256"]))
+            self.assertEqual(urlsplit(row["imageUrl"]).scheme, "https")
+            self.assertIn(urlsplit(row["imageUrl"]).hostname, {"openaccess-cdn.clevelandart.org","iiif.micr.io"})
 
     def test_three_material_references_per_material(self):
         rows = self.registry["textureCandidates"]

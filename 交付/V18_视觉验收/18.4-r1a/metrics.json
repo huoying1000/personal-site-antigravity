@@ -156,7 +156,7 @@
     ]
   },
   "stage": "18.4-r1a",
-  "commit": "6b351ad0e7f2cf22fb3bf940c64e90e279651c97",
+  "commit": "8582814129274357db46372603f649772410a11a",
   "protected160": "160/160",
   "protectedSha": "183fd4f8a02752054a05751b9d30341c54aeac659314e0af830accceca3d76f0",
   "routes": "v17-regression-pass",
@@ -185,12 +185,12 @@
   },
   "disk": {
     "b0Bytes": 4033513826,
-    "currentBytes": 5106166553,
-    "incrementBytes": 1072652727,
-    "incrementNoNodeModulesBytes": 1042007778,
-    "gitPackDeltaBytes": 17055744,
+    "currentBytes": 5144220818,
+    "incrementBytes": 1110706992,
+    "incrementNoNodeModulesBytes": 1080062043,
+    "gitPackDeltaBytes": 19240960,
     "cDriveDeltaBytes": 0,
-    "cDriveFreeDeltaBytes": 14082048,
+    "cDriveFreeDeltaBytes": 27004928,
     "cTempHitBytes": 0,
     "envRedirectOk": true
   },
@@ -203,7 +203,7 @@
     "skipped": 0
   },
   "specimen": null,
-  "planningCommit": "7e1479e89ea85df7fd3aa39955000d6a49d2089e",
+  "planningCommit": "9f9de5c90da3449d74f453cc78180c76afc20275",
   "gate18DiskPrecheck": {
     "b0Bytes": 4033513826,
     "currentBytes": 4907879313,
@@ -251,7 +251,7 @@
       "eligibleAsTitle": true
     }
   },
-  "stageStatus": "waiting_author",
+  "stageStatus": "rework",
   "curated": {
     "candidateCounts": {
       "study": 12,
@@ -270,24 +270,32 @@
     "selected": null,
     "siteFiles": 0,
     "sourceNotes": "CMA CC0 and Rijksmuseum Public Domain Mark (recorded individually)",
-    "sampleSha256": "2b015d9934cf7739c5386457db5f1204f604b02cf224ac27691c6edcd761c35d",
+    "sampleSha256": "86a78095b549319fabf433f92509a4d9df81682712b28ce7c65d939f9fdae9ac",
     "sampleDimensions": [
       2400,
       4181
     ],
-    "testsPassed": 4,
+    "testsPassed": 5,
     "transfer": {
       "files": 71,
       "bytes": 312826240,
       "note": "预筛临时传输副本已释放。入围稿保留馆方原图地址与 SHA-256；选定后按需下载并逐字节核对。既有快照、回退预览、验收证据保留。"
     },
     "pending": [
-      "作者每组勾选两件",
-      "Antigravity 每种材质选一款",
-      "高分原图回读与 1200/600 导出",
-      "材质贴图、无缝与 Blender 渲染",
-      "选定八幅挂墙预览和 ΔE"
-    ]
+      "Antigravity 每组推荐 2 件及理由",
+      "Antigravity 每类材质选 1 款",
+      "重取推荐原图，制作双尺寸上站文件并校验色差",
+      "正式材质贴图、无缝校验、两角度渲染与挂墙预览"
+    ],
+    "catalogEntries": 48,
+    "catalogLock": "交付/V18_素材候选/prints.lock.json",
+    "catalogSha256": "3c360538e3d41830321c95f9de20c9a63e163ef13471860629edb4943d558fb9",
+    "wallSelection": null,
+    "materialSelection": null,
+    "curatedSiteBytes": 0,
+    "aigcAndCuratedSiteBytes": 394766,
+    "siteLimitBytes": 3500000
   },
-  "model": "gpt-6.2-sol / high"
+  "model": "gpt-6.2-sol / high",
+  "planningVolumeSha256": "5e722e1614645c702142fd2db0154e6f045f3bd72800d80df0751997c675e54a"
 }

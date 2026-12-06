@@ -77,7 +77,7 @@ def generate(root=ROOT):
 
 
 def curated_preview(root):
-    """Set the unselected museum images side by side in a local browser."""
+    """Set the museum candidate library side by side in a local browser."""
     from html import escape
 
     evidence = root / "交付/V18_视觉验收/18.4-r1a"
@@ -97,7 +97,7 @@ figcaption{padding:8px 2px 0;min-height:117px}
 .title{font-size:22px;margin:3px 0}
 .credit{font-size:18px;color:#574634;line-height:1.27}
 """
-    html = [f"<meta charset=utf-8><style>{style}</style><header><h1>馆藏版画选目</h1><span>立体手记 · 每组选择两件</span></header>"]
+    html = [f"<meta charset=utf-8><style>{style}</style><header><h1>馆藏版画候选库</h1><span>立体手记 · 48 幅入库</span></header>"]
     for key, label in groups.items():
         html.append(f"<section><h2>{label}</h2><div class=grid>")
         for row in (r for r in registry["prints"] if r["group"]==key):
