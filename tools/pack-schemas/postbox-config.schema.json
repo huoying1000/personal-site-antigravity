@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:liti-shouji:v18:postbox-config",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "mode",
+    "endpoint",
+    "mailto"
+  ],
+  "properties": {
+    "schema": {
+      "const": "v18/postbox-config@1"
+    },
+    "mode": {
+      "enum": [
+        "static",
+        "worker"
+      ]
+    },
+    "endpoint": {
+      "type": "string",
+      "pattern": "^(|https://[^\\s]+)$"
+    },
+    "mailto": {
+      "type": "string",
+      "pattern": "^(|[^@\\s]+@[^@\\s]+)$"
+    },
+    "authorizedOn": {
+      "$ref": "urn:liti-shouji:v18:common#/$defs/fullDate"
+    }
+  },
+  "if": {
+    "properties": {
+      "mode": {
+        "const": "worker"
+      }
+    }
+  },
+  "then": {
+    "required": [
+      "authorizedOn"
+    ],
+    "properties": {
+      "endpoint": {
+        "pattern": "^https://[^\\s]+$"
+      }
+    }
+  }
+}

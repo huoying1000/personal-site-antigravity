@@ -6,9 +6,11 @@
   "scripts": {
     "dev": "vite",
     "guard:protected": "node scripts/protected-guard.mjs",
-    "prebuild": "node scripts/protected-guard.mjs",
+    "prebuild": "npm run pack:sync -- --check",
     "build": "vite build",
-    "preview": "vite preview --host 127.0.0.1 --port 4285 --strictPort"
+    "preview": "vite preview --host 127.0.0.1 --port 4285 --strictPort",
+    "pack:sync": "node scripts/pack-sync.mjs",
+    "test:packs": "node --test \"scripts/**/*.test.mjs\""
   },
   "dependencies": {
     "motion": "14.9.1",
@@ -17,6 +19,7 @@
     "three": "0.187.0"
   },
   "devDependencies": {
+    "ajv": "8.20.0",
     "meshoptimizer": "0.22.0",
     "vite": "8.3.5"
   }

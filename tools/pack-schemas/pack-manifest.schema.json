@@ -1,0 +1,250 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:liti-shouji:v18:pack-manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "protectedSha",
+    "volumes",
+    "artifacts",
+    "lighttable",
+    "ephemera",
+    "postcards",
+    "now"
+  ],
+  "$defs": {
+    "cover": {
+      "type": "object",
+      "required": [
+        "src",
+        "w",
+        "h",
+        "dominant",
+        "lqip"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "src": {
+          "type": "string"
+        },
+        "w": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "h": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "dominant": {
+          "$ref": "urn:liti-shouji:v18:common#/$defs/hex"
+        },
+        "lqip": {
+          "type": "string",
+          "pattern": "^data:image/webp;base64,",
+          "maxLength": 900
+        }
+      }
+    },
+    "entry": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "refs"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "urn:liti-shouji:v18:common#/$defs/packId"
+        },
+        "title": {
+          "$ref": "urn:liti-shouji:v18:common#/$defs/shortText"
+        },
+        "date": {
+          "$ref": "urn:liti-shouji:v18:common#/$defs/isoDate"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 999
+        },
+        "refs": {
+          "$ref": "urn:liti-shouji:v18:common#/$defs/refs"
+        },
+        "cover": {
+          "$ref": "#/$defs/cover"
+        }
+      }
+    }
+  },
+  "properties": {
+    "schema": {
+      "const": "v18/pack-manifest@1"
+    },
+    "protectedSha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "volumes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/entry",
+        "required": [
+          "bay",
+          "thicknessMm",
+          "spine",
+          "pages"
+        ],
+        "properties": {
+          "bay": {
+            "$ref": "urn:liti-shouji:v18:common#/$defs/spaceId"
+          },
+          "thicknessMm": {
+            "type": "integer",
+            "minimum": 8,
+            "maximum": 46
+          },
+          "spine": {
+            "type": "object",
+            "required": [
+              "color",
+              "material"
+            ]
+          },
+          "pages": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 120
+          }
+        },
+        "unevaluatedProperties": false
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/entry",
+        "required": [
+          "kind",
+          "status",
+          "role",
+          "cover"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "shipped",
+              "prototype",
+              "attempt",
+              "wish"
+            ]
+          },
+          "role": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "links": {
+            "type": "array"
+          },
+          "materials": {
+            "type": "array"
+          }
+        },
+        "unevaluatedProperties": false
+      }
+    },
+    "lighttable": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/entry",
+        "required": [
+          "programNote",
+          "count",
+          "hasVideo"
+        ],
+        "properties": {
+          "programNote": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 24
+          },
+          "hasVideo": {
+            "type": "boolean"
+          }
+        },
+        "unevaluatedProperties": false
+      }
+    },
+    "ephemera": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/entry",
+        "required": [
+          "kind",
+          "medium",
+          "text",
+          "date"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "medium": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "credit": {
+            "type": "string"
+          }
+        },
+        "unevaluatedProperties": false
+      }
+    },
+    "postcards": {
+      "type": "object",
+      "required": [
+        "count"
+      ],
+      "properties": {
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "now": {
+      "type": "object",
+      "required": [
+        "updated",
+        "stale"
+      ],
+      "properties": {
+        "updated": {
+          "type": "string"
+        },
+        "stale": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "floors": {
+      "type": "object",
+      "description": "§1.8 各界面是否达到内容下限",
+      "additionalProperties": {
+        "type": "boolean"
+      }
+    }
+  }
+}

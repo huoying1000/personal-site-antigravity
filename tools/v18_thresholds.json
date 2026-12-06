@@ -19,6 +19,9 @@
     {"key": "distLedger.magazine", "op": "le", "value": 1.0, "unit": "MB", "clause": "§5.3", "fromStage": "18.1a"},
     {"key": "disk.incrementBytes", "op": "le", "value": 1.5, "unit": "GB", "clause": "§5.3", "fromStage": "18.1a"},
     {"key": "disk.incrementNoNodeModulesBytes", "op": "le", "value": 800, "unit": "MB", "clause": "§5.3", "fromStage": "18.1a"},
-    {"key": "disk.gitPackDeltaBytes", "op": "le", "value": 300, "unit": "MB", "clause": "§5.3", "fromStage": "18.1a"}
+    {"key": "disk.gitPackDeltaBytes", "op": "le", "value": 300, "unit": "MB", "clause": "§5.3", "fromStage": "18.1a"},
+    {"key": "packSync.schemaCount", "op": "eq", "value": 10, "clause": "卷一", "fromStage": "18.2b"},
+    {"key": "packSync.checkExit", "op": "eq", "value": 0, "clause": "卷一", "fromStage": "18.2b"},
+    {"key": "packSync.checkMs", "op": "le", "value": 3, "unit": "s", "clause": "卷一", "fromStage": "18.2b"}
   ]
 }

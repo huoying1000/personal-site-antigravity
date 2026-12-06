@@ -1,0 +1,92 @@
+{
+  "tier": null,
+  "viewport": null,
+  "firstScreenBytes": null,
+  "posterMs": null,
+  "domEntryMs": null,
+  "firstFrameMs": null,
+  "tris": null,
+  "drawCalls": null,
+  "textureMiB": null,
+  "gpuResidentMiB": null,
+  "handoffPeakMiB": null,
+  "frameWorkP95": null,
+  "ledgerAfterRelease": null,
+  "rafPer10sIdle": null,
+  "overflowX": null,
+  "minTouchPx": null,
+  "contrastMin": null,
+  "faults": null,
+  "packSync": {
+    "exit": 0,
+    "mode": "check",
+    "entries": 0,
+    "schemaCount": 10,
+    "protectedSha": "183fd4f8a02752054a05751b9d30341c54aeac659314e0af830accceca3d76f0",
+    "postboxMode": "static",
+    "authorizedOn": null,
+    "elapsedMs": 81,
+    "checkExit": 0,
+    "checkMs": 167.1619999979157,
+    "timingsMs": [
+      170.9417000238318,
+      166.4108999830205,
+      167.1619999979157
+    ]
+  },
+  "aigc": null,
+  "stage": "18.2b",
+  "commit": "1c25938099ec5b994b822bc472ba7027e9925239",
+  "protected160": "160/160",
+  "protectedSha": "183fd4f8a02752054a05751b9d30341c54aeac659314e0af830accceca3d76f0",
+  "routes": "v17-regression-pass",
+  "routeChecks": 14,
+  "routeReport": "v17-routes/audit_report.json",
+  "build": {
+    "errors": 0,
+    "chunkWarnings": 0,
+    "base": "./"
+  },
+  "distLedger": {
+    "v17": 21111382,
+    "packs": 0,
+    "fonts": 0,
+    "v18": 0,
+    "lightmaps": 0,
+    "posters": 0,
+    "magazine": 0,
+    "total": 21111382,
+    "jsCssBytes": 1688655,
+    "packsVideoBytes": 0,
+    "maxPackVideoBytes": 0,
+    "posterCount": 0,
+    "maxPosterBytes": 0,
+    "posterMeanBytes": 0
+  },
+  "disk": {
+    "b0Bytes": 4033513826,
+    "currentBytes": 4492130676,
+    "incrementBytes": 458616850,
+    "incrementNoNodeModulesBytes": 457301300,
+    "gitPackDeltaBytes": 219136,
+    "cDriveDeltaBytes": 4558848
+  },
+  "identicalV17DistFiles": 792,
+  "cost": "¥0",
+  "outbound": "无",
+  "tests": {
+    "passed": 8,
+    "failed": 0
+  },
+  "dependencies": {
+    "ajv": {
+      "version": "8.20.0",
+      "license": "MIT"
+    }
+  },
+  "scheduleEstimate": {
+    "basisStages": 4,
+    "weeklySessionLimit": null,
+    "estimatedWeeks": null
+  }
+}
