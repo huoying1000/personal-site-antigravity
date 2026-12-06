@@ -1,0 +1,685 @@
+{
+  "stage": "18.3a",
+  "planningCommit": "b942a1063dc15ae74ff946336a921044aff9f7df",
+  "stageBase": "06fbe09",
+  "verdict": "CONSTITUTION-CONFLICT",
+  "clause": "§3.4 步7 / §4.3 / S-1.4",
+  "frozenZipSha256": "ab528078fe0e01af131e08635d151fbffbe4d64dd48e2dd8c1546f15493edc4e",
+  "corpusLines": 6143,
+  "corpusCompressedBytes": 301388,
+  "corpusSha256": "c2e8cae811b6208e1f2a5e36cb93cb77e0d2aa656776ead976980a0ca87a0427",
+  "testedSegments": 553,
+  "failingSegments": 67,
+  "failures": [
+    {
+      "kind": "person",
+      "id": "人物001",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "2caf2781461962301faefa09009a4a74ed4663be1640e0a26cd617000f0a1b97",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物002",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "69e3c687a0c12b77d1bf45d3736672a22ae3b4b25c9202f2ca12211f5f091f31",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物003",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "d189a6e76f7c01d7852217a02863c927a37918d5ec4a3c546344cd114d7db035",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物004",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "e88eaff2be5639fe3bd395cd44c71399378182b14d2f613bbc9581a3ed262717",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物005",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "69e3c687a0c12b77d1bf45d3736672a22ae3b4b25c9202f2ca12211f5f091f31",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物006",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "f787854616e5b930f5ffad5d70342b8fe17527eda6f7c3e2f60bd1868f9081b3",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物007",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "9f6a5a1f26713b175c1f7e38af0066570ec78397fbab74d76e3da996d5474786",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物008",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "6cd85daae0737526ac6d307ba19d14ad281ef629eb28dc5d0863a92f30cfbd65",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物009",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "f787854616e5b930f5ffad5d70342b8fe17527eda6f7c3e2f60bd1868f9081b3",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物010",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "5787c05534069014c2153d6b768ea9f75a7ddc80f1a31b5fbdcdf26ffdc88f15",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物011",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "eebb802a7942d209d8896d572d482026a5558c3960e45e49f8bb3116286f3373",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物012",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "522211efc4179160f8a6e26bc50e5f65cb954182a099e36fc399092554d64809",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物013",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "1716be585f4e72f7f90a061d42154f44c60616092c1fb33db56a4e5dfbceffb9",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物014",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "67317b0628cf7896b672454a2fd026763b59cddc15bfd564e285d249dff8b458",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物015",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "d189a6e76f7c01d7852217a02863c927a37918d5ec4a3c546344cd114d7db035",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物016",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "6c68de5c18c1a79391da8b9ceee85d1792bffb250581d21f21e0b08cc1d3b039",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物017",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "69e3c687a0c12b77d1bf45d3736672a22ae3b4b25c9202f2ca12211f5f091f31",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物018",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "8dd9ff8878c406dfe5fcefffb478c2a011e30c671c30348b4c81415aa7ec3c51",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物019",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "eebb802a7942d209d8896d572d482026a5558c3960e45e49f8bb3116286f3373",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物020",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "5eefb164c8e3da04dce96f6a60e9e9dda9215626c8a1105a5f3ef75dd1d92bef",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物021",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "e810c8774a6264e074de1903f438808401c3f86c27dd193909687890e748c9fe",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物023",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "5df012e5491402874eaa98313a40d4d0f04fa047455bb477cd84deca6e2b9850",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物024",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "85575bbb89a85891224b835105c0af07a209b06755765450da91d4effcd835aa",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物025",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "5df012e5491402874eaa98313a40d4d0f04fa047455bb477cd84deca6e2b9850",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物026",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "6e5b26090dc42194acf1ec4601801743895e4126f0a5cff484520413ea7fe957",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物027",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "99b4684de8faf566def9f6ef40c1330cfa8ad2ee82e6e2b46afef71b8443b41c",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物028",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "34db0161b80cc4c3002dc5717cd23e594e0ffc1b784f6f6b61ae4c857ccb9c39",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物029",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "eebb802a7942d209d8896d572d482026a5558c3960e45e49f8bb3116286f3373",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物030",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "cccc80e6af6614d85aa2ec4ca839a08b68d6d88e436519482f248b89ce4d5905",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物031",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "33829b8ce8532cb2b7458eff1b9178a3ae3683592e37bfee9b52fdae097bfa60",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物033",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "e810c8774a6264e074de1903f438808401c3f86c27dd193909687890e748c9fe",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物034",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "c588645f2abf889f84d7c3b632bbbd2ae35c26628c615c0ff2623d0cc4973d92",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物035",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "eebb802a7942d209d8896d572d482026a5558c3960e45e49f8bb3116286f3373",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物036",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "eebb802a7942d209d8896d572d482026a5558c3960e45e49f8bb3116286f3373",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物037",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "c588645f2abf889f84d7c3b632bbbd2ae35c26628c615c0ff2623d0cc4973d92",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物038",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "eebb802a7942d209d8896d572d482026a5558c3960e45e49f8bb3116286f3373",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物039",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "eebb802a7942d209d8896d572d482026a5558c3960e45e49f8bb3116286f3373",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物040",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "d189a6e76f7c01d7852217a02863c927a37918d5ec4a3c546344cd114d7db035",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物041",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "e810c8774a6264e074de1903f438808401c3f86c27dd193909687890e748c9fe",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物042",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "8dd9ff8878c406dfe5fcefffb478c2a011e30c671c30348b4c81415aa7ec3c51",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物043",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "eebb802a7942d209d8896d572d482026a5558c3960e45e49f8bb3116286f3373",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物044",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "54f663cff9b75b4a6930f6b8c2ba6061185d175f4eeb18df180e723c8513350d",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物046",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "c588645f2abf889f84d7c3b632bbbd2ae35c26628c615c0ff2623d0cc4973d92",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物047",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "c588645f2abf889f84d7c3b632bbbd2ae35c26628c615c0ff2623d0cc4973d92",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物049",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "c588645f2abf889f84d7c3b632bbbd2ae35c26628c615c0ff2623d0cc4973d92",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物051",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "eebb802a7942d209d8896d572d482026a5558c3960e45e49f8bb3116286f3373",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物053",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "5cda7f78f962a46175a9b09a802ca4e94cd7c2f6597fc32a27e9c3376b42a980",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物055",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "54f663cff9b75b4a6930f6b8c2ba6061185d175f4eeb18df180e723c8513350d",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物057",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "c588645f2abf889f84d7c3b632bbbd2ae35c26628c615c0ff2623d0cc4973d92",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物058",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "5df012e5491402874eaa98313a40d4d0f04fa047455bb477cd84deca6e2b9850",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物060",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "54f663cff9b75b4a6930f6b8c2ba6061185d175f4eeb18df180e723c8513350d",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物062",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "33829b8ce8532cb2b7458eff1b9178a3ae3683592e37bfee9b52fdae097bfa60",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物063",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "8dd9ff8878c406dfe5fcefffb478c2a011e30c671c30348b4c81415aa7ec3c51",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物068",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "1eece04dbb0da805a38f823720e19a937e495d9bb1b60f978603ccd70f46cccf",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物069",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "10bdeb3a1ead3275325b18421ea4152590b5c440dc923ae86a7cc5b9c35cfe4e",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物072",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "eebb802a7942d209d8896d572d482026a5558c3960e45e49f8bb3116286f3373",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物073",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "6e5b26090dc42194acf1ec4601801743895e4126f0a5cff484520413ea7fe957",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物074",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "10bdeb3a1ead3275325b18421ea4152590b5c440dc923ae86a7cc5b9c35cfe4e",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物075",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "8dd9ff8878c406dfe5fcefffb478c2a011e30c671c30348b4c81415aa7ec3c51",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物076",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "8dd9ff8878c406dfe5fcefffb478c2a011e30c671c30348b4c81415aa7ec3c51",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物077",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "8dd9ff8878c406dfe5fcefffb478c2a011e30c671c30348b4c81415aa7ec3c51",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物090",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "8dd9ff8878c406dfe5fcefffb478c2a011e30c671c30348b4c81415aa7ec3c51",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物096",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "67317b0628cf7896b672454a2fd026763b59cddc15bfd564e285d249dff8b458",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物102",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "c588645f2abf889f84d7c3b632bbbd2ae35c26628c615c0ff2623d0cc4973d92",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物108",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "c588645f2abf889f84d7c3b632bbbd2ae35c26628c615c0ff2623d0cc4973d92",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物112",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "e4e7bab5235e46431642a810432262c51da9f7c071465da06b5bc2b6b2b5aab5",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    },
+    {
+      "kind": "person",
+      "id": "人物116",
+      "field": "span",
+      "passed": false,
+      "han": 0,
+      "candidateSha256": "e4e7bab5235e46431642a810432262c51da9f7c071465da06b5bc2b6b2b5aab5",
+      "publishedLiteral": true,
+      "equalsPublishedPersonField": true
+    }
+  ]
+}
