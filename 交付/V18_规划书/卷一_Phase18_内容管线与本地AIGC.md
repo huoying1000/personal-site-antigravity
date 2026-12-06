@@ -45,7 +45,7 @@
 | 18.2a | 10 份 Schema 中的前 8 份 | `gpt-6.2-sol / high` | 连跑 | `astra / high` | `V18_18.2a_schemas` | 8 / 2 |
 | 18.2b | 后 2 份 Schema、`site/content-packs/` 目录、`pack:sync` 步 1–4 与退出码、测试 | `gpt-6.2-sol / high` | 连跑 | `astra / high` | `V18_18.2b_sync-validate` | 7 / 3 |
 | 18.3a | `pack:sync` 步 5、7、9、10：WebP 三宽、主色、LQIP、manifest、检索索引、答案库产物、`--check` 过期检测 | `gpt-6.2-sol / high` | 连跑 | `astra / high` | `V18_18.3a_images-index` | 3 / 5 |
-| 18.3b | `pack:sync` 步 6 视频与字体子集、步 8 体积（§4.7） | `gpt-6.2-sol / high` | ⏸️ → `astra / high` | `astra / high` | `V18_18.3b_fonts` | 8 / 5 |
+| 18.3b | `pack:sync` 步 6 视频与字体子集、步 8 体积（§4.7） | `gpt-6.2-sol / high` | ⏸️ → `astra / high` | `astra / high` | `V18_18.3b_fonts` | 8 / 6 |
 | 18.4 | 本地程序化 AIGC：版画、纸纹 / 布纹法线、藏书票、邮戳与票根 + `seeds.json` | `gpt-6.2-astra / high` | **Gate 18 停机** | 保持 | `V18_18.4_aigc` | 8 / 2 |
 
 「新建 / 改动」按 0.3.6 计数口径；生成物不计。
@@ -419,7 +419,7 @@ npm --prefix site run guard:protected
 }
 ```
 
-Codex 在 18.1b 把 §5.3 分账表 7 行逐项、§5.3 两条增量上限、`.git` 增量上限全部补成条目；18.2b–18.4 各段再追加本段 ④ 表中带条款号的阈值。`op` 取 `eq / le / ge / lt / gt`；带 `unit` 的值在比较前按 0.3.3 换算成字节或毫秒。
+Codex 在 18.1b 把 §5.3 分账表 7 行逐项、§5.3 两条增量上限、`.git` 增量上限全部补成条目；其中两条增量上限只在 `--gate` 模式判定，口径为「按 §5.4 清理后的预计增量」＝当前增量 − 本卷待清理的各段 ZIP 与 `回退预览/<段号>/` 字节；单段（`--stage`）只报告实时增量，另设卷级安全线：实时增量（不含 `node_modules`）超过 1.2 GB 即停机报告（2026-12-06 勘误）。18.2b–18.4 各段再追加本段 ④ 表中带条款号的阈值。`op` 取 `eq / le / ge / lt / gt`；带 `unit` 的值在比较前按 0.3.3 换算成字节或毫秒。
 
 **`tools/v18_gate_check.py`**（骨架）
 
@@ -815,6 +815,7 @@ Codex 在 18.1b 把 §5.3 分账表 7 行逐项、§5.3 两条增量上限、`.g
 - `site/content-packs/captions.en.json`（新建，内容见附录 B）
 - `site/scripts/pack-sync.mjs`、`site/scripts/pack-sync.test.mjs`（18.2b 新建，本段接入步 6、8）
 - `site/package.json`（现有）：加 `subset-font`、`fontkit`
+- `tools/version.py`（现有）：名字以 `V18_` 开头的快照，`交付/` 只收 `交付/V18_*`（V17 及更早的验收材料已冻结在 git 与 V17 终包中，不再每段重复打包；2026-12-06 勘误）
 - `tools/v18_thresholds.json`（18.1b 新建）、`CONTINUE_HERE.json`（现有）
 
 生成物（不计数）：`site/public/fonts/**`、`third-party-notices.txt` 的 OFL 段。
@@ -1136,7 +1137,7 @@ Gate 18 停机时 Codex 输出 §6.6 Gate 停机模板，再接：
 | 18.2a | `tools/pack-schemas/` 下 `common`、`volume`、`artifact`、`lighttable`、`ephemera`、`postcards`、`now`、`answers` 共 8 份 `.schema.json` | `tools/tests/test_v18_tools.py`、`CONTINUE_HERE.json` |
 | 18.2b | `tools/pack-schemas/postbox-config.schema.json`、`tools/pack-schemas/pack-manifest.schema.json`、`site/scripts/pack-sync.mjs`、`site/scripts/pack-sync.test.mjs`、`site/content-packs/postbox.config.json`、`site/content-packs/README.md`、`site/content-packs/_drafts/.gitkeep` | `site/package.json`、`tools/v18_thresholds.json`、`CONTINUE_HERE.json` |
 | 18.3a | `site/scripts/pack-sync/images.mjs`、`site/scripts/pack-sync/outputs.mjs`、`tools/v18_build_public_corpus.py` | `site/scripts/pack-sync.mjs`、`site/scripts/pack-sync.test.mjs`、`site/package.json`、`tools/v18_thresholds.json`、`CONTINUE_HERE.json` |
-| 18.3b | `site/scripts/pack-sync/fonts.mjs`、`site/scripts/pack-sync/fonts.test.mjs`、`tools/fonts/fonts.lock.json`、`tools/fonts/font-scopes.json`、`tools/fonts/tygf-level1-3500.txt`、`tools/fonts/fetch_fonts.py`、`site/content-packs/empty-states.json`、`site/content-packs/captions.en.json` | `site/scripts/pack-sync.mjs`、`site/scripts/pack-sync.test.mjs`、`site/package.json`、`tools/v18_thresholds.json`、`CONTINUE_HERE.json` |
+| 18.3b | `site/scripts/pack-sync/fonts.mjs`、`site/scripts/pack-sync/fonts.test.mjs`、`tools/fonts/fonts.lock.json`、`tools/fonts/font-scopes.json`、`tools/fonts/tygf-level1-3500.txt`、`tools/fonts/fetch_fonts.py`、`site/content-packs/empty-states.json`、`site/content-packs/captions.en.json` | `site/scripts/pack-sync.mjs`、`site/scripts/pack-sync.test.mjs`、`site/package.json`、`tools/v18_thresholds.json`、`CONTINUE_HERE.json`、`tools/version.py` |
 | 18.4 | `tools/aigc/_common.py`、`tools/aigc/gen_prints.py`、`tools/aigc/gen_paper_normals.py`、`tools/aigc/gen_exlibris.py`、`tools/aigc/gen_postmarks.py`、`tools/aigc/contact_sheet.py`、`tools/aigc/requirements.txt`、`tools/aigc/test_aigc.py` | `tools/v18_thresholds.json`、`CONTINUE_HERE.json` |
 
 全卷不触碰：160 份受保护文件、`site/src/**`（V17 源码）、`site/vite.config.js`。
@@ -1219,3 +1220,4 @@ Gate 18 停机时 Codex 输出 §6.6 Gate 停机模板，再接：
 |---|---|---|
 | 2026-12-06 | 18.0 ④「清理后实际释放」 | 原为双向「相差 ≤ 1 MB」，18.0 实测释放比清单多 145.592 MB（小文件占满磁盘分配单元，属正常）而误停；改为单向判定。作者已于 18.0 回执按实测值登记 |
 | 2026-12-06 | 18.3a ①「V17 公开语料」输出规则 | 原规则只收含 ≥ 2 个汉字的字符串，导致 67 个 `person.span`（纯日期，V17 已公开）被误判为未公开而退出 6；改为 `.json` 中的字符串值全部收录，JS / HTML 仍只收含汉字的。隐私核对本身不放宽：每段仍须逐字是 V17 已公开字符串的子串 |
+| 2026-12-06 | 18.1b 阈值表口径；18.3b 改动文件 | 18.3b 预检发现：不含 `node_modules` 的实时增量已 772 MB，主因是每段快照都重复打包约 170 MB 的冻结 V17 验收材料。改为：①增量上限按「过 Gate 滚动清理后」口径在 Gate 判定，单段只报告并设 1.2 GB 安全线；② V18 快照只打包 `交付/V18_*`。红线数值不变 |
