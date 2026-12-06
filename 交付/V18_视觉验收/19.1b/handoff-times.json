@@ -1,0 +1,74 @@
+{
+  "1440": {
+    "runs": [
+      {
+        "target": "conservatory",
+        "releaseFetchMount": 692.7,
+        "freezeToRelease": 6.5
+      },
+      {
+        "target": "archive",
+        "releaseFetchMount": 619.9,
+        "freezeToRelease": 6.1
+      },
+      {
+        "target": "study",
+        "releaseFetchMount": 874.1,
+        "freezeToRelease": 6.5
+      },
+      {
+        "target": "archive",
+        "releaseFetchMount": 619.7,
+        "freezeToRelease": 6.2
+      },
+      {
+        "target": "study",
+        "releaseFetchMount": 883.0,
+        "freezeToRelease": 6.3
+      }
+    ],
+    "median": 692.7,
+    "min": 619.7,
+    "max": 883.0,
+    "Mbps": 20,
+    "rtt": 20,
+    "cpuSlowdown": 1,
+    "dpr": 1
+  },
+  "390": {
+    "runs": [
+      {
+        "target": "conservatory",
+        "releaseFetchMount": 1372.5,
+        "freezeToRelease": 13.6
+      },
+      {
+        "target": "archive",
+        "releaseFetchMount": 1335.4,
+        "freezeToRelease": 11.4
+      },
+      {
+        "target": "study",
+        "releaseFetchMount": 1773.9,
+        "freezeToRelease": 9.4
+      },
+      {
+        "target": "archive",
+        "releaseFetchMount": 1290.9,
+        "freezeToRelease": 5.5
+      },
+      {
+        "target": "study",
+        "releaseFetchMount": 1812.0,
+        "freezeToRelease": 8.6
+      }
+    ],
+    "median": 1372.5,
+    "min": 1290.9,
+    "max": 1812.0,
+    "Mbps": 10,
+    "rtt": 40,
+    "cpuSlowdown": 4,
+    "dpr": 3
+  }
+}

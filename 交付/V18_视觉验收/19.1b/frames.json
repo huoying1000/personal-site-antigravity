@@ -1,0 +1,675 @@
+[
+  {
+    "viewport": [
+      1440,
+      900
+    ],
+    "period": "afternoon",
+    "delayMs": 840,
+    "deliveredFrames": 141,
+    "ticks": [
+      [
+        0,
+        -202.5,
+        "APPROACH"
+      ],
+      [
+        40,
+        33.3,
+        "APPROACH"
+      ],
+      [
+        80,
+        73.3,
+        "APPROACH"
+      ],
+      [
+        120,
+        113.4,
+        "APPROACH"
+      ],
+      [
+        160,
+        153.4,
+        "APPROACH"
+      ],
+      [
+        200,
+        193.4,
+        "APPROACH"
+      ],
+      [
+        240,
+        233.4,
+        "APPROACH"
+      ],
+      [
+        280,
+        273.4,
+        "APPROACH"
+      ],
+      [
+        320,
+        313.3,
+        "APPROACH"
+      ],
+      [
+        360,
+        353.4,
+        "APPROACH"
+      ],
+      [
+        400,
+        393.4,
+        "APPROACH"
+      ],
+      [
+        440,
+        433.4,
+        "APPROACH"
+      ],
+      [
+        480,
+        473.4,
+        "APPROACH"
+      ],
+      [
+        520,
+        513.4,
+        "APPROACH"
+      ],
+      [
+        560,
+        553.4,
+        "APPROACH"
+      ],
+      [
+        600,
+        593.4,
+        "APPROACH"
+      ],
+      [
+        640,
+        633.4,
+        "APPROACH"
+      ],
+      [
+        680,
+        676.8,
+        "FETCH"
+      ],
+      [
+        720,
+        676.8,
+        "FETCH"
+      ],
+      [
+        760,
+        676.8,
+        "FETCH"
+      ],
+      [
+        800,
+        676.8,
+        "FETCH"
+      ],
+      [
+        840,
+        676.8,
+        "FETCH"
+      ],
+      [
+        880,
+        853.4,
+        "FETCH"
+      ],
+      [
+        920,
+        913.4,
+        "FETCH"
+      ],
+      [
+        960,
+        913.4,
+        "FETCH"
+      ],
+      [
+        1000,
+        913.4,
+        "FETCH"
+      ],
+      [
+        1040,
+        913.4,
+        "FETCH"
+      ],
+      [
+        1080,
+        1073.4,
+        "FETCH"
+      ],
+      [
+        1120,
+        1113.4,
+        "FETCH"
+      ],
+      [
+        1160,
+        1153.4,
+        "FETCH"
+      ],
+      [
+        1200,
+        1193.4,
+        "FETCH"
+      ],
+      [
+        1240,
+        1233.4,
+        "FETCH"
+      ],
+      [
+        1280,
+        1273.4,
+        "FETCH"
+      ],
+      [
+        1320,
+        1313.4,
+        "FETCH"
+      ],
+      [
+        1360,
+        1353.4,
+        "FETCH"
+      ],
+      [
+        1400,
+        1393.4,
+        "FETCH"
+      ],
+      [
+        1440,
+        1433.5,
+        "FETCH"
+      ],
+      [
+        1480,
+        1473.5,
+        "FETCH"
+      ],
+      [
+        1520,
+        1513.4,
+        "FETCH"
+      ],
+      [
+        1560,
+        1553.5,
+        "MOUNT"
+      ],
+      [
+        1600,
+        1593.4,
+        "REVEAL"
+      ],
+      [
+        1640,
+        1633.4,
+        "REVEAL"
+      ],
+      [
+        1680,
+        1673.5,
+        "REVEAL"
+      ],
+      [
+        1720,
+        1713.4,
+        "REVEAL"
+      ],
+      [
+        1760,
+        1753.4,
+        "LIVE_IDLE"
+      ],
+      [
+        1800,
+        1766.7,
+        "LIVE_IDLE"
+      ]
+    ],
+    "trace": {
+      "epoch": 1796568064257,
+      "events": [
+        {
+          "from": "[*]",
+          "to": "BOOT",
+          "reason": "transition",
+          "generation": 0
+        },
+        {
+          "from": "BOOT",
+          "to": "POSTER",
+          "reason": "transition",
+          "generation": 0,
+          "at": 140
+        },
+        {
+          "from": "POSTER",
+          "to": "SHELL",
+          "reason": "transition",
+          "generation": 0,
+          "at": 140
+        },
+        {
+          "from": "SHELL",
+          "to": "PROBE",
+          "reason": "transition",
+          "generation": 0,
+          "at": 140
+        },
+        {
+          "from": "PROBE",
+          "to": "LOADING",
+          "reason": "transition",
+          "generation": 0,
+          "at": 140.09999999403954
+        },
+        {
+          "from": "LOADING",
+          "to": "LIVE_IDLE",
+          "reason": "transition",
+          "generation": 1,
+          "at": 301.59999999403954
+        },
+        {
+          "from": "LIVE_IDLE",
+          "to": "APPROACH",
+          "reason": "transition",
+          "generation": 2,
+          "at": 706.2000000178814
+        },
+        {
+          "from": "APPROACH",
+          "to": "FREEZE",
+          "reason": "transition",
+          "generation": 2,
+          "at": 1360.5
+        },
+        {
+          "from": "FREEZE",
+          "to": "RELEASE",
+          "reason": "transition",
+          "generation": 2,
+          "at": 1366.5999999940395
+        },
+        {
+          "from": "RELEASE",
+          "to": "FETCH",
+          "reason": "transition",
+          "generation": 2,
+          "at": 1372.5
+        },
+        {
+          "from": "FETCH",
+          "to": "MOUNT",
+          "reason": "transition",
+          "generation": 2,
+          "at": 2230.5
+        },
+        {
+          "from": "MOUNT",
+          "to": "REVEAL",
+          "reason": "transition",
+          "generation": 2,
+          "at": 2284
+        },
+        {
+          "from": "REVEAL",
+          "to": "LIVE_IDLE",
+          "reason": "transition",
+          "generation": 2,
+          "at": 2448.300000011921
+        }
+      ],
+      "release": [
+        {
+          "realm": "study",
+          "counts": {},
+          "cover": true,
+          "time": 1372.5
+        }
+      ]
+    }
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "period": "night",
+    "delayMs": 840,
+    "deliveredFrames": 130,
+    "ticks": [
+      [
+        0,
+        -206.9,
+        "APPROACH"
+      ],
+      [
+        40,
+        33.9,
+        "APPROACH"
+      ],
+      [
+        80,
+        73.9,
+        "APPROACH"
+      ],
+      [
+        120,
+        113.9,
+        "APPROACH"
+      ],
+      [
+        160,
+        153.9,
+        "APPROACH"
+      ],
+      [
+        200,
+        193.9,
+        "APPROACH"
+      ],
+      [
+        240,
+        233.8,
+        "APPROACH"
+      ],
+      [
+        280,
+        273.9,
+        "APPROACH"
+      ],
+      [
+        320,
+        313.9,
+        "APPROACH"
+      ],
+      [
+        360,
+        353.9,
+        "APPROACH"
+      ],
+      [
+        400,
+        393.9,
+        "APPROACH"
+      ],
+      [
+        440,
+        433.9,
+        "APPROACH"
+      ],
+      [
+        480,
+        473.9,
+        "APPROACH"
+      ],
+      [
+        520,
+        513.9,
+        "APPROACH"
+      ],
+      [
+        560,
+        553.9,
+        "RELEASE"
+      ],
+      [
+        600,
+        593.9,
+        "FETCH"
+      ],
+      [
+        640,
+        593.9,
+        "FETCH"
+      ],
+      [
+        680,
+        593.9,
+        "FETCH"
+      ],
+      [
+        720,
+        593.9,
+        "FETCH"
+      ],
+      [
+        760,
+        593.9,
+        "FETCH"
+      ],
+      [
+        800,
+        593.9,
+        "FETCH"
+      ],
+      [
+        840,
+        593.9,
+        "FETCH"
+      ],
+      [
+        880,
+        593.9,
+        "FETCH"
+      ],
+      [
+        920,
+        593.9,
+        "FETCH"
+      ],
+      [
+        960,
+        593.9,
+        "FETCH"
+      ],
+      [
+        1000,
+        990.6,
+        "FETCH"
+      ],
+      [
+        1040,
+        1030.8,
+        "FETCH"
+      ],
+      [
+        1080,
+        1070.6,
+        "FETCH"
+      ],
+      [
+        1120,
+        1110.6,
+        "FETCH"
+      ],
+      [
+        1160,
+        1150.6,
+        "FETCH"
+      ],
+      [
+        1200,
+        1190.6,
+        "FETCH"
+      ],
+      [
+        1240,
+        1230.6,
+        "FETCH"
+      ],
+      [
+        1280,
+        1270.6,
+        "FETCH"
+      ],
+      [
+        1320,
+        1310.6,
+        "FETCH"
+      ],
+      [
+        1360,
+        1350.6,
+        "FETCH"
+      ],
+      [
+        1400,
+        1390.6,
+        "FETCH"
+      ],
+      [
+        1440,
+        1430.6,
+        "MOUNT"
+      ],
+      [
+        1480,
+        1470.6,
+        "REVEAL"
+      ],
+      [
+        1520,
+        1510.6,
+        "REVEAL"
+      ],
+      [
+        1560,
+        1550.6,
+        "REVEAL"
+      ],
+      [
+        1600,
+        1590.6,
+        "REVEAL"
+      ],
+      [
+        1640,
+        1630.6,
+        "LIVE_IDLE"
+      ],
+      [
+        1680,
+        1665.4,
+        "LIVE_IDLE"
+      ]
+    ],
+    "trace": {
+      "epoch": 1796568070279.2,
+      "events": [
+        {
+          "from": "[*]",
+          "to": "BOOT",
+          "reason": "transition",
+          "generation": 0
+        },
+        {
+          "from": "BOOT",
+          "to": "POSTER",
+          "reason": "transition",
+          "generation": 0,
+          "at": 112
+        },
+        {
+          "from": "POSTER",
+          "to": "SHELL",
+          "reason": "transition",
+          "generation": 0,
+          "at": 112
+        },
+        {
+          "from": "SHELL",
+          "to": "PROBE",
+          "reason": "transition",
+          "generation": 0,
+          "at": 112
+        },
+        {
+          "from": "PROBE",
+          "to": "LOADING",
+          "reason": "transition",
+          "generation": 0,
+          "at": 112
+        },
+        {
+          "from": "LOADING",
+          "to": "LIVE_IDLE",
+          "reason": "transition",
+          "generation": 1,
+          "at": 249.2999999821186
+        },
+        {
+          "from": "LIVE_IDLE",
+          "to": "APPROACH",
+          "reason": "transition",
+          "generation": 2,
+          "at": 517.0999999940395
+        },
+        {
+          "from": "APPROACH",
+          "to": "FREEZE",
+          "reason": "transition",
+          "generation": 2,
+          "at": 1068.2999999821186
+        },
+        {
+          "from": "FREEZE",
+          "to": "RELEASE",
+          "reason": "transition",
+          "generation": 2,
+          "at": 1074.5999999940395
+        },
+        {
+          "from": "RELEASE",
+          "to": "FETCH",
+          "reason": "transition",
+          "generation": 2,
+          "at": 1080
+        },
+        {
+          "from": "FETCH",
+          "to": "MOUNT",
+          "reason": "transition",
+          "generation": 2,
+          "at": 1931.7999999821186
+        },
+        {
+          "from": "MOUNT",
+          "to": "REVEAL",
+          "reason": "transition",
+          "generation": 2,
+          "at": 1986.8999999761581
+        },
+        {
+          "from": "REVEAL",
+          "to": "LIVE_IDLE",
+          "reason": "transition",
+          "generation": 2,
+          "at": 2148.899999976158
+        }
+      ],
+      "release": [
+        {
+          "realm": "study",
+          "counts": {},
+          "cover": true,
+          "time": 1079.8999999761581
+        }
+      ]
+    }
+  }
+]
