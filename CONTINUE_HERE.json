@@ -214,7 +214,7 @@
     "verificationReport": "交付/V17_终审总检/v17_final_compliance_audit.json",
     "summary": "交付/V17_GateE_立体沉浸终审与发布授权简报.md"
   },
-  "next": "🔁【接力卡 · 19.1a → 19.1b】\n- 刚完成：19.1a 已验收并推送 19f1996，快照 V18_19.1a_host-ledger，宿主测试 14/14，状态边 28/28，INV-01 160/160，Edge 14/14。\n- 下一步找：Codex\n- 模型与强度：gpt-6.2-astra / high\n- 复制下面这段发给它：\n  「读取卷二 19.1b，施工定格覆盖层、两个临时境与配色过渡，校准 G2，回执列出 Claude 复核截图路径。」\n- 需要一起给它的文件：卷二规划书、桌面 V18_资料/原型/卷二/ 下的 R1 与 R2 原型\n- 你（作者）需要做的事：无，由 Orca 连跑。",
+  "next": "🔁【接力卡 · 19.1b H-5】\n- 刚完成：19.1b 机测通过并推送 54eae3e，Claude 首次复核判「需修改」，返工尚未启动。\n- 下一步找：作者本人\n- 模型与强度：不用切换\n- 复制下面这段发给它：\n  「19.1b 的手机临时境机位：选『这段拉近』或『沿用临时机位，留到正式境』。若要调整桌面等待线位置、等待字色或书房背景幕，请一并指定。」\n- 需要一起给它的文件：交付/V18_接力/19.1b_claude-review.md、交付/V18_视觉验收/19.1b/README.md\n- 你（作者）需要做的事：裁定手机临时境机位；随后协调者派一次同档 Codex 返工，再由 Claude 复看。",
   "scope": "Windows 本机生产构建、回环预览和 codex/v17-immersion 工作分支",
   "v17": {
     "sourceSha": "ca7419cae72b75e431ecc228fd78f698eac82394",
@@ -487,10 +487,10 @@
     "constitutionBlob": "6d25e8602b6de4fdd4ecb1161bd7d5e47ac7b005",
     "branch": "codex/v18-realms",
     "volume": "卷二",
-    "stage": "19.1a",
-    "stageStatus": "done",
-    "lastCommit": "19f199659ced74d92a1f2c032e80e885c73b0ea1",
-    "lastSnapshot": "V18_19.1a_host-ledger",
+    "stage": "19.1b",
+    "stageStatus": "waiting_author",
+    "lastCommit": "54eae3eea8b879a6ad58e5ddbf96fb5a874ab344",
+    "lastSnapshot": "V18_19.1b_handoff",
     "codexModel": "gpt-6.2-astra",
     "codexEffort": "high",
     "gates": {
@@ -503,12 +503,12 @@
       "INV-01": true,
       "INV-08": true,
       "G1": null,
-      "G2": null,
+      "G2": true,
       "G3": null,
       "G4": null,
       "G5": null,
-      "distMB": 26.499413,
-      "v18IncrementGB": 0.117292343,
+      "distMB": 26.670586,
+      "v18IncrementGB": 0.135705428,
       "cDriveDeltaMB": 0.0,
       "INV-06": true,
       "INV-07": true
@@ -519,7 +519,7 @@
       "b0GitPackBytes": 137413632,
       "b0At": "2026-12-06T15:46:36+08:00"
     },
-    "blockers": [],
+    "blockers": ["H-5：19.1b 手机临时境是否调整机位，等待作者裁定。"],
     "materials": {
       "lighttable": "未开始",
       "artifacts": "未开始",
@@ -533,11 +533,11 @@
     },
     "schedule": {
       "sessionsPerWeek": null,
-      "sessionsUsed": 11,
-      "minutesUsed": 56.8,
+      "sessionsUsed": 15,
+      "minutesUsed": 110,
       "estimateWeeks": null
     },
-    "relayCard": "🔁【接力卡 · 卷二开工前】\n- 卷一 Gate 18 R1 已签认结项，结项提交 10c7e344。\n- 卷二 Phase 19 规划书已获作者批准，规划分支 e427140。等待 Orca 正式启动。\n- 只读补测见 交付/V18_接力/19.0_Orca试跑前补测.md。卷二 doc-lint 退出 3；空 Run 盘测待补。\n2026-12-06 作者认可卷二原型 R1/R2；Orca 10 项设置已改完（Claude 参数为 --permission-mode acceptEdits）",
+    "relayCard": "🔁【接力卡 · 19.1b H-5】\n- 刚完成：19.1b 机测通过并推送 54eae3e，Claude 首次复核判「需修改」，返工尚未启动。\n- 下一步找：作者本人\n- 模型与强度：不用切换\n- 复制下面这段发给它：\n  「19.1b 的手机临时境机位：选『这段拉近』或『沿用临时机位，留到正式境』。若要调整桌面等待线位置、等待字色或书房背景幕，请一并指定。」\n- 需要一起给它的文件：交付/V18_接力/19.1b_claude-review.md、交付/V18_视觉验收/19.1b/README.md\n- 你（作者）需要做的事：裁定手机临时境机位；随后协调者派一次同档 Codex 返工，再由 Claude 复看。",
     "fontCompare": {
       "path": "交付/V18_视觉验收/18.3b-r1/font-compare.webp",
       "sha256": "2493d5bc9e07090a78c93cf5e24b134139c14d10dc3ee1c22cb80e81a2e5d542",
