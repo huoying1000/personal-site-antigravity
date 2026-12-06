@@ -1,0 +1,57 @@
+{
+  "gate": 18,
+  "revision": "R1",
+  "status": "closed",
+  "authorSignedOn": "2026-12-06",
+  "authorizedBy": "作者接力卡 · Gate 18 签认",
+  "artReview": {
+    "passed": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "highlightsCorrected": 4
+  },
+  "signedSnapshot": {
+    "id": "V18_Gate18_R1_highlights",
+    "zipSha256": "d59f91a565729bbb7429f3cf0ee7c1d2dfe900e439bfb273e25c7b145940625a"
+  },
+  "approvedCandidateCommit": "0ab7b2e94d1eb6121d743ebfeefbd1843bddad7d",
+  "implementationBranch": "codex/v18-realms",
+  "closeoutBranch": "codex/v18-gate18-closeout",
+  "retiredNormalPaths": [
+    "site/public/v18/aigc/normals/kraft-n.webp",
+    "site/public/v18/aigc/normals/linen-n.webp",
+    "site/public/v18/aigc/normals/paper-cotton-n.webp",
+    "site/public/v18/aigc/normals/paper-laid-n.webp"
+  ],
+  "generatorRetained": "tools/aigc/gen_paper_normals.py",
+  "reviewFrames": "交付/V18_视觉验收/Gate18/原帧/frames.json",
+  "deployment": false,
+  "planningSources": {
+    "origin/antigravity/redesign:交付/V18_总控与双AI自动化协作总宪法_A1.md": "70b2495e781fb1b2c917bfbb7ad87276d3fbcbbfbef4a0ea0f6266504f0fff12",
+    "origin/antigravity/redesign:交付/V18_规划书/卷一_Phase18_内容管线与本地AIGC.md": "e45a2e80378d47eb3704809e0d19930abeb971e3e3a388533a577cb3de972e9a"
+  },
+  "docLintExit": 0,
+  "cleanup": {
+    "receipt": "交付/V18_视觉验收/Gate18/Gate18_cleanup_receipt.json",
+    "sha256": "86aea20702b01971d0896e2e75a90a894dc91b22988e430af8bb23b9884a9349",
+    "zipCount": 16,
+    "deletedBytes": 1158193278,
+    "previewDirectories": 0
+  },
+  "checks": {
+    "signedDistByteIdentical": true,
+    "retiredNormalAssets": 0,
+    "protectedFiles": 160,
+    "routeReport": "交付/V18_视觉验收/Gate18/Gate18_closeout_routes.json",
+    "routesPassed": 14,
+    "consoleErrors": 0,
+    "externalRequests": 0,
+    "buildWarnings": 0,
+    "assetTests": 11,
+    "volumeAssetsBytes": 3472055,
+    "distBytes": 26499413
+  }
+}

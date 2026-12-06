@@ -684,5 +684,5 @@
 
 | 条款 | 指标 | 阈值 | 实测 | 结果 |
 |---|---|---|---|---|
-| §5.3 | disk.projectedIncrementBytes | ≤ 1.5 GB | 66171623 | PASS |
-| §5.3 | disk.projectedIncrementNoNodeModulesBytes | ≤ 800 MB | 35526674 | PASS |
+| §5.3 | disk.projectedIncrementBytes | ≤ 1.5 GB | 70421131 | PASS |
+| §5.3 | disk.projectedIncrementNoNodeModulesBytes | ≤ 800 MB | 39776182 | PASS |

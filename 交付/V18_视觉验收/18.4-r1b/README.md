@@ -2,7 +2,7 @@
 
 [胡桃木桌面、14 件同源对照与 200% 局部](ephemera-sheet.webp) · [14 件高光实测](highlight-review.md) · [两槽 15° / 45° 实帧](material-review.webp) · [机器数据](metrics.json)
 
-**等待作者签认 Gate 18。** Antigravity 复审第 1、2、3、5 项通过，第 4 项的单品高光按接力卡复验。卷一 SHA-256 为 `e45a2e80378d47eb3704809e0d19930abeb971e3e3a388533a577cb3de972e9a`。
+**Gate 18 R1 已于 2026-12-06 由作者签认。** Antigravity 复审第 1、2、3、5 项通过，第 4 项的单品高光按接力卡复验通过。卷一 SHA-256 为 `e45a2e80378d47eb3704809e0d19930abeb971e3e3a388533a577cb3de972e9a`。[签认记录](../Gate18/Gate18_signoff.json)
 
 | 项目 | 本轮实测 |
 |---|---|
