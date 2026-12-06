@@ -1,6 +1,6 @@
 # Gate 18 R1 · 卷一美术复审
 
-**机器项 PASS，等待 Antigravity 美术复审与作者签认。** [十段机器判定](Gate18_machine.md)
+**作者看样后要求返工，Gate 18 暂缓送审。** 当前停在 [直纹纸选材](../18.4-r1b/paper-laid-options.md)。以下留存首版 R1 的机器验收与样张。[十段机器判定](Gate18_machine.md)
 
 [丙套 + Fraunces 字体对照](font-compare.webp) · [48 件版画与材质候选](../18.4-r1a/contact-sheet.webp) · [14 件立体票证与线描对照](../18.4-r1b/ephemera-sheet.webp)
 

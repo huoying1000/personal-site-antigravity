@@ -2,6 +2,8 @@
 
 以下为 Antigravity 选定、作者认可的 CC0 来源。ambientCG 三款纸材的官方制作方法均标为 **Approximation（近似制作）**，按素材站原标识登记。
 
+**18.4-r1b 返工选材中。** 作者已指定 Paper004 为新 `kraft`，`paper-laid` 有三款 [补选来源与对照](../V18_视觉验收/18.4-r1b/paper-laid-options.md)。下方勾选记录对应上一版产物。
+
 ## paper-cotton
 
 - [x] **Paper001** · 浅底细纤维，适合与原棉浆纸比较。 [官方素材页](https://ambientcg.com/view?id=Paper001)
