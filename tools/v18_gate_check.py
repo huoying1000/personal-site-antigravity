@@ -1,0 +1,120 @@
+"""Evaluate machine evidence against the versioned V18 thresholds."""
+import argparse
+import json
+import math
+import operator
+from pathlib import Path
+import re
+
+ROOT = Path(__file__).resolve().parents[1]
+EVIDENCE = ROOT / "交付/V18_视觉验收"
+THRESHOLDS = ROOT / "tools/v18_thresholds.json"
+PHASE_18 = ("18.1a", "18.1b", "18.2a", "18.2b", "18.3a", "18.3b", "18.4")
+OPS = {"eq": operator.eq, "le": operator.le, "ge": operator.ge, "lt": operator.lt, "gt": operator.gt}
+SYMBOLS = {"eq": "=", "le": "≤", "ge": "≥", "lt": "<", "gt": ">"}
+SCALES = {"kB": 1_000, "MB": 1_000_000, "GB": 1_000_000_000, "MiB": 1_048_576,
+          "s": 1_000, "ms": 1, "px": 1, "fps": 1, "%": 1,
+          "字": 1, "条": 1, "件": 1, "词": 1, "张": 1, "份": 1}
+
+
+def order(stage):
+    m = re.fullmatch(r"(\d+)\.(\d+)([a-z]?)(?:-r(\d+))?", stage)
+    if not m:
+        raise ValueError(f"无效阶段号：{stage}")
+    volume, number, part, revision = m.groups()
+    return int(volume), int(number), part, int(revision or 0)
+
+
+def lookup(document, key):
+    value = document
+    for segment in key.split("."):
+        if not isinstance(value, dict) or segment not in value:
+            return None
+        value = value[segment]
+    return value
+
+
+def comparable(value, expected):
+    if type(expected) in (int, float):
+        return type(value) in (int, float) and math.isfinite(value)
+    return type(expected) is type(value)
+
+
+def evaluate(stage, metrics, items):
+    rows = []
+    for item in items:
+        key, op = item["key"], item["op"]
+        unit = item.get("unit")
+        target = item["value"]
+        expected = target * SCALES[unit] if unit else target
+        limit = f"{SYMBOLS[op]} {target}" + (f" {unit}" if unit else "")
+        actual = lookup(metrics, key)
+        if order(stage) < order(item["fromStage"]):
+            verdict = "N/A"
+        elif actual is None:
+            verdict = "FAIL（未测）"
+        elif not comparable(actual, expected):
+            verdict = "FAIL（类型）"
+        else:
+            value = abs(actual) if item.get("absolute") else actual
+            verdict = "PASS" if OPS[op](value, expected) else "FAIL"
+        rows.append((item["clause"], key, limit, actual, verdict))
+    return rows
+
+
+def render(stage, rows):
+    lines = [f"## {stage}", "", "| 条款 | 指标 | 阈值 | 实测 | 结果 |", "|---|---|---|---|---|"]
+    for clause, key, limit, value, result in rows:
+        actual = "—" if value is None else str(value)
+        values = [str(x).replace("|", r"\|").replace("\n", " ") for x in (clause, key, limit, actual, result)]
+        lines.append("| " + " | ".join(values) + " |")
+    return "\n".join(lines) + "\n"
+
+
+def stages_for_gate(gate):
+    if gate == "18":
+        return PHASE_18
+    return sorted((p.name for p in EVIDENCE.iterdir() if p.is_dir() and re.fullmatch(
+        rf"{gate}\.\d+[a-z]?(?:-r\d+)?", p.name)), key=order)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    choice = parser.add_mutually_exclusive_group(required=True)
+    choice.add_argument("--stage")
+    choice.add_argument("--gate", choices=[str(n) for n in range(18, 28)])
+    args = parser.parse_args(argv)
+    try:
+        items = json.loads(THRESHOLDS.read_text("utf8"))["items"]
+        if not items:
+            raise ValueError("阈值表为空")
+        stages = (args.stage,) if args.stage else stages_for_gate(args.gate)
+        if not stages:
+            raise ValueError("该 Gate 尚无阶段验收文件")
+        sections, failed = [], False
+        for stage in stages:
+            order(stage)
+            path = EVIDENCE / stage / "metrics.json"
+            if not path.is_file():
+                rows = [("证据", "metrics.json", "必须存在", None, "FAIL（未测）")]
+            else:
+                metrics = json.loads(path.read_text("utf8"))
+                if metrics.get("stage") != stage:
+                    raise ValueError(f"{path} 中的阶段号与请求不符")
+                rows = evaluate(stage, metrics, items)
+            failed |= any(row[-1].startswith("FAIL") for row in rows)
+            sections.append(render(stage, rows))
+        result = "# 机测核对\n\n" + "\n".join(sections)
+        print(result, end="")
+        if args.gate:
+            path = EVIDENCE / f"Gate{args.gate}" / f"Gate{args.gate}_machine.md"
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(result, encoding="utf8", newline="\n")
+        return int(failed)
+    except (OSError, ValueError, TypeError, KeyError) as error:
+        print(f"FAIL · {error}")
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

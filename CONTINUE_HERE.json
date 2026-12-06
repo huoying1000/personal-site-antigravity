@@ -1,6 +1,6 @@
 {
   "task": "立体手记 · Google Antigravity 整站美术交接",
-  "phase": "V18 · 18.1a 完成",
+  "phase": "V18 · 18.1b 模型切换停顿",
   "date": "2026-12-06",
   "additionalCostCny": 0,
   "deployed": false,
@@ -487,10 +487,10 @@
     "constitutionBlob": "c0a9f5c69a1ca5c7afb9586708ae78d35d839087",
     "branch": "codex/v18-realms",
     "volume": "卷一",
-    "stage": "18.1a",
-    "stageStatus": "done",
-    "lastCommit": "5c7480c5f42b825c65a1602e2f214301991c20b4",
-    "lastSnapshot": "V18_18.1a_env-guard",
+    "stage": "18.1b",
+    "stageStatus": "paused_model_switch",
+    "lastCommit": "2e2aac7b58f1b9d90872677cc6c25df8ee19463d",
+    "lastSnapshot": "V18_18.1b_lint-board",
     "codexModel": "gpt-6.2-sol",
     "codexEffort": "medium",
     "gates": {
@@ -506,8 +506,8 @@
       "G4": null,
       "G5": null,
       "distMB": 21.111382,
-      "v18IncrementGB": 1.2074e-05,
-      "cDriveDeltaMB": 4.046848
+      "v18IncrementGB": 0.152415432,
+      "cDriveDeltaMB": 8.818688
     },
     "disk": {
       "b0Bytes": 4033513826,
@@ -515,7 +515,9 @@
       "b0GitPackBytes": 137413632,
       "b0At": "2026-12-06T15:46:36+08:00"
     },
-    "blockers": [],
+    "blockers": [
+      "A1 第 127 行现有路径写为 scene/a34-lookup.jsx。请 Claude 核对接力单 18.1b_01.md。"
+    ],
     "materials": {
       "lighttable": "未开始",
       "artifacts": "未开始",
@@ -529,15 +531,10 @@
     },
     "schedule": {
       "sessionsPerWeek": null,
-      "sessionsUsed": 1,
-      "minutesUsed": 4.1,
+      "sessionsUsed": 2,
+      "minutesUsed": 9.6,
       "estimateWeeks": null
     },
-    "relayCard": {
-      "stage": "18.1a",
-      "next": "18.1b",
-      "model": "gpt-6.2-sol / medium",
-      "schedule": "作者表示会话次数灵活，未设置每周固定上限。"
-    }
+    "relayCard": "🔁【接力卡 · 18.1b 文档勘误】\n- 刚完成：核对脚本、阈值表与进度看板已就位。A1 留有 1 处路径核对项。\n- 下一步找：Claude\n- 模型与强度：不用切换\n- 复制下面这段发给它：\n  「读取 交付/V18_接力/18.1b_01.md 并核对 A1 §1.4 的现有路径。」\n- 需要一起给它的文件：交付/V18_接力/18.1b_01.md\n- 你（作者）需要做的事：审定勘误；继续 Codex 施工前，手动切换到 gpt-6.2-sol / high。"
   }
 }

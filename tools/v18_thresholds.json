@@ -1,0 +1,24 @@
+{
+  "schema": "v18/thresholds@1",
+  "items": [
+    {"key": "protected160", "op": "eq", "value": "160/160", "clause": "INV-01", "fromStage": "18.1a"},
+    {"key": "build.errors", "op": "eq", "value": 0, "clause": "INV-08", "fromStage": "18.1a"},
+    {"key": "build.chunkWarnings", "op": "eq", "value": 0, "clause": "INV-08", "fromStage": "18.1a"},
+    {"key": "build.base", "op": "eq", "value": "./", "clause": "INV-08", "fromStage": "18.1a"},
+    {"key": "disk.cDriveDeltaBytes", "op": "le", "value": 50, "unit": "MB", "clause": "§5.1", "fromStage": "18.1a", "absolute": true},
+    {"key": "distLedger.total", "op": "le", "value": 60, "unit": "MB", "clause": "§5.3", "fromStage": "18.1a"},
+    {"key": "routes", "op": "eq", "value": "v17-regression-pass", "clause": "卷一", "fromStage": "18.1a"},
+    {"key": "cost", "op": "eq", "value": "¥0", "clause": "INV-06", "fromStage": "18.1a"},
+    {"key": "outbound", "op": "eq", "value": "无", "clause": "INV-06", "fromStage": "18.1a"},
+    {"key": "distLedger.v17", "op": "le", "value": 23, "unit": "MB", "clause": "§5.3", "fromStage": "18.1a"},
+    {"key": "distLedger.packs", "op": "le", "value": 17, "unit": "MB", "clause": "§5.3", "fromStage": "18.1a"},
+    {"key": "distLedger.fonts", "op": "le", "value": 4.5, "unit": "MB", "clause": "§5.3", "fromStage": "18.1a"},
+    {"key": "distLedger.v18", "op": "le", "value": 8, "unit": "MB", "clause": "§5.3", "fromStage": "18.1a"},
+    {"key": "distLedger.lightmaps", "op": "le", "value": 4, "unit": "MB", "clause": "§5.3", "fromStage": "18.1a"},
+    {"key": "distLedger.posters", "op": "le", "value": 2.5, "unit": "MB", "clause": "§5.3", "fromStage": "18.1a"},
+    {"key": "distLedger.magazine", "op": "le", "value": 1.0, "unit": "MB", "clause": "§5.3", "fromStage": "18.1a"},
+    {"key": "disk.incrementBytes", "op": "le", "value": 1.5, "unit": "GB", "clause": "§5.3", "fromStage": "18.1a"},
+    {"key": "disk.incrementNoNodeModulesBytes", "op": "le", "value": 800, "unit": "MB", "clause": "§5.3", "fromStage": "18.1a"},
+    {"key": "disk.gitPackDeltaBytes", "op": "le", "value": 300, "unit": "MB", "clause": "§5.3", "fromStage": "18.1a"}
+  ]
+}

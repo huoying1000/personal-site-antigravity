@@ -1,0 +1,93 @@
+{
+  "tier": null,
+  "viewport": null,
+  "firstScreenBytes": null,
+  "posterMs": null,
+  "domEntryMs": null,
+  "firstFrameMs": null,
+  "tris": null,
+  "drawCalls": null,
+  "textureMiB": null,
+  "gpuResidentMiB": null,
+  "handoffPeakMiB": null,
+  "frameWorkP95": null,
+  "ledgerAfterRelease": null,
+  "rafPer10sIdle": null,
+  "overflowX": null,
+  "minTouchPx": null,
+  "contrastMin": null,
+  "faults": null,
+  "packSync": null,
+  "aigc": null,
+  "stage": "18.1b",
+  "commit": "2e2aac7b58f1b9d90872677cc6c25df8ee19463d",
+  "testedWorkspaceFiles": {
+    "tools/v18_doc_lint.py": "8b62836b744cc26e6cca871a2126fa5f50f49f3ab239cb1fc709bff722797918",
+    "tools/v18_gate_check.py": "98738b41ca461ba18262c2e01b252b81b709aad5b62acaf9fb6bc085cd1e900c",
+    "tools/v18_thresholds.json": "0f9c0b04b0fc2aee62cae04243a5c2138f5e997762b3e42bbbd6555cf6ac91fc",
+    "tools/v18_board.py": "93d2fdbc37810e7441926507e1786b2c8381e808482107d7ff5971934db8dbc1",
+    "tools/tests/test_v18_tools.py": "9e594f0cfe418139466b514ff9ee08523412818dd6ef5f8bd449fef0c60cb70e"
+  },
+  "protected160": "160/160",
+  "protectedSha": "183fd4f8a02752054a05751b9d30341c54aeac659314e0af830accceca3d76f0",
+  "routes": "v17-regression-pass",
+  "routeChecks": 14,
+  "routeReport": "v17-routes/audit_report.json",
+  "searchNavigationAbortedRequests": 4,
+  "build": {
+    "errors": 0,
+    "chunkWarnings": 0,
+    "base": "./"
+  },
+  "distLedger": {
+    "v17": 21111382,
+    "packs": 0,
+    "fonts": 0,
+    "v18": 0,
+    "lightmaps": 0,
+    "posters": 0,
+    "magazine": 0,
+    "total": 21111382,
+    "jsCssBytes": 1688655,
+    "packsVideoBytes": 0,
+    "maxPackVideoBytes": 0,
+    "posterCount": 0,
+    "maxPosterBytes": 0,
+    "posterMeanBytes": 0
+  },
+  "disk": {
+    "b0Bytes": 4033513826,
+    "currentBytes": 4185929258,
+    "incrementBytes": 152415432,
+    "incrementNoNodeModulesBytes": 152415432,
+    "gitPackDeltaBytes": 55296,
+    "cDriveDeltaBytes": 8818688
+  },
+  "tests": {
+    "passed": 9,
+    "failed": 0
+  },
+  "docLint": {
+    "exit": 1,
+    "issues": 1,
+    "thresholdTableExit": 0,
+    "report": "doc-lint.json"
+  },
+  "guard": {
+    "samplesMs": [
+      327.9411,
+      308.5228,
+      326.6112
+    ],
+    "medianMs": 326.6112,
+    "gatePython": "pass"
+  },
+  "identicalV17DistFiles": 792,
+  "cost": "¥0",
+  "outbound": "无",
+  "gateCheck": {
+    "18.1a": "PASS",
+    "18.1b": "PASS",
+    "thresholdCount": 19
+  }
+}
