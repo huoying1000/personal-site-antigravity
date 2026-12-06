@@ -40,6 +40,7 @@ def run(browser):
         if expected!="read":assert not row["pending"],row
         results[name]=row
         page.context.close()
+    controls={}
     def shot(w,h,period,grade="light"):
         page=browser.new_page(viewport=dict(width=w,height=h),device_scale_factor=1)
         page.add_init_script(f"localStorage.setItem('v11:lighting-mode:1','{period}')")
@@ -47,6 +48,17 @@ def run(browser):
         page.wait_for_function(READY,polling=100)
         page.evaluate("document.fonts.ready")
         page.wait_for_timeout(250)
+        if w in (1440,390,360):
+            control=page.locator(".realm-quality")
+            data=control.evaluate("""el=>({
+                labels:[...el.querySelectorAll('label')].map(l=>({text:l.innerText,
+                  w:l.getBoundingClientRect().width,h:l.getBoundingClientRect().height})),
+                underline:getComputedStyle(el.querySelector(':checked+span')).borderBottomWidth,
+                accent:getComputedStyle(el.querySelector(':checked+span')).borderBottomColor,
+                font:getComputedStyle(el).fontFamily,overflow:document.documentElement.scrollWidth-innerWidth
+            })""")
+            assert all(min(l["w"],l["h"])>=44 for l in data["labels"]) and data["underline"]=="2px" and data["overflow"]==0,data
+            controls[f"{w}-{period}"]=data
         result=Image.open(io.BytesIO(page.screenshot())).convert("RGB")
         page.context.close()
         return result
@@ -61,6 +73,7 @@ def run(browser):
         sheet.paste(frame,(i*205,0))
         ImageDraw.Draw(sheet).text((i*205+4,134),period,fill="black")
     sheet.save(HERE/"seven-periods.webp",quality=86)
+    (HERE/"quality-ui.json").write_text(json.dumps(controls,ensure_ascii=False,indent=2),encoding="utf-8")
     (HERE/"startup-modes.json").write_text(json.dumps(results,indent=2),encoding="utf-8")
 
 if __name__=="__main__":

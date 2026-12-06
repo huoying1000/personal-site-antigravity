@@ -188,7 +188,7 @@ def timing_calibration(good, bad):
 async def measure_g2(browser, args):
     """Compare returning to the same realm against its first completed mount."""
     fixture = ROOT / "tools/v18_calibration/g2_leak_fixture.mjs"
-    url = args.url.rstrip("/") + "/?v18=1&debug=1"
+    url = args.url.rstrip("/") + "/?v18=1&debug=1&grade=cinema"
     ready = "(id) => window.__v18Debug?.realmHost().state==='LIVE_IDLE' && window.__v18Debug.realmHost().realm===id"
     async def batch(bad):
         page = await browser.new_page(viewport={"width": 1440, "height": 900}, reduced_motion="reduce")
