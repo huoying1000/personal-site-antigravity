@@ -246,10 +246,14 @@ async def measure(args):
         options = {"executable_path": args.chromium_executable} if args.chromium_executable else {}
         if not options and not Path(playwright.chromium.executable_path).is_file() and os.name == "nt":
             options["channel"] = "msedge"
-        browser = await playwright.chromium.launch(
-            args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader",
-                  "--disable-breakpad", "--disable-crash-reporter"], **options)
+        flags = ["--disable-breakpad", "--disable-crash-reporter"]
+        if args.calibrate != "g3,g4":
+            flags += ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
+        browser = await playwright.chromium.launch(args=flags, **options)
         try:
+            if args.calibrate == "g3,g4":
+                from v18_calibration import g34
+                return await g34.measure(browser,args.url)
             if args.calibrate == "g2":
                 return await measure_g2(browser,args)
 
@@ -283,7 +287,7 @@ async def measure(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--stage", default="19.0")
-    parser.add_argument("--calibrate", choices=["g1","g2"])
+    parser.add_argument("--calibrate", choices=["g1","g2","g3,g4"])
     parser.add_argument("--url", default="http://127.0.0.1:4285/")
     parser.add_argument("--chromium-executable")
     parser.add_argument("--out", type=Path)
@@ -297,6 +301,8 @@ def main():
         os.environ[key] = str(CACHE)
     result = asyncio.run(measure(args))
     output = args.out or ROOT / "交付/V18_视觉验收" / ("19.1b" if args.calibrate=="g2" else args.stage) / ("g2.json" if args.calibrate=="g2" else "g1.json")
+    if not args.out and args.calibrate=="g3,g4":
+        output=ROOT/"交付/V18_视觉验收/19.2/g34.json"
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     verdicts = {key: row["verdict"] for key, row in result.get("calibration", {}).items()}

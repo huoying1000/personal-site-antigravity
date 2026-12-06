@@ -28,3 +28,12 @@
 @media (max-width: 760px) {
   .lighting-control select { min-height: var(--control-height-touch, 44px); }
 }
+
+.realm-quality{display:inline-flex;align-items:center;gap:12px;border:0;padding:0;margin:0;font:16px/1.25 "V18 Fangsong",serif;color:var(--realm-ink)}
+.realm-quality legend{float:left;margin-right:6px;padding:0}
+.realm-quality label{position:relative;cursor:pointer;display:inline-flex;min-width:44px;min-height:44px;align-items:center;justify-content:center}
+.realm-quality input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.realm-quality span{border-bottom:2px solid transparent;padding-bottom:2px}
+.realm-quality input:checked+span{border-color:var(--realm-accent)}
+.realm-quality input:focus-visible+span{outline:2px solid var(--realm-accent);outline-offset:3px}
+@media(max-width:760px){.realm-page:has(.realm-quality) .realm-stage{height:calc(100svh - 192px)}}

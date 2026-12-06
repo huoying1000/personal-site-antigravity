@@ -21,7 +21,7 @@ import GlobalSearch from './GlobalSearch.jsx';
 import BookScenePreview from './scene/BookScenePreview.jsx';
 import { BOOK_STORY_ID, useBookStory } from './scene/useBookStory.js';
 import { eventKey, hasMapParent, isAlias, leaveMapEntry, readMapEntry, storyLink, subscribeMap, writeMapEntry } from './scene/map-data.js';
-import { RoomHours } from './lighting/LightingControl.jsx';
+import { RoomHours, RealmQuality } from './lighting/LightingControl.jsx';
 import SoundControl from './audio/SoundControl.jsx';
 import ReaderDesk, { ReaderHours, PrintInspect } from './reader/ReaderDesk.jsx';
 import useLastVisit from './useLastVisit.js';
@@ -388,6 +388,8 @@ function realmRoute() {
 export function RealmApp({mountHost}) {
   const [current,setCurrent]=useState(null), [reader,setReader]=useState(false);
   const [selected,setSelected]=useState(null);
+  const [tier,setTier]=useState(null);
+  const chooseTier=async grade=>{const host=await ready.current;await host.changeTier(grade);};
   const [title,setTitle]=useState('study'), [titleHidden,setTitleHidden]=useState(false);
   const stage=useRef(null), canvas=useRef(null), ready=useRef(null), layerTitle=useRef(null);
   const positions=useRef(new Map());
@@ -401,15 +403,22 @@ export function RealmApp({mountHost}) {
       requestAnimationFrame(()=>layerTitle.current?.focus({preventScroll:true}));
     }
     function fallback() {
-      flushSync(()=>setSelected('magazine'));
-      location.replace(new URL('stories.html',document.baseURI));
+      if(realmRoute()!=='magazine')history.replaceState({...history.state,v18ReadOrigin:realmRoute()},'','#/magazine');
+      flushSync(()=>{setSelected('magazine');setTier('read');});
+      showReader();
     }
-    const hostReady=mountHost({stage:stage.current,canvas:canvas.current,
+    const hostReady=mountHost({onTier:setTier,stage:stage.current,canvas:canvas.current,
       openDomRoute:fallback,openGlobalLayer:showReader,closeGlobalLayer:()=>setReader(false),
       onIntent(intent) { setSelected(intent.realm==='global'?'magazine':intent.realm); },
       onApproach() { setTitleHidden(true); },
       onMount(id) { setTitle(id); setTitleHidden(false); },
-      openInterface(intent) {parent.dataset.interface='OPEN_3D';setCurrent(intent.realm);setReader(false);},
+      openInterface(intent) {
+        if(realmRoute()==='magazine' && intent.realm!=='global') {
+          const state={...history.state};delete state.v18ReadOrigin;
+          history.replaceState(state,'','#/'+intent.realm);
+        }
+        parent.dataset.interface='OPEN_3D';setCurrent(intent.realm);setReader(false);
+      },
       restoreFocus(intent,signal) {
         if (intent.initial) return;
         return new Promise(resolve=>requestAnimationFrame(()=>{
@@ -425,7 +434,8 @@ export function RealmApp({mountHost}) {
     ready.current=hostReady;
     async function sync(initial=false) {
       const host=await hostReady;
-      const id=realmRoute();
+      const route=realmRoute();
+      const id=route==='magazine' && host.state==='READ_ONLY' ? history.state?.v18ReadOrigin??route : route;
       if (!Object.hasOwn(realmLabels,id)) {location.reload();return;}
       const restore=history.state?.v18Position;
       parent.dataset.interface='OPENING';
@@ -481,10 +491,11 @@ export function RealmApp({mountHost}) {
       .realm-reader{position:fixed;inset:0;z-index:5;background:var(--realm-paper);color:var(--realm-ink);padding:clamp(24px,8vw,100px)}
       @media(max-width:760px){.realm-stage{height:calc(100svh - 145px)}.realm-menu{min-height:145px;align-items:start;flex-direction:column;gap:6px;padding:14px 18px}.realm-menu nav{width:100%;justify-content:space-between;gap:5px}.realm-menu a{font-size:16px}.realm-menu h1 span{font-size:.72em}}
     `}</style>
-    <section ref={stage} className="realm-stage" aria-label={realmLabels[current??'study']}>
+    <section inert={reader?true:undefined} ref={stage} className="realm-stage" aria-label={realmLabels[current??'study']}>
       <canvas ref={canvas} aria-hidden="true" />
     </section>
-    <header className="realm-menu"><h1 data-leaving={titleHidden}>{realmLabels[title]}<span lang="en">{realmCaptions['realm.'+title]}</span></h1>
+    <header inert={reader?true:undefined} className="realm-menu"><h1 data-leaving={titleHidden}>{realmLabels[title]}<span lang="en">{realmCaptions['realm.'+title]}</span></h1>
+      {tier && !reader && <RealmQuality value={tier} onChange={chooseTier}/>}
       <nav aria-label="选择空间">{Object.entries(realmLabels).map(([id,name])=>
         <a key={id} href={'#/'+id} data-focus-key={id} aria-current={id===selected?'page':undefined}
           onClick={event=>visit(id,event)}>{name}</a>)}</nav>
@@ -492,7 +503,10 @@ export function RealmApp({mountHost}) {
     {reader && <section className="realm-reader" aria-labelledby="realm-reader-title">
       <h2 ref={layerTitle} id="realm-reader-title" tabIndex="-1">文字版</h2>
       <p><a href="./stories.html">阅读手记</a></p>
-      <a href="#/study" onClick={e=>{e.preventDefault();history.state?.v18Origin?history.back():visit('study',e);}}>返回房间</a>
+      {tier==='read' && <><p>在浏览器中打开可看到完整的立体空间</p>
+        <RealmQuality value={tier} onChange={chooseTier}/>
+        <button type="button" onClick={()=>chooseTier('lite')}>仍要看 3D</button></>}
+      {tier!=='read' && <a href="#/study" onClick={e=>{e.preventDefault();history.state?.v18Origin?history.back():visit('study',e);}}>返回房间</a>}
     </section>}
   </main>;
 }

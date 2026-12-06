@@ -17,6 +17,12 @@ if (v18 && /^(?:#\/?(?:study|conservatory|archive|magazine)?)?$/.test(location.h
     sheet.href=import.meta.env.BASE_URL+'fonts/'+font+'.css';
     document.head.append(sheet);
   }
-  const mountHost=async ports=>(await import('./realms/host/realm-host.mjs')).mountBrowserHost(ports);
+  const markGPU=pending=>{
+    try {
+      if(pending)sessionStorage.setItem('v18:gpu-init-pending','1');
+      else sessionStorage.removeItem('v18:gpu-init-pending');
+    } catch { /* Storage is optional. */ }
+  };
+  const mountHost=async ports=>(await import('./realms/host/realm-host.mjs')).mountBrowserHost({...ports,markGPU});
   root.render(<RealmApp mountHost={mountHost}/>);
 } else root.render(<App />);

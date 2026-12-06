@@ -341,3 +341,20 @@ test('shared resources survive reacquisition before reveal; partial factory allo
   assert.equal(disposed, 2);
   assert.deepEqual(shared.counts(), {});
 });
+
+test('manual paper requested during a handoff waits for the new realm and restores that pose',async()=>{
+  const tiers=[], scheduler={reasons:[],suspend(){},invalidate(){}};
+  const {host,ports}=rig('light',{scheduler,applyTier:t=>{tiers.push(t);return true;}});
+  await host.request(intent('study'));
+  const barrier=deferred();
+  ports.assetBytes.read=()=>barrier.promise;
+  const entering=host.request({...intent('archive'),pose:'archive.overview'});
+  await tick();
+  await host.changeTier('read');
+  assert.equal(host.state,'FETCH');assert.deepEqual(tiers,[]);
+  barrier.resolve();await entering;
+  assert.equal(host.state,'READ_ONLY');assert.equal(host.active,null);
+  await host.changeTier('light');
+  assert.equal(host.state,'LIVE_IDLE');assert.equal(host.active.id,'archive');
+  assert.deepEqual(tiers,['read','light']);
+});

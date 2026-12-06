@@ -2,6 +2,9 @@ import { createSerialQueue } from './serial-queue.mjs';
 import { ResourceLedger, SharedLedger } from './resource-ledger.mjs';
 import { routeIntent, Superseded, untilAborted, withTimeout } from './intents.mjs';
 
+import {probeTier, grades, quality, capGrade, frameMonitor, stored} from './tier-probe.mjs';
+import {createScheduler} from './scheduler.mjs';
+
 const edges = {
   BOOT: ['POSTER'], POSTER: ['SHELL'], SHELL: ['PROBE'], PROBE: ['READ_ONLY', 'LOADING'],
   LOADING: ['LIVE_IDLE', 'FAILED'], LIVE_IDLE: ['LIVE_ACTIVE', 'HIDDEN', 'APPROACH', 'CONTEXT_LOST'],
@@ -67,7 +70,8 @@ export class RealmHost {
   get state() { return this.#state; }
   get active() { return this.#slot?.realm ?? null; }
   diagnostics() {
-    return { state: this.state, generation: this.#generation, realm: this.active?.id ?? null,
+    return { tier:this.tier, probe:this.probe, policy:quality[this.tier], windows:this.monitor?.windows.slice(),
+      reasons:this.scheduler?.reasons, state: this.state, generation: this.#generation, realm: this.active?.id ?? null,
       covered: this.#covered, ledger: this.#slot?.ledger.counts() ?? {}, shared: this.sharedLedger.counts(),
       events: this.#log.map(event => ({ ...event })) };
   }
@@ -82,6 +86,7 @@ export class RealmHost {
     }
     this.#record(to, 'transition');
     this.#state = to;
+    this.scheduler?.suspend('layer',to==='HIDDEN' || to==='READ_ONLY');
   }
   // Exceptional exits roll back to the last resource ownership boundary. They
   // are recorded separately and are never legal lifecycle transitions for callers.
@@ -95,10 +100,48 @@ export class RealmHost {
     this.transition(tier === 'read' ? 'READ_ONLY' : 'LOADING');
     this.tier = tier;
   }
+  #pendingTier;
+  async changeTier(grade, manual=true) {
+    if(!grades.includes(grade))return;
+    const next=capGrade(grade,this.probe?.cap??'cinema');
+    if(manual) {
+      stored('localStorage','v18:tier:1',grade);
+      stored('sessionStorage','v18:runtime-cap',null);
+    } else {
+      stored('sessionStorage','v18:runtime-cap',next);
+    }
+    this.#pendingTier=next;
+    await this.#applyPending();
+  }
+  async #applyPending() {
+    if(!this.#pendingTier || this.#controller || this.scheduler?.reasons?.includes('tween') ||
+        !['LIVE_IDLE','READ_ONLY'].includes(this.state))return;
+    const next=this.#pendingTier;
+    this.#pendingTier=null;
+    if(next===this.tier)return;
+    if(next==='read') {
+      this.#releaseActive();
+      this.#recover('READ_ONLY','grade-read');
+      this.sharedLedger.flushDeferred();
+      this.#ports.cover.clear();
+      this.#ports.applyTier(next);
+      this.tier=next;
+      await this.#ports.openDomRoute(this.#lastIntent);
+    } else if(this.state==='READ_ONLY'){
+      if(!this.#ports.applyTier(next)){this.#ports.applyTier('read');return;}
+      this.selectTier(next);
+      await this.request(this.#lastIntent??{realm:'study',iface:'I-01',pose:'study.overview',focusKey:'study'});
+    } else {
+      this.#ports.applyTier(next);
+      this.tier=next;
+      this.scheduler.invalidate();
+    }
+  }
+  settled() {void this.#applyPending();}
   setHidden(hidden) {
     this.#background = hidden;
     if (hidden && this.state.startsWith('LIVE_')) this.transition('HIDDEN');
-    if (!hidden && !this.#global && this.state === 'HIDDEN') this.transition('LIVE_IDLE');
+    if (!hidden && !this.#global && this.state === 'HIDDEN') {this.transition('LIVE_IDLE');void this.#applyPending();}
   }
   closeGlobal() {
     if (!this.#global) return;
@@ -126,6 +169,8 @@ export class RealmHost {
     this.#covered = false;
     this.sharedLedger.flushDeferred();
     this.transition('READ_ONLY');
+    this.tier='read';
+    this.#ports.applyTier?.('read');
     return this.#ports.openDomRoute(intent);
   }
   async request(intent) {
@@ -140,7 +185,10 @@ export class RealmHost {
     };
     try {
       await withTimeout(() => {
-        if (this.state === 'READ_ONLY' || this.tier === 'read') return this.#ports.openDomRoute(intent, signal);
+        if (this.state === 'READ_ONLY' || this.tier === 'read') {
+          if(intent.realm!=='global')this.#lastIntent=intent;
+          return this.#ports.openDomRoute(intent, signal);
+        }
         return this.#queue.run(async () => {
           check();
           try {
@@ -167,11 +215,12 @@ export class RealmHost {
       this.#releaseActive();
       await this.#readOnly(intent);
     } finally {
-      if (this.#controller === controller) this.#controller = null;
+      if (this.#controller === controller) {this.#controller=null; await this.#applyPending();}
     }
   }
   async #dispatch(intent, job) {
     job.check();
+    this.scheduler?.suspend('reader',false);
     if (this.#global) this.closeGlobal();
     // Hidden pages can receive history changes. Stop rendering again at delivery.
     if (this.state === 'HIDDEN') this.transition('LIVE_IDLE');
@@ -216,6 +265,7 @@ export class RealmHost {
         job.check();
         break;
       case 'reader':
+        this.scheduler?.suspend('reader',true);
         await this.#ports.openRead2D(intent, job.signal);
         job.check();
         break;
@@ -292,20 +342,58 @@ export class RealmHost {
 }
 
 /** Browser-only ports stay behind the v18 switch. Pure host tests never create a context. */
-export async function mountBrowserHost({stage,canvas,openInterface,openDomRoute,openGlobalLayer,closeGlobalLayer,restoreFocus,onIntent,onApproach,onMount}) {
-  const [{WebGLRenderer,AgXToneMapping}, {createPalette,clockNow}, {createCover,captureStill},
+export async function mountBrowserHost({stage,canvas,onTier,markGPU,openInterface,openDomRoute,openGlobalLayer,closeGlobalLayer,restoreFocus,onIntent,onApproach,onMount}) {
+  const [{WebGLRenderer,AgXToneMapping}, {createTierRenderer}, {createPalette,clockNow}, {createCover,captureStill},
     {roomModule,roomUrl}, {deskModule}] = await Promise.all([
-    import('three'), import('../../theme/palette-runtime.mjs'), import('./freeze-cover.mjs'),
+    import('three'), import('./tier-renderer.mjs'), import('../../theme/palette-runtime.mjs'), import('./freeze-cover.mjs'),
     import('../temp/v17-room.realm.mjs'), import('../temp/v17-desk.realm.mjs'),
   ]);
   const palette=createPalette(stage.parentElement);
   const reducedMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const cover=createCover(stage,palette,reducedMotion,()=>host.active?.draw());
-  let renderer;
-  try { renderer=new WebGLRenderer({canvas,antialias:true,alpha:false}); }
-  catch { /* PROBE selects the DOM tier when graphics initialization fails. */ }
-  if (renderer) {renderer.toneMapping=AgXToneMapping; renderer.shadowMap.enabled=true;
-    renderer.shadowMap.autoUpdate=false;}
+  const cover=createCover(stage,palette,reducedMotion,()=>host.active?.draw(),()=>host.scheduler);
+  let renderer, gl, scheduler;
+  function openContext() {
+    markGPU(true);
+    try { return gl=canvas.getContext('webgl2',{antialias:false,alpha:false,powerPreference:'high-performance'}); }
+    catch { return null; }
+  }
+  function lost(event) {
+    event.preventDefault();
+    host.contextLost({realm:host.active?.id??'study'});
+  }
+  function applyTier(next) {
+    if(next==='read'){
+      scheduler?.dispose();scheduler=host.scheduler=null;
+      host.monitor?.reset();host.monitor=null;
+      host.pipeline?.dispose();host.pipeline=null;
+      canvas.removeEventListener('webglcontextlost',lost);
+      renderer?.dispose();
+      if(gl) {
+        gl.getExtension('WEBGL_lose_context')?.loseContext();
+        const fresh=canvas.cloneNode(false);
+        canvas.replaceWith(fresh);canvas=ports.canvas=host.canvas=fresh;
+      }
+      gl=renderer=host.renderer=ports.renderer=null;
+      onTier(next);return true;
+    }
+    if(!renderer){
+      if(!gl && !openContext())return false;
+      try{renderer=new WebGLRenderer({canvas,context:gl,antialias:false,alpha:false});}
+      catch{return false;}
+      renderer.toneMapping=AgXToneMapping;renderer.shadowMap.autoUpdate=false;renderer.info.autoReset=false;
+      host.renderer=ports.renderer=renderer;
+      host.pipeline=createTierRenderer(renderer);
+      host.monitor=frameMonitor(gl,()=>{const index=grades.indexOf(host.tier);
+        if(index>=0 && index<3)void host.changeTier(grades[index+1],false);});
+      canvas.addEventListener('webglcontextlost',lost);
+      scheduler=host.scheduler=createScheduler({canvas,reduced:reducedMotion,onIdle:()=>host.settled(),
+        draw:()=>{if(host.state==='LIVE_IDLE')host.active?.draw();},
+        clock:()=>{if(host.state==='LIVE_IDLE' && host.active) {
+          host.period=clockNow();palette.begin(host.active.id,true);
+        }}});
+    }
+    host.monitor.reset();host.pipeline.apply(next);scheduler.setTier(next);onTier(next);return true;
+  }
   const base=import.meta.env.BASE_URL;
   const debug=new URLSearchParams(location.search).get('debug')==='1';
   const historyLog=[];
@@ -314,7 +402,7 @@ export async function mountBrowserHost({stage,canvas,openInterface,openDomRoute,
     if (!response.ok) throw Error('Realm asset unavailable: '+response.status);
     return response[method]();
   }
-  const ports={canvas,renderer,palette,period:clockNow(),cover,captureStill,reducedMotion,
+  const ports={canvas,renderer,applyTier,palette,period:clockNow(),cover,captureStill,reducedMotion,
     realmModules:{study:deskModule,conservatory:roomModule('conservatory'),archive:roomModule('archive')},
     assetBytes:{async read(id,signal) {
       const period=clockNow();
@@ -327,7 +415,7 @@ export async function mountBrowserHost({stage,canvas,openInterface,openDomRoute,
       ]);
       return {model,setup,wide,narrow,bookWide,bookNarrow};
     }},
-    compileAndDrawFirstFrame(realm,signal) { signal.throwIfAborted(); realm.draw(); },
+    compileAndDrawFirstFrame(realm,signal) { signal.throwIfAborted(); realm.draw(); markGPU(false); },
     openInterface,openDomRoute,openGlobalLayer,openRead2D:openGlobalLayer,closeGlobalLayer,restoreFocus,onIntent,onApproach,onMount,
     onRelease:debug ? (old)=>{historyLog.push({realm:old.realm?.id,counts:old.ledger.counts(),
       cover:cover.visible,time:performance.now()}); if(historyLog.length>80)historyLog.shift();} : null,
@@ -335,25 +423,26 @@ export async function mountBrowserHost({stage,canvas,openInterface,openDomRoute,
   const host=getRealmHost(ports);
   host.motionMs=()=>reducedMotion()?0:matchMedia('(max-width: 650px), (pointer: coarse)').matches?550:650;
   host.transition('POSTER'); host.transition('SHELL'); host.transition('PROBE');
-  host.selectTier(renderer?'cinema':'read');
-  const draw=()=>{if(host.state.startsWith('LIVE_'))host.active?.draw();};
-  new ResizeObserver(draw).observe(stage);
-  document.addEventListener('visibilitychange',()=>host.setHidden(document.hidden));
-  canvas.addEventListener('webglcontextlost',event=>{
-    event.preventDefault();
-    host.contextLost({realm:host.active?.id??'study'});
+  host.probe=probeTier(openContext);
+  const initial=host.probe.grade;
+  host.selectTier(initial);
+  if(!applyTier(initial)){
+    host.transition('FAILED');host.transition('READ_ONLY');host.tier='read';applyTier('read');
+  }
+  palette.begin('study',true);
+  new ResizeObserver(()=>scheduler?.invalidate()).observe(stage);
+  document.addEventListener('visibilitychange',()=>{
+    host.monitor?.visibility();host.setHidden(document.hidden);
   });
-  const refresh=()=>{
-    if (host.state.startsWith('LIVE_')) {
-      host.period=clockNow(); palette.begin(host.active.id,true); draw();
-    }
-  };
-  window.addEventListener('pageshow',refresh);
-  setInterval(refresh,60000);
-  if (debug && renderer) {
+  window.addEventListener('pageshow',()=>scheduler?.invalidate());
+  if (debug) {
+    window.__v18Debug.activity=reason=>scheduler?.begin(reason);
+    window.__v18Debug.graphics=()=>({buffer:[canvas.width,canvas.height],live:!!renderer,
+      shadow:host.active?.scene.children.find(obj=>obj.isDirectionalLight)?.shadow.mapSize.x,
+      shadowEnabled:renderer?.shadowMap.enabled, gpuTimer:!!gl?.getExtension('EXT_disjoint_timer_query_webgl2')});
     window.__v18Debug.resources=()=>({released:historyLog.slice(),
-      memory:{...renderer.info.memory}, programs:renderer.info.programs.length,
-      render:{...renderer.info.render},stills:stage.querySelectorAll('.realm-freeze canvas').length,
+      memory:{...renderer?.info.memory}, programs:renderer?.info.programs.length,
+      render:{...renderer?.info.render},stills:stage.querySelectorAll('.realm-freeze canvas').length,
       time:performance.now()});
   }
   return host;

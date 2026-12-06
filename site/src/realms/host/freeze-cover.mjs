@@ -11,31 +11,12 @@ export function captureStill(realm, {maxEdge}) {
   return still;
 }
 
-export function animateFrames(duration, signal, step) {
-  signal.throwIfAborted();
-  if (!duration) { step(1); return Promise.resolve(); }
-  return new Promise((resolve, reject) => {
-    const started = performance.now();
-    let frame;
-    function abort() { cancelAnimationFrame(frame); reject(signal.reason); }
-    signal.addEventListener('abort', abort, {once:true});
-    function tick(now) {
-      const t = Math.min(1, Math.max(0,(now - started)/duration));
-      try { step(t); }
-      catch (error) { signal.removeEventListener('abort',abort); reject(error); return; }
-      if (t < 1) frame = requestAnimationFrame(tick);
-      else { signal.removeEventListener('abort', abort); resolve(); }
-    }
-    frame = requestAnimationFrame(tick);
-  });
-}
-
-export function createCover(stage, palette, reduced, draw) {
+export function createCover(stage, palette, reduced, draw, scheduler) {
   const holds = new ResourceLedger();
-  let layer, line, timer, waitingFrame, waitMotion;
+  let layer, line, timer, waitMotion, waitController;
   function stopWait() {
     clearTimeout(timer);
-    cancelAnimationFrame(waitingFrame);
+    waitController?.abort();
   }
   function clear() {
     stopWait();
@@ -56,12 +37,9 @@ export function createCover(stage, palette, reduced, draw) {
       still.setAttribute('aria-hidden','true');
       layer.append(still);
       stage.append(layer);
-      const start = performance.now();
-      function waiting(now) {
-        palette.advance(.55 + .27 * Math.min(1, (now-start)/8000));
-        waitingFrame = requestAnimationFrame(waiting);
-      }
-      waitingFrame = requestAnimationFrame(waiting);
+      waitController=new AbortController();
+      void scheduler().animate(8000,waitController.signal,t=>palette.advance(.55+.27*t))
+        .catch(error=>{if(error.name!=='AbortError')throw error;});
       timer = setTimeout(() => {
         line = document.createElement('div');
         line.style.cssText = 'position:absolute;bottom:0;left:0;opacity:.4;';
@@ -79,7 +57,8 @@ export function createCover(stage, palette, reduced, draw) {
         layer.append(line);
       },400);
       // The first rAF precedes paint. Retain the old scene until the following one.
-      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      await scheduler().animate(1,signal,()=>{});
+      await scheduler().animate(1,signal,()=>{});
       signal.throwIfAborted();
     },
     async fadeOut(duration, signal) {
@@ -92,7 +71,7 @@ export function createCover(stage, palette, reduced, draw) {
       }
       const start = palette.progress;
       try {
-        await animateFrames(duration,signal,t => {
+        await scheduler().animate(duration,signal,t => {
           layer.style.opacity = String(1-t);
           palette.advance(start + (1-start)*t);
           draw();

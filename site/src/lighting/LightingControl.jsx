@@ -58,6 +58,16 @@ export function GalleryHours({label = "书房时段", onChoose}) {
   </div>;
 }
 
+export function RealmQuality({value,onChange}) {
+  const name=useId();
+  return <fieldset className="realm-quality"><legend>画质</legend>
+    {Object.entries({cinema:'电影',light:'轻盈',read:'纸本'}).map(([id,title])=>
+      <label key={id}><input type="radio" name={name} value={id}
+        checked={(value==='lite'?'light':value)===id} onChange={()=>onChange(id)}/>
+        <span>{title}</span></label>)}
+  </fieldset>;
+}
+
 export function RoomHours() {
   const [open, setOpen] = useState(false);
   const id = useId();

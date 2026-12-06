@@ -2,7 +2,6 @@ import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {createCycloramaBackdrop} from '../../scene/room-cyclorama.js';
-import {animateFrames} from '../host/freeze-cover.mjs';
 import roomUrl from '../../scene/assets/room-c2.glb?url';
 
 export {roomUrl};
@@ -57,8 +56,11 @@ export async function mountModel(id, bytes, signal, {ledger,host}, viewFor, conf
   const target = new T.Vector3(), right = new T.Vector3();
   let lastDominant;
   function draw() {
-    if (disposed) return;
-    const {renderer,canvas,palette} = host;
+    if(disposed)return;
+    return host.monitor.measure(render);
+  }
+  function render() {
+    const {canvas,palette} = host;
     const {dominant,support} = palette.current;
     if (lastDominant !== dominant) {
       for (const wall of walls) wall.color.set(dominant);
@@ -69,9 +71,7 @@ export async function mountModel(id, bytes, signal, {ledger,host}, viewFor, conf
       lastDominant = dominant;
     }
     const width = Math.max(1,canvas.clientWidth), height = Math.max(1,canvas.clientHeight);
-    const scale = Math.min(1, 1100/Math.max(width,height));
-    const w = Math.round(width * scale), h = Math.round(height * scale);
-    if (canvas.width !== w || canvas.height !== h) renderer.setSize(w,h,false);
+
     const spec=viewFor(width/height);
     fitPlate?.(width/height);
     camera.fov=spec.fov;
@@ -85,7 +85,7 @@ export async function mountModel(id, bytes, signal, {ledger,host}, viewFor, conf
     target.add(right);
     camera.lookAt(target);
     camera.updateProjectionMatrix();
-    renderer.render(scene,camera);
+    host.pipeline.render(scene,camera,key,width,height);
     return canvas;
   }
   return {id, root, camera, scene, draw, focusKey:id,
@@ -94,7 +94,7 @@ export async function mountModel(id, bytes, signal, {ledger,host}, viewFor, conf
       direction=via==='archive'?1:-1;
       const duration=host.motionMs();
       const initial=push;
-      await animateFrames(duration,job,t=>{
+      await host.scheduler.animate(duration,job,t=>{
         push=duration ? initial+(1-initial)*approachEase(t) : 0;
         host.palette.advance(t*.55);
         draw();
