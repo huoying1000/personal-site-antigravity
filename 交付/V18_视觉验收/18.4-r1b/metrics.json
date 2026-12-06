@@ -73,7 +73,7 @@
     "packsBytes": 48706,
     "videoBytes": 0,
     "checkExit": 0,
-    "checkMs": 184,
+    "checkMs": 182,
     "checkSamplesMs": [
       221,
       268
@@ -155,7 +155,7 @@
     ]
   },
   "stage": "18.4-r1b",
-  "commit": "81d004d5fe4ae836292dd772b719303d33d159ec",
+  "commit": "dc102e97fea72669013674f381c739c56fc3287c",
   "protected160": "160/160",
   "protectedSha": "183fd4f8a02752054a05751b9d30341c54aeac659314e0af830accceca3d76f0",
   "routes": "v17-regression-pass",
@@ -170,11 +170,11 @@
     "v17": 21116986,
     "packs": 48706,
     "fonts": 1861666,
-    "v18": 3491561,
+    "v18": 3472055,
     "lightmaps": 0,
     "posters": 0,
     "magazine": 0,
-    "total": 26518919,
+    "total": 26499413,
     "jsCssBytes": 1713749,
     "packsVideoBytes": 0,
     "maxPackVideoBytes": 0,
@@ -184,12 +184,12 @@
   },
   "disk": {
     "b0Bytes": 4033513826,
-    "currentBytes": 5260018136,
-    "incrementBytes": 1226504310,
-    "incrementNoNodeModulesBytes": 1195859361,
-    "gitPackDeltaBytes": 26401792,
+    "currentBytes": 5257878180,
+    "incrementBytes": 1224364354,
+    "incrementNoNodeModulesBytes": 1193719405,
+    "gitPackDeltaBytes": 27487232,
     "cDriveDeltaBytes": 0,
-    "cDriveFreeDeltaBytes": 38907904,
+    "cDriveFreeDeltaBytes": 47124480,
     "cTempHitBytes": 0,
     "envRedirectOk": true
   },
@@ -324,8 +324,8 @@
         "sourceTechnique": "Approximation"
       }
     },
-    "curatedSiteBytes": 3176338,
-    "aigcAndCuratedSiteBytes": 3491561,
+    "curatedSiteBytes": 3156832,
+    "aigcAndCuratedSiteBytes": 3472055,
     "siteLimitBytes": 3500000,
     "previewReceipt": "交付/V18_视觉验收/18.4-r1a/selected-review.json",
     "maxPrintDeltaE": 2.980406487350756,
@@ -345,16 +345,16 @@
   "planningVolumeSha256": "e45a2e80378d47eb3704809e0d19930abeb971e3e3a388533a577cb3de972e9a",
   "ephemera": {
     "renderCount": 14,
-    "maxRenderBytes": 21038,
-    "totalBytes": 208168,
+    "maxRenderBytes": 17408,
+    "totalBytes": 188662,
     "ocrCharacters": 0,
     "deterministic": true,
     "transparency": true,
     "aigcTestsPassed": 6,
     "curateTestsPassed": 5,
     "assetsHttpAndShaVerified": 14,
-    "sampleSha256": "0f3a97cf285d4a1628705b525b0f60b10559d3d2d2c3571af4141966cc69325d",
-    "minInkContrast": 10.096322952747666,
+    "sampleSha256": "10e6e15a6fef14849717f8cc76e5b221c398376ccbf59c3d922462b1dafb06d6",
+    "minInkContrast": 9.215891376240961,
     "svgInkContrast": 8.471812327116895,
     "pairs": 14,
     "zoomProofs": 3,
@@ -362,15 +362,34 @@
       {
         "quality": 85,
         "longEdge": 800,
-        "totalSiteBytes": 3585921,
-        "maxFileBytes": 29688
+        "totalSiteBytes": 3556363,
+        "maxFileBytes": 24258
       },
       {
         "quality": 75,
         "longEdge": 800,
-        "totalSiteBytes": 3491561,
-        "maxFileBytes": 21038
+        "totalSiteBytes": 3472055,
+        "maxFileBytes": 17408
       }
-    ]
+    ],
+    "highlightReview": {
+      "lightCount": 10,
+      "maxWebpChannel": 236,
+      "maxWebpDiagonalDelta": 5.787399999999991,
+      "minWebpInkContrast": 9.215891376240961,
+      "clippedPixels": 0,
+      "table": "交付/V18_视觉验收/18.4-r1b/highlight-review.md",
+      "scene": {
+        "transform": "AgX",
+        "look": "AgX - Very High Contrast",
+        "exposureEV": -1.58,
+        "ticketExposureEV": -0.6,
+        "lightHorizontalDistanceM": 0.52,
+        "lightDiameterM": 0.43,
+        "lightPowerW": 10.6,
+        "lightAngleDeg": 35,
+        "samples": 64
+      }
+    }
   }
 }

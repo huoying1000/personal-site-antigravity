@@ -226,8 +226,12 @@ def write_frame(scene,out):
 
 def create(style,maskfile,out,seed):
     scene=configure(620,800,seed,True) if style=="bookplate" else configure(800,500,seed,True)
+    scene.view_settings.view_transform="AgX"
+    scene.view_settings.look="AgX - Very High Contrast"
+    scene.view_settings.exposure=-.60 if style=="ticket" else -1.58
+    scene.cycles.samples=64
     place_piece(style,maskfile,seed)
-    window((0,0,0),.19,1.4,.09)
+    window((0,0,0),.52,10.6,.43)
     scale={"bookplate":.86,"postmark":.96,"ticket":.77}[style]
     camera=shot(scene,(0,-.105*scale,.494*scale),(0,0,0),85)
     camera.data.dof.use_dof=True

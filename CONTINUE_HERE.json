@@ -1,6 +1,6 @@
 {
   "task": "立体手记 · Google Antigravity 整站美术交接",
-  "phase": "V18 · 18.4-r1b 返工完成，等待作者看样",
+  "phase": "V18 · Gate 18 R1 高光修正完成，等待作者签认",
   "date": "2026-12-06",
   "additionalCostCny": 0,
   "deployed": false,
@@ -214,7 +214,7 @@
     "verificationReport": "交付/V17_终审总检/v17_final_compliance_audit.json",
     "summary": "交付/V17_GateE_立体沉浸终审与发布授权简报.md"
   },
-  "next": "🔁【接力卡 · 18.4-r1b 返工 · 作者看样】\n- Paper002 两角度帘纹实帧、Paper004 牛皮票根及 14 件新样已完成。\n- 机器项通过，等作者确认材质与胡桃木桌面样张后，再送 Antigravity。Gate 18 暂缓送审。",
+  "next": "🔁【接力卡 · Gate 18 R1 · 待作者签认】\n- Antigravity 复审第 1、2、3、5 项通过，第 4 项高光已修正。\n- 14 件新版单品已完成双跑和实测，桌面样张与逐件表已出。等作者签认 Gate 18。",
   "scope": "Windows 本机生产构建、回环预览和 codex/v17-immersion 工作分支",
   "v17": {
     "sourceSha": "ca7419cae72b75e431ecc228fd78f698eac82394",
@@ -489,14 +489,14 @@
     "volume": "卷一",
     "stage": "18.4-r1b",
     "stageStatus": "waiting_author",
-    "lastCommit": "81d004d5fe4ae836292dd772b719303d33d159ec",
-    "lastSnapshot": "V18_18.4-r1b_author-sample",
+    "lastCommit": "dc102e97fea72669013674f381c739c56fc3287c",
+    "lastSnapshot": "V18_Gate18_R1_highlights",
     "codexModel": "gpt-6.2-sol",
     "codexEffort": "high",
     "gates": {
       "passed": [],
       "pending": [
-        "Gate 18 暂缓送审 · 作者看样"
+        "Gate 18 R1 · 等待作者签认"
       ]
     },
     "redlines": {
@@ -507,8 +507,8 @@
       "G3": null,
       "G4": null,
       "G5": null,
-      "distMB": 26.518919,
-      "v18IncrementGB": 1.22650431,
+      "distMB": 26.499413,
+      "v18IncrementGB": 1.224364354,
       "cDriveDeltaMB": 0.0,
       "INV-06": true,
       "INV-07": true
@@ -520,12 +520,12 @@
       "b0At": "2026-12-06T15:46:36+08:00"
     },
     "blockers": [
-      "等待作者确认新版材质与立体票证样张。"
+      "等待作者签认 Gate 18。"
     ],
     "materials": {
       "lighttable": "未开始",
       "artifacts": "未开始",
-      "ephemera": "14 件返工成品已入本机生产构建，等待作者看样",
+      "ephemera": "14 件单品 AgX 高光复验通过",
       "now": "未开始",
       "contentMap": "未开始",
       "faq50": "未开始",
@@ -539,7 +539,7 @@
       "minutesUsed": 56.8,
       "estimateWeeks": null
     },
-    "relayCard": "🔁【接力卡 · 18.4-r1b 返工 · 作者看样】\n- Paper002 两角度帘纹实帧、Paper004 牛皮票根及 14 件新样已完成。\n- 机器项通过，等作者确认材质与胡桃木桌面样张后，再送 Antigravity。Gate 18 暂缓送审。",
+    "relayCard": "🔁【接力卡 · Gate 18 R1 · 待作者签认】\n- Antigravity 复审第 1、2、3、5 项通过，第 4 项高光已修正。\n- 14 件新版单品已完成双跑和实测，桌面样张与逐件表已出。等作者签认 Gate 18。",
     "fontCompare": {
       "path": "交付/V18_视觉验收/18.3b-r1/font-compare.webp",
       "sha256": "2493d5bc9e07090a78c93cf5e24b134139c14d10dc3ee1c22cb80e81a2e5d542",
@@ -604,17 +604,18 @@
       "sheet": "交付/V18_视觉验收/18.4-r1b/ephemera-sheet.webp",
       "receipt": "交付/V18_视觉验收/18.4-r1b/renders.json",
       "ocr": "交付/V18_视觉验收/18.4-r1b/ocr.json",
-      "sha256": "0f3a97cf285d4a1628705b525b0f60b10559d3d2d2c3571af4141966cc69325d"
+      "sha256": "10e6e15a6fef14849717f8cc76e5b221c398376ccbf59c3d922462b1dafb06d6"
     },
     "gateReview": {
       "brief": "交付/V18_视觉验收/Gate18/Gate18_brief.md",
       "machine": "交付/V18_视觉验收/Gate18/Gate18_machine.md",
       "fontChoice": "交付/V18_视觉验收/Gate18/font-compare.webp",
-      "artStatus": "新版等作者看样，暂缓送审",
-      "authorSigned": false
+      "artStatus": "第 1、2、3、5 项通过，第 4 项高光修正完成，待作者签认",
+      "authorSigned": false,
+      "highlightReview": "交付/V18_视觉验收/18.4-r1b/highlight-review.md"
     },
     "ephemeraRework": {
-      "status": "waiting_author_sample",
+      "status": "waiting_gate_author_signoff",
       "volumeSha256": "e45a2e80378d47eb3704809e0d19930abeb971e3e3a388533a577cb3de972e9a",
       "kraft": "Paper004",
       "paperLaid": "Paper002",
@@ -625,7 +626,7 @@
       "sample": "交付/V18_视觉验收/18.4-r1b/ephemera-sheet.webp",
       "acceptance": "交付/V18_视觉验收/18.4-r1b/README.md",
       "materialReviewSha256": "601c2bd4a3040f403418ae0c12f0443395a406030c9b48ac918fa79c150cf950",
-      "sampleSha256": "0f3a97cf285d4a1628705b525b0f60b10559d3d2d2c3571af4141966cc69325d"
+      "sampleSha256": "10e6e15a6fef14849717f8cc76e5b221c398376ccbf59c3d922462b1dafb06d6"
     }
   }
 }

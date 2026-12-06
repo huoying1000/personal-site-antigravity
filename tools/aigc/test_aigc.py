@@ -164,7 +164,12 @@ class EditionTests(unittest.TestCase):
                 self.assertEqual(pair["svgSha256"],row["svgSha256"])
                 self.assertEqual(pair["webpSha256"],row["sha256"])
                 if row["kind"]!="ticket":
-                    self.assertGreaterEqual(row["contrast"]["rendered"],row["contrast"]["lineDrawing"])
+                    self.assertGreaterEqual(min(row[key]["rendered"] for key in ("contrast","rawContrast")),8.5)
+                    for key in ("rawHighlights","highlights"):
+                        values=row[key]
+                        self.assertEqual(values["pixelsAtLeast250"],0)
+                        self.assertLessEqual(values["peakChannel"],242)
+                        self.assertLessEqual(values["diagonalMedianLumaDelta"],12)
                 path=ROOT/row["path"]
                 self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(),row["sha256"])
                 self.assertLessEqual(path.stat().st_size,80_000)

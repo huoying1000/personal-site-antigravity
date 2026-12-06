@@ -624,24 +624,24 @@
 | §5.1 | disk.cDriveDeltaBytes | ≤ 50 MB | 0 | PASS |
 | 卷一 18.1a | disk.cTempHitBytes | ≤ 1 MB | 0 | PASS |
 | §5.1 | disk.envRedirectOk | = True | True | PASS |
-| §5.3 | distLedger.total | ≤ 60 MB | 26507811 | PASS |
+| §5.3 | distLedger.total | ≤ 60 MB | 26499413 | PASS |
 | 卷一 | routes | = v17-regression-pass | v17-regression-pass | PASS |
 | INV-06 | cost | = ¥0 | ¥0 | PASS |
 | INV-06 | outbound | = 无 | 无 | PASS |
 | §5.3 | distLedger.v17 | ≤ 23 MB | 21116986 | PASS |
 | §5.3 | distLedger.packs | ≤ 17 MB | 48706 | PASS |
 | §5.3 | distLedger.fonts | ≤ 4.5 MB | 1861666 | PASS |
-| §5.3 | distLedger.v18 | ≤ 8 MB | 3480453 | PASS |
+| §5.3 | distLedger.v18 | ≤ 8 MB | 3472055 | PASS |
 | §5.3 | distLedger.lightmaps | ≤ 4 MB | 0 | PASS |
 | §5.3 | distLedger.posters | ≤ 2.5 MB | 0 | PASS |
 | §5.3 | distLedger.magazine | ≤ 1.0 MB | 0 | PASS |
 | §5.3 | disk.projectedIncrementBytes | ≤ 1.5 GB | — | N/A |
 | §5.3 | disk.projectedIncrementNoNodeModulesBytes | ≤ 800 MB | — | N/A |
-| 卷一 18.1b | disk.incrementNoNodeModulesBytes | ≤ 1.2 GB | 1172480502 | PASS |
-| §5.3 | disk.gitPackDeltaBytes | ≤ 300 MB | 25622528 | PASS |
+| 卷一 18.1b | disk.incrementNoNodeModulesBytes | ≤ 1.2 GB | 1193719405 | PASS |
+| §5.3 | disk.gitPackDeltaBytes | ≤ 300 MB | 27487232 | PASS |
 | 卷一 | packSync.schemaCount | = 10 | 10 | PASS |
 | 卷一 | packSync.checkExit | = 0 | 0 | PASS |
-| 卷一 | packSync.checkMs | ≤ 3 s | 268 | PASS |
+| 卷一 | packSync.checkMs | ≤ 3 s | 182 | PASS |
 | §4.3 | packSync.searchDocs | ≤ 1500 | 202 | PASS |
 | 卷一 | packSync.searchGzipBytes | ≤ 250000 | 11749 | PASS |
 | 卷一 | packSync.answersGzipBytes | ≤ 40000 | 0 | PASS |
@@ -671,9 +671,9 @@
 | 卷一 18.4-r1a | curated.minPerGroup | ≥ 12 | 12 | PASS |
 | 卷一 18.4-r1a | curated.maxPrintDeltaE | ≤ 3 | 2.980406487350756 | PASS |
 | 卷一 18.4-r1a | curated.maxPrintMeanLabDeltaE | ≤ 1 | 0.37840028704672174 | PASS |
-| 卷一 18.4-r1a | curated.aigcAndCuratedSiteBytes | ≤ 3.5 MB | 3480453 | PASS |
+| 卷一 18.4-r1a | curated.aigcAndCuratedSiteBytes | ≤ 3.5 MB | 3472055 | PASS |
 | 卷一 18.4-r1b | ephemera.renderCount | = 14 | 14 | PASS |
-| 卷一 18.4-r1b | ephemera.maxRenderBytes | ≤ 80 kB | 16862 | PASS |
+| 卷一 18.4-r1b | ephemera.maxRenderBytes | ≤ 80 kB | 17408 | PASS |
 | 卷一 18.4-r1b | ephemera.ocrCharacters | = 0 | 0 | PASS |
 | 卷一 18.4-r1b | ephemera.deterministic | = True | True | PASS |
 | 卷一 18.4-r1b | ephemera.transparency | = True | True | PASS |
@@ -684,5 +684,5 @@
 
 | 条款 | 指标 | 阈值 | 实测 | 结果 |
 |---|---|---|---|---|
-| §5.3 | disk.projectedIncrementBytes | ≤ 1.5 GB | 51668511 | PASS |
-| §5.3 | disk.projectedIncrementNoNodeModulesBytes | ≤ 800 MB | 21023562 | PASS |
+| §5.3 | disk.projectedIncrementBytes | ≤ 1.5 GB | 66171623 | PASS |
+| §5.3 | disk.projectedIncrementNoNodeModulesBytes | ≤ 800 MB | 35526674 | PASS |
