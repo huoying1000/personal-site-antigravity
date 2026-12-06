@@ -15,7 +15,8 @@ HANDOFF = ROOT.parent
 CACHE = HANDOFF / "website-cache" / "tmp"
 CHECKPOINT = ROOT / "CONTINUE_HERE.json"
 DIST_LIMITS = dict(v17=23_000_000, packs=17_000_000, fonts=4_500_000, v18=8_000_000,
-                   lightmaps=4_000_000, posters=2_500_000, magazine=1_000_000, total=60_000_000)
+                   curated=3_500_000, lightmaps=4_000_000, posters=2_500_000,
+                   magazine=1_000_000, total=63_500_000)
 DISK_LIMITS = dict(incrementNoNodeModulesBytes=1_200_000_000, gitPackDeltaBytes=300_000_000)
 GATE_LIMITS = dict(projectedIncrementBytes=1_500_000_000, projectedIncrementNoNodeModulesBytes=800_000_000)
 VIDEO_SUFFIXES = {".mp4", ".webm", ".mov", ".m4v", ".ogv"}
@@ -90,11 +91,13 @@ def classify(path):
     if parts[0] in {"packs", "fonts"}:
         return parts[0]
     if parts[0] == "v18":
-        if len(parts) == 3 and parts[-1].startswith("lightmap_"):
+        if len(parts) > 1 and parts[1] in {"curated", "magazine"}:
+            return parts[1]
+        if len(parts) >= 3 and parts[-1].startswith("lightmap_"):
             return "lightmaps"
-        if len(parts) == 3 and parts[-1].startswith("poster_"):
+        if (len(parts) >= 3 and parts[-1].startswith("poster_")) or parts[1:2] == ("poster",):
             return "posters"
-        return "magazine" if len(parts) > 1 and parts[1] == "magazine" else "v18"
+        return "v18"
     return "v17"
 
 
@@ -104,22 +107,28 @@ def ledger():
         raise ValueError("site/dist/index.html is missing. Build the site before measuring.")
     counts = dict.fromkeys(DIST_LIMITS, 0)
     counts.update(jsCssBytes=0, packsVideoBytes=0, maxPackVideoBytes=0,
-                  posterCount=0, maxPosterBytes=0, posterMeanBytes=0)
+                  posterCount=0, maxPosterBytes=0, posterMeanBytes=0, v18Aigc=0, v18Other=0)
+    poster_image_bytes = 0
     for file, size in iter_files(dist):
-        account = classify(file.relative_to(dist))
+        path = file.relative_to(dist)
+        account = classify(path)
         suffix = file.suffix.lower()
         counts[account] += size
         counts["total"] += size
+        if account == "v18":
+            key = "v18Aigc" if path.parts[1:2] == ("aigc",) else "v18Other"
+            counts[key] += size
         if suffix in {".js", ".css"}:
             counts["jsCssBytes"] += size
         if account == "packs" and suffix in VIDEO_SUFFIXES:
             counts["packsVideoBytes"] += size
             counts["maxPackVideoBytes"] = max(counts["maxPackVideoBytes"], size)
-        if account == "posters":
+        if account == "posters" and suffix == ".webp":
             counts["posterCount"] += 1
+            poster_image_bytes += size
             counts["maxPosterBytes"] = max(counts["maxPosterBytes"], size)
     if counts["posterCount"]:
-        counts["posterMeanBytes"] = counts["posters"] / counts["posterCount"]
+        counts["posterMeanBytes"] = poster_image_bytes / counts["posterCount"]
     return counts
 
 
@@ -147,7 +156,9 @@ def write_checkpoint(state):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    sub = parser.add_subparsers(dest="command", required=True)
+    parser.add_argument("--dist-ledger", action="store_true")
+    parser.add_argument("--json", action="store_true")
+    sub = parser.add_subparsers(dest="command")
     init = sub.add_parser("init")
     init.add_argument("--force", action="store_true")
     report = sub.add_parser("report")
@@ -155,6 +166,8 @@ def main():
     report.add_argument("--gate", choices=[str(n) for n in range(18, 28)])
     sub.add_parser("ledger").add_argument("--json", action="store_true")
     args = parser.parse_args()
+    if args.dist_ledger == bool(args.command):
+        parser.error("Choose --dist-ledger or one subcommand.")
 
     if args.command == "init":
         state = json.loads(CHECKPOINT.read_text("utf8"))
@@ -177,7 +190,15 @@ def main():
     }
     issues = {key: {"actual": dist[key], "limit": limit}
               for key, limit in limits.items() if dist[key] > limit}
-    result = {"distLedger": dist}
+    result = {
+        "distLedger": dist,
+        "distAccounts": {
+            key: {"bytes": dist[key], "limitBytes": limit, "percent": 100 * dist[key] / limit}
+            for key, limit in DIST_LIMITS.items()
+        },
+        "v18Split": {key: dist[value] for key, value in
+                     (("curated", "curated"), ("aigc", "v18Aigc"), ("other", "v18Other"))},
+    }
     if args.command == "report":
         b0 = json.loads(CHECKPOINT.read_text("utf8"))["v18"]["disk"]
         if b0["b0Bytes"] is None:

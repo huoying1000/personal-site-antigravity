@@ -1,0 +1,251 @@
+"""Measure G1 on cold loopback visits and verify that the probes reject known faults."""
+import argparse
+import asyncio
+import json
+import os
+from pathlib import Path
+from statistics import median
+import subprocess
+from tempfile import TemporaryDirectory
+from urllib.parse import urlsplit
+
+from v18_calibration import g1_fixtures
+
+ROOT = Path(__file__).resolve().parents[1]
+CACHE = ROOT.parent / "website-cache" / "tmp"
+PROFILES = {
+    "NET-A": (20, 20, 1, 1440, 900, 1),
+    "NET-M": (10, 40, 4, 390, 844, 3),
+    "NET-S": (1.6, 150, 4, 390, 844, 3),
+}
+KEYS = ("fcpMs", "posterMs", "domEntryMs", "firstFrameMs", "cls", "longTasks")
+LIMITS = dict(zip(PROFILES, ((200, 500, 600, 1200, .02, 2),
+                            (400, 900, 1100, 2500, .02, 4),
+                            (900, 1500, 2000, None, .02, 4))))
+WINDOW_MS = 3000
+SAMPLES = 5
+INIT = r"""({v17, windowMs}) => {
+  const result = window.__g1 = {fcpMs:null, posterMs:null, domEntryMs:null, firstFrameMs:null,
+    cls:0, longTasks:0, taskDurations:[]};
+  const selectors = v17
+    ? ['img[data-v17-poster], img[data-d2-poster]', '.desk-entries button', '.desk-frame[data-mode=ready] canvas']
+    : ['img[data-v18-poster]', '[data-focus-key="study-objects"] button', 'canvas[data-v18-first-frame]'];
+  const observe = (type, callback) => {
+    new PerformanceObserver(list => list.getEntries().forEach(callback)).observe({type, buffered:true});
+  };
+  observe('paint', e => { if (e.name === 'first-contentful-paint') result.fcpMs = e.startTime; });
+  observe('longtask', e => {
+    if (e.startTime < windowMs && e.duration > 50) {
+      result.longTasks++;
+      result.taskDurations.push(e.duration);
+    }
+  });
+  let start = -Infinity, last = -Infinity, sum = 0;
+  observe('layout-shift', e => {
+    if (e.hadRecentInput || e.startTime >= windowMs) return;
+    if (e.startTime - last >= 1000 || e.startTime - start >= 5000) {
+      start = e.startTime;
+      sum = 0;
+    }
+    last = e.startTime;
+    sum += e.value;
+    result.cls = Math.max(result.cls, sum);
+  });
+  const visible = node => {
+    const r = node.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 && r.bottom > 0 && r.right > 0 &&
+      r.top < innerHeight && r.left < innerWidth &&
+      node.checkVisibility({opacityProperty:true, visibilityProperty:true});
+  };
+  const decoding = new WeakMap();
+  const tick = () => {
+    const now = performance.now();
+    if (result.posterMs === null) {
+      for (const img of document.querySelectorAll(selectors[0])) {
+        if (!visible(img) || !img.naturalWidth || decoding.get(img) === img.currentSrc) continue;
+        const src = img.currentSrc;
+        decoding.set(img, src);
+        img.decode().then(() => requestAnimationFrame(() => requestAnimationFrame(() => {
+          if (result.posterMs === null && img.isConnected && img.currentSrc === src && visible(img)) {
+            result.posterMs = performance.now();
+            result.posterUrl = src;
+          }
+        }))).catch(() => decoding.delete(img));
+      }
+    }
+    if (result.domEntryMs === null) {
+      for (const button of document.querySelectorAll(selectors[1])) {
+        if (button.disabled || button.tabIndex < 0 || !visible(button)) continue;
+        const r = button.getBoundingClientRect();
+        if (!button.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2))) continue;
+        const previous = document.activeElement;
+        button.focus({preventScroll:true});
+        if (document.activeElement === button) result.domEntryMs = now;
+        button.blur();
+        if (previous && previous !== document.body) previous.focus({preventScroll:true});
+        if (result.domEntryMs !== null) break;
+      }
+    }
+    const canvas = document.querySelector(selectors[2]);
+    if (result.firstFrameMs === null && canvas && visible(canvas) &&
+        Number(getComputedStyle(canvas).opacity) >= .99 &&
+        ![...document.querySelectorAll(selectors[0])].some(visible)) {
+      result.firstFrameMs = now;
+    }
+    if (now < 19000) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}"""
+
+
+def manifest_check(path):
+    chunks = json.loads(path.read_text("utf-8"))
+    if not chunks.get("index.html", {}).get("isEntry"):
+        raise ValueError("Vite manifest lacks the index.html entry.")
+    pending, visited = ["index.html"], set()
+    while pending:
+        key = pending.pop()
+        if key in visited:
+            continue
+        visited.add(key)
+        pending.extend(chunks[key].get("imports", []))
+    offenders = sorted(key for key in visited if any(
+        "vendor-three-" in chunks[key].get(field, "") for field in ("file", "name")))
+    return {"staticChunks": sorted(visited), "offenders": offenders,
+            "verdict": "FAIL" if offenders else "PASS"}
+
+
+def build_manifest(fault):
+    with TemporaryDirectory(prefix="19.0-manifest-", dir=CACHE) as output:
+        subprocess.run(["node", "--input-type=module", "-e", g1_fixtures.MANIFEST_BUILD,
+                        output, "bad" if fault else "good"], cwd=ROOT / "site", check=True)
+        return manifest_check(Path(output) / ".vite/manifest.json")
+
+
+async def sample(browser, url, profile, *, fixture=None, v17=False):
+    speed, latency, cpu, width, height, dpr = PROFILES[profile]
+    context = await browser.new_context(viewport={"width": width, "height": height},
+                                        device_scale_factor=dpr, is_mobile=dpr == 3,
+                                        has_touch=dpr == 3, service_workers="block")
+    try:
+        page = await context.new_page()
+        client = await context.new_cdp_session(page)
+        await client.send("Network.enable")
+        await client.send("Network.setCacheDisabled", {"cacheDisabled": True})
+        await client.send("Network.emulateNetworkConditions", {
+            "offline": False, "latency": latency,
+            "downloadThroughput": speed * 1_000_000 / 8, "uploadThroughput": -1,
+        })
+        await client.send("Emulation.setCPUThrottlingRate", {"rate": cpu})
+        await page.add_init_script(f"({INIT})({json.dumps(dict(v17=v17, windowMs=WINDOW_MS))})")
+        if fixture is not None:
+            await g1_fixtures.install(page, fixture)
+            url = url.split("#", 1)[0].rstrip("/") + "/__g1__/index.html"
+        response = await page.goto(url, wait_until="commit", timeout=20_000)
+        if response is None or not response.ok:
+            raise ValueError(f"Navigation did not return success for {url}")
+        required = [key for key, limit in zip(KEYS[:4], LIMITS[profile]) if limit is not None]
+        deadline = 6000 if profile == "NET-A" else 11500
+        await page.wait_for_function(
+            "({required, end, deadline}) => performance.now() >= end && window.__g1 && "
+            "(required.every(key => window.__g1[key] !== null) || performance.now() >= deadline)",
+            arg={"required": required, "end": WINDOW_MS + 400, "deadline": deadline}, timeout=17_000)
+        return await page.evaluate("""() => ({...window.__g1,
+          resources: performance.getEntriesByType('resource').map(
+            ({name, initiatorType, transferSize, encodedBodySize}) =>
+            ({name, initiatorType, transferSize, encodedBodySize}))})""")
+    finally:
+        await context.close()
+
+
+def summarize(rows, profile):
+    report = {}
+    for key, limit in zip(KEYS, LIMITS[profile]):
+        values = [row[key] for row in rows]
+        known = [value for value in values if value is not None]
+        report[key] = {"median": median(known) if len(known) == len(values) else None,
+                       "min": min(known, default=None), "max": max(known, default=None),
+                       "limit": limit, "samples": values}
+    return report
+
+
+def timing_calibration(good, bad):
+    calibrated = {}
+    for key, limit in zip(KEYS, LIMITS["NET-A"]):
+        medians = [run[key]["median"] for run in good]
+        stable = all(x is not None and x <= limit for x in medians) and abs(medians[0] - medians[1]) <= limit * .1
+        fault = bad.get(key)
+        rejected = fault is None or (
+            fault["median"] is not None and fault["median"] > limit and (
+                fault["median"] >= g1_fixtures.POSTER_DELAY_MS if key == "posterMs"
+                else all(x is not None and fault["median"] >= x + 1 for x in medians)))
+        calibrated[key] = {"good": [run[key] for run in good], "bad": fault,
+                           "badVerdict": ("FAIL" if rejected else "PASS") if fault else None,
+                           "verdict": "PASS" if stable and rejected else "FAIL"}
+    return calibrated
+
+
+async def measure(args):
+    from playwright.async_api import async_playwright
+
+    async with async_playwright() as playwright:
+        options = {"executable_path": args.chromium_executable} if args.chromium_executable else {}
+        if not options and not Path(playwright.chromium.executable_path).is_file() and os.name == "nt":
+            options["channel"] = "msedge"
+        browser = await playwright.chromium.launch(
+            args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader",
+                  "--disable-breakpad", "--disable-crash-reporter"], **options)
+        try:
+            async def batch(profile, **kwargs):
+                raw = [await sample(browser, args.url, profile, **kwargs) for _ in range(SAMPLES)]
+                return {"summary": summarize(raw, profile), "runs": raw}
+
+            result = {"browserVersion": browser.version, "profiles": PROFILES,
+                      "firstScreenObservationMs": WINDOW_MS, "stage": args.stage}
+            if args.calibrate:
+                good = [await batch("NET-A", fixture="good") for _ in range(2)]
+                poster = await batch("NET-A", fixture="poster")
+                long = await batch("NET-A", fixture="long")
+                result["fixtures"] = {"good": good, "poster": poster, "long": long}
+                result["calibration"] = timing_calibration(
+                    [run["summary"] for run in good],
+                    {"posterMs": poster["summary"]["posterMs"], "longTasks": long["summary"]["longTasks"]})
+                clean = [build_manifest(False) for _ in range(2)]
+                bad = build_manifest(True)
+                result["calibration"]["manifest"] = {
+                    "good": clean, "bad": bad, "badVerdict": bad["verdict"],
+                    "verdict": "PASS" if all(run["verdict"] == "PASS" for run in clean)
+                    and bad["verdict"] == "FAIL" else "FAIL"}
+            result["v17Baseline" if args.stage == "19.0" else "g1"] = {
+                profile: await batch(profile, v17=args.stage == "19.0") for profile in PROFILES}
+            return result
+        finally:
+            await browser.close()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--stage", default="19.0")
+    parser.add_argument("--calibrate", choices=["g1"])
+    parser.add_argument("--url", default="http://127.0.0.1:4285/")
+    parser.add_argument("--chromium-executable")
+    parser.add_argument("--out", type=Path)
+    args = parser.parse_args()
+    url = urlsplit(args.url)
+    if url.scheme != "http" or url.hostname not in {"127.0.0.1", "::1", "localhost"}:
+        parser.error("--url must be a loopback HTTP production preview.")
+    CACHE.mkdir(parents=True, exist_ok=True)
+    os.environ.setdefault("PLAYWRIGHT_BROWSERS_PATH", str(CACHE.parent / "playwright"))
+    for key in ("TMP", "TEMP", "TMPDIR"):
+        os.environ[key] = str(CACHE)
+    result = asyncio.run(measure(args))
+    output = args.out or ROOT / "交付/V18_视觉验收" / args.stage / "g1.json"
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    verdicts = {key: row["verdict"] for key, row in result.get("calibration", {}).items()}
+    print(json.dumps({"receipt": str(output), "calibration": verdicts}))
+    return int("FAIL" in verdicts.values())
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

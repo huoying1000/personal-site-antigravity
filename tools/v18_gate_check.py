@@ -14,6 +14,8 @@ EVIDENCE = ROOT / "交付/V18_视觉验收"
 THRESHOLDS = ROOT / "tools/v18_thresholds.json"
 PHASE_18 = ("18.1a", "18.1b", "18.2a", "18.2b", "18.3a", "18.3b", "18.4")
 PHASE_18_R1 = ("18.3b-r1", "18.4-r1a", "18.4-r1b")
+PHASE_19 = ("19.0", "19.1a", "19.1b", "19.2", "19.3a", "19.3b", "19.4a", "19.4b")
+PHASE_19_CALIBRATION = {"19.0", "19.1b", "19.2", "19.4a"}
 OPS = {"eq": operator.eq, "le": operator.le, "ge": operator.ge, "lt": operator.lt, "gt": operator.gt}
 SYMBOLS = {"eq": "=", "le": "≤", "ge": "≥", "lt": "<", "gt": ">"}
 SCALES = {"kB": 1_000, "MB": 1_000_000, "GB": 1_000_000_000, "MiB": 1_048_576,
@@ -79,8 +81,35 @@ def render(stage, rows):
 def stages_for_gate(gate):
     if gate == "18":
         return tuple(sorted((*PHASE_18, *PHASE_18_R1), key=order))
-    return sorted((p.name for p in EVIDENCE.iterdir() if p.is_dir() and re.fullmatch(
-        rf"{gate}\.\d+[a-z]?(?:-r\d+[a-z]?)?", p.name)), key=order)
+    stages = {p.name for p in EVIDENCE.iterdir() if p.is_dir() and re.fullmatch(
+        rf"{gate}\.\d+[a-z]?(?:-r\d+[a-z]?)?", p.name)}
+    if gate != "19":
+        return sorted(stages, key=order)
+    # Every Phase 19 stage must have evidence. An explicit revision supersedes its original receipt.
+    latest = {stage: stage for stage in PHASE_19}
+    for stage in sorted(stages, key=order):
+        latest[stage.split("-r", 1)[0]] = stage
+    return sorted(latest.values(), key=order)
+
+
+def calibration_rows(stage, metrics):
+    phase = stage.split("-r", 1)[0]
+    if phase not in PHASE_19_CALIBRATION:
+        return []
+    table = metrics.get("calibration")
+    key = "calibration"
+    if not isinstance(table, dict) or not table:
+        return [("卷二 §0.3", key, "必填", None, "FAIL（未测）")]
+    required = {"fcpMs", "posterMs", "domEntryMs", "firstFrameMs", "cls", "longTasks", "manifest"}
+    if phase == "19.0" and not required <= table.keys():
+        return [("卷二 §0.3", key, "完整", sorted(required - table.keys()), "FAIL（缺项）")]
+    rows = []
+    for name, entry in table.items():
+        actual = entry.get("verdict") if isinstance(entry, dict) else None
+        bad_required = phase == "19.0" and name in {"posterMs", "longTasks", "manifest"}
+        passed = actual == "PASS" and (not bad_required or entry.get("badVerdict") == "FAIL")
+        rows.append(("卷二 §0.3", f"{key}.{name}", "PASS", actual, "PASS" if passed else "FAIL"))
+    return rows
 
 
 def main(argv=None):
@@ -107,6 +136,7 @@ def main(argv=None):
                 if metrics.get("stage") != stage:
                     raise ValueError(f"{path} 中的阶段号与请求不符")
                 rows = evaluate(stage, metrics, items)
+                rows.extend(calibration_rows(stage, metrics))
             failed |= any(row[-1].startswith("FAIL") for row in rows)
             sections.append(render(stage, rows))
         if args.gate:
