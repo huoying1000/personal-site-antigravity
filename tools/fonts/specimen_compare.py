@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import os
 import re
+import subprocess
 
 from fetch_fonts import download, write_atomic
 from fontTools.ttLib import TTFont
@@ -61,7 +62,7 @@ def sources(fetch=False):
     if fetch:
         R1.mkdir(parents=True, exist_ok=True)
     selected = {}
-    for row in read(ROOT / "tools/fonts/fonts.lock.json")["faces"]:
+    for row in json.loads(subprocess.check_output(["git", "show", "2b8e9fb:tools/fonts/fonts.lock.json"], cwd=ROOT))["faces"]:
         key = row["face"]
         path = SOURCES / row["filename"]
         license_path = R1 / ("baseline-" + sha256(row["licenseUrl"].encode()).hexdigest()[:12] + ".ofl.txt")

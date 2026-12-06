@@ -1,0 +1,200 @@
+{
+  "tier": null,
+  "viewport": null,
+  "firstScreenBytes": null,
+  "posterMs": null,
+  "domEntryMs": null,
+  "firstFrameMs": null,
+  "tris": null,
+  "drawCalls": null,
+  "textureMiB": null,
+  "gpuResidentMiB": null,
+  "handoffPeakMiB": null,
+  "frameWorkP95": null,
+  "ledgerAfterRelease": null,
+  "rafPer10sIdle": null,
+  "overflowX": null,
+  "minTouchPx": null,
+  "contrastMin": null,
+  "faults": null,
+  "packSync": {
+    "schemaCount": 10,
+    "searchDocs": 202,
+    "searchGzipBytes": 11749,
+    "searchTruncated": 0,
+    "privacySegments": 553,
+    "answersGzipBytes": 0,
+    "maxImage1600Bytes": 0,
+    "fontFamilies": 6,
+    "fontsBytes": 1861666,
+    "fontBytes": {
+      "F1-400": 622864,
+      "F2-400": 181846,
+      "F3-400": 934894,
+      "F4-400": 11809,
+      "F4-400i": 21772,
+      "F5-400": 20090,
+      "F6-400": 57119
+    },
+    "firstScreenFontBytes": 5344,
+    "missingGlyphs": {
+      "F1-400": [
+        "U+2705",
+        "U+1F494",
+        "U+1F4A9",
+        "U+1F52A",
+        "U+1FAE1"
+      ],
+      "F2-400": [
+        "U+FF0B",
+        "U+FF1D"
+      ],
+      "F3-400": [],
+      "F4-400": [],
+      "F4-400i": [],
+      "F5-400": [],
+      "F6-400": []
+    },
+    "subsetAttempts": [
+      {
+        "firstScreenFontBytes": 5344,
+        "fontBytes": {
+          "F1-400": 622864,
+          "F2-400": 181846,
+          "F3-400": 934894,
+          "F4-400": 11809,
+          "F4-400i": 21772,
+          "F5-400": 20090,
+          "F6-400": 57119
+        },
+        "mode": 0
+      }
+    ],
+    "packsBytes": 48706,
+    "videoBytes": 0,
+    "checkExit": 0,
+    "checkMs": 173,
+    "checkSamplesMs": [
+      194,
+      225,
+      176
+    ],
+    "maxFontSliceBytes": 58504,
+    "fontSliceCount": 47,
+    "corpusBytes": 304988,
+    "corpusSha256": "cf9cc790ce643e60f7b6e46ad460315112766ca0db266333ff32f7591f43f51b",
+    "corpusLines": 6566,
+    "sourceFontsBytes": 66879216,
+    "firstFullSyncMs": 9309,
+    "model": "gpt-6.2-sol / high",
+    "exit": 0,
+    "mode": "check",
+    "entries": 0,
+    "protectedSha": "183fd4f8a02752054a05751b9d30341c54aeac659314e0af830accceca3d76f0",
+    "postboxMode": "static",
+    "authorizedOn": null,
+    "totalBytes": 48706,
+    "added": 0,
+    "updated": 0,
+    "deleted": 0,
+    "videoPackageBytes": {},
+    "elapsedMs": 173
+  },
+  "aigc": null,
+  "stage": "18.3b-r1",
+  "commit": "2b8e9fb8a93b06faf76b9feef857a8f1201e25b3",
+  "protected160": "160/160",
+  "protectedSha": "183fd4f8a02752054a05751b9d30341c54aeac659314e0af830accceca3d76f0",
+  "routes": "v17-regression-pass",
+  "routeChecks": 14,
+  "routeReport": "v17-routes/audit_report.json",
+  "build": {
+    "errors": 0,
+    "chunkWarnings": 0,
+    "base": "./"
+  },
+  "distLedger": {
+    "v17": 21116986,
+    "packs": 48706,
+    "fonts": 1861666,
+    "v18": 394766,
+    "lightmaps": 0,
+    "posters": 0,
+    "magazine": 0,
+    "total": 23422124,
+    "jsCssBytes": 1713749,
+    "packsVideoBytes": 0,
+    "maxPackVideoBytes": 0,
+    "posterCount": 0,
+    "maxPosterBytes": 0,
+    "posterMeanBytes": 0
+  },
+  "disk": {
+    "b0Bytes": 4033513826,
+    "currentBytes": 5054880637,
+    "incrementBytes": 1021366811,
+    "incrementNoNodeModulesBytes": 990721862,
+    "gitPackDeltaBytes": 14479360,
+    "cDriveDeltaBytes": 0,
+    "cDriveFreeDeltaBytes": -499712,
+    "cTempHitBytes": 0,
+    "envRedirectOk": true
+  },
+  "identicalV17DistFiles": 791,
+  "cost": "¥0",
+  "outbound": "无",
+  "tests": {
+    "passed": 16,
+    "failed": 0,
+    "skipped": 0
+  },
+  "specimen": null,
+  "planningCommit": "7e1479e89ea85df7fd3aa39955000d6a49d2089e",
+  "gate18DiskPrecheck": {
+    "b0Bytes": 4033513826,
+    "currentBytes": 4907879313,
+    "incrementBytes": 874365487,
+    "incrementNoNodeModulesBytes": 843720538,
+    "gitPackDeltaBytes": 10126336,
+    "cDriveDeltaBytes": 6049792,
+    "pendingCleanupBytes": 912414434,
+    "pendingCleanupNoNodeModulesBytes": 912414434,
+    "projectedIncrementBytes": -38048947,
+    "projectedIncrementNoNodeModulesBytes": -68693896
+  },
+  "v17DistNoticeChange": "Append-only V18 OFL-1.1 section, preserves frozen V17 notice bytes",
+  "dependencies": {
+    "fontkit": {
+      "version": "3.0.0",
+      "license": "MIT"
+    },
+    "subset-font": {
+      "version": "2.10.0",
+      "license": "MIT"
+    }
+  },
+  "selection": {
+    "display": "Smiley Sans",
+    "body": "Noto Serif CJK SC",
+    "interface": "Zhuque Fangsong",
+    "hand": "LXGW WenKai",
+    "caption": "Fraunces",
+    "numbers": "IBM Plex Mono",
+    "captionSmallCaps": "uppercase + .08em letter spacing",
+    "deployment": "local production font assets; stage 19.3 binds site typography"
+  },
+  "documentedCoverage": {
+    "zhuque": {
+      "requested": 360,
+      "missing": [],
+      "missingRatePercent": 0.0,
+      "eligibleAsTitle": true
+    },
+    "smiley": {
+      "requested": 360,
+      "missing": [],
+      "missingRatePercent": 0.0,
+      "eligibleAsTitle": true
+    }
+  }
+}

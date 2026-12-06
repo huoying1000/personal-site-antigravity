@@ -7,8 +7,8 @@ import { jsonBytes } from './outputs.mjs';
 
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const json = path => JSON.parse(readFileSync(path, 'utf8'));
-const cjk = face => /^F[123]-/.test(face);
-const displayNames = { F1: 'V18 Serif', F2: 'V18 Sans', F3: 'V18 Hand', F4: 'V18 Garamond', F5: 'V18 Mono' };
+const cjk = face => /^F[1236]-/.test(face);
+const displayNames = { F1: 'V18 Serif', F2: 'V18 Fangsong', F3: 'V18 Hand', F4: 'V18 Fraunces', F5: 'V18 Mono', F6: 'V18 Display' };
 const requiredFeatures = ['vert', 'vrt2', 'smcp', 'kern'];
 const smallerFeatures = ['kern', 'liga', 'vert', 'vrt2', 'locl', 'ccmp'];
 export const limits = { slice: 60_000, first: 60_000, all: 4_500_000, video: 6_000_000, packs: 17_000_000 };
@@ -63,7 +63,7 @@ export function fontDemand(repo, entries, mode = 0) {
   const values = {
     body: [content, pieces, legacy, profiles, ...entries.map(entry => entry.data)].flatMap(strings),
     interface: ui,
-    titles: [...content.stories, ...pieces, ...entries.map(entry => entry.data)].map(item => item.title),
+    titles: [...content.stories, ...pieces, ...legacy.cards.filter(card => card.kind === "story"), ...entries.map(entry => entry.data)].map(item => item.title),
     peopleIndex: people.flatMap(person => [person.label, person.top, person.span]),
     artifacts: data('artifact').flatMap(item => [item.role, item.note]),
     clippings: data('ephemera').flatMap(item => [item.kind, item.medium, item.credit]),
@@ -85,10 +85,11 @@ export function fontDemand(repo, entries, mode = 0) {
     const first = scope.firstScreen.find(item => item.face === face);
     const firstCodes = points([first?.caption ? (captions[first.caption] ?? first.text) : first?.text]);
     const selectors = scope.faces[face];
-    const chosen = selectors.flatMap(key => mode === 2 && key === 'interface' && ['F1-600', 'F2-700'].includes(face)
+    const chosen = selectors.flatMap(key => mode === 2 && key === 'interface' && face === 'F2-400'
       ? ui.filter(text => Array.from(text).length <= 12) : values[key]);
-    const requested = distinct([...basic, ...firstCodes, ...points(chosen), ...(cjk(face) ? punctuation : [])]);
-    return [face, { requested, first: firstCodes, charsetSha256: hash(glyphs(requested)), level1 }];
+    const common = face === 'F5-400' ? basic.filter(code => /[A-Za-z0-9]/.test(String.fromCodePoint(code))) : basic;
+    const requested = distinct([...common, ...firstCodes, ...points(chosen), ...(cjk(face) ? punctuation : [])]);
+    return [face, { requested, first: firstCodes, title: points([...values.titles, ...scope.firstScreen.map(rule => captions[rule.caption] ?? rule.text)]), charsetSha256: hash(glyphs(requested)), level1 }];
   }));
 }
 
@@ -154,9 +155,14 @@ async function sliceFace(entry, original, source, request, cache, mode) {
   const { face } = entry;
   const font = readFont(original);
   const sourceSha = source === original ? entry.sha256 : hash(source);
-  if (Object.keys(font.variationAxes).length) throw new Error(face + ' 必须是静态源字体');
+  if (Object.keys(readFont(source).variationAxes).length) throw new Error(face + ' 必须是静态源字体');
   const covered = new Set(font.characterSet);
   const missing = request.requested.filter(code => !covered.has(code));
+  if (face === 'F6-400') {
+    const selected = request.title;
+    const absent = selected.filter(code => !covered.has(code));
+    if (absent.length / selected.length > .005) throw new Error(face + ' 标题缺字超 0.5%: ' + glyphs(absent));
+  }
   const first = request.first.filter(code => covered.has(code));
   const remaining = request.requested.filter(code => covered.has(code) && !first.includes(code));
   const slices = [];
@@ -175,7 +181,7 @@ async function sliceFace(entry, original, source, request, cache, mode) {
       const selected = remaining.slice(start, start + count);
       const bytes = await subset(entry, source, sourceSha, selected, cache, mode);
       if (bytes.length <= limits.slice) {
-        store(String(n).padStart(2, '0'), bytes, ranges(selected, first));
+        store(String(n).padStart(2, '0'), bytes, face === 'F5-400' ? selected.map(code => 'U+' + cp(code)) : ranges(selected, first));
         start += count;
         break;
       }
@@ -189,6 +195,9 @@ async function sliceFace(entry, original, source, request, cache, mode) {
     if (bytes.length > limits.slice) throw new Error(face + ' 首屏切片超过 60 kB');
     store('first', bytes, first.map(code => 'U+' + cp(code)));
     firstScreen = slices.at(-1);
+  }
+  if (face === 'F4-400' && !fontFeatures(font).includes('smcp')) {
+    css.push('.v18-caption-small-caps { font-variant-caps: normal; text-transform: uppercase; letter-spacing: .08em; }');
   }
   const cssPath = face + '.css';
   const cssBytes = Buffer.from(css.join('\n') + '\n');
@@ -219,6 +228,10 @@ const managedFonts = /^(?:index\.v1\.json|F\d-\d+i?\.css|F\d-\d+i?\/F\d-\d+i?-(?
 
 export async function planFonts({ repo, entries, check, err }) {
   const lock = json(join(repo, 'tools/fonts/fonts.lock.json'));
+  const families = new Set(lock.faces.map(face => face.family));
+  if (families.size > 6 || (families.size === 6 && !lock.faces.some(face => face.face === 'F5-400'))) {
+    throw err(6, 5, 'fonts', '', '字体家族数超过 §4.7，或缺少限定为英文与数字的编号字体', '复核字体锁');
+  }
   const destination = join(repo, 'site/public/fonts');
   const indexPath = join(destination, 'index.v1.json');
   const notices = lock.faces.length ? [
@@ -253,7 +266,7 @@ export async function planFonts({ repo, entries, check, err }) {
   mkdirSync(cache, { recursive: true });
   const inputs = lock.faces.map(entry => {
     const path = join(originalFontDir(repo), entry.filename);
-    const renamed = entry.webName ? join(cache, entry.face + '-' + entry.sha256 + '-web.otf') : path;
+    const renamed = entry.webName || entry.staticAxes ? join(cache, entry.face + '-' + entry.sha256 + '-web.otf') : path;
     if (!existsSync(path) || !existsSync(renamed)) {
       throw err(6, 5, path, '', '缺少锁定的字体源文件', '先运行 python tools/fonts/fetch_fonts.py');
     }

@@ -46,32 +46,39 @@ def write_atomic(target, contents):
         scratch.unlink(missing_ok=True)
 
 
-def rename_web(face, data):
+def prepare_web(face, data):
     """Use the site's family name for the modified OFL font with IBM's reserved name."""
     from fontTools.ttLib import TTFont
 
-    family = face["webName"]
-    full = family + " Regular"
-    postscript = family.replace(" ", "") + "-Regular"
     with TTFont(BytesIO(data), recalcTimestamp=False) as font:
-        table = font["name"]
-        labels = {1: family, 2: "Regular", 3: postscript, 4: full, 6: postscript,
-                  16: family, 17: "Regular", 18: full, 20: postscript, 21: family, 22: "Regular", 25: postscript}
-        for record in table.names:
-            if record.nameID in labels:
-                record.string = labels[record.nameID]
-        if "CFF " in font:
-            cff = font["CFF "].cff
-            cff.fontNames[:] = [postscript] * len(cff.fontNames)
-            for top in cff.topDictIndex:
-                top.FullName = full
-                top.FamilyName = family
-                if hasattr(top, "FontName"):
-                    top.FontName = postscript
+        if axes := face.get("staticAxes"):
+            from fontTools.varLib.instancer import instantiateVariableFont
+            instantiateVariableFont(font, axes, inplace=True)
+        if face.get("webName"):
+            rename_font(font, face["webName"], face.get("webStyle", "Regular"))
         output = BytesIO()
         font.save(output)
     CACHE.mkdir(parents=True, exist_ok=True)
     write_atomic(CACHE / f"{face['face']}-{face['sha256']}-web.otf", output.getvalue())
+
+
+def rename_font(font, family, style):
+    full = family + " " + style
+    postscript = family.replace(" ", "") + "-" + style
+    table = font["name"]
+    labels = {1: family, 2: style, 3: postscript, 4: full, 6: postscript,
+              16: family, 17: style, 18: full, 20: postscript, 21: family, 22: style, 25: postscript}
+    for record in table.names:
+        if record.nameID in labels:
+            record.string = labels[record.nameID]
+    if "CFF " in font:
+        cff = font["CFF "].cff
+        cff.fontNames[:] = [postscript] * len(cff.fontNames)
+        for top in cff.topDictIndex:
+            top.FullName = full
+            top.FamilyName = family
+            if hasattr(top, "FontName"):
+                top.FontName = postscript
 
 
 def main():
@@ -86,9 +93,10 @@ def main():
         if not valid(data, face):
             raise ValueError(f"Font receipt mismatch: {face['face']}")
         if not path.exists() or path.read_bytes() != data:
+            path.parent.mkdir(parents=True, exist_ok=True)
             write_atomic(path, data)
-        if face.get("webName"):
-            rename_web(face, data)
+        if face.get("webName") or face.get("staticAxes"):
+            prepare_web(face, data)
         print(face["face"], len(data), face["sha256"], flush=True)
 
 

@@ -25,7 +25,8 @@ const err = (step, code, path) => Object.assign(new Error(String(path)), { step,
 test('all official faces, disjoint ranges, 3500 WenKai glyphs and OpenType features', { skip }, () => {
   const index = json(join(fonts, 'index.v1.json'));
   const demands = fontDemand(root, entries, index.mode);
-  assert.equal(index.stats.fontFamilies, 5);
+  assert.equal(index.stats.fontFamilies, 6);
+  assert.deepEqual(Object.keys(index.faces).filter(face => index.faces[face].firstScreen), ["F4-400i","F6-400"]);
   assert.ok(index.stats.firstScreenFontBytes > 0 && index.stats.firstScreenFontBytes <= limits.first);
   assert.ok(index.stats.fontsBytes < limits.all);
   let actualSize = readFileSync(join(fonts, 'index.v1.json')).length;
@@ -53,9 +54,15 @@ test('all official faces, disjoint ranges, 3500 WenKai glyphs and OpenType featu
         const [low, high = low] = range.slice(2).split('-').map(n => Number.parseInt(n, 16));
         ranges.push([low, high]);
       }
-      if (face === 'F5-400') assert.equal(subset.familyName, 'V18 Mono');
+      if (face === 'F5-400') {
+        assert.equal(subset.familyName, 'V18 Mono');
+        for (const code of subset.characterSet) assert.match(String.fromCodePoint(code), /^[A-Za-z0-9]$/);
+      }
+      if (face === 'F6-400') assert.equal(subset.familyName, 'V18 Display');
+      assert.deepEqual(Object.keys(subset.variationAxes), []);
     }
     const requested = demands.get(face).requested;
+    if (face === "F6-400") assert.ok(demands.get(face).title.filter(code => !availableCodes.has(code)).length / demands.get(face).title.length <= .005);
     for (const code of requested.filter(code => availableCodes.has(code))) {
       assert.ok(coverage.has(code), face + ' missing U+' + code.toString(16));
     }
@@ -69,6 +76,8 @@ test('all official faces, disjoint ranges, 3500 WenKai glyphs and OpenType featu
       }
     }
   }
+  assert.match(readFileSync(join(fonts, index.faces['F4-400'].css), 'utf8'),
+    /\.v18-caption-small-caps.*text-transform: uppercase; letter-spacing:/);
   assert.equal(actualSize, index.stats.fontsBytes);
 });
 
