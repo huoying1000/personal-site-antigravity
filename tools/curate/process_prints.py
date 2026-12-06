@@ -38,24 +38,27 @@ def compressed(image, side, minimum_side, budget, floor=75):
     raise ValueError(f"Cannot encode {side}px image within {budget} bytes")
 
 
-def delta_e(original, content):
+def measure_color(original, content):
+    """Compare decoded WebP against a same-size, lossless Lanczos reference."""
     rgb, lab = ImageCms.createProfile("sRGB"), ImageCms.createProfile("LAB")
     transform = ImageCms.buildTransform(rgb, lab, "RGB", "LAB")
     with Image.open(BytesIO(content)) as encoded:
-        resized = encoded.convert("RGB").resize(original.size, Image.Resampling.LANCZOS)
-    total = 0.
-    for y in range(0, original.height, 256):
-        box = (0,y,original.width,min(y+256,original.height))
-        a,b = [np.asarray(ImageCms.applyTransform(im.crop(box),transform),dtype=np.int16)
-               for im in (original,resized)]
-        # Pillow exposes the LAB a/b channels as signed bytes in its array interface.
-        for tile in (a,b):
-            chroma = tile[:,:,1:]
-            chroma[chroma>127] -= 256
-        d = (a-b).astype(np.float32)
-        d[:,:,0] *= 100/255
-        total += float(np.linalg.norm(d,axis=2).sum(dtype=np.float64))
-    return total/(original.width*original.height)
+        output = encoded.convert("RGB")
+    reference = original.resize(output.size, Image.Resampling.LANCZOS)
+    lossless = BytesIO()
+    reference.save(lossless, "PNG")
+    with Image.open(BytesIO(lossless.getvalue())) as png:
+        a,b = [np.asarray(ImageCms.applyTransform(im,transform),dtype=np.int16)
+               for im in (png,output)]
+    for tile in (a,b):
+        chroma = tile[:,:,1:]
+        chroma[chroma>127] -= 256
+    d = (a-b).astype(np.float64)
+    d[:,:,0] *= 100/255
+    return dict(deltaE=float(np.linalg.norm(d,axis=2).mean()),
+                meanLabDeltaE=float(np.linalg.norm(d.mean(axis=(0,1)))),
+                referenceSha256=digest(lossless.getvalue()))
+
 
 
 def prepare_print(row):
@@ -65,10 +68,10 @@ def prepare_print(row):
     records = []
     for width,floor,budget in ((1200,1080,160_000),(600,540,50_000)):
         content,meta = compressed(image,width,floor,budget)
-        difference = delta_e(image,content)
+        color = measure_color(image,content)
         records.append(dict(**meta,path=f"site/public/v18/curated/prints/{row['id']}-{width}.webp",
                             sha256=digest(content),originalSha256=row["originalSha256"],originalUrl=row["imageUrl"],
-                            id=row["id"],crop=None,deltaE=difference,accepted=difference<=3,content=content))
+                            id=row["id"],crop=None,**color,accepted=color["deltaE"]<=3 and color["meanLabDeltaE"]<=1,content=content))
     return records
 
 

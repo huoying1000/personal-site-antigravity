@@ -17,7 +17,7 @@ import gen_postmarks
 import gen_prints
 from _common import EVIDENCE, MANIFEST, PUBLIC, ROOT
 
-SCRIPTS = (gen_prints, normals, gen_exlibris, gen_postmarks)
+SCRIPTS = (gen_prints, gen_exlibris, gen_postmarks)
 
 
 def hashes(root):
@@ -45,7 +45,8 @@ class EditionTests(unittest.TestCase):
                 for script in SCRIPTS[1:]:
                     script.generate(root)
             self.assertEqual(hashes(Path(first)),hashes(Path(second)))
-            self.assertEqual((Path(first)/MANIFEST).read_bytes(),(ROOT/MANIFEST).read_bytes())
+            generated=json.loads((Path(first)/MANIFEST).read_bytes())
+            self.assertEqual(generated,[row for row in rows if not row.get("retired")])
 
     def test_registry(self):
         manifest=json.loads((ROOT/MANIFEST).read_bytes())
@@ -60,6 +61,9 @@ class EditionTests(unittest.TestCase):
             self.assertGreaterEqual(r["seed"],0)
             for out in r["outputs"]:
                 path=ROOT/out["path"]
+                if r.get("retired"):
+                    self.assertFalse(path.exists(),path)
+                    continue
                 self.assertNotIn(path,outputs)
                 outputs.add(path)
                 self.assertEqual(path.stat().st_size,out["bytes"])
@@ -88,15 +92,19 @@ class EditionTests(unittest.TestCase):
 
     def test_normals(self):
         bounds={"paper-cotton":(2,4),"paper-laid":(2,4),"linen":(6,10),"kraft":(4,7)}
-        for name,m in normal_metrics().items():
-            with self.subTest(name=name):
-                self.assertLessEqual(max(m["seamRows"],m["seamColumns"]),1.5)
-                self.assertLessEqual(m["errorDeg"],2)
-                self.assertTrue(bounds[name][0]<=m["slopeDeg"]<=bounds[name][1])
-                path=ROOT/PUBLIC/"normals"/(name+"-n.webp")
-                self.assertLessEqual(path.stat().st_size,110000)
-                with Image.open(path) as im:
-                    self.assertEqual(im.size,(512,512))
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp=Path(tmp)
+            normals.generate(tmp)
+            for name,m in normal_metrics(tmp).items():
+                with self.subTest(name=name):
+                    self.assertLessEqual(max(m["seamRows"],m["seamColumns"]),1.5)
+                    self.assertLessEqual(m["errorDeg"],2)
+                    self.assertTrue(bounds[name][0]<=m["slopeDeg"]<=bounds[name][1])
+                    path=tmp/PUBLIC/"normals"/(name+"-n.webp")
+                    self.assertLessEqual(path.stat().st_size,110000)
+                    with Image.open(path) as im:
+                        self.assertEqual(im.size,(512,512))
+                    self.assertFalse((ROOT/PUBLIC/"normals"/path.name).exists())
 
     def test_prints(self):
         candidates=list((ROOT/EVIDENCE/"candidates").glob("*.webp"))

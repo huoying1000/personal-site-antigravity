@@ -90,6 +90,7 @@ class CandidateTests(unittest.TestCase):
                 self.assertIn(row["id"],picks)
                 self.assertIsNone(row["crop"])
                 self.assertLessEqual(row["deltaE"],3)
+                self.assertLessEqual(row["meanLabDeltaE"],1)
             elif "/textures/" in row["path"]:
                 self.assertLessEqual(max(row["seamRatios"]),1.5)
                 self.assertLessEqual(row["bytes"],160_000 if row["dimensions"][0]==1024 else 50_000)

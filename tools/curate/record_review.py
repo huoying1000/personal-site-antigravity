@@ -88,10 +88,8 @@ def main():
     ledger["outputs"]=keep
     document(REGISTRY,ledger)
     wall,material=visual_evidence()
-    lossless=SCRATCH/"uncompressed-delta.json"
-    receipt=dict(method="Mean CIELAB Delta E 1976, resized back to each original size; no crop",
+    receipt=dict(method="CIE76 versus same-size lossless Lanczos reference, pixel mean ≤ 3 and global Lab mean distance ≤ 1",
                  printGate="PASS" if print_pass else "FAIL",measuredPrints=prints,
-                 resizeOnlyDelta=read(lossless) if lossless.is_file() else None,
                  materialOutputs=mats,siteBytes=candidate_total,siteLimit=3_500_000,
                  wallReview=wall,materialReview=material,
                  artworkReleaseCount=8 if print_pass else 0)

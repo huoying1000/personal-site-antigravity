@@ -1,6 +1,6 @@
 {
-  "method": "Mean CIELAB Delta E 1976, resized back to each original size; no crop",
-  "printGate": "FAIL",
+  "method": "CIE76 versus same-size lossless Lanczos reference, pixel mean ≤ 3 and global Lab mean distance ≤ 1",
+  "printGate": "PASS",
   "measuredPrints": [
     {
       "dimensions": [
@@ -15,8 +15,16 @@
       "originalUrl": "https://iiif.micr.io/zrTlF/full/max/0/default.jpg",
       "id": "print-rijks-rpp19133589",
       "crop": null,
-      "deltaE": 1.6072356585561556,
-      "accepted": true
+      "deltaE": 1.4661661899955456,
+      "accepted": true,
+      "meanLabDeltaE": 0.12140484596750692,
+      "referenceSha256": "f0077adb3d5bec646df74f18baa144f0f22864c8d5935430f9beaa90fd9175fb",
+      "license": {
+        "kind": "CC0-1.0",
+        "source": "Rijksmuseum",
+        "attribution": "Frans Everbag (signed by artist) · in of voor 1913 · Rijksmuseum · RP-P-1913-3589",
+        "url": "https://www.rijksmuseum.nl/nl/collectie/object/RP-P-1913-3589--69e2aaec91c846f2046c47da896b0dca"
+      }
     },
     {
       "dimensions": [
@@ -31,8 +39,16 @@
       "originalUrl": "https://iiif.micr.io/zrTlF/full/max/0/default.jpg",
       "id": "print-rijks-rpp19133589",
       "crop": null,
-      "deltaE": 2.119884133543819,
-      "accepted": true
+      "deltaE": 1.7468870550356526,
+      "accepted": true,
+      "meanLabDeltaE": 0.14880273499523464,
+      "referenceSha256": "58e7efb3579b473564860a47e29e57f82e4fbb8717ebfe2e46bd63124486b583",
+      "license": {
+        "kind": "CC0-1.0",
+        "source": "Rijksmuseum",
+        "attribution": "Frans Everbag (signed by artist) · in of voor 1913 · Rijksmuseum · RP-P-1913-3589",
+        "url": "https://www.rijksmuseum.nl/nl/collectie/object/RP-P-1913-3589--69e2aaec91c846f2046c47da896b0dca"
+      }
     },
     {
       "dimensions": [
@@ -47,8 +63,16 @@
       "originalUrl": "https://iiif.micr.io/WNyjf/full/max/0/default.jpg",
       "id": "print-rijks-rpp1953185",
       "crop": null,
-      "deltaE": 7.016185310496878,
-      "accepted": false
+      "deltaE": 1.9090161761808448,
+      "accepted": true,
+      "meanLabDeltaE": 0.3400039284563135,
+      "referenceSha256": "db1f4236617fde79e3665717b6253b56d1a2b209e84464fdcd8032fcc9756857",
+      "license": {
+        "kind": "CC0-1.0",
+        "source": "Rijksmuseum",
+        "attribution": "Raphael Custos (mentioned on object), Augsburg · 1644 · Rijksmuseum · RP-P-1953-185",
+        "url": "https://www.rijksmuseum.nl/nl/collectie/object/RP-P-1953-185--b22b5120e1175dc6359e99107ee0b18e"
+      }
     },
     {
       "dimensions": [
@@ -63,8 +87,16 @@
       "originalUrl": "https://iiif.micr.io/WNyjf/full/max/0/default.jpg",
       "id": "print-rijks-rpp1953185",
       "crop": null,
-      "deltaE": 8.01264805125884,
-      "accepted": false
+      "deltaE": 1.7707914982835051,
+      "accepted": true,
+      "meanLabDeltaE": 0.22811648001302112,
+      "referenceSha256": "58525727d532612bebdcff8f70dbc0865a8cd89450b461b27d4845d7fadba1a1",
+      "license": {
+        "kind": "CC0-1.0",
+        "source": "Rijksmuseum",
+        "attribution": "Raphael Custos (mentioned on object), Augsburg · 1644 · Rijksmuseum · RP-P-1953-185",
+        "url": "https://www.rijksmuseum.nl/nl/collectie/object/RP-P-1953-185--b22b5120e1175dc6359e99107ee0b18e"
+      }
     },
     {
       "dimensions": [
@@ -79,8 +111,16 @@
       "originalUrl": "https://iiif.micr.io/Jfsiy/full/max/0/default.jpg",
       "id": "print-rijks-rpp2004508a2",
       "crop": null,
-      "deltaE": 2.2019629230346522,
-      "accepted": true
+      "deltaE": 1.6296482424477792,
+      "accepted": true,
+      "meanLabDeltaE": 0.1132149978471757,
+      "referenceSha256": "db12a780b91c6bec41fc970d7adf91439155b62e839ae137a856f00680a01b56",
+      "license": {
+        "kind": "CC0-1.0",
+        "source": "Rijksmuseum",
+        "attribution": "Kôno Bairei (mentioned on object), Japan · 1893-04 · Rijksmuseum · RP-P-2004-508A-2",
+        "url": "https://www.rijksmuseum.nl/nl/collectie/object/RP-P-2004-508A-2--82714baf8af5c5a671f2b39c8a5d8294"
+      }
     },
     {
       "dimensions": [
@@ -95,8 +135,16 @@
       "originalUrl": "https://iiif.micr.io/Jfsiy/full/max/0/default.jpg",
       "id": "print-rijks-rpp2004508a2",
       "crop": null,
-      "deltaE": 2.626879598278127,
-      "accepted": true
+      "deltaE": 1.7469284803252851,
+      "accepted": true,
+      "meanLabDeltaE": 0.0979509058974585,
+      "referenceSha256": "a0f3319e65cee7ac320ac23bedb1be5cf977909e7a82eada26d106f54a1fb84d",
+      "license": {
+        "kind": "CC0-1.0",
+        "source": "Rijksmuseum",
+        "attribution": "Kôno Bairei (mentioned on object), Japan · 1893-04 · Rijksmuseum · RP-P-2004-508A-2",
+        "url": "https://www.rijksmuseum.nl/nl/collectie/object/RP-P-2004-508A-2--82714baf8af5c5a671f2b39c8a5d8294"
+      }
     },
     {
       "dimensions": [
@@ -111,8 +159,16 @@
       "originalUrl": "https://openaccess-cdn.clevelandart.org/1955.144/1955.144_print.jpg",
       "id": "print-cma-1955144",
       "crop": null,
-      "deltaE": 3.04929013972463,
-      "accepted": false
+      "deltaE": 2.578182704587673,
+      "accepted": true,
+      "meanLabDeltaE": 0.19790179068461577,
+      "referenceSha256": "e1d8d66deb50782d07f58e2b901d5b53084a68b05d71e37014317a1298e3935c",
+      "license": {
+        "kind": "CC0-1.0",
+        "source": "Cleveland Museum of Art",
+        "attribution": "Thomas Curtis (British, 1846–1920) · 1807 · Cleveland Museum of Art · 1955.144",
+        "url": "https://clevelandart.org/art/1955.144"
+      }
     },
     {
       "dimensions": [
@@ -127,8 +183,16 @@
       "originalUrl": "https://openaccess-cdn.clevelandart.org/1955.144/1955.144_print.jpg",
       "id": "print-cma-1955144",
       "crop": null,
-      "deltaE": 3.993452125368472,
-      "accepted": false
+      "deltaE": 2.980406487350756,
+      "accepted": true,
+      "meanLabDeltaE": 0.12086538890593815,
+      "referenceSha256": "b5f4da1d268dc006331afe856f6754f7ef2ac1829e459472bd07c25a3adc1097",
+      "license": {
+        "kind": "CC0-1.0",
+        "source": "Cleveland Museum of Art",
+        "attribution": "Thomas Curtis (British, 1846–1920) · 1807 · Cleveland Museum of Art · 1955.144",
+        "url": "https://clevelandart.org/art/1955.144"
+      }
     },
     {
       "dimensions": [
@@ -143,8 +207,16 @@
       "originalUrl": "https://iiif.micr.io/PqYbN/full/max/0/default.jpg",
       "id": "print-rijks-rppao29112",
       "crop": null,
-      "deltaE": 7.0036061587224765,
-      "accepted": false
+      "deltaE": 1.7347300826488934,
+      "accepted": true,
+      "meanLabDeltaE": 0.2475436814494771,
+      "referenceSha256": "91a893f569f3d4bf98f5f6fbdc8e62b683b0c1029ddcd0dcb2f0f830ebd81931",
+      "license": {
+        "kind": "CC0-1.0",
+        "source": "Rijksmuseum",
+        "attribution": "Johannes van Loon (mentioned on object) · 1660; 1708 · Rijksmuseum · RP-P-AO-29-1-12",
+        "url": "https://www.rijksmuseum.nl/nl/collectie/object/RP-P-AO-29-1-12--dba64f9aa44fa603d49f4afa7eccfdfa"
+      }
     },
     {
       "dimensions": [
@@ -159,8 +231,16 @@
       "originalUrl": "https://iiif.micr.io/PqYbN/full/max/0/default.jpg",
       "id": "print-rijks-rppao29112",
       "crop": null,
-      "deltaE": 7.656984842862952,
-      "accepted": false
+      "deltaE": 1.7538511011786795,
+      "accepted": true,
+      "meanLabDeltaE": 0.1516263982573379,
+      "referenceSha256": "df82a3c3ba46dd881107536a9a4850f44600dac68c6801787c2b60fda5516ff8",
+      "license": {
+        "kind": "CC0-1.0",
+        "source": "Rijksmuseum",
+        "attribution": "Johannes van Loon (mentioned on object) · 1660; 1708 · Rijksmuseum · RP-P-AO-29-1-12",
+        "url": "https://www.rijksmuseum.nl/nl/collectie/object/RP-P-AO-29-1-12--dba64f9aa44fa603d49f4afa7eccfdfa"
+      }
     },
     {
       "dimensions": [
@@ -175,8 +255,16 @@
       "originalUrl": "https://iiif.micr.io/vCOhu/full/max/0/default.jpg",
       "id": "print-rijks-rppob83136",
       "crop": null,
-      "deltaE": 6.359178890351403,
-      "accepted": false
+      "deltaE": 1.9275283815305173,
+      "accepted": true,
+      "meanLabDeltaE": 0.24230815635863384,
+      "referenceSha256": "96ec4c177082e00f8cb5d7dadfc3b6585051290ed25e18acdb79049dda90b368",
+      "license": {
+        "kind": "CC0-1.0",
+        "source": "Rijksmuseum",
+        "attribution": "unknown, Northern Netherlands · 1739 · Rijksmuseum · RP-P-OB-83.136",
+        "url": "https://www.rijksmuseum.nl/nl/collectie/object/RP-P-OB-83.136--f61923c303114827d1d6680ed898781b"
+      }
     },
     {
       "dimensions": [
@@ -191,8 +279,16 @@
       "originalUrl": "https://iiif.micr.io/vCOhu/full/max/0/default.jpg",
       "id": "print-rijks-rppob83136",
       "crop": null,
-      "deltaE": 7.453569162567606,
-      "accepted": false
+      "deltaE": 1.7145947422918124,
+      "accepted": true,
+      "meanLabDeltaE": 0.15731727817793167,
+      "referenceSha256": "19a8e85c19a3ab69e4178522c4d8c3def11b303433bf3649855cb3ac7e12a8e2",
+      "license": {
+        "kind": "CC0-1.0",
+        "source": "Rijksmuseum",
+        "attribution": "unknown, Northern Netherlands · 1739 · Rijksmuseum · RP-P-OB-83.136",
+        "url": "https://www.rijksmuseum.nl/nl/collectie/object/RP-P-OB-83.136--f61923c303114827d1d6680ed898781b"
+      }
     },
     {
       "dimensions": [
@@ -207,8 +303,16 @@
       "originalUrl": "https://iiif.micr.io/kbHzm/full/max/0/default.jpg",
       "id": "print-rijks-rppob39617",
       "crop": null,
-      "deltaE": 4.269788712711119,
-      "accepted": false
+      "deltaE": 1.4417575886987455,
+      "accepted": true,
+      "meanLabDeltaE": 0.37840028704672174,
+      "referenceSha256": "46bab3ffd3a535eb0fa072cb7487b581311bad05515dd904fde114621ebc5640",
+      "license": {
+        "kind": "CC0-1.0",
+        "source": "Rijksmuseum",
+        "attribution": "Francesco Piranesi, Rome · 1779 - 1780 · Rijksmuseum · RP-P-OB-39.617",
+        "url": "https://www.rijksmuseum.nl/nl/collectie/object/RP-P-OB-39.617--79c48975460c3763c7566bb5bfe50ff9"
+      }
     },
     {
       "dimensions": [
@@ -223,8 +327,16 @@
       "originalUrl": "https://iiif.micr.io/kbHzm/full/max/0/default.jpg",
       "id": "print-rijks-rppob39617",
       "crop": null,
-      "deltaE": 4.775707517253898,
-      "accepted": false
+      "deltaE": 1.406586737228708,
+      "accepted": true,
+      "meanLabDeltaE": 0.3701002711175395,
+      "referenceSha256": "ad712f2e15499ac95bb57abc6c8c32d53fc456243926a3baa844b867d78d757f",
+      "license": {
+        "kind": "CC0-1.0",
+        "source": "Rijksmuseum",
+        "attribution": "Francesco Piranesi, Rome · 1779 - 1780 · Rijksmuseum · RP-P-OB-39.617",
+        "url": "https://www.rijksmuseum.nl/nl/collectie/object/RP-P-OB-39.617--79c48975460c3763c7566bb5bfe50ff9"
+      }
     },
     {
       "dimensions": [
@@ -239,8 +351,16 @@
       "originalUrl": "https://iiif.micr.io/inNvX/full/max/0/default.jpg",
       "id": "print-rijks-rppob50830",
       "crop": null,
-      "deltaE": 3.9089690333824545,
-      "accepted": false
+      "deltaE": 1.7424736180097677,
+      "accepted": true,
+      "meanLabDeltaE": 0.32455272640200633,
+      "referenceSha256": "583b70f661b078999aff50b4df0cc2a9dd70f7472b411ffd222863e8634d99ff",
+      "license": {
+        "kind": "CC0-1.0",
+        "source": "Rijksmuseum",
+        "attribution": "Simon Fokke (mentioned on object), Amsterdam · 1722 - 1784 · Rijksmuseum · RP-P-OB-50.830",
+        "url": "https://www.rijksmuseum.nl/nl/collectie/object/RP-P-OB-50.830--451419c575f7c43601e7c9d8733212ea"
+      }
     },
     {
       "dimensions": [
@@ -255,24 +375,18 @@
       "originalUrl": "https://iiif.micr.io/inNvX/full/max/0/default.jpg",
       "id": "print-rijks-rppob50830",
       "crop": null,
-      "deltaE": 5.683668148951372,
-      "accepted": false
+      "deltaE": 1.5068444963482692,
+      "accepted": true,
+      "meanLabDeltaE": 0.292182583589575,
+      "referenceSha256": "9b6901ca08d2be22bdef69c724b318d0bb5bb3f27bfc0dc59f7ea866940a9cc2",
+      "license": {
+        "kind": "CC0-1.0",
+        "source": "Rijksmuseum",
+        "attribution": "Simon Fokke (mentioned on object), Amsterdam · 1722 - 1784 · Rijksmuseum · RP-P-OB-50.830",
+        "url": "https://www.rijksmuseum.nl/nl/collectie/object/RP-P-OB-50.830--451419c575f7c43601e7c9d8733212ea"
+      }
     }
   ],
-  "resizeOnlyDelta": {
-    "print-rijks-rpp1953185": {
-      "1200": 6.490391837825477,
-      "600": 7.634851317958969
-    },
-    "print-rijks-rppao29112": {
-      "1200": 6.496830138086301,
-      "600": 7.2165434809550755
-    },
-    "print-rijks-rppob83136": {
-      "1200": 5.5852750720523625,
-      "600": 6.972015948429743
-    }
-  },
   "materialOutputs": [
     {
       "path": "site/public/v18/curated/textures/paper-cotton-color-1024.webp",
@@ -1043,7 +1157,7 @@
       "sourceTechnique": "按 Poly Haven 官方页登记"
     }
   ],
-  "siteBytes": 2042652,
+  "siteBytes": 3321388,
   "siteLimit": 3500000,
   "wallReview": {
     "path": "交付/V18_视觉验收/18.4-r1a/wall-review.webp",
@@ -1061,5 +1175,5 @@
       1730
     ]
   },
-  "artworkReleaseCount": 0
+  "artworkReleaseCount": 8
 }

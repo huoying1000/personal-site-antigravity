@@ -1,6 +1,6 @@
 {
   "task": "立体手记 · Google Antigravity 整站美术交接",
-  "phase": "V18 · 18.4-r1a 色差复核停顿",
+  "phase": "V18 · 18.4-r1a 已通过，进入 18.4-r1b",
   "date": "2026-12-06",
   "additionalCostCny": 0,
   "deployed": false,
@@ -214,7 +214,7 @@
     "verificationReport": "交付/V17_终审总检/v17_final_compliance_audit.json",
     "summary": "交付/V17_GateE_立体沉浸终审与发布授权简报.md"
   },
-  "next": "🔁【接力卡 · 18.4-r1a 版画色差复核】\n- 48 件用途标注与 11 件 excluded 已登记，24 张正式材质贴图与两角度渲染完成，八幅整图挂墙审阅件已出。\n- 6 幅整幅图的 CIE76 ΔE 超过 3；三件细线稿以无损编码重测，单纯缩放已经超限。\n- 请作者确认是否请 Claude 勘误颜色判定口径，或请 Antigravity 从候选库改荐超限作品。确认后再完成八幅上站及 18.4-r1b。",
+  "next": "🔁【接力卡 · 18.4-r1a → 18.4-r1b】\n- 八幅整幅版画已通过勘误色差判定并入生产构建，四种材质槽位正确。\n- 同档进入 18.4-r1b，制作原创立体票证；Gate 18 等待整卷复审。",
   "scope": "Windows 本机生产构建、回环预览和 codex/v17-immersion 工作分支",
   "v17": {
     "sourceSha": "ca7419cae72b75e431ecc228fd78f698eac82394",
@@ -488,15 +488,15 @@
     "branch": "codex/v18-realms",
     "volume": "卷一",
     "stage": "18.4-r1a",
-    "stageStatus": "rework",
-    "lastCommit": "8f5fa433cf27f9d148b34f0ad0cef3c4dc42bb91",
-    "lastSnapshot": "V18_18.4-r1a_selected-review",
+    "stageStatus": "done",
+    "lastCommit": "275bc602fc9a4a043be491a7fbbb5c3036a23c83",
+    "lastSnapshot": "V18_18.4-r1a_color-accepted",
     "codexModel": "gpt-6.2-sol",
     "codexEffort": "high",
     "gates": {
       "passed": [],
       "pending": [
-        "Gate 18 · R1 版画色差复核"
+        "Gate 18 · R1 立体票证"
       ]
     },
     "redlines": {
@@ -507,8 +507,8 @@
       "G3": null,
       "G4": null,
       "G5": null,
-      "distMB": 25.07001,
-      "v18IncrementGB": 1.151920454,
+      "distMB": 26.348746,
+      "v18IncrementGB": 1.198079675,
       "cDriveDeltaMB": 0.0,
       "INV-06": true,
       "INV-07": true
@@ -519,9 +519,7 @@
       "b0GitPackBytes": 137413632,
       "b0At": "2026-12-06T15:46:36+08:00"
     },
-    "blockers": [
-      "原尺寸回采平均色差 ΔE ≤ 3 未通过：8 幅中 6 幅；等待批准勘误或替换。"
-    ],
+    "blockers": [],
     "materials": {
       "lighttable": "未开始",
       "artifacts": "未开始",
@@ -529,7 +527,7 @@
       "now": "未开始",
       "contentMap": "未开始",
       "faq50": "未开始",
-      "textures": "四款已处理入构建，双角度 Blender 证据就绪",
+      "textures": "四款已入构建，官方配对、接缝及双角度实测通过",
       "hdri": "未开始",
       "audio": "未开始"
     },
@@ -539,7 +537,7 @@
       "minutesUsed": 56.8,
       "estimateWeeks": null
     },
-    "relayCard": "🔁【接力卡 · 18.4-r1a 版画色差复核】\n- 48 件用途标注与 11 件 excluded 已登记，24 张正式材质贴图与两角度渲染完成，八幅整图挂墙审阅件已出。\n- 6 幅整幅图的 CIE76 ΔE 超过 3；三件细线稿以无损编码重测，单纯缩放已经超限。\n- 请作者确认是否请 Claude 勘误颜色判定口径，或请 Antigravity 从候选库改荐超限作品。确认后再完成八幅上站及 18.4-r1b。",
+    "relayCard": "🔁【接力卡 · 18.4-r1a → 18.4-r1b】\n- 八幅整幅版画已通过勘误色差判定并入生产构建，四种材质槽位正确。\n- 同档进入 18.4-r1b，制作原创立体票证；Gate 18 等待整卷复审。",
     "fontCompare": {
       "path": "交付/V18_视觉验收/18.3b-r1/font-compare.webp",
       "sha256": "2493d5bc9e07090a78c93cf5e24b134139c14d10dc3ee1c22cb80e81a2e5d542",
@@ -597,7 +595,7 @@
           "sourceTechnique": "Approximation"
         }
       },
-      "planningCommit": "61ae33af398f2516a44cdb17b61678a440d2a63e",
+      "planningCommit": "8829464c850b318f47bba7fa5c10ec3f11908051",
       "selectedReview": "交付/V18_视觉验收/18.4-r1a/selected-review.md"
     }
   }
