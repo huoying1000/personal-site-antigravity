@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "guard:protected": "node scripts/protected-guard.mjs",
+    "prebuild": "node scripts/protected-guard.mjs",
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1 --port 4285 --strictPort"
   },

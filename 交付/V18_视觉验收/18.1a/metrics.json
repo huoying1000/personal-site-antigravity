@@ -1,0 +1,88 @@
+{
+  "tier": null,
+  "viewport": null,
+  "firstScreenBytes": null,
+  "posterMs": null,
+  "domEntryMs": null,
+  "firstFrameMs": null,
+  "tris": null,
+  "drawCalls": null,
+  "textureMiB": null,
+  "gpuResidentMiB": null,
+  "handoffPeakMiB": null,
+  "frameWorkP95": null,
+  "ledgerAfterRelease": null,
+  "rafPer10sIdle": null,
+  "overflowX": null,
+  "minTouchPx": null,
+  "contrastMin": null,
+  "faults": null,
+  "packSync": null,
+  "aigc": null,
+  "stage": "18.1a",
+  "commit": "5c7480c5f42b825c65a1602e2f214301991c20b4",
+  "testedWorkspaceFiles": {
+    ".gitattributes": "555aec7342b54fe7749b18fc6e70d6d8919c0a34dae9dcef4f37f25836b720d4",
+    "site/package.json": "c582f39cd25c70db11edc4640414dc584eecb5c3eba6d5e2581d863577f31689",
+    "site/scripts/protected-guard.mjs": "691efca125f49eb8b50df7237784ab4166f350d2f16f187a3b6d3b169a5d541a",
+    "tools/version.py": "d4049764e82b066448fbb09553374b59612a11acedc0a4cd96f908b2e59a92ca",
+    "tools/v18_env.ps1": "76be7cbc4afa795d55027f046969290dbd4ebf87225e3171746bfe8dab9b8d5c",
+    "tools/v18_disk_budget.py": "ce7ba2c5b2c169d2acc3114e06afab04042656b51b5d4c3d353609c7f58e747c",
+    "tools/v18_protected_guard.py": "6603e8827a3910c3a996afcbf5dce5e6fa1ca2b0ef90671ec8e0be67f95515ad",
+    "tools/protected-160.blobs": "4027fd66eada6a851a0a52dab4ae8605f2c602060fbbf0c02d9303b49c280ef1",
+    "tools/protected-160.sha256": "b1d4822b2c85621497cd63fcef4199c0967cebec9023b201152aa39dcd7fbd86"
+  },
+  "protected160": "160/160",
+  "protectedSha": "183fd4f8a02752054a05751b9d30341c54aeac659314e0af830accceca3d76f0",
+  "routes": "v17-regression-pass",
+  "routeChecks": 14,
+  "routeReport": "v17-routes/audit_report.json",
+  "build": {
+    "errors": 0,
+    "chunkWarnings": 0,
+    "base": "./"
+  },
+  "distLedger": {
+    "v17": 21111382,
+    "packs": 0,
+    "fonts": 0,
+    "v18": 0,
+    "lightmaps": 0,
+    "posters": 0,
+    "magazine": 0,
+    "total": 21111382,
+    "jsCssBytes": 1688655,
+    "packsVideoBytes": 0,
+    "maxPackVideoBytes": 0,
+    "posterCount": 0,
+    "maxPosterBytes": 0,
+    "posterMeanBytes": 0
+  },
+  "disk": {
+    "b0Bytes": 4033513826,
+    "currentBytes": 4033525900,
+    "incrementBytes": 12074,
+    "incrementNoNodeModulesBytes": 12074,
+    "gitPackDeltaBytes": 0,
+    "cDriveDeltaBytes": 4046848
+  },
+  "tests": {
+    "passed": 18,
+    "failed": 0
+  },
+  "guard": {
+    "accepted": "160/160",
+    "fixtures": "guard-fixtures.json",
+    "gatePython": "pass",
+    "samplesMs": [
+      333.5494,
+      309.3478,
+      318.2917
+    ],
+    "medianMs": 318.2917
+  },
+  "identicalV17DistFiles": 792,
+  "cost": "¥0",
+  "outbound": "无",
+  "cDriveSessionStart": "2026-12-06T15:44:30.4661682+08:00"
+}

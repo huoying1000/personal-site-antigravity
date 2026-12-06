@@ -1,0 +1,39 @@
+[
+  {
+    "case": "byte-change",
+    "exit": 3,
+    "path": "site/src/content.json",
+    "mismatches": [
+      {
+        "path": "site/src/content.json",
+        "expected": "97d75f4933729e2af37210a91750b7a7e140c9d2",
+        "actual": "a2baa9de2dac81829596ac669d2ce497a53c1178"
+      }
+    ],
+    "npmBuildExit": 3
+  },
+  {
+    "case": "extra-person",
+    "exit": 3,
+    "path": "site/public/people/人物999.json",
+    "mismatches": [
+      {
+        "path": "site/public/people/人物999.json",
+        "expected": "目录中无额外文件",
+        "actual": "存在"
+      }
+    ]
+  },
+  {
+    "case": "crlf",
+    "exit": 3,
+    "path": "site/src/scene/a31-public-ties.json",
+    "mismatches": [
+      {
+        "path": "site/src/scene/a31-public-ties.json",
+        "expected": "9146f466573bc1552ab04ec0e9c0328a37ead25b",
+        "actual": "4ad353ec7a0572f91c41f306b22fea1c9cad5ff6"
+      }
+    ]
+  }
+]

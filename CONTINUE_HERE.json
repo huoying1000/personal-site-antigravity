@@ -1,6 +1,6 @@
 {
   "task": "立体手记 · Google Antigravity 整站美术交接",
-  "phase": "V18 · 18.0",
+  "phase": "V18 · 18.1a 完成",
   "date": "2026-12-06",
   "additionalCostCny": 0,
   "deployed": false,
@@ -480,5 +480,64 @@
     },
     "complianceAudit": "交付/V17_终审总检/v17_final_compliance_audit.json",
     "layoutReport": "交付/V17_终审总检/17.3-r1-layout.json"
+  },
+  "v18": {
+    "schemaVersion": 1,
+    "constitution": "交付/V18_总控与双AI自动化协作总宪法_A1.md",
+    "constitutionBlob": "c0a9f5c69a1ca5c7afb9586708ae78d35d839087",
+    "branch": "codex/v18-realms",
+    "volume": "卷一",
+    "stage": "18.1a",
+    "stageStatus": "done",
+    "lastCommit": "5c7480c5f42b825c65a1602e2f214301991c20b4",
+    "lastSnapshot": "V18_18.1a_env-guard",
+    "codexModel": "gpt-6.2-sol",
+    "codexEffort": "medium",
+    "gates": {
+      "passed": [],
+      "pending": []
+    },
+    "redlines": {
+      "INV-01": true,
+      "INV-08": true,
+      "G1": null,
+      "G2": null,
+      "G3": null,
+      "G4": null,
+      "G5": null,
+      "distMB": 21.111382,
+      "v18IncrementGB": 1.2074e-05,
+      "cDriveDeltaMB": 4.046848
+    },
+    "disk": {
+      "b0Bytes": 4033513826,
+      "b0NodeModulesBytes": 80478125,
+      "b0GitPackBytes": 137413632,
+      "b0At": "2026-12-06T15:46:36+08:00"
+    },
+    "blockers": [],
+    "materials": {
+      "lighttable": "未开始",
+      "artifacts": "未开始",
+      "ephemera": "未开始",
+      "now": "未开始",
+      "contentMap": "未开始",
+      "faq50": "未开始",
+      "textures": "未开始",
+      "hdri": "未开始",
+      "audio": "未开始"
+    },
+    "schedule": {
+      "sessionsPerWeek": null,
+      "sessionsUsed": 1,
+      "minutesUsed": 4.1,
+      "estimateWeeks": null
+    },
+    "relayCard": {
+      "stage": "18.1a",
+      "next": "18.1b",
+      "model": "gpt-6.2-sol / medium",
+      "schedule": "作者表示会话次数灵活，未设置每周固定上限。"
+    }
   }
 }

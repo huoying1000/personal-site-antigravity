@@ -27,10 +27,13 @@ def safe_name(value):
 
 
 def snapshot_inputs():
-    for prefix in ("site/src", "site/public", "site/dist", "交付"):
+    optional = ("site/content-packs", "site/scripts")
+    for prefix in ("site/src", "site/public", "site/dist", "交付", *optional):
         root = work / prefix
         if root.is_symlink() or getattr(root, "is_junction", lambda: False)():
             raise ValueError("Snapshot root must be an ordinary folder: " + prefix)
+        if prefix in optional and not root.exists():
+            continue
         for file in root.rglob("*"):
             local = file.relative_to(work)
             if file.is_symlink() or getattr(file, "is_junction", lambda: False)():
