@@ -56,6 +56,13 @@
     {"key":"curated.minPerGroup","op":"ge","value":12,"clause":"卷一 18.4-r1a","fromStage":"18.4-r1a"},
     {"key":"curated.maxPrintDeltaE","op":"le","value":3,"clause":"卷一 18.4-r1a","fromStage":"18.4-r1a"},
     {"key":"curated.maxPrintMeanLabDeltaE","op":"le","value":1,"clause":"卷一 18.4-r1a","fromStage":"18.4-r1a"},
-    {"key":"curated.aigcAndCuratedSiteBytes","op":"le","value":3.5,"unit":"MB","clause":"卷一 18.4-r1a","fromStage":"18.4-r1a"}
+    {"key":"curated.aigcAndCuratedSiteBytes","op":"le","value":3.5,"unit":"MB","clause":"卷一 18.4-r1a","fromStage":"18.4-r1a"},
+    {"key":"ephemera.renderCount","op":"eq","value":14,"clause":"卷一 18.4-r1b","fromStage":"18.4-r1b"},
+    {"key":"ephemera.maxRenderBytes","op":"le","value":80,"unit":"kB","clause":"卷一 18.4-r1b","fromStage":"18.4-r1b"},
+    {"key":"ephemera.ocrCharacters","op":"eq","value":0,"clause":"卷一 18.4-r1b","fromStage":"18.4-r1b"},
+    {"key":"ephemera.deterministic","op":"eq","value":true,"clause":"卷一 18.4-r1b","fromStage":"18.4-r1b"},
+    {"key":"ephemera.transparency","op":"eq","value":true,"clause":"卷一 18.4-r1b","fromStage":"18.4-r1b"},
+    {"key":"ephemera.aigcTestsPassed","op":"ge","value":6,"clause":"卷一 18.4-r1b","fromStage":"18.4-r1b"},
+    {"key":"ephemera.curateTestsPassed","op":"eq","value":5,"clause":"卷一 18.4-r1b","fromStage":"18.4-r1b"}
   ]
 }

@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "交付/V18_视觉验收"
 THRESHOLDS = ROOT / "tools/v18_thresholds.json"
 PHASE_18 = ("18.1a", "18.1b", "18.2a", "18.2b", "18.3a", "18.3b", "18.4")
+PHASE_18_R1 = ("18.3b-r1", "18.4-r1a", "18.4-r1b")
 OPS = {"eq": operator.eq, "le": operator.le, "ge": operator.ge, "lt": operator.lt, "gt": operator.gt}
 SYMBOLS = {"eq": "=", "le": "≤", "ge": "≥", "lt": "<", "gt": ">"}
 SCALES = {"kB": 1_000, "MB": 1_000_000, "GB": 1_000_000_000, "MiB": 1_048_576,
@@ -77,7 +78,7 @@ def render(stage, rows):
 
 def stages_for_gate(gate):
     if gate == "18":
-        return PHASE_18
+        return tuple(sorted((*PHASE_18, *PHASE_18_R1), key=order))
     return sorted((p.name for p in EVIDENCE.iterdir() if p.is_dir() and re.fullmatch(
         rf"{gate}\.\d+[a-z]?(?:-r\d+[a-z]?)?", p.name)), key=order)
 
