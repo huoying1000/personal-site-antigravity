@@ -1,0 +1,55 @@
+{
+  "stage": "18.3b",
+  "verdict": "CONSTITUTION-CONFLICT",
+  "clause": "A1 §5.3 / 卷一 18.3b 字体源文件",
+  "lastAcceptedCommit": "9fb163d1902615b4cec82f29e94604146c6a2560",
+  "planningCommit": "1cc89688bc63a7b407fe98914a4b97c2c79098a1",
+  "baselineBytes": 4033513826,
+  "currentBytes": 4828349322,
+  "incrementNoNodeModulesBytes": 772316034,
+  "limitBytes": 800000000,
+  "remainingBytes": 27683966,
+  "sourceMetadata": "Official GitHub source file .size and release asset size, checked with gh api. No binaries downloaded for this preflight.",
+  "sources": [
+    {
+      "face": "F1-400",
+      "filename": "NotoSerifSC-Regular.otf",
+      "bytes": 11625800,
+      "source": "https://github.com/notofonts/noto-cjk/blob/Serif2.003/Serif/SubsetOTF/SC/NotoSerifSC-Regular.otf"
+    },
+    {
+      "face": "F1-600",
+      "filename": "NotoSerifSC-SemiBold.otf",
+      "bytes": 11771476,
+      "source": "https://github.com/notofonts/noto-cjk/blob/Serif2.003/Serif/SubsetOTF/SC/NotoSerifSC-SemiBold.otf"
+    },
+    {
+      "face": "F2-300",
+      "filename": "NotoSansSC-Light.otf",
+      "bytes": 8299104,
+      "source": "https://github.com/notofonts/noto-cjk/blob/Sans2.004/Sans/SubsetOTF/SC/NotoSansSC-Light.otf"
+    },
+    {
+      "face": "F2-700",
+      "filename": "NotoSansSC-Bold.otf",
+      "bytes": 8543168,
+      "source": "https://github.com/notofonts/noto-cjk/blob/Sans2.004/Sans/SubsetOTF/SC/NotoSansSC-Bold.otf"
+    },
+    {
+      "face": "F3-400",
+      "filename": "LXGWWenKai-Regular.ttf",
+      "bytes": 25928940,
+      "source": "https://github.com/lxgw/LxgwWenKai/releases/tag/v1.530"
+    }
+  ],
+  "sourceSubtotalBytes": 66168488,
+  "projectedMinimumBytes": 838484522,
+  "projectedMinimumOverageBytes": 38484522,
+  "excludesFromProjection": [
+    "EB Garamond static faces",
+    "IBM Plex Mono static face",
+    "derived WOFF2, CSS and test assets",
+    "18.3b snapshot"
+  ],
+  "snapshot18_3aSha256": "471decd53a853b376e3c8b1031bea4f879244f79ef0692d39f113fd1b6d3b088"
+}

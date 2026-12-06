@@ -1,6 +1,6 @@
 {
   "task": "立体手记 · Google Antigravity 整站美术交接",
-  "phase": "V18 · 18.3a 完成",
+  "phase": "V18 · 18.3b 磁盘预算待确认",
   "date": "2026-12-06",
   "additionalCostCny": 0,
   "deployed": false,
@@ -487,9 +487,9 @@
     "constitutionBlob": "9e1dee55dca329324190a0f944c121477bd4e474",
     "branch": "codex/v18-realms",
     "volume": "卷一",
-    "stage": "18.3a",
-    "stageStatus": "done",
-    "lastCommit": "3ea9f547dcda29c1c3e394180bd69f5b85a54134",
+    "stage": "18.3b",
+    "stageStatus": "waiting_author",
+    "lastCommit": "9fb163d1902615b4cec82f29e94604146c6a2560",
     "lastSnapshot": "V18_18.3a_images-index",
     "codexModel": "gpt-6.2-sol",
     "codexEffort": "high",
@@ -506,8 +506,8 @@
       "G4": null,
       "G5": null,
       "distMB": 21.160088,
-      "v18IncrementGB": 0.642070037,
-      "cDriveDeltaMB": 1.421312
+      "v18IncrementGB": 0.794835496,
+      "cDriveDeltaMB": 5.087232
     },
     "disk": {
       "b0Bytes": 4033513826,
@@ -515,7 +515,10 @@
       "b0GitPackBytes": 137413632,
       "b0At": "2026-12-06T15:46:36+08:00"
     },
-    "blockers": [],
+    "blockers": [
+      "CONSTITUTION-CONFLICT: A1 §5.3 / 卷一 18.3b。实测不含 node_modules 增量 772,316,034 B；当前安装口径下仅 5 份原字体即使下界达到 838,484,522 B，超过 800,000,000 B。",
+      "源文件尺寸及算式：交付/V18_视觉验收/18.3b/disk-preflight.json。Claude 接力：交付/V18_接力/18.3b_01.md。"
+    ],
     "materials": {
       "lighttable": "未开始",
       "artifacts": "未开始",
@@ -533,6 +536,6 @@
       "minutesUsed": 16.8,
       "estimateWeeks": null
     },
-    "relayCard": "🔁【接力卡 · 18.3a → 18.3b】\n- 刚完成：18.3a 已完成构建、保护校验和 V17 回归。\n- 下一步找：Codex\n- 模型与强度：gpt-6.2-sol / high\n- 复制下面这段发给它：\n  「读取进度看板与卷一，执行 18.3b。」\n- 需要一起给它的文件：无\n- 你（作者）需要做的事：同档连跑，无需切换。"
+    "relayCard": "🔁【接力卡 · 18.3a 已通过 → 18.3b 预算勘误】\n- 刚完成：18.3a 已推送 9fb163d，快照已验证。\n- 下一步找：Claude\n- 复制下面这段发给它：\n  「读取 交付/V18_接力/18.3b_01.md 与预算回执，核对原字体及阶段快照的留档口径和预算，交作者确认。」\n- 需要一起给它的文件：接力文件、预算回执、A1 §5.3 / §5.4、卷一 18.3b。\n- 你（作者）需要做的事：批准新口径后请 Codex 用 gpt-6.2-sol / high 从 18.3b 开工。"
   }
 }
