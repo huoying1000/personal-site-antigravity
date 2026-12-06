@@ -214,7 +214,7 @@
     "verificationReport": "交付/V17_终审总检/v17_final_compliance_audit.json",
     "summary": "交付/V17_GateE_立体沉浸终审与发布授权简报.md"
   },
-  "next": "🔁【接力卡 · 19.1b-r1 → 19.2】\n- 刚完成：19.1b-r1 已推送 86cef75，G2 校准与 Claude 复看均通过，作者竖屏机位要求已落实。\n- 下一步找：Codex\n- 模型与强度：gpt-6.2-astra / high\n- 复制下面这段发给它：\n  「读取卷二 19.2，完成三档自检、调度器、运行时降档和 KTX2 评估，校准 G3/G4。」\n- 需要一起给它的文件：卷二规划书、交付/V18_视觉验收/19.1b-r1/metrics.json\n- 你（作者）需要做的事：无。19.2 机测后由协调者派 Claude 逻辑与性能复核。",
+  "next": "🔁【接力卡 · 19.2 → 19.3a】\n- 刚完成：19.2 已推送 de194e1，G3/G4 校准通过，KTX2 评估保留 WebP，S-5 高 0／中 4／低 7。\n- 下一步找：Codex\n- 模型与强度：gpt-6.2-sol / high\n- 复制下面这段发给它：\n  「读取卷二 19.3a，完成静态入口、Poster 管线、分包与旧深链；按卷正文机测。」\n- 需要一起给它的文件：卷二规划书、交付/V18_视觉验收/19.2/metrics.json\n- 你（作者）需要做的事：无，由 Orca 切模型连跑。",
   "scope": "Windows 本机生产构建、回环预览和 codex/v17-immersion 工作分支",
   "v17": {
     "sourceSha": "ca7419cae72b75e431ecc228fd78f698eac82394",
@@ -487,10 +487,10 @@
     "constitutionBlob": "6d25e8602b6de4fdd4ecb1161bd7d5e47ac7b005",
     "branch": "codex/v18-realms",
     "volume": "卷二",
-    "stage": "19.1b-r1",
+    "stage": "19.2",
     "stageStatus": "done",
-    "lastCommit": "86cef75d4bd820fdae4ef49f0e1a0bf8ad778acc",
-    "lastSnapshot": "V18_19.1b-r1_handoff",
+    "lastCommit": "de194e1a27508f3768a6f44b89da59e44bf93647",
+    "lastSnapshot": "V18_19.2_tier-scheduler",
     "codexModel": "gpt-6.2-astra",
     "codexEffort": "high",
     "gates": {
@@ -504,11 +504,11 @@
       "INV-08": true,
       "G1": null,
       "G2": true,
-      "G3": null,
-      "G4": null,
+      "G3": true,
+      "G4": true,
       "G5": null,
-      "distMB": 26.672910,
-      "v18IncrementGB": 0.158400043,
+      "distMB": 26.758031,
+      "v18IncrementGB": 0.163697025,
       "cDriveDeltaMB": 0.0,
       "INV-06": true,
       "INV-07": true
@@ -533,11 +533,11 @@
     },
     "schedule": {
       "sessionsPerWeek": null,
-      "sessionsUsed": 17,
-      "minutesUsed": 124,
+      "sessionsUsed": 19,
+      "minutesUsed": 154,
       "estimateWeeks": null
     },
-    "relayCard": "🔁【接力卡 · 19.1b-r1 → 19.2】\n- 刚完成：19.1b-r1 已推送 86cef75，G2 校准与 Claude 复看均通过，作者竖屏机位要求已落实。\n- 下一步找：Codex\n- 模型与强度：gpt-6.2-astra / high\n- 复制下面这段发给它：\n  「读取卷二 19.2，完成三档自检、调度器、运行时降档和 KTX2 评估，校准 G3/G4。」\n- 需要一起给它的文件：卷二规划书、交付/V18_视觉验收/19.1b-r1/metrics.json\n- 你（作者）需要做的事：无。19.2 机测后由协调者派 Claude 逻辑与性能复核。",
+    "relayCard": "🔁【接力卡 · 19.2 → 19.3a】\n- 刚完成：19.2 已推送 de194e1，G3/G4 校准通过，KTX2 评估保留 WebP，S-5 高 0／中 4／低 7。\n- 下一步找：Codex\n- 模型与强度：gpt-6.2-sol / high\n- 复制下面这段发给它：\n  「读取卷二 19.3a，完成静态入口、Poster 管线、分包与旧深链；按卷正文机测。」\n- 需要一起给它的文件：卷二规划书、交付/V18_视觉验收/19.2/metrics.json\n- 你（作者）需要做的事：无，由 Orca 切模型连跑。",
     "fontCompare": {
       "path": "交付/V18_视觉验收/18.3b-r1/font-compare.webp",
       "sha256": "2493d5bc9e07090a78c93cf5e24b134139c14d10dc3ee1c22cb80e81a2e5d542",
