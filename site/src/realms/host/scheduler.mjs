@@ -4,7 +4,7 @@ export function createScheduler({canvas, draw, resetClock=()=>{}, reduced, clock
   const active=new Map(), blocked=new Set(), events=new AbortController();
   let lastInput=performance.now(), lastAmbient=-Infinity, inputTimer, ambientTimer, beat;
   let tier='read', dirty=false, clockDue=false;
-  const steps=new Set();
+  const steps=new Set(), leases=new Map();
   let previousTime=null;
   const visible=()=>!document.hidden && !blocked.size && tier!=='read';
   function ambientAllowed() {return !reduced() && tier!=='lite' && performance.now()-lastInput<20000;}
@@ -34,14 +34,17 @@ export function createScheduler({canvas, draw, resetClock=()=>{}, reduced, clock
   function begin(reason) {
     active.set(reason,(active.get(reason)??0)+1);
     if(running())invalidate();
-    let ended=false;
-    return ()=>{
-      if(ended)return;
-      ended=true;
+    const owners=leases.get(reason)??new Set();
+    leases.set(reason,owners);
+    function release(){
+      if(!owners.delete(release))return;
+      if(!owners.size)leases.delete(reason);
       const count=active.get(reason)-1;
       if(count)active.set(reason,count);else active.delete(reason);
       settle();
-    };
+    }
+    owners.add(release);
+    return release;
   }
   function input() {
     if(!visible())return;
@@ -88,6 +91,7 @@ export function createScheduler({canvas, draw, resetClock=()=>{}, reduced, clock
     window.addEventListener(name,input,{passive:true,signal:events.signal});
   document.addEventListener('visibilitychange',()=>suspend('hidden',document.hidden),{signal:events.signal});
   return {begin,invalidate,suspend,visible,animate,
+    release(reason){leases.get(reason)?.values().next().value?.();},
     get reasons(){return [...active.keys()].filter(k=>k!=='ambient'||ambientAllowed());},
     setTier(value) {tier=value;heartbeat();if(visible())invalidate();else {dirty=false;frames.stop();}},
     dispose(){events.abort();io.disconnect();clearInterval(beat);clearTimeout(inputTimer);

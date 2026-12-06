@@ -42,7 +42,7 @@ test('overlapping media owners and full cover stop callbacks; tween pauses its c
   s.setTier('light');b.tick(1);
   const a=s.begin('media'),z=s.begin('media');
   b.tick(1);a();assert.equal(b.callbacks.size,1);
-  z();assert.equal(b.callbacks.size,0);
+  s.release('media');z();assert.equal(b.callbacks.size,0);
   const motion=s.animate(40,new AbortController().signal,p=>progress.push(p));
   b.tick(10);s.suspend('layer',true);
   b.tick(5000);assert.equal(b.callbacks.size,0);
