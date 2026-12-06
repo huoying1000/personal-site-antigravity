@@ -72,7 +72,7 @@ export class RealmHost {
       events: this.#log.map(event => ({ ...event })) };
   }
   #record(to, reason) {
-    this.#log.push({ from: this.state, to, reason, generation: this.#generation });
+    this.#log.push({ from: this.state, to, reason, generation: this.#generation, at: performance.now() });
     if (this.#log.length > 128) this.#log.shift();
   }
   transition(to) {
@@ -110,9 +110,12 @@ export class RealmHost {
     const old = this.#slot;
     this.#slot = null;
     release(old);
+    if (old) this.#ports.onRelease?.(old);
   }
   contextLost(intent) {
-    this.transition('CONTEXT_LOST');
+    if (this.state === 'READ_ONLY') return;
+    if (edges[this.state].includes('CONTEXT_LOST')) this.transition('CONTEXT_LOST');
+    else this.#recover('CONTEXT_LOST','context-lost');
     this.#controller?.abort();
     this.#releaseActive();
     return this.#readOnly(intent);
@@ -199,6 +202,7 @@ export class RealmHost {
     }
     switch (route) {
       case 'local':
+        this.#ports.palette?.begin?.(intent.realm,true);
         await this.active.goto(intent.pose, job.signal);
         job.check();
         this.#lastIntent = intent;
@@ -236,17 +240,21 @@ export class RealmHost {
     await this.#ports.cover.fadeOut(this.#ports.reducedMotion?.() ? 0 : 160, job.signal);
     job.check();
     this.#covered = false;
+    this.#slot?.realm.draw?.();
     this.sharedLedger.flushDeferred();
   }
   async #handoff(intent, job, loading) {
     const ports = this.#ports;
+    ports.palette?.begin?.(intent.realm, (!this.active && !this.#covered) || ports.reducedMotion?.());
     if (!loading) {
       this.transition('APPROACH');
       await this.active.approach?.(intent.via, job.signal);
       job.check();
       this.transition('FREEZE');
       if (!this.#covered) {
-        await ports.cover.show(ports.captureStill(this.active, { maxEdge: 1024 }), job.signal);
+        const visible = ports.cover.show(ports.captureStill(this.active, { maxEdge: 1024 }), job.signal);
+        this.#covered = ports.cover.visible ?? false;
+        await visible;
         job.check();
         this.#covered = true;
       }
@@ -277,4 +285,72 @@ export class RealmHost {
       if (this.state === 'READ_ONLY') this.sharedLedger.flushDeferred();
     }
   }
+}
+
+/** Browser-only ports stay behind the v18 switch. Pure host tests never create a context. */
+export async function mountBrowserHost({stage,canvas,openInterface,openDomRoute,openGlobalLayer,closeGlobalLayer,restoreFocus}) {
+  const [{WebGLRenderer,AgXToneMapping}, {createPalette,clockNow}, {createCover,captureStill},
+    {roomModule,roomUrl}, {deskModule}] = await Promise.all([
+    import('three'), import('../../theme/palette-runtime.mjs'), import('./freeze-cover.mjs'),
+    import('../temp/v17-room.realm.mjs'), import('../temp/v17-desk.realm.mjs'),
+  ]);
+  const palette=createPalette(stage.parentElement);
+  const reducedMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cover=createCover(stage,palette,reducedMotion,()=>host.active?.draw());
+  let renderer;
+  try { renderer=new WebGLRenderer({canvas,antialias:true,alpha:false}); }
+  catch { /* PROBE selects the DOM tier when graphics initialization fails. */ }
+  if (renderer) {renderer.toneMapping=AgXToneMapping; renderer.shadowMap.enabled=true;
+    renderer.shadowMap.autoUpdate=false;}
+  const base=import.meta.env.BASE_URL;
+  const debug=new URLSearchParams(location.search).get('debug')==='1';
+  const historyLog=[];
+  async function read(url,signal,method) {
+    const response=await fetch(url,{signal});
+    if (!response.ok) throw Error('Realm asset unavailable: '+response.status);
+    return response[method]();
+  }
+  const ports={canvas,renderer,palette,period:clockNow(),cover,captureStill,reducedMotion,
+    realmModules:{study:deskModule,conservatory:roomModule('conservatory'),archive:roomModule('archive')},
+    assetBytes:{async read(id,signal) {
+      const period=clockNow();
+      const plate=period.mix>=.5?period.second:period.first;
+      const [model,setup,wide,narrow,bookWide,bookNarrow]=await Promise.all([
+        read(id==='study'?base+'v17/desk-v17.glb':roomUrl,signal,'arrayBuffer'),
+        id==='study'?read(base+'v17/layers-v17.json',signal,'json'):null,
+        ...['plate','poster'].flatMap(kind=>['wide','narrow'].map(fit=>id==='study'
+          ?read(base+'v17/plates/'+kind+'-'+plate+'-'+fit+'.webp',signal,'blob'):null)),
+      ]);
+      return {model,setup,wide,narrow,bookWide,bookNarrow};
+    }},
+    compileAndDrawFirstFrame(realm,signal) { signal.throwIfAborted(); realm.draw(); },
+    openInterface,openDomRoute,openGlobalLayer,openRead2D:openGlobalLayer,closeGlobalLayer,restoreFocus,
+    onRelease:debug ? (old)=>{historyLog.push({realm:old.realm?.id,counts:old.ledger.counts(),
+      cover:cover.visible,time:performance.now()}); if(historyLog.length>80)historyLog.shift();} : null,
+  };
+  const host=getRealmHost(ports);
+  host.motionMs=()=>reducedMotion()?0:matchMedia('(max-width: 650px), (pointer: coarse)').matches?550:650;
+  host.transition('POSTER'); host.transition('SHELL'); host.transition('PROBE');
+  host.selectTier(renderer?'cinema':'read');
+  const draw=()=>{if(host.state.startsWith('LIVE_'))host.active?.draw();};
+  new ResizeObserver(draw).observe(stage);
+  document.addEventListener('visibilitychange',()=>host.setHidden(document.hidden));
+  canvas.addEventListener('webglcontextlost',event=>{
+    event.preventDefault();
+    host.contextLost({realm:host.active?.id??'study'});
+  });
+  const refresh=()=>{
+    if (host.state.startsWith('LIVE_')) {
+      host.period=clockNow(); palette.begin(host.active.id,true); draw();
+    }
+  };
+  window.addEventListener('pageshow',refresh);
+  setInterval(refresh,60000);
+  if (debug && renderer) {
+    window.__v18Debug.resources=()=>({released:historyLog.slice(),
+      memory:{...renderer.info.memory}, programs:renderer.info.programs.length,
+      render:{...renderer.info.render},stills:stage.querySelectorAll('.realm-freeze canvas').length,
+      time:performance.now()});
+  }
+  return host;
 }

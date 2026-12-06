@@ -11,7 +11,7 @@
     "preview": "vite preview --host 127.0.0.1 --port 4285 --strictPort",
     "pack:sync": "node scripts/pack-sync.mjs",
     "test:packs": "node --test \"scripts/**/*.test.mjs\"",
-    "test:realms": "node --test \"src/realms/**/*.test.mjs\""
+    "test:realms": "node --test \"src/realms/**/*.test.mjs\" \"src/theme/*.test.mjs\""
   },
   "dependencies": {
     "motion": "14.9.1",

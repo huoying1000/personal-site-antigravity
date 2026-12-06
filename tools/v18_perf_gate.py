@@ -185,6 +185,60 @@ def timing_calibration(good, bad):
     return calibrated
 
 
+async def measure_g2(browser, args):
+    """Compare returning to the same realm against its first completed mount."""
+    fixture = ROOT / "tools/v18_calibration/g2_leak_fixture.mjs"
+    url = args.url.rstrip("/") + "/?v18=1&debug=1"
+    ready = "(id) => window.__v18Debug?.realmHost().state==='LIVE_IDLE' && window.__v18Debug.realmHost().realm===id"
+    async def batch(bad):
+        page = await browser.new_page(viewport={"width": 1440, "height": 900}, reduced_motion="reduce")
+        try:
+            await page.add_init_script(path=fixture)
+            await page.goto(url)
+            await page.wait_for_function(ready, arg="study")
+            cdp = await page.context.new_cdp_session(page)
+            document = (await cdp.send("Runtime.evaluate", {"expression":"document"}))["result"]["objectId"]
+            baseline, samples, violations = {}, [], []
+            async def read(realm):
+                observed = await page.evaluate("""() => new Promise(resolve => requestAnimationFrame(()=>resolve({
+                  ...window.__v18Debug.resources(),native:window.__g2Fixture.read()
+                })))""")
+                listeners = await cdp.send("DOMDebugger.getEventListeners", {"objectId": document})
+                native = observed["native"]
+                counts = {**observed["memory"], "nativeTextures":native["textures"], "bitmaps":native["bitmaps"],
+                          "urls":native["urls"], "programs":observed["programs"], "listeners":len(listeners["listeners"])}
+                first = baseline.setdefault(realm,counts)
+                differences = {k:v-first[k] for k,v in counts.items() if v!=first[k]}
+                old = observed["released"][-1] if observed["released"] else None
+                if (differences or native["contexts"]!=1 or native["dirty"] or native["preserved"]
+                        or observed["stills"] or native["zeroed"]!=len(observed["released"])
+                        or (old and (old["counts"] or not old["cover"]))):
+                    violations.append({"realm":realm,"differences":differences,"old":old,"native":native})
+                samples.append({"realm":realm,"counts":counts,"stills":observed["stills"],
+                                "native":native,"old":old,"render":observed["render"]})
+            await read("study")
+            for index in range(1 if bad else 10):
+                for realm in ("conservatory","archive","study"):
+                    if bad and realm=="study":
+                        await page.evaluate("window.__g2Fixture.arm()")
+                    await page.locator(f'[data-focus-key="{realm}"]').evaluate("el=>el.click()")
+                    await page.wait_for_function(ready,arg=realm)
+                    await read(realm)
+            return {"verdict":"FAIL" if violations else "PASS","baseline":baseline,"samples":samples,
+                    "violations":violations}
+        finally:
+            await page.context.close()
+    good=[await batch(False) for _ in range(2)]
+    bad=await batch(True)
+    caught=any(row["differences"].get("nativeTextures")==1 and row["native"]["leaked"]==1
+               for row in bad["violations"])
+    passing=all(row["verdict"]=="PASS" for row in good) and caught
+    return {"stage":"19.1b","browserVersion":browser.version,"good":good,"bad":bad,
+            "calibration":{"G2":{"good":[len(row["violations"]) for row in good],
+                                 "bad":len(bad["violations"]),"badVerdict":bad["verdict"],
+                                 "verdict":"PASS" if passing else "FAIL"}}}
+
+
 async def measure(args):
     from playwright.async_api import async_playwright
 
@@ -196,6 +250,9 @@ async def measure(args):
             args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader",
                   "--disable-breakpad", "--disable-crash-reporter"], **options)
         try:
+            if args.calibrate == "g2":
+                return await measure_g2(browser,args)
+
             async def batch(profile, **kwargs):
                 raw = [await sample(browser, args.url, profile, **kwargs) for _ in range(SAMPLES)]
                 return {"summary": summarize(raw, profile), "runs": raw}
@@ -226,7 +283,7 @@ async def measure(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--stage", default="19.0")
-    parser.add_argument("--calibrate", choices=["g1"])
+    parser.add_argument("--calibrate", choices=["g1","g2"])
     parser.add_argument("--url", default="http://127.0.0.1:4285/")
     parser.add_argument("--chromium-executable")
     parser.add_argument("--out", type=Path)
@@ -239,7 +296,7 @@ def main():
     for key in ("TMP", "TEMP", "TMPDIR"):
         os.environ[key] = str(CACHE)
     result = asyncio.run(measure(args))
-    output = args.out or ROOT / "交付/V18_视觉验收" / args.stage / "g1.json"
+    output = args.out or ROOT / "交付/V18_视觉验收" / ("19.1b" if args.calibrate=="g2" else args.stage) / ("g2.json" if args.calibrate=="g2" else "g1.json")
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     verdicts = {key: row["verdict"] for key, row in result.get("calibration", {}).items()}
