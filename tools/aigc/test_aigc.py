@@ -18,6 +18,7 @@ import gen_prints
 from _common import EVIDENCE, MANIFEST, PUBLIC, ROOT
 
 SCRIPTS = (gen_prints, gen_exlibris, gen_postmarks)
+EPHEMERA_EVIDENCE = ROOT / "交付/V18_视觉验收/18.4-r1b"
 
 
 def hashes(root):
@@ -133,6 +134,32 @@ class EditionTests(unittest.TestCase):
                 if "linocut" in p.name:
                     coverage=(np.asarray(sample).max(axis=2)<75).mean()
                     self.assertTrue(.35<=coverage<=.55,(p.name,coverage))
+
+    def test_ephemera(self):
+        report=json.loads((EPHEMERA_EVIDENCE/"renders.json").read_bytes())
+        ocr=json.loads((EPHEMERA_EVIDENCE/"ocr.json").read_bytes())
+        registered=json.loads((ROOT/"tools/curate/registry.json").read_bytes())["outputs"]
+        assets=report["assets"]
+        self.assertEqual(len(assets),14)
+        self.assertEqual([sum(row["kind"]==kind for row in assets)
+                          for kind in ("bookplate","postmark","ticket")],[6,4,4])
+        self.assertEqual({row["id"] for row in assets},{row["id"] for row in ocr["items"]})
+        self.assertEqual(sum(row["characters"] for row in ocr["items"]),0)
+        self.assertEqual(assets,[row for row in registered if "/ephemera/" in row["path"]])
+        for row in assets:
+            with self.subTest(asset=row["id"]):
+                path=ROOT/row["path"]
+                self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(),row["sha256"])
+                self.assertLessEqual(path.stat().st_size,80_000)
+                self.assertEqual(row["originalSha256"],row["repeatSha256"])
+                self.assertEqual(len(row["materials"]),3)
+                with Image.open(path) as im:
+                    self.assertEqual(im.mode,"RGBA")
+                    self.assertEqual(max(im.size),800)
+                    alpha=im.getchannel("A")
+                    self.assertEqual(alpha.getextrema(),(0,255))
+                    x1,y1,x2,y2=alpha.getbbox()
+                    self.assertTrue(0<x1<x2<im.width and 0<y1<y2<im.height)
 
 
 if __name__=="__main__":

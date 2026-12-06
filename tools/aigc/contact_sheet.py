@@ -129,8 +129,51 @@ figcaption{padding:8px 2px 0;min-height:117px}
     save(evidence/"contact-sheet.webp",buf.getvalue())
 
 
+def ephemera_preview(root):
+    """Pair the original 18.4 line drawings with the actual Blender renders."""
+    from html import escape
+    import subprocess
+
+    target=root/"交付/V18_视觉验收/18.4-r1b"
+    registry=json.loads((target/"renders.json").read_bytes())
+    style = """
+*{box-sizing:border-box}
+body{margin:0;padding:62px 80px;background:#eee6d7;color:#32271e;font:24px/1.35 Georgia,'Microsoft YaHei',serif}
+header{border-bottom:2px solid #9c876c;display:flex;justify-content:space-between;align-items:baseline}
+h1{font-size:62px;font-weight:400;margin:0 0 17px}h2{font-size:36px;font-weight:400;margin:38px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+figure{margin:0}.pair{background:#d6c3a9;display:grid;grid-template-columns:1fr 1fr;align-items:center;
+  padding:15px;height:286px;gap:14px}
+.pair svg,.pair img{width:100%;height:245px;object-fit:contain;display:block}.pair svg{height:206px}
+figcaption{font:19px Consolas,monospace;padding:9px 0 3px}
+"""
+    html=[f"<meta charset=utf-8><style>{style}</style><header><h1>纸上器物 · 线描与实物</h1><span>左 · 18.4 原版　右 · Blender 渲染</span></header>"]
+    titles={"bookplate":("藏书票","exlibris"),"postmark":("邮戳与信封","postmarks"),"ticket":("票根","stubs")}
+    for key,(label,folder) in titles.items():
+        html.append(f"<section><h2>{label}</h2><div class=grid>")
+        for row in [r for r in registry["assets"] if r["kind"]==key]:
+            filename=f"site/public/v18/aigc/{folder}/{row['id']}.svg"
+            original=subprocess.check_output(["git","show",f"f3353ca:{filename}"],cwd=root).decode("utf8")
+            url=data_url((root/row["path"]).read_bytes(),"image/webp")
+            html.append(f'<figure><div class=pair>{original}<img src="{url}"></div><figcaption>{escape(row["id"])}</figcaption></figure>')
+        html.append("</div></section>")
+    with sync_playwright() as p:
+        browser=p.chromium.launch(channel="msedge",args=["--disable-background-networking","--disable-crash-reporter"])
+        page=browser.new_page(viewport={"width":2400,"height":900},device_scale_factor=1,offline=True)
+        page.set_content("".join(html),wait_until="load")
+        page.evaluate("Promise.all(Array.from(document.images, image => image.decode()))")
+        assert page.locator("svg").count()==page.locator("img").count()==14
+        png=page.screenshot(full_page=True,animations="disabled")
+        browser.close()
+    result=io.BytesIO()
+    Image.open(io.BytesIO(png)).convert("RGB").save(result,"WEBP",quality=90,method=6)
+    save(target/"ephemera-sheet.webp",result.getvalue())
+
+
 if __name__=="__main__":
     cli=parser()
-    cli.add_argument("--curated-preview",action="store_true")
+    modes=cli.add_mutually_exclusive_group()
+    modes.add_argument("--curated-preview",action="store_true")
+    modes.add_argument("--ephemera-preview",action="store_true")
     args=cli.parse_args()
-    (curated_preview if args.curated_preview else generate)(args.root)
+    (ephemera_preview if args.ephemera_preview else curated_preview if args.curated_preview else generate)(args.root)

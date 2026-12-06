@@ -1,6 +1,6 @@
 {
   "task": "立体手记 · Google Antigravity 整站美术交接",
-  "phase": "V18 · 18.4-r1a 已通过，进入 18.4-r1b",
+  "phase": "V18 · 18.4-r1b 已完成，汇总 Gate 18 R1",
   "date": "2026-12-06",
   "additionalCostCny": 0,
   "deployed": false,
@@ -214,7 +214,7 @@
     "verificationReport": "交付/V17_终审总检/v17_final_compliance_audit.json",
     "summary": "交付/V17_GateE_立体沉浸终审与发布授权简报.md"
   },
-  "next": "🔁【接力卡 · 18.4-r1a → 18.4-r1b】\n- 八幅整幅版画已通过勘误色差判定并入生产构建，四种材质槽位正确。\n- 同档进入 18.4-r1b，制作原创立体票证；Gate 18 等待整卷复审。",
+  "next": "🔁【接力卡 · 18.4-r1b → Gate 18 R1】\n- 14 件立体票证已通过散列复跑与 OCR，并进入本机生产构建。\n- 下一步汇总 Gate 18 机器项与三份美术样张。",
   "scope": "Windows 本机生产构建、回环预览和 codex/v17-immersion 工作分支",
   "v17": {
     "sourceSha": "ca7419cae72b75e431ecc228fd78f698eac82394",
@@ -487,16 +487,16 @@
     "constitutionBlob": "e8cf17029c48be311ff1b22805c44da4186995ef",
     "branch": "codex/v18-realms",
     "volume": "卷一",
-    "stage": "18.4-r1a",
+    "stage": "18.4-r1b",
     "stageStatus": "done",
-    "lastCommit": "275bc602fc9a4a043be491a7fbbb5c3036a23c83",
-    "lastSnapshot": "V18_18.4-r1a_color-accepted",
+    "lastCommit": "f3353caaaa60fbaa10d5fe541e443df3ef4b66f2",
+    "lastSnapshot": "V18_18.4-r1b_ephemera",
     "codexModel": "gpt-6.2-sol",
     "codexEffort": "high",
     "gates": {
       "passed": [],
       "pending": [
-        "Gate 18 · R1 立体票证"
+        "Gate 18 · R1"
       ]
     },
     "redlines": {
@@ -507,8 +507,8 @@
       "G3": null,
       "G4": null,
       "G5": null,
-      "distMB": 26.348746,
-      "v18IncrementGB": 1.198079675,
+      "distMB": 26.507811,
+      "v18IncrementGB": 1.203125451,
       "cDriveDeltaMB": 0.0,
       "INV-06": true,
       "INV-07": true
@@ -523,7 +523,7 @@
     "materials": {
       "lighttable": "未开始",
       "artifacts": "未开始",
-      "ephemera": "未开始",
+      "ephemera": "14 件立体票证已入生产构建，等待美术复审",
       "now": "未开始",
       "contentMap": "未开始",
       "faq50": "未开始",
@@ -537,7 +537,7 @@
       "minutesUsed": 56.8,
       "estimateWeeks": null
     },
-    "relayCard": "🔁【接力卡 · 18.4-r1a → 18.4-r1b】\n- 八幅整幅版画已通过勘误色差判定并入生产构建，四种材质槽位正确。\n- 同档进入 18.4-r1b，制作原创立体票证；Gate 18 等待整卷复审。",
+    "relayCard": "🔁【接力卡 · 18.4-r1b → Gate 18 R1】\n- 14 件立体票证已通过散列复跑与 OCR，并进入本机生产构建。\n- 下一步汇总 Gate 18 机器项与三份美术样张。",
     "fontCompare": {
       "path": "交付/V18_视觉验收/18.3b-r1/font-compare.webp",
       "sha256": "2493d5bc9e07090a78c93cf5e24b134139c14d10dc3ee1c22cb80e81a2e5d542",
@@ -597,6 +597,12 @@
       },
       "planningCommit": "8829464c850b318f47bba7fa5c10ec3f11908051",
       "selectedReview": "交付/V18_视觉验收/18.4-r1a/selected-review.md"
+    },
+    "ephemeraReview": {
+      "sheet": "交付/V18_视觉验收/18.4-r1b/ephemera-sheet.webp",
+      "receipt": "交付/V18_视觉验收/18.4-r1b/renders.json",
+      "ocr": "交付/V18_视觉验收/18.4-r1b/ocr.json",
+      "sha256": "52126680af60138060827b302243ddd5ba92a810dbb257ecb6ada35c78893d0f"
     }
   }
 }

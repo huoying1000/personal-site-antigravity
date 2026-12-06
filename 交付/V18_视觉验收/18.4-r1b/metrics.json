@@ -1,0 +1,351 @@
+{
+  "tier": null,
+  "viewport": null,
+  "firstScreenBytes": null,
+  "posterMs": null,
+  "domEntryMs": null,
+  "firstFrameMs": null,
+  "tris": null,
+  "drawCalls": null,
+  "textureMiB": null,
+  "gpuResidentMiB": null,
+  "handoffPeakMiB": null,
+  "frameWorkP95": null,
+  "ledgerAfterRelease": null,
+  "rafPer10sIdle": null,
+  "overflowX": null,
+  "minTouchPx": null,
+  "contrastMin": null,
+  "faults": null,
+  "packSync": {
+    "schemaCount": 10,
+    "searchDocs": 202,
+    "searchGzipBytes": 11749,
+    "searchTruncated": 0,
+    "privacySegments": 553,
+    "answersGzipBytes": 0,
+    "maxImage1600Bytes": 0,
+    "fontFamilies": 6,
+    "fontsBytes": 1861666,
+    "fontBytes": {
+      "F1-400": 622864,
+      "F2-400": 181846,
+      "F3-400": 934894,
+      "F4-400": 11809,
+      "F4-400i": 21772,
+      "F5-400": 20090,
+      "F6-400": 57119
+    },
+    "firstScreenFontBytes": 5344,
+    "missingGlyphs": {
+      "F1-400": [
+        "U+2705",
+        "U+1F494",
+        "U+1F4A9",
+        "U+1F52A",
+        "U+1FAE1"
+      ],
+      "F2-400": [
+        "U+FF0B",
+        "U+FF1D"
+      ],
+      "F3-400": [],
+      "F4-400": [],
+      "F4-400i": [],
+      "F5-400": [],
+      "F6-400": []
+    },
+    "subsetAttempts": [
+      {
+        "firstScreenFontBytes": 5344,
+        "fontBytes": {
+          "F1-400": 622864,
+          "F2-400": 181846,
+          "F3-400": 934894,
+          "F4-400": 11809,
+          "F4-400i": 21772,
+          "F5-400": 20090,
+          "F6-400": 57119
+        },
+        "mode": 0
+      }
+    ],
+    "packsBytes": 48706,
+    "videoBytes": 0,
+    "checkExit": 0,
+    "checkMs": 268,
+    "checkSamplesMs": [
+      221,
+      268
+    ],
+    "maxFontSliceBytes": 58504,
+    "fontSliceCount": 47,
+    "corpusBytes": 304988,
+    "corpusSha256": "cf9cc790ce643e60f7b6e46ad460315112766ca0db266333ff32f7591f43f51b",
+    "corpusLines": 6566,
+    "sourceFontsBytes": 66879216,
+    "firstFullSyncMs": 9309,
+    "model": "gpt-6.2-sol / high",
+    "exit": 0,
+    "mode": "check",
+    "entries": 0,
+    "protectedSha": "183fd4f8a02752054a05751b9d30341c54aeac659314e0af830accceca3d76f0",
+    "postboxMode": "static",
+    "authorizedOn": null,
+    "totalBytes": 48706,
+    "added": 0,
+    "updated": 0,
+    "deleted": 0,
+    "videoPackageBytes": {},
+    "elapsedMs": 174,
+    "idempotent": true
+  },
+  "aigc": {
+    "totalBytes": 394766,
+    "candidates": 36,
+    "selected": 8,
+    "normalCount": 4,
+    "exlibris": 12,
+    "postmarks": 6,
+    "stubs": 4,
+    "printFiles": 16,
+    "manifestEntries": 62,
+    "deterministic": true,
+    "registryComplete": true,
+    "licenseIntegration": true,
+    "testsPassed": 5,
+    "normals": {
+      "paper-cotton": {
+        "slopeDeg": 2.7548250070075406,
+        "errorDeg": 1.1490499448567388,
+        "seamRows": 0.7961001882659782,
+        "seamColumns": 1.1340680798042908
+      },
+      "paper-laid": {
+        "slopeDeg": 2.807438614170625,
+        "errorDeg": 0.9442055962950542,
+        "seamRows": 0.8228609065991258,
+        "seamColumns": 1.399821784397531
+      },
+      "linen": {
+        "slopeDeg": 7.396236756376509,
+        "errorDeg": 1.2797982206446492,
+        "seamRows": 0.5212680438994044,
+        "seamColumns": 0.5786835534389806
+      },
+      "kraft": {
+        "slopeDeg": 5.265010141438609,
+        "errorDeg": 1.1518251479225308,
+        "seamRows": 0.5657849504043937,
+        "seamColumns": 0.9929030438534332
+      }
+    },
+    "maxErrorDeg": 1.2797982206446492,
+    "maxSeamRatio": 1.399821784397531,
+    "sampleSha256": "bd7a4bfad8e2a10b8150994daf0c81870455e934046902fb21de729845a265b5",
+    "selectedIds": [
+      "aigc-print-linocut-leaf-1807",
+      "aigc-print-linocut-shelf-1804",
+      "aigc-print-linocut-stars-1810",
+      "aigc-print-linocut-window-1801",
+      "aigc-print-screenprint-leaf-1819",
+      "aigc-print-screenprint-shelf-1816",
+      "aigc-print-screenprint-stars-1822",
+      "aigc-print-screenprint-window-1813"
+    ]
+  },
+  "stage": "18.4-r1b",
+  "commit": "f3353caaaa60fbaa10d5fe541e443df3ef4b66f2",
+  "protected160": "160/160",
+  "protectedSha": "183fd4f8a02752054a05751b9d30341c54aeac659314e0af830accceca3d76f0",
+  "routes": "v17-regression-pass",
+  "routeChecks": 14,
+  "routeReport": "v17-routes/audit_report.json",
+  "build": {
+    "errors": 0,
+    "chunkWarnings": 0,
+    "base": "./"
+  },
+  "distLedger": {
+    "v17": 21116986,
+    "packs": 48706,
+    "fonts": 1861666,
+    "v18": 3480453,
+    "lightmaps": 0,
+    "posters": 0,
+    "magazine": 0,
+    "total": 26507811,
+    "jsCssBytes": 1713749,
+    "packsVideoBytes": 0,
+    "maxPackVideoBytes": 0,
+    "posterCount": 0,
+    "maxPosterBytes": 0,
+    "posterMeanBytes": 0
+  },
+  "disk": {
+    "b0Bytes": 4033513826,
+    "currentBytes": 5236639277,
+    "incrementBytes": 1203125451,
+    "incrementNoNodeModulesBytes": 1172480502,
+    "gitPackDeltaBytes": 25622528,
+    "cDriveDeltaBytes": 0,
+    "cDriveFreeDeltaBytes": 507904,
+    "cTempHitBytes": 0,
+    "envRedirectOk": true
+  },
+  "identicalV17DistFiles": 791,
+  "cost": "¥0",
+  "outbound": "无",
+  "tests": {
+    "passed": 16,
+    "failed": 0,
+    "skipped": 0
+  },
+  "specimen": null,
+  "planningCommit": "8829464c850b318f47bba7fa5c10ec3f11908051",
+  "gate18DiskPrecheck": {
+    "b0Bytes": 4033513826,
+    "currentBytes": 4907879313,
+    "incrementBytes": 874365487,
+    "incrementNoNodeModulesBytes": 843720538,
+    "gitPackDeltaBytes": 10126336,
+    "cDriveDeltaBytes": 6049792,
+    "pendingCleanupBytes": 912414434,
+    "pendingCleanupNoNodeModulesBytes": 912414434,
+    "projectedIncrementBytes": -38048947,
+    "projectedIncrementNoNodeModulesBytes": -68693896
+  },
+  "v17DistNoticeChange": "Append-only V18 OFL-1.1 section, preserves frozen V17 notice bytes",
+  "dependencies": {
+    "fontkit": {
+      "version": "3.0.0",
+      "license": "MIT"
+    },
+    "subset-font": {
+      "version": "2.10.0",
+      "license": "MIT"
+    }
+  },
+  "selection": {
+    "display": "Smiley Sans",
+    "body": "Noto Serif CJK SC",
+    "interface": "Zhuque Fangsong",
+    "hand": "LXGW WenKai",
+    "caption": "Fraunces",
+    "numbers": "IBM Plex Mono",
+    "captionSmallCaps": "uppercase + .08em letter spacing",
+    "deployment": "local production font assets; stage 19.3 binds site typography"
+  },
+  "documentedCoverage": {
+    "zhuque": {
+      "requested": 360,
+      "missing": [],
+      "missingRatePercent": 0.0,
+      "eligibleAsTitle": true
+    },
+    "smiley": {
+      "requested": 360,
+      "missing": [],
+      "missingRatePercent": 0.0,
+      "eligibleAsTitle": true
+    }
+  },
+  "stageStatus": "done",
+  "curated": {
+    "candidateCounts": {
+      "study": 12,
+      "flora": 12,
+      "stars": 12,
+      "objects": 12
+    },
+    "total": 48,
+    "minPerGroup": 12,
+    "textureCandidateCounts": {
+      "paper-cotton": 3,
+      "paper-laid": 3,
+      "linen": 3,
+      "kraft": 3
+    },
+    "selected": null,
+    "siteFiles": 40,
+    "sourceNotes": "CMA CC0 and Rijksmuseum Public Domain Mark (recorded individually)",
+    "sampleSha256": "e73578df6f90084bbc25efabd2a1ea20f7738f7ca5b8741cdb86719ad30e4611",
+    "sampleDimensions": [
+      2400,
+      4181
+    ],
+    "testsPassed": 5,
+    "transfer": {
+      "files": 71,
+      "bytes": 312826240,
+      "note": "预筛临时传输副本已释放。入围稿保留馆方原图地址与 SHA-256；选定后按需下载并逐字节核对。既有快照、回退预览、验收证据保留。"
+    },
+    "pending": [],
+    "catalogEntries": 48,
+    "catalogLock": "交付/V18_素材候选/prints.lock.json",
+    "catalogSha256": "3c360538e3d41830321c95f9de20c9a63e163ef13471860629edb4943d558fb9",
+    "wallSelection": [
+      "print-rijks-rpp1953185",
+      "print-rijks-rpp19133589",
+      "print-rijks-rpp2004508a2",
+      "print-cma-1955144",
+      "print-rijks-rppob83136",
+      "print-rijks-rppao29112",
+      "print-rijks-rppob39617",
+      "print-rijks-rppob50830"
+    ],
+    "materialSelection": {
+      "paper-cotton": {
+        "id": "Paper001",
+        "reason": "浅象牙底细纤维起伏均匀柔和，掠射光下呈细密棉浆纸颗粒而不干扰思源宋体与 Fraunces 字面；无大块折痕或暗斑，平铺不易显重复；中性浅底与群青、胭脂、黛青等矿色墙面反差利落。",
+        "url": "https://ambientcg.com/view?id=Paper001",
+        "license": "CC0-1.0",
+        "sourceTechnique": "Approximation"
+      },
+      "paper-laid": {
+        "id": "Paper004",
+        "reason": "三候选中唯一具备清晰均匀横帘直纹的实拍图，掠射光下细棱起伏规整耐看；纹理频率细密一致，平铺无明显块状重复；浅暖香色调与朱雀仿宋、霞鹜文楷及香色、蜜棕、黛青色板自然衔接。",
+        "url": "https://ambientcg.com/view?id=Paper004",
+        "license": "CC0-1.0",
+        "sourceTechnique": "Approximation"
+      },
+      "linen": {
+        "id": "rough_linen",
+        "reason": "平纹经纬编织带天然麻纱粗节，掠射光下有真实织物微起伏而无 `Fabric061` 的机械网点或 `Fabric082A` 的光滑化纤感；平铺无生硬接缝；亚麻肌理与思源宋体、IBM Plex Mono 及群青、黛青、蜜棕精装书脊匹配。",
+        "url": "https://polyhaven.com/a/rough_linen",
+        "license": "CC0-1.0",
+        "sourceTechnique": "按 Poly Haven 官方页登记"
+      },
+      "kraft": {
+        "id": "Paper002",
+        "reason": "保留细碎天然纤维杂点与克制哑光微起伏，掠射光下呈档案牛皮卡纸触感，避开 `Paper005` 重折痕带来的平铺重复与字面扭曲；颗粒分布均匀；暖灰香底能衬清霞鹜文楷手写与 IBM Plex Mono 编号，配蜜棕、胭脂、黛青皆稳。",
+        "url": "https://ambientcg.com/view?id=Paper002",
+        "license": "CC0-1.0",
+        "sourceTechnique": "Approximation"
+      }
+    },
+    "curatedSiteBytes": 3168316,
+    "aigcAndCuratedSiteBytes": 3480453,
+    "siteLimitBytes": 3500000,
+    "previewReceipt": "交付/V18_视觉验收/18.4-r1a/selected-review.json",
+    "maxPrintDeltaE": 2.980406487350756,
+    "failedPrints": [],
+    "printGate": "PASS",
+    "maxPrintMeanLabDeltaE": 0.37840028704672174,
+    "materialSlotAudit": "material-slots.json"
+  },
+  "model": "gpt-6.2-sol / high",
+  "planningVolumeSha256": "e45a2e80378d47eb3704809e0d19930abeb971e3e3a388533a577cb3de972e9a",
+  "ephemera": {
+    "renderCount": 14,
+    "maxRenderBytes": 16862,
+    "totalBytes": 158938,
+    "ocrCharacters": 0,
+    "deterministic": true,
+    "transparency": true,
+    "aigcTestsPassed": 6,
+    "curateTestsPassed": 5,
+    "assetsHttpAndShaVerified": 14,
+    "sampleSha256": "52126680af60138060827b302243ddd5ba92a810dbb257ecb6ada35c78893d0f"
+  }
+}
