@@ -33,8 +33,10 @@ export function mixColor(from, to, t) {
     .map(v => Math.round(255*Math.max(0, Math.min(1, gamma(v)))).toString(16).padStart(2,'0')).join('');
 }
 export function periodColors(id, night) {
-  const {night: values, ...day} = palettes[id];
-  return night ? {...values, support: mixColor(values.dominant, values.paper, .5)} : day;
+  const palette = palettes[id];
+  if (!night) return Object.fromEntries(roles.map(role => [role, palette[role]]));
+  const values = palette.night;
+  return {...values, support: mixColor(values.dominant, values.paper, .5)};
 }
 function mixRoles(from, to, t) {
   return Object.fromEntries(roles.map(role => [role, mixColor(from[role], to[role], t)]));

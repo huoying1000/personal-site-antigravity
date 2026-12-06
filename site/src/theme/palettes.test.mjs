@@ -11,6 +11,8 @@ function luminance(color) {
 test('six registered palettes provide five roles and AA text in both periods', () => {
   assert.deepEqual(Object.keys(palettes).sort(), ['daiqing','mizong','qunqing','shilv','xiangse','yanzhi']);
   for (const id of Object.keys(palettes)) for (const night of [false,true]) {
+    assert.equal(palettes[id].id, id);
+    assert.match(palettes[id].name, /^\p{Script=Han}{2}$/u);
     const values = periodColors(id, night);
     assert.deepEqual(Object.keys(values).sort(), [...roles].sort());
     for (const role of roles) assert.match(values[role], /^#[\da-f]{6}$/);
