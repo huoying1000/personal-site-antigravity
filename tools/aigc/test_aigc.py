@@ -12,7 +12,6 @@ import numpy as np
 from PIL import Image
 
 import gen_exlibris
-import gen_paper_normals as normals
 import gen_postmarks
 import gen_prints
 from ephemera_design import ticket
@@ -26,15 +25,6 @@ def hashes(root):
     return {p.relative_to(root).as_posix():hashlib.sha256(p.read_bytes()).hexdigest()
             for folder in (PUBLIC,EVIDENCE/"candidates",MANIFEST.parent)
             for p in (root/folder).rglob("*") if p.is_file()}
-
-
-def normal_metrics(root=ROOT):
-    values = {}
-    for name,(_,_,seed) in normals.MATERIALS.items():
-        path=root/PUBLIC/"normals"/(name+"-n.webp")
-        with Image.open(path) as image:
-            values[name]=normals.measure(normals.decoded(image),normals.field(name,seed))
-    return values
 
 
 class EditionTests(unittest.TestCase):
@@ -97,21 +87,14 @@ class EditionTests(unittest.TestCase):
                 self.assertEqual(svg.get("stroke"),"currentColor")
                 self.assertEqual({e.get("data-slot") for e in svg.iter() if "data-slot" in e.attrib},slots)
 
-    def test_normals(self):
-        bounds={"paper-cotton":(2,4),"paper-laid":(2,4),"linen":(6,10),"kraft":(4,7)}
-        with tempfile.TemporaryDirectory() as tmp:
-            tmp=Path(tmp)
-            normals.generate(tmp)
-            for name,m in normal_metrics(tmp).items():
-                with self.subTest(name=name):
-                    self.assertLessEqual(max(m["seamRows"],m["seamColumns"]),1.5)
-                    self.assertLessEqual(m["errorDeg"],2)
-                    self.assertTrue(bounds[name][0]<=m["slopeDeg"]<=bounds[name][1])
-                    path=tmp/PUBLIC/"normals"/(name+"-n.webp")
-                    self.assertLessEqual(path.stat().st_size,110000)
-                    with Image.open(path) as im:
-                        self.assertEqual(im.size,(512,512))
-                    self.assertFalse((ROOT/PUBLIC/"normals"/path.name).exists())
+    def test_legacy_normals_retired(self):
+        manifest=json.loads((ROOT/MANIFEST).read_bytes())
+        normals=[row for row in manifest if row["script"]=="tools/aigc/gen_paper_normals.py"]
+        self.assertEqual(len(normals),4)
+        self.assertTrue(all(row.get("retired") for row in normals))
+        expected={"paper-cotton-n.webp","paper-laid-n.webp","linen-n.webp","kraft-n.webp"}
+        self.assertEqual({Path(out["path"]).name for row in normals for out in row["outputs"]},expected)
+        self.assertFalse(any((ROOT/PUBLIC/"normals").glob("*")))
 
     def test_prints(self):
         candidates=list((ROOT/EVIDENCE/"candidates").glob("*.webp"))

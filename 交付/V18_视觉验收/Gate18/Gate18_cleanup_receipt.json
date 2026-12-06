@@ -1,0 +1,191 @@
+{
+  "gate": 18,
+  "signedOn": "2026-12-06",
+  "executedAt": "2026-12-06T20:54:23+08:00",
+  "acceptedZipSha256": "d59f91a565729bbb7429f3cf0ee7c1d2dfe900e439bfb273e25c7b145940625a",
+  "deletedFiles": 16,
+  "deletedBytes": 1158193278,
+  "deletedPreviewDirectories": 0,
+  "deleted": [
+    {
+      "path": "版本快照/V18_18.0_preflight.zip",
+      "bytes": 152039937,
+      "sha256": "a07e02f590caffb2099ddf2bebfcefb078371e0126ac7db9b7a62e129535c9cf",
+      "kind": "stage_zip"
+    },
+    {
+      "path": "版本快照/V18_18.1a_env-guard.zip",
+      "bytes": 152048000,
+      "sha256": "e4d7e881728185a5b4a45458b1ad35b67f5c37111f8d3e09039744645731a8ea",
+      "kind": "stage_zip"
+    },
+    {
+      "path": "版本快照/V18_18.1b_lint-board.zip",
+      "bytes": 152057743,
+      "sha256": "559508b1aa0d466a05b2948ec9012947e1a66000394f11850f2e34b09e8760a3",
+      "kind": "stage_zip"
+    },
+    {
+      "path": "版本快照/V18_18.2a_schemas.zip",
+      "bytes": 152062492,
+      "sha256": "3194fa083eced1901b54935cd65688892381f94f5f4f80f47bd953ed2b62ac58",
+      "kind": "stage_zip"
+    },
+    {
+      "path": "版本快照/V18_18.2b_sync-validate.zip",
+      "bytes": 152078795,
+      "sha256": "7232275657e71d9bfa4c6ab1f6111948a96b9e76d917b7833070b194fb520d9c",
+      "kind": "stage_zip"
+    },
+    {
+      "path": "版本快照/V18_18.3a_images-index.zip",
+      "bytes": 152127467,
+      "sha256": "471decd53a853b376e3c8b1031bea4f879244f79ef0692d39f113fd1b6d3b088",
+      "kind": "stage_zip"
+    },
+    {
+      "path": "版本快照/V18_18.3b-r1_font-compare.zip",
+      "bytes": 31771590,
+      "sha256": "a6c8728442f3313486579a6982a26bff33192ab62d0102c6ecc641ee306109bc",
+      "kind": "stage_zip"
+    },
+    {
+      "path": "版本快照/V18_18.3b-r1_fonts-selected.zip",
+      "bytes": 33484733,
+      "sha256": "ebc75db32cadc60cb49a9345d212fe9106d661c214874f5824ca1549b1f56cd2",
+      "kind": "stage_zip"
+    },
+    {
+      "path": "版本快照/V18_18.3b_fonts.zip",
+      "bytes": 29674145,
+      "sha256": "e004864e75c630972551878f9c0b26994dc2cb7ad72b898d35e19a295af04d9b",
+      "kind": "stage_zip"
+    },
+    {
+      "path": "版本快照/V18_18.4-r1a_color-accepted.zip",
+      "bytes": 2759490,
+      "sha256": "aa9e3194009e603ec340d5abdd37597580b89a4ea982577b492d2609b3d4891d",
+      "kind": "stage_zip"
+    },
+    {
+      "path": "版本快照/V18_18.4-r1a_print-candidates.zip",
+      "bytes": 35573976,
+      "sha256": "72e8475f6c1af2ccc489d79db4254d03b03747c7c5374f581a188371a31213e5",
+      "kind": "stage_zip"
+    },
+    {
+      "path": "版本快照/V18_18.4-r1a_print-library.zip",
+      "bytes": 35580789,
+      "sha256": "f4c75efceee1d4c84eab74a38d0b177e3e863ea7fbb0dc3967e3baa98eabba7b",
+      "kind": "stage_zip"
+    },
+    {
+      "path": "版本快照/V18_18.4-r1a_selected-review.zip",
+      "bytes": 39631021,
+      "sha256": "ff926abf24f0ede349f88a63cccd1d3142ce6e79af982ea164a70f729228f59a",
+      "kind": "stage_zip"
+    },
+    {
+      "path": "版本快照/V18_18.4-r1b_author-sample.zip",
+      "bytes": 2505612,
+      "sha256": "50cbbd51e041fb87d969b134e8bd29227e1d3e40c73770f716b26fca011284f3",
+      "kind": "stage_zip"
+    },
+    {
+      "path": "版本快照/V18_18.4-r1b_ephemera.zip",
+      "bytes": 3275281,
+      "sha256": "ad568c0ce90bd0eabf50ea713bd0e88dd6aa46f65eceeb2592d06ea06ed13a6d",
+      "kind": "stage_zip"
+    },
+    {
+      "path": "版本快照/V18_18.4_aigc.zip",
+      "bytes": 31522207,
+      "sha256": "e39a816670228c9c5192f18cf7ae3f17eee9cc9f851360e1980985c78b5f13be",
+      "kind": "stage_zip"
+    }
+  ],
+  "retainedSnapshots": [
+    "V18_Gate18",
+    "V18_Gate18_R1",
+    "V18_Gate18_R1_highlights",
+    "立体沉浸_V17"
+  ],
+  "before": {
+    "distLedger": {
+      "v17": 21116986,
+      "packs": 48706,
+      "fonts": 1861666,
+      "v18": 3472055,
+      "lightmaps": 0,
+      "posters": 0,
+      "magazine": 0,
+      "total": 26499413,
+      "jsCssBytes": 1713749,
+      "packsVideoBytes": 0,
+      "maxPackVideoBytes": 0,
+      "posterCount": 0,
+      "maxPosterBytes": 0,
+      "posterMeanBytes": 0
+    },
+    "disk": {
+      "b0Bytes": 4033513826,
+      "currentBytes": 5262113443,
+      "incrementBytes": 1228599617,
+      "incrementNoNodeModulesBytes": 1197954668,
+      "gitPackDeltaBytes": 28177408,
+      "cDriveDeltaBytes": 0,
+      "cDriveFreeDeltaBytes": 47124480,
+      "cTempHitBytes": 0,
+      "envRedirectOk": true,
+      "pendingCleanupBytes": 1158193278,
+      "pendingCleanupNoNodeModulesBytes": 1158193278,
+      "projectedIncrementBytes": 70406339,
+      "projectedIncrementNoNodeModulesBytes": 39761390
+    },
+    "ok": true,
+    "breaches": {}
+  },
+  "after": {
+    "distLedger": {
+      "v17": 21116986,
+      "packs": 48706,
+      "fonts": 1861666,
+      "v18": 3472055,
+      "lightmaps": 0,
+      "posters": 0,
+      "magazine": 0,
+      "total": 26499413,
+      "jsCssBytes": 1713749,
+      "packsVideoBytes": 0,
+      "maxPackVideoBytes": 0,
+      "posterCount": 0,
+      "maxPosterBytes": 0,
+      "posterMeanBytes": 0
+    },
+    "disk": {
+      "b0Bytes": 4033513826,
+      "currentBytes": 4103920165,
+      "incrementBytes": 70406339,
+      "incrementNoNodeModulesBytes": 39761390,
+      "gitPackDeltaBytes": 28177408,
+      "cDriveDeltaBytes": 0,
+      "cDriveFreeDeltaBytes": 47124480,
+      "cTempHitBytes": 0,
+      "envRedirectOk": true,
+      "pendingCleanupBytes": 0,
+      "pendingCleanupNoNodeModulesBytes": 0,
+      "projectedIncrementBytes": 70406339,
+      "projectedIncrementNoNodeModulesBytes": 39761390
+    },
+    "ok": true,
+    "breaches": {}
+  },
+  "driveFreeBeforeBytes": {
+    "C": 32276566016,
+    "D": 105772163072
+  },
+  "driveFreeAfterBytes": {
+    "C": 32276566016,
+    "D": 106930384896
+  }
+}
