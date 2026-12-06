@@ -26,7 +26,7 @@ def safe_name(value):
     return value
 
 
-def snapshot_inputs():
+def snapshot_inputs(version):
     optional = ("site/content-packs", "site/scripts")
     for prefix in ("site/src", "site/public", "site/dist", "交付", *optional):
         root = work / prefix
@@ -34,7 +34,11 @@ def snapshot_inputs():
             raise ValueError("Snapshot root must be an ordinary folder: " + prefix)
         if prefix in optional and not root.exists():
             continue
-        for file in root.rglob("*"):
+        roots = sorted(root.glob("V18_*")) if prefix == "交付" and version.startswith("V18_") else [root]
+        if any(item.is_symlink() or getattr(item, "is_junction", lambda: False)() for item in roots):
+            raise ValueError("Snapshot input must be a regular file tree: " + prefix)
+        members = (file for item in roots for file in (item.rglob("*") if item.is_dir() else [item]))
+        for file in members:
             local = file.relative_to(work)
             if file.is_symlink() or getattr(file, "is_junction", lambda: False)():
                 raise ValueError("Snapshot input must be a regular file tree: " + local.as_posix())
@@ -95,7 +99,7 @@ def save(version, note):
         raise FileExistsError("Choose a fresh name for the next review snapshot.")
     files = {}
     with ZipFile(archive, "x", compression=ZIP_DEFLATED, compresslevel=6) as z:
-        for file in sorted(snapshot_inputs()):
+        for file in sorted(snapshot_inputs(version)):
             if not file.is_file() or file.is_symlink() or getattr(file, "is_junction", lambda: False)():
                 raise ValueError("Snapshot input could not be read safely.")
             name = safe_member(file.relative_to(work).as_posix()).as_posix()

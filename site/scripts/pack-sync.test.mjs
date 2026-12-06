@@ -52,6 +52,8 @@ function fixture() {
     copyFileSync(join(root, 'tools/pack-schemas', name + '.schema.json'),
                  join(repo, 'tools/pack-schemas', name + '.schema.json'));
   }
+  put('tools/fonts/fonts.lock.json', { faces: [] });
+  put('tools/fonts/font-scopes.json', {});
   put('site/public/third-party-notices.txt', '既有 V17\r\n');
   const content = (name, data) => put('site/content-packs/' + name, data);
   content('postbox.config.json', config);
@@ -240,4 +242,35 @@ test('public-only documents and absent proof return exit 6', () => {
   const altered = f.put('test-corpus.gz', gzipSync(header.replace(/lines=\d+$/, 'lines=' + short.length) +
     '\n' + short.join('\n') + '\n'));
   assert.match(f.run(6, '--corpus', altered).stderr, /公开语料未命中/);
+});
+
+test('videos and captions copy byte for byte; missing captions exit 2; each video and sum capped', async () => {
+  const f = fixture();
+  const root = 'lighttable/lt-test/';
+  const program = { ...item('lighttable', 'lt-test'), programNote: '节目题注', items: [] };
+  const video = (name, captions) => ({ medium: 'painting', image: image(),
+    video: { file: name, captions, durationSec: 8, poster: image(), license: { kind: 'CC0-1.0', source: '测试' } } });
+  program.items.push(video('take.mp4', 'take.vtt'));
+  const jpeg = await flat(1200).jpeg().toBuffer();
+  f.content(root + 'cover.jpg', jpeg);
+  const bytes = Buffer.from('copy-only fixture');
+  const captions = Buffer.from('WEBVTT\n\n00:00:00.000 --> 00:00:01.000\n展签\n');
+  f.content(root + 'take.mp4', bytes);
+  f.content(root + 'set.json', program);
+  assert.match(f.run(2).stderr, /\/captions/);
+  f.content(root + 'take.vtt', captions);
+  f.run();
+  const out = join(f.repo, 'site/public/packs/media/lt-test');
+  assert.deepEqual(readFileSync(join(out, 'take.mp4')), bytes);
+  assert.deepEqual(readFileSync(join(out, 'take.vtt')), captions);
+  f.run(0, '--check');
+
+  f.content(root + 'take.mp4', Buffer.alloc(7_000_000));
+  assert.match(f.run(5).stderr, /视频单件或合计超过 6 MB/);
+  f.content(root + 'take.mp4', Buffer.alloc(3_100_000));
+  f.content(root + 'take2.mp4', Buffer.alloc(3_100_000));
+  f.content(root + 'take2.vtt', captions);
+  program.items.push(video('take2.mp4', 'take2.vtt'));
+  f.content(root + 'set.json', program);
+  assert.match(f.run(5).stderr, /视频单件或合计超过 6 MB/);
 });

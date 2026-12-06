@@ -1,0 +1,86 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { test } from 'node:test';
+import { create as readFont } from 'fontkit';
+import { jsonBytes } from './outputs.mjs';
+import { fontDemand, fontFeatures, limits, originalFontDir, planFonts } from './fonts.mjs';
+
+const root = fileURLToPath(new URL('../../../', import.meta.url));
+const json = path => JSON.parse(readFileSync(path, 'utf8'));
+const digest = bytes => createHash('sha256').update(bytes).digest('hex');
+const lock = json(join(root, 'tools/fonts/fonts.lock.json'));
+const available = lock.faces.every(face => existsSync(join(originalFontDir(root), face.filename)));
+const skip = !available && '锁定源字体未下载，Gate 18 此项未测';
+const fonts = join(root, 'site/public/fonts');
+const entries = [
+  { key: 'postbox-config', data: json(join(root, 'site/content-packs/postbox.config.json')) },
+  { key: 'empty', data: json(join(root, 'site/content-packs/empty-states.json')) },
+  { key: 'captions', data: json(join(root, 'site/content-packs/captions.en.json')) },
+];
+const err = (step, code, path) => Object.assign(new Error(String(path)), { step, code });
+
+test('all official faces, disjoint ranges, 3500 WenKai glyphs and OpenType features', { skip }, () => {
+  const index = json(join(fonts, 'index.v1.json'));
+  const demands = fontDemand(root, entries, index.mode);
+  assert.equal(index.stats.fontFamilies, 5);
+  assert.ok(index.stats.firstScreenFontBytes > 0 && index.stats.firstScreenFontBytes <= limits.first);
+  assert.ok(index.stats.fontsBytes < limits.all);
+  let actualSize = readFileSync(join(fonts, 'index.v1.json')).length;
+  for (const input of lock.faces) {
+    const { face } = input;
+    const original = readFileSync(join(originalFontDir(root), input.filename));
+    assert.equal(digest(original), input.sha256);
+    const font = readFont(original);
+    const availableCodes = new Set(font.characterSet);
+    const info = index.faces[face];
+    const coverage = new Set();
+    const features = new Set();
+    const ranges = [];
+    actualSize += readFileSync(join(fonts, info.css)).length;
+    for (const slice of info.slices) {
+      const bytes = readFileSync(join(fonts, slice.path));
+      assert.ok(bytes.length <= limits.slice);
+      assert.equal(bytes.length, slice.bytes);
+      assert.equal(digest(bytes), slice.sha256);
+      actualSize += bytes.length;
+      const subset = readFont(bytes);
+      for (const code of subset.characterSet) coverage.add(code);
+      for (const feature of fontFeatures(subset)) features.add(feature);
+      for (const range of slice.ranges) {
+        const [low, high = low] = range.slice(2).split('-').map(n => Number.parseInt(n, 16));
+        ranges.push([low, high]);
+      }
+      if (face === 'F5-400') assert.equal(subset.familyName, 'V18 Mono');
+    }
+    const requested = demands.get(face).requested;
+    for (const code of requested.filter(code => availableCodes.has(code))) {
+      assert.ok(coverage.has(code), face + ' missing U+' + code.toString(16));
+    }
+    for (const feature of fontFeatures(font)) assert.ok(features.has(feature), face + ' missing ' + feature);
+    ranges.sort((a, b) => a[0] - b[0]);
+    assert.ok(ranges.every((range, i) => !i || ranges[i - 1][1] < range[0]), face + ' unicode-range overlap');
+    assert.equal(info.charsetSha256, demands.get(face).charsetSha256);
+    if (face === 'F3-400') {
+      for (const code of demands.get(face).level1) {
+        assert.ok(coverage.has(code), 'WenKai level-1 U+' + code.toString(16));
+      }
+    }
+  }
+  assert.equal(actualSize, index.stats.fontsBytes);
+});
+
+test('a warmed second write is byte-idempotent and new text makes check exit 7', { skip }, async () => {
+  const started = performance.now();
+  const planned = await planFonts({ repo: root, entries, check: false, err });
+  assert.deepEqual(planned.changes, []);
+  assert.deepEqual(planned.removed, []);
+  assert.ok(performance.now() - started <= 30_000);
+  const index = json(join(fonts, 'index.v1.json'));
+  assert.deepEqual(jsonBytes(index), readFileSync(join(fonts, 'index.v1.json')));
+  await planFonts({ repo: root, entries, check: true, err });
+  const extra = { key: 'empty', data: { example: 'Extra字集𰻞' } };
+  await assert.rejects(planFonts({ repo: root, entries: [...entries, extra], check: true, err }), { code: 7 });
+});

@@ -4,6 +4,7 @@ import { basename, dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import Ajv2020 from 'ajv/dist/2020.js';
+import { limits, planFonts, planVideos } from './pack-sync/fonts.mjs';
 import { applyOutputs, planOutputs } from './pack-sync/outputs.mjs';
 import { checkProtected } from './protected-guard.mjs';
 
@@ -291,13 +292,23 @@ export async function run(argv = process.argv.slice(2)) {
     validateRefs(entries, repoRoot, ids, issues);
     if (!issues.length) {
       const previous = readOptional(notices).toString('utf8');
-      const next = replaceNotices(previous, credits);
       const corpusFile = resolve(options.corpus ?? join(repoRoot, 'tools/v17-public-corpus.txt.gz'));
       const err = (...args) => new PackError(...args);
-      let plan;
+      let plan, fonts, videos, next, packsBytes;
       try {
         plan = await planOutputs({ repo: repoRoot, dir: outDir, entries, check: options.check,
           guard, validate: validate.get('pack-manifest'), err, corpusFile });
+        videos = planVideos(entries, outDir, options.check, err);
+        fonts = await planFonts({ repo: repoRoot, entries, check: options.check, err });
+        packsBytes = plan.stats.totalBytes + videos.bytes;
+        if (packsBytes > limits.packs) {
+          throw err(8, 5, outDir, '', '内容包超出 17 MB；视频分账 ' + JSON.stringify(videos.videoPackageBytes),
+            '缩减批准媒体');
+        }
+        next = replaceNotices(previous, [...credits, ...fonts.notices]);
+        if (options.check && next !== previous) {
+          throw err(10, 7, notices, '', '许可与产物不一致', '运行 npm run pack:sync');
+        }
       } catch (error) {
         if (!(error instanceof PackError)) throw error;
         console.error(error.message);
@@ -305,12 +316,15 @@ export async function run(argv = process.argv.slice(2)) {
       }
       if (!options.check) {
         applyOutputs(outDir, plan, writeAtomic);
+        applyOutputs(outDir, videos, writeAtomic);
+        applyOutputs(fonts.destination, fonts, writeAtomic);
         if (next !== previous) writeAtomic(notices, next);
       }
       const config = entries.find(entry => entry.key === 'postbox-config')?.data;
       const receipt = { exit: 0, mode: options.check ? 'check' : 'write', entries: ids.size,
         schemaCount: validate.size, protectedSha: guard.total, postboxMode: config?.mode ?? null,
-        authorizedOn: config?.authorizedOn ?? null, ...plan.stats, elapsedMs: Math.round(performance.now() - started) };
+        authorizedOn: config?.authorizedOn ?? null, ...plan.stats, ...fonts.stats, packsBytes, videoBytes: videos.videoBytes,
+        videoPackageBytes: videos.videoPackageBytes, elapsedMs: Math.round(performance.now() - started) };
       if (options.check) receipt.checkMs = receipt.elapsedMs;
       if (options.receipt) writeAtomic(resolve(options.receipt), JSON.stringify(receipt) + '\n');
       console.log(JSON.stringify(receipt));

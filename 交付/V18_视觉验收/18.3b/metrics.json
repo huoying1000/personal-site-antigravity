@@ -1,0 +1,186 @@
+{
+  "tier": null,
+  "viewport": null,
+  "firstScreenBytes": null,
+  "posterMs": null,
+  "domEntryMs": null,
+  "firstFrameMs": null,
+  "tris": null,
+  "drawCalls": null,
+  "textureMiB": null,
+  "gpuResidentMiB": null,
+  "handoffPeakMiB": null,
+  "frameWorkP95": null,
+  "ledgerAfterRelease": null,
+  "rafPer10sIdle": null,
+  "overflowX": null,
+  "minTouchPx": null,
+  "contrastMin": null,
+  "faults": null,
+  "packSync": {
+    "schemaCount": 10,
+    "searchDocs": 202,
+    "searchGzipBytes": 11749,
+    "searchTruncated": 0,
+    "privacySegments": 553,
+    "answersGzipBytes": 0,
+    "maxImage1600Bytes": 0,
+    "fontFamilies": 5,
+    "fontsBytes": 2114986,
+    "fontBytes": {
+      "F1-400": 622864,
+      "F1-600": 181654,
+      "F2-300": 111010,
+      "F2-700": 126918,
+      "F3-400": 934894,
+      "F4-400": 53824,
+      "F4-400i": 60456,
+      "F5-400": 11360
+    },
+    "firstScreenFontBytes": 10932,
+    "missingGlyphs": {
+      "F1-400": [
+        "U+2705",
+        "U+1F494",
+        "U+1F4A9",
+        "U+1F52A",
+        "U+1FAE1"
+      ],
+      "F1-600": [],
+      "F2-300": [],
+      "F2-700": [],
+      "F3-400": [],
+      "F4-400": [],
+      "F4-400i": [],
+      "F5-400": []
+    },
+    "subsetAttempts": [
+      {
+        "firstScreenFontBytes": 10932,
+        "fontBytes": {
+          "F1-400": 622864,
+          "F1-600": 181654,
+          "F2-300": 111010,
+          "F2-700": 126918,
+          "F3-400": 934894,
+          "F4-400": 53824,
+          "F4-400i": 60456,
+          "F5-400": 11360
+        },
+        "mode": 0
+      }
+    ],
+    "packsBytes": 48706,
+    "videoBytes": 0,
+    "checkExit": 0,
+    "checkMs": 194,
+    "checkSamplesMs": [
+      194,
+      225,
+      176
+    ],
+    "maxFontSliceBytes": 56280,
+    "fontSliceCount": 52,
+    "corpusBytes": 304988,
+    "corpusSha256": "cf9cc790ce643e60f7b6e46ad460315112766ca0db266333ff32f7591f43f51b",
+    "corpusLines": 6566,
+    "sourceFontsBytes": 66879216,
+    "firstFullSyncMs": 9309,
+    "model": "gpt-6.2-sol / high"
+  },
+  "aigc": null,
+  "stage": "18.3b",
+  "commit": "000fdc69f7528303b2cd5a9d4b119084a87ad836",
+  "protected160": "160/160",
+  "protectedSha": "183fd4f8a02752054a05751b9d30341c54aeac659314e0af830accceca3d76f0",
+  "routes": "v17-regression-pass",
+  "routeChecks": 14,
+  "routeReport": "v17-routes/audit_report.json",
+  "build": {
+    "errors": 0,
+    "chunkWarnings": 0,
+    "base": "./"
+  },
+  "distLedger": {
+    "v17": 21116865,
+    "packs": 48706,
+    "fonts": 2114986,
+    "v18": 0,
+    "lightmaps": 0,
+    "posters": 0,
+    "magazine": 0,
+    "total": 23280557,
+    "jsCssBytes": 1703283,
+    "packsVideoBytes": 0,
+    "maxPackVideoBytes": 0,
+    "posterCount": 0,
+    "maxPosterBytes": 0,
+    "posterMeanBytes": 0
+  },
+  "disk": {
+    "b0Bytes": 4033513826,
+    "currentBytes": 4907879313,
+    "incrementBytes": 874365487,
+    "incrementNoNodeModulesBytes": 843720538,
+    "gitPackDeltaBytes": 10126336,
+    "cDriveDeltaBytes": 6049792
+  },
+  "identicalV17DistFiles": 791,
+  "cost": "¥0",
+  "outbound": "无",
+  "tests": {
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0
+  },
+  "specimen": {
+    "browser": "Microsoft Edge",
+    "viewport": [
+      1440,
+      900
+    ],
+    "dpr": 1,
+    "loaded": [
+      "V18 Garamond",
+      "V18 Hand",
+      "V18 Mono",
+      "V18 Sans",
+      "V18 Serif"
+    ],
+    "vertical": "vertical-rl",
+    "errors": [],
+    "externalRequests": [],
+    "pageHeight": 900,
+    "artifact": {
+      "dimensions": [
+        1440,
+        900
+      ],
+      "sha256": "78f8180fffb1ee73c55c9c9003180e580355d9c3ff5950d67c354845129a86f8"
+    }
+  },
+  "planningCommit": "e396c28f1f3ee799ac3bb160eb9966c08381749e",
+  "gate18DiskPrecheck": {
+    "b0Bytes": 4033513826,
+    "currentBytes": 4907879313,
+    "incrementBytes": 874365487,
+    "incrementNoNodeModulesBytes": 843720538,
+    "gitPackDeltaBytes": 10126336,
+    "cDriveDeltaBytes": 6049792,
+    "pendingCleanupBytes": 912414434,
+    "pendingCleanupNoNodeModulesBytes": 912414434,
+    "projectedIncrementBytes": -38048947,
+    "projectedIncrementNoNodeModulesBytes": -68693896
+  },
+  "v17DistNoticeChange": "Append-only V18 OFL-1.1 section, preserves frozen V17 notice bytes",
+  "dependencies": {
+    "fontkit": {
+      "version": "3.0.0",
+      "license": "MIT"
+    },
+    "subset-font": {
+      "version": "2.10.0",
+      "license": "MIT"
+    }
+  }
+}
