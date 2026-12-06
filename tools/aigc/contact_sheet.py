@@ -3,6 +3,7 @@ import base64
 import io
 import json
 import math
+from pathlib import Path
 import numpy as np
 from PIL import Image
 from playwright.sync_api import sync_playwright
@@ -129,45 +130,126 @@ figcaption{padding:8px 2px 0;min-height:117px}
     save(evidence/"contact-sheet.webp",buf.getvalue())
 
 
+def material_rework(root):
+    """Export the new 15° and 45° frames and close-ups for the two changed slots."""
+    import os
+    from hashlib import sha256
+    from PIL import ImageDraw, ImageFont
+
+    base=Path(os.environ.get("V18_BLENDER_TEMP",root.parent/"website-cache/tmp/blender"))
+    renders=base/"r1b-rework-materials-final"
+    target=root/"交付/V18_视觉验收/18.4-r1b"
+    sheet=Image.new("RGB",(2200,1425),"#eae0cf")
+    draw=ImageDraw.Draw(sheet)
+    title=ImageFont.truetype("C:/Windows/Fonts/msyh.ttc",56)
+    label=ImageFont.truetype("C:/Windows/Fonts/msyh.ttc",27)
+    draw.text((46,27),"纸张复验 · 15° 与 45° 掠射光",font=title,fill="#382a20")
+    frames=[]
+    for column,(slot,caption) in enumerate((("paper-laid","Paper002 · 原色直纹纸"),("kraft","Paper004 · 棕色牛皮纸"))):
+        for row,angle in enumerate((15,45)):
+            x=45+column*1080
+            y=127+row*640
+            source=renders/f"{slot}-{angle}.png"
+            draw.text((x,y),f"{caption}   {angle}°",font=label,fill="#4a3b2c")
+            with Image.open(source) as frame:
+                sheet.paste(frame.resize((650,460)),(x,y+48))
+                crop=(258,151,440,327)
+                sheet.paste(frame.crop(crop).resize((364,352),Image.Resampling.BICUBIC),(x+668,y+87))
+                draw.text((x+668,y+462),"200% 纸面局部",font=label,fill="#4a3b2c")
+            frames.append(dict(slot=slot,angle=angle,rawSha256=sha256(source.read_bytes()).hexdigest(),
+                               crop=crop,zoom=2))
+    sheet.save(target/"material-review.webp","WEBP",quality=92,method=6)
+    ledger=json.loads((root/"tools/curate/registry.json").read_bytes())
+    receipt={"slots":ledger["textureSelection"],"frames":frames,
+             "maps":[r for r in ledger["outputs"] if r.get("slot") in {"paper-laid","kraft"}]}
+    receipt["sheetSha256"]=sha256((target/"material-review.webp").read_bytes()).hexdigest()
+    save(target/"material-review.json",(json.dumps(receipt,ensure_ascii=False,indent=2)+"\n").encode())
+
+
 def ephemera_preview(root):
-    """Pair the original 18.4 line drawings with the actual Blender renders."""
+    """Show the Blender desk, matching drawings and 200% proof crops."""
+    from hashlib import sha256
     from html import escape
-    import subprocess
+    import os
 
     target=root/"交付/V18_视觉验收/18.4-r1b"
+    work=Path(os.environ.get("V18_BLENDER_TEMP",root.parent/"website-cache/tmp/blender"))/"r1b-author-final"
     registry=json.loads((target/"renders.json").read_bytes())
-    style = """
+    seeds={row["outputs"][0]["path"]:row["params"] for row in json.loads((root/MANIFEST).read_bytes())}
+    def proof_image(source):
+        with Image.open(source) as im:
+            result=io.BytesIO()
+            im.convert("RGB").save(result,"WEBP",quality=94,method=6)
+        return data_url(result.getvalue(),"image/webp")
+
+    markup = """
 *{box-sizing:border-box}
-body{margin:0;padding:62px 80px;background:#eee6d7;color:#32271e;font:24px/1.35 Georgia,'Microsoft YaHei',serif}
-header{border-bottom:2px solid #9c876c;display:flex;justify-content:space-between;align-items:baseline}
-h1{font-size:62px;font-weight:400;margin:0 0 17px}h2{font-size:36px;font-weight:400;margin:38px 0 16px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-figure{margin:0}.pair{background:#d6c3a9;display:grid;grid-template-columns:1fr 1fr;align-items:center;
-  padding:15px;height:286px;gap:14px}
-.pair svg,.pair img{width:100%;height:245px;object-fit:contain;display:block}.pair svg{height:206px}
-figcaption{font:19px Consolas,monospace;padding:9px 0 3px}
+body{margin:0;padding:57px 76px;background:#33251d;color:#f2e7d3;font:26px/1.35 Georgia,'Microsoft YaHei',serif}
+header{border-bottom:1px solid #89745e;display:flex;justify-content:space-between;align-items:baseline}
+h1{font-size:62px;font-weight:400;margin:0 0 16px}h2{font-size:38px;font-weight:400;margin:30px 0 18px}
+.hero{width:100%;height:auto;display:block;margin-top:24px}
+.grid,.details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+figure{margin:0}.pair{background:#493326;display:grid;grid-template-columns:1fr 1fr;align-items:center;
+  padding:14px;height:365px;gap:9px}
+.pair svg,.pair img{width:100%;height:320px;object-fit:contain;display:block}.pair svg{height:300px;padding:20px;color:#32271e;background:#d6c3a9}
+figcaption{font:20px Consolas,'Microsoft YaHei',monospace;padding:9px 0 3px}.details img{width:720px;height:450px;display:block}
 """
-    html=[f"<meta charset=utf-8><style>{style}</style><header><h1>纸上器物 · 线描与实物</h1><span>左 · 18.4 原版　右 · Blender 渲染</span></header>"]
+    desk=work/"desk.png"
+    page_html=[f"<meta charset=utf-8><style>{markup}</style><header><h1>纸上器物 · 午后桌面</h1><span>窗光 35° · 胡桃木</span></header>",
+               f'<img class="hero" src="{proof_image(desk)}">',"<h2>200% 纸面局部</h2><div class=details>"]
+    reviews=[]
+    for kind,title,x,y in (("bookplate","藏书票 · 压印、毛边及纸厚",548,322),
+                           ("postmark","邮戳 · 断墨、墨缘及信封厚度",750,306),
+                           ("ticket","票根 · 贯穿齿孔与纸边",550,326)):
+        source=work/f"detail-{kind}.png"
+        with Image.open(source) as im:
+            crop=im.crop((x-180,y-112,x+180,y+113))
+            detail_url=data_url(image_bytes(crop),"image/png")
+        reviews.append(dict(kind=kind,sha256=sha256(source.read_bytes()).hexdigest(),
+                            crop=[x-180,y-112,x+180,y+113],zoom=2))
+        page_html.append(f'<figure><img src="{detail_url}"><figcaption>{title}</figcaption></figure>')
+    page_html.append("</div><h2>14 件同源对照 · 左为线描，右为成品</h2>")
     titles={"bookplate":("藏书票","exlibris"),"postmark":("邮戳与信封","postmarks"),"ticket":("票根","stubs")}
+    paired=[]
     for key,(label,folder) in titles.items():
-        html.append(f"<section><h2>{label}</h2><div class=grid>")
+        page_html.append(f"<section><h2>{label}</h2><div class=grid>")
         for row in [r for r in registry["assets"] if r["kind"]==key]:
             filename=f"site/public/v18/aigc/{folder}/{row['id']}.svg"
-            original=subprocess.check_output(["git","show",f"f3353ca:{filename}"],cwd=root).decode("utf8")
-            url=data_url((root/row["path"]).read_bytes(),"image/webp")
-            html.append(f'<figure><div class=pair>{original}<img src="{url}"></div><figcaption>{escape(row["id"])}</figcaption></figure>')
-        html.append("</div></section>")
+            svg=(root/filename).read_bytes()
+            if sha256(svg).hexdigest()!=row["svgSha256"]:
+                raise ValueError(f"Source SVG changed after baking: {row['id']}")
+            actual=(root/row["path"]).read_bytes()
+            if sha256(actual).hexdigest()!=row["sha256"]:
+                raise ValueError(f"Render changed after acceptance: {row['id']}")
+            params=seeds[filename]
+            paired.append(dict(id=row["id"],svgSha256=row["svgSha256"],webpSha256=row["sha256"],design=params))
+            note=params.get("emblem") or (str(params["waves"])+" 条注销线" if "waves" in params else
+                  f'{params["width"]} × {params["height"]} mm · {params["edges"]} · {params["count"]} 缺口')
+            url=data_url(actual,"image/webp")
+            page_html.append(f'<figure data-pair="{row["id"]}"><div class=pair>{svg.decode("utf8")}<img src="{url}"></div>'
+                             f'<figcaption>{escape(row["id"])} · {escape(note)}</figcaption></figure>')
+        page_html.append("</div></section>")
     with sync_playwright() as p:
         browser=p.chromium.launch(channel="msedge",args=["--disable-background-networking","--disable-crash-reporter"])
-        page=browser.new_page(viewport={"width":2400,"height":900},device_scale_factor=1,offline=True)
-        page.set_content("".join(html),wait_until="load")
+        page=browser.new_page(viewport={"width":2360,"height":900},device_scale_factor=1,offline=True)
+        page.set_content("".join(page_html),wait_until="load")
         page.evaluate("Promise.all(Array.from(document.images, image => image.decode()))")
-        assert page.locator("svg").count()==page.locator("img").count()==14
+        assert page.locator("[data-pair]").count()==14
+        assert page.locator("[data-pair] .pair svg").count()==page.locator("[data-pair] .pair img").count()==14
         png=page.screenshot(full_page=True,animations="disabled")
         browser.close()
     result=io.BytesIO()
-    Image.open(io.BytesIO(png)).convert("RGB").save(result,"WEBP",quality=90,method=6)
+    Image.open(io.BytesIO(png)).convert("RGB").save(result,"WEBP",quality=88,method=6)
     save(target/"ephemera-sheet.webp",result.getvalue())
+    proof=dict(pairs=paired,details=reviews,deskSha256=sha256(desk.read_bytes()).hexdigest(),
+               sheetSha256=sha256(result.getvalue()).hexdigest())
+    save(target/"pairing.json",(json.dumps(proof,ensure_ascii=False,indent=2)+"\n").encode())
+
+
+def image_bytes(image):
+    output=io.BytesIO()
+    image.save(output,"PNG")
+    return output.getvalue()
 
 
 if __name__=="__main__":
@@ -175,5 +257,13 @@ if __name__=="__main__":
     modes=cli.add_mutually_exclusive_group()
     modes.add_argument("--curated-preview",action="store_true")
     modes.add_argument("--ephemera-preview",action="store_true")
+    modes.add_argument("--material-rework",action="store_true")
     args=cli.parse_args()
-    (ephemera_preview if args.ephemera_preview else curated_preview if args.curated_preview else generate)(args.root)
+    if args.material_rework:
+        material_rework(args.root)
+    elif args.ephemera_preview:
+        ephemera_preview(args.root)
+    elif args.curated_preview:
+        curated_preview(args.root)
+    else:
+        generate(args.root)

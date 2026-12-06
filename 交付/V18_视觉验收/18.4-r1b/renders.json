@@ -1,20 +1,27 @@
 {
-  "totalSiteBytes": 3480453,
+  "totalSiteBytes": 3491561,
+  "encodingAttempts": [
+    {
+      "quality": 85,
+      "longEdge": 800,
+      "totalSiteBytes": 3585921,
+      "maxFileBytes": 29688
+    },
+    {
+      "quality": 75,
+      "longEdge": 800,
+      "totalSiteBytes": 3491561,
+      "maxFileBytes": 21038
+    }
+  ],
   "assets": [
     {
       "id": "exlibris-01",
       "seed": 1861,
       "kind": "bookplate",
-      "path": "site/public/v18/curated/ephemera/exlibris-01-800.webp",
-      "sha256": "a3ec97eb39c01017ed335b32c5633df0cea26441cdb2424e195b7260032d5660",
-      "bytes": 14612,
-      "dimensions": [
-        620,
-        800
-      ],
-      "originalSha256": "a5b5b4e4769d26389dcae6f133c223057e2fd644ec46da01fdd600572f700e7c",
-      "repeatSha256": "a5b5b4e4769d26389dcae6f133c223057e2fd644ec46da01fdd600572f700e7c",
-      "maskSha256": "0afbd0f7c2241a7e4139a946db001120b192e1b50346a35fffb0eecef36f291e",
+      "originalSha256": "16759b14b39c88046d812d691820c16592057dabb18a0f59a150f41ae20e97bd",
+      "repeatSha256": "16759b14b39c88046d812d691820c16592057dabb18a0f59a150f41ae20e97bd",
+      "maskSha256": "57d317bdc332ee225c3be83c707ac5112b8eede3e9b9e3f347d624ecf54f58ca",
       "svgSha256": "e1884850f8c82fc7e8d411169654ebfe8db1f6a2d5da62c5c74fe1142ec22a8c",
       "license": {
         "kind": "procedural-original",
@@ -45,22 +52,40 @@
             "url": "https://ambientcg.com/view?id=Paper001"
           }
         }
-      ]
+      ],
+      "ink": {
+        "palette": "qunqing",
+        "srgb": "#29467a",
+        "concentration": 0.9384,
+        "microDropoutTarget": 0.1976
+      },
+      "geometry": {
+        "pressDepthMm": 0.08,
+        "paperThicknessMm": 0.4
+      },
+      "path": "site/public/v18/curated/ephemera/exlibris-01-800.webp",
+      "sha256": "a58bec1c2eda94399df244bc07041184e1b7e1f7cb349ce4c16a499c3ab4d4be",
+      "bytes": 19780,
+      "dimensions": [
+        620,
+        800
+      ],
+      "contrast": {
+        "inkCorePixels": 22392,
+        "paperPixels": 197061,
+        "strokeCoreLuminance": 0.014082724663181742,
+        "paperLuminance": 0.8004021824894113,
+        "rendered": 13.270381166829564,
+        "lineDrawing": 8.471812327116895
+      }
     },
     {
       "id": "exlibris-02",
       "seed": 1862,
       "kind": "bookplate",
-      "path": "site/public/v18/curated/ephemera/exlibris-02-800.webp",
-      "sha256": "5af69e0683f9ea01ef657a7154c6048fa81a692765f9b1c7a4f55a7c3140bf81",
-      "bytes": 16862,
-      "dimensions": [
-        620,
-        800
-      ],
-      "originalSha256": "d31e0c22724bd527b170dab2c54fff2e6f7f0c353196b893d8910560fce18cbd",
-      "repeatSha256": "d31e0c22724bd527b170dab2c54fff2e6f7f0c353196b893d8910560fce18cbd",
-      "maskSha256": "94e58b4a801a95661951039ee1af425fa100ac79dd6f0401f0a4e43557c49d8b",
+      "originalSha256": "4d00d760e62f392843be722f321f74cb544036411eb467c0a5a04fd71b3c6bed",
+      "repeatSha256": "4d00d760e62f392843be722f321f74cb544036411eb467c0a5a04fd71b3c6bed",
+      "maskSha256": "4dc5f16c63198ab0b8be278b09b91eea98f0c30ea5c973400d2464bc57bd26cc",
       "svgSha256": "cfe29276f018004eb23a6af21db1af58fe62142f6da714186069a993379cb214",
       "license": {
         "kind": "procedural-original",
@@ -91,22 +116,40 @@
             "url": "https://ambientcg.com/view?id=Paper001"
           }
         }
-      ]
+      ],
+      "ink": {
+        "palette": "daiqing",
+        "srgb": "#284657",
+        "concentration": 0.9738,
+        "microDropoutTarget": 0.2175
+      },
+      "geometry": {
+        "pressDepthMm": 0.08,
+        "paperThicknessMm": 0.4
+      },
+      "path": "site/public/v18/curated/ephemera/exlibris-02-800.webp",
+      "sha256": "1f33b999cc2161c2619785b8d3ab3aa52a041b016abfb83ff7e9388170e99305",
+      "bytes": 20692,
+      "dimensions": [
+        620,
+        800
+      ],
+      "contrast": {
+        "inkCorePixels": 21663,
+        "paperPixels": 198260,
+        "strokeCoreLuminance": 0.012190599635382212,
+        "paperLuminance": 0.8004021824894113,
+        "rendered": 13.674127399884249,
+        "lineDrawing": 8.471812327116895
+      }
     },
     {
       "id": "exlibris-05",
       "seed": 1865,
       "kind": "bookplate",
-      "path": "site/public/v18/curated/ephemera/exlibris-05-800.webp",
-      "sha256": "5323cb5b6b0d6a2efda3ff3f02a0f2cf4de86cf1f3750d1d73d0b5ed12469ebe",
-      "bytes": 15164,
-      "dimensions": [
-        620,
-        800
-      ],
-      "originalSha256": "435de6e9adda5ac3ba2e4d2e5b6529c8fbd29749f12fa2abd384e58f3c8106e5",
-      "repeatSha256": "435de6e9adda5ac3ba2e4d2e5b6529c8fbd29749f12fa2abd384e58f3c8106e5",
-      "maskSha256": "ba84a287decbfe33c43739ab1ec6fc45844ffb70b41358f313b490c3c6e99985",
+      "originalSha256": "ae328f1a931b81bc37a00cb30932d682902e06d8b6d8722f6dd9c91ed2f6bf86",
+      "repeatSha256": "ae328f1a931b81bc37a00cb30932d682902e06d8b6d8722f6dd9c91ed2f6bf86",
+      "maskSha256": "e8b89b7a67ec1321c3f0f83c382fc98ded96caa39dee0faf0c6c0bf9f0b20905",
       "svgSha256": "f19aeeb5ecc51afd588fe8af14d0c7dde445bca0b8783c46ed7f1b51505f3092",
       "license": {
         "kind": "procedural-original",
@@ -137,22 +180,40 @@
             "url": "https://ambientcg.com/view?id=Paper001"
           }
         }
-      ]
+      ],
+      "ink": {
+        "palette": "qunqing",
+        "srgb": "#29467a",
+        "concentration": 0.9789,
+        "microDropoutTarget": 0.1336
+      },
+      "geometry": {
+        "pressDepthMm": 0.08,
+        "paperThicknessMm": 0.4
+      },
+      "path": "site/public/v18/curated/ephemera/exlibris-05-800.webp",
+      "sha256": "0f3a62db60251e1655dfa36b612794d66fb5c8487dcc0220e82c1b7b668c3e47",
+      "bytes": 21038,
+      "dimensions": [
+        620,
+        800
+      ],
+      "contrast": {
+        "inkCorePixels": 22628,
+        "paperPixels": 196362,
+        "strokeCoreLuminance": 0.0171318229011215,
+        "paperLuminance": 0.8004021824894113,
+        "rendered": 12.667646218127715,
+        "lineDrawing": 8.471812327116895
+      }
     },
     {
       "id": "exlibris-06",
       "seed": 1866,
       "kind": "bookplate",
-      "path": "site/public/v18/curated/ephemera/exlibris-06-800.webp",
-      "sha256": "5c9b584f7132d24b003b246b5e7208f00c9f01b562d5e369904e21c28aa40fcb",
-      "bytes": 16046,
-      "dimensions": [
-        620,
-        800
-      ],
-      "originalSha256": "e108046d3b3200598c1a820a04ae4fc9d1c2ad29961791436cc394e29604015f",
-      "repeatSha256": "e108046d3b3200598c1a820a04ae4fc9d1c2ad29961791436cc394e29604015f",
-      "maskSha256": "31da309ea8a8a71f68a8380f00a4580d3691132296244b107e6d270c1b7188b6",
+      "originalSha256": "7cff5889a213416f39e023fde6282687354e60b0c8888aee168e59aded23cdbf",
+      "repeatSha256": "7cff5889a213416f39e023fde6282687354e60b0c8888aee168e59aded23cdbf",
+      "maskSha256": "89c4b1db56270d80e2a3d4c278447db7259f8e9af8a235af58fedc7fe6d9fd50",
       "svgSha256": "4bc395bf8a9df02ceb880f102ab61c68cd5480d8858592b0341800cd0e64f018",
       "license": {
         "kind": "procedural-original",
@@ -183,22 +244,40 @@
             "url": "https://ambientcg.com/view?id=Paper001"
           }
         }
-      ]
+      ],
+      "ink": {
+        "palette": "daiqing",
+        "srgb": "#284657",
+        "concentration": 0.8753,
+        "microDropoutTarget": 0.1021
+      },
+      "geometry": {
+        "pressDepthMm": 0.08,
+        "paperThicknessMm": 0.4
+      },
+      "path": "site/public/v18/curated/ephemera/exlibris-06-800.webp",
+      "sha256": "769afcce9099129bbd4c6fe715e5a469d34429d20bc0b11c5b5659d0a20f8f10",
+      "bytes": 19730,
+      "dimensions": [
+        620,
+        800
+      ],
+      "contrast": {
+        "inkCorePixels": 20413,
+        "paperPixels": 199289,
+        "strokeCoreLuminance": 0.021020673751106292,
+        "paperLuminance": 0.8004021824894113,
+        "rendered": 11.974008940969313,
+        "lineDrawing": 8.471812327116895
+      }
     },
     {
       "id": "exlibris-07",
       "seed": 1867,
       "kind": "bookplate",
-      "path": "site/public/v18/curated/ephemera/exlibris-07-800.webp",
-      "sha256": "2544278a70ba7457ad75f6c05b3f7918ac78b79edd928e5dee4b3bf5d282e262",
-      "bytes": 14498,
-      "dimensions": [
-        620,
-        800
-      ],
-      "originalSha256": "7f43793aa706de268f97ef0549768ed32a0ac8d2dbd4798a9e26f16b6900de76",
-      "repeatSha256": "7f43793aa706de268f97ef0549768ed32a0ac8d2dbd4798a9e26f16b6900de76",
-      "maskSha256": "7ea6ed06d7d2b5a98c3f40a04f4f24c024b694b70627c687ec6f4685844c0053",
+      "originalSha256": "64ee0019f1075b34a938f50fc62d040ad50973fb73eb7c89031e240ed5f4834c",
+      "repeatSha256": "64ee0019f1075b34a938f50fc62d040ad50973fb73eb7c89031e240ed5f4834c",
+      "maskSha256": "687f3eb42dd8750300dd8b6ded9f56fbf566083a7f87c1dfb3b919fac954c127",
       "svgSha256": "11190db523fb718062f82e04e18cdb5f6a579b7b2642777c12e556d40af4035a",
       "license": {
         "kind": "procedural-original",
@@ -229,22 +308,40 @@
             "url": "https://ambientcg.com/view?id=Paper001"
           }
         }
-      ]
+      ],
+      "ink": {
+        "palette": "qunqing",
+        "srgb": "#29467a",
+        "concentration": 0.8772,
+        "microDropoutTarget": 0.238
+      },
+      "geometry": {
+        "pressDepthMm": 0.08,
+        "paperThicknessMm": 0.4
+      },
+      "path": "site/public/v18/curated/ephemera/exlibris-07-800.webp",
+      "sha256": "86c7da27a9ca20b7ff4eca26e05755c07391f83dc719fd1441220abe92664a79",
+      "bytes": 19438,
+      "dimensions": [
+        620,
+        800
+      ],
+      "contrast": {
+        "inkCorePixels": 20989,
+        "paperPixels": 198852,
+        "strokeCoreLuminance": 0.013681492595222009,
+        "paperLuminance": 0.8004021824894113,
+        "rendered": 13.353992625374119,
+        "lineDrawing": 8.471812327116895
+      }
     },
     {
       "id": "exlibris-08",
       "seed": 1868,
       "kind": "bookplate",
-      "path": "site/public/v18/curated/ephemera/exlibris-08-800.webp",
-      "sha256": "4b024f12b3e0d2bb8b4a9a71e74f122a6f5f1bbd91733a5342bc970fbb795194",
-      "bytes": 16686,
-      "dimensions": [
-        620,
-        800
-      ],
-      "originalSha256": "06198eaf40f85e1ac23e14699124b336680d698c21c54f38319f8b0d750a9779",
-      "repeatSha256": "06198eaf40f85e1ac23e14699124b336680d698c21c54f38319f8b0d750a9779",
-      "maskSha256": "6ed2ed60eec439f8a847cd1896bf0e6e1c58366ee3cb2396fe0cfeeaf403174b",
+      "originalSha256": "f43fc861cce56cc7922e0bbeabeef73acbce02bc3676b2b4c2b5810e397c58ab",
+      "repeatSha256": "f43fc861cce56cc7922e0bbeabeef73acbce02bc3676b2b4c2b5810e397c58ab",
+      "maskSha256": "d6b98b17d86e2c09e2febbba6083adf0e8bfe50a7ca9357418de292bd9987f79",
       "svgSha256": "4565cb65aadc72ca96b26e5ad825a020d933bcc2e9972705d63942e1b35358c5",
       "license": {
         "kind": "procedural-original",
@@ -275,23 +372,41 @@
             "url": "https://ambientcg.com/view?id=Paper001"
           }
         }
-      ]
+      ],
+      "ink": {
+        "palette": "daiqing",
+        "srgb": "#284657",
+        "concentration": 0.8816,
+        "microDropoutTarget": 0.24
+      },
+      "geometry": {
+        "pressDepthMm": 0.08,
+        "paperThicknessMm": 0.4
+      },
+      "path": "site/public/v18/curated/ephemera/exlibris-08-800.webp",
+      "sha256": "0023c09b5d67206d4fcc23471a2c23af91098b71dfbc19b09083239ad46c45bd",
+      "bytes": 20938,
+      "dimensions": [
+        620,
+        800
+      ],
+      "contrast": {
+        "inkCorePixels": 22520,
+        "paperPixels": 197459,
+        "strokeCoreLuminance": 0.01224249578460562,
+        "paperLuminance": 0.7994913124687447,
+        "rendered": 13.64809205929767,
+        "lineDrawing": 8.471812327116895
+      }
     },
     {
       "id": "postmark-01",
       "seed": 1881,
       "kind": "postmark",
-      "path": "site/public/v18/curated/ephemera/postmark-01-800.webp",
-      "sha256": "3c6845949f7bc576715b685aaca77b1dadd4cc6526540048be656db1de74cb5e",
-      "bytes": 8272,
-      "dimensions": [
-        800,
-        500
-      ],
-      "originalSha256": "7c5e908703809e1352422e4c42ae758d90cfaba0bbe8c7fd050fd98317270a8d",
-      "repeatSha256": "7c5e908703809e1352422e4c42ae758d90cfaba0bbe8c7fd050fd98317270a8d",
-      "maskSha256": "61fb168a8fee4c0bf88cd623b8919513b23c1af7660faa450030ad5ee456b938",
-      "svgSha256": "fb6b16f49ebd9215ec1cd261afa4b5baf514aba6828ca3951dfbda70bbc3a260",
+      "originalSha256": "b35550ff76e5db50c5e1b2309891aaf18e339d931a3f7d0a6e13d91cef131aea",
+      "repeatSha256": "b35550ff76e5db50c5e1b2309891aaf18e339d931a3f7d0a6e13d91cef131aea",
+      "maskSha256": "d743ad5730cd4574117253c68c22144430e9e04464c5c83da9bad15d669a4c6a",
+      "svgSha256": "27fcf4b4ec5ad2dc4c52100ae17de358c84e6f808f6ec219eb952e5d480405c3",
       "license": {
         "kind": "procedural-original",
         "source": "Blender render of original V18 SVG"
@@ -321,23 +436,40 @@
             "url": "https://ambientcg.com/view?id=Paper001"
           }
         }
-      ]
+      ],
+      "ink": {
+        "palette": "yanzhi",
+        "srgb": "#9e3b2e",
+        "concentration": 0.7923,
+        "microDropoutTarget": null
+      },
+      "geometry": {
+        "paperThicknessMm": 0.35
+      },
+      "path": "site/public/v18/curated/ephemera/postmark-01-800.webp",
+      "sha256": "036e53f23751bd97f7ded6b886eb9ecd72edf528e1e37d1097f4073fcbc02032",
+      "bytes": 13304,
+      "dimensions": [
+        800,
+        500
+      ],
+      "contrast": {
+        "inkCorePixels": 8738,
+        "paperPixels": 200463,
+        "strokeCoreLuminance": 0.034600320956522636,
+        "paperLuminance": 0.804152162283159,
+        "rendered": 10.096322952747666,
+        "lineDrawing": 8.471812327116895
+      }
     },
     {
       "id": "postmark-02",
       "seed": 1882,
       "kind": "postmark",
-      "path": "site/public/v18/curated/ephemera/postmark-02-800.webp",
-      "sha256": "7bcd005b1ab405f06ab8927354e90d41e5201e230b74ae396fc7cf34ea277c90",
-      "bytes": 8424,
-      "dimensions": [
-        800,
-        500
-      ],
-      "originalSha256": "d404f51df87fb1d9a1ea6c737bab76a494d94286af86ab922ce0eadcbb20077b",
-      "repeatSha256": "d404f51df87fb1d9a1ea6c737bab76a494d94286af86ab922ce0eadcbb20077b",
-      "maskSha256": "3c83bfa17ec59530e12309bd9fdaee6fe5eb55884bd8f0764842014524522e3e",
-      "svgSha256": "496204000d0c1c0b35980ce5c5db859ce63de56f6910889185d12c86d4d278f0",
+      "originalSha256": "52038ddb533eceff24d3a437ec4c30a8954e5972c923c2a64c796bfe0985e13a",
+      "repeatSha256": "52038ddb533eceff24d3a437ec4c30a8954e5972c923c2a64c796bfe0985e13a",
+      "maskSha256": "ff5b5dd9b986bef469334afa71d019789af8a7ff47105dcad154c50676835b2c",
+      "svgSha256": "de88f60be0f0a76679d857d6163bf69a4f7d63e1ef976bc1d2c5a6ca0da71b79",
       "license": {
         "kind": "procedural-original",
         "source": "Blender render of original V18 SVG"
@@ -367,23 +499,40 @@
             "url": "https://ambientcg.com/view?id=Paper001"
           }
         }
-      ]
+      ],
+      "ink": {
+        "palette": "yanzhi",
+        "srgb": "#9e3b2e",
+        "concentration": 0.8314,
+        "microDropoutTarget": null
+      },
+      "geometry": {
+        "paperThicknessMm": 0.35
+      },
+      "path": "site/public/v18/curated/ephemera/postmark-02-800.webp",
+      "sha256": "c75c1336e55beea2345e42b77e0ce70d7f8d52ff2fa1f7090f5ab8dd7f68309a",
+      "bytes": 12486,
+      "dimensions": [
+        800,
+        500
+      ],
+      "contrast": {
+        "inkCorePixels": 7861,
+        "paperPixels": 201393,
+        "strokeCoreLuminance": 0.03255750596403579,
+        "paperLuminance": 0.8013252190451811,
+        "rendered": 10.311905732908654,
+        "lineDrawing": 8.471812327116895
+      }
     },
     {
       "id": "postmark-03",
       "seed": 1883,
       "kind": "postmark",
-      "path": "site/public/v18/curated/ephemera/postmark-03-800.webp",
-      "sha256": "8f43caf94d99e3f46d1d421e2b91874f6cbb2947a4ac632391c81554d7d2035e",
-      "bytes": 8190,
-      "dimensions": [
-        800,
-        500
-      ],
-      "originalSha256": "88ac11cc039539d5cb06d9e2eeb3b1e2c3c3ac1dadac7b22c5dda336202c9e93",
-      "repeatSha256": "88ac11cc039539d5cb06d9e2eeb3b1e2c3c3ac1dadac7b22c5dda336202c9e93",
-      "maskSha256": "0ab24f53c6c8c7e44d5a78467c896fc2e9cc867ef1852b23cc253785b83ecdd5",
-      "svgSha256": "926e30c75dbe89e9b64bff449e133c66df54fa17f34defe339948ad32d0c1f7e",
+      "originalSha256": "846697835633cc9de1c192e4cbc72e659f3e2fda4243014c67e1e0105cd73b6b",
+      "repeatSha256": "846697835633cc9de1c192e4cbc72e659f3e2fda4243014c67e1e0105cd73b6b",
+      "maskSha256": "3bd1421e10ad6eb418c5af2285dec94423c4057b3bca7f4dffe78ff878739eac",
+      "svgSha256": "c06b28559d197acc7ed4d98a621465da40f78c753ce389bc623c5b1363f2afea",
       "license": {
         "kind": "procedural-original",
         "source": "Blender render of original V18 SVG"
@@ -413,23 +562,40 @@
             "url": "https://ambientcg.com/view?id=Paper001"
           }
         }
-      ]
+      ],
+      "ink": {
+        "palette": "yanzhi",
+        "srgb": "#9e3b2e",
+        "concentration": 0.9041,
+        "microDropoutTarget": null
+      },
+      "geometry": {
+        "paperThicknessMm": 0.35
+      },
+      "path": "site/public/v18/curated/ephemera/postmark-03-800.webp",
+      "sha256": "4801573f2342727b5fd0a5cb9ac588a8c49824d32efb0683baefad74b6bac76e",
+      "bytes": 14074,
+      "dimensions": [
+        800,
+        500
+      ],
+      "contrast": {
+        "inkCorePixels": 9755,
+        "paperPixels": 199390,
+        "strokeCoreLuminance": 0.02562366381934579,
+        "paperLuminance": 0.8040825623911569,
+        "rendered": 11.293853263066428,
+        "lineDrawing": 8.471812327116895
+      }
     },
     {
       "id": "postmark-04",
       "seed": 1884,
       "kind": "postmark",
-      "path": "site/public/v18/curated/ephemera/postmark-04-800.webp",
-      "sha256": "f1b5f9af85b59dae0f65c07c7d1fa60dbcbb6e0fe983f7a41572240fce2af34c",
-      "bytes": 8450,
-      "dimensions": [
-        800,
-        500
-      ],
-      "originalSha256": "f345899c469bc089af2b368850ccf386fb1b8d0ac5e6f6d7ed095e6cd46aeab1",
-      "repeatSha256": "f345899c469bc089af2b368850ccf386fb1b8d0ac5e6f6d7ed095e6cd46aeab1",
-      "maskSha256": "3124fa9ae63bcc6a7bc08654989125ed6dd08681be0c85b45b9dec16be40fe68",
-      "svgSha256": "782f3ac71fa05dd7750b1d09eaf946203540cb0e00b09ef82441edcb3e17f03b",
+      "originalSha256": "45bc95b76a0a9ca5a964646123a089d336627ba2c7fd1be0f431211a3e017ae2",
+      "repeatSha256": "45bc95b76a0a9ca5a964646123a089d336627ba2c7fd1be0f431211a3e017ae2",
+      "maskSha256": "52d7293836971764ea89852b803f4ac2e1cb8f1c721ece92c424187c92e6baa6",
+      "svgSha256": "ada5842f33136ac0f921648057d742f39e136084fffdc41aa1758c3cd259ce76",
       "license": {
         "kind": "procedural-original",
         "source": "Blender render of original V18 SVG"
@@ -459,23 +625,40 @@
             "url": "https://ambientcg.com/view?id=Paper001"
           }
         }
-      ]
+      ],
+      "ink": {
+        "palette": "yanzhi",
+        "srgb": "#9e3b2e",
+        "concentration": 0.9476,
+        "microDropoutTarget": null
+      },
+      "geometry": {
+        "paperThicknessMm": 0.35
+      },
+      "path": "site/public/v18/curated/ephemera/postmark-04-800.webp",
+      "sha256": "be19a151c8ecb335b5e73a6bbb1643909a6fc5198ab10843bae2403df882c8df",
+      "bytes": 13426,
+      "dimensions": [
+        800,
+        500
+      ],
+      "contrast": {
+        "inkCorePixels": 8796,
+        "paperPixels": 200461,
+        "strokeCoreLuminance": 0.024217231180531623,
+        "paperLuminance": 0.8013252190451811,
+        "rendered": 11.470721899801854,
+        "lineDrawing": 8.471812327116895
+      }
     },
     {
       "id": "stub-01",
       "seed": 1891,
       "kind": "ticket",
-      "path": "site/public/v18/curated/ephemera/stub-01-800.webp",
-      "sha256": "345339f8b3dfd1b5ea721958c8092453d8a087a4aa3dee3411e61cb694f1dd3e",
-      "bytes": 7988,
-      "dimensions": [
-        800,
-        500
-      ],
-      "originalSha256": "62917d386e5dfa46b326baf695887f33a6b297db06d3d50fbe8b29ca2d4fc52d",
-      "repeatSha256": "62917d386e5dfa46b326baf695887f33a6b297db06d3d50fbe8b29ca2d4fc52d",
-      "maskSha256": "67d5ee34e7b1a2b39243c3429be5098432d6b2d25af6011487fd38ea997792a4",
-      "svgSha256": "031732aa61a26baeebb58279550349f907948aecaae700979c8e74f1292c87f6",
+      "originalSha256": "8bb50dde275ac3d762f9f7cc731f6b67c35c2084042864f405fa757cb20ed60a",
+      "repeatSha256": "8bb50dde275ac3d762f9f7cc731f6b67c35c2084042864f405fa757cb20ed60a",
+      "maskSha256": "e5530d271bfd93ae6654effb5ac2611a2022768cf80a7d341f46c5f1e25b454e",
+      "svgSha256": "ddc89bb41f5e98bfe4efcc97a008535990b9d8a9c452d7a6b1450accd70fa412",
       "license": {
         "kind": "procedural-original",
         "source": "Blender render of original V18 SVG"
@@ -483,45 +666,59 @@
       "materials": [
         {
           "path": "site/public/v18/curated/textures/kraft-color-1024.webp",
-          "sha256": "fa72c3144a5d5c2ad5b06a9064ad4b04c31a7978eb50ed05ca2586ceb0a47c6c",
+          "sha256": "b6c7d39e638b8a2d3c311dfc42c518820c996125cb52a6c84d25bfa4bbc29d3a",
           "license": {
             "kind": "CC0-1.0",
-            "url": "https://ambientcg.com/view?id=Paper002"
+            "url": "https://ambientcg.com/view?id=Paper004"
           }
         },
         {
           "path": "site/public/v18/curated/textures/kraft-normal-1024.webp",
-          "sha256": "b2d08d109fec8aa3e2fee864c364ebcaa798e842467bcec8d747e6ee88a8625a",
+          "sha256": "3d3e843e805c53d20ecaa86e47f3a79d091b86bc9b0e7cb395dcc957117ed0a5",
           "license": {
             "kind": "CC0-1.0",
-            "url": "https://ambientcg.com/view?id=Paper002"
+            "url": "https://ambientcg.com/view?id=Paper004"
           }
         },
         {
           "path": "site/public/v18/curated/textures/kraft-rough-1024.webp",
-          "sha256": "f681fa634d18a383b1c8ef512dabf77963ca5298d9d2e16e81ae07d086d3e8f6",
+          "sha256": "16f15eee07b6e1f46ae368b4a9b6fb092f3504d33d55ceb8316087d0c34465ff",
           "license": {
             "kind": "CC0-1.0",
-            "url": "https://ambientcg.com/view?id=Paper002"
+            "url": "https://ambientcg.com/view?id=Paper004"
           }
         }
+      ],
+      "ink": {
+        "palette": "mizong",
+        "srgb": "#382b24",
+        "concentration": 0.9154,
+        "microDropoutTarget": null
+      },
+      "geometry": {
+        "width": 110,
+        "height": 52,
+        "edges": "left",
+        "count": 7,
+        "tear": 83.9386971392475,
+        "radius": 0.8965903161791189
+      },
+      "path": "site/public/v18/curated/ephemera/stub-01-800.webp",
+      "sha256": "070fe098bb574d9cb103ec680d1684e4683f04e655df773919a2a02f32e92f4d",
+      "bytes": 8862,
+      "dimensions": [
+        800,
+        500
       ]
     },
     {
       "id": "stub-02",
       "seed": 1892,
       "kind": "ticket",
-      "path": "site/public/v18/curated/ephemera/stub-02-800.webp",
-      "sha256": "83755274ac7287451b9a9273db4fd8ba5e039e4049e0380fe7c9549b62096bc6",
-      "bytes": 7918,
-      "dimensions": [
-        800,
-        500
-      ],
-      "originalSha256": "df6adcafc30f197c42b16d8cc75d43573b0715d66596209d1945fd1b72751f2a",
-      "repeatSha256": "df6adcafc30f197c42b16d8cc75d43573b0715d66596209d1945fd1b72751f2a",
-      "maskSha256": "9e7e4051ae6e5ef83d0f3665bdcb37e408a0401943b940a8cbf185e16b38a078",
-      "svgSha256": "67af84d5742df3ea07883a8376697739128b4439e4b2764e652e040c56238351",
+      "originalSha256": "2f7c9f249519bfa02bc984382caf7340eb4da9f4dca3ca4b729e48c9ec4ee1eb",
+      "repeatSha256": "2f7c9f249519bfa02bc984382caf7340eb4da9f4dca3ca4b729e48c9ec4ee1eb",
+      "maskSha256": "097ec270960510c50ee74b7abc2b62d68cdad38ca7f83d3240b64f0d2f9c65df",
+      "svgSha256": "896a23c74c252a5f59cdb1797c82e078628d6b8f579afe3c7eaf533157af4af8",
       "license": {
         "kind": "procedural-original",
         "source": "Blender render of original V18 SVG"
@@ -529,45 +726,59 @@
       "materials": [
         {
           "path": "site/public/v18/curated/textures/kraft-color-1024.webp",
-          "sha256": "fa72c3144a5d5c2ad5b06a9064ad4b04c31a7978eb50ed05ca2586ceb0a47c6c",
+          "sha256": "b6c7d39e638b8a2d3c311dfc42c518820c996125cb52a6c84d25bfa4bbc29d3a",
           "license": {
             "kind": "CC0-1.0",
-            "url": "https://ambientcg.com/view?id=Paper002"
+            "url": "https://ambientcg.com/view?id=Paper004"
           }
         },
         {
           "path": "site/public/v18/curated/textures/kraft-normal-1024.webp",
-          "sha256": "b2d08d109fec8aa3e2fee864c364ebcaa798e842467bcec8d747e6ee88a8625a",
+          "sha256": "3d3e843e805c53d20ecaa86e47f3a79d091b86bc9b0e7cb395dcc957117ed0a5",
           "license": {
             "kind": "CC0-1.0",
-            "url": "https://ambientcg.com/view?id=Paper002"
+            "url": "https://ambientcg.com/view?id=Paper004"
           }
         },
         {
           "path": "site/public/v18/curated/textures/kraft-rough-1024.webp",
-          "sha256": "f681fa634d18a383b1c8ef512dabf77963ca5298d9d2e16e81ae07d086d3e8f6",
+          "sha256": "16f15eee07b6e1f46ae368b4a9b6fb092f3504d33d55ceb8316087d0c34465ff",
           "license": {
             "kind": "CC0-1.0",
-            "url": "https://ambientcg.com/view?id=Paper002"
+            "url": "https://ambientcg.com/view?id=Paper004"
           }
         }
+      ],
+      "ink": {
+        "palette": "mizong",
+        "srgb": "#382b24",
+        "concentration": 0.9948,
+        "microDropoutTarget": null
+      },
+      "geometry": {
+        "width": 133,
+        "height": 49,
+        "edges": "both",
+        "count": 9,
+        "tear": 103.60083455558063,
+        "radius": 0.8061038701666915
+      },
+      "path": "site/public/v18/curated/ephemera/stub-02-800.webp",
+      "sha256": "21ade0c6723c332750cb7afd970d349eed58c96c04144cc5e72a2ea97848753f",
+      "bytes": 9470,
+      "dimensions": [
+        800,
+        500
       ]
     },
     {
       "id": "stub-03",
       "seed": 1893,
       "kind": "ticket",
-      "path": "site/public/v18/curated/ephemera/stub-03-800.webp",
-      "sha256": "be25feac2a7a0f0d480600483e253270d38cee3f3d03bb8f1f121e1d558b040c",
-      "bytes": 7856,
-      "dimensions": [
-        800,
-        500
-      ],
-      "originalSha256": "0fe242f32bed8907976a1b178cf0ab6732c938fa90642a46048e3ae12f4de241",
-      "repeatSha256": "0fe242f32bed8907976a1b178cf0ab6732c938fa90642a46048e3ae12f4de241",
-      "maskSha256": "e8c908b686ddf7cf1fd1be1e492e76f88bb5bc82ef4d179c2761ead92153f523",
-      "svgSha256": "f1995746f09481e1c053ceaa506b2a0a1e221996a0521653661cd3a37d3d7d3a",
+      "originalSha256": "e3ffc46b6277791e36b493955b05327037da479a7f0f6590b99539630206419e",
+      "repeatSha256": "e3ffc46b6277791e36b493955b05327037da479a7f0f6590b99539630206419e",
+      "maskSha256": "d8d0c5fada7984ab7cf50e4fea01e2d195abc4786bef11a6111b8294f2ff8fdd",
+      "svgSha256": "4966c4fd6fd860d84ab8f932affe120a0da932dddfb07933e9ea67a23d6e6666",
       "license": {
         "kind": "procedural-original",
         "source": "Blender render of original V18 SVG"
@@ -575,45 +786,59 @@
       "materials": [
         {
           "path": "site/public/v18/curated/textures/kraft-color-1024.webp",
-          "sha256": "fa72c3144a5d5c2ad5b06a9064ad4b04c31a7978eb50ed05ca2586ceb0a47c6c",
+          "sha256": "b6c7d39e638b8a2d3c311dfc42c518820c996125cb52a6c84d25bfa4bbc29d3a",
           "license": {
             "kind": "CC0-1.0",
-            "url": "https://ambientcg.com/view?id=Paper002"
+            "url": "https://ambientcg.com/view?id=Paper004"
           }
         },
         {
           "path": "site/public/v18/curated/textures/kraft-normal-1024.webp",
-          "sha256": "b2d08d109fec8aa3e2fee864c364ebcaa798e842467bcec8d747e6ee88a8625a",
+          "sha256": "3d3e843e805c53d20ecaa86e47f3a79d091b86bc9b0e7cb395dcc957117ed0a5",
           "license": {
             "kind": "CC0-1.0",
-            "url": "https://ambientcg.com/view?id=Paper002"
+            "url": "https://ambientcg.com/view?id=Paper004"
           }
         },
         {
           "path": "site/public/v18/curated/textures/kraft-rough-1024.webp",
-          "sha256": "f681fa634d18a383b1c8ef512dabf77963ca5298d9d2e16e81ae07d086d3e8f6",
+          "sha256": "16f15eee07b6e1f46ae368b4a9b6fb092f3504d33d55ceb8316087d0c34465ff",
           "license": {
             "kind": "CC0-1.0",
-            "url": "https://ambientcg.com/view?id=Paper002"
+            "url": "https://ambientcg.com/view?id=Paper004"
           }
         }
+      ],
+      "ink": {
+        "palette": "mizong",
+        "srgb": "#382b24",
+        "concentration": 0.9226,
+        "microDropoutTarget": null
+      },
+      "geometry": {
+        "width": 114,
+        "height": 40,
+        "edges": "right",
+        "count": 6,
+        "tear": 87.15630961891135,
+        "radius": 0.8997185881450775
+      },
+      "path": "site/public/v18/curated/ephemera/stub-03-800.webp",
+      "sha256": "e45731207cbfc91cd3410509ad17588dc03c082d6025cfc726074182a1829384",
+      "bytes": 6752,
+      "dimensions": [
+        800,
+        500
       ]
     },
     {
       "id": "stub-04",
       "seed": 1894,
       "kind": "ticket",
-      "path": "site/public/v18/curated/ephemera/stub-04-800.webp",
-      "sha256": "9d233616d669fff964df4407de303df58c5c653285446421f6632169f4fe23d8",
-      "bytes": 7972,
-      "dimensions": [
-        800,
-        500
-      ],
-      "originalSha256": "24c8442f9766ed9df631ddaa84192f593b630dbb2daa05ce862d46a4571e46c5",
-      "repeatSha256": "24c8442f9766ed9df631ddaa84192f593b630dbb2daa05ce862d46a4571e46c5",
-      "maskSha256": "beaa68d0e498db538720be8b1e2b33d135047411e0f339ec44253ea63052c1a0",
-      "svgSha256": "0aad2fb7eb9ce28772d694cb2c7aadd85a045b597e854d1abd9bd81bcaaf6257",
+      "originalSha256": "3b1ca9396b0100d73ddcd4563c8e3aec2be5efc889d620c0c308fb9471615387",
+      "repeatSha256": "3b1ca9396b0100d73ddcd4563c8e3aec2be5efc889d620c0c308fb9471615387",
+      "maskSha256": "5b45c1639244f67d60909a13de2b6714b3c18f60708f0c3f79a29b0e8d19cf81",
+      "svgSha256": "349b849019516badaf7166bb50fa2c007c62d3230d4eca29e7b7757640a6cace",
       "license": {
         "kind": "procedural-original",
         "source": "Blender render of original V18 SVG"
@@ -621,28 +846,49 @@
       "materials": [
         {
           "path": "site/public/v18/curated/textures/kraft-color-1024.webp",
-          "sha256": "fa72c3144a5d5c2ad5b06a9064ad4b04c31a7978eb50ed05ca2586ceb0a47c6c",
+          "sha256": "b6c7d39e638b8a2d3c311dfc42c518820c996125cb52a6c84d25bfa4bbc29d3a",
           "license": {
             "kind": "CC0-1.0",
-            "url": "https://ambientcg.com/view?id=Paper002"
+            "url": "https://ambientcg.com/view?id=Paper004"
           }
         },
         {
           "path": "site/public/v18/curated/textures/kraft-normal-1024.webp",
-          "sha256": "b2d08d109fec8aa3e2fee864c364ebcaa798e842467bcec8d747e6ee88a8625a",
+          "sha256": "3d3e843e805c53d20ecaa86e47f3a79d091b86bc9b0e7cb395dcc957117ed0a5",
           "license": {
             "kind": "CC0-1.0",
-            "url": "https://ambientcg.com/view?id=Paper002"
+            "url": "https://ambientcg.com/view?id=Paper004"
           }
         },
         {
           "path": "site/public/v18/curated/textures/kraft-rough-1024.webp",
-          "sha256": "f681fa634d18a383b1c8ef512dabf77963ca5298d9d2e16e81ae07d086d3e8f6",
+          "sha256": "16f15eee07b6e1f46ae368b4a9b6fb092f3504d33d55ceb8316087d0c34465ff",
           "license": {
             "kind": "CC0-1.0",
-            "url": "https://ambientcg.com/view?id=Paper002"
+            "url": "https://ambientcg.com/view?id=Paper004"
           }
         }
+      ],
+      "ink": {
+        "palette": "mizong",
+        "srgb": "#382b24",
+        "concentration": 0.9936,
+        "microDropoutTarget": null
+      },
+      "geometry": {
+        "width": 128,
+        "height": 43,
+        "edges": "right",
+        "count": 10,
+        "tear": 99.67520500798585,
+        "radius": 0.8376087154253987
+      },
+      "path": "site/public/v18/curated/ephemera/stub-04-800.webp",
+      "sha256": "e6bd4bbd6c65389cc08679cae3e19630be32a0fa2c45bc9162369ade7f1e672b",
+      "bytes": 8178,
+      "dimensions": [
+        800,
+        500
       ]
     }
   ]

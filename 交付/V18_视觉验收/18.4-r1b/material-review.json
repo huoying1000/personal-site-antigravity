@@ -1,0 +1,558 @@
+{
+  "slots": {
+    "paper-cotton": {
+      "id": "Paper001",
+      "reason": "浅象牙底细纤维起伏均匀柔和，掠射光下呈细密棉浆纸颗粒而不干扰思源宋体与 Fraunces 字面；无大块折痕或暗斑，平铺不易显重复；中性浅底与群青、胭脂、黛青等矿色墙面反差利落。",
+      "url": "https://ambientcg.com/view?id=Paper001",
+      "license": "CC0-1.0",
+      "sourceTechnique": "Approximation"
+    },
+    "paper-laid": {
+      "id": "Paper002",
+      "reason": "作者选定米白 Paper002，保留官方原色并加横帘纹和链线",
+      "url": "https://ambientcg.com/view?id=Paper002",
+      "license": "CC0-1.0",
+      "sourceTechnique": "Approximation",
+      "overlay": {
+        "kind": "procedural laid-line overlay",
+        "seed": 1841202,
+        "tileMm": 100,
+        "laidPitchMm": 1,
+        "chainPitchMm": 25,
+        "laidDepthMm": 0.018,
+        "chainDepthMm": 0.035,
+        "chainWidthMm": 0.78,
+        "roughnessDelta": 0.035,
+        "channels": [
+          "Normal",
+          "Roughness"
+        ],
+        "sourceDetailGain": 0.075,
+        "normalQuantizationStep": 4,
+        "roughnessQuantizationStep": 6,
+        "edgeFeatherPx": 2
+      }
+    },
+    "linen": {
+      "id": "rough_linen",
+      "reason": "平纹经纬编织带天然麻纱粗节，掠射光下有真实织物微起伏而无 `Fabric061` 的机械网点或 `Fabric082A` 的光滑化纤感；平铺无生硬接缝；亚麻肌理与思源宋体、IBM Plex Mono 及群青、黛青、蜜棕精装书脊匹配。",
+      "url": "https://polyhaven.com/a/rough_linen",
+      "license": "CC0-1.0",
+      "sourceTechnique": "按 Poly Haven 官方页登记"
+    },
+    "kraft": {
+      "id": "Paper004",
+      "reason": "作者指定棕色包装纸",
+      "url": "https://ambientcg.com/view?id=Paper004",
+      "license": "CC0-1.0",
+      "sourceTechnique": "Approximation"
+    }
+  },
+  "frames": [
+    {
+      "slot": "paper-laid",
+      "angle": 15,
+      "rawSha256": "13df13b9fce4f2ffb695de0483fa37cd01d2ad3eb977456523097195a29a880a",
+      "crop": [
+        258,
+        151,
+        440,
+        327
+      ],
+      "zoom": 2
+    },
+    {
+      "slot": "paper-laid",
+      "angle": 45,
+      "rawSha256": "41c8f37389f2d6b6a3e48a2c1885957b7c0896b1ac249b16f6fe2e8e9ea6e71f",
+      "crop": [
+        258,
+        151,
+        440,
+        327
+      ],
+      "zoom": 2
+    },
+    {
+      "slot": "kraft",
+      "angle": 15,
+      "rawSha256": "eef7f2d9dac12a71373fb777ec254ca8a7ff98cb98170e0b80763cfc2646c467",
+      "crop": [
+        258,
+        151,
+        440,
+        327
+      ],
+      "zoom": 2
+    },
+    {
+      "slot": "kraft",
+      "angle": 45,
+      "rawSha256": "9a9674534c8a03d4a7ba3c7532d7e3742790dd00b9169e468c63c754df05143f",
+      "crop": [
+        258,
+        151,
+        440,
+        327
+      ],
+      "zoom": 2
+    }
+  ],
+  "maps": [
+    {
+      "path": "site/public/v18/curated/textures/paper-laid-color-1024.webp",
+      "map": "color",
+      "slot": "paper-laid",
+      "asset": "Paper002",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "bytes": 132358,
+      "sha256": "fa72c3144a5d5c2ad5b06a9064ad4b04c31a7978eb50ed05ca2586ceb0a47c6c",
+      "originalSha256": "f284a39cb8f189b8d3c8df5d0fb18f78f71521dee9dbe607d91494a062d78392",
+      "originalUrl": "https://ambientcg.com/get?file=Paper002_2K-JPG.zip",
+      "originalMember": "Paper002_2K-JPG_Color.jpg",
+      "normalFlipped": false,
+      "seamRatios": [
+        1.171661376953125,
+        1.3967816829681396
+      ],
+      "quality": 85,
+      "sourceDimensions": [
+        1588,
+        2048
+      ],
+      "sourceTechnique": "Approximation",
+      "license": {
+        "kind": "CC0-1.0",
+        "url": "https://ambientcg.com/view?id=Paper002"
+      },
+      "colorTreatment": "Official RGB; resize and WebP encoding only"
+    },
+    {
+      "path": "site/public/v18/curated/textures/paper-laid-color-512.webp",
+      "map": "color",
+      "slot": "paper-laid",
+      "asset": "Paper002",
+      "dimensions": [
+        512,
+        512
+      ],
+      "bytes": 35722,
+      "sha256": "4c385616e22cfe090c5cf851738961bb431dec1e70b11e2e7def5e3e39b07e3c",
+      "originalSha256": "f284a39cb8f189b8d3c8df5d0fb18f78f71521dee9dbe607d91494a062d78392",
+      "originalUrl": "https://ambientcg.com/get?file=Paper002_2K-JPG.zip",
+      "originalMember": "Paper002_2K-JPG_Color.jpg",
+      "normalFlipped": false,
+      "seamRatios": [
+        1.1938860416412354,
+        1.3669602870941162
+      ],
+      "quality": 90,
+      "sourceDimensions": [
+        1588,
+        2048
+      ],
+      "sourceTechnique": "Approximation",
+      "license": {
+        "kind": "CC0-1.0",
+        "url": "https://ambientcg.com/view?id=Paper002"
+      },
+      "colorTreatment": "Official RGB; resize and WebP encoding only"
+    },
+    {
+      "path": "site/public/v18/curated/textures/paper-laid-normal-1024.webp",
+      "map": "normal",
+      "slot": "paper-laid",
+      "asset": "Paper002",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "bytes": 43754,
+      "sha256": "41a66c380291909640dddc7cb7c764cc613ba660a2dd8d172a257b19b0c1ce8f",
+      "originalSha256": "1473e5cff19b6e048ac94a8816a3d3dd16641384113e723e9999409fe6060dce",
+      "originalUrl": "https://ambientcg.com/get?file=Paper002_2K-JPG.zip",
+      "originalMember": "Paper002_2K-JPG_NormalGL.jpg",
+      "normalFlipped": false,
+      "seamRatios": [
+        0.0,
+        0.0
+      ],
+      "quality": 75,
+      "sourceDimensions": [
+        1588,
+        2048
+      ],
+      "sourceTechnique": "Approximation",
+      "license": {
+        "kind": "CC0-1.0",
+        "url": "https://ambientcg.com/view?id=Paper002"
+      },
+      "overlay": {
+        "kind": "procedural laid-line overlay",
+        "seed": 1841202,
+        "tileMm": 100,
+        "laidPitchMm": 1,
+        "chainPitchMm": 25,
+        "laidDepthMm": 0.018,
+        "chainDepthMm": 0.035,
+        "chainWidthMm": 0.78,
+        "roughnessDelta": 0.035,
+        "channels": [
+          "Normal",
+          "Roughness"
+        ],
+        "sourceDetailGain": 0.075,
+        "normalQuantizationStep": 4,
+        "roughnessQuantizationStep": 6,
+        "edgeFeatherPx": 2
+      },
+      "webpLossless": true
+    },
+    {
+      "path": "site/public/v18/curated/textures/paper-laid-normal-512.webp",
+      "map": "normal",
+      "slot": "paper-laid",
+      "asset": "Paper002",
+      "dimensions": [
+        512,
+        512
+      ],
+      "bytes": 6650,
+      "sha256": "2c956e67a455541a3aa0878492516f9f2d06a5b36a70e795924c97ddb405531f",
+      "originalSha256": "1473e5cff19b6e048ac94a8816a3d3dd16641384113e723e9999409fe6060dce",
+      "originalUrl": "https://ambientcg.com/get?file=Paper002_2K-JPG.zip",
+      "originalMember": "Paper002_2K-JPG_NormalGL.jpg",
+      "normalFlipped": false,
+      "seamRatios": [
+        0.0,
+        0.0
+      ],
+      "quality": 75,
+      "sourceDimensions": [
+        1588,
+        2048
+      ],
+      "sourceTechnique": "Approximation",
+      "license": {
+        "kind": "CC0-1.0",
+        "url": "https://ambientcg.com/view?id=Paper002"
+      },
+      "overlay": {
+        "kind": "procedural laid-line overlay",
+        "seed": 1841202,
+        "tileMm": 100,
+        "laidPitchMm": 1,
+        "chainPitchMm": 25,
+        "laidDepthMm": 0.018,
+        "chainDepthMm": 0.035,
+        "chainWidthMm": 0.78,
+        "roughnessDelta": 0.035,
+        "channels": [
+          "Normal",
+          "Roughness"
+        ],
+        "sourceDetailGain": 0.075,
+        "normalQuantizationStep": 4,
+        "roughnessQuantizationStep": 6,
+        "edgeFeatherPx": 2
+      },
+      "webpLossless": true
+    },
+    {
+      "path": "site/public/v18/curated/textures/paper-laid-rough-1024.webp",
+      "map": "rough",
+      "slot": "paper-laid",
+      "asset": "Paper002",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "bytes": 3016,
+      "sha256": "db90717efa5503fdae880acbb783a91b5d4e971ff3e0a4f78d33d5f367a11078",
+      "originalSha256": "14b6e1454cf5c36b7a781f7862ddcd8aae5b465afe05956ba52e7e58384739f0",
+      "originalUrl": "https://ambientcg.com/get?file=Paper002_2K-JPG.zip",
+      "originalMember": "Paper002_2K-JPG_Roughness.jpg",
+      "normalFlipped": false,
+      "seamRatios": [
+        0.0,
+        0.0
+      ],
+      "quality": 75,
+      "sourceDimensions": [
+        1588,
+        2048
+      ],
+      "sourceTechnique": "Approximation",
+      "license": {
+        "kind": "CC0-1.0",
+        "url": "https://ambientcg.com/view?id=Paper002"
+      },
+      "overlay": {
+        "kind": "procedural laid-line overlay",
+        "seed": 1841202,
+        "tileMm": 100,
+        "laidPitchMm": 1,
+        "chainPitchMm": 25,
+        "laidDepthMm": 0.018,
+        "chainDepthMm": 0.035,
+        "chainWidthMm": 0.78,
+        "roughnessDelta": 0.035,
+        "channels": [
+          "Normal",
+          "Roughness"
+        ],
+        "sourceDetailGain": 0.075,
+        "normalQuantizationStep": 4,
+        "roughnessQuantizationStep": 6,
+        "edgeFeatherPx": 2
+      },
+      "webpLossless": true
+    },
+    {
+      "path": "site/public/v18/curated/textures/paper-laid-rough-512.webp",
+      "map": "rough",
+      "slot": "paper-laid",
+      "asset": "Paper002",
+      "dimensions": [
+        512,
+        512
+      ],
+      "bytes": 498,
+      "sha256": "b0a9cf03808b36bcf771392fec88b815da667fe814a8cd9b5694934bfed97f98",
+      "originalSha256": "14b6e1454cf5c36b7a781f7862ddcd8aae5b465afe05956ba52e7e58384739f0",
+      "originalUrl": "https://ambientcg.com/get?file=Paper002_2K-JPG.zip",
+      "originalMember": "Paper002_2K-JPG_Roughness.jpg",
+      "normalFlipped": false,
+      "seamRatios": [
+        0.0,
+        0.0
+      ],
+      "quality": 75,
+      "sourceDimensions": [
+        1588,
+        2048
+      ],
+      "sourceTechnique": "Approximation",
+      "license": {
+        "kind": "CC0-1.0",
+        "url": "https://ambientcg.com/view?id=Paper002"
+      },
+      "overlay": {
+        "kind": "procedural laid-line overlay",
+        "seed": 1841202,
+        "tileMm": 100,
+        "laidPitchMm": 1,
+        "chainPitchMm": 25,
+        "laidDepthMm": 0.018,
+        "chainDepthMm": 0.035,
+        "chainWidthMm": 0.78,
+        "roughnessDelta": 0.035,
+        "channels": [
+          "Normal",
+          "Roughness"
+        ],
+        "sourceDetailGain": 0.075,
+        "normalQuantizationStep": 4,
+        "roughnessQuantizationStep": 6,
+        "edgeFeatherPx": 2
+      },
+      "webpLossless": true
+    },
+    {
+      "path": "site/public/v18/curated/textures/kraft-color-1024.webp",
+      "map": "color",
+      "slot": "kraft",
+      "asset": "Paper004",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "bytes": 121090,
+      "sha256": "b6c7d39e638b8a2d3c311dfc42c518820c996125cb52a6c84d25bfa4bbc29d3a",
+      "originalSha256": "c41d7e3bc11a28236fc54fa188a4d6d7fdc46e94857af9dc3688b4818575636d",
+      "originalUrl": "https://ambientcg.com/get?file=Paper004_2K-JPG.zip",
+      "originalMember": "Paper004_2K-JPG_Color.jpg",
+      "normalFlipped": false,
+      "seamRatios": [
+        0.29450738430023193,
+        0.7023572325706482
+      ],
+      "quality": 85,
+      "sourceDimensions": [
+        2048,
+        2048
+      ],
+      "prefilterRadiusPx": 0.55,
+      "edgeFeatherPx": 8,
+      "license": {
+        "kind": "CC0-1.0",
+        "url": "https://ambientcg.com/view?id=Paper004"
+      },
+      "sourceTechnique": "Approximation"
+    },
+    {
+      "path": "site/public/v18/curated/textures/kraft-color-512.webp",
+      "map": "color",
+      "slot": "kraft",
+      "asset": "Paper004",
+      "dimensions": [
+        512,
+        512
+      ],
+      "bytes": 36190,
+      "sha256": "ae97c5c8be91ffa81e1fa412296911fc737185ce1335cbeda137068a8ce87aa6",
+      "originalSha256": "c41d7e3bc11a28236fc54fa188a4d6d7fdc46e94857af9dc3688b4818575636d",
+      "originalUrl": "https://ambientcg.com/get?file=Paper004_2K-JPG.zip",
+      "originalMember": "Paper004_2K-JPG_Color.jpg",
+      "normalFlipped": false,
+      "seamRatios": [
+        0.7891004681587219,
+        1.4243427515029907
+      ],
+      "quality": 85,
+      "sourceDimensions": [
+        2048,
+        2048
+      ],
+      "prefilterRadiusPx": 0.0,
+      "edgeFeatherPx": 0,
+      "license": {
+        "kind": "CC0-1.0",
+        "url": "https://ambientcg.com/view?id=Paper004"
+      },
+      "sourceTechnique": "Approximation"
+    },
+    {
+      "path": "site/public/v18/curated/textures/kraft-normal-1024.webp",
+      "map": "normal",
+      "slot": "kraft",
+      "asset": "Paper004",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "bytes": 154036,
+      "sha256": "3d3e843e805c53d20ecaa86e47f3a79d091b86bc9b0e7cb395dcc957117ed0a5",
+      "originalSha256": "24fe3a69d269b4adc29c6913f9427341cf7b4065ea83bd3e0c344441ef692c95",
+      "originalUrl": "https://ambientcg.com/get?file=Paper004_2K-JPG.zip",
+      "originalMember": "Paper004_2K-JPG_NormalGL.jpg",
+      "normalFlipped": false,
+      "seamRatios": [
+        0.4989558160305023,
+        0.9052807092666626
+      ],
+      "quality": 90,
+      "sourceDimensions": [
+        2048,
+        2048
+      ],
+      "prefilterRadiusPx": 0.75,
+      "edgeFeatherPx": 8,
+      "license": {
+        "kind": "CC0-1.0",
+        "url": "https://ambientcg.com/view?id=Paper004"
+      },
+      "sourceTechnique": "Approximation"
+    },
+    {
+      "path": "site/public/v18/curated/textures/kraft-normal-512.webp",
+      "map": "normal",
+      "slot": "kraft",
+      "asset": "Paper004",
+      "dimensions": [
+        512,
+        512
+      ],
+      "bytes": 49084,
+      "sha256": "8b56315cb76132ee5b1b8584b86556e0bd9e96b347ff2d22092de62c05a5d372",
+      "originalSha256": "24fe3a69d269b4adc29c6913f9427341cf7b4065ea83bd3e0c344441ef692c95",
+      "originalUrl": "https://ambientcg.com/get?file=Paper004_2K-JPG.zip",
+      "originalMember": "Paper004_2K-JPG_NormalGL.jpg",
+      "normalFlipped": false,
+      "seamRatios": [
+        0.8135701417922974,
+        1.4064700603485107
+      ],
+      "quality": 90,
+      "sourceDimensions": [
+        2048,
+        2048
+      ],
+      "prefilterRadiusPx": 0.0,
+      "edgeFeatherPx": 0,
+      "license": {
+        "kind": "CC0-1.0",
+        "url": "https://ambientcg.com/view?id=Paper004"
+      },
+      "sourceTechnique": "Approximation"
+    },
+    {
+      "path": "site/public/v18/curated/textures/kraft-rough-1024.webp",
+      "map": "rough",
+      "slot": "kraft",
+      "asset": "Paper004",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "bytes": 61028,
+      "sha256": "16f15eee07b6e1f46ae368b4a9b6fb092f3504d33d55ceb8316087d0c34465ff",
+      "originalSha256": "212a707bb56688bb0c45b9217a15831b3db045b572bf81a65df97ae1a86ae50b",
+      "originalUrl": "https://ambientcg.com/get?file=Paper004_2K-JPG.zip",
+      "originalMember": "Paper004_2K-JPG_Roughness.jpg",
+      "normalFlipped": false,
+      "seamRatios": [
+        0.23602324724197388,
+        1.0338960886001587
+      ],
+      "quality": 80,
+      "sourceDimensions": [
+        2048,
+        2048
+      ],
+      "prefilterRadiusPx": 0.0,
+      "edgeFeatherPx": 8,
+      "license": {
+        "kind": "CC0-1.0",
+        "url": "https://ambientcg.com/view?id=Paper004"
+      },
+      "sourceTechnique": "Approximation"
+    },
+    {
+      "path": "site/public/v18/curated/textures/kraft-rough-512.webp",
+      "map": "rough",
+      "slot": "kraft",
+      "asset": "Paper004",
+      "dimensions": [
+        512,
+        512
+      ],
+      "bytes": 10366,
+      "sha256": "d39a12d9f8afa36d61628cdfaab24ac404f82d64d882fd19fa44373e917f42d8",
+      "originalSha256": "212a707bb56688bb0c45b9217a15831b3db045b572bf81a65df97ae1a86ae50b",
+      "originalUrl": "https://ambientcg.com/get?file=Paper004_2K-JPG.zip",
+      "originalMember": "Paper004_2K-JPG_Roughness.jpg",
+      "normalFlipped": false,
+      "seamRatios": [
+        0.0,
+        0.011674218811094761
+      ],
+      "quality": 80,
+      "sourceDimensions": [
+        2048,
+        2048
+      ],
+      "prefilterRadiusPx": 0.0,
+      "edgeFeatherPx": -24,
+      "license": {
+        "kind": "CC0-1.0",
+        "url": "https://ambientcg.com/view?id=Paper004"
+      },
+      "sourceTechnique": "Approximation"
+    }
+  ],
+  "sheetSha256": "601c2bd4a3040f403418ae0c12f0443395a406030c9b48ac918fa79c150cf950"
+}

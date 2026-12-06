@@ -73,7 +73,7 @@
     "packsBytes": 48706,
     "videoBytes": 0,
     "checkExit": 0,
-    "checkMs": 268,
+    "checkMs": 184,
     "checkSamplesMs": [
       221,
       268
@@ -155,7 +155,7 @@
     ]
   },
   "stage": "18.4-r1b",
-  "commit": "f3353caaaa60fbaa10d5fe541e443df3ef4b66f2",
+  "commit": "81d004d5fe4ae836292dd772b719303d33d159ec",
   "protected160": "160/160",
   "protectedSha": "183fd4f8a02752054a05751b9d30341c54aeac659314e0af830accceca3d76f0",
   "routes": "v17-regression-pass",
@@ -170,11 +170,11 @@
     "v17": 21116986,
     "packs": 48706,
     "fonts": 1861666,
-    "v18": 3480453,
+    "v18": 3491561,
     "lightmaps": 0,
     "posters": 0,
     "magazine": 0,
-    "total": 26507811,
+    "total": 26518919,
     "jsCssBytes": 1713749,
     "packsVideoBytes": 0,
     "maxPackVideoBytes": 0,
@@ -184,12 +184,12 @@
   },
   "disk": {
     "b0Bytes": 4033513826,
-    "currentBytes": 5236639277,
-    "incrementBytes": 1203125451,
-    "incrementNoNodeModulesBytes": 1172480502,
-    "gitPackDeltaBytes": 25622528,
+    "currentBytes": 5260018136,
+    "incrementBytes": 1226504310,
+    "incrementNoNodeModulesBytes": 1195859361,
+    "gitPackDeltaBytes": 26401792,
     "cDriveDeltaBytes": 0,
-    "cDriveFreeDeltaBytes": 507904,
+    "cDriveFreeDeltaBytes": 38907904,
     "cTempHitBytes": 0,
     "envRedirectOk": true
   },
@@ -324,28 +324,53 @@
         "sourceTechnique": "Approximation"
       }
     },
-    "curatedSiteBytes": 3168316,
-    "aigcAndCuratedSiteBytes": 3480453,
+    "curatedSiteBytes": 3176338,
+    "aigcAndCuratedSiteBytes": 3491561,
     "siteLimitBytes": 3500000,
     "previewReceipt": "交付/V18_视觉验收/18.4-r1a/selected-review.json",
     "maxPrintDeltaE": 2.980406487350756,
     "failedPrints": [],
     "printGate": "PASS",
     "maxPrintMeanLabDeltaE": 0.37840028704672174,
-    "materialSlotAudit": "material-slots.json"
+    "materialSlotAudit": "material-slots.json",
+    "rework": {
+      "paperLaid": "Paper002",
+      "kraft": "Paper004",
+      "seamRatioMax": 1.4243427515029907,
+      "mapsHttpAndShaVerified": 12,
+      "reviewSha256": "601c2bd4a3040f403418ae0c12f0443395a406030c9b48ac918fa79c150cf950"
+    }
   },
   "model": "gpt-6.2-sol / high",
   "planningVolumeSha256": "e45a2e80378d47eb3704809e0d19930abeb971e3e3a388533a577cb3de972e9a",
   "ephemera": {
     "renderCount": 14,
-    "maxRenderBytes": 16862,
-    "totalBytes": 158938,
+    "maxRenderBytes": 21038,
+    "totalBytes": 208168,
     "ocrCharacters": 0,
     "deterministic": true,
     "transparency": true,
     "aigcTestsPassed": 6,
     "curateTestsPassed": 5,
     "assetsHttpAndShaVerified": 14,
-    "sampleSha256": "52126680af60138060827b302243ddd5ba92a810dbb257ecb6ada35c78893d0f"
+    "sampleSha256": "0f3a97cf285d4a1628705b525b0f60b10559d3d2d2c3571af4141966cc69325d",
+    "minInkContrast": 10.096322952747666,
+    "svgInkContrast": 8.471812327116895,
+    "pairs": 14,
+    "zoomProofs": 3,
+    "encodingAttempts": [
+      {
+        "quality": 85,
+        "longEdge": 800,
+        "totalSiteBytes": 3585921,
+        "maxFileBytes": 29688
+      },
+      {
+        "quality": 75,
+        "longEdge": 800,
+        "totalSiteBytes": 3491561,
+        "maxFileBytes": 21038
+      }
+    ]
   }
 }

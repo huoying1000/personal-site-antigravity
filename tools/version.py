@@ -97,9 +97,9 @@ def save(version, note, base=None):
     archive = storage / (version + ".zip")
     if receipt.exists() or archive.exists():
         raise FileExistsError("Choose a fresh name for the next review snapshot.")
-    parent = standalone_receipt(base) if base else None
+    parent = snapshot_receipt(base) if base else None
     if parent:
-        with checked_zip(storage/(base+".zip"), parent["sha256"], parent["files"]):
+        with candidate(base):
             pass
     files = {}
     stored = {}
@@ -125,11 +125,8 @@ def save(version, note, base=None):
     print(f"{record['archive']}\n{record['sha256']}\n{record['fileCount']} files")
 
 
-def standalone_receipt(version):
-    record = json.loads((storage/(safe_name(version)+".json")).read_text(encoding="utf-8"))
-    if record.get("base"):
-        raise ValueError("A compact snapshot must reference a standalone snapshot.")
-    return record
+def snapshot_receipt(version):
+    return json.loads((storage/(safe_name(version)+".json")).read_text(encoding="utf-8"))
 
 
 class SnapshotView:
@@ -143,15 +140,17 @@ class SnapshotView:
 
 
 @contextmanager
-def candidate(version):
-    record = json.loads((storage/(version+".json")).read_text(encoding="utf-8"))
+def candidate(version, ancestors=()):
+    if version.casefold() in ancestors:
+        raise ValueError("Compact snapshot references form a cycle.")
+    record = snapshot_receipt(version)
     archive = storage/(version+".zip")
     if not (base := record.get("base")):
         with checked_zip(archive, record["sha256"], record["files"]) as verified:
             yield verified
         return
     base = safe_name(base)
-    parent = standalone_receipt(base)
+    parent = snapshot_receipt(base)
     if parent["sha256"] != record["baseSha256"]:
         raise ValueError("Referenced snapshot checksum differs from its recorded base.")
     names = [safe_member(name).as_posix() for name in record["files"]]
@@ -159,7 +158,7 @@ def candidate(version):
         raise ValueError("Compact snapshot contains colliding names.")
     stored = {name: digest for name, digest in record["files"].items()
               if parent["files"].get(name) != digest}
-    with checked_zip(storage/(base+".zip"), parent["sha256"], parent["files"]) as (inherited, _):
+    with candidate(base, (*ancestors,version.casefold())) as (inherited, _):
         with checked_zip(archive, record["sha256"], stored) as (own, _):
             yield SnapshotView(own, inherited, stored), names
 
@@ -180,7 +179,7 @@ def main():
     archive = commands.add_parser("save")
     archive.add_argument("version", type=safe_name)
     archive.add_argument("--note", default="")
-    archive.add_argument("--base", type=safe_name, help="Reuse equal members from a verified standalone snapshot")
+    archive.add_argument("--base", type=safe_name, help="Reuse equal members from a verified snapshot")
     commands.add_parser("restore").add_argument("version", type=safe_name)
     commands.add_parser("verify").add_argument("version", type=safe_name)
     args = parser.parse_args()

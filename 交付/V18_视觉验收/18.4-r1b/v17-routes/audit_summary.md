@@ -109,7 +109,7 @@ http://127.0.0.1:4285/
     "x": 319.1015625,
     "y": 249.25,
     "hit": true,
-    "at": 2426.5999999940395
+    "at": 2497.2000000178814
   },
   "originFocused": ".fragment[data-story-id=P105]",
   "returnedHash": "fragments"

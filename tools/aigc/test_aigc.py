@@ -15,6 +15,7 @@ import gen_exlibris
 import gen_paper_normals as normals
 import gen_postmarks
 import gen_prints
+from ephemera_design import ticket
 from _common import EVIDENCE, MANIFEST, PUBLIC, ROOT
 
 SCRIPTS = (gen_prints, gen_exlibris, gen_postmarks)
@@ -79,7 +80,7 @@ class EditionTests(unittest.TestCase):
         for directory,count,box,slots,limit in (
             ("exlibris",12,"0 0 100 130",{"owner"},8000),
             ("postmarks",6,"0 0 220 100",{"place-top","place-bottom","date"},6000),
-            ("stubs",4,"0 0 200 90",{"title","no","date"},6000)):
+            ("stubs",4,None,{"title","no","date"},6000)):
             paths=list((ROOT/PUBLIC/directory).glob("*.svg"))
             self.assertEqual(len(paths),count)
             for p in paths:
@@ -87,7 +88,12 @@ class EditionTests(unittest.TestCase):
                 self.assertLessEqual(p.stat().st_size,limit)
                 self.assertNotRegex(raw.replace('xmlns="http://www.w3.org/2000/svg"',''),r"<text|<image|https?:|font-family")
                 svg=ET.fromstring(raw)
-                self.assertEqual(svg.get("viewBox"),box)
+                if directory=="stubs":
+                    spec=ticket(1890+int(p.stem[-2:]))
+                    self.assertEqual(svg.get("viewBox"),f'0 0 {spec["width"]} {spec["height"]}')
+                    self.assertEqual(len([e for e in svg if e.get("data-cut")=="hole"]),6)
+                else:
+                    self.assertEqual(svg.get("viewBox"),box)
                 self.assertEqual(svg.get("stroke"),"currentColor")
                 self.assertEqual({e.get("data-slot") for e in svg.iter() if "data-slot" in e.attrib},slots)
 
@@ -138,6 +144,7 @@ class EditionTests(unittest.TestCase):
     def test_ephemera(self):
         report=json.loads((EPHEMERA_EVIDENCE/"renders.json").read_bytes())
         ocr=json.loads((EPHEMERA_EVIDENCE/"ocr.json").read_bytes())
+        pairs=json.loads((EPHEMERA_EVIDENCE/"pairing.json").read_bytes())
         registered=json.loads((ROOT/"tools/curate/registry.json").read_bytes())["outputs"]
         assets=report["assets"]
         self.assertEqual(len(assets),14)
@@ -145,9 +152,19 @@ class EditionTests(unittest.TestCase):
                           for kind in ("bookplate","postmark","ticket")],[6,4,4])
         self.assertEqual({row["id"] for row in assets},{row["id"] for row in ocr["items"]})
         self.assertEqual(sum(row["characters"] for row in ocr["items"]),0)
+        self.assertEqual(len(pairs["pairs"]),14)
+        self.assertEqual([row["zoom"] for row in pairs["details"]],[2,2,2])
+        self.assertLessEqual(report["totalSiteBytes"],3_500_000)
+        expected=report["encodingAttempts"][-1]
+        self.assertIn((expected["quality"],expected["longEdge"]),((85,800),(75,800),(75,720)))
         self.assertEqual(assets,[row for row in registered if "/ephemera/" in row["path"]])
-        for row in assets:
+        for row,pair in zip(assets,pairs["pairs"]):
             with self.subTest(asset=row["id"]):
+                self.assertEqual(pair["id"],row["id"])
+                self.assertEqual(pair["svgSha256"],row["svgSha256"])
+                self.assertEqual(pair["webpSha256"],row["sha256"])
+                if row["kind"]!="ticket":
+                    self.assertGreaterEqual(row["contrast"]["rendered"],row["contrast"]["lineDrawing"])
                 path=ROOT/row["path"]
                 self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(),row["sha256"])
                 self.assertLessEqual(path.stat().st_size,80_000)
@@ -155,7 +172,7 @@ class EditionTests(unittest.TestCase):
                 self.assertEqual(len(row["materials"]),3)
                 with Image.open(path) as im:
                     self.assertEqual(im.mode,"RGBA")
-                    self.assertEqual(max(im.size),800)
+                    self.assertEqual(max(im.size),expected["longEdge"])
                     alpha=im.getchannel("A")
                     self.assertEqual(alpha.getextrema(),(0,255))
                     x1,y1,x2,y2=alpha.getbbox()

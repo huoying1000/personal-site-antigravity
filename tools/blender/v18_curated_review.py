@@ -115,6 +115,15 @@ def surface(slot,tiles):
     nm.inputs["Strength"].default_value=.80
     links.new(node.outputs["Color"],nm.inputs["Color"])
     links.new(nm.outputs["Normal"],bs.inputs["Normal"])
+    if slot=="paper-laid":
+        coord=mat.node_tree.nodes.new("ShaderNodeTexCoord")
+        scale=mat.node_tree.nodes.new("ShaderNodeVectorMath")
+        scale.operation="MULTIPLY"
+        scale.inputs[1].default_value=(2.10,1.48,1)
+        links.new(coord.outputs["UV"],scale.inputs[0])
+        for node in mat.node_tree.nodes:
+            if node.type=="TEX_IMAGE":
+                links.new(scale.outputs["Vector"],node.inputs["Vector"])
     return mat
 
 
@@ -126,7 +135,7 @@ def material_study(slot,angle,tiles,out):
     slab("Sheet edge",(0,0,thickness/2),(.210,.148,thickness),surface(slot,tiles),.00012)
     plane("A5 map",(0,0,thickness+.00006),.210,.148,surface(slot,tiles))
     theta=math.radians(angle)
-    light("Window rake",(-.28,0,.28*math.tan(theta)),(0,0,0),2.4,.065)
+    light("Window rake",(-.086,-.266,.28*math.tan(theta)),(0,0,0),2.4,.045)
     camera(scene,(.085,-.19,.19),(0,0,0),.31)
     render(scene,out/f"{slot}-{angle:02}.png")
 

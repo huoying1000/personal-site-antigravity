@@ -2,7 +2,7 @@
 
 以下为 Antigravity 选定、作者认可的 CC0 来源。ambientCG 三款纸材的官方制作方法均标为 **Approximation（近似制作）**，按素材站原标识登记。
 
-**18.4-r1b 返工选材中。** 作者已指定 Paper004 为新 `kraft`，`paper-laid` 有三款 [补选来源与对照](../V18_视觉验收/18.4-r1b/paper-laid-options.md)。下方勾选记录对应上一版产物。
+**18.4-r1b 返工材质，作者于 2026-12-06 选定。** `kraft` 用棕色 Paper004，`paper-laid` 用暖灰白 Paper002。后者仅对法线和粗糙度补横帘纹、竖链线，Color 只缩放与编码。[两角度实帧](../V18_视觉验收/18.4-r1b/material-review.webp) · [补选记录](../V18_视觉验收/18.4-r1b/paper-laid-options.md)
 
 ## paper-cotton
 
@@ -19,16 +19,19 @@
 
 ## paper-laid
 
+- [x] **Paper002** · 暖灰白纸底。Normal / Roughness 加 1 mm 横帘纹和 25 mm 链线。 [官方素材页](https://ambientcg.com/view?id=Paper002)
+  ![Paper002](../V18_视觉验收/18.4-r1a/texture-thumbs/Paper002.webp)
+
 - [ ] **Paper006** · 纸面较平整，待核直纹可见性。 [官方素材页](https://ambientcg.com/view?id=Paper006)
   ![Paper006](../V18_视觉验收/18.4-r1a/texture-thumbs/Paper006.webp)
 
-- [x] **Paper004** · 包装纸表面，暖灰构图下对照纵向纹理。 [官方素材页](https://ambientcg.com/view?id=Paper004)
+- [ ] **Paper004** · 初版直纹纸来源，作者将其用于牛皮纸槽。 [官方素材页](https://ambientcg.com/view?id=Paper004)
   ![Paper004](../V18_视觉验收/18.4-r1a/texture-thumbs/Paper004.webp)
 
 - [ ] **Paper005** · 棕纸纤维对照，待核是否能呈现直纹纸。 [官方素材页](https://ambientcg.com/view?id=Paper005)
   ![Paper005](../V18_视觉验收/18.4-r1a/texture-thumbs/Paper005.webp)
 
-**选定理由**　三候选中唯一具备清晰均匀横帘直纹的实拍图，掠射光下细棱起伏规整耐看；纹理频率细密一致，平铺无明显块状重复；浅暖香色调与朱雀仿宋、霞鹜文楷及香色、蜜棕、黛青色板自然衔接。
+**选定理由**　米白纸色保留官方原色。密帘纹用极浅起伏承接掠射光，较深的链线稀疏垂直穿过纸面。
 
 ## linen
 
@@ -45,13 +48,13 @@
 
 ## kraft
 
-- [ ] **Paper004** · 棕色包装纸。 [官方素材页](https://ambientcg.com/view?id=Paper004)
+- [x] **Paper004** · 棕色包装纸。 [官方素材页](https://ambientcg.com/view?id=Paper004)
   ![Paper004](../V18_视觉验收/18.4-r1a/texture-thumbs/Paper004.webp)
 
 - [ ] **Paper005** · 棕纸板，比较纤维颗粒及平坦程度。 [官方素材页](https://ambientcg.com/view?id=Paper005)
   ![Paper005](../V18_视觉验收/18.4-r1a/texture-thumbs/Paper005.webp)
 
-- [x] **Paper002** · 偏深纸色，比较暖暗时段层次。 [官方素材页](https://ambientcg.com/view?id=Paper002)
+- [ ] **Paper002** · 初版牛皮纸来源，作者将其用于直纹纸槽。 [官方素材页](https://ambientcg.com/view?id=Paper002)
   ![Paper002](../V18_视觉验收/18.4-r1a/texture-thumbs/Paper002.webp)
 
-**选定理由**　保留细碎天然纤维杂点与克制哑光微起伏，掠射光下呈档案牛皮卡纸触感，避开 `Paper005` 重折痕带来的平铺重复与字面扭曲；颗粒分布均匀；暖灰香底能衬清霞鹜文楷手写与 IBM Plex Mono 编号，配蜜棕、胭脂、黛青皆稳。
+**选定理由**　棕色底与横向纸纤维符合档案牛皮卡纸。票根渲染采用此组 Color、Normal 和 Roughness。

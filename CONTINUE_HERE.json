@@ -1,6 +1,6 @@
 {
   "task": "立体手记 · Google Antigravity 整站美术交接",
-  "phase": "V18 · 18.4-r1b 返工，等待作者选直纹纸",
+  "phase": "V18 · 18.4-r1b 返工完成，等待作者看样",
   "date": "2026-12-06",
   "additionalCostCny": 0,
   "deployed": false,
@@ -214,7 +214,7 @@
     "verificationReport": "交付/V17_终审总检/v17_final_compliance_audit.json",
     "summary": "交付/V17_GateE_立体沉浸终审与发布授权简报.md"
   },
-  "next": "🔁【接力卡 · 18.4-r1b 返工 · 待选材】\n- 作者要求 Gate 18 暂缓送审，修订保留卷一原规格。\n- kraft 已指定 Paper004。原 paper-laid 候选没有另一款米白横帘直纹，已补列三款 CC0 来源。\n- 下一步等作者选 paper-laid，再做两槽贴图、票证返工与作者看样。",
+  "next": "🔁【接力卡 · 18.4-r1b 返工 · 作者看样】\n- Paper002 两角度帘纹实帧、Paper004 牛皮票根及 14 件新样已完成。\n- 机器项通过，等作者确认材质与胡桃木桌面样张后，再送 Antigravity。Gate 18 暂缓送审。",
   "scope": "Windows 本机生产构建、回环预览和 codex/v17-immersion 工作分支",
   "v17": {
     "sourceSha": "ca7419cae72b75e431ecc228fd78f698eac82394",
@@ -489,14 +489,14 @@
     "volume": "卷一",
     "stage": "18.4-r1b",
     "stageStatus": "waiting_author",
-    "lastCommit": "f9d15cf80ff6c16d6156cfbcbbf05a818cf780d6",
-    "lastSnapshot": "V18_Gate18_R1",
+    "lastCommit": "81d004d5fe4ae836292dd772b719303d33d159ec",
+    "lastSnapshot": "V18_18.4-r1b_author-sample",
     "codexModel": "gpt-6.2-sol",
     "codexEffort": "high",
     "gates": {
       "passed": [],
       "pending": [
-        "Gate 18 暂缓送审 · 18.4-r1b 返工待选材"
+        "Gate 18 暂缓送审 · 作者看样"
       ]
     },
     "redlines": {
@@ -507,8 +507,8 @@
       "G3": null,
       "G4": null,
       "G5": null,
-      "distMB": 26.507811,
-      "v18IncrementGB": 1.203125451,
+      "distMB": 26.518919,
+      "v18IncrementGB": 1.22650431,
       "cDriveDeltaMB": 0.0,
       "INV-06": true,
       "INV-07": true
@@ -520,16 +520,16 @@
       "b0At": "2026-12-06T15:46:36+08:00"
     },
     "blockers": [
-      "等待作者选定 paper-laid 补选来源及接受的打样处理。"
+      "等待作者确认新版材质与立体票证样张。"
     ],
     "materials": {
       "lighttable": "未开始",
       "artifacts": "未开始",
-      "ephemera": "首版为历史对照，等待两槽定稿后返工",
+      "ephemera": "14 件返工成品已入本机生产构建，等待作者看样",
       "now": "未开始",
       "contentMap": "未开始",
       "faq50": "未开始",
-      "textures": "kraft 指定 Paper004；paper-laid 补选待作者确认",
+      "textures": "Paper002 米白直纹纸与 Paper004 棕色牛皮纸，15° / 45° 实帧",
       "hdri": "未开始",
       "audio": "未开始"
     },
@@ -539,7 +539,7 @@
       "minutesUsed": 56.8,
       "estimateWeeks": null
     },
-    "relayCard": "🔁【接力卡 · 18.4-r1b 返工 · 待选材】\n- 作者要求 Gate 18 暂缓送审，修订保留卷一原规格。\n- kraft 已指定 Paper004。原 paper-laid 候选没有另一款米白横帘直纹，已补列三款 CC0 来源。\n- 下一步等作者选 paper-laid，再做两槽贴图、票证返工与作者看样。",
+    "relayCard": "🔁【接力卡 · 18.4-r1b 返工 · 作者看样】\n- Paper002 两角度帘纹实帧、Paper004 牛皮票根及 14 件新样已完成。\n- 机器项通过，等作者确认材质与胡桃木桌面样张后，再送 Antigravity。Gate 18 暂缓送审。",
     "fontCompare": {
       "path": "交付/V18_视觉验收/18.3b-r1/font-compare.webp",
       "sha256": "2493d5bc9e07090a78c93cf5e24b134139c14d10dc3ee1c22cb80e81a2e5d542",
@@ -604,23 +604,28 @@
       "sheet": "交付/V18_视觉验收/18.4-r1b/ephemera-sheet.webp",
       "receipt": "交付/V18_视觉验收/18.4-r1b/renders.json",
       "ocr": "交付/V18_视觉验收/18.4-r1b/ocr.json",
-      "sha256": "52126680af60138060827b302243ddd5ba92a810dbb257ecb6ada35c78893d0f"
+      "sha256": "0f3a97cf285d4a1628705b525b0f60b10559d3d2d2c3571af4141966cc69325d"
     },
     "gateReview": {
       "brief": "交付/V18_视觉验收/Gate18/Gate18_brief.md",
       "machine": "交付/V18_视觉验收/Gate18/Gate18_machine.md",
       "fontChoice": "交付/V18_视觉验收/Gate18/font-compare.webp",
-      "artStatus": "作者要求返工，暂缓送审",
+      "artStatus": "新版等作者看样，暂缓送审",
       "authorSigned": false
     },
     "ephemeraRework": {
-      "status": "waiting_material_selection",
+      "status": "waiting_author_sample",
       "volumeSha256": "e45a2e80378d47eb3704809e0d19930abeb971e3e3a388533a577cb3de972e9a",
       "kraft": "Paper004",
-      "paperLaid": null,
+      "paperLaid": "Paper002",
       "options": "交付/V18_视觉验收/18.4-r1b/paper-laid-options.md",
       "preview": "交付/V18_视觉验收/18.4-r1b/paper-laid-options.webp",
-      "assetSha256": "082e12c5c3eb5d690bbfa8f32b31c3a90a2cd5836f1fba0192de62ec7e42a734"
+      "assetSha256": "082e12c5c3eb5d690bbfa8f32b31c3a90a2cd5836f1fba0192de62ec7e42a734",
+      "materialReview": "交付/V18_视觉验收/18.4-r1b/material-review.webp",
+      "sample": "交付/V18_视觉验收/18.4-r1b/ephemera-sheet.webp",
+      "acceptance": "交付/V18_视觉验收/18.4-r1b/README.md",
+      "materialReviewSha256": "601c2bd4a3040f403418ae0c12f0443395a406030c9b48ac918fa79c150cf950",
+      "sampleSha256": "0f3a97cf285d4a1628705b525b0f60b10559d3d2d2c3571af4141966cc69325d"
     }
   }
 }

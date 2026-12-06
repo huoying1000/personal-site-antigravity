@@ -94,6 +94,17 @@ class CandidateTests(unittest.TestCase):
             elif "/textures/" in row["path"]:
                 self.assertLessEqual(max(row["seamRatios"]),1.5)
                 self.assertLessEqual(row["bytes"],160_000 if row["dimensions"][0]==1024 else 50_000)
+                if row["slot"] in ("paper-laid","kraft"):
+                    self.assertEqual(row["asset"],"Paper002" if row["slot"]=="paper-laid" else "Paper004")
+                if row["slot"]=="paper-laid":
+                    if row["map"]=="color":
+                        self.assertNotIn("overlay",row)
+                        self.assertEqual(row["colorTreatment"],"Official RGB; resize and WebP encoding only")
+                    else:
+                        overlay=row["overlay"]
+                        self.assertEqual(overlay["kind"],"procedural laid-line overlay")
+                        self.assertEqual((overlay["laidPitchMm"],overlay["chainPitchMm"]),(1,25))
+                        self.assertLess(overlay["laidDepthMm"],overlay["chainDepthMm"])
         counts = {kind:sum(f"/{kind}/" in row["path"] for row in records) for kind in ("prints","textures")}
         self.assertIn(counts["prints"],(0,16))
         self.assertIn(counts["textures"],(0,24))
