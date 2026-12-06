@@ -1,0 +1,2759 @@
+{
+  "browserVersion": "158.0.4370.61",
+  "profiles": {
+    "NET-A": [
+      20,
+      20,
+      1,
+      1440,
+      900,
+      1
+    ],
+    "NET-M": [
+      10,
+      40,
+      4,
+      390,
+      844,
+      3
+    ],
+    "NET-S": [
+      1.6,
+      150,
+      4,
+      390,
+      844,
+      3
+    ]
+  },
+  "firstScreenObservationMs": 3000,
+  "stage": "19.1a",
+  "g1": {
+    "NET-A": {
+      "summary": {
+        "fcpMs": {
+          "median": 340,
+          "min": 312,
+          "max": 668,
+          "limit": 200,
+          "samples": [
+            668,
+            340,
+            340,
+            320,
+            312
+          ]
+        },
+        "posterMs": {
+          "median": null,
+          "min": null,
+          "max": null,
+          "limit": 500,
+          "samples": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "domEntryMs": {
+          "median": null,
+          "min": null,
+          "max": null,
+          "limit": 600,
+          "samples": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "firstFrameMs": {
+          "median": null,
+          "min": null,
+          "max": null,
+          "limit": 1200,
+          "samples": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "limit": 0.02,
+          "samples": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "longTasks": {
+          "median": 1,
+          "min": 1,
+          "max": 2,
+          "limit": 2,
+          "samples": [
+            2,
+            2,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "runs": [
+        {
+          "fcpMs": 668,
+          "posterMs": null,
+          "domEntryMs": null,
+          "firstFrameMs": null,
+          "cls": 0,
+          "longTasks": 2,
+          "taskDurations": [
+            61,
+            269
+          ],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:4471/assets/index-BKqpLaKT.js",
+              "initiatorType": "script",
+              "transferSize": 39313,
+              "encodedBodySize": 39013
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/rolldown-runtime-XKyaHtl9.js",
+              "initiatorType": "other",
+              "transferSize": 1026,
+              "encodedBodySize": 726
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-react-C1iE8mnY.js",
+              "initiatorType": "other",
+              "transferSize": 67828,
+              "encodedBodySize": 67528
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-motion-BbSiqxew.js",
+              "initiatorType": "other",
+              "transferSize": 52955,
+              "encodedBodySize": 52655
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/gallery-periods-BUgJNShP.js",
+              "initiatorType": "other",
+              "transferSize": 966,
+              "encodedBodySize": 666
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/lighting-store-Bsb7N7aL.js",
+              "initiatorType": "other",
+              "transferSize": 2327,
+              "encodedBodySize": 2027
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/index-CWbwVHD4.css",
+              "initiatorType": "link",
+              "transferSize": 42617,
+              "encodedBodySize": 42317
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/plates/poster-night-wide.webp",
+              "initiatorType": "img",
+              "transferSize": 76724,
+              "encodedBodySize": 76424
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/home-scene-DvR_LeX3.js",
+              "initiatorType": "script",
+              "transferSize": 17828,
+              "encodedBodySize": 17528
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-three-core-DjVOPw85.js",
+              "initiatorType": "script",
+              "transferSize": 68779,
+              "encodedBodySize": 68479
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/meshopt-decoder-DDLmvpjg.js",
+              "initiatorType": "script",
+              "transferSize": 7542,
+              "encodedBodySize": 7242
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-three-webgl-CWb-pKJh.js",
+              "initiatorType": "script",
+              "transferSize": 83963,
+              "encodedBodySize": 83663
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-three-addons-lMLuAfPE.js",
+              "initiatorType": "script",
+              "transferSize": 15360,
+              "encodedBodySize": 15060
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/dispose-model-ByfM9wMC.js",
+              "initiatorType": "script",
+              "transferSize": 721,
+              "encodedBodySize": 421
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/layers-v17.json",
+              "initiatorType": "fetch",
+              "transferSize": 2951,
+              "encodedBodySize": 2651
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/desk-v17.glb",
+              "initiatorType": "fetch",
+              "transferSize": 1409856,
+              "encodedBodySize": 1409556
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/plates/plate-night-wide.webp",
+              "initiatorType": "fetch",
+              "transferSize": 73834,
+              "encodedBodySize": 73534
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/lighting-v17.json",
+              "initiatorType": "fetch",
+              "transferSize": 17550,
+              "encodedBodySize": 17250
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/masks/index.json",
+              "initiatorType": "fetch",
+              "transferSize": 614,
+              "encodedBodySize": 314
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/masks/curtain_mask-wide.webp",
+              "initiatorType": "css",
+              "transferSize": 452,
+              "encodedBodySize": 152
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/plates/plate-night-wide.webp",
+              "initiatorType": "css",
+              "transferSize": 73834,
+              "encodedBodySize": 73534
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/SpacesLayer-BPluTUWJ.js",
+              "initiatorType": "script",
+              "transferSize": 19579,
+              "encodedBodySize": 19279
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/FirstVisitCard-CRgaSEJU.js",
+              "initiatorType": "script",
+              "transferSize": 4752,
+              "encodedBodySize": 4452
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/FirstVisitCard-DI100pn4.css",
+              "initiatorType": "link",
+              "transferSize": 2810,
+              "encodedBodySize": 2510
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/SpacesLayer-DyqwAoxk.css",
+              "initiatorType": "link",
+              "transferSize": 5255,
+              "encodedBodySize": 4955
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/ContentLayer-RA8ePZnm.js",
+              "initiatorType": "script",
+              "transferSize": 22568,
+              "encodedBodySize": 22268
+            }
+          ]
+        },
+        {
+          "fcpMs": 340,
+          "posterMs": null,
+          "domEntryMs": null,
+          "firstFrameMs": null,
+          "cls": 0,
+          "longTasks": 2,
+          "taskDurations": [
+            62,
+            314
+          ],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:4471/assets/index-BKqpLaKT.js",
+              "initiatorType": "script",
+              "transferSize": 39313,
+              "encodedBodySize": 39013
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/rolldown-runtime-XKyaHtl9.js",
+              "initiatorType": "other",
+              "transferSize": 1026,
+              "encodedBodySize": 726
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-motion-BbSiqxew.js",
+              "initiatorType": "other",
+              "transferSize": 52955,
+              "encodedBodySize": 52655
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-react-C1iE8mnY.js",
+              "initiatorType": "other",
+              "transferSize": 67828,
+              "encodedBodySize": 67528
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/gallery-periods-BUgJNShP.js",
+              "initiatorType": "other",
+              "transferSize": 966,
+              "encodedBodySize": 666
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/lighting-store-Bsb7N7aL.js",
+              "initiatorType": "other",
+              "transferSize": 2327,
+              "encodedBodySize": 2027
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/index-CWbwVHD4.css",
+              "initiatorType": "link",
+              "transferSize": 42617,
+              "encodedBodySize": 42317
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/plates/poster-night-wide.webp",
+              "initiatorType": "img",
+              "transferSize": 76724,
+              "encodedBodySize": 76424
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/home-scene-DvR_LeX3.js",
+              "initiatorType": "script",
+              "transferSize": 17828,
+              "encodedBodySize": 17528
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-three-core-DjVOPw85.js",
+              "initiatorType": "script",
+              "transferSize": 68779,
+              "encodedBodySize": 68479
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/meshopt-decoder-DDLmvpjg.js",
+              "initiatorType": "script",
+              "transferSize": 7542,
+              "encodedBodySize": 7242
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-three-webgl-CWb-pKJh.js",
+              "initiatorType": "script",
+              "transferSize": 83963,
+              "encodedBodySize": 83663
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-three-addons-lMLuAfPE.js",
+              "initiatorType": "script",
+              "transferSize": 15360,
+              "encodedBodySize": 15060
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/dispose-model-ByfM9wMC.js",
+              "initiatorType": "script",
+              "transferSize": 721,
+              "encodedBodySize": 421
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/layers-v17.json",
+              "initiatorType": "fetch",
+              "transferSize": 2951,
+              "encodedBodySize": 2651
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/desk-v17.glb",
+              "initiatorType": "fetch",
+              "transferSize": 1409856,
+              "encodedBodySize": 1409556
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/plates/plate-night-wide.webp",
+              "initiatorType": "fetch",
+              "transferSize": 73834,
+              "encodedBodySize": 73534
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/lighting-v17.json",
+              "initiatorType": "fetch",
+              "transferSize": 17550,
+              "encodedBodySize": 17250
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/masks/index.json",
+              "initiatorType": "fetch",
+              "transferSize": 614,
+              "encodedBodySize": 314
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/masks/curtain_mask-wide.webp",
+              "initiatorType": "css",
+              "transferSize": 452,
+              "encodedBodySize": 152
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/plates/plate-night-wide.webp",
+              "initiatorType": "css",
+              "transferSize": 73834,
+              "encodedBodySize": 73534
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/SpacesLayer-BPluTUWJ.js",
+              "initiatorType": "script",
+              "transferSize": 19579,
+              "encodedBodySize": 19279
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/FirstVisitCard-DI100pn4.css",
+              "initiatorType": "link",
+              "transferSize": 2810,
+              "encodedBodySize": 2510
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/FirstVisitCard-CRgaSEJU.js",
+              "initiatorType": "script",
+              "transferSize": 4752,
+              "encodedBodySize": 4452
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/SpacesLayer-DyqwAoxk.css",
+              "initiatorType": "link",
+              "transferSize": 5255,
+              "encodedBodySize": 4955
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/ContentLayer-RA8ePZnm.js",
+              "initiatorType": "script",
+              "transferSize": 22568,
+              "encodedBodySize": 22268
+            }
+          ]
+        },
+        {
+          "fcpMs": 340,
+          "posterMs": null,
+          "domEntryMs": null,
+          "firstFrameMs": null,
+          "cls": 0,
+          "longTasks": 1,
+          "taskDurations": [
+            300
+          ],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:4471/assets/index-BKqpLaKT.js",
+              "initiatorType": "script",
+              "transferSize": 39313,
+              "encodedBodySize": 39013
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/rolldown-runtime-XKyaHtl9.js",
+              "initiatorType": "other",
+              "transferSize": 1026,
+              "encodedBodySize": 726
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-react-C1iE8mnY.js",
+              "initiatorType": "other",
+              "transferSize": 67828,
+              "encodedBodySize": 67528
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/gallery-periods-BUgJNShP.js",
+              "initiatorType": "other",
+              "transferSize": 966,
+              "encodedBodySize": 666
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/lighting-store-Bsb7N7aL.js",
+              "initiatorType": "other",
+              "transferSize": 2327,
+              "encodedBodySize": 2027
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-motion-BbSiqxew.js",
+              "initiatorType": "other",
+              "transferSize": 52955,
+              "encodedBodySize": 52655
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/index-CWbwVHD4.css",
+              "initiatorType": "link",
+              "transferSize": 42617,
+              "encodedBodySize": 42317
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/plates/poster-night-wide.webp",
+              "initiatorType": "img",
+              "transferSize": 76724,
+              "encodedBodySize": 76424
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/home-scene-DvR_LeX3.js",
+              "initiatorType": "script",
+              "transferSize": 17828,
+              "encodedBodySize": 17528
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/meshopt-decoder-DDLmvpjg.js",
+              "initiatorType": "script",
+              "transferSize": 7542,
+              "encodedBodySize": 7242
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-three-core-DjVOPw85.js",
+              "initiatorType": "script",
+              "transferSize": 68779,
+              "encodedBodySize": 68479
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-three-addons-lMLuAfPE.js",
+              "initiatorType": "script",
+              "transferSize": 15360,
+              "encodedBodySize": 15060
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-three-webgl-CWb-pKJh.js",
+              "initiatorType": "script",
+              "transferSize": 83963,
+              "encodedBodySize": 83663
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/dispose-model-ByfM9wMC.js",
+              "initiatorType": "script",
+              "transferSize": 721,
+              "encodedBodySize": 421
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/layers-v17.json",
+              "initiatorType": "fetch",
+              "transferSize": 2951,
+              "encodedBodySize": 2651
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/desk-v17.glb",
+              "initiatorType": "fetch",
+              "transferSize": 1409856,
+              "encodedBodySize": 1409556
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/plates/plate-night-wide.webp",
+              "initiatorType": "fetch",
+              "transferSize": 73834,
+              "encodedBodySize": 73534
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/lighting-v17.json",
+              "initiatorType": "fetch",
+              "transferSize": 17550,
+              "encodedBodySize": 17250
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/masks/index.json",
+              "initiatorType": "fetch",
+              "transferSize": 614,
+              "encodedBodySize": 314
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/masks/curtain_mask-wide.webp",
+              "initiatorType": "css",
+              "transferSize": 452,
+              "encodedBodySize": 152
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/plates/plate-night-wide.webp",
+              "initiatorType": "css",
+              "transferSize": 73834,
+              "encodedBodySize": 73534
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/SpacesLayer-BPluTUWJ.js",
+              "initiatorType": "script",
+              "transferSize": 19579,
+              "encodedBodySize": 19279
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/FirstVisitCard-DI100pn4.css",
+              "initiatorType": "link",
+              "transferSize": 2810,
+              "encodedBodySize": 2510
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/FirstVisitCard-CRgaSEJU.js",
+              "initiatorType": "script",
+              "transferSize": 4752,
+              "encodedBodySize": 4452
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/SpacesLayer-DyqwAoxk.css",
+              "initiatorType": "link",
+              "transferSize": 5255,
+              "encodedBodySize": 4955
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/ContentLayer-RA8ePZnm.js",
+              "initiatorType": "script",
+              "transferSize": 22568,
+              "encodedBodySize": 22268
+            }
+          ]
+        },
+        {
+          "fcpMs": 320,
+          "posterMs": null,
+          "domEntryMs": null,
+          "firstFrameMs": null,
+          "cls": 0,
+          "longTasks": 1,
+          "taskDurations": [
+            284
+          ],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:4471/assets/index-BKqpLaKT.js",
+              "initiatorType": "script",
+              "transferSize": 39313,
+              "encodedBodySize": 39013
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/rolldown-runtime-XKyaHtl9.js",
+              "initiatorType": "other",
+              "transferSize": 1026,
+              "encodedBodySize": 726
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-react-C1iE8mnY.js",
+              "initiatorType": "other",
+              "transferSize": 67828,
+              "encodedBodySize": 67528
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/gallery-periods-BUgJNShP.js",
+              "initiatorType": "other",
+              "transferSize": 966,
+              "encodedBodySize": 666
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-motion-BbSiqxew.js",
+              "initiatorType": "other",
+              "transferSize": 52955,
+              "encodedBodySize": 52655
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/lighting-store-Bsb7N7aL.js",
+              "initiatorType": "other",
+              "transferSize": 2327,
+              "encodedBodySize": 2027
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/index-CWbwVHD4.css",
+              "initiatorType": "link",
+              "transferSize": 42617,
+              "encodedBodySize": 42317
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/plates/poster-night-wide.webp",
+              "initiatorType": "img",
+              "transferSize": 76724,
+              "encodedBodySize": 76424
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/home-scene-DvR_LeX3.js",
+              "initiatorType": "script",
+              "transferSize": 17828,
+              "encodedBodySize": 17528
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-three-core-DjVOPw85.js",
+              "initiatorType": "script",
+              "transferSize": 68779,
+              "encodedBodySize": 68479
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/meshopt-decoder-DDLmvpjg.js",
+              "initiatorType": "script",
+              "transferSize": 7542,
+              "encodedBodySize": 7242
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-three-webgl-CWb-pKJh.js",
+              "initiatorType": "script",
+              "transferSize": 83963,
+              "encodedBodySize": 83663
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-three-addons-lMLuAfPE.js",
+              "initiatorType": "script",
+              "transferSize": 15360,
+              "encodedBodySize": 15060
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/dispose-model-ByfM9wMC.js",
+              "initiatorType": "script",
+              "transferSize": 721,
+              "encodedBodySize": 421
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/layers-v17.json",
+              "initiatorType": "fetch",
+              "transferSize": 2951,
+              "encodedBodySize": 2651
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/desk-v17.glb",
+              "initiatorType": "fetch",
+              "transferSize": 1409856,
+              "encodedBodySize": 1409556
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/plates/plate-night-wide.webp",
+              "initiatorType": "fetch",
+              "transferSize": 73834,
+              "encodedBodySize": 73534
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/lighting-v17.json",
+              "initiatorType": "fetch",
+              "transferSize": 17550,
+              "encodedBodySize": 17250
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/masks/index.json",
+              "initiatorType": "fetch",
+              "transferSize": 614,
+              "encodedBodySize": 314
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/masks/curtain_mask-wide.webp",
+              "initiatorType": "css",
+              "transferSize": 452,
+              "encodedBodySize": 152
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/plates/plate-night-wide.webp",
+              "initiatorType": "css",
+              "transferSize": 73834,
+              "encodedBodySize": 73534
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/SpacesLayer-BPluTUWJ.js",
+              "initiatorType": "script",
+              "transferSize": 19579,
+              "encodedBodySize": 19279
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/FirstVisitCard-DI100pn4.css",
+              "initiatorType": "link",
+              "transferSize": 2810,
+              "encodedBodySize": 2510
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/FirstVisitCard-CRgaSEJU.js",
+              "initiatorType": "script",
+              "transferSize": 4752,
+              "encodedBodySize": 4452
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/SpacesLayer-DyqwAoxk.css",
+              "initiatorType": "link",
+              "transferSize": 5255,
+              "encodedBodySize": 4955
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/ContentLayer-RA8ePZnm.js",
+              "initiatorType": "script",
+              "transferSize": 22568,
+              "encodedBodySize": 22268
+            }
+          ]
+        },
+        {
+          "fcpMs": 312,
+          "posterMs": null,
+          "domEntryMs": null,
+          "firstFrameMs": null,
+          "cls": 0,
+          "longTasks": 1,
+          "taskDurations": [
+            280
+          ],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:4471/assets/index-BKqpLaKT.js",
+              "initiatorType": "script",
+              "transferSize": 39313,
+              "encodedBodySize": 39013
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/rolldown-runtime-XKyaHtl9.js",
+              "initiatorType": "other",
+              "transferSize": 1026,
+              "encodedBodySize": 726
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-motion-BbSiqxew.js",
+              "initiatorType": "other",
+              "transferSize": 52955,
+              "encodedBodySize": 52655
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-react-C1iE8mnY.js",
+              "initiatorType": "other",
+              "transferSize": 67828,
+              "encodedBodySize": 67528
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/gallery-periods-BUgJNShP.js",
+              "initiatorType": "other",
+              "transferSize": 966,
+              "encodedBodySize": 666
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/lighting-store-Bsb7N7aL.js",
+              "initiatorType": "other",
+              "transferSize": 2327,
+              "encodedBodySize": 2027
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/index-CWbwVHD4.css",
+              "initiatorType": "link",
+              "transferSize": 42617,
+              "encodedBodySize": 42317
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/plates/poster-night-wide.webp",
+              "initiatorType": "img",
+              "transferSize": 76724,
+              "encodedBodySize": 76424
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/home-scene-DvR_LeX3.js",
+              "initiatorType": "script",
+              "transferSize": 17828,
+              "encodedBodySize": 17528
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-three-core-DjVOPw85.js",
+              "initiatorType": "script",
+              "transferSize": 68779,
+              "encodedBodySize": 68479
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/meshopt-decoder-DDLmvpjg.js",
+              "initiatorType": "script",
+              "transferSize": 7542,
+              "encodedBodySize": 7242
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-three-webgl-CWb-pKJh.js",
+              "initiatorType": "script",
+              "transferSize": 83963,
+              "encodedBodySize": 83663
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-three-addons-lMLuAfPE.js",
+              "initiatorType": "script",
+              "transferSize": 15360,
+              "encodedBodySize": 15060
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/dispose-model-ByfM9wMC.js",
+              "initiatorType": "script",
+              "transferSize": 721,
+              "encodedBodySize": 421
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/layers-v17.json",
+              "initiatorType": "fetch",
+              "transferSize": 2951,
+              "encodedBodySize": 2651
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/desk-v17.glb",
+              "initiatorType": "fetch",
+              "transferSize": 1409856,
+              "encodedBodySize": 1409556
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/plates/plate-night-wide.webp",
+              "initiatorType": "fetch",
+              "transferSize": 73834,
+              "encodedBodySize": 73534
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/lighting-v17.json",
+              "initiatorType": "fetch",
+              "transferSize": 17550,
+              "encodedBodySize": 17250
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/masks/index.json",
+              "initiatorType": "fetch",
+              "transferSize": 614,
+              "encodedBodySize": 314
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/masks/curtain_mask-wide.webp",
+              "initiatorType": "css",
+              "transferSize": 452,
+              "encodedBodySize": 152
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/plates/plate-night-wide.webp",
+              "initiatorType": "css",
+              "transferSize": 73834,
+              "encodedBodySize": 73534
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/SpacesLayer-BPluTUWJ.js",
+              "initiatorType": "script",
+              "transferSize": 19579,
+              "encodedBodySize": 19279
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/FirstVisitCard-CRgaSEJU.js",
+              "initiatorType": "script",
+              "transferSize": 4752,
+              "encodedBodySize": 4452
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/FirstVisitCard-DI100pn4.css",
+              "initiatorType": "link",
+              "transferSize": 2810,
+              "encodedBodySize": 2510
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/SpacesLayer-DyqwAoxk.css",
+              "initiatorType": "link",
+              "transferSize": 5255,
+              "encodedBodySize": 4955
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/ContentLayer-RA8ePZnm.js",
+              "initiatorType": "script",
+              "transferSize": 22568,
+              "encodedBodySize": 22268
+            }
+          ]
+        }
+      ]
+    },
+    "NET-M": {
+      "summary": {
+        "fcpMs": {
+          "median": 764,
+          "min": 704,
+          "max": 884,
+          "limit": 400,
+          "samples": [
+            884,
+            816,
+            704,
+            732,
+            764
+          ]
+        },
+        "posterMs": {
+          "median": null,
+          "min": null,
+          "max": null,
+          "limit": 900,
+          "samples": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "domEntryMs": {
+          "median": null,
+          "min": null,
+          "max": null,
+          "limit": 1100,
+          "samples": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "firstFrameMs": {
+          "median": null,
+          "min": null,
+          "max": null,
+          "limit": 2500,
+          "samples": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "limit": 0.02,
+          "samples": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "longTasks": {
+          "median": 5,
+          "min": 4,
+          "max": 5,
+          "limit": 4,
+          "samples": [
+            5,
+            5,
+            4,
+            5,
+            4
+          ]
+        }
+      },
+      "runs": [
+        {
+          "fcpMs": 884,
+          "posterMs": null,
+          "domEntryMs": null,
+          "firstFrameMs": null,
+          "cls": 0,
+          "longTasks": 5,
+          "taskDurations": [
+            68,
+            58,
+            301,
+            149,
+            383
+          ],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:4471/assets/index-BKqpLaKT.js",
+              "initiatorType": "script",
+              "transferSize": 39313,
+              "encodedBodySize": 39013
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/rolldown-runtime-XKyaHtl9.js",
+              "initiatorType": "other",
+              "transferSize": 1026,
+              "encodedBodySize": 726
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-react-C1iE8mnY.js",
+              "initiatorType": "other",
+              "transferSize": 67828,
+              "encodedBodySize": 67528
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-motion-BbSiqxew.js",
+              "initiatorType": "other",
+              "transferSize": 52955,
+              "encodedBodySize": 52655
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/gallery-periods-BUgJNShP.js",
+              "initiatorType": "other",
+              "transferSize": 966,
+              "encodedBodySize": 666
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/lighting-store-Bsb7N7aL.js",
+              "initiatorType": "other",
+              "transferSize": 2327,
+              "encodedBodySize": 2027
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/index-CWbwVHD4.css",
+              "initiatorType": "link",
+              "transferSize": 42617,
+              "encodedBodySize": 42317
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/plates/poster-night-narrow.webp",
+              "initiatorType": "img",
+              "transferSize": 44236,
+              "encodedBodySize": 43936
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/home-scene-DvR_LeX3.js",
+              "initiatorType": "script",
+              "transferSize": 17828,
+              "encodedBodySize": 17528
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-three-core-DjVOPw85.js",
+              "initiatorType": "script",
+              "transferSize": 68779,
+              "encodedBodySize": 68479
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/meshopt-decoder-DDLmvpjg.js",
+              "initiatorType": "script",
+              "transferSize": 7542,
+              "encodedBodySize": 7242
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-three-webgl-CWb-pKJh.js",
+              "initiatorType": "script",
+              "transferSize": 83963,
+              "encodedBodySize": 83663
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-three-addons-lMLuAfPE.js",
+              "initiatorType": "script",
+              "transferSize": 15360,
+              "encodedBodySize": 15060
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/dispose-model-ByfM9wMC.js",
+              "initiatorType": "script",
+              "transferSize": 721,
+              "encodedBodySize": 421
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/layers-v17.json",
+              "initiatorType": "fetch",
+              "transferSize": 2951,
+              "encodedBodySize": 2651
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/desk-v17.glb",
+              "initiatorType": "fetch",
+              "transferSize": 1409856,
+              "encodedBodySize": 1409556
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/plates/plate-night-narrow.webp",
+              "initiatorType": "fetch",
+              "transferSize": 44382,
+              "encodedBodySize": 44082
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/lighting-v17.json",
+              "initiatorType": "fetch",
+              "transferSize": 17550,
+              "encodedBodySize": 17250
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/SpacesLayer-BPluTUWJ.js",
+              "initiatorType": "script",
+              "transferSize": 19579,
+              "encodedBodySize": 19279
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/FirstVisitCard-CRgaSEJU.js",
+              "initiatorType": "script",
+              "transferSize": 4752,
+              "encodedBodySize": 4452
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/FirstVisitCard-DI100pn4.css",
+              "initiatorType": "link",
+              "transferSize": 2810,
+              "encodedBodySize": 2510
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/SpacesLayer-DyqwAoxk.css",
+              "initiatorType": "link",
+              "transferSize": 5255,
+              "encodedBodySize": 4955
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/ContentLayer-RA8ePZnm.js",
+              "initiatorType": "script",
+              "transferSize": 22568,
+              "encodedBodySize": 22268
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/masks/index.json",
+              "initiatorType": "fetch",
+              "transferSize": 614,
+              "encodedBodySize": 314
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/masks/curtain_mask-narrow.webp",
+              "initiatorType": "css",
+              "transferSize": 432,
+              "encodedBodySize": 132
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/plates/plate-night-narrow.webp",
+              "initiatorType": "css",
+              "transferSize": 44382,
+              "encodedBodySize": 44082
+            }
+          ]
+        },
+        {
+          "fcpMs": 816,
+          "posterMs": null,
+          "domEntryMs": null,
+          "firstFrameMs": null,
+          "cls": 0,
+          "longTasks": 5,
+          "taskDurations": [
+            90,
+            63,
+            273,
+            134,
+            416
+          ],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:4471/assets/index-BKqpLaKT.js",
+              "initiatorType": "script",
+              "transferSize": 39313,
+              "encodedBodySize": 39013
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/rolldown-runtime-XKyaHtl9.js",
+              "initiatorType": "other",
+              "transferSize": 1026,
+              "encodedBodySize": 726
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-react-C1iE8mnY.js",
+              "initiatorType": "other",
+              "transferSize": 67828,
+              "encodedBodySize": 67528
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-motion-BbSiqxew.js",
+              "initiatorType": "other",
+              "transferSize": 52955,
+              "encodedBodySize": 52655
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/gallery-periods-BUgJNShP.js",
+              "initiatorType": "other",
+              "transferSize": 966,
+              "encodedBodySize": 666
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/lighting-store-Bsb7N7aL.js",
+              "initiatorType": "other",
+              "transferSize": 2327,
+              "encodedBodySize": 2027
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/index-CWbwVHD4.css",
+              "initiatorType": "link",
+              "transferSize": 42617,
+              "encodedBodySize": 42317
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/plates/poster-night-narrow.webp",
+              "initiatorType": "img",
+              "transferSize": 44236,
+              "encodedBodySize": 43936
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/home-scene-DvR_LeX3.js",
+              "initiatorType": "script",
+              "transferSize": 17828,
+              "encodedBodySize": 17528
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-three-core-DjVOPw85.js",
+              "initiatorType": "script",
+              "transferSize": 68779,
+              "encodedBodySize": 68479
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/meshopt-decoder-DDLmvpjg.js",
+              "initiatorType": "script",
+              "transferSize": 7542,
+              "encodedBodySize": 7242
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-three-webgl-CWb-pKJh.js",
+              "initiatorType": "script",
+              "transferSize": 83963,
+              "encodedBodySize": 83663
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-three-addons-lMLuAfPE.js",
+              "initiatorType": "script",
+              "transferSize": 15360,
+              "encodedBodySize": 15060
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/dispose-model-ByfM9wMC.js",
+              "initiatorType": "script",
+              "transferSize": 721,
+              "encodedBodySize": 421
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/layers-v17.json",
+              "initiatorType": "fetch",
+              "transferSize": 2951,
+              "encodedBodySize": 2651
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/desk-v17.glb",
+              "initiatorType": "fetch",
+              "transferSize": 1409856,
+              "encodedBodySize": 1409556
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/plates/plate-night-narrow.webp",
+              "initiatorType": "fetch",
+              "transferSize": 44382,
+              "encodedBodySize": 44082
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/lighting-v17.json",
+              "initiatorType": "fetch",
+              "transferSize": 17550,
+              "encodedBodySize": 17250
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/SpacesLayer-BPluTUWJ.js",
+              "initiatorType": "script",
+              "transferSize": 19579,
+              "encodedBodySize": 19279
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/FirstVisitCard-CRgaSEJU.js",
+              "initiatorType": "script",
+              "transferSize": 4752,
+              "encodedBodySize": 4452
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/FirstVisitCard-DI100pn4.css",
+              "initiatorType": "link",
+              "transferSize": 2810,
+              "encodedBodySize": 2510
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/SpacesLayer-DyqwAoxk.css",
+              "initiatorType": "link",
+              "transferSize": 5255,
+              "encodedBodySize": 4955
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/ContentLayer-RA8ePZnm.js",
+              "initiatorType": "script",
+              "transferSize": 22568,
+              "encodedBodySize": 22268
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/masks/index.json",
+              "initiatorType": "fetch",
+              "transferSize": 614,
+              "encodedBodySize": 314
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/masks/curtain_mask-narrow.webp",
+              "initiatorType": "css",
+              "transferSize": 432,
+              "encodedBodySize": 132
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/plates/plate-night-narrow.webp",
+              "initiatorType": "css",
+              "transferSize": 44382,
+              "encodedBodySize": 44082
+            }
+          ]
+        },
+        {
+          "fcpMs": 704,
+          "posterMs": null,
+          "domEntryMs": null,
+          "firstFrameMs": null,
+          "cls": 0,
+          "longTasks": 4,
+          "taskDurations": [
+            58,
+            231,
+            133,
+            357
+          ],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:4471/assets/index-BKqpLaKT.js",
+              "initiatorType": "script",
+              "transferSize": 39313,
+              "encodedBodySize": 39013
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/rolldown-runtime-XKyaHtl9.js",
+              "initiatorType": "other",
+              "transferSize": 1026,
+              "encodedBodySize": 726
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-react-C1iE8mnY.js",
+              "initiatorType": "other",
+              "transferSize": 67828,
+              "encodedBodySize": 67528
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-motion-BbSiqxew.js",
+              "initiatorType": "other",
+              "transferSize": 52955,
+              "encodedBodySize": 52655
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/gallery-periods-BUgJNShP.js",
+              "initiatorType": "other",
+              "transferSize": 966,
+              "encodedBodySize": 666
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/lighting-store-Bsb7N7aL.js",
+              "initiatorType": "other",
+              "transferSize": 2327,
+              "encodedBodySize": 2027
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/index-CWbwVHD4.css",
+              "initiatorType": "link",
+              "transferSize": 42617,
+              "encodedBodySize": 42317
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/plates/poster-night-narrow.webp",
+              "initiatorType": "img",
+              "transferSize": 44236,
+              "encodedBodySize": 43936
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/home-scene-DvR_LeX3.js",
+              "initiatorType": "script",
+              "transferSize": 17828,
+              "encodedBodySize": 17528
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-three-core-DjVOPw85.js",
+              "initiatorType": "script",
+              "transferSize": 68779,
+              "encodedBodySize": 68479
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/meshopt-decoder-DDLmvpjg.js",
+              "initiatorType": "script",
+              "transferSize": 7542,
+              "encodedBodySize": 7242
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-three-webgl-CWb-pKJh.js",
+              "initiatorType": "script",
+              "transferSize": 83963,
+              "encodedBodySize": 83663
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-three-addons-lMLuAfPE.js",
+              "initiatorType": "script",
+              "transferSize": 15360,
+              "encodedBodySize": 15060
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/dispose-model-ByfM9wMC.js",
+              "initiatorType": "script",
+              "transferSize": 721,
+              "encodedBodySize": 421
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/layers-v17.json",
+              "initiatorType": "fetch",
+              "transferSize": 2951,
+              "encodedBodySize": 2651
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/desk-v17.glb",
+              "initiatorType": "fetch",
+              "transferSize": 1409856,
+              "encodedBodySize": 1409556
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/plates/plate-night-narrow.webp",
+              "initiatorType": "fetch",
+              "transferSize": 44382,
+              "encodedBodySize": 44082
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/lighting-v17.json",
+              "initiatorType": "fetch",
+              "transferSize": 17550,
+              "encodedBodySize": 17250
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/SpacesLayer-BPluTUWJ.js",
+              "initiatorType": "script",
+              "transferSize": 19579,
+              "encodedBodySize": 19279
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/FirstVisitCard-CRgaSEJU.js",
+              "initiatorType": "script",
+              "transferSize": 4752,
+              "encodedBodySize": 4452
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/FirstVisitCard-DI100pn4.css",
+              "initiatorType": "link",
+              "transferSize": 2810,
+              "encodedBodySize": 2510
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/SpacesLayer-DyqwAoxk.css",
+              "initiatorType": "link",
+              "transferSize": 5255,
+              "encodedBodySize": 4955
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/ContentLayer-RA8ePZnm.js",
+              "initiatorType": "script",
+              "transferSize": 22568,
+              "encodedBodySize": 22268
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/masks/index.json",
+              "initiatorType": "fetch",
+              "transferSize": 614,
+              "encodedBodySize": 314
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/masks/curtain_mask-narrow.webp",
+              "initiatorType": "css",
+              "transferSize": 432,
+              "encodedBodySize": 132
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/plates/plate-night-narrow.webp",
+              "initiatorType": "css",
+              "transferSize": 44382,
+              "encodedBodySize": 44082
+            }
+          ]
+        },
+        {
+          "fcpMs": 732,
+          "posterMs": null,
+          "domEntryMs": null,
+          "firstFrameMs": null,
+          "cls": 0,
+          "longTasks": 5,
+          "taskDurations": [
+            76,
+            51,
+            225,
+            115,
+            323
+          ],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:4471/assets/index-BKqpLaKT.js",
+              "initiatorType": "script",
+              "transferSize": 39313,
+              "encodedBodySize": 39013
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/rolldown-runtime-XKyaHtl9.js",
+              "initiatorType": "other",
+              "transferSize": 1026,
+              "encodedBodySize": 726
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-react-C1iE8mnY.js",
+              "initiatorType": "other",
+              "transferSize": 67828,
+              "encodedBodySize": 67528
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-motion-BbSiqxew.js",
+              "initiatorType": "other",
+              "transferSize": 52955,
+              "encodedBodySize": 52655
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/gallery-periods-BUgJNShP.js",
+              "initiatorType": "other",
+              "transferSize": 966,
+              "encodedBodySize": 666
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/lighting-store-Bsb7N7aL.js",
+              "initiatorType": "other",
+              "transferSize": 2327,
+              "encodedBodySize": 2027
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/index-CWbwVHD4.css",
+              "initiatorType": "link",
+              "transferSize": 42617,
+              "encodedBodySize": 42317
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/plates/poster-night-narrow.webp",
+              "initiatorType": "img",
+              "transferSize": 44236,
+              "encodedBodySize": 43936
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/home-scene-DvR_LeX3.js",
+              "initiatorType": "script",
+              "transferSize": 17828,
+              "encodedBodySize": 17528
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-three-core-DjVOPw85.js",
+              "initiatorType": "script",
+              "transferSize": 68779,
+              "encodedBodySize": 68479
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/meshopt-decoder-DDLmvpjg.js",
+              "initiatorType": "script",
+              "transferSize": 7542,
+              "encodedBodySize": 7242
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-three-webgl-CWb-pKJh.js",
+              "initiatorType": "script",
+              "transferSize": 83963,
+              "encodedBodySize": 83663
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-three-addons-lMLuAfPE.js",
+              "initiatorType": "script",
+              "transferSize": 15360,
+              "encodedBodySize": 15060
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/dispose-model-ByfM9wMC.js",
+              "initiatorType": "script",
+              "transferSize": 721,
+              "encodedBodySize": 421
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/layers-v17.json",
+              "initiatorType": "fetch",
+              "transferSize": 2951,
+              "encodedBodySize": 2651
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/desk-v17.glb",
+              "initiatorType": "fetch",
+              "transferSize": 1409856,
+              "encodedBodySize": 1409556
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/plates/plate-night-narrow.webp",
+              "initiatorType": "fetch",
+              "transferSize": 44382,
+              "encodedBodySize": 44082
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/lighting-v17.json",
+              "initiatorType": "fetch",
+              "transferSize": 17550,
+              "encodedBodySize": 17250
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/SpacesLayer-BPluTUWJ.js",
+              "initiatorType": "script",
+              "transferSize": 19579,
+              "encodedBodySize": 19279
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/FirstVisitCard-CRgaSEJU.js",
+              "initiatorType": "script",
+              "transferSize": 4752,
+              "encodedBodySize": 4452
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/FirstVisitCard-DI100pn4.css",
+              "initiatorType": "link",
+              "transferSize": 2810,
+              "encodedBodySize": 2510
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/SpacesLayer-DyqwAoxk.css",
+              "initiatorType": "link",
+              "transferSize": 5255,
+              "encodedBodySize": 4955
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/ContentLayer-RA8ePZnm.js",
+              "initiatorType": "script",
+              "transferSize": 22568,
+              "encodedBodySize": 22268
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/masks/index.json",
+              "initiatorType": "fetch",
+              "transferSize": 614,
+              "encodedBodySize": 314
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/masks/curtain_mask-narrow.webp",
+              "initiatorType": "css",
+              "transferSize": 432,
+              "encodedBodySize": 132
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/plates/plate-night-narrow.webp",
+              "initiatorType": "css",
+              "transferSize": 44382,
+              "encodedBodySize": 44082
+            }
+          ]
+        },
+        {
+          "fcpMs": 764,
+          "posterMs": null,
+          "domEntryMs": null,
+          "firstFrameMs": null,
+          "cls": 0,
+          "longTasks": 4,
+          "taskDurations": [
+            64,
+            267,
+            130,
+            334
+          ],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:4471/assets/index-BKqpLaKT.js",
+              "initiatorType": "script",
+              "transferSize": 39313,
+              "encodedBodySize": 39013
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/rolldown-runtime-XKyaHtl9.js",
+              "initiatorType": "other",
+              "transferSize": 1026,
+              "encodedBodySize": 726
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-react-C1iE8mnY.js",
+              "initiatorType": "other",
+              "transferSize": 67828,
+              "encodedBodySize": 67528
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-motion-BbSiqxew.js",
+              "initiatorType": "other",
+              "transferSize": 52955,
+              "encodedBodySize": 52655
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/gallery-periods-BUgJNShP.js",
+              "initiatorType": "other",
+              "transferSize": 966,
+              "encodedBodySize": 666
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/lighting-store-Bsb7N7aL.js",
+              "initiatorType": "other",
+              "transferSize": 2327,
+              "encodedBodySize": 2027
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/index-CWbwVHD4.css",
+              "initiatorType": "link",
+              "transferSize": 42617,
+              "encodedBodySize": 42317
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/plates/poster-night-narrow.webp",
+              "initiatorType": "img",
+              "transferSize": 44236,
+              "encodedBodySize": 43936
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/home-scene-DvR_LeX3.js",
+              "initiatorType": "script",
+              "transferSize": 17828,
+              "encodedBodySize": 17528
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-three-core-DjVOPw85.js",
+              "initiatorType": "script",
+              "transferSize": 68779,
+              "encodedBodySize": 68479
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/meshopt-decoder-DDLmvpjg.js",
+              "initiatorType": "script",
+              "transferSize": 7542,
+              "encodedBodySize": 7242
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-three-webgl-CWb-pKJh.js",
+              "initiatorType": "script",
+              "transferSize": 83963,
+              "encodedBodySize": 83663
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-three-addons-lMLuAfPE.js",
+              "initiatorType": "script",
+              "transferSize": 15360,
+              "encodedBodySize": 15060
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/dispose-model-ByfM9wMC.js",
+              "initiatorType": "script",
+              "transferSize": 721,
+              "encodedBodySize": 421
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/layers-v17.json",
+              "initiatorType": "fetch",
+              "transferSize": 2951,
+              "encodedBodySize": 2651
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/desk-v17.glb",
+              "initiatorType": "fetch",
+              "transferSize": 1409856,
+              "encodedBodySize": 1409556
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/plates/plate-night-narrow.webp",
+              "initiatorType": "fetch",
+              "transferSize": 44382,
+              "encodedBodySize": 44082
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/lighting-v17.json",
+              "initiatorType": "fetch",
+              "transferSize": 17550,
+              "encodedBodySize": 17250
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/SpacesLayer-BPluTUWJ.js",
+              "initiatorType": "script",
+              "transferSize": 19579,
+              "encodedBodySize": 19279
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/FirstVisitCard-CRgaSEJU.js",
+              "initiatorType": "script",
+              "transferSize": 4752,
+              "encodedBodySize": 4452
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/FirstVisitCard-DI100pn4.css",
+              "initiatorType": "link",
+              "transferSize": 2810,
+              "encodedBodySize": 2510
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/SpacesLayer-DyqwAoxk.css",
+              "initiatorType": "link",
+              "transferSize": 5255,
+              "encodedBodySize": 4955
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/ContentLayer-RA8ePZnm.js",
+              "initiatorType": "script",
+              "transferSize": 22568,
+              "encodedBodySize": 22268
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/masks/index.json",
+              "initiatorType": "fetch",
+              "transferSize": 614,
+              "encodedBodySize": 314
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/masks/curtain_mask-narrow.webp",
+              "initiatorType": "css",
+              "transferSize": 432,
+              "encodedBodySize": 132
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/plates/plate-night-narrow.webp",
+              "initiatorType": "css",
+              "transferSize": 44382,
+              "encodedBodySize": 44082
+            }
+          ]
+        }
+      ]
+    },
+    "NET-S": {
+      "summary": {
+        "fcpMs": {
+          "median": 1868,
+          "min": 1820,
+          "max": 1920,
+          "limit": 900,
+          "samples": [
+            1820,
+            1884,
+            1920,
+            1828,
+            1868
+          ]
+        },
+        "posterMs": {
+          "median": null,
+          "min": null,
+          "max": null,
+          "limit": 1500,
+          "samples": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "domEntryMs": {
+          "median": null,
+          "min": null,
+          "max": null,
+          "limit": 2000,
+          "samples": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "firstFrameMs": {
+          "median": null,
+          "min": null,
+          "max": null,
+          "limit": null,
+          "samples": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "limit": 0.02,
+          "samples": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "longTasks": {
+          "median": 3,
+          "min": 2,
+          "max": 3,
+          "limit": 4,
+          "samples": [
+            3,
+            3,
+            3,
+            2,
+            3
+          ]
+        }
+      },
+      "runs": [
+        {
+          "fcpMs": 1820,
+          "posterMs": null,
+          "domEntryMs": null,
+          "firstFrameMs": null,
+          "cls": 0,
+          "longTasks": 3,
+          "taskDurations": [
+            66,
+            59,
+            230
+          ],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:4471/assets/index-BKqpLaKT.js",
+              "initiatorType": "script",
+              "transferSize": 39313,
+              "encodedBodySize": 39013
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/rolldown-runtime-XKyaHtl9.js",
+              "initiatorType": "other",
+              "transferSize": 1026,
+              "encodedBodySize": 726
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-react-C1iE8mnY.js",
+              "initiatorType": "other",
+              "transferSize": 67828,
+              "encodedBodySize": 67528
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-motion-BbSiqxew.js",
+              "initiatorType": "other",
+              "transferSize": 52955,
+              "encodedBodySize": 52655
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/gallery-periods-BUgJNShP.js",
+              "initiatorType": "other",
+              "transferSize": 966,
+              "encodedBodySize": 666
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/lighting-store-Bsb7N7aL.js",
+              "initiatorType": "other",
+              "transferSize": 2327,
+              "encodedBodySize": 2027
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/index-CWbwVHD4.css",
+              "initiatorType": "link",
+              "transferSize": 42617,
+              "encodedBodySize": 42317
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/plates/poster-night-narrow.webp",
+              "initiatorType": "img",
+              "transferSize": 44236,
+              "encodedBodySize": 43936
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/home-scene-DvR_LeX3.js",
+              "initiatorType": "script",
+              "transferSize": 17828,
+              "encodedBodySize": 17528
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-three-core-DjVOPw85.js",
+              "initiatorType": "script",
+              "transferSize": 68779,
+              "encodedBodySize": 68479
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/meshopt-decoder-DDLmvpjg.js",
+              "initiatorType": "script",
+              "transferSize": 7542,
+              "encodedBodySize": 7242
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-three-webgl-CWb-pKJh.js",
+              "initiatorType": "script",
+              "transferSize": 83963,
+              "encodedBodySize": 83663
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-three-addons-lMLuAfPE.js",
+              "initiatorType": "script",
+              "transferSize": 15360,
+              "encodedBodySize": 15060
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/dispose-model-ByfM9wMC.js",
+              "initiatorType": "script",
+              "transferSize": 721,
+              "encodedBodySize": 421
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/layers-v17.json",
+              "initiatorType": "fetch",
+              "transferSize": 2951,
+              "encodedBodySize": 2651
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/desk-v17.glb",
+              "initiatorType": "fetch",
+              "transferSize": 1409856,
+              "encodedBodySize": 1409556
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/plates/plate-night-narrow.webp",
+              "initiatorType": "fetch",
+              "transferSize": 44382,
+              "encodedBodySize": 44082
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/lighting-v17.json",
+              "initiatorType": "fetch",
+              "transferSize": 17550,
+              "encodedBodySize": 17250
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/SpacesLayer-BPluTUWJ.js",
+              "initiatorType": "script",
+              "transferSize": 19579,
+              "encodedBodySize": 19279
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/FirstVisitCard-CRgaSEJU.js",
+              "initiatorType": "script",
+              "transferSize": 4752,
+              "encodedBodySize": 4452
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/FirstVisitCard-DI100pn4.css",
+              "initiatorType": "link",
+              "transferSize": 2810,
+              "encodedBodySize": 2510
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/SpacesLayer-DyqwAoxk.css",
+              "initiatorType": "link",
+              "transferSize": 5255,
+              "encodedBodySize": 4955
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/ContentLayer-RA8ePZnm.js",
+              "initiatorType": "script",
+              "transferSize": 22568,
+              "encodedBodySize": 22268
+            }
+          ]
+        },
+        {
+          "fcpMs": 1884,
+          "posterMs": null,
+          "domEntryMs": null,
+          "firstFrameMs": null,
+          "cls": 0,
+          "longTasks": 3,
+          "taskDurations": [
+            72,
+            58,
+            273
+          ],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:4471/assets/index-BKqpLaKT.js",
+              "initiatorType": "script",
+              "transferSize": 39313,
+              "encodedBodySize": 39013
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/rolldown-runtime-XKyaHtl9.js",
+              "initiatorType": "other",
+              "transferSize": 1026,
+              "encodedBodySize": 726
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-react-C1iE8mnY.js",
+              "initiatorType": "other",
+              "transferSize": 67828,
+              "encodedBodySize": 67528
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-motion-BbSiqxew.js",
+              "initiatorType": "other",
+              "transferSize": 52955,
+              "encodedBodySize": 52655
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/gallery-periods-BUgJNShP.js",
+              "initiatorType": "other",
+              "transferSize": 966,
+              "encodedBodySize": 666
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/lighting-store-Bsb7N7aL.js",
+              "initiatorType": "other",
+              "transferSize": 2327,
+              "encodedBodySize": 2027
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/index-CWbwVHD4.css",
+              "initiatorType": "link",
+              "transferSize": 42617,
+              "encodedBodySize": 42317
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/plates/poster-night-narrow.webp",
+              "initiatorType": "img",
+              "transferSize": 44236,
+              "encodedBodySize": 43936
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/home-scene-DvR_LeX3.js",
+              "initiatorType": "script",
+              "transferSize": 17828,
+              "encodedBodySize": 17528
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-three-core-DjVOPw85.js",
+              "initiatorType": "script",
+              "transferSize": 68779,
+              "encodedBodySize": 68479
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/meshopt-decoder-DDLmvpjg.js",
+              "initiatorType": "script",
+              "transferSize": 7542,
+              "encodedBodySize": 7242
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-three-webgl-CWb-pKJh.js",
+              "initiatorType": "script",
+              "transferSize": 83963,
+              "encodedBodySize": 83663
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-three-addons-lMLuAfPE.js",
+              "initiatorType": "script",
+              "transferSize": 15360,
+              "encodedBodySize": 15060
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/dispose-model-ByfM9wMC.js",
+              "initiatorType": "script",
+              "transferSize": 721,
+              "encodedBodySize": 421
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/layers-v17.json",
+              "initiatorType": "fetch",
+              "transferSize": 2951,
+              "encodedBodySize": 2651
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/desk-v17.glb",
+              "initiatorType": "fetch",
+              "transferSize": 1409856,
+              "encodedBodySize": 1409556
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/plates/plate-night-narrow.webp",
+              "initiatorType": "fetch",
+              "transferSize": 44382,
+              "encodedBodySize": 44082
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/lighting-v17.json",
+              "initiatorType": "fetch",
+              "transferSize": 17550,
+              "encodedBodySize": 17250
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/SpacesLayer-BPluTUWJ.js",
+              "initiatorType": "script",
+              "transferSize": 19579,
+              "encodedBodySize": 19279
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/FirstVisitCard-CRgaSEJU.js",
+              "initiatorType": "script",
+              "transferSize": 4752,
+              "encodedBodySize": 4452
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/FirstVisitCard-DI100pn4.css",
+              "initiatorType": "link",
+              "transferSize": 2810,
+              "encodedBodySize": 2510
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/SpacesLayer-DyqwAoxk.css",
+              "initiatorType": "link",
+              "transferSize": 5255,
+              "encodedBodySize": 4955
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/ContentLayer-RA8ePZnm.js",
+              "initiatorType": "script",
+              "transferSize": 22568,
+              "encodedBodySize": 22268
+            }
+          ]
+        },
+        {
+          "fcpMs": 1920,
+          "posterMs": null,
+          "domEntryMs": null,
+          "firstFrameMs": null,
+          "cls": 0,
+          "longTasks": 3,
+          "taskDurations": [
+            76,
+            68,
+            278
+          ],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:4471/assets/index-BKqpLaKT.js",
+              "initiatorType": "script",
+              "transferSize": 39313,
+              "encodedBodySize": 39013
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/rolldown-runtime-XKyaHtl9.js",
+              "initiatorType": "other",
+              "transferSize": 1026,
+              "encodedBodySize": 726
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-react-C1iE8mnY.js",
+              "initiatorType": "other",
+              "transferSize": 67828,
+              "encodedBodySize": 67528
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-motion-BbSiqxew.js",
+              "initiatorType": "other",
+              "transferSize": 52955,
+              "encodedBodySize": 52655
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/gallery-periods-BUgJNShP.js",
+              "initiatorType": "other",
+              "transferSize": 966,
+              "encodedBodySize": 666
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/lighting-store-Bsb7N7aL.js",
+              "initiatorType": "other",
+              "transferSize": 2327,
+              "encodedBodySize": 2027
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/index-CWbwVHD4.css",
+              "initiatorType": "link",
+              "transferSize": 42617,
+              "encodedBodySize": 42317
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/plates/poster-night-narrow.webp",
+              "initiatorType": "img",
+              "transferSize": 44236,
+              "encodedBodySize": 43936
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/home-scene-DvR_LeX3.js",
+              "initiatorType": "script",
+              "transferSize": 17828,
+              "encodedBodySize": 17528
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-three-core-DjVOPw85.js",
+              "initiatorType": "script",
+              "transferSize": 68779,
+              "encodedBodySize": 68479
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/meshopt-decoder-DDLmvpjg.js",
+              "initiatorType": "script",
+              "transferSize": 7542,
+              "encodedBodySize": 7242
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-three-webgl-CWb-pKJh.js",
+              "initiatorType": "script",
+              "transferSize": 83963,
+              "encodedBodySize": 83663
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-three-addons-lMLuAfPE.js",
+              "initiatorType": "script",
+              "transferSize": 15360,
+              "encodedBodySize": 15060
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/dispose-model-ByfM9wMC.js",
+              "initiatorType": "script",
+              "transferSize": 721,
+              "encodedBodySize": 421
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/layers-v17.json",
+              "initiatorType": "fetch",
+              "transferSize": 2951,
+              "encodedBodySize": 2651
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/desk-v17.glb",
+              "initiatorType": "fetch",
+              "transferSize": 1409856,
+              "encodedBodySize": 1409556
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/plates/plate-night-narrow.webp",
+              "initiatorType": "fetch",
+              "transferSize": 44382,
+              "encodedBodySize": 44082
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/lighting-v17.json",
+              "initiatorType": "fetch",
+              "transferSize": 17550,
+              "encodedBodySize": 17250
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/SpacesLayer-BPluTUWJ.js",
+              "initiatorType": "script",
+              "transferSize": 19579,
+              "encodedBodySize": 19279
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/FirstVisitCard-CRgaSEJU.js",
+              "initiatorType": "script",
+              "transferSize": 4752,
+              "encodedBodySize": 4452
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/FirstVisitCard-DI100pn4.css",
+              "initiatorType": "link",
+              "transferSize": 2810,
+              "encodedBodySize": 2510
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/SpacesLayer-DyqwAoxk.css",
+              "initiatorType": "link",
+              "transferSize": 5255,
+              "encodedBodySize": 4955
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/ContentLayer-RA8ePZnm.js",
+              "initiatorType": "script",
+              "transferSize": 22568,
+              "encodedBodySize": 22268
+            }
+          ]
+        },
+        {
+          "fcpMs": 1828,
+          "posterMs": null,
+          "domEntryMs": null,
+          "firstFrameMs": null,
+          "cls": 0,
+          "longTasks": 2,
+          "taskDurations": [
+            61,
+            227
+          ],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:4471/assets/index-BKqpLaKT.js",
+              "initiatorType": "script",
+              "transferSize": 39313,
+              "encodedBodySize": 39013
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/rolldown-runtime-XKyaHtl9.js",
+              "initiatorType": "other",
+              "transferSize": 1026,
+              "encodedBodySize": 726
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-react-C1iE8mnY.js",
+              "initiatorType": "other",
+              "transferSize": 67828,
+              "encodedBodySize": 67528
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-motion-BbSiqxew.js",
+              "initiatorType": "other",
+              "transferSize": 52955,
+              "encodedBodySize": 52655
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/gallery-periods-BUgJNShP.js",
+              "initiatorType": "other",
+              "transferSize": 966,
+              "encodedBodySize": 666
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/lighting-store-Bsb7N7aL.js",
+              "initiatorType": "other",
+              "transferSize": 2327,
+              "encodedBodySize": 2027
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/index-CWbwVHD4.css",
+              "initiatorType": "link",
+              "transferSize": 42617,
+              "encodedBodySize": 42317
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/plates/poster-night-narrow.webp",
+              "initiatorType": "img",
+              "transferSize": 44236,
+              "encodedBodySize": 43936
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/home-scene-DvR_LeX3.js",
+              "initiatorType": "script",
+              "transferSize": 17828,
+              "encodedBodySize": 17528
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-three-core-DjVOPw85.js",
+              "initiatorType": "script",
+              "transferSize": 68779,
+              "encodedBodySize": 68479
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/meshopt-decoder-DDLmvpjg.js",
+              "initiatorType": "script",
+              "transferSize": 7542,
+              "encodedBodySize": 7242
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-three-webgl-CWb-pKJh.js",
+              "initiatorType": "script",
+              "transferSize": 83963,
+              "encodedBodySize": 83663
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-three-addons-lMLuAfPE.js",
+              "initiatorType": "script",
+              "transferSize": 15360,
+              "encodedBodySize": 15060
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/dispose-model-ByfM9wMC.js",
+              "initiatorType": "script",
+              "transferSize": 721,
+              "encodedBodySize": 421
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/layers-v17.json",
+              "initiatorType": "fetch",
+              "transferSize": 2951,
+              "encodedBodySize": 2651
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/desk-v17.glb",
+              "initiatorType": "fetch",
+              "transferSize": 1409856,
+              "encodedBodySize": 1409556
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/plates/plate-night-narrow.webp",
+              "initiatorType": "fetch",
+              "transferSize": 44382,
+              "encodedBodySize": 44082
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/lighting-v17.json",
+              "initiatorType": "fetch",
+              "transferSize": 17550,
+              "encodedBodySize": 17250
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/SpacesLayer-BPluTUWJ.js",
+              "initiatorType": "script",
+              "transferSize": 19579,
+              "encodedBodySize": 19279
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/FirstVisitCard-CRgaSEJU.js",
+              "initiatorType": "script",
+              "transferSize": 4752,
+              "encodedBodySize": 4452
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/FirstVisitCard-DI100pn4.css",
+              "initiatorType": "link",
+              "transferSize": 2810,
+              "encodedBodySize": 2510
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/SpacesLayer-DyqwAoxk.css",
+              "initiatorType": "link",
+              "transferSize": 5255,
+              "encodedBodySize": 4955
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/ContentLayer-RA8ePZnm.js",
+              "initiatorType": "script",
+              "transferSize": 22568,
+              "encodedBodySize": 22268
+            }
+          ]
+        },
+        {
+          "fcpMs": 1868,
+          "posterMs": null,
+          "domEntryMs": null,
+          "firstFrameMs": null,
+          "cls": 0,
+          "longTasks": 3,
+          "taskDurations": [
+            69,
+            58,
+            255
+          ],
+          "resources": [
+            {
+              "name": "http://127.0.0.1:4471/assets/index-BKqpLaKT.js",
+              "initiatorType": "script",
+              "transferSize": 39313,
+              "encodedBodySize": 39013
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/rolldown-runtime-XKyaHtl9.js",
+              "initiatorType": "other",
+              "transferSize": 1026,
+              "encodedBodySize": 726
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-react-C1iE8mnY.js",
+              "initiatorType": "other",
+              "transferSize": 67828,
+              "encodedBodySize": 67528
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-motion-BbSiqxew.js",
+              "initiatorType": "other",
+              "transferSize": 52955,
+              "encodedBodySize": 52655
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/gallery-periods-BUgJNShP.js",
+              "initiatorType": "other",
+              "transferSize": 966,
+              "encodedBodySize": 666
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/lighting-store-Bsb7N7aL.js",
+              "initiatorType": "other",
+              "transferSize": 2327,
+              "encodedBodySize": 2027
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/index-CWbwVHD4.css",
+              "initiatorType": "link",
+              "transferSize": 42617,
+              "encodedBodySize": 42317
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/plates/poster-night-narrow.webp",
+              "initiatorType": "img",
+              "transferSize": 44236,
+              "encodedBodySize": 43936
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/home-scene-DvR_LeX3.js",
+              "initiatorType": "script",
+              "transferSize": 17828,
+              "encodedBodySize": 17528
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-three-core-DjVOPw85.js",
+              "initiatorType": "script",
+              "transferSize": 68779,
+              "encodedBodySize": 68479
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/meshopt-decoder-DDLmvpjg.js",
+              "initiatorType": "script",
+              "transferSize": 7542,
+              "encodedBodySize": 7242
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-three-webgl-CWb-pKJh.js",
+              "initiatorType": "script",
+              "transferSize": 83963,
+              "encodedBodySize": 83663
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/vendor-three-addons-lMLuAfPE.js",
+              "initiatorType": "script",
+              "transferSize": 15360,
+              "encodedBodySize": 15060
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/dispose-model-ByfM9wMC.js",
+              "initiatorType": "script",
+              "transferSize": 721,
+              "encodedBodySize": 421
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/layers-v17.json",
+              "initiatorType": "fetch",
+              "transferSize": 2951,
+              "encodedBodySize": 2651
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/desk-v17.glb",
+              "initiatorType": "fetch",
+              "transferSize": 1409856,
+              "encodedBodySize": 1409556
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/plates/plate-night-narrow.webp",
+              "initiatorType": "fetch",
+              "transferSize": 44382,
+              "encodedBodySize": 44082
+            },
+            {
+              "name": "http://127.0.0.1:4471/v17/lighting-v17.json",
+              "initiatorType": "fetch",
+              "transferSize": 17550,
+              "encodedBodySize": 17250
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/SpacesLayer-BPluTUWJ.js",
+              "initiatorType": "script",
+              "transferSize": 19579,
+              "encodedBodySize": 19279
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/FirstVisitCard-CRgaSEJU.js",
+              "initiatorType": "script",
+              "transferSize": 4752,
+              "encodedBodySize": 4452
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/FirstVisitCard-DI100pn4.css",
+              "initiatorType": "link",
+              "transferSize": 2810,
+              "encodedBodySize": 2510
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/SpacesLayer-DyqwAoxk.css",
+              "initiatorType": "link",
+              "transferSize": 5255,
+              "encodedBodySize": 4955
+            },
+            {
+              "name": "http://127.0.0.1:4471/assets/ContentLayer-RA8ePZnm.js",
+              "initiatorType": "script",
+              "transferSize": 22568,
+              "encodedBodySize": 22268
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
