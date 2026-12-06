@@ -1137,7 +1137,7 @@ I-06 解剖台：沿用现有 `RelationshipMap.jsx` + `map-scene.js` + `a32-tie-
 
 | 层 | 运行位置 | 内容 | 产物 / 接口 | 约束 |
 |---|---|---|---|---|
-| A · 离线生成 | 作者电脑（Codex 执行） | 程序化现代主义版画配图、纸纹 / 布纹法线、藏书票纹样库、邮戳模板 | `tools/aigc/gen_prints.py`、`gen_paper_normals.py`、`gen_exlibris.py`、`gen_postmarks.py`（新建）→ `site/public/v18/aigc/` | 每次生成写 `tools/aigc/seeds.json`：种子、参数、脚本 git SHA、输出 SHA-256；许可 `procedural-original` |
+| A · 离线生成 | 作者电脑（Codex 执行） | 程序化现代主义版画配图、纸纹 / 布纹法线、藏书票纹样库、邮戳模板 | `tools/aigc/gen_prints.py`、`gen_paper_normals.py`、`gen_exlibris.py`、`gen_postmarks.py`（新建）→ `site/public/v18/aigc/` | 每次生成写 `tools/aigc/seeds.json`：种子、参数、脚本 git SHA、输出 SHA-256；许可 `procedural-original`。2026-12-06 起（卷一 Gate 18 返工 R1）：上站版画改用博物馆公有领域馆藏（`CC0-1.0`），纸布改用 CC0 实拍质感，票证改用 Blender 立体渲染；程序化只保留藏书票 / 邮戳 / 票根纹样与第 C 层模板 |
 | A′ · 离线文字辅助（可选） | 作者电脑本地模型；云端免费额度须按 INV-06 逐次授权 | 导语草稿、跨展区标签建议、**答案库草稿** | `tools/aigc/draft_meta.py`、`tools/aigc/draft_answers.py`（新建）→ 只写 `site/content-packs/_drafts/`，`aiAssisted: true`、`approved: false` | 作者逐条阅读、修改，改 `approved: true` 并移入 `answers.json` 或正式目录才会发布；仓库内不存任何 API 密钥 |
 | B · 访客端 AI 工作室向导 | 浏览器 | 纯前端本地检索问答 + 镜头飞移指路 | `site/src/guide/`（新建） | 0 第三方请求；只返回原文摘句，不生成句子 |
 | B′ · 作者审定答案库（方案乙） | 浏览器（答案由作者事先审定） | 访客问句命中常见问题时，显示作者批准过的一句话回答 + 原文出处 | `answers.json` → `public/packs/answers.v1.json` | 0 第三方请求；运行时不调用任何 LLM；见 4.3 |
@@ -1229,6 +1229,8 @@ Worker 接口（`tools/postbox-worker/worker.js`，新建；Cloudflare Workers �
 | F3 | 霞鹜文楷 LXGW WenKai | 「手写」痕迹：纸签、便签、明信片、空态手写卡、小鸟与小猫气泡 | Regular |
 | F4 | EB Garamond | 英文题注、卷册扉页、杂志期号与页码 | Italic、Small Caps（Regular） |
 | F5 | IBM Plex Mono | 档案编号、目录卡编号、时间河刻度、明信片邮戳编号 | Regular |
+
+2026-12-06 补充（卷一 Gate 18 返工 R1）：18.3b-r1 出三套对比样张，作者可把 F1 的标题角色、F2、F4 换为同为 SIL OFL 1.1 的候选字族（朱雀仿宋、得意黑、Cormorant Garamond、Fraunces、Instrument Serif），选定后由 Codex 在上表登记；字族总数、体积与首屏上限不变。
 
 按界面搭配（字号、行高、字距的精确值由各卷 ① 段给出，Antigravity 在 Style Frame 中定稿）：
 
@@ -1470,7 +1472,7 @@ Gate 停机模板：
 ### 6.7 Gate 审定流程
 
 1. **机器项（脚本，不耗 AI 额度）**：Codex 运行 `tools/v18_gate_check.py`，把 `metrics.json` 与本宪法全部阈值逐项比对，输出 PASS / FAIL 清单写入 Gate 简报。任一 FAIL → 不送审，按 §6.9 升级路线直接返工。
-2. **美术项（Antigravity）**：机器项全 PASS 后，作者把 Gate 简报与原帧清单转给 Antigravity，只审画面（构图、色阶、材质、负面禁区），不复核数字。
+2. **美术项（Antigravity）**：机器项全 PASS 后，作者把 Gate 简报与原帧清单转给 Antigravity，只审画面（构图、色阶、材质、负面禁区），不复核数字；除核对参数外，必须判断美感并指出最弱的 3 处。**作者签认是最终判定**：美术 PASS 而作者否决时，按作者意见返工（2026-12-06 补充）。
 3. **逻辑项（Claude，仅在升级时）**：返工涉及状态机、切境、数据结构，或 Codex 报 `CONSTITUTION-CONFLICT` 时，作者把相关条款 + 一页简报 + `metrics.json` 交给 Claude 出逻辑返工单或修宪稿。
 4. 结论二选一：**PASS** → 一页结论 + 下一卷启动提示词 + 清理授权提示；**REWORK** → 《Gate NN 返工单》，每条精确到文件、参数值、像素坐标，指定 `-r1` 阶段与升档模型。
 5. 作者签认后 Codex 才执行滚动清理与下一卷。
@@ -1539,11 +1541,11 @@ Gate 停机模板：
 |---|---|---|---|---|
 | 看片台 `lighttable/` | 定位改为「我收藏的画」：从博物馆开放馆藏的公有领域作品中挑选（大都会艺术博物馆 Open Access、芝加哥艺术博物馆、荷兰国立博物馆等标注 CC0 的作品），按主题编成 3–4 组节目单，与七时段光线呼应；每件展签写作者、年代、馆藏与来源链接 | Antigravity 按主题挑候选（每组 ≥ 12 件），Codex 下载、压缩、登记 `license`（`kind: CC0-1.0`） | 每组从候选里勾 6–10 件 | 22.3 开工前 |
 | 器物展柜 `artifacts/` | 只放作者真实做过的东西：本网站 V15 / V16 / V17 各代（由 Codex 从已有快照和回退预览自动截图）、GitHub 上的其他项目（如 `yituoli-play`、`filmsoc-`、`film-`，由 Codex 本地运行或读取 README 后截图）；`status` 按实际情况标「已交付 / 原型 / 尝试 / 设想」 | Codex 截图与建条目，Claude 起草 `role / note` | 审一遍说明文字 | 24.2 开工前 |
-| 剪报票根墙 `ephemera/` | 不用照片：票根、剪报、便签的外观全部由 18.4 程序化生成（纸色、邮戳、票根模板）；文字内容是作者喜欢的书、电影、音乐、展览名单。名单初稿由 AI 从现有 12 篇故事和 30 个内容片段里提取提到过的作品；引文只用公有领域原文或作者自己的一句话短评 | Claude 提取名单初稿，Codex 生成 JSON | 删改名单，可随口补几条 | 22.4 开工前 |
+| 剪报票根墙 `ephemera/` | 不用照片：票根、剪报、便签的外观由原创纹样 + CC0 实拍纸张质感经 Blender 立体渲染生成（卷一 18.4-r1b）；文字内容是作者喜欢的书、电影、音乐、展览名单。名单初稿由 AI 从现有 12 篇故事和 30 个内容片段里提取提到过的作品；引文只用公有领域原文或作者自己的一句话短评 | Claude 提取名单初稿，Codex 生成 JSON | 删改名单，可随口补几条 | 22.4 开工前 |
 | `/now` 活字日历 `now.json` | AI 根据最近的故事起草 3–6 条「在读 / 在做 / 在想」 | Claude 起草 | 改或确认 | 20.4 开工前 |
 | 成长书架 `volumes/` 与内容扩写 | 卷四（Phase 21）开工前先做《内容地图》：把现有 12 篇故事、30 个内容片段、4 张自我介绍卡逐条分配到 11 个界面并标出缺口，同时确定「旅行」类片段归入哪个书格；再把一句话故事结合对应片段润色扩写成卷册页（每页注明出处 `refs`，只润色不新增事实，`aiAssisted: true`） | Claude 写内容地图与扩写稿，Codex 编排 | 确认目录，逐篇批准扩写 | 21.1 开工前 |
 | 50 条常见问题（U-5） | AI 起草问题与一句话答案（方案乙） | Claude 起草 | 逐条勾选、改字 | 21.3 开工前 |
-| 材质贴图（纸、布、木、黄铜） | 优先 18.4 程序化生成；不足时从 CC0 素材库补 | Antigravity 挑选，Codex 下载登记 | 无 | 20.1 开工前 |
+| 材质贴图（纸、布、木、黄铜） | 优先用 CC0 实拍质感（ambientCG、Poly Haven）；程序化只作补充（2026-12-06） | Antigravity 挑选，Codex 下载登记 | 无 | 20.1 开工前 |
 | 环境光 HDRI、植物与静物造型参考 | CC0 素材库 | Antigravity 挑选，Codex 下载登记 | 无 | 20.1 / 22.1 / 23.1 开工前 |
 | 环境声与音效（雨声、翻页、木匣） | CC0 素材库 | Codex 搜索下载，Antigravity 试听把关 | 无 | 25.1 开工前 |
 
@@ -1598,3 +1600,4 @@ Gate 停机模板：
 | 2026-12-06 | 待推送 | §1.4 | `v18_doc_lint.py` 在 18.1b 查出：问路组件路径缺 `site/src/` 前缀，补全为 `site/src/scene/a34-lookup.jsx`（只改路径写法，不改任何规定） |
 | 2026-12-06 | 待推送 | §5.3 | 18.3b 预检发现各段临时快照会让增量在 Gate 前暂时超限；补「判定时点」：增量上限在每个 Gate 按 §5.4 清理后口径判定，并在终态判定，数值不变 |
 | 2026-12-06 | 待推送 | §5.1 | 18.4 实测整机 C 盘剩余差值受其他应用写盘干扰（三轮读数见卷一勘误记录），无法归因；改为量本项目缓存目录的单向增长并断言环境变量指向 D 盘，整机差值只报告，50 MB 上限不变 |
+| 2026-12-06 | 待推送 | §4.2、§4.7、§6.7、§6.12 | 作者否决 Gate 18 首轮美术 PASS（样张没有美感）：上站版画改用公有领域馆藏、纸布改用 CC0 实拍质感、票证改用 Blender 立体渲染；字体可在 OFL 候选中由作者按对比样张替换；美术项须判断美感，作者签认为最终判定。红线数值不变 |
