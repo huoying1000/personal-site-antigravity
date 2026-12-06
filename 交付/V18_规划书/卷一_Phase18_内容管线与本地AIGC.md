@@ -94,7 +94,7 @@ kB = 1,000 字节；MB = 1,000,000 字节；GB = 10⁹ 字节；时间用毫秒�
   "firstScreenBytes": null, "protected160": "160/160", "routes": "v17-regression-pass",
   "build": { "errors": 0, "chunkWarnings": 0, "base": "./" },
   "distLedger": { "v17": 0, "packs": 0, "fonts": 0, "v18": 0, "lightmaps": 0, "posters": 0, "magazine": 0, "total": 0 },
-  "disk": { "b0Bytes": 0, "currentBytes": 0, "incrementBytes": 0, "incrementNoNodeModulesBytes": 0, "gitPackDeltaBytes": 0, "cDriveDeltaBytes": 0 },
+  "disk": { "b0Bytes": 0, "currentBytes": 0, "incrementBytes": 0, "incrementNoNodeModulesBytes": 0, "gitPackDeltaBytes": 0, "cDriveDeltaBytes": 0, "cDriveFreeDeltaBytes": 0, "cTempHitBytes": 0, "envRedirectOk": true },
   "packSync": { "exit": 0, "checkExit": 0, "checkMs": 0, "entries": 0, "packsBytes": 0, "maxImage1600Bytes": 0,
                 "searchDocs": 0, "searchGzipBytes": 0, "searchTruncated": 0, "answersGzipBytes": null,
                 "fontsBytes": null, "fontMaxChunkBytes": null, "fontFirstScreenBytes": null, "deterministic": true },
@@ -239,8 +239,9 @@ Python：18.1a 在 `D:/CodexSiteHandoff/website-cache/venv-v18/` 建虚拟环境
 | 虚拟环境 | 不存在则建 `D:\CodexSiteHandoff\website-cache\venv-v18`，并激活 |
 | 打印 | C 盘与 D 盘剩余字节、`node -v`、`npm -v`、`python --version`、`git --version`、当前分支与 HEAD |
 | 版本下限（卷级） | Node ≥ 20.19（Vite 8 与 sharp 共同下限）；不满足即退出 1 并提示作者装哪个版本 |
-| 会话记录 | 开头写 `website-cache\tmp\v18_env_session.json`：`{ "startedAt", "cFreeBytes", "dFreeBytes" }` |
-| `-End` 模式 | 读会话记录，打印 C 盘剩余差值；差值超出 §5.1 上限 → 打印 `FAIL C 盘写入超限` 并 `exit 1` |
+| 会话记录 | 开头写 `website-cache\tmp\v18_env_session.json`：`{ "startedAt", "cFreeBytes", "dFreeBytes", "cWatchBytes": { <C 盘盯防目录>: <字节> } }`（2026-12-06 勘误） |
+| C 盘盯防目录（卷级） | 取**改写环境变量之前**的原值拼出：`%LOCALAPPDATA%\npm-cache`、`%APPDATA%\npm-cache`、`%LOCALAPPDATA%\ms-playwright`、`%LOCALAPPDATA%\pip\Cache`、`%LOCALAPPDATA%\node-gyp`、`%USERPROFILE%\.cache`、`%USERPROFILE%\.npm`；不存在的目录记 0。另记 `%LOCALAPPDATA%\Temp` 的路径供特征扫描（不计字节） |
+| `-End` 模式 | 三项判定（2026-12-06 勘误）：① 本会话环境变量仍全部指向 D 盘，否则 FAIL；② 盯防目录合计**增长**（只算变大，变小记 0）超出 §5.1 上限 → 打印 `FAIL C 盘写入超限` 并 `exit 1`；③ 原 C 盘 Temp 下 `startedAt` 之后新建、名字匹配 `npm-*`、`pw*`、`playwright*`、`vite*`、`node-*`、`pip-*`、`sharp*`、`blender*`、`v18*` 的条目合计 > 1 MB（卷级）→ 同样 FAIL 并列出路径。整机 C 盘剩余差值只打印、写入 `disk.cDriveFreeDeltaBytes`，不参与判定（整机读数含其他应用写盘，无法归因） |
 | 幂等 | 重复点源不报错、不重复建目录 |
 
 **`.gitattributes`**：逐字按 S-1.1 的 5 行 `-text` 规则；另加 `*.blobs -text`、`*.sha256 -text` 两行。提交后先跑一次守卫：160/160 就什么都不用做；不是 160/160、且 `git ls-files --eol` 显示这些文件的工作区换行为 `w/crlf`（Windows 自动换行转换造成），才执行下面的一次性重新检出（这是从 git 原样取回文件，**本卷唯一允许触碰受保护文件的操作**，做完必须再跑守卫）：
@@ -340,7 +341,7 @@ npm --prefix site run guard:protected
 |---|---|
 | 守卫失败（任何时候） | 退出 3，构建中止；Codex 不得继续本段，用 `git diff --stat` 与 `git show v15-baseline:<路径>` 定位原因后停机报告（INV-01 违反 = 直接 FAIL，§0.3） |
 | `.blobs` 行数不是 160 | `CONSTITUTION-CONFLICT` 停机（§0.2） |
-| `v18_env.ps1 -End` 报 C 盘超限 | 本段判 FAIL；Codex 用 `Get-ChildItem $env:LOCALAPPDATA,$env:APPDATA -Recurse` 按修改时间找出新写入的大目录，修正环境变量后重跑本段（§6.4 第 5 步，最多 2 轮） |
+| `v18_env.ps1 -End` 报 C 盘超限（判定口径见 ① 表 `-End` 行） | 本段判 FAIL；Codex 用 `Get-ChildItem $env:LOCALAPPDATA,$env:APPDATA -Recurse` 按修改时间找出新写入的大目录，修正环境变量后重跑本段（§6.4 第 5 步，最多 2 轮） |
 | Ctrl+C 中断 `disk_budget init` | 未写完不落盘（先写临时文件再改名）；重跑即可 |
 
 #### ④ 机测指标
@@ -354,7 +355,7 @@ npm --prefix site run guard:protected
 | Gate 复核脚本 | 退出 0 | `python tools/v18_protected_guard.py` |
 | 守卫耗时 | ≤ 2 s（卷级） | `Measure-Command` 3 次取中位 |
 | `npm run build` | 0 错误、0 条 `>500 kB` 告警、`base: './'`（INV-08） | 构建日志 |
-| C 盘差值 | 按 §5.1 | `v18_env.ps1 -End` |
+| C 盘写入（盯防目录增长 + Temp 特征扫描 + 环境变量仍指 D 盘） | 按 §5.1 | `v18_env.ps1 -End` |
 | B0 已记录 | `v18.disk.b0Bytes` 非空 | `v18_disk_budget.py report --json` |
 | 快照可还原 `site/scripts/` | `version.py verify V18_18.1a_env-guard` 通过，ZIP 内含 `site/scripts/protected-guard.mjs` | `tools/version.py` |
 | V17 回归 | 通过 | 0.3.5 |
@@ -411,6 +412,8 @@ npm --prefix site run guard:protected
     { "key": "build.chunkWarnings", "op": "eq", "value": 0, "clause": "INV-08", "fromStage": "18.1a" },
     { "key": "build.base", "op": "eq", "value": "./", "clause": "INV-08", "fromStage": "18.1a" },
     { "key": "disk.cDriveDeltaBytes", "op": "le", "value": 50, "unit": "MB", "clause": "§5.1", "fromStage": "18.1a" },
+    { "key": "disk.cTempHitBytes", "op": "le", "value": 1, "unit": "MB", "clause": "卷一", "fromStage": "18.1a" },
+    { "key": "disk.envRedirectOk", "op": "eq", "value": true, "clause": "§5.1", "fromStage": "18.1a" },
     { "key": "distLedger.total", "op": "le", "value": 60, "unit": "MB", "clause": "§5.3", "fromStage": "18.1a" },
     { "key": "routes", "op": "eq", "value": "v17-regression-pass", "clause": "卷一", "fromStage": "18.1a" },
     { "key": "cost", "op": "eq", "value": "¥0", "clause": "INV-06", "fromStage": "18.1a" },
@@ -419,7 +422,7 @@ npm --prefix site run guard:protected
 }
 ```
 
-Codex 在 18.1b 把 §5.3 分账表 7 行逐项、§5.3 两条增量上限、`.git` 增量上限全部补成条目；其中两条增量上限只在 `--gate` 模式判定，口径为「按 §5.4 清理后的预计增量」＝当前增量 − 本卷待清理的各段 ZIP 与 `回退预览/<段号>/` 字节；单段（`--stage`）只报告实时增量，另设卷级安全线：实时增量（不含 `node_modules`）超过 1.2 GB 即停机报告（2026-12-06 勘误）。18.2b–18.4 各段再追加本段 ④ 表中带条款号的阈值。`op` 取 `eq / le / ge / lt / gt`；带 `unit` 的值在比较前按 0.3.3 换算成字节或毫秒。
+Codex 在 18.1b 把 §5.3 分账表 7 行逐项、§5.3 两条增量上限、`.git` 增量上限全部补成条目；其中两条增量上限只在 `--gate` 模式判定，口径为「按 §5.4 清理后的预计增量」＝当前增量 − 本卷待清理的各段 ZIP 与 `回退预览/<段号>/` 字节；单段（`--stage`）只报告实时增量，另设卷级安全线：实时增量（不含 `node_modules`）超过 1.2 GB 即停机报告（2026-12-06 勘误）。`disk.cDriveDeltaBytes` 自 2026-12-06 第二次勘误起改记「C 盘盯防目录合计增长」（单向，不取绝对值）；整机剩余差值另记 `disk.cDriveFreeDeltaBytes`，只报告、不进阈值表。18.2b–18.4 各段再追加本段 ④ 表中带条款号的阈值。`op` 取 `eq / le / ge / lt / gt`；带 `unit` 的值在比较前按 0.3.3 换算成字节或毫秒。
 
 **`tools/v18_gate_check.py`**（骨架）
 
@@ -1221,3 +1224,4 @@ Gate 18 停机时 Codex 输出 §6.6 Gate 停机模板，再接：
 | 2026-12-06 | 18.0 ④「清理后实际释放」 | 原为双向「相差 ≤ 1 MB」，18.0 实测释放比清单多 145.592 MB（小文件占满磁盘分配单元，属正常）而误停；改为单向判定。作者已于 18.0 回执按实测值登记 |
 | 2026-12-06 | 18.3a ①「V17 公开语料」输出规则 | 原规则只收含 ≥ 2 个汉字的字符串，导致 67 个 `person.span`（纯日期，V17 已公开）被误判为未公开而退出 6；改为 `.json` 中的字符串值全部收录，JS / HTML 仍只收含汉字的。隐私核对本身不放宽：每段仍须逐字是 V17 已公开字符串的子串 |
 | 2026-12-06 | 18.1b 阈值表口径；18.3b 改动文件 | 18.3b 预检发现：不含 `node_modules` 的实时增量已 772 MB，主因是每段快照都重复打包约 170 MB 的冻结 V17 验收材料。改为：①增量上限按「过 Gate 滚动清理后」口径在 Gate 判定，单段只报告并设 1.2 GB 安全线；② V18 快照只打包 `交付/V18_*`。红线数值不变 |
+| 2026-12-06 | 18.1a ①④「C 盘差值」；阈值表 | 18.4 三轮实测整机 C 盘剩余依次 −2,342 MB、−717 MB、+283 MB，同期有其他应用写盘，且守卫对变化取了绝对值。整机读数无法归因到本项目，改为：① 断言环境变量仍指 D 盘；② 只量本项目工具会写的 C 盘缓存目录，单向计增长，上限 50 MB 不变；③ 原 C 盘 Temp 按工具名特征扫描新条目；整机差值只报告。数值不放宽 |
