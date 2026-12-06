@@ -66,6 +66,7 @@ export function createPalette(root) {
   return {
     begin(realm, instant) {
       target = realmColors(realm, clockNow());
+      root.style.setProperty('--realm-target-ink', target.ink);
       from = current ?? target;
       paint(instant || !current ? 1 : 0);
     },

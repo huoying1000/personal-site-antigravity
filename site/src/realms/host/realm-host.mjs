@@ -130,6 +130,7 @@ export class RealmHost {
   }
   async request(intent) {
     const gen = ++this.#generation;
+    this.#ports.onIntent?.(intent);
     this.#controller?.abort(new Superseded());
     const controller = this.#controller = new AbortController();
     const signal = controller.signal;
@@ -202,6 +203,7 @@ export class RealmHost {
     }
     switch (route) {
       case 'local':
+        this.#ports.onMount?.(intent.realm);
         this.#ports.palette?.begin?.(intent.realm,true);
         await this.active.goto(intent.pose, job.signal);
         job.check();
@@ -248,6 +250,7 @@ export class RealmHost {
     ports.palette?.begin?.(intent.realm, (!this.active && !this.#covered) || ports.reducedMotion?.());
     if (!loading) {
       this.transition('APPROACH');
+      ports.onApproach?.();
       await this.active.approach?.(intent.via, job.signal);
       job.check();
       this.transition('FREEZE');
@@ -271,6 +274,7 @@ export class RealmHost {
       slot.realm = await ports.realmModules[intent.realm].mount(bytes, intent.pose, job.signal,
         { ledger: slot.ledger, shared: this.sharedLedger, host: this });
       job.check();
+      ports.onMount?.(intent.realm);
       await ports.compileAndDrawFirstFrame(slot.realm, job.signal);
       job.check();
       this.#slot = slot;
@@ -288,7 +292,7 @@ export class RealmHost {
 }
 
 /** Browser-only ports stay behind the v18 switch. Pure host tests never create a context. */
-export async function mountBrowserHost({stage,canvas,openInterface,openDomRoute,openGlobalLayer,closeGlobalLayer,restoreFocus}) {
+export async function mountBrowserHost({stage,canvas,openInterface,openDomRoute,openGlobalLayer,closeGlobalLayer,restoreFocus,onIntent,onApproach,onMount}) {
   const [{WebGLRenderer,AgXToneMapping}, {createPalette,clockNow}, {createCover,captureStill},
     {roomModule,roomUrl}, {deskModule}] = await Promise.all([
     import('three'), import('../../theme/palette-runtime.mjs'), import('./freeze-cover.mjs'),
@@ -324,7 +328,7 @@ export async function mountBrowserHost({stage,canvas,openInterface,openDomRoute,
       return {model,setup,wide,narrow,bookWide,bookNarrow};
     }},
     compileAndDrawFirstFrame(realm,signal) { signal.throwIfAborted(); realm.draw(); },
-    openInterface,openDomRoute,openGlobalLayer,openRead2D:openGlobalLayer,closeGlobalLayer,restoreFocus,
+    openInterface,openDomRoute,openGlobalLayer,openRead2D:openGlobalLayer,closeGlobalLayer,restoreFocus,onIntent,onApproach,onMount,
     onRelease:debug ? (old)=>{historyLog.push({realm:old.realm?.id,counts:old.ledger.counts(),
       cover:cover.visible,time:performance.now()}); if(historyLog.length>80)historyLog.shift();} : null,
   };

@@ -57,13 +57,16 @@ export function fontDemand(repo, entries, mode = 0) {
   const ui = sourcesIn(join(repo, 'site/src')).flatMap(file => uiStrings(readFileSync(file, 'utf8')));
   const data = key => entries.filter(entry => entry.key === key).map(entry => entry.data);
   const captions = data('captions')[0] ?? {};
+  const realmTitles = Object.values(json(join(repo, 'site/src/theme/realm-labels.json')));
+  const titledContent = [...content.stories, ...pieces, ...legacy.cards.filter(card => card.kind === 'story'),
+    ...entries.map(entry => entry.data)];
   const level1 = points([readFileSync(join(directory, 'tygf-level1-3500.txt'), 'utf8')]);
   if (level1.length !== 3500) throw new Error('通用规范汉字表一级字必须恰含 3500 个不同字符');
 
   const values = {
     body: [content, pieces, legacy, profiles, ...entries.map(entry => entry.data)].flatMap(strings),
-    interface: ui,
-    titles: [...content.stories, ...pieces, ...legacy.cards.filter(card => card.kind === "story"), ...entries.map(entry => entry.data)].map(item => item.title),
+    interface: [...ui, ...realmTitles],
+    titles: [...realmTitles, '杂志', ...titledContent.map(item => item.title)],
     peopleIndex: people.flatMap(person => [person.label, person.top, person.span]),
     artifacts: data('artifact').flatMap(item => [item.role, item.note]),
     clippings: data('ephemera').flatMap(item => [item.kind, item.medium, item.credit]),

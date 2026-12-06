@@ -65,11 +65,11 @@ export function createCover(stage, palette, reduced, draw) {
       timer = setTimeout(() => {
         line = document.createElement('div');
         line.style.cssText = 'position:absolute;bottom:0;left:0;opacity:.4;';
-        line.style.color = palette.target.ink;
+        line.style.color = 'var(--realm-target-ink)';
         if (reduced()) {
           line.setAttribute('role','status');
           line.textContent = '正在走过去…';
-          line.style.cssText += 'padding:.5rem 1rem;font-family:"V18 Fangsong",serif;background:var(--realm-paper)';
+          line.style.cssText += 'bottom:6%;left:50%;transform:translateX(-50%);white-space:nowrap;font:15px/1.4 "V18 Fangsong",serif;';
         } else {
           line.style.cssText += 'height:1px;width:100%;background:currentColor;transform-origin:left;';
           waitMotion = line.animate([{transform:'scaleX(0)',easing:'ease-out'},
