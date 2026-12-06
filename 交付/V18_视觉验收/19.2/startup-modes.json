@@ -1,0 +1,60 @@
+{
+  "stored-read": {
+    "tier": "read",
+    "state": "READ_ONLY",
+    "contexts": 0,
+    "pending": null,
+    "probe": 0.800000011920929,
+    "render": {}
+  },
+  "crash-guard": {
+    "tier": "lite",
+    "state": "LIVE_IDLE",
+    "contexts": 1,
+    "pending": null,
+    "probe": 0.19999998807907104,
+    "render": {
+      "frame": 2,
+      "calls": 112,
+      "triangles": 17658,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  "legacy-low": {
+    "tier": "light",
+    "state": "LIVE_IDLE",
+    "contexts": 1,
+    "pending": null,
+    "probe": 21.399999976158142,
+    "render": {
+      "frame": 6,
+      "calls": 114,
+      "triangles": 17660,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  "no-webgl": {
+    "tier": "read",
+    "state": "READ_ONLY",
+    "contexts": 0,
+    "pending": "1",
+    "probe": 0.699999988079071,
+    "render": {}
+  },
+  "session-cap": {
+    "tier": "lite",
+    "state": "LIVE_IDLE",
+    "contexts": 1,
+    "pending": null,
+    "probe": 0.20000001788139343,
+    "render": {
+      "frame": 2,
+      "calls": 112,
+      "triangles": 17658,
+      "points": 0,
+      "lines": 0
+    }
+  }
+}
