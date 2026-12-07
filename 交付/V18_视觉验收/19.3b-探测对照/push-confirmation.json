@@ -1,0 +1,60 @@
+{
+  "stage": "19.3b-r4",
+  "status": "PASS",
+  "remoteRef": "refs/heads/codex/v18-realms",
+  "previousRemote": "5a9588fd4cb465084742ab126d34761d1d2a279a",
+  "candidateCommit": "8e84d5c965b3bfccd1b62fd5c0df16a964759010",
+  "readback": "8e84d5c965b3bfccd1b62fd5c0df16a964759010",
+  "verifiedAt": "2026-12-07T17:10:11.1069639+08:00",
+  "filesCommitted": 664,
+  "sourceChangesInThisDispatch": 0,
+  "measurementProtocolAdjustments": 1,
+  "coordinatorDraftsExcluded": true,
+  "snapshot": {
+    "name": "V18_19.3b-r4_poster",
+    "sha256": "468eda5ccb8fc741ea71b9d8b8a74dec5812626d5a2025c8013eb96cd75afe99",
+    "base": "V18_19.3b-r1_poster",
+    "distFiles": 1007,
+    "restoredDistSha256": "b1f32051ec1b798e434e93e01c6896d54e223f0eed89859cfe65947738384dbc",
+    "coordinationMembersFromHEAD": [
+      "CONTINUE_HERE.json",
+      "交付/V18_接力/协调者交接_01.md",
+      "交付/V18_进度看板.md"
+    ],
+    "untrackedCardsExcluded": [
+      "交付/V18_接力/19.3b_01.md",
+      "交付/V18_接力/19.3b_02.md",
+      "交付/V18_接力/19.3b_03.md",
+      "交付/V18_接力/19.3b_04.md",
+      "交付/V18_接力/19.3b_05.md"
+    ]
+  },
+  "staticGate": {
+    "pass": 61,
+    "notApplicable": 4,
+    "fail": 0
+  },
+  "postPushDisk": {
+    "b0Bytes": 4033513826,
+    "currentBytes": 4371414763,
+    "incrementBytes": 337900937,
+    "incrementNoNodeModulesBytes": 307255988,
+    "gitPackDeltaBytes": 82507776,
+    "cDriveDeltaBytes": 0,
+    "cDriveFreeDeltaBytes": 13078528,
+    "cTempHitBytes": 0,
+    "envRedirectOk": true
+  },
+  "postPushH6Pass": true,
+  "postPushVolumeFree": [
+    {
+      "Name": "C",
+      "Free": 29592862720
+    },
+    {
+      "Name": "D",
+      "Free": 107404107776
+    }
+  ],
+  "notes": "单独本机回读文件，在提交之后生成。"
+}
