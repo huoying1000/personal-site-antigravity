@@ -1,6 +1,6 @@
 {
   "task": "立体手记 · Google Antigravity 整站美术交接",
-  "phase": "卷二 19.3a-r2 停机，G1 PASS、G2 PASS、G3 PASS、G4 PASS。纸本标题回焦 6/6，项目 C 盘增量 0 B。保留本机候选，等待作者裁定。",
+  "phase": "V18 · 卷二 19.3a 已验收，进入 19.3b",
   "date": "2026-12-06",
   "additionalCostCny": 0,
   "deployed": false,
@@ -214,7 +214,7 @@
     "verificationReport": "交付/V17_终审总检/v17_final_compliance_audit.json",
     "summary": "交付/V17_GateE_立体沉浸终审与发布授权简报.md"
   },
-  "next": "🔁【接力卡 · 19.3a-r2 H-2】\n- 刚完成：纸本回焦 6/6，G1–G4 与 C 盘专项均通过。通用门禁因 GBK 输出异常退出 1。\n- 下一步找：作者本人\n- 模型与强度：不用切换\n- 复制下面这段发给它：\n  「批准用 UTF-8 环境重跑通用门禁，沿用 19.3a-r2 候选与现有复测数据。」\n- 需要一起给它的文件：交付/V18_接力/19.3a-r2_01.md、交付/V18_视觉验收/19.3a-r2/static-gate.md\n- 你（作者）需要做的事：决定是否授权重跑通用门禁。",
+  "next": "🔁【接力卡 · 19.3a → 19.3b】\n- 刚完成：19.3a 已验收并推送 5a9588f。UTF-8 通用门禁 61 PASS／4 N/A／0 FAIL，既有快照散列一致。\n- 下一步找：Codex\n- 模型与强度：gpt-6.2-sol / high\n- 复制下面这段发给它：\n  「按卷二 19.3b 制作七时段首屏及 DOM 文字层，按 S-3 生成九张与 R1 并排图后提交审美复核材料。」\n- 需要一起给它的文件：卷二规划书、R1/R2 原型、交付/V18_视觉验收/19.3a-r2/static-gate-utf8.md\n- 你（作者）需要做的事：等 Claude 复核通过后看样。",
   "scope": "Windows 本机生产构建、回环预览和 codex/v17-immersion 工作分支",
   "v17": {
     "sourceSha": "ca7419cae72b75e431ecc228fd78f698eac82394",
@@ -488,9 +488,9 @@
     "branch": "codex/v18-realms",
     "volume": "卷二",
     "stage": "19.3a-r2",
-    "stageStatus": "waiting_author",
-    "lastCommit": "de194e1a27508f3768a6f44b89da59e44bf93647",
-    "lastSnapshot": "V18_19.2_tier-scheduler",
+    "stageStatus": "done",
+    "lastCommit": "5a9588fd4cb465084742ab126d34761d1d2a279a",
+    "lastSnapshot": "V18_19.3a-r2_first-screen",
     "codexModel": "gpt-6.2-astra",
     "codexEffort": "high",
     "gates": {
@@ -519,9 +519,7 @@
       "b0GitPackBytes": 137413632,
       "b0At": "2026-12-06T15:46:36+08:00"
     },
-    "blockers": [
-      "staticGateReceipt"
-    ],
+    "blockers": [],
     "materials": {
       "lighttable": "未开始",
       "artifacts": "未开始",
@@ -535,11 +533,11 @@
     },
     "schedule": {
       "sessionsPerWeek": null,
-      "sessionsUsed": 22,
+      "sessionsUsed": 23,
       "minutesUsed": 185,
       "estimateWeeks": null
     },
-    "relayCard": "🔁【接力卡 · 19.3a-r2 H-2】\n- 刚完成：纸本回焦 6/6，G1–G4 与 C 盘专项均通过。通用门禁因 GBK 输出异常退出 1。\n- 下一步找：作者本人\n- 模型与强度：不用切换\n- 复制下面这段发给它：\n  「批准用 UTF-8 环境重跑通用门禁，沿用 19.3a-r2 候选与现有复测数据。」\n- 需要一起给它的文件：交付/V18_接力/19.3a-r2_01.md、交付/V18_视觉验收/19.3a-r2/static-gate.md\n- 你（作者）需要做的事：决定是否授权重跑通用门禁。",
+    "relayCard": "🔁【接力卡 · 19.3a → 19.3b】\n- 刚完成：19.3a 已验收并推送 5a9588f。UTF-8 通用门禁 61 PASS／4 N/A／0 FAIL，既有快照散列一致。\n- 下一步找：Codex\n- 模型与强度：gpt-6.2-sol / high\n- 复制下面这段发给它：\n  「按卷二 19.3b 制作七时段首屏及 DOM 文字层，按 S-3 生成九张与 R1 并排图后提交审美复核材料。」\n- 需要一起给它的文件：卷二规划书、R1/R2 原型、交付/V18_视觉验收/19.3a-r2/static-gate-utf8.md\n- 你（作者）需要做的事：等 Claude 复核通过后看样。",
     "fontCompare": {
       "path": "交付/V18_视觉验收/18.3b-r1/font-compare.webp",
       "sha256": "2493d5bc9e07090a78c93cf5e24b134139c14d10dc3ee1c22cb80e81a2e5d542",
@@ -632,7 +630,7 @@
       "sampleSha256": "10e6e15a6fef14849717f8cc76e5b221c398376ccbf59c3d922462b1dafb06d6"
     },
     "candidate19_3a": {
-      "status": "local_unpublished_constitution_conflict",
+      "status": "superseded_by_19.3a-r2",
       "worktreeBase": "aa284955faa91033559a1deb4b753af745503fbb",
       "snapshot": "V18_19.3a_first-screen",
       "preview": "http://127.0.0.1:4473/?v18=1",
@@ -640,7 +638,7 @@
       "report": "交付/V18_视觉验收/19.3a/README.md"
     },
     "candidate19_3a_r1": {
-      "status": "local_unpublished_constitution_conflict",
+      "status": "superseded_by_19.3a-r2",
       "worktreeBase": "aa284955faa91033559a1deb4b753af745503fbb",
       "snapshot": "V18_19.3a-r1_first-screen",
       "snapshotBase": "V18_19.3a_first-screen",
