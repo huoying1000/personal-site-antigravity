@@ -1,0 +1,86 @@
+{
+ "verdict": "PASS",
+ "rows": [
+  {
+   "path": "?v18=1&grade=lite",
+   "viewport": [
+    1440,
+    900,
+    1
+   ],
+   "hudModuleRequests": [],
+   "hudElement": null,
+   "debugHook": "undefined"
+  },
+  {
+   "path": "?v18=1&debug=1&grade=lite",
+   "viewport": [
+    1440,
+    900,
+    1
+   ],
+   "hudModuleRequests": [],
+   "hudElement": null,
+   "debugHook": "function"
+  },
+  {
+   "path": "?v18=1&debug=hud&grade=lite",
+   "viewport": [
+    1440,
+    900,
+    1
+   ],
+   "hudModuleRequests": [
+    "debug-hud-DCViqmOs.js"
+   ],
+   "hudElement": {
+    "text": "tier lite  host LIVE_IDLE  gen 1\nrealm study  palette qunqing\nledger geometry:4 material:5 abort:1 texture:2 pass:1\nstills 0  geo 3  tex 2  prog 2\nframe P95 -  rAF/s 1",
+    "ariaHidden": "true",
+    "position": "fixed",
+    "fontSize": "11px",
+    "fontFamily": "\"IBM Plex Mono\", ui-monospace, Consolas, monospace",
+    "tabular": "tabular-nums",
+    "pointerEvents": "none",
+    "bg": "color(srgb 0.141176 0.145098 0.180392 / 0.85)",
+    "color": "rgb(230, 224, 210)",
+    "rect": [
+     1432,
+     8,
+     8
+    ],
+    "inA11yTree": true
+   },
+   "debugHook": "function"
+  },
+  {
+   "path": "?v18=1&debug=hud&grade=lite",
+   "viewport": [
+    390,
+    844,
+    3
+   ],
+   "hudModuleRequests": [
+    "debug-hud-DCViqmOs.js"
+   ],
+   "hudElement": {
+    "text": "tier lite  host LIVE_IDLE  gen 1\nrealm study  palette qunqing\nledger geometry:4 material:5 abort:1 texture:2 pass:1\nstills 0  geo 3  tex 2  prog 2\nframe P95 -  rAF/s 1",
+    "ariaHidden": "true",
+    "position": "fixed",
+    "fontSize": "11px",
+    "fontFamily": "\"IBM Plex Mono\", ui-monospace, Consolas, monospace",
+    "tabular": "tabular-nums",
+    "pointerEvents": "none",
+    "bg": "color(srgb 0.141176 0.145098 0.180392 / 0.85)",
+    "color": "rgb(230, 224, 210)",
+    "rect": [
+     382,
+     8,
+     8
+    ],
+    "inA11yTree": true
+   },
+   "debugHook": "function"
+  }
+ ],
+ "note": "IBM Plex Mono is named first in the stack but no webfont is bundled (debug-only overlay, no new asset); the computed face falls back to the system monospace."
+}

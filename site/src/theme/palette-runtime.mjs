@@ -48,11 +48,12 @@ export function clockNow() {
   return galleryTime(periods.find(([,id]) => id === (mode === 'day' ? 'afternoon' : mode))?.[0]
     ?? (now.getHours() * 60 + now.getMinutes() + now.getSeconds()/60));
 }
+export function paletteId(realm, period) {
+  return realm === 'archive' ? 'daiqing' : realm === 'study' && dark.has(period) ? 'qunqing' : 'xiangse';
+}
 export function realmColors(realm, clock) {
   function at(period) {
-    const night = dark.has(period);
-    const id = realm === 'archive' ? 'daiqing' : realm === 'study' && night ? 'qunqing' : 'xiangse';
-    return periodColors(id, night);
+    return periodColors(paletteId(realm, period), dark.has(period));
   }
   return mixRoles(at(clock.first), at(clock.second), clock.mix);
 }

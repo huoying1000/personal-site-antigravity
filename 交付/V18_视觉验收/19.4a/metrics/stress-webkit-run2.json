@@ -1,0 +1,2133 @@
+{
+ "engine": "webkit",
+ "tag": "run2",
+ "rounds": [
+  {
+   "round": 1,
+   "mode": "afternoon",
+   "orientation": "portrait",
+   "snapshot": {
+    "state": "LIVE_IDLE",
+    "realm": "study",
+    "generation": 4,
+    "tier": "lite",
+    "ledger": {
+     "geometry": 4,
+     "material": 5,
+     "abort": 1,
+     "texture": 2,
+     "pass": 1
+    },
+    "shared": {},
+    "windows": [],
+    "released": [
+     {
+      "realm": "study",
+      "counts": {},
+      "cover": true,
+      "time": 2029
+     },
+     {
+      "realm": "conservatory",
+      "counts": {},
+      "cover": true,
+      "time": 3341
+     },
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 4693
+     }
+    ],
+    "memory": {
+     "geometries": 3,
+     "textures": 3
+    },
+    "programs": 2,
+    "stills": 0,
+    "contexts": 1,
+    "lost": 0,
+    "loads": 2,
+    "buffer": [
+     390,
+     652
+    ],
+    "hidden": false,
+    "reloadMarker": "reload",
+    "dpr": 2,
+    "w": 390,
+    "h": 844
+   },
+   "raf": {
+    "median": 16,
+    "p95": 31,
+    "max": 32
+   },
+   "checks": {
+    "noContextLost": true,
+    "noReload": true,
+    "oneContext": true,
+    "oneStillMax": true,
+    "oldRealmLedgerZero": true,
+    "stillsZeroAtRest": true,
+    "bufferLe0.5MP": true,
+    "sameRealmSameTierBaseline": true,
+    "p95Le22ms": null,
+    "endsAtStudy": true
+   },
+   "pass": true
+  },
+  {
+   "round": 2,
+   "mode": "night",
+   "orientation": "landscape",
+   "background": true,
+   "snapshot": {
+    "state": "LIVE_IDLE",
+    "realm": "study",
+    "generation": 7,
+    "tier": "lite",
+    "ledger": {
+     "geometry": 4,
+     "material": 5,
+     "abort": 1,
+     "texture": 2,
+     "pass": 1
+    },
+    "shared": {},
+    "windows": [
+     3
+    ],
+    "released": [
+     {
+      "realm": "study",
+      "counts": {},
+      "cover": true,
+      "time": 7033
+     },
+     {
+      "realm": "conservatory",
+      "counts": {},
+      "cover": true,
+      "time": 8354
+     },
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 11838
+     }
+    ],
+    "memory": {
+     "geometries": 3,
+     "textures": 3
+    },
+    "programs": 2,
+    "stills": 0,
+    "contexts": 1,
+    "lost": 0,
+    "loads": 2,
+    "buffer": [
+     844,
+     390
+    ],
+    "hidden": false,
+    "reloadMarker": "reload",
+    "dpr": 2,
+    "w": 844,
+    "h": 390
+   },
+   "raf": {
+    "median": 17,
+    "p95": 32,
+    "max": 32
+   },
+   "checks": {
+    "noContextLost": true,
+    "noReload": true,
+    "oneContext": true,
+    "oneStillMax": true,
+    "oldRealmLedgerZero": true,
+    "stillsZeroAtRest": true,
+    "bufferLe0.5MP": true,
+    "sameRealmSameTierBaseline": true,
+    "p95Le22ms": true,
+    "endsAtStudy": true
+   },
+   "pass": true
+  },
+  {
+   "round": 3,
+   "mode": "afternoon",
+   "orientation": "portrait",
+   "interrupt": true,
+   "snapshot": {
+    "state": "LIVE_IDLE",
+    "realm": "study",
+    "generation": 11,
+    "tier": "lite",
+    "ledger": {
+     "geometry": 4,
+     "material": 5,
+     "abort": 1,
+     "texture": 2,
+     "pass": 1
+    },
+    "shared": {},
+    "windows": [
+     3
+    ],
+    "released": [
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 11838
+     },
+     {
+      "realm": "study",
+      "counts": {},
+      "cover": true,
+      "time": 14523
+     },
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 15874
+     }
+    ],
+    "memory": {
+     "geometries": 3,
+     "textures": 3
+    },
+    "programs": 2,
+    "stills": 0,
+    "contexts": 1,
+    "lost": 0,
+    "loads": 2,
+    "buffer": [
+     390,
+     652
+    ],
+    "hidden": false,
+    "reloadMarker": "reload",
+    "dpr": 2,
+    "w": 390,
+    "h": 844
+   },
+   "raf": {
+    "median": 16,
+    "p95": 31,
+    "max": 31
+   },
+   "checks": {
+    "noContextLost": true,
+    "noReload": true,
+    "oneContext": true,
+    "oneStillMax": true,
+    "oldRealmLedgerZero": true,
+    "stillsZeroAtRest": true,
+    "bufferLe0.5MP": true,
+    "sameRealmSameTierBaseline": true,
+    "p95Le22ms": true,
+    "endsAtStudy": true
+   },
+   "pass": true
+  },
+  {
+   "round": 4,
+   "mode": "night",
+   "orientation": "landscape",
+   "error": "Page.wait_for_function: Timeout 30000ms exceeded.",
+   "snapshot": {
+    "state": "READ_ONLY",
+    "realm": null,
+    "generation": 14,
+    "tier": "read",
+    "ledger": {},
+    "shared": {},
+    "windows": [],
+    "released": [
+     {
+      "realm": "study",
+      "counts": {},
+      "cover": true,
+      "time": 18138
+     },
+     {
+      "realm": "conservatory",
+      "counts": {},
+      "cover": true,
+      "time": 19454
+     },
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 30168
+     }
+    ],
+    "memory": {},
+    "programs": null,
+    "stills": 0,
+    "contexts": 0,
+    "lost": 0,
+    "loads": 2,
+    "buffer": [
+     844,
+     390
+    ],
+    "hidden": false,
+    "reloadMarker": "reload",
+    "dpr": 2,
+    "w": 844,
+    "h": 390
+   },
+   "checks": {},
+   "pass": false
+  },
+  {
+   "round": 5,
+   "mode": "afternoon",
+   "orientation": "portrait",
+   "error": "Page.wait_for_function: Timeout 30000ms exceeded.",
+   "snapshot": {
+    "state": "READ_ONLY",
+    "realm": null,
+    "generation": 16,
+    "tier": "read",
+    "ledger": {},
+    "shared": {},
+    "windows": [],
+    "released": [
+     {
+      "realm": "study",
+      "counts": {},
+      "cover": true,
+      "time": 18138
+     },
+     {
+      "realm": "conservatory",
+      "counts": {},
+      "cover": true,
+      "time": 19454
+     },
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 30168
+     }
+    ],
+    "memory": {},
+    "programs": null,
+    "stills": 0,
+    "contexts": 0,
+    "lost": 0,
+    "loads": 2,
+    "buffer": [
+     844,
+     390
+    ],
+    "hidden": false,
+    "reloadMarker": "reload",
+    "dpr": 2,
+    "w": 390,
+    "h": 844
+   },
+   "checks": {},
+   "pass": false
+  },
+  {
+   "round": 6,
+   "mode": "night",
+   "orientation": "landscape",
+   "error": "Page.wait_for_function: Timeout 30000ms exceeded.",
+   "snapshot": {
+    "state": "READ_ONLY",
+    "realm": null,
+    "generation": 20,
+    "tier": "read",
+    "ledger": {},
+    "shared": {},
+    "windows": [],
+    "released": [
+     {
+      "realm": "study",
+      "counts": {},
+      "cover": true,
+      "time": 18138
+     },
+     {
+      "realm": "conservatory",
+      "counts": {},
+      "cover": true,
+      "time": 19454
+     },
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 30168
+     }
+    ],
+    "memory": {},
+    "programs": null,
+    "stills": 0,
+    "contexts": 0,
+    "lost": 0,
+    "loads": 2,
+    "buffer": [
+     844,
+     390
+    ],
+    "hidden": false,
+    "reloadMarker": "reload",
+    "dpr": 2,
+    "w": 844,
+    "h": 390
+   },
+   "checks": {},
+   "pass": false
+  },
+  {
+   "round": 7,
+   "mode": "afternoon",
+   "orientation": "portrait",
+   "error": "Page.wait_for_function: Timeout 30000ms exceeded.",
+   "snapshot": {
+    "state": "READ_ONLY",
+    "realm": null,
+    "generation": 22,
+    "tier": "read",
+    "ledger": {},
+    "shared": {},
+    "windows": [],
+    "released": [
+     {
+      "realm": "study",
+      "counts": {},
+      "cover": true,
+      "time": 18138
+     },
+     {
+      "realm": "conservatory",
+      "counts": {},
+      "cover": true,
+      "time": 19454
+     },
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 30168
+     }
+    ],
+    "memory": {},
+    "programs": null,
+    "stills": 0,
+    "contexts": 0,
+    "lost": 0,
+    "loads": 2,
+    "buffer": [
+     844,
+     390
+    ],
+    "hidden": false,
+    "reloadMarker": "reload",
+    "dpr": 2,
+    "w": 390,
+    "h": 844
+   },
+   "checks": {},
+   "pass": false
+  },
+  {
+   "round": 8,
+   "mode": "night",
+   "orientation": "landscape",
+   "error": "Page.wait_for_function: Timeout 30000ms exceeded.",
+   "snapshot": {
+    "state": "READ_ONLY",
+    "realm": null,
+    "generation": 24,
+    "tier": "read",
+    "ledger": {},
+    "shared": {},
+    "windows": [],
+    "released": [
+     {
+      "realm": "study",
+      "counts": {},
+      "cover": true,
+      "time": 18138
+     },
+     {
+      "realm": "conservatory",
+      "counts": {},
+      "cover": true,
+      "time": 19454
+     },
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 30168
+     }
+    ],
+    "memory": {},
+    "programs": null,
+    "stills": 0,
+    "contexts": 0,
+    "lost": 0,
+    "loads": 2,
+    "buffer": [
+     844,
+     390
+    ],
+    "hidden": false,
+    "reloadMarker": "reload",
+    "dpr": 2,
+    "w": 844,
+    "h": 390
+   },
+   "checks": {},
+   "pass": false
+  },
+  {
+   "round": 9,
+   "mode": "afternoon",
+   "orientation": "portrait",
+   "error": "Page.wait_for_function: Timeout 30000ms exceeded.",
+   "snapshot": {
+    "state": "READ_ONLY",
+    "realm": null,
+    "generation": 28,
+    "tier": "read",
+    "ledger": {},
+    "shared": {},
+    "windows": [],
+    "released": [
+     {
+      "realm": "study",
+      "counts": {},
+      "cover": true,
+      "time": 18138
+     },
+     {
+      "realm": "conservatory",
+      "counts": {},
+      "cover": true,
+      "time": 19454
+     },
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 30168
+     }
+    ],
+    "memory": {},
+    "programs": null,
+    "stills": 0,
+    "contexts": 0,
+    "lost": 0,
+    "loads": 2,
+    "buffer": [
+     844,
+     390
+    ],
+    "hidden": false,
+    "reloadMarker": "reload",
+    "dpr": 2,
+    "w": 390,
+    "h": 844
+   },
+   "checks": {},
+   "pass": false
+  },
+  {
+   "round": 10,
+   "mode": "night",
+   "orientation": "landscape",
+   "error": "Page.wait_for_function: Timeout 30000ms exceeded.",
+   "snapshot": {
+    "state": "READ_ONLY",
+    "realm": null,
+    "generation": 30,
+    "tier": "read",
+    "ledger": {},
+    "shared": {},
+    "windows": [],
+    "released": [
+     {
+      "realm": "study",
+      "counts": {},
+      "cover": true,
+      "time": 18138
+     },
+     {
+      "realm": "conservatory",
+      "counts": {},
+      "cover": true,
+      "time": 19454
+     },
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 30168
+     }
+    ],
+    "memory": {},
+    "programs": null,
+    "stills": 0,
+    "contexts": 0,
+    "lost": 0,
+    "loads": 2,
+    "buffer": [
+     844,
+     390
+    ],
+    "hidden": false,
+    "reloadMarker": "reload",
+    "dpr": 2,
+    "w": 844,
+    "h": 390
+   },
+   "checks": {},
+   "pass": false
+  },
+  {
+   "round": 11,
+   "mode": "afternoon",
+   "orientation": "portrait",
+   "error": "Page.wait_for_function: Timeout 30000ms exceeded.",
+   "snapshot": {
+    "state": "READ_ONLY",
+    "realm": null,
+    "generation": 32,
+    "tier": "read",
+    "ledger": {},
+    "shared": {},
+    "windows": [],
+    "released": [
+     {
+      "realm": "study",
+      "counts": {},
+      "cover": true,
+      "time": 18138
+     },
+     {
+      "realm": "conservatory",
+      "counts": {},
+      "cover": true,
+      "time": 19454
+     },
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 30168
+     }
+    ],
+    "memory": {},
+    "programs": null,
+    "stills": 0,
+    "contexts": 0,
+    "lost": 0,
+    "loads": 2,
+    "buffer": [
+     844,
+     390
+    ],
+    "hidden": false,
+    "reloadMarker": "reload",
+    "dpr": 2,
+    "w": 390,
+    "h": 844
+   },
+   "checks": {},
+   "pass": false
+  },
+  {
+   "round": 12,
+   "mode": "night",
+   "orientation": "landscape",
+   "error": "Page.wait_for_function: Timeout 30000ms exceeded.",
+   "snapshot": {
+    "state": "READ_ONLY",
+    "realm": null,
+    "generation": 36,
+    "tier": "read",
+    "ledger": {},
+    "shared": {},
+    "windows": [],
+    "released": [
+     {
+      "realm": "study",
+      "counts": {},
+      "cover": true,
+      "time": 18138
+     },
+     {
+      "realm": "conservatory",
+      "counts": {},
+      "cover": true,
+      "time": 19454
+     },
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 30168
+     }
+    ],
+    "memory": {},
+    "programs": null,
+    "stills": 0,
+    "contexts": 0,
+    "lost": 0,
+    "loads": 2,
+    "buffer": [
+     844,
+     390
+    ],
+    "hidden": false,
+    "reloadMarker": "reload",
+    "dpr": 2,
+    "w": 844,
+    "h": 390
+   },
+   "checks": {},
+   "pass": false
+  },
+  {
+   "round": 13,
+   "mode": "afternoon",
+   "orientation": "portrait",
+   "error": "Page.wait_for_function: Timeout 30000ms exceeded.",
+   "snapshot": {
+    "state": "READ_ONLY",
+    "realm": null,
+    "generation": 38,
+    "tier": "read",
+    "ledger": {},
+    "shared": {},
+    "windows": [],
+    "released": [
+     {
+      "realm": "study",
+      "counts": {},
+      "cover": true,
+      "time": 18138
+     },
+     {
+      "realm": "conservatory",
+      "counts": {},
+      "cover": true,
+      "time": 19454
+     },
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 30168
+     }
+    ],
+    "memory": {},
+    "programs": null,
+    "stills": 0,
+    "contexts": 0,
+    "lost": 0,
+    "loads": 2,
+    "buffer": [
+     844,
+     390
+    ],
+    "hidden": false,
+    "reloadMarker": "reload",
+    "dpr": 2,
+    "w": 390,
+    "h": 844
+   },
+   "checks": {},
+   "pass": false
+  },
+  {
+   "round": 14,
+   "mode": "night",
+   "orientation": "landscape",
+   "error": "Page.wait_for_function: Timeout 30000ms exceeded.",
+   "snapshot": {
+    "state": "READ_ONLY",
+    "realm": null,
+    "generation": 40,
+    "tier": "read",
+    "ledger": {},
+    "shared": {},
+    "windows": [],
+    "released": [
+     {
+      "realm": "study",
+      "counts": {},
+      "cover": true,
+      "time": 18138
+     },
+     {
+      "realm": "conservatory",
+      "counts": {},
+      "cover": true,
+      "time": 19454
+     },
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 30168
+     }
+    ],
+    "memory": {},
+    "programs": null,
+    "stills": 0,
+    "contexts": 0,
+    "lost": 0,
+    "loads": 2,
+    "buffer": [
+     844,
+     390
+    ],
+    "hidden": false,
+    "reloadMarker": "reload",
+    "dpr": 2,
+    "w": 844,
+    "h": 390
+   },
+   "checks": {},
+   "pass": false
+  },
+  {
+   "round": 15,
+   "mode": "afternoon",
+   "orientation": "portrait",
+   "error": "Page.wait_for_function: Timeout 30000ms exceeded.",
+   "snapshot": {
+    "state": "READ_ONLY",
+    "realm": null,
+    "generation": 44,
+    "tier": "read",
+    "ledger": {},
+    "shared": {},
+    "windows": [],
+    "released": [
+     {
+      "realm": "study",
+      "counts": {},
+      "cover": true,
+      "time": 18138
+     },
+     {
+      "realm": "conservatory",
+      "counts": {},
+      "cover": true,
+      "time": 19454
+     },
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 30168
+     }
+    ],
+    "memory": {},
+    "programs": null,
+    "stills": 0,
+    "contexts": 0,
+    "lost": 0,
+    "loads": 2,
+    "buffer": [
+     844,
+     390
+    ],
+    "hidden": false,
+    "reloadMarker": "reload",
+    "dpr": 2,
+    "w": 390,
+    "h": 844
+   },
+   "checks": {},
+   "pass": false
+  },
+  {
+   "round": 16,
+   "mode": "night",
+   "orientation": "landscape",
+   "error": "Page.wait_for_function: Timeout 30000ms exceeded.",
+   "snapshot": {
+    "state": "READ_ONLY",
+    "realm": null,
+    "generation": 46,
+    "tier": "read",
+    "ledger": {},
+    "shared": {},
+    "windows": [],
+    "released": [
+     {
+      "realm": "study",
+      "counts": {},
+      "cover": true,
+      "time": 18138
+     },
+     {
+      "realm": "conservatory",
+      "counts": {},
+      "cover": true,
+      "time": 19454
+     },
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 30168
+     }
+    ],
+    "memory": {},
+    "programs": null,
+    "stills": 0,
+    "contexts": 0,
+    "lost": 0,
+    "loads": 2,
+    "buffer": [
+     844,
+     390
+    ],
+    "hidden": false,
+    "reloadMarker": "reload",
+    "dpr": 2,
+    "w": 844,
+    "h": 390
+   },
+   "checks": {},
+   "pass": false
+  },
+  {
+   "round": 17,
+   "mode": "afternoon",
+   "orientation": "portrait",
+   "error": "Page.wait_for_function: Timeout 30000ms exceeded.",
+   "snapshot": {
+    "state": "READ_ONLY",
+    "realm": null,
+    "generation": 48,
+    "tier": "read",
+    "ledger": {},
+    "shared": {},
+    "windows": [],
+    "released": [
+     {
+      "realm": "study",
+      "counts": {},
+      "cover": true,
+      "time": 18138
+     },
+     {
+      "realm": "conservatory",
+      "counts": {},
+      "cover": true,
+      "time": 19454
+     },
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 30168
+     }
+    ],
+    "memory": {},
+    "programs": null,
+    "stills": 0,
+    "contexts": 0,
+    "lost": 0,
+    "loads": 2,
+    "buffer": [
+     844,
+     390
+    ],
+    "hidden": false,
+    "reloadMarker": "reload",
+    "dpr": 2,
+    "w": 390,
+    "h": 844
+   },
+   "checks": {},
+   "pass": false
+  },
+  {
+   "round": 18,
+   "mode": "night",
+   "orientation": "landscape",
+   "error": "Page.wait_for_function: Timeout 30000ms exceeded.",
+   "snapshot": {
+    "state": "READ_ONLY",
+    "realm": null,
+    "generation": 52,
+    "tier": "read",
+    "ledger": {},
+    "shared": {},
+    "windows": [],
+    "released": [
+     {
+      "realm": "study",
+      "counts": {},
+      "cover": true,
+      "time": 18138
+     },
+     {
+      "realm": "conservatory",
+      "counts": {},
+      "cover": true,
+      "time": 19454
+     },
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 30168
+     }
+    ],
+    "memory": {},
+    "programs": null,
+    "stills": 0,
+    "contexts": 0,
+    "lost": 0,
+    "loads": 2,
+    "buffer": [
+     844,
+     390
+    ],
+    "hidden": false,
+    "reloadMarker": "reload",
+    "dpr": 2,
+    "w": 844,
+    "h": 390
+   },
+   "checks": {},
+   "pass": false
+  },
+  {
+   "round": 19,
+   "mode": "afternoon",
+   "orientation": "portrait",
+   "error": "Page.wait_for_function: Timeout 30000ms exceeded.",
+   "snapshot": {
+    "state": "READ_ONLY",
+    "realm": null,
+    "generation": 54,
+    "tier": "read",
+    "ledger": {},
+    "shared": {},
+    "windows": [],
+    "released": [
+     {
+      "realm": "study",
+      "counts": {},
+      "cover": true,
+      "time": 18138
+     },
+     {
+      "realm": "conservatory",
+      "counts": {},
+      "cover": true,
+      "time": 19454
+     },
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 30168
+     }
+    ],
+    "memory": {},
+    "programs": null,
+    "stills": 0,
+    "contexts": 0,
+    "lost": 0,
+    "loads": 2,
+    "buffer": [
+     844,
+     390
+    ],
+    "hidden": false,
+    "reloadMarker": "reload",
+    "dpr": 2,
+    "w": 390,
+    "h": 844
+   },
+   "checks": {},
+   "pass": false
+  },
+  {
+   "round": 20,
+   "mode": "night",
+   "orientation": "landscape",
+   "error": "Page.wait_for_function: Timeout 30000ms exceeded.",
+   "snapshot": {
+    "state": "READ_ONLY",
+    "realm": null,
+    "generation": 56,
+    "tier": "read",
+    "ledger": {},
+    "shared": {},
+    "windows": [],
+    "released": [
+     {
+      "realm": "study",
+      "counts": {},
+      "cover": true,
+      "time": 18138
+     },
+     {
+      "realm": "conservatory",
+      "counts": {},
+      "cover": true,
+      "time": 19454
+     },
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 30168
+     }
+    ],
+    "memory": {},
+    "programs": null,
+    "stills": 0,
+    "contexts": 0,
+    "lost": 0,
+    "loads": 2,
+    "buffer": [
+     844,
+     390
+    ],
+    "hidden": false,
+    "reloadMarker": "reload",
+    "dpr": 2,
+    "w": 844,
+    "h": 390
+   },
+   "checks": {},
+   "pass": false
+  },
+  {
+   "round": 21,
+   "mode": "afternoon",
+   "orientation": "portrait",
+   "error": "Page.wait_for_function: Timeout 30000ms exceeded.",
+   "snapshot": {
+    "state": "READ_ONLY",
+    "realm": null,
+    "generation": 60,
+    "tier": "read",
+    "ledger": {},
+    "shared": {},
+    "windows": [],
+    "released": [
+     {
+      "realm": "study",
+      "counts": {},
+      "cover": true,
+      "time": 18138
+     },
+     {
+      "realm": "conservatory",
+      "counts": {},
+      "cover": true,
+      "time": 19454
+     },
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 30168
+     }
+    ],
+    "memory": {},
+    "programs": null,
+    "stills": 0,
+    "contexts": 0,
+    "lost": 0,
+    "loads": 2,
+    "buffer": [
+     844,
+     390
+    ],
+    "hidden": false,
+    "reloadMarker": "reload",
+    "dpr": 2,
+    "w": 390,
+    "h": 844
+   },
+   "checks": {},
+   "pass": false
+  },
+  {
+   "round": 22,
+   "mode": "night",
+   "orientation": "landscape",
+   "error": "Page.wait_for_function: Timeout 30000ms exceeded.",
+   "snapshot": {
+    "state": "READ_ONLY",
+    "realm": null,
+    "generation": 62,
+    "tier": "read",
+    "ledger": {},
+    "shared": {},
+    "windows": [],
+    "released": [
+     {
+      "realm": "study",
+      "counts": {},
+      "cover": true,
+      "time": 18138
+     },
+     {
+      "realm": "conservatory",
+      "counts": {},
+      "cover": true,
+      "time": 19454
+     },
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 30168
+     }
+    ],
+    "memory": {},
+    "programs": null,
+    "stills": 0,
+    "contexts": 0,
+    "lost": 0,
+    "loads": 2,
+    "buffer": [
+     844,
+     390
+    ],
+    "hidden": false,
+    "reloadMarker": "reload",
+    "dpr": 2,
+    "w": 844,
+    "h": 390
+   },
+   "checks": {},
+   "pass": false
+  },
+  {
+   "round": 23,
+   "mode": "afternoon",
+   "orientation": "portrait",
+   "error": "Page.wait_for_function: Timeout 30000ms exceeded.",
+   "snapshot": {
+    "state": "READ_ONLY",
+    "realm": null,
+    "generation": 64,
+    "tier": "read",
+    "ledger": {},
+    "shared": {},
+    "windows": [],
+    "released": [
+     {
+      "realm": "study",
+      "counts": {},
+      "cover": true,
+      "time": 18138
+     },
+     {
+      "realm": "conservatory",
+      "counts": {},
+      "cover": true,
+      "time": 19454
+     },
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 30168
+     }
+    ],
+    "memory": {},
+    "programs": null,
+    "stills": 0,
+    "contexts": 0,
+    "lost": 0,
+    "loads": 2,
+    "buffer": [
+     844,
+     390
+    ],
+    "hidden": false,
+    "reloadMarker": "reload",
+    "dpr": 2,
+    "w": 390,
+    "h": 844
+   },
+   "checks": {},
+   "pass": false
+  },
+  {
+   "round": 24,
+   "mode": "night",
+   "orientation": "landscape",
+   "error": "Page.wait_for_function: Timeout 30000ms exceeded.",
+   "snapshot": {
+    "state": "READ_ONLY",
+    "realm": null,
+    "generation": 68,
+    "tier": "read",
+    "ledger": {},
+    "shared": {},
+    "windows": [],
+    "released": [
+     {
+      "realm": "study",
+      "counts": {},
+      "cover": true,
+      "time": 18138
+     },
+     {
+      "realm": "conservatory",
+      "counts": {},
+      "cover": true,
+      "time": 19454
+     },
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 30168
+     }
+    ],
+    "memory": {},
+    "programs": null,
+    "stills": 0,
+    "contexts": 0,
+    "lost": 0,
+    "loads": 2,
+    "buffer": [
+     844,
+     390
+    ],
+    "hidden": false,
+    "reloadMarker": "reload",
+    "dpr": 2,
+    "w": 844,
+    "h": 390
+   },
+   "checks": {},
+   "pass": false
+  },
+  {
+   "round": 25,
+   "mode": "afternoon",
+   "orientation": "portrait",
+   "error": "Page.wait_for_function: Timeout 30000ms exceeded.",
+   "snapshot": {
+    "state": "READ_ONLY",
+    "realm": null,
+    "generation": 70,
+    "tier": "read",
+    "ledger": {},
+    "shared": {},
+    "windows": [],
+    "released": [
+     {
+      "realm": "study",
+      "counts": {},
+      "cover": true,
+      "time": 18138
+     },
+     {
+      "realm": "conservatory",
+      "counts": {},
+      "cover": true,
+      "time": 19454
+     },
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 30168
+     }
+    ],
+    "memory": {},
+    "programs": null,
+    "stills": 0,
+    "contexts": 0,
+    "lost": 0,
+    "loads": 2,
+    "buffer": [
+     844,
+     390
+    ],
+    "hidden": false,
+    "reloadMarker": "reload",
+    "dpr": 2,
+    "w": 390,
+    "h": 844
+   },
+   "checks": {},
+   "pass": false
+  },
+  {
+   "round": 26,
+   "mode": "night",
+   "orientation": "landscape",
+   "error": "Page.wait_for_function: Timeout 30000ms exceeded.",
+   "snapshot": {
+    "state": "READ_ONLY",
+    "realm": null,
+    "generation": 72,
+    "tier": "read",
+    "ledger": {},
+    "shared": {},
+    "windows": [],
+    "released": [
+     {
+      "realm": "study",
+      "counts": {},
+      "cover": true,
+      "time": 18138
+     },
+     {
+      "realm": "conservatory",
+      "counts": {},
+      "cover": true,
+      "time": 19454
+     },
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 30168
+     }
+    ],
+    "memory": {},
+    "programs": null,
+    "stills": 0,
+    "contexts": 0,
+    "lost": 0,
+    "loads": 2,
+    "buffer": [
+     844,
+     390
+    ],
+    "hidden": false,
+    "reloadMarker": "reload",
+    "dpr": 2,
+    "w": 844,
+    "h": 390
+   },
+   "checks": {},
+   "pass": false
+  },
+  {
+   "round": 27,
+   "mode": "afternoon",
+   "orientation": "portrait",
+   "error": "Page.wait_for_function: Timeout 30000ms exceeded.",
+   "snapshot": {
+    "state": "READ_ONLY",
+    "realm": null,
+    "generation": 76,
+    "tier": "read",
+    "ledger": {},
+    "shared": {},
+    "windows": [],
+    "released": [
+     {
+      "realm": "study",
+      "counts": {},
+      "cover": true,
+      "time": 18138
+     },
+     {
+      "realm": "conservatory",
+      "counts": {},
+      "cover": true,
+      "time": 19454
+     },
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 30168
+     }
+    ],
+    "memory": {},
+    "programs": null,
+    "stills": 0,
+    "contexts": 0,
+    "lost": 0,
+    "loads": 2,
+    "buffer": [
+     844,
+     390
+    ],
+    "hidden": false,
+    "reloadMarker": "reload",
+    "dpr": 2,
+    "w": 390,
+    "h": 844
+   },
+   "checks": {},
+   "pass": false
+  },
+  {
+   "round": 28,
+   "mode": "night",
+   "orientation": "landscape",
+   "error": "Page.wait_for_function: Timeout 30000ms exceeded.",
+   "snapshot": {
+    "state": "READ_ONLY",
+    "realm": null,
+    "generation": 78,
+    "tier": "read",
+    "ledger": {},
+    "shared": {},
+    "windows": [],
+    "released": [
+     {
+      "realm": "study",
+      "counts": {},
+      "cover": true,
+      "time": 18138
+     },
+     {
+      "realm": "conservatory",
+      "counts": {},
+      "cover": true,
+      "time": 19454
+     },
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 30168
+     }
+    ],
+    "memory": {},
+    "programs": null,
+    "stills": 0,
+    "contexts": 0,
+    "lost": 0,
+    "loads": 2,
+    "buffer": [
+     844,
+     390
+    ],
+    "hidden": false,
+    "reloadMarker": "reload",
+    "dpr": 2,
+    "w": 844,
+    "h": 390
+   },
+   "checks": {},
+   "pass": false
+  },
+  {
+   "round": 29,
+   "mode": "afternoon",
+   "orientation": "portrait",
+   "error": "Page.wait_for_function: Timeout 30000ms exceeded.",
+   "snapshot": {
+    "state": "READ_ONLY",
+    "realm": null,
+    "generation": 80,
+    "tier": "read",
+    "ledger": {},
+    "shared": {},
+    "windows": [],
+    "released": [
+     {
+      "realm": "study",
+      "counts": {},
+      "cover": true,
+      "time": 18138
+     },
+     {
+      "realm": "conservatory",
+      "counts": {},
+      "cover": true,
+      "time": 19454
+     },
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 30168
+     }
+    ],
+    "memory": {},
+    "programs": null,
+    "stills": 0,
+    "contexts": 0,
+    "lost": 0,
+    "loads": 2,
+    "buffer": [
+     844,
+     390
+    ],
+    "hidden": false,
+    "reloadMarker": "reload",
+    "dpr": 2,
+    "w": 390,
+    "h": 844
+   },
+   "checks": {},
+   "pass": false
+  },
+  {
+   "round": 30,
+   "mode": "night",
+   "orientation": "landscape",
+   "error": "Page.wait_for_function: Timeout 30000ms exceeded.",
+   "snapshot": {
+    "state": "READ_ONLY",
+    "realm": null,
+    "generation": 84,
+    "tier": "read",
+    "ledger": {},
+    "shared": {},
+    "windows": [],
+    "released": [
+     {
+      "realm": "study",
+      "counts": {},
+      "cover": true,
+      "time": 18138
+     },
+     {
+      "realm": "conservatory",
+      "counts": {},
+      "cover": true,
+      "time": 19454
+     },
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 30168
+     }
+    ],
+    "memory": {},
+    "programs": null,
+    "stills": 0,
+    "contexts": 0,
+    "lost": 0,
+    "loads": 2,
+    "buffer": [
+     844,
+     390
+    ],
+    "hidden": false,
+    "reloadMarker": "reload",
+    "dpr": 2,
+    "w": 844,
+    "h": 390
+   },
+   "checks": {},
+   "pass": false
+  }
+ ],
+ "failed": [
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30
+ ],
+ "baseline": {
+  "study": {
+   "state": "LIVE_IDLE",
+   "realm": "study",
+   "generation": 1,
+   "tier": "lite",
+   "ledger": {
+    "geometry": 4,
+    "material": 5,
+    "abort": 1,
+    "texture": 2,
+    "pass": 1
+   },
+   "shared": {},
+   "windows": [],
+   "released": [],
+   "memory": {
+    "geometries": 3,
+    "textures": 2
+   },
+   "programs": 2,
+   "stills": 0,
+   "contexts": 1,
+   "lost": 0,
+   "loads": 2,
+   "buffer": [
+    390,
+    652
+   ],
+   "hidden": false,
+   "reloadMarker": "reload",
+   "dpr": 2,
+   "w": 390,
+   "h": 844
+  },
+  "study:portrait": {
+   "state": "LIVE_IDLE",
+   "realm": "study",
+   "generation": 4,
+   "tier": "lite",
+   "ledger": {
+    "geometry": 4,
+    "material": 5,
+    "abort": 1,
+    "texture": 2,
+    "pass": 1
+   },
+   "shared": {},
+   "windows": [],
+   "released": [
+    {
+     "realm": "study",
+     "counts": {},
+     "cover": true,
+     "time": 2029
+    },
+    {
+     "realm": "conservatory",
+     "counts": {},
+     "cover": true,
+     "time": 3341
+    },
+    {
+     "realm": "archive",
+     "counts": {},
+     "cover": true,
+     "time": 4693
+    }
+   ],
+   "memory": {
+    "geometries": 3,
+    "textures": 3
+   },
+   "programs": 2,
+   "stills": 0,
+   "contexts": 1,
+   "lost": 0,
+   "loads": 2,
+   "buffer": [
+    390,
+    652
+   ],
+   "hidden": false,
+   "reloadMarker": "reload",
+   "dpr": 2,
+   "w": 390,
+   "h": 844
+  },
+  "study:landscape": {
+   "state": "LIVE_IDLE",
+   "realm": "study",
+   "generation": 7,
+   "tier": "lite",
+   "ledger": {
+    "geometry": 4,
+    "material": 5,
+    "abort": 1,
+    "texture": 2,
+    "pass": 1
+   },
+   "shared": {},
+   "windows": [
+    3
+   ],
+   "released": [
+    {
+     "realm": "study",
+     "counts": {},
+     "cover": true,
+     "time": 7033
+    },
+    {
+     "realm": "conservatory",
+     "counts": {},
+     "cover": true,
+     "time": 8354
+    },
+    {
+     "realm": "archive",
+     "counts": {},
+     "cover": true,
+     "time": 11838
+    }
+   ],
+   "memory": {
+    "geometries": 3,
+    "textures": 3
+   },
+   "programs": 2,
+   "stills": 0,
+   "contexts": 1,
+   "lost": 0,
+   "loads": 2,
+   "buffer": [
+    844,
+    390
+   ],
+   "hidden": false,
+   "reloadMarker": "reload",
+   "dpr": 2,
+   "w": 844,
+   "h": 390
+  }
+ },
+ "evidenceBoundary": "application-side zero leftovers + observed trends; not a video-memory measurement",
+ "loadsAtStart": 2,
+ "renderer": "Apple GPU",
+ "dwell": {
+  "minutes": 15,
+  "samples": [
+   {
+    "t": 1687,
+    "state": "READ_ONLY",
+    "lost": 0,
+    "loads": 2,
+    "ledger": {},
+    "memory": {},
+    "stills": 0
+   },
+   {
+    "t": 1717,
+    "state": "READ_ONLY",
+    "lost": 0,
+    "loads": 2,
+    "ledger": {},
+    "memory": {},
+    "stills": 0
+   },
+   {
+    "t": 1747,
+    "state": "READ_ONLY",
+    "lost": 0,
+    "loads": 2,
+    "ledger": {},
+    "memory": {},
+    "stills": 0
+   },
+   {
+    "t": 1777,
+    "state": "READ_ONLY",
+    "lost": 0,
+    "loads": 2,
+    "ledger": {},
+    "memory": {},
+    "stills": 0
+   },
+   {
+    "t": 1807,
+    "state": "READ_ONLY",
+    "lost": 0,
+    "loads": 2,
+    "ledger": {},
+    "memory": {},
+    "stills": 0
+   },
+   {
+    "t": 1837,
+    "state": "READ_ONLY",
+    "lost": 0,
+    "loads": 2,
+    "ledger": {},
+    "memory": {},
+    "stills": 0
+   },
+   {
+    "t": 1867,
+    "state": "READ_ONLY",
+    "lost": 0,
+    "loads": 2,
+    "ledger": {},
+    "memory": {},
+    "stills": 0
+   },
+   {
+    "t": 1897,
+    "state": "READ_ONLY",
+    "lost": 0,
+    "loads": 2,
+    "ledger": {},
+    "memory": {},
+    "stills": 0
+   },
+   {
+    "t": 1927,
+    "state": "READ_ONLY",
+    "lost": 0,
+    "loads": 2,
+    "ledger": {},
+    "memory": {},
+    "stills": 0
+   },
+   {
+    "t": 1957,
+    "state": "READ_ONLY",
+    "lost": 0,
+    "loads": 2,
+    "ledger": {},
+    "memory": {},
+    "stills": 0
+   },
+   {
+    "t": 1987,
+    "state": "READ_ONLY",
+    "lost": 0,
+    "loads": 2,
+    "ledger": {},
+    "memory": {},
+    "stills": 0
+   },
+   {
+    "t": 2017,
+    "state": "READ_ONLY",
+    "lost": 0,
+    "loads": 2,
+    "ledger": {},
+    "memory": {},
+    "stills": 0
+   },
+   {
+    "t": 2047,
+    "state": "READ_ONLY",
+    "lost": 0,
+    "loads": 2,
+    "ledger": {},
+    "memory": {},
+    "stills": 0
+   },
+   {
+    "t": 2077,
+    "state": "READ_ONLY",
+    "lost": 0,
+    "loads": 2,
+    "ledger": {},
+    "memory": {},
+    "stills": 0
+   },
+   {
+    "t": 2107,
+    "state": "READ_ONLY",
+    "lost": 0,
+    "loads": 2,
+    "ledger": {},
+    "memory": {},
+    "stills": 0
+   },
+   {
+    "t": 2137,
+    "state": "READ_ONLY",
+    "lost": 0,
+    "loads": 2,
+    "ledger": {},
+    "memory": {},
+    "stills": 0
+   },
+   {
+    "t": 2167,
+    "state": "READ_ONLY",
+    "lost": 0,
+    "loads": 2,
+    "ledger": {},
+    "memory": {},
+    "stills": 0
+   },
+   {
+    "t": 2197,
+    "state": "READ_ONLY",
+    "lost": 0,
+    "loads": 2,
+    "ledger": {},
+    "memory": {},
+    "stills": 0
+   },
+   {
+    "t": 2227,
+    "state": "READ_ONLY",
+    "lost": 0,
+    "loads": 2,
+    "ledger": {},
+    "memory": {},
+    "stills": 0
+   },
+   {
+    "t": 2257,
+    "state": "READ_ONLY",
+    "lost": 0,
+    "loads": 2,
+    "ledger": {},
+    "memory": {},
+    "stills": 0
+   },
+   {
+    "t": 2287,
+    "state": "READ_ONLY",
+    "lost": 0,
+    "loads": 2,
+    "ledger": {},
+    "memory": {},
+    "stills": 0
+   },
+   {
+    "t": 2317,
+    "state": "READ_ONLY",
+    "lost": 0,
+    "loads": 2,
+    "ledger": {},
+    "memory": {},
+    "stills": 0
+   },
+   {
+    "t": 2347,
+    "state": "READ_ONLY",
+    "lost": 0,
+    "loads": 2,
+    "ledger": {},
+    "memory": {},
+    "stills": 0
+   },
+   {
+    "t": 2377,
+    "state": "READ_ONLY",
+    "lost": 0,
+    "loads": 2,
+    "ledger": {},
+    "memory": {},
+    "stills": 0
+   },
+   {
+    "t": 2407,
+    "state": "READ_ONLY",
+    "lost": 0,
+    "loads": 2,
+    "ledger": {},
+    "memory": {},
+    "stills": 0
+   },
+   {
+    "t": 2437,
+    "state": "READ_ONLY",
+    "lost": 0,
+    "loads": 2,
+    "ledger": {},
+    "memory": {},
+    "stills": 0
+   },
+   {
+    "t": 2467,
+    "state": "READ_ONLY",
+    "lost": 0,
+    "loads": 2,
+    "ledger": {},
+    "memory": {},
+    "stills": 0
+   },
+   {
+    "t": 2497,
+    "state": "READ_ONLY",
+    "lost": 0,
+    "loads": 2,
+    "ledger": {},
+    "memory": {},
+    "stills": 0
+   },
+   {
+    "t": 2527,
+    "state": "READ_ONLY",
+    "lost": 0,
+    "loads": 2,
+    "ledger": {},
+    "memory": {},
+    "stills": 0
+   },
+   {
+    "t": 2557,
+    "state": "READ_ONLY",
+    "lost": 0,
+    "loads": 2,
+    "ledger": {},
+    "memory": {},
+    "stills": 0
+   }
+  ],
+  "ok": true
+ },
+ "summary": {
+  "rounds": 30,
+  "passed": 3,
+  "failedRounds": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30
+  ],
+  "interrupts": 1,
+  "backgrounds": 1,
+  "elapsedSec": 2558,
+  "p95MedianOfWindows": 3.0
+ }
+}

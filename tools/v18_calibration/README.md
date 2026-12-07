@@ -33,3 +33,30 @@ V17 首屏使用无哈希的根地址。规划书中的 `#/` 在当前 V17 路�
 G4 使用 Edge 的实际图形后端，390×844、电影档、CPU 6×。好样本与坏样本运行同一书房，在坏样本每帧第一次绑定帧缓冲时增加 30 ms 工作。报告记录 GPU 名称、注入帧数、两组 120 个实际帧的 P95、降档后境名和上下文数。另做的 SwiftShader 软件光栅对照在 CPU 6× 下出现真实慢帧，原始失败记录单列。计时器读取 GPU 查询结果与 CPU 工作耗时的较大值。迭代校准后，检查 `g34.json` 中的 `calibration` 和各档实测数据。
 
 运行 `python tools/v18_ktx2_eval.py --encoder <basisu-1.16.3>` 可重新实编、转码并生成 200% 纹理对照。环境沿用卷一的 D 盘缓存，测试 HTTP 服务只监听回环地址。编码与转码的中间文件保存在站点之外。
+
+## 19.4a 机测工装：G5 自证、故障注入、压测、首屏矩阵
+
+先 `. .\tools\v18_env.ps1`，在 `site/` 生产构建后 `npm --prefix site run preview`。所有浏览器脚本共用 `tools/v18_rig.py`：真实 GPU 的 Playwright Chromium（`channel=chromium`，不加 SwiftShader），WebKit 为 Playwright 自带，浏览器目录固定为 D 盘 `website-cache/playwright`。时段用 `page.clock` 固定本地时间，不改站点代码。
+
+```powershell
+python tools/v18_perf_gate.py --calibrate g5      # 只验检查器本身；好样本 PASS、坏样本 FAIL
+python tools/v18_fault_inject.py                  # §2.7 五类故障，两尺寸实拍
+python tools/v18_stress.py --engine chromium      # 30 轮 + 15 分钟停留，写 metrics/stress-chromium-run1.json
+python tools/v18_stress.py --engine webkit        # 单列回归信号
+python tools/v18_perf_gate.py --calibrate rig     # 把上述三项并入 19.4a/metrics.json 的 calibration
+python tools/v18_gate_check.py --gate 19 --dry-run  # 只读，不写 Gate 文件
+python tools/v18_first_screen_matrix.py --set base  # C1–C5 首屏矩阵（另有 extra / boundary / webkit / b780）
+python tools/v18_c3_scan.py                       # C3 静态扫描，非 0 退出即有命中
+```
+
+**G5（`tools/v18_calibration/g5_fixtures.py`）**：GLB 里每个静态网格必须有第二套 UV（`TEXCOORD_1`）；实时灯只许 1 盏方向光 + 1 盏聚光（聚光 penumbra ≥ 0.6，按 three.js 约定 `1 − inner/outer`），不得有点光；静态件不得投实时阴影。脚本生成一个好样本和两个坏样本（缺第二 UV；多灯加 penumbra 0.3），逐个子进程调用检查器并记录退出码。本卷没有正式烘焙境，所以只证检查器；正式判定从 Gate 20 起。
+
+**故障注入**：A1 §2.7 的五类——`getContext` 拦截的无 WebGL、`WEBGL_lose_context.loseContext()`、GLB 与贴图 404、音频 404、`manifest.v1.json` 404。每类在 1440×900 和 390×844（DPR 3）各跑一次，核对三件事：文字版/入口 DOM 可读（标题可见、四个入口、点按目标 ≥44 px）、点「花房」后哈希变为 `#/conservatory` 且焦点不落在 `body`、`history.back()` 回到 `#/study` 且入口仍在。每步原尺寸实拍。音频与 manifest 在书房页不被请求时，汇总里写「未请求」，不当成注入生效；19.4b 换正式页面后再跑一遍。
+
+**压测**：同一页面连走 30 轮 `study → conservatory → archive → study`，不重载。轮次里交替 `afternoon`（15:30）与 `night`（21:30）的灯光模式、竖屏与横屏，5 次前后台（`document.hidden` 事件模拟加真实第二标签页前置），10 次快速连点打断，结束后停留 15 分钟，每 30 秒取样。每轮断言：0 次 `webglcontextlost`、页面加载计数不变、1 个 WebGL 上下文、定格 canvas 静止时为 0、旧境账本 0、同境同档账本与 `renderer.info.memory` 回到首次基线、lite 绘制缓冲 ≤0.5 MP、帧工作 P95 ≤22 ms；rAF 间隔只记录。失败轮记轮次、状态与账本快照后继续。首次结果文件不覆盖；重跑只用 `--only 7,12 --tag rerun1`。Playwright WebKit 没有 iOS 的内存与 GPU 行为，只算回归信号；报告只写「应用侧零遗留与观测趋势」，不写「显存已测」。
+
+**HUD**：`?debug=hud` 才经动态 `import()` 加载 `debug-hud.mjs`；普通路由没有该模块请求。`?debug=` 任意值都会启用 `window.__v18Debug.hud()` 所需的宿主计数（绘制回调计数每秒折算为 rAF/s），不带 `debug` 时一行计数代码都不跑。HUD 用定时器每 500 ms 读一次快照，不占 rAF。
+
+**C3 静态扫描**：`v18_c3_scan.py` 在首屏样式里查精确宽度媒体规则、−42/−109/−125/−134 px 位移和 `aria-label` / 中文选择器，命中数写入 `metrics/c3-scan.json`。旧版 `first-screen.css` 同扫 22 处，现在 0 处。
+
+**C5**：`axe-core@4.14.1` 精确锁定为 devDependency，`site/node_modules/axe-core/axe.min.js` 由 Playwright 注入页面，全程离线；critical/serious 清零，moderate/minor 只记录，触控尺寸另有自写检查。

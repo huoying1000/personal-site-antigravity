@@ -232,7 +232,7 @@ function RealmApp() {
     });
   }
 
-  return <main className="realm-page" data-interface="CLOSED">
+  return <main className="realm-page" data-interface="CLOSED" data-realm={current}>
     <section inert={modalReader || undefined} ref={stage} className="realm-stage" aria-label={realmLabels[current]}><canvas ref={canvas} aria-hidden="true" /><img className="realm-poster" data-v18-poster="" alt="" aria-hidden="true" fetchPriority="high" suppressHydrationWarning /></section>
     <header inert={modalReader || undefined} className="realm-menu">
       <div className="realm-titles" data-leaving={titleHidden || undefined}>

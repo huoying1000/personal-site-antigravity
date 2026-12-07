@@ -284,10 +284,53 @@ async def measure(args):
             await browser.close()
 
 
+RIG = ROOT / "交付/V18_视觉验收/19.4a"
+
+
+def rig_main(args):
+    """19.4a rig: `g5` runs the checker self-proof; `rig` folds the fault-injection, stress and G5 results
+    already on disk into the 19.4a calibration table (Chromium 30/30 is the verdict, WebKit stays a separate signal)."""
+    from v18_calibration import g5_fixtures
+    g5 = g5_fixtures.self_proof(RIG / "g5")
+    (RIG / "g5").mkdir(parents=True, exist_ok=True)
+    (RIG / "g5/g5.json").write_text(json.dumps(g5, ensure_ascii=False, indent=1), encoding="utf-8")
+    if args.calibrate == "g5":
+        print(json.dumps({"g5": g5["verdict"], "bad": g5["badVerdict"]}))
+        return int(g5["verdict"] != "PASS")
+    metrics = RIG / "metrics"
+    fault = json.loads(((metrics / "fault-injection.json") if (metrics / "fault-injection.json").is_file() else (metrics / "fault-injection-run1.json")).read_text("utf-8"))
+    def stress(engine, tag):
+        path = metrics / f"stress-{engine}-{tag}.json"
+        return json.loads(path.read_text("utf-8")) if path.is_file() else None
+
+    first = {e: stress(e, "run1") for e in ("chromium", "webkit")}
+    final = {e: stress(e, "run2") or first[e] for e in ("chromium", "webkit")}  # run2 = the shipped build; run1 stays on record
+    chromium = final["chromium"]
+    fault_file = "fault-injection.json" if (metrics / "fault-injection.json").is_file() else "fault-injection-run1.json"
+    calibration = {
+        "g5": {"verdict": g5["verdict"], "badVerdict": g5["badVerdict"], "samples": g5["samples"]},
+        "faultInjection": {"verdict": "PASS" if fault["summary"]["classesPassed"] == 5 else "FAIL",
+                           "classes": fault["summary"]["classes"], "source": "metrics/" + fault_file},
+        "stress": {"verdict": "PASS" if chromium and chromium["summary"]["passed"] == 30 and chromium["summary"]["rounds"] == 30
+                   and (chromium.get("dwell") or {}).get("ok") else "FAIL",
+                   "chromium": chromium and chromium["summary"],
+                   "chromiumFirstRun": first["chromium"] and first["chromium"]["summary"],
+                   "webkitSignalOnly": final["webkit"] and final["webkit"]["summary"],
+                   "webkitFirstRun": first["webkit"] and first["webkit"]["summary"],
+                   "source": "metrics/stress-*-run1.json (first) and run2.json (shipped build)"},
+    }
+    target = RIG / "metrics.json"
+    document = json.loads(target.read_text("utf-8")) if target.is_file() else {"stage": "19.4a"}
+    document["calibration"] = calibration
+    target.write_text(json.dumps(document, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(json.dumps({key: row["verdict"] for key, row in calibration.items()}))
+    return int(any(row["verdict"] != "PASS" for row in calibration.values()))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--stage", default="19.0")
-    parser.add_argument("--calibrate", choices=["g1","g2","g3,g4"])
+    parser.add_argument("--calibrate", choices=["g1","g2","g3,g4","g5","rig"])
     parser.add_argument("--url", default="http://127.0.0.1:4285/")
     parser.add_argument("--chromium-executable")
     parser.add_argument("--out", type=Path)
@@ -299,6 +342,8 @@ def main():
     os.environ.setdefault("PLAYWRIGHT_BROWSERS_PATH", str(CACHE.parent / "playwright"))
     for key in ("TMP", "TEMP", "TMPDIR"):
         os.environ[key] = str(CACHE)
+    if args.calibrate in ("g5", "rig"):
+        return rig_main(args)
     result = asyncio.run(measure(args))
     output = args.out or ROOT / "交付/V18_视觉验收" / ("19.1b" if args.calibrate=="g2" else args.stage) / ("g2.json" if args.calibrate=="g2" else "g1.json")
     if not args.out and args.calibrate=="g3,g4":

@@ -78,32 +78,31 @@ html:is([data-period=dusk], [data-period=predawn]) .realm-colophon {
   .realm-menu button { font-size: clamp(14px, 3.7vw, 16px); }
   .realm-titles[data-leaving=true] { transition-duration: 330ms; }
 }
-/* Switch the entry treatment at the paper seam, after the poster fade. */
-@media (width: 390px) {
-  html[data-period=predawn] .realm-stage[aria-label="采光书房"]:has(> canvas[data-v18-first-frame] + .realm-poster[data-revealed]) + .realm-menu nav {
-    translate: 0 -42px;
-    @media (prefers-reduced-motion: no-preference) {
-      transition: translate 0s 160ms;
-    }
+/* Entry treatment, width ranges + data attributes only (no per-width offsets, no label selectors).
+   Warm paper tags (#f7f1e3) carry the entries over the real 3D frame and the light-period subtitle on wide screens. */
+@media (max-width: 1023px) {
+  .realm-page[data-realm=study] .realm-stage:has(> canvas[data-v18-first-frame] + .realm-poster[data-revealed]) + .realm-menu nav {
+    --entry-paper: #f7f1e3;
+    --entry-ink: #2a2620;
   }
-  html[data-period=dusk] .realm-stage[aria-label="采光书房"]:has(> canvas[data-v18-first-frame] + .realm-poster[data-revealed]) + .realm-menu nav button {
-    color: #2a2620;
+  .realm-page[data-realm=study] .realm-stage:has(> canvas[data-v18-first-frame] + .realm-poster[data-revealed]) + .realm-menu nav button {
+    color: var(--entry-ink, inherit);
     @media (prefers-reduced-motion: no-preference) {
       transition: color 0s 160ms;
     }
   }
-  html[data-period=dusk] .realm-stage[aria-label="采光书房"]:has(> canvas[data-v18-first-frame] + .realm-poster[data-revealed]) + .realm-menu nav form {
+  .realm-page[data-realm=study] .realm-stage:has(> canvas[data-v18-first-frame] + .realm-poster[data-revealed]) + .realm-menu nav form {
     position: relative;
     z-index: 0;
   }
-  html[data-period=dusk] .realm-stage[aria-label="采光书房"]:has(> canvas[data-v18-first-frame] + .realm-poster[data-revealed]) + .realm-menu nav form::before {
+  .realm-page[data-realm=study] .realm-stage:has(> canvas[data-v18-first-frame] + .realm-poster[data-revealed]) + .realm-menu nav form::before {
     content: "";
     position: absolute;
     inset: 7px -3px;
     z-index: -1;
     border-radius: 3px;
     pointer-events: none;
-    background: rgb(247 241 227 / 94%);
+    background: var(--entry-paper, transparent);
     @media (prefers-reduced-motion: no-preference) {
       animation: realm-entry-paper-in 160ms step-end both;
     }
@@ -113,18 +112,30 @@ html:is([data-period=dusk], [data-period=predawn]) .realm-colophon {
     to { opacity: 1; }
   }
 }
-@media (width: 780px) {
-  html[data-period=predawn] { --study-entry-offset: -125px; }
-  html[data-period=dusk] { --study-entry-offset: -134px; }
-  html:is([data-period=late_night], [data-period=predawn], [data-period=dusk], [data-period=night]) .realm-stage[aria-label="采光书房"]:has(> canvas[data-v18-first-frame] + .realm-poster[data-revealed]) + .realm-menu nav {
-    translate: 0 var(--study-entry-offset, -109px);
-    @media (prefers-reduced-motion: no-preference) {
-      transition: translate 0s 160ms;
-    }
-  }
-  html[data-period=afternoon] .realm-stage[aria-label="采光书房"]:has(> .realm-poster[data-decoded]) + .realm-menu .realm-subtitle {
+@media (min-width: 600px) and (max-width: 1279px) {
+  html:is([data-period=morning], [data-period=noon], [data-period=afternoon]) .realm-page[data-realm=study] .realm-menu .realm-subtitle {
     position: relative;
     isolation: isolate;
+    color: rgb(42 38 32 / 91%);
+    opacity: 1;
+    &::before {
+      content: "";
+      position: absolute;
+      inset: -3px -4px;
+      z-index: -1;
+      border-radius: 3px;
+      pointer-events: none;
+      background: rgb(247 241 227 / 94%);
+    }
+  }
+}
+/* After the seam, the real 3D frame can sit behind the subtitle (wide-ish phones, tablets, short screens). */
+@media (min-width: 600px) and (max-width: 1279px), (max-height: 700px) {
+  .realm-page[data-realm=study] .realm-stage:has(> canvas[data-v18-first-frame] + .realm-poster[data-revealed]) + .realm-menu .realm-subtitle {
+    position: relative;
+    isolation: isolate;
+    color: rgb(42 38 32 / 91%);
+    opacity: 1;
     @media (prefers-reduced-motion: no-preference) {
       transition: color 0s 160ms, opacity 0s 160ms;
     }
@@ -136,20 +147,31 @@ html:is([data-period=dusk], [data-period=predawn]) .realm-colophon {
       border-radius: 3px;
       pointer-events: none;
       background: rgb(247 241 227 / 94%);
-      opacity: 0;
       @media (prefers-reduced-motion: no-preference) {
-        transition: opacity 0s 160ms;
+        animation: realm-entry-paper-in 160ms step-end both;
       }
     }
   }
-  html[data-period=afternoon] .realm-stage[aria-label="采光书房"]:has(> .realm-poster[data-decoded]:not([data-revealed])) + .realm-menu .realm-subtitle {
-    /* Apply the existing subtitle opacity to its ink independently of the paper. */
+}
+/* Short landscape screens: keep title, subtitle and entries in separate bands. */
+@media (max-height: 520px) and (min-width: 600px) {
+  .realm-titles { top: 6svh; max-width: 62vw; }
+  .realm-menu h1 { font-size: clamp(30px, 13svh, 56px); }
+  .realm-colophon { margin-bottom: .8svh; font-size: clamp(11px, 3.4svh, 15px); }
+  .realm-subtitle { margin-top: 1.4svh; font-size: clamp(12px, 3.6svh, 15px); line-height: 1.5; }
+  .realm-page[data-realm=study] .realm-menu .realm-subtitle {
+    position: relative;
+    isolation: isolate;
     color: rgb(42 38 32 / 91%);
     opacity: 1;
-    transition: none;
     &::before {
-      opacity: 1;
-      transition: none;
+      content: "";
+      position: absolute;
+      inset: -3px -4px;
+      z-index: -1;
+      border-radius: 3px;
+      pointer-events: none;
+      background: rgb(247 241 227 / 94%);
     }
   }
 }

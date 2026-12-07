@@ -1,0 +1,1442 @@
+{
+ "elapsedSec": 149,
+ "summary": {
+  "classesPassed": 5,
+  "classesTotal": 5,
+  "classes": {
+   "no-webgl": true,
+   "context-lost": true,
+   "glb-texture-404": true,
+   "audio-404": true,
+   "manifest-404": true
+  }
+ },
+ "rows": [
+  {
+   "fault": "no-webgl",
+   "label": "WebGL 不可用（拦截 getContext）",
+   "viewport": [
+    1440,
+    900,
+    1
+   ],
+   "requests404": [],
+   "pageErrors": [],
+   "requested": [
+    "desk.glb",
+    "plate-night-wide.webp",
+    "book-night-wide.webp"
+   ],
+   "steps": {
+    "trigger": "route/init applied before navigation",
+    "hostState": "READ_ONLY",
+    "readable": {
+     "h1": "随意走走",
+     "h1Visible": true,
+     "entries": [
+      {
+       "t": "书房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "花房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "人物档案馆",
+       "w": 86.40625,
+       "h": 44
+      },
+      {
+       "t": "杂志",
+       "w": 44,
+       "h": 44
+      }
+     ],
+     "textLen": 125,
+     "hash": "#/study",
+     "reader": true,
+     "active": "<body>\n    <div id=\"root\"></div>\n    <div id=\"realm-root\"><main class=\"realm-page\" data-in"
+    },
+    "operated": {
+     "h1": "随意走走",
+     "h1Visible": true,
+     "entries": [
+      {
+       "t": "书房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "花房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "人物档案馆",
+       "w": 86.40625,
+       "h": 44
+      },
+      {
+       "t": "杂志",
+       "w": 44,
+       "h": 44
+      }
+     ],
+     "textLen": 125,
+     "hash": "#/conservatory",
+     "reader": true,
+     "active": "<h2 id=\"realm-reader-title\" tabindex=\"-1\">文字版</h2>"
+    },
+    "returned": {
+     "h1": "随意走走",
+     "h1Visible": true,
+     "entries": [
+      {
+       "t": "书房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "花房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "人物档案馆",
+       "w": 86.40625,
+       "h": 44
+      },
+      {
+       "t": "杂志",
+       "w": 44,
+       "h": 44
+      }
+     ],
+     "textLen": 125,
+     "hash": "#/study",
+     "reader": true,
+     "active": "<h2 id=\"realm-reader-title\" tabindex=\"-1\">文字版</h2>"
+    }
+   },
+   "readableOk": true,
+   "operableOk": true,
+   "returnableOk": true,
+   "minTarget": 44,
+   "triggerSeen": true,
+   "pass_": true,
+   "errors": 0
+  },
+  {
+   "fault": "no-webgl",
+   "label": "WebGL 不可用（拦截 getContext）",
+   "viewport": [
+    390,
+    844,
+    3
+   ],
+   "requests404": [],
+   "pageErrors": [],
+   "requested": [
+    "desk.glb",
+    "plate-night-narrow.webp",
+    "book-night-narrow.webp"
+   ],
+   "steps": {
+    "trigger": "route/init applied before navigation",
+    "hostState": "READ_ONLY",
+    "readable": {
+     "h1": "随意走走",
+     "h1Visible": true,
+     "entries": [
+      {
+       "t": "书房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "花房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "人物档案馆",
+       "w": 72.15625,
+       "h": 44
+      },
+      {
+       "t": "杂志",
+       "w": 44,
+       "h": 44
+      }
+     ],
+     "textLen": 125,
+     "hash": "#/study",
+     "reader": true,
+     "active": "<body>\n    <div id=\"root\"></div>\n    <div id=\"realm-root\"><main class=\"realm-page\" data-in"
+    },
+    "operated": {
+     "h1": "随意走走",
+     "h1Visible": true,
+     "entries": [
+      {
+       "t": "书房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "花房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "人物档案馆",
+       "w": 72.15625,
+       "h": 44
+      },
+      {
+       "t": "杂志",
+       "w": 44,
+       "h": 44
+      }
+     ],
+     "textLen": 125,
+     "hash": "#/conservatory",
+     "reader": true,
+     "active": "<h2 id=\"realm-reader-title\" tabindex=\"-1\">文字版</h2>"
+    },
+    "returned": {
+     "h1": "随意走走",
+     "h1Visible": true,
+     "entries": [
+      {
+       "t": "书房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "花房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "人物档案馆",
+       "w": 72.15625,
+       "h": 44
+      },
+      {
+       "t": "杂志",
+       "w": 44,
+       "h": 44
+      }
+     ],
+     "textLen": 125,
+     "hash": "#/study",
+     "reader": true,
+     "active": "<h2 id=\"realm-reader-title\" tabindex=\"-1\">文字版</h2>"
+    }
+   },
+   "readableOk": true,
+   "operableOk": true,
+   "returnableOk": true,
+   "minTarget": 44,
+   "triggerSeen": true,
+   "pass_": true,
+   "errors": 0
+  },
+  {
+   "fault": "context-lost",
+   "label": "WEBGL_lose_context.loseContext()",
+   "viewport": [
+    1440,
+    900,
+    1
+   ],
+   "requests404": [],
+   "pageErrors": [],
+   "requested": [
+    "desk.glb",
+    "plate-night-wide.webp",
+    "book-night-wide.webp"
+   ],
+   "steps": {
+    "trigger": "loseContext() called",
+    "hostState": "READ_ONLY",
+    "readable": {
+     "h1": "随意走走",
+     "h1Visible": true,
+     "entries": [
+      {
+       "t": "书房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "花房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "人物档案馆",
+       "w": 86.40625,
+       "h": 44
+      },
+      {
+       "t": "杂志",
+       "w": 44,
+       "h": 44
+      }
+     ],
+     "textLen": 125,
+     "hash": "#/study",
+     "reader": true,
+     "active": "<h2 id=\"realm-reader-title\" tabindex=\"-1\">文字版</h2>"
+    },
+    "operated": {
+     "h1": "随意走走",
+     "h1Visible": true,
+     "entries": [
+      {
+       "t": "书房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "花房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "人物档案馆",
+       "w": 86.40625,
+       "h": 44
+      },
+      {
+       "t": "杂志",
+       "w": 44,
+       "h": 44
+      }
+     ],
+     "textLen": 125,
+     "hash": "#/conservatory",
+     "reader": true,
+     "active": "<h2 id=\"realm-reader-title\" tabindex=\"-1\">文字版</h2>"
+    },
+    "returned": {
+     "h1": "随意走走",
+     "h1Visible": true,
+     "entries": [
+      {
+       "t": "书房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "花房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "人物档案馆",
+       "w": 86.40625,
+       "h": 44
+      },
+      {
+       "t": "杂志",
+       "w": 44,
+       "h": 44
+      }
+     ],
+     "textLen": 125,
+     "hash": "#/study",
+     "reader": true,
+     "active": "<h2 id=\"realm-reader-title\" tabindex=\"-1\">文字版</h2>"
+    }
+   },
+   "readableOk": true,
+   "operableOk": true,
+   "returnableOk": true,
+   "minTarget": 44,
+   "triggerSeen": true,
+   "pass_": true,
+   "errors": 0
+  },
+  {
+   "fault": "context-lost",
+   "label": "WEBGL_lose_context.loseContext()",
+   "viewport": [
+    390,
+    844,
+    3
+   ],
+   "requests404": [],
+   "pageErrors": [],
+   "requested": [
+    "desk.glb",
+    "plate-night-narrow.webp",
+    "book-night-narrow.webp"
+   ],
+   "steps": {
+    "trigger": "loseContext() called",
+    "hostState": "READ_ONLY",
+    "readable": {
+     "h1": "随意走走",
+     "h1Visible": true,
+     "entries": [
+      {
+       "t": "书房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "花房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "人物档案馆",
+       "w": 72.15625,
+       "h": 44
+      },
+      {
+       "t": "杂志",
+       "w": 44,
+       "h": 44
+      }
+     ],
+     "textLen": 125,
+     "hash": "#/study",
+     "reader": true,
+     "active": "<h2 id=\"realm-reader-title\" tabindex=\"-1\">文字版</h2>"
+    },
+    "operated": {
+     "h1": "随意走走",
+     "h1Visible": true,
+     "entries": [
+      {
+       "t": "书房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "花房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "人物档案馆",
+       "w": 72.15625,
+       "h": 44
+      },
+      {
+       "t": "杂志",
+       "w": 44,
+       "h": 44
+      }
+     ],
+     "textLen": 125,
+     "hash": "#/conservatory",
+     "reader": true,
+     "active": "<h2 id=\"realm-reader-title\" tabindex=\"-1\">文字版</h2>"
+    },
+    "returned": {
+     "h1": "随意走走",
+     "h1Visible": true,
+     "entries": [
+      {
+       "t": "书房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "花房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "人物档案馆",
+       "w": 72.15625,
+       "h": 44
+      },
+      {
+       "t": "杂志",
+       "w": 44,
+       "h": 44
+      }
+     ],
+     "textLen": 125,
+     "hash": "#/study",
+     "reader": true,
+     "active": "<h2 id=\"realm-reader-title\" tabindex=\"-1\">文字版</h2>"
+    }
+   },
+   "readableOk": true,
+   "operableOk": true,
+   "returnableOk": true,
+   "minTarget": 44,
+   "triggerSeen": true,
+   "pass_": true,
+   "errors": 0
+  },
+  {
+   "fault": "glb-404",
+   "label": "GLB 404",
+   "viewport": [
+    1440,
+    900,
+    1
+   ],
+   "requests404": [
+    "desk.glb"
+   ],
+   "pageErrors": [],
+   "requested": [
+    "desk.glb",
+    "plate-night-wide.webp",
+    "book-night-wide.webp"
+   ],
+   "steps": {
+    "trigger": "route/init applied before navigation",
+    "hostState": "READ_ONLY",
+    "readable": {
+     "h1": "随意走走",
+     "h1Visible": true,
+     "entries": [
+      {
+       "t": "书房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "花房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "人物档案馆",
+       "w": 86.40625,
+       "h": 44
+      },
+      {
+       "t": "杂志",
+       "w": 44,
+       "h": 44
+      }
+     ],
+     "textLen": 125,
+     "hash": "#/study",
+     "reader": true,
+     "active": "<body>\n    <div id=\"root\"></div>\n    <div id=\"realm-root\"><main class=\"realm-page\" data-in"
+    },
+    "operated": {
+     "h1": "随意走走",
+     "h1Visible": true,
+     "entries": [
+      {
+       "t": "书房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "花房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "人物档案馆",
+       "w": 86.40625,
+       "h": 44
+      },
+      {
+       "t": "杂志",
+       "w": 44,
+       "h": 44
+      }
+     ],
+     "textLen": 125,
+     "hash": "#/conservatory",
+     "reader": true,
+     "active": "<h2 id=\"realm-reader-title\" tabindex=\"-1\">文字版</h2>"
+    },
+    "returned": {
+     "h1": "随意走走",
+     "h1Visible": true,
+     "entries": [
+      {
+       "t": "书房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "花房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "人物档案馆",
+       "w": 86.40625,
+       "h": 44
+      },
+      {
+       "t": "杂志",
+       "w": 44,
+       "h": 44
+      }
+     ],
+     "textLen": 125,
+     "hash": "#/study",
+     "reader": true,
+     "active": "<h2 id=\"realm-reader-title\" tabindex=\"-1\">文字版</h2>"
+    }
+   },
+   "readableOk": true,
+   "operableOk": true,
+   "returnableOk": true,
+   "minTarget": 44,
+   "triggerSeen": true,
+   "pass_": true,
+   "errors": 0
+  },
+  {
+   "fault": "glb-404",
+   "label": "GLB 404",
+   "viewport": [
+    390,
+    844,
+    3
+   ],
+   "requests404": [
+    "desk.glb"
+   ],
+   "pageErrors": [],
+   "requested": [
+    "desk.glb",
+    "plate-night-narrow.webp",
+    "book-night-narrow.webp"
+   ],
+   "steps": {
+    "trigger": "route/init applied before navigation",
+    "hostState": "READ_ONLY",
+    "readable": {
+     "h1": "随意走走",
+     "h1Visible": true,
+     "entries": [
+      {
+       "t": "书房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "花房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "人物档案馆",
+       "w": 72.15625,
+       "h": 44
+      },
+      {
+       "t": "杂志",
+       "w": 44,
+       "h": 44
+      }
+     ],
+     "textLen": 125,
+     "hash": "#/study",
+     "reader": true,
+     "active": "<body>\n    <div id=\"root\"></div>\n    <div id=\"realm-root\"><main class=\"realm-page\" data-in"
+    },
+    "operated": {
+     "h1": "随意走走",
+     "h1Visible": true,
+     "entries": [
+      {
+       "t": "书房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "花房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "人物档案馆",
+       "w": 72.15625,
+       "h": 44
+      },
+      {
+       "t": "杂志",
+       "w": 44,
+       "h": 44
+      }
+     ],
+     "textLen": 125,
+     "hash": "#/conservatory",
+     "reader": true,
+     "active": "<h2 id=\"realm-reader-title\" tabindex=\"-1\">文字版</h2>"
+    },
+    "returned": {
+     "h1": "随意走走",
+     "h1Visible": true,
+     "entries": [
+      {
+       "t": "书房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "花房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "人物档案馆",
+       "w": 72.15625,
+       "h": 44
+      },
+      {
+       "t": "杂志",
+       "w": 44,
+       "h": 44
+      }
+     ],
+     "textLen": 125,
+     "hash": "#/study",
+     "reader": true,
+     "active": "<h2 id=\"realm-reader-title\" tabindex=\"-1\">文字版</h2>"
+    }
+   },
+   "readableOk": true,
+   "operableOk": true,
+   "returnableOk": true,
+   "minTarget": 44,
+   "triggerSeen": true,
+   "pass_": true,
+   "errors": 0
+  },
+  {
+   "fault": "texture-404",
+   "label": "贴图 404",
+   "viewport": [
+    1440,
+    900,
+    1
+   ],
+   "requests404": [
+    "plate-night-wide.webp",
+    "book-night-wide.webp"
+   ],
+   "pageErrors": [],
+   "requested": [
+    "desk.glb",
+    "plate-night-wide.webp",
+    "book-night-wide.webp"
+   ],
+   "steps": {
+    "trigger": "route/init applied before navigation",
+    "hostState": "READ_ONLY",
+    "readable": {
+     "h1": "随意走走",
+     "h1Visible": true,
+     "entries": [
+      {
+       "t": "书房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "花房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "人物档案馆",
+       "w": 86.40625,
+       "h": 44
+      },
+      {
+       "t": "杂志",
+       "w": 44,
+       "h": 44
+      }
+     ],
+     "textLen": 125,
+     "hash": "#/study",
+     "reader": true,
+     "active": "<body>\n    <div id=\"root\"></div>\n    <div id=\"realm-root\"><main class=\"realm-page\" data-in"
+    },
+    "operated": {
+     "h1": "随意走走",
+     "h1Visible": true,
+     "entries": [
+      {
+       "t": "书房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "花房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "人物档案馆",
+       "w": 86.40625,
+       "h": 44
+      },
+      {
+       "t": "杂志",
+       "w": 44,
+       "h": 44
+      }
+     ],
+     "textLen": 125,
+     "hash": "#/conservatory",
+     "reader": true,
+     "active": "<h2 id=\"realm-reader-title\" tabindex=\"-1\">文字版</h2>"
+    },
+    "returned": {
+     "h1": "随意走走",
+     "h1Visible": true,
+     "entries": [
+      {
+       "t": "书房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "花房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "人物档案馆",
+       "w": 86.40625,
+       "h": 44
+      },
+      {
+       "t": "杂志",
+       "w": 44,
+       "h": 44
+      }
+     ],
+     "textLen": 125,
+     "hash": "#/study",
+     "reader": true,
+     "active": "<h2 id=\"realm-reader-title\" tabindex=\"-1\">文字版</h2>"
+    }
+   },
+   "readableOk": true,
+   "operableOk": true,
+   "returnableOk": true,
+   "minTarget": 44,
+   "triggerSeen": true,
+   "pass_": true,
+   "errors": 0
+  },
+  {
+   "fault": "texture-404",
+   "label": "贴图 404",
+   "viewport": [
+    390,
+    844,
+    3
+   ],
+   "requests404": [
+    "plate-night-narrow.webp",
+    "book-night-narrow.webp"
+   ],
+   "pageErrors": [],
+   "requested": [
+    "desk.glb",
+    "plate-night-narrow.webp",
+    "book-night-narrow.webp"
+   ],
+   "steps": {
+    "trigger": "route/init applied before navigation",
+    "hostState": "READ_ONLY",
+    "readable": {
+     "h1": "随意走走",
+     "h1Visible": true,
+     "entries": [
+      {
+       "t": "书房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "花房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "人物档案馆",
+       "w": 72.15625,
+       "h": 44
+      },
+      {
+       "t": "杂志",
+       "w": 44,
+       "h": 44
+      }
+     ],
+     "textLen": 125,
+     "hash": "#/study",
+     "reader": true,
+     "active": "<body>\n    <div id=\"root\"></div>\n    <div id=\"realm-root\"><main class=\"realm-page\" data-in"
+    },
+    "operated": {
+     "h1": "随意走走",
+     "h1Visible": true,
+     "entries": [
+      {
+       "t": "书房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "花房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "人物档案馆",
+       "w": 72.15625,
+       "h": 44
+      },
+      {
+       "t": "杂志",
+       "w": 44,
+       "h": 44
+      }
+     ],
+     "textLen": 125,
+     "hash": "#/conservatory",
+     "reader": true,
+     "active": "<h2 id=\"realm-reader-title\" tabindex=\"-1\">文字版</h2>"
+    },
+    "returned": {
+     "h1": "随意走走",
+     "h1Visible": true,
+     "entries": [
+      {
+       "t": "书房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "花房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "人物档案馆",
+       "w": 72.15625,
+       "h": 44
+      },
+      {
+       "t": "杂志",
+       "w": 44,
+       "h": 44
+      }
+     ],
+     "textLen": 125,
+     "hash": "#/study",
+     "reader": true,
+     "active": "<h2 id=\"realm-reader-title\" tabindex=\"-1\">文字版</h2>"
+    }
+   },
+   "readableOk": true,
+   "operableOk": true,
+   "returnableOk": true,
+   "minTarget": 44,
+   "triggerSeen": true,
+   "pass_": true,
+   "errors": 0
+  },
+  {
+   "fault": "audio-404",
+   "label": "音频 404",
+   "viewport": [
+    1440,
+    900,
+    1
+   ],
+   "requests404": [],
+   "pageErrors": [],
+   "requested": [
+    "desk.glb",
+    "plate-night-wide.webp",
+    "book-night-wide.webp",
+    "desk.glb",
+    "plate-night-wide.webp",
+    "book-night-wide.webp"
+   ],
+   "steps": {
+    "trigger": "route/init applied before navigation",
+    "hostState": "LIVE_IDLE",
+    "readable": {
+     "h1": "随意走走",
+     "h1Visible": true,
+     "entries": [
+      {
+       "t": "书房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "花房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "人物档案馆",
+       "w": 86.40625,
+       "h": 44
+      },
+      {
+       "t": "杂志",
+       "w": 44,
+       "h": 44
+      }
+     ],
+     "textLen": 88,
+     "hash": "#/study",
+     "reader": false,
+     "active": "<body>\n    <div id=\"root\"></div>\n    <div id=\"realm-root\"><main class=\"realm-page\" data-in"
+    },
+    "operated": {
+     "h1": "玻璃花房",
+     "h1Visible": true,
+     "entries": [
+      {
+       "t": "书房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "花房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "人物档案馆",
+       "w": 86.40625,
+       "h": 44
+      },
+      {
+       "t": "杂志",
+       "w": 44,
+       "h": 44
+      }
+     ],
+     "textLen": 46,
+     "hash": "#/conservatory",
+     "reader": false,
+     "active": "<button type=\"submit\" data-focus-key=\"conservatory\" aria-current=\"page\">花房</button>"
+    },
+    "returned": {
+     "h1": "随意走走",
+     "h1Visible": true,
+     "entries": [
+      {
+       "t": "书房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "花房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "人物档案馆",
+       "w": 86.40625,
+       "h": 44
+      },
+      {
+       "t": "杂志",
+       "w": 44,
+       "h": 44
+      }
+     ],
+     "textLen": 88,
+     "hash": "#/study",
+     "reader": false,
+     "active": "<button type=\"submit\" data-focus-key=\"conservatory\">花房</button>"
+    }
+   },
+   "readableOk": true,
+   "operableOk": true,
+   "returnableOk": true,
+   "minTarget": 44,
+   "triggerSeen": false,
+   "pass_": true,
+   "errors": 0
+  },
+  {
+   "fault": "audio-404",
+   "label": "音频 404",
+   "viewport": [
+    390,
+    844,
+    3
+   ],
+   "requests404": [],
+   "pageErrors": [],
+   "requested": [
+    "desk.glb",
+    "plate-night-narrow.webp",
+    "book-night-narrow.webp",
+    "desk.glb",
+    "plate-night-narrow.webp",
+    "book-night-narrow.webp"
+   ],
+   "steps": {
+    "trigger": "route/init applied before navigation",
+    "hostState": "LIVE_IDLE",
+    "readable": {
+     "h1": "随意走走",
+     "h1Visible": true,
+     "entries": [
+      {
+       "t": "书房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "花房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "人物档案馆",
+       "w": 72.15625,
+       "h": 44
+      },
+      {
+       "t": "杂志",
+       "w": 44,
+       "h": 44
+      }
+     ],
+     "textLen": 88,
+     "hash": "#/study",
+     "reader": false,
+     "active": "<body>\n    <div id=\"root\"></div>\n    <div id=\"realm-root\"><main class=\"realm-page\" data-in"
+    },
+    "operated": {
+     "h1": "玻璃花房",
+     "h1Visible": true,
+     "entries": [
+      {
+       "t": "书房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "花房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "人物档案馆",
+       "w": 72.15625,
+       "h": 44
+      },
+      {
+       "t": "杂志",
+       "w": 44,
+       "h": 44
+      }
+     ],
+     "textLen": 46,
+     "hash": "#/conservatory",
+     "reader": false,
+     "active": "<button type=\"submit\" data-focus-key=\"conservatory\" aria-current=\"page\">花房</button>"
+    },
+    "returned": {
+     "h1": "随意走走",
+     "h1Visible": true,
+     "entries": [
+      {
+       "t": "书房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "花房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "人物档案馆",
+       "w": 72.15625,
+       "h": 44
+      },
+      {
+       "t": "杂志",
+       "w": 44,
+       "h": 44
+      }
+     ],
+     "textLen": 88,
+     "hash": "#/study",
+     "reader": false,
+     "active": "<button type=\"submit\" data-focus-key=\"conservatory\">花房</button>"
+    }
+   },
+   "readableOk": true,
+   "operableOk": true,
+   "returnableOk": true,
+   "minTarget": 44,
+   "triggerSeen": false,
+   "pass_": true,
+   "errors": 0
+  },
+  {
+   "fault": "manifest-404",
+   "label": "pack:sync manifest.v1.json 404",
+   "viewport": [
+    1440,
+    900,
+    1
+   ],
+   "requests404": [],
+   "pageErrors": [],
+   "requested": [
+    "desk.glb",
+    "plate-night-wide.webp",
+    "book-night-wide.webp",
+    "desk.glb",
+    "plate-night-wide.webp",
+    "book-night-wide.webp"
+   ],
+   "steps": {
+    "trigger": "route/init applied before navigation",
+    "hostState": "LIVE_IDLE",
+    "readable": {
+     "h1": "随意走走",
+     "h1Visible": true,
+     "entries": [
+      {
+       "t": "书房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "花房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "人物档案馆",
+       "w": 86.40625,
+       "h": 44
+      },
+      {
+       "t": "杂志",
+       "w": 44,
+       "h": 44
+      }
+     ],
+     "textLen": 88,
+     "hash": "#/study",
+     "reader": false,
+     "active": "<body>\n    <div id=\"root\"></div>\n    <div id=\"realm-root\"><main class=\"realm-page\" data-in"
+    },
+    "operated": {
+     "h1": "玻璃花房",
+     "h1Visible": true,
+     "entries": [
+      {
+       "t": "书房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "花房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "人物档案馆",
+       "w": 86.40625,
+       "h": 44
+      },
+      {
+       "t": "杂志",
+       "w": 44,
+       "h": 44
+      }
+     ],
+     "textLen": 46,
+     "hash": "#/conservatory",
+     "reader": false,
+     "active": "<button type=\"submit\" data-focus-key=\"conservatory\" aria-current=\"page\">花房</button>"
+    },
+    "returned": {
+     "h1": "随意走走",
+     "h1Visible": true,
+     "entries": [
+      {
+       "t": "书房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "花房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "人物档案馆",
+       "w": 86.40625,
+       "h": 44
+      },
+      {
+       "t": "杂志",
+       "w": 44,
+       "h": 44
+      }
+     ],
+     "textLen": 88,
+     "hash": "#/study",
+     "reader": false,
+     "active": "<button type=\"submit\" data-focus-key=\"conservatory\">花房</button>"
+    }
+   },
+   "readableOk": true,
+   "operableOk": true,
+   "returnableOk": true,
+   "minTarget": 44,
+   "triggerSeen": false,
+   "pass_": true,
+   "errors": 0
+  },
+  {
+   "fault": "manifest-404",
+   "label": "pack:sync manifest.v1.json 404",
+   "viewport": [
+    390,
+    844,
+    3
+   ],
+   "requests404": [],
+   "pageErrors": [],
+   "requested": [
+    "desk.glb",
+    "plate-night-narrow.webp",
+    "book-night-narrow.webp",
+    "desk.glb",
+    "plate-night-narrow.webp",
+    "book-night-narrow.webp"
+   ],
+   "steps": {
+    "trigger": "route/init applied before navigation",
+    "hostState": "LIVE_IDLE",
+    "readable": {
+     "h1": "随意走走",
+     "h1Visible": true,
+     "entries": [
+      {
+       "t": "书房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "花房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "人物档案馆",
+       "w": 72.15625,
+       "h": 44
+      },
+      {
+       "t": "杂志",
+       "w": 44,
+       "h": 44
+      }
+     ],
+     "textLen": 88,
+     "hash": "#/study",
+     "reader": false,
+     "active": "<body>\n    <div id=\"root\"></div>\n    <div id=\"realm-root\"><main class=\"realm-page\" data-in"
+    },
+    "operated": {
+     "h1": "玻璃花房",
+     "h1Visible": true,
+     "entries": [
+      {
+       "t": "书房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "花房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "人物档案馆",
+       "w": 72.15625,
+       "h": 44
+      },
+      {
+       "t": "杂志",
+       "w": 44,
+       "h": 44
+      }
+     ],
+     "textLen": 46,
+     "hash": "#/conservatory",
+     "reader": false,
+     "active": "<button type=\"submit\" data-focus-key=\"conservatory\" aria-current=\"page\">花房</button>"
+    },
+    "returned": {
+     "h1": "随意走走",
+     "h1Visible": true,
+     "entries": [
+      {
+       "t": "书房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "花房",
+       "w": 44,
+       "h": 44
+      },
+      {
+       "t": "人物档案馆",
+       "w": 72.15625,
+       "h": 44
+      },
+      {
+       "t": "杂志",
+       "w": 44,
+       "h": 44
+      }
+     ],
+     "textLen": 88,
+     "hash": "#/study",
+     "reader": false,
+     "active": "<button type=\"submit\" data-focus-key=\"conservatory\">花房</button>"
+    }
+   },
+   "readableOk": true,
+   "operableOk": true,
+   "returnableOk": true,
+   "minTarget": 44,
+   "triggerSeen": false,
+   "pass_": true,
+   "errors": 0
+  }
+ ]
+}
