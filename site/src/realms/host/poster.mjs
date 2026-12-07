@@ -7,6 +7,7 @@ export function pickPoster(manifest, period, narrow) {
 export function attachPoster(image, manifest) {
   const narrow = matchMedia('(max-width: 760px)');
   const root = document.documentElement;
+  let visibleCanvas;
   let frameReady = false;
   let pendingSource;
 
@@ -39,10 +40,13 @@ export function attachPoster(image, manifest) {
     reveal(canvas) {
       if (frameReady) return;
       frameReady = true;
+      visibleCanvas = canvas;
       canvas.dataset.v18FirstFrame = '';
       image.dataset.revealed = '';
     },
     restore() {
+      if (visibleCanvas) delete visibleCanvas.dataset.v18FirstFrame;
+      visibleCanvas = undefined;
       frameReady = false;
       pendingSource = undefined;
       delete image.dataset.revealed;

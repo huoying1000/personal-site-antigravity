@@ -229,6 +229,12 @@ def illuminate(scene, period, wall, bulb, palettes):
     kelvin, angle, watts, lamp_strength, sky = PERIODS[period]
     wall_color = palettes["xiangse"]["dominant"] if period in DAY else palettes["qunqing"]["night"]["dominant"]
     wall.inputs["Base Color"].default_value = color(wall_color[1:])
+    # Indirect sky on the plaster. Keep the warm practical on the desk and
+    # the paper/print materials independent of this wall-only fill.
+    wall.inputs["Emission Color"].default_value = color(wall_color[1:])
+    wall.inputs["Emission Strength"].default_value = {
+        "late_night": 1.35, "night": 2.15, "dusk": 2.65
+    }.get(period, 0.0)
     world = scene.world
     world.use_nodes = True
     ambient = world.node_tree.nodes.get("Background")
@@ -238,7 +244,23 @@ def illuminate(scene, period, wall, bulb, palettes):
         target = Vector((-.18, -.07, .065))
         elevation = math.radians(angle or 20)
         offset = Vector((-.80 * math.cos(elevation), -.60 * math.cos(elevation), math.sin(elevation))) * .65
-        daylight = lamp("Window | broad key", "AREA", target+offset, target, watts, (1, 1, 1), .42)
+        aperture = .42
+        if period in DAY:
+            azimuth, target_x, strength, aperture = {
+                "morning": (20, -.26, .78, .15),
+                "noon": (75, .05, 1.18, .24),
+                "afternoon": (146, .20, 1.03, .13),
+            }[period]
+            azimuth = math.radians(azimuth)
+            target.x = target_x
+            offset = Vector((-math.cos(azimuth)*math.cos(elevation),
+                             -math.sin(azimuth)*math.cos(elevation), math.sin(elevation))) * .80
+            watts *= strength
+        daylight = lamp("Window | broad key", "AREA", target+offset, target, watts, (1, 1, 1), aperture)
+        if period in DAY:
+            daylight.data.shape = "RECTANGLE"
+            daylight.data.size_y = aperture * 2.4
+            daylight.data.spread = math.radians(95)
         daylight.data.use_temperature, daylight.data.temperature = True, kelvin
     if lamp_strength:
         shade = lamp("Desk lamp | light under shade", "SPOT", bulb, bulb+Vector((-.09, -.12, -.20)),

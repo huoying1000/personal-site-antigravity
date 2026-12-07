@@ -1,0 +1,513 @@
+{
+  "verdict": "FAIL",
+  "eligibleToPush": false,
+  "baselineSHA256": "47a8676ced8fbae7f71a84878239cf9b0395a8e7613ad58c827be2dcbe0e475e",
+  "buildSHA256": "6e3ea7afb07e388b2efbf6ea429a77706a087e55734784f5e3dbee9914302905",
+  "distFiles": 1007,
+  "artifactDelta": [
+    "index.html"
+  ],
+  "snapshot": "D:\\CodexSiteHandoff\\website-cache\\tmp\\19.3b-contrast-r3-correction\\V18_19.3b-r3_验收纠正_H2本机候选.zip",
+  "snapshotSHA256": "852c753b2acc3538f4b59861dd7aa64cea5f47549dc6ecd5645bf58b9fe347e2",
+  "snapshotMembers": 1049,
+  "sourceDeltaThisTask": [
+    "site/src/realms/first-screen.css"
+  ],
+  "preservedCandidateFiles": {
+    "site/index.html": "02cf0a41842f6e2cba5d255832a3a918fea7f0a980f036223ae4d739a02d70e8",
+    "site/public/fonts/F1-400.css": "62a2b3daae67399f61104e8a7510cc2ce510136097a2aa0634572c350d8b63fb",
+    "site/public/fonts/F1-400/F1-400-02.woff2": "7e6759619c9339961e7c017eeb2dd898ec4b6e5d409e55f0beae7fda396a3e38",
+    "site/public/fonts/F1-400/F1-400-03.woff2": "da53e1a2d34a1ec9fb0da2f2f77b46348eecafa09d350bd9531be6f5980a8461",
+    "site/public/fonts/F1-400/F1-400-04.woff2": "adf521d6543bcb8f4f4a59865437b1174c7c0ed1db488966a223ee336528f3d2",
+    "site/public/fonts/F1-400/F1-400-05.woff2": "7a55d49bbf5b3785327bfe770a3507bd74755fa05066623371c9d95656e276dc",
+    "site/public/fonts/F1-400/F1-400-07.woff2": "8e24f83d8008379a59a0cc284afc464efc76511544d16987c1bf10fb8eb1291b",
+    "site/public/fonts/F1-400/F1-400-08.woff2": "398cd2a3bbc41c514ce96de039460f9a3f9a92c1ab5a0f1dec1f35de55adb725",
+    "site/public/fonts/F1-400/F1-400-09.woff2": "7497ec4dcdbf108a65e55a2a40afa6543a86d2b99bd78f758dfba537963f5383",
+    "site/public/fonts/F1-400/F1-400-10.woff2": "b15c46418b5785e334dcb35d8db27bcee2f8d41f93810373ea76c4c7cabaca88",
+    "site/public/fonts/F1-400/F1-400-11.woff2": "9183e0ce5db32bf0c6fcddcc8484509f76f3f37a34292100c70aedbd3dfadb96",
+    "site/public/fonts/F1-400/F1-400-12.woff2": "ccf173b8ece059c896dad49b3698439ff828f2d8d16bde43405984fb89f1c09e",
+    "site/public/fonts/F1-400/F1-400-13.woff2": "1c09f6f149d9470782f596069276b7e7aa2238df84b4918327b75079c8501bd9",
+    "site/public/fonts/F1-400/F1-400-14.woff2": "b34961d26ba8e58b4e7f64444d25cbba6245a724b0291852aa1aef94fca2b26e",
+    "site/public/fonts/F1-400/F1-400-first.woff2": "5f72050a5618cbd7f1f3a67502e8cf9adacc82b8bbefde71ccee49b0b652a7f1",
+    "site/public/fonts/F1-400/F1-400-reader.woff2": "c59993eb6eede5ccf5f40d3845a883d8821330bb76d84b1756ac91b6e7f8ea55",
+    "site/public/fonts/F2-400.css": "388f20f1b7f2932907a8d6be12b828f68394d188bb63ff2ba706d786184f04f7",
+    "site/public/fonts/F2-400/F2-400-02.woff2": "9d4f4a92316045f74f182067d1e3f72438dd365579ba0f7cc13c9a31323539e2",
+    "site/public/fonts/F2-400/F2-400-03.woff2": "f2c8254f615481eccb2d2b5ecd7620cd546bd7e5811ce8c638a527a86102c957",
+    "site/public/fonts/F2-400/F2-400-04.woff2": "16fe773486e653c408bfbe6cd46496fedfb177e45075dc0d13d36c596c705902",
+    "site/public/fonts/index.v1.json": "c6731847053374c07c31a1f1e117ece28465a3aae966039314678c4c072829c3",
+    "site/public/share/og-1200x630.webp": "cf2e0702f4afdd7a86fd44da3cd96776b6365ea7ffdf7620c7924857ea7346f2",
+    "site/public/v18/poster/posters.v1.json": "80f72fd9d38006319f150d4184b849cd5493ff4a469d39aaaa69ef13b0ce01f7",
+    "site/public/v18/poster/study-afternoon-1440w.webp": "96adb2f94c9c499ac5cefce23b5127dc7138425a8e303698e570d9b7a92f4997",
+    "site/public/v18/poster/study-afternoon-780w.webp": "71b13f7a7944f25b78d83e2725d256b38a7e4a019db2ea0c5108c27e8290960e",
+    "site/public/v18/poster/study-dusk-1440w.webp": "8c4238a0517f32bcca9383c977962a4dbbd6cd6488990173b02ca1a3adbcea47",
+    "site/public/v18/poster/study-dusk-780w.webp": "d8c37b3e10a020a0a766bc1c6af9b30f95ef2216c2be00a02c11b5ecc73640cb",
+    "site/public/v18/poster/study-late_night-1440w.webp": "222b7a3064588d9baf29c597467b0c523d5f84bc7544b6f1e23b022eafd684c7",
+    "site/public/v18/poster/study-late_night-780w.webp": "2a128ab2f6b118df7ac3ed8336c505eb9c55a18c6491027ed8a877766cfc225c",
+    "site/public/v18/poster/study-morning-1440w.webp": "7669b23f648e3ff1bbe5d02916ac515b2e9a0086353e158d470efea2227fd562",
+    "site/public/v18/poster/study-morning-780w.webp": "86645480b4bf015debfd61eefb9535dc4cb1af9138f6087fb72ae3cfa13f6127",
+    "site/public/v18/poster/study-night-1440w.webp": "a595794ed8b181b542a7b81b6447d81e50940214c543b9a0dcbde4d493308900",
+    "site/public/v18/poster/study-night-780w.webp": "05fd56a8798f88d913829c9ff5f71c0148d42aa1801370242f774e069131eb5d",
+    "site/public/v18/poster/study-noon-1440w.webp": "1bf0aae046ade3fb57b6eab9d4c9d3fddba10c04d3aad3d592621e52e5e02a99",
+    "site/public/v18/poster/study-noon-780w.webp": "4c25035fd213a408ec3c469e7e231da93934ed7057aedd0f2582eedf6ee9e439",
+    "site/src/main.jsx": "a21fc59165ef3a8ab9eab1db367db603d6ff98025cbd43ce8fc02181aab31166",
+    "site/src/realms/first-screen.css": "6ea66a8bda55700e546e244f6aca72e63e49ad9e679c6a6503abcf5d506d9fe7",
+    "site/src/realms/host/poster.mjs": "0c604994ee23c54e5e513fcb42e9e5001c7687a9a5a2c054e79c9e2900bb6163",
+    "site/src/realms/temp/realm-model.mjs": "df903a7244c34218fa580235faabb2ecf3783c0f26cab609de73ca10dd77599e",
+    "site/src/realms/temp/v17-desk.realm.mjs": "d2d176432f2cbcbd6ee3e25e05b1793bd610b70cc9967c682fdb08c919ad55cd",
+    "tools/blender/v18_poster_study.py": "fc120f9bf3bde11a8264816cadc0730821de71fcfa710c11d28cd0428877c04a",
+    "tools/fonts/font-scopes.json": "e0eaff2ebebd0a3c3fe500c91675aab42f6134946dbeacab64cb2a7b8fcf09e5"
+  },
+  "matrix": {
+    "1440-late_night-poster": {
+      "contrast": 8.265919912158365,
+      "entryContrast": 13.05566991425144,
+      "fullBoxMinimum": 8.265919912158365,
+      "priorBrightestTail": 8.265919912158365,
+      "unchangedPixelHashes": true
+    },
+    "1440-late_night-3d": {
+      "contrast": 7.325939391618275,
+      "entryContrast": 11.57101054996863,
+      "fullBoxMinimum": 7.325939391618275,
+      "priorBrightestTail": 7.325939391618275,
+      "unchangedPixelHashes": true
+    },
+    "1440-predawn-poster": {
+      "contrast": 6.042949608136122,
+      "entryContrast": 10.82604525555571,
+      "fullBoxMinimum": 6.042949608136122,
+      "priorBrightestTail": 6.042949608136122,
+      "unchangedPixelHashes": true
+    },
+    "1440-predawn-3d": {
+      "contrast": 6.658979394622809,
+      "entryContrast": 11.57101054996863,
+      "fullBoxMinimum": 6.658979394622809,
+      "priorBrightestTail": 6.658979394622809,
+      "unchangedPixelHashes": true
+    },
+    "1440-morning-poster": {
+      "contrast": 7.398623738647409,
+      "entryContrast": 8.790908746752306,
+      "fullBoxMinimum": 7.398623738647409,
+      "priorBrightestTail": 8.753508908806737,
+      "unchangedPixelHashes": true
+    },
+    "1440-morning-3d": {
+      "contrast": 7.3146222346331085,
+      "entryContrast": 13.351585117265666,
+      "fullBoxMinimum": 7.3146222346331085,
+      "priorBrightestTail": 10.38664401540476,
+      "unchangedPixelHashes": true
+    },
+    "1440-noon-poster": {
+      "contrast": 7.064734604652124,
+      "entryContrast": 7.064734604652124,
+      "fullBoxMinimum": 7.064734604652124,
+      "priorBrightestTail": 7.46857275206885,
+      "unchangedPixelHashes": true
+    },
+    "1440-noon-3d": {
+      "contrast": 4.698854062218611,
+      "entryContrast": 13.351585117265666,
+      "fullBoxMinimum": 4.698854062218611,
+      "priorBrightestTail": 10.38664401540476,
+      "unchangedPixelHashes": true
+    },
+    "1440-afternoon-poster": {
+      "contrast": 4.606463569041625,
+      "entryContrast": 4.606463569041625,
+      "fullBoxMinimum": 4.606463569041625,
+      "priorBrightestTail": 4.768132368020942,
+      "unchangedPixelHashes": true
+    },
+    "1440-afternoon-3d": {
+      "contrast": 6.7398032618423604,
+      "entryContrast": 13.351585117265666,
+      "fullBoxMinimum": 6.7398032618423604,
+      "priorBrightestTail": 10.38664401540476,
+      "unchangedPixelHashes": true
+    },
+    "1440-dusk-poster": {
+      "contrast": 4.6662119304505545,
+      "entryContrast": 8.563266361289587,
+      "fullBoxMinimum": 4.6662119304505545,
+      "priorBrightestTail": 4.6662119304505545,
+      "unchangedPixelHashes": true
+    },
+    "1440-dusk-3d": {
+      "contrast": 4.59853262031461,
+      "entryContrast": 11.57101054996863,
+      "fullBoxMinimum": 4.59853262031461,
+      "priorBrightestTail": 4.59853262031461,
+      "unchangedPixelHashes": true
+    },
+    "1440-night-poster": {
+      "contrast": 6.841391168624473,
+      "entryContrast": 11.050060515276146,
+      "fullBoxMinimum": 6.841391168624473,
+      "priorBrightestTail": 6.841391168624473,
+      "unchangedPixelHashes": true
+    },
+    "1440-night-3d": {
+      "contrast": 7.325939391618275,
+      "entryContrast": 11.57101054996863,
+      "fullBoxMinimum": 7.325939391618275,
+      "priorBrightestTail": 7.325939391618275,
+      "unchangedPixelHashes": true
+    },
+    "390-late_night-poster": {
+      "contrast": 8.226597313352276,
+      "entryContrast": 12.993561537248212,
+      "fullBoxMinimum": 8.226597313352276,
+      "priorBrightestTail": 8.226597313352276,
+      "unchangedPixelHashes": true
+    },
+    "390-late_night-3d": {
+      "contrast": 7.325939391618275,
+      "entryContrast": 8.909426772712296,
+      "fullBoxMinimum": 7.325939391618275,
+      "priorBrightestTail": 7.325939391618275,
+      "unchangedPixelHashes": true
+    },
+    "390-predawn-poster": {
+      "contrast": 6.973918774913696,
+      "entryContrast": 11.892078727846997,
+      "fullBoxMinimum": 6.973918774913696,
+      "priorBrightestTail": 6.973918774913696,
+      "unchangedPixelHashes": true
+    },
+    "390-predawn-3d": {
+      "contrast": 4.566585636205339,
+      "entryContrast": 4.566585636205339,
+      "fullBoxMinimum": 4.566585636205339,
+      "priorBrightestTail": 1.546005289366486,
+      "unchangedPixelHashes": false
+    },
+    "390-morning-poster": {
+      "contrast": 6.547505022751982,
+      "entryContrast": 6.760949450090975,
+      "fullBoxMinimum": 6.547505022751982,
+      "priorBrightestTail": 7.139414390415037,
+      "unchangedPixelHashes": true
+    },
+    "390-morning-3d": {
+      "contrast": 9.097395306421507,
+      "entryContrast": 9.097395306421507,
+      "fullBoxMinimum": 9.097395306421507,
+      "priorBrightestTail": 10.38664401540476,
+      "unchangedPixelHashes": true
+    },
+    "390-noon-poster": {
+      "contrast": 8.69200126476957,
+      "entryContrast": 10.163383507830762,
+      "fullBoxMinimum": 8.69200126476957,
+      "priorBrightestTail": 9.308068297249447,
+      "unchangedPixelHashes": true
+    },
+    "390-noon-3d": {
+      "contrast": 10.141903919860676,
+      "entryContrast": 10.141903919860676,
+      "fullBoxMinimum": 10.141903919860676,
+      "priorBrightestTail": 10.38664401540476,
+      "unchangedPixelHashes": true
+    },
+    "390-afternoon-poster": {
+      "contrast": 5.977757731517702,
+      "entryContrast": 5.977757731517702,
+      "fullBoxMinimum": 5.977757731517702,
+      "priorBrightestTail": 6.321434353007163,
+      "unchangedPixelHashes": true
+    },
+    "390-afternoon-3d": {
+      "contrast": 8.978683419742467,
+      "entryContrast": 8.978683419742467,
+      "fullBoxMinimum": 8.978683419742467,
+      "priorBrightestTail": 10.38664401540476,
+      "unchangedPixelHashes": true
+    },
+    "390-dusk-poster": {
+      "contrast": 5.162039655325394,
+      "entryContrast": 8.969845342870283,
+      "fullBoxMinimum": 5.162039655325394,
+      "priorBrightestTail": 5.162039655325394,
+      "unchangedPixelHashes": true
+    },
+    "390-dusk-3d": {
+      "contrast": 6.658979394622809,
+      "entryContrast": 12.518964286504996,
+      "fullBoxMinimum": 6.658979394622809,
+      "priorBrightestTail": 1.0733454677514247,
+      "unchangedPixelHashes": false
+    },
+    "390-night-poster": {
+      "contrast": 6.9579497622682185,
+      "entryContrast": 10.848483578735992,
+      "fullBoxMinimum": 6.9579497622682185,
+      "priorBrightestTail": 6.9579497622682185,
+      "unchangedPixelHashes": true
+    },
+    "390-night-3d": {
+      "contrast": 5.81603190046873,
+      "entryContrast": 5.81603190046873,
+      "fullBoxMinimum": 5.81603190046873,
+      "priorBrightestTail": 5.81603190046873,
+      "unchangedPixelHashes": true
+    },
+    "780-late_night-poster": {
+      "contrast": 8.265919912158365,
+      "entryContrast": 13.05566991425144,
+      "fullBoxMinimum": 8.265919912158365,
+      "priorBrightestTail": 8.265919912158365,
+      "unchangedPixelHashes": true
+    },
+    "780-late_night-3d": {
+      "contrast": 7.325939391618275,
+      "entryContrast": 11.57101054996863,
+      "fullBoxMinimum": 7.325939391618275,
+      "priorBrightestTail": 1.7845815284881246,
+      "unchangedPixelHashes": false
+    },
+    "780-predawn-poster": {
+      "contrast": 6.73860691018078,
+      "entryContrast": 11.87247056894263,
+      "fullBoxMinimum": 6.73860691018078,
+      "priorBrightestTail": 6.73860691018078,
+      "unchangedPixelHashes": true
+    },
+    "780-predawn-3d": {
+      "contrast": 4.5007340811079395,
+      "entryContrast": 4.5007340811079395,
+      "fullBoxMinimum": 4.5007340811079395,
+      "priorBrightestTail": 1.9391810086970747,
+      "unchangedPixelHashes": false
+    },
+    "780-morning-poster": {
+      "contrast": 7.230753726567578,
+      "entryContrast": 8.175994784799865,
+      "fullBoxMinimum": 7.230753726567578,
+      "priorBrightestTail": 8.268766669805277,
+      "unchangedPixelHashes": true
+    },
+    "780-morning-3d": {
+      "contrast": 4.840153608969251,
+      "entryContrast": 4.840153608969251,
+      "fullBoxMinimum": 4.840153608969251,
+      "priorBrightestTail": 8.921001580308655,
+      "unchangedPixelHashes": true
+    },
+    "780-noon-poster": {
+      "contrast": 7.023205617537454,
+      "entryContrast": 8.790908746752306,
+      "fullBoxMinimum": 7.023205617537454,
+      "priorBrightestTail": 8.80709059758323,
+      "unchangedPixelHashes": true
+    },
+    "780-noon-3d": {
+      "contrast": 6.611788959355469,
+      "entryContrast": 6.611788959355469,
+      "fullBoxMinimum": 6.611788959355469,
+      "priorBrightestTail": 10.284551262580058,
+      "unchangedPixelHashes": true
+    },
+    "780-afternoon-poster": {
+      "contrast": 1.9809230930659523,
+      "entryContrast": 5.6674581681397145,
+      "fullBoxMinimum": 1.9809230930659523,
+      "priorBrightestTail": 5.73612370937751,
+      "unchangedPixelHashes": true
+    },
+    "780-afternoon-3d": {
+      "contrast": 4.776405728868667,
+      "entryContrast": 4.776405728868667,
+      "fullBoxMinimum": 4.776405728868667,
+      "priorBrightestTail": 7.930044502646835,
+      "unchangedPixelHashes": true
+    },
+    "780-dusk-poster": {
+      "contrast": 5.085781927770679,
+      "entryContrast": 8.969845342870283,
+      "fullBoxMinimum": 5.085781927770679,
+      "priorBrightestTail": 5.085781927770679,
+      "unchangedPixelHashes": true
+    },
+    "780-dusk-3d": {
+      "contrast": 4.716120147350259,
+      "entryContrast": 4.716120147350259,
+      "fullBoxMinimum": 4.716120147350259,
+      "priorBrightestTail": 1.386695475820301,
+      "unchangedPixelHashes": false
+    },
+    "780-night-poster": {
+      "contrast": 6.944332551927662,
+      "entryContrast": 11.131085140738234,
+      "fullBoxMinimum": 6.944332551927662,
+      "priorBrightestTail": 6.944332551927662,
+      "unchangedPixelHashes": true
+    },
+    "780-night-3d": {
+      "contrast": 7.325939391618275,
+      "entryContrast": 10.854978130853759,
+      "fullBoxMinimum": 7.325939391618275,
+      "priorBrightestTail": 1.3915084914875357,
+      "unchangedPixelHashes": false
+    }
+  },
+  "screenshots": [
+    {
+      "group": "390-predawn",
+      "urls": [
+        "handoff-before-390-predawn.png",
+        "handoff-after-390-predawn.png"
+      ],
+      "sha256": [
+        "6ec86b451b3eee2cbce768d4a1e7bb0c5373ef6c80ba7de8ab3ae8cb0c70d29d",
+        "67fdd9ff4884523fe420e860942ed4e544b3ce400f5c6ba91576f62c52c3a6f0"
+      ]
+    },
+    {
+      "group": "390-dusk",
+      "urls": [
+        "handoff-before-390-dusk.png",
+        "handoff-after-390-dusk.png"
+      ],
+      "sha256": [
+        "1519f1f2925e52466c7fed0a5848e3c3d86afa2cfa119dd215e1a7e3dac7c2f6",
+        "252b58f65f66fa979a3d32f2ce778e740c41cb7bd4cd83f2f5865ecc63168d1f"
+      ]
+    },
+    {
+      "group": "780-late_night",
+      "urls": [
+        "handoff-before-780-late_night.png",
+        "handoff-after-780-late_night.png"
+      ],
+      "sha256": [
+        "8a4e640e227180428b435034c71a7665264cbc85cbec6c05c4b411a38d130831",
+        "9a83c81cb95a0093c14464dabf115c1290bc08c5232c51043390acee085d98ee"
+      ]
+    },
+    {
+      "group": "780-predawn",
+      "urls": [
+        "handoff-before-780-predawn.png",
+        "handoff-after-780-predawn.png"
+      ],
+      "sha256": [
+        "120442b9ebe8f04a1af2c22b5a55d291ffa9b1a8041b48dfd26c3380b7a144ad",
+        "10f9a76397542ac540da8a82d8b7eaae10bd30c0540d5fdf7cc38e8c57a08f0a"
+      ]
+    },
+    {
+      "group": "780-dusk",
+      "urls": [
+        "handoff-before-780-dusk.png",
+        "handoff-after-780-dusk.png"
+      ],
+      "sha256": [
+        "be6b0ef44f6b5d1052a072a3117fc010eb378382ce326510a73d0b5693afd439",
+        "87cf4a6c65fdb1d1759e2643b7b3b57381066b131444e8e51fcd4286b33c1337"
+      ]
+    },
+    {
+      "group": "780-night",
+      "urls": [
+        "handoff-before-780-night.png",
+        "handoff-after-780-night.png"
+      ],
+      "sha256": [
+        "caab08bf7c3aa041e3ff81a535685fec572266ed97cb04d4276aa25eb24ee852",
+        "254abfa639c4d66a226f8b824680964caa354bdf66795513449c0db871151832"
+      ]
+    }
+  ],
+  "B4": {
+    "study-afternoon-1440w": {
+      "sha256": "96adb2f94c9c499ac5cefce23b5127dc7138425a8e303698e570d9b7a92f4997",
+      "bytes": 56216,
+      "peak": 245,
+      "atLeast250": 0
+    },
+    "study-afternoon-780w": {
+      "sha256": "71b13f7a7944f25b78d83e2725d256b38a7e4a019db2ea0c5108c27e8290960e",
+      "bytes": 44644,
+      "peak": 241,
+      "atLeast250": 0
+    },
+    "study-dusk-1440w": {
+      "sha256": "8c4238a0517f32bcca9383c977962a4dbbd6cd6488990173b02ca1a3adbcea47",
+      "bytes": 46382,
+      "peak": 221,
+      "atLeast250": 0
+    },
+    "study-dusk-780w": {
+      "sha256": "d8c37b3e10a020a0a766bc1c6af9b30f95ef2216c2be00a02c11b5ecc73640cb",
+      "bytes": 37766,
+      "peak": 240,
+      "atLeast250": 0
+    },
+    "study-late_night-1440w": {
+      "sha256": "222b7a3064588d9baf29c597467b0c523d5f84bc7544b6f1e23b022eafd684c7",
+      "bytes": 25718,
+      "peak": 220,
+      "atLeast250": 0
+    },
+    "study-late_night-780w": {
+      "sha256": "2a128ab2f6b118df7ac3ed8336c505eb9c55a18c6491027ed8a877766cfc225c",
+      "bytes": 26598,
+      "peak": 237,
+      "atLeast250": 0
+    },
+    "study-morning-1440w": {
+      "sha256": "7669b23f648e3ff1bbe5d02916ac515b2e9a0086353e158d470efea2227fd562",
+      "bytes": 56740,
+      "peak": 248,
+      "atLeast250": 0
+    },
+    "study-morning-780w": {
+      "sha256": "86645480b4bf015debfd61eefb9535dc4cb1af9138f6087fb72ae3cfa13f6127",
+      "bytes": 47234,
+      "peak": 244,
+      "atLeast250": 0
+    },
+    "study-night-1440w": {
+      "sha256": "a595794ed8b181b542a7b81b6447d81e50940214c543b9a0dcbde4d493308900",
+      "bytes": 34710,
+      "peak": 239,
+      "atLeast250": 0
+    },
+    "study-night-780w": {
+      "sha256": "05fd56a8798f88d913829c9ff5f71c0148d42aa1801370242f774e069131eb5d",
+      "bytes": 31954,
+      "peak": 247,
+      "atLeast250": 0
+    },
+    "study-noon-1440w": {
+      "sha256": "1bf0aae046ade3fb57b6eab9d4c9d3fddba10c04d3aad3d592621e52e5e02a99",
+      "bytes": 49640,
+      "peak": 247,
+      "atLeast250": 0
+    },
+    "study-noon-780w": {
+      "sha256": "4c25035fd213a408ec3c469e7e231da93934ed7057aedd0f2582eedf6ee9e439",
+      "bytes": 36194,
+      "peak": 245,
+      "atLeast250": 0
+    },
+    "study-predawn-1440w": {
+      "sha256": "c90d5494a754a0d2394ebd8fe50f613d9a75361a43d4e69de9a26123f66dea63",
+      "bytes": 39788,
+      "peak": 187,
+      "atLeast250": 0
+    },
+    "study-predawn-780w": {
+      "sha256": "896633b7c0103e085cce12b1bfb17b21f27256b74ac07027d930ee0deb75e354",
+      "bytes": 31492,
+      "peak": 187,
+      "atLeast250": 0
+    }
+  },
+  "shareSHA256": "cf2e0702f4afdd7a86fd44da3cd96776b6365ea7ffdf7620c7924857ea7346f2",
+  "fcpNewSamples": 0,
+  "fcpCalibrationRuns": 0
+}

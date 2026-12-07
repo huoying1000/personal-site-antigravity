@@ -71,6 +71,8 @@ function watchPrefetch(host, direction) {
   return () => clearTimeout(timer);
 }
 
+const entryLabels = {study: '书房', conservatory: '花房', archive: '人物档案馆', magazine: '杂志'};
+
 function titleFor(id) {
   return id === 'study' ? '随意走走' : realmLabels[id];
 }
@@ -236,7 +238,7 @@ function RealmApp() {
       <div className="realm-titles" data-leaving={titleHidden || undefined}>
         <h1>{titleFor(title)}</h1><span className="realm-colophon" lang="en">{title === 'study' ? realmCaptions.colophon : realmCaptions['realm.' + title]}</span>{title === 'study' && <p className="realm-subtitle">从六条线索、一些写下的片段和一个没想完的问题，随意走走。</p>}
       </div>
-      <nav aria-label="选择空间" data-focus-key="study-objects">{Object.entries(realmLabels).map(([id, name]) =>
+      <nav aria-label="选择空间" data-focus-key="study-objects">{Object.entries(entryLabels).map(([id, name]) =>
         <form key={id} action={'#/' + id} onSubmit={event => visit(id, event)}>
           <input type="hidden" name="v18" value="1" />
           <button type="submit" data-focus-key={id} aria-current={id === selected ? 'page' : undefined}

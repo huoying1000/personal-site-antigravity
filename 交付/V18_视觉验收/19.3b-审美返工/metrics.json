@@ -1,0 +1,116 @@
+{
+  "status": "FAIL",
+  "gate": "B4",
+  "limit": "decoded maximum channel < 250",
+  "pending": [
+    "production build",
+    "real GPU G1–G4/calibration",
+    "text contrast in both states",
+    "capture and nine R1 comparisons",
+    "route and focus guards",
+    "general and protected gates",
+    "snapshot",
+    "Claude review"
+  ],
+  "formalSamples": 0,
+  "distSHA256": null,
+  "changedFilesSHA256": "3151d775304d657cc912c5158d9306b6a576aa5ebaa50cb0b6036c437b634ba2",
+  "failed": [
+    {
+      "file": "study-afternoon-1440w.webp",
+      "count": 2,
+      "size": [
+        1440,
+        900
+      ],
+      "sourceSize": [
+        1440,
+        900
+      ],
+      "sourceMax": 245,
+      "resizedMax": 245,
+      "webpMax": 255
+    },
+    {
+      "file": "study-morning-780w.webp",
+      "count": 1,
+      "size": [
+        780,
+        1688
+      ],
+      "sourceSize": [
+        780,
+        1688
+      ],
+      "sourceMax": 243,
+      "resizedMax": 243,
+      "webpMax": 251
+    },
+    {
+      "file": "study-noon-1440w.webp",
+      "count": 37,
+      "size": [
+        1440,
+        900
+      ],
+      "sourceSize": [
+        1440,
+        900
+      ],
+      "sourceMax": 246,
+      "resizedMax": 246,
+      "webpMax": 255
+    },
+    {
+      "file": "study-noon-780w.webp",
+      "count": 5,
+      "size": [
+        780,
+        1688
+      ],
+      "sourceSize": [
+        780,
+        1688
+      ],
+      "sourceMax": 244,
+      "resizedMax": 244,
+      "webpMax": 251
+    }
+  ],
+  "assets": {
+    "posterCount": 14,
+    "bytes": 566928,
+    "max": 56740,
+    "shareBytes": 37020
+  },
+  "disk": {
+    "startedAt": "2026-12-07T17:23:39.445966+08:00",
+    "cDriveDeltaBytes": 0,
+    "cDriveFreeDeltaBytes": 11055104,
+    "cTempHitBytes": 0,
+    "envRedirectOk": true,
+    "cWatchBytesBefore": {
+      "C:\\Users\\lanyangyang\\AppData\\Local\\npm-cache": 100481013,
+      "C:\\Users\\lanyangyang\\AppData\\Roaming\\npm-cache": 2077859,
+      "C:\\Users\\lanyangyang\\AppData\\Local\\ms-playwright": 0,
+      "C:\\Users\\lanyangyang\\AppData\\Local\\pip\\Cache": 66131581,
+      "C:\\Users\\lanyangyang\\AppData\\Local\\node-gyp": 130850844,
+      "C:\\Users\\lanyangyang\\.cache": 2857283202,
+      "C:\\Users\\lanyangyang\\.npm": 0
+    },
+    "cWatchBytesAfter": {
+      "C:\\Users\\lanyangyang\\AppData\\Local\\npm-cache": 100481013,
+      "C:\\Users\\lanyangyang\\AppData\\Roaming\\npm-cache": 2077859,
+      "C:\\Users\\lanyangyang\\AppData\\Local\\ms-playwright": 0,
+      "C:\\Users\\lanyangyang\\AppData\\Local\\pip\\Cache": 66131581,
+      "C:\\Users\\lanyangyang\\AppData\\Local\\node-gyp": 130850844,
+      "C:\\Users\\lanyangyang\\.cache": 2857283202,
+      "C:\\Users\\lanyangyang\\.npm": 0
+    },
+    "cTempHits": {},
+    "cFreeBytes": 29556277248,
+    "dFreeBytes": 107376390144
+  },
+  "budget": "已有工具，无新增依赖",
+  "sourceProductCommit": "8e84d5c"
+}

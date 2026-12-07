@@ -1,0 +1,41 @@
+{
+  "G2": {
+    "good": [
+      0,
+      0
+    ],
+    "bad": 1,
+    "badVerdict": "FAIL",
+    "verdict": "PASS"
+  },
+  "G3G4": {
+    "G3": {
+      "verdict": "PASS",
+      "badVerdict": "FAIL"
+    },
+    "G4": {
+      "verdict": "PASS",
+      "badVerdict": "FAIL"
+    }
+  },
+  "contrast": {
+    "threshold": 4.5,
+    "good": [
+      6.108165466820357,
+      6.1660522556170765
+    ],
+    "bad": 2.002180703890018,
+    "badVerdict": "FAIL",
+    "verdict": "PASS"
+  },
+  "FCP": {
+    "goodMediansMs": [
+      116,
+      32
+    ],
+    "differenceMs": 84,
+    "allowedMs": 20,
+    "original": "FAIL",
+    "candidateSamples": 0
+  }
+}

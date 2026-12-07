@@ -35,7 +35,7 @@ export async function mountModel(id, bytes, signal, {ledger,host}, viewFor, conf
     if (/_Hit$|Shadow_Sweep/.test(node.name)) node.visible=false;
   });
   signal.throwIfAborted();
-  const fitPlate=await configure?.({gltf,ledger,bytes,signal,host});
+  const fitPlate=await configure?.({gltf,ledger,bytes,signal,host,backdrop});
   signal.throwIfAborted();
   const camera = new T.PerspectiveCamera(36,1,.015,35);
   const key = new T.DirectionalLight();
@@ -70,7 +70,7 @@ export async function mountModel(id, bytes, signal, {ledger,host}, viewFor, conf
     const width = Math.max(1,canvas.clientWidth), height = Math.max(1,canvas.clientHeight);
 
     const spec=viewFor(width/height);
-    fitPlate?.(width/height);
+
     camera.fov=spec.fov;
     camera.aspect=width/height;
     camera.position.fromArray(spec.eye);
@@ -82,6 +82,7 @@ export async function mountModel(id, bytes, signal, {ledger,host}, viewFor, conf
     target.add(right);
     camera.lookAt(target);
     camera.updateProjectionMatrix();
+    fitPlate?.(width, height, camera);
     host.pipeline.render(scene,camera,key,width,height);
     return canvas;
   }
