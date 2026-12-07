@@ -1,0 +1,39 @@
+#realm-root { display: none; }
+@font-face { font-family: "V18 Display Boot"; src: url("/fonts/F6-400/F6-400-first.woff2") format("woff2"); font-display: swap; unicode-range: U+4F53, U+624B, U+7ACB, U+8BB0; }
+@font-face { font-family: "V18 Display Fallback"; src: local("Microsoft YaHei"), local("PingFang SC"), local("Noto Sans CJK SC"); size-adjust: 80%; ascent-override: 110%; descent-override: 15%; line-gap-override: 0%; }
+@font-face { font-family: "V18 Fraunces Boot"; src: url("/fonts/F4-400i/F4-400i-first.woff2") format("woff2"); font-style: italic; font-display: swap; unicode-range: U+20, U+52, U+54, U+61, U+64, U+65, U+67, U+68, U+69, U+6D, U+6E, U+6F; }
+@font-face { font-family: "V18 Fraunces Fallback"; src: local("Georgia Italic"), local("Liberation Serif Italic"); font-style: italic; size-adjust: 96%; ascent-override: 106%; descent-override: 26%; line-gap-override: 0%; }
+html[data-v18-realm] #realm-root { display: block; }
+html[data-v18-realm] body { margin: 0; }
+.realm-page *, .realm-page *::before, .realm-page *::after { box-sizing: border-box; }
+.realm-page { min-height: 100svh; background: var(--realm-paper, var(--gallery-boot-bg)); color: var(--realm-ink); font-family: "V18 Fangsong", serif; }
+.realm-page .realm-stage { position: relative; height: calc(100svh - 124px); min-height: 280px; overflow: hidden; background: var(--gallery-boot-bg); }
+.realm-stage > canvas { display: block; width: 100%; height: 100%; }
+.realm-poster { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; pointer-events: none; opacity: 0; }
+.realm-poster[data-decoded] { opacity: 1; }
+.realm-poster[data-revealed] { opacity: 0; visibility: hidden; transition: opacity 400ms linear, visibility 0ms linear 400ms; }
+.realm-menu { height: 124px; display: flex; align-items: center; justify-content: space-between; padding: 16px clamp(20px, 5vw, 80px); gap: 24px; }
+.realm-menu h1 { margin: 0; white-space: nowrap; font: 400 clamp(25px, 3vw, 44px)/1.05 "V18 Display Boot", "V18 Display", "V18 Display Fallback", "Microsoft YaHei", serif; transition: opacity 320ms linear; }
+.realm-menu h1[data-leaving=true] { opacity: 0; transition-duration: 390ms; }
+.realm-menu h1 span { display: block; margin-top: .22em; font: italic .72em/1.2 "V18 Fraunces Boot", "V18 Fraunces", "V18 Fraunces Fallback", Georgia, serif; letter-spacing: .08em; }
+.realm-menu nav { display: flex; gap: clamp(8px, 2vw, 32px); align-items: center; }
+.realm-menu form { margin: 0; }
+.realm-menu button { padding: 0; border: 0; border-bottom: 1px solid transparent; background: none; color: inherit; font: inherit; min-height: 44px; cursor: pointer; white-space: nowrap; }
+.realm-menu button[aria-current=page] { border-color: var(--realm-accent); }
+.realm-page :focus-visible { outline: 2px solid var(--realm-accent); outline-offset: 3px; }
+.realm-page[data-programmatic=true] .realm-menu button:focus-visible { outline: none; }
+.realm-options { padding: 12px clamp(18px, 5vw, 80px); }
+.realm-reader { position: fixed; inset: 0; z-index: 5; background: var(--realm-paper); color: var(--realm-ink); padding: clamp(24px, 8vw, 100px); }
+.realm-reader[data-read=true] { position: static; }
+.realm-reader a { color: inherit; display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 760px) {
+  #realm-root .realm-page .realm-stage { height: calc(100svh - 145px); }
+  .realm-menu { height: 145px; align-items: start; flex-direction: column; gap: 6px; padding: 14px 18px; }
+  .realm-menu nav { width: 100%; justify-content: space-between; gap: 5px; }
+  .realm-menu button { font-size: 16px; }
+  .realm-menu h1[data-leaving=true] { transition-duration: 330ms; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .realm-menu h1, .realm-menu h1[data-leaving=true] { opacity: 1; transition: none; }
+  .realm-poster[data-revealed] { transition: none; }
+}

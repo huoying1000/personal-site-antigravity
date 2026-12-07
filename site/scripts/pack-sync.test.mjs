@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, copyFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { testEnvironment } from './test-environment.mjs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
@@ -32,7 +32,8 @@ const postcard = { schema: 'v18/postcards@1', updated: date, items: [{ id: 'pc-2
 const config = { schema: 'v18/postbox-config@1', mode: 'static', endpoint: '', mailto: '' };
 
 function fixture() {
-  const repo = mkdtempSync(join(tmpdir(), 'v18-packs-'));
+  const env = testEnvironment();
+  const repo = mkdtempSync(join(env.TMP, 'v18-packs-'));
   function put(rel, data) {
     const path = join(repo, rel);
     mkdirSync(dirname(path), { recursive: true });
@@ -58,7 +59,7 @@ function fixture() {
   const content = (name, data) => put('site/content-packs/' + name, data);
   content('postbox.config.json', config);
   const run = (code = 0, ...args) => {
-    const r = spawnSync(process.execPath, [launcher, '--repo-root', repo, ...args], { encoding: 'utf8' });
+    const r = spawnSync(process.execPath, [launcher, '--repo-root', repo, ...args], { env, encoding: 'utf8' });
     assert.equal(r.status, code, r.stderr || r.stdout);
     return r;
   };

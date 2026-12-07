@@ -16,6 +16,7 @@ $variables = @{
     PLAYWRIGHT_BROWSERS_PATH = Join-Path $cacheRoot 'playwright'
     TEMP = Join-Path $cacheRoot 'tmp'
     TMP = Join-Path $cacheRoot 'tmp'
+    TMPDIR = Join-Path $cacheRoot 'tmp'
     PIP_CACHE_DIR = Join-Path $cacheRoot 'pip'
     PYTHONPYCACHEPREFIX = Join-Path $cacheRoot 'pycache'
     V18_BLENDER_TEMP = Join-Path $cacheRoot 'tmp/blender'

@@ -1,0 +1,120 @@
+{
+  "positive": [
+    {
+      "sample": "missing",
+      "TMP": "D:\\CodexSiteHandoff\\website-cache\\tmp",
+      "TEMP": "D:\\CodexSiteHandoff\\website-cache\\tmp",
+      "TMPDIR": "D:\\CodexSiteHandoff\\website-cache\\tmp",
+      "actual": "D:\\CodexSiteHandoff\\website-cache\\tmp",
+      "writable": true
+    },
+    {
+      "sample": "stale",
+      "TMP": "D:\\CodexSiteHandoff\\website-cache\\tmp",
+      "TEMP": "D:\\CodexSiteHandoff\\website-cache\\tmp",
+      "TMPDIR": "D:\\CodexSiteHandoff\\website-cache\\tmp",
+      "actual": "D:\\CodexSiteHandoff\\website-cache\\tmp",
+      "writable": true
+    }
+  ],
+  "negative": [
+    {
+      "key": "TMP",
+      "value": "",
+      "verdict": "FAIL",
+      "expected": true
+    },
+    {
+      "key": "TMP",
+      "value": "C:/simulated",
+      "verdict": "FAIL",
+      "expected": true
+    },
+    {
+      "key": "TMP",
+      "value": "E:/simulated",
+      "verdict": "FAIL",
+      "expected": true
+    },
+    {
+      "key": "TMP",
+      "value": "D:relative",
+      "verdict": "FAIL",
+      "expected": true
+    },
+    {
+      "key": "TEMP",
+      "value": "",
+      "verdict": "FAIL",
+      "expected": true
+    },
+    {
+      "key": "TEMP",
+      "value": "C:/simulated",
+      "verdict": "FAIL",
+      "expected": true
+    },
+    {
+      "key": "TEMP",
+      "value": "E:/simulated",
+      "verdict": "FAIL",
+      "expected": true
+    },
+    {
+      "key": "TEMP",
+      "value": "D:relative",
+      "verdict": "FAIL",
+      "expected": true
+    },
+    {
+      "key": "TMPDIR",
+      "value": "",
+      "verdict": "FAIL",
+      "expected": true
+    },
+    {
+      "key": "TMPDIR",
+      "value": "C:/simulated",
+      "verdict": "FAIL",
+      "expected": true
+    },
+    {
+      "key": "TMPDIR",
+      "value": "E:/simulated",
+      "verdict": "FAIL",
+      "expected": true
+    },
+    {
+      "key": "TMPDIR",
+      "value": "D:relative",
+      "verdict": "FAIL",
+      "expected": true
+    },
+    {
+      "key": "actual",
+      "value": "",
+      "verdict": "FAIL",
+      "expected": true
+    },
+    {
+      "key": "actual",
+      "value": "C:/simulated",
+      "verdict": "FAIL",
+      "expected": true
+    },
+    {
+      "key": "actual",
+      "value": "E:/simulated",
+      "verdict": "FAIL",
+      "expected": true
+    },
+    {
+      "key": "actual",
+      "value": "D:relative",
+      "verdict": "FAIL",
+      "expected": true
+    }
+  ],
+  "simulatedNoIO": true,
+  "verdict": "PASS"
+}

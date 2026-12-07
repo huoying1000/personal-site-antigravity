@@ -1,7 +1,5 @@
 import {WebGLRenderTarget, HalfFloatType, PCFShadowMap} from 'three';
-import {SMAAPass} from 'three/addons/postprocessing/SMAAPass.js';
-import {FXAAPass} from 'three/addons/postprocessing/FXAAPass.js';
-import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {passes} from './tier-passes.mjs';
 import {quality} from './tier-probe.mjs';
 
 // These passes belong to the renderer, so crossing realms retains the same buffers.
@@ -23,8 +21,8 @@ export function createTierRenderer(renderer) {
     if(spec.aa) {
       source=new WebGLRenderTarget(1,1,{type:HalfFloatType,samples:0});
       output=new WebGLRenderTarget(1,1,{type:HalfFloatType,samples:0,depthBuffer:false});
-      aa=spec.aa==='SMAA' ? new SMAAPass() : new FXAAPass();
-      display=new OutputPass();
+      aa=spec.aa==='SMAA' ? new passes.SMAAPass() : new passes.FXAAPass();
+      display=new passes.OutputPass();
     }
   }
   return {apply,dispose,render(scene,camera,key,width,height) {

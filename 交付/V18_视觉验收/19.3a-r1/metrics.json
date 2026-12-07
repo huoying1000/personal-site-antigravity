@@ -1,0 +1,1259 @@
+{
+  "g1Profiles": {
+    "NET-A": {
+      "fcpMs": {
+        "median": 192,
+        "min": 180,
+        "max": 344,
+        "limit": 200,
+        "samples": [
+          344,
+          196,
+          192,
+          192,
+          180
+        ]
+      },
+      "posterMs": {
+        "median": 191.19999998807907,
+        "min": 180.2000000178814,
+        "max": 292.80000001192093,
+        "limit": 500,
+        "samples": [
+          292.80000001192093,
+          206.90000000596046,
+          189.39999997615814,
+          191.19999998807907,
+          180.2000000178814
+        ]
+      },
+      "domEntryMs": {
+        "median": 154.7999999821186,
+        "min": 142.69999998807907,
+        "max": 173.19999998807907,
+        "limit": 600,
+        "samples": [
+          142.69999998807907,
+          173.19999998807907,
+          154.7999999821186,
+          160,
+          150
+        ]
+      },
+      "firstFrameMs": {
+        "median": 1144.5999999940395,
+        "min": 1124,
+        "max": 1150.0999999940395,
+        "limit": 1200,
+        "samples": [
+          1124,
+          1150.0999999940395,
+          1145.5999999940395,
+          1133.0999999940395,
+          1144.5999999940395
+        ]
+      },
+      "cls": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "limit": 0.02,
+        "samples": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "longTasks": {
+        "median": 2,
+        "min": 2,
+        "max": 2,
+        "limit": 2,
+        "samples": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    },
+    "NET-M": {
+      "fcpMs": {
+        "median": 340,
+        "min": 332,
+        "max": 372,
+        "limit": 400,
+        "samples": [
+          372,
+          336,
+          344,
+          340,
+          332
+        ]
+      },
+      "posterMs": {
+        "median": 453,
+        "min": 437.80000001192093,
+        "max": 517.2999999821186,
+        "limit": 900,
+        "samples": [
+          517.2999999821186,
+          437.80000001192093,
+          478.19999998807907,
+          453,
+          440
+        ]
+      },
+      "domEntryMs": {
+        "median": 237.40000000596046,
+        "min": 233.60000002384186,
+        "max": 243.19999998807907,
+        "limit": 1100,
+        "samples": [
+          243.19999998807907,
+          237.40000000596046,
+          240.09999999403954,
+          233.7999999821186,
+          233.60000002384186
+        ]
+      },
+      "firstFrameMs": {
+        "median": 1545.9000000059605,
+        "min": 1523.7000000178814,
+        "max": 1600.7999999821186,
+        "limit": 2500,
+        "samples": [
+          1600.7999999821186,
+          1524.800000011921,
+          1598.0999999940395,
+          1545.9000000059605,
+          1523.7000000178814
+        ]
+      },
+      "cls": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "limit": 0.02,
+        "samples": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "longTasks": {
+        "median": 4,
+        "min": 4,
+        "max": 4,
+        "limit": 4,
+        "samples": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      }
+    },
+    "NET-S": {
+      "fcpMs": {
+        "median": 516,
+        "min": 488,
+        "max": 532,
+        "limit": 900,
+        "samples": [
+          516,
+          488,
+          532,
+          508,
+          520
+        ]
+      },
+      "posterMs": {
+        "median": 1005.5,
+        "min": 990,
+        "max": 1015.2999999821186,
+        "limit": 1500,
+        "samples": [
+          1015.2999999821186,
+          990,
+          1005.5,
+          998.9000000059605,
+          1014.1999999880791
+        ]
+      },
+      "domEntryMs": {
+        "median": 391.19999998807907,
+        "min": 369.30000001192093,
+        "max": 401.90000000596046,
+        "limit": 2000,
+        "samples": [
+          401.90000000596046,
+          369.30000001192093,
+          401.80000001192093,
+          382.5,
+          391.19999998807907
+        ]
+      },
+      "firstFrameMs": {
+        "median": null,
+        "min": null,
+        "max": null,
+        "limit": null,
+        "samples": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "cls": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "limit": 0.02,
+        "samples": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "longTasks": {
+        "median": 3,
+        "min": 3,
+        "max": 3,
+        "limit": 4,
+        "samples": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      }
+    }
+  },
+  "g1Failures": {
+    "NET-A": [],
+    "NET-M": [],
+    "NET-S": []
+  },
+  "firstScreenBytes": {
+    "NET-A": {
+      "max": {
+        "indexHtml": 4035,
+        "shellJS": 70540,
+        "externalCSS": 657,
+        "poster": 48640,
+        "fonts": 5344,
+        "threeAndMeshopt": 146473,
+        "provisionalStudy": 187082,
+        "motion": 0,
+        "total": 538197
+      },
+      "limits": {
+        "indexHtml": 30000,
+        "shellJS": 120000,
+        "externalCSS": 45000,
+        "poster": 140000,
+        "fonts": 60000,
+        "threeAndMeshopt": 200000,
+        "provisionalStudy": 1090000,
+        "motion": 0,
+        "total": 1685000
+      },
+      "runs": [
+        {
+          "indexHtml": 4035,
+          "shellJS": 70540,
+          "externalCSS": 657,
+          "poster": 48640,
+          "fonts": 5344,
+          "threeAndMeshopt": 146473,
+          "provisionalStudy": 187082,
+          "motion": 0,
+          "total": 538197
+        },
+        {
+          "indexHtml": 4035,
+          "shellJS": 70540,
+          "externalCSS": 657,
+          "poster": 48640,
+          "fonts": 5344,
+          "threeAndMeshopt": 146473,
+          "provisionalStudy": 187082,
+          "motion": 0,
+          "total": 538197
+        },
+        {
+          "indexHtml": 4035,
+          "shellJS": 70540,
+          "externalCSS": 657,
+          "poster": 48640,
+          "fonts": 5344,
+          "threeAndMeshopt": 146473,
+          "provisionalStudy": 187082,
+          "motion": 0,
+          "total": 538197
+        },
+        {
+          "indexHtml": 4035,
+          "shellJS": 70540,
+          "externalCSS": 657,
+          "poster": 48640,
+          "fonts": 5344,
+          "threeAndMeshopt": 146473,
+          "provisionalStudy": 187082,
+          "motion": 0,
+          "total": 538197
+        },
+        {
+          "indexHtml": 4035,
+          "shellJS": 70540,
+          "externalCSS": 657,
+          "poster": 48640,
+          "fonts": 5344,
+          "threeAndMeshopt": 146473,
+          "provisionalStudy": 187082,
+          "motion": 0,
+          "total": 538197
+        }
+      ],
+      "failures": []
+    },
+    "NET-M": {
+      "max": {
+        "indexHtml": 4035,
+        "shellJS": 70540,
+        "externalCSS": 657,
+        "poster": 35766,
+        "fonts": 5344,
+        "threeAndMeshopt": 146473,
+        "provisionalStudy": 137832,
+        "motion": 0,
+        "total": 438696
+      },
+      "limits": {
+        "indexHtml": 30000,
+        "shellJS": 120000,
+        "externalCSS": 45000,
+        "poster": 140000,
+        "fonts": 60000,
+        "threeAndMeshopt": 200000,
+        "provisionalStudy": 790000,
+        "motion": 0,
+        "total": 1385000
+      },
+      "runs": [
+        {
+          "indexHtml": 4035,
+          "shellJS": 70540,
+          "externalCSS": 657,
+          "poster": 35766,
+          "fonts": 5344,
+          "threeAndMeshopt": 146473,
+          "provisionalStudy": 137832,
+          "motion": 0,
+          "total": 438696
+        },
+        {
+          "indexHtml": 4035,
+          "shellJS": 70540,
+          "externalCSS": 657,
+          "poster": 35766,
+          "fonts": 5344,
+          "threeAndMeshopt": 146473,
+          "provisionalStudy": 137832,
+          "motion": 0,
+          "total": 438696
+        },
+        {
+          "indexHtml": 4035,
+          "shellJS": 70540,
+          "externalCSS": 657,
+          "poster": 35766,
+          "fonts": 5344,
+          "threeAndMeshopt": 146473,
+          "provisionalStudy": 137832,
+          "motion": 0,
+          "total": 438696
+        },
+        {
+          "indexHtml": 4035,
+          "shellJS": 70540,
+          "externalCSS": 657,
+          "poster": 35766,
+          "fonts": 5344,
+          "threeAndMeshopt": 146473,
+          "provisionalStudy": 137832,
+          "motion": 0,
+          "total": 438696
+        },
+        {
+          "indexHtml": 4035,
+          "shellJS": 70540,
+          "externalCSS": 657,
+          "poster": 35766,
+          "fonts": 5344,
+          "threeAndMeshopt": 146473,
+          "provisionalStudy": 137832,
+          "motion": 0,
+          "total": 438696
+        }
+      ],
+      "failures": []
+    },
+    "NET-S": {
+      "max": {
+        "indexHtml": 4035,
+        "shellJS": 70540,
+        "externalCSS": 0,
+        "poster": 35766,
+        "fonts": 5344,
+        "threeAndMeshopt": 146473,
+        "provisionalStudy": 137832,
+        "motion": 0,
+        "total": 434737
+      },
+      "limits": {
+        "indexHtml": 30000,
+        "shellJS": 120000,
+        "externalCSS": 45000,
+        "poster": 140000,
+        "fonts": 60000,
+        "threeAndMeshopt": 200000,
+        "provisionalStudy": 790000,
+        "motion": 0,
+        "total": 1385000
+      },
+      "runs": [
+        {
+          "indexHtml": 4035,
+          "shellJS": 70540,
+          "externalCSS": 0,
+          "poster": 35766,
+          "fonts": 5344,
+          "threeAndMeshopt": 146473,
+          "provisionalStudy": 137832,
+          "motion": 0,
+          "total": 434737
+        },
+        {
+          "indexHtml": 4035,
+          "shellJS": 70540,
+          "externalCSS": 0,
+          "poster": 35766,
+          "fonts": 5344,
+          "threeAndMeshopt": 146473,
+          "provisionalStudy": 137832,
+          "motion": 0,
+          "total": 434737
+        },
+        {
+          "indexHtml": 4035,
+          "shellJS": 70540,
+          "externalCSS": 0,
+          "poster": 35766,
+          "fonts": 5344,
+          "threeAndMeshopt": 146473,
+          "provisionalStudy": 137832,
+          "motion": 0,
+          "total": 434737
+        },
+        {
+          "indexHtml": 4035,
+          "shellJS": 70540,
+          "externalCSS": 0,
+          "poster": 35766,
+          "fonts": 5344,
+          "threeAndMeshopt": 146473,
+          "provisionalStudy": 137832,
+          "motion": 0,
+          "total": 434737
+        },
+        {
+          "indexHtml": 4035,
+          "shellJS": 70540,
+          "externalCSS": 0,
+          "poster": 35766,
+          "fonts": 5344,
+          "threeAndMeshopt": 146473,
+          "provisionalStudy": 137832,
+          "motion": 0,
+          "total": 434737
+        }
+      ],
+      "failures": []
+    }
+  },
+  "studyBytesByPeriod": {
+    "late_night": {
+      "wide": 173614,
+      "narrow": 127694
+    },
+    "predawn": {
+      "wide": 198158,
+      "narrow": 137706
+    },
+    "morning": {
+      "wide": 224996,
+      "narrow": 138204
+    },
+    "noon": {
+      "wide": 229124,
+      "narrow": 136712
+    },
+    "afternoon": {
+      "wide": 243366,
+      "narrow": 143076
+    },
+    "dusk": {
+      "wide": 240454,
+      "narrow": 143820
+    },
+    "night": {
+      "wide": 187082,
+      "narrow": 137832
+    }
+  },
+  "manifest": {
+    "staticChunks": [
+      "assets/preload-helper-CRzLMJPS.js",
+      "assets/rolldown-runtime-WkwZ5CU-.js",
+      "assets/room-c2-BnDfzb7n.js",
+      "assets/space-routes-Cd9pTgUq.js",
+      "assets/study-assets-Cw3mYjaM.js",
+      "assets/v18-routes-BsZCyK8p.js",
+      "assets/vendor-react-D30i__oY.js",
+      "assets/index-Cps-VTQj.js"
+    ],
+    "forbidden": [],
+    "verdict": "PASS"
+  },
+  "G1": "PASS",
+  "aigc": {
+    "totalBytes": 394766,
+    "candidates": 36,
+    "selected": 8,
+    "normalCount": 4,
+    "exlibris": 12,
+    "postmarks": 6,
+    "stubs": 4,
+    "printFiles": 16,
+    "manifestEntries": 62,
+    "deterministic": true,
+    "registryComplete": true,
+    "licenseIntegration": true,
+    "testsPassed": 5,
+    "normals": {
+      "paper-cotton": {
+        "slopeDeg": 2.7548250070075406,
+        "errorDeg": 1.1490499448567388,
+        "seamRows": 0.7961001882659782,
+        "seamColumns": 1.1340680798042908
+      },
+      "paper-laid": {
+        "slopeDeg": 2.807438614170625,
+        "errorDeg": 0.9442055962950542,
+        "seamRows": 0.8228609065991258,
+        "seamColumns": 1.399821784397531
+      },
+      "linen": {
+        "slopeDeg": 7.396236756376509,
+        "errorDeg": 1.2797982206446492,
+        "seamRows": 0.5212680438994044,
+        "seamColumns": 0.5786835534389806
+      },
+      "kraft": {
+        "slopeDeg": 5.265010141438609,
+        "errorDeg": 1.1518251479225308,
+        "seamRows": 0.5657849504043937,
+        "seamColumns": 0.9929030438534332
+      }
+    },
+    "maxErrorDeg": 1.2797982206446492,
+    "maxSeamRatio": 1.399821784397531,
+    "sampleSha256": "bd7a4bfad8e2a10b8150994daf0c81870455e934046902fb21de729845a265b5",
+    "selectedIds": [
+      "aigc-print-linocut-leaf-1807",
+      "aigc-print-linocut-shelf-1804",
+      "aigc-print-linocut-stars-1810",
+      "aigc-print-linocut-window-1801",
+      "aigc-print-screenprint-leaf-1819",
+      "aigc-print-screenprint-shelf-1816",
+      "aigc-print-screenprint-stars-1822",
+      "aigc-print-screenprint-window-1813"
+    ]
+  },
+  "ephemera": {
+    "renderCount": 14,
+    "maxRenderBytes": 17408,
+    "totalBytes": 188662,
+    "ocrCharacters": 0,
+    "deterministic": true,
+    "transparency": true,
+    "aigcTestsPassed": 6,
+    "curateTestsPassed": 5,
+    "assetsHttpAndShaVerified": 14,
+    "sampleSha256": "10e6e15a6fef14849717f8cc76e5b221c398376ccbf59c3d922462b1dafb06d6",
+    "minInkContrast": 9.215891376240961,
+    "svgInkContrast": 8.471812327116895,
+    "pairs": 14,
+    "zoomProofs": 3,
+    "encodingAttempts": [
+      {
+        "quality": 85,
+        "longEdge": 800,
+        "totalSiteBytes": 3556363,
+        "maxFileBytes": 24258
+      },
+      {
+        "quality": 75,
+        "longEdge": 800,
+        "totalSiteBytes": 3472055,
+        "maxFileBytes": 17408
+      }
+    ],
+    "highlightReview": {
+      "lightCount": 10,
+      "maxWebpChannel": 236,
+      "maxWebpDiagonalDelta": 5.787399999999991,
+      "minWebpInkContrast": 9.215891376240961,
+      "clippedPixels": 0,
+      "table": "交付/V18_视觉验收/18.4-r1b/highlight-review.md",
+      "scene": {
+        "transform": "AgX",
+        "look": "AgX - Very High Contrast",
+        "exposureEV": -1.58,
+        "ticketExposureEV": -0.6,
+        "lightHorizontalDistanceM": 0.52,
+        "lightDiameterM": 0.43,
+        "lightPowerW": 10.6,
+        "lightAngleDeg": 35,
+        "samples": 64
+      }
+    }
+  },
+  "curated": {
+    "candidateCounts": {
+      "study": 12,
+      "flora": 12,
+      "stars": 12,
+      "objects": 12
+    },
+    "total": 48,
+    "minPerGroup": 12,
+    "textureCandidateCounts": {
+      "paper-cotton": 3,
+      "paper-laid": 3,
+      "linen": 3,
+      "kraft": 3
+    },
+    "selected": null,
+    "siteFiles": 40,
+    "sourceNotes": "CMA CC0 and Rijksmuseum Public Domain Mark (recorded individually)",
+    "sampleSha256": "e73578df6f90084bbc25efabd2a1ea20f7738f7ca5b8741cdb86719ad30e4611",
+    "sampleDimensions": [
+      2400,
+      4181
+    ],
+    "testsPassed": 5,
+    "transfer": {
+      "files": 71,
+      "bytes": 312826240,
+      "note": "预筛临时传输副本已释放。入围稿保留馆方原图地址与 SHA-256；选定后按需下载并逐字节核对。既有快照、回退预览、验收证据保留。"
+    },
+    "pending": [],
+    "catalogEntries": 48,
+    "catalogLock": "交付/V18_素材候选/prints.lock.json",
+    "catalogSha256": "3c360538e3d41830321c95f9de20c9a63e163ef13471860629edb4943d558fb9",
+    "wallSelection": [
+      "print-rijks-rpp1953185",
+      "print-rijks-rpp19133589",
+      "print-rijks-rpp2004508a2",
+      "print-cma-1955144",
+      "print-rijks-rppob83136",
+      "print-rijks-rppao29112",
+      "print-rijks-rppob39617",
+      "print-rijks-rppob50830"
+    ],
+    "materialSelection": {
+      "paper-cotton": {
+        "id": "Paper001",
+        "reason": "浅象牙底细纤维起伏均匀柔和，掠射光下呈细密棉浆纸颗粒而不干扰思源宋体与 Fraunces 字面；无大块折痕或暗斑，平铺不易显重复；中性浅底与群青、胭脂、黛青等矿色墙面反差利落。",
+        "url": "https://ambientcg.com/view?id=Paper001",
+        "license": "CC0-1.0",
+        "sourceTechnique": "Approximation"
+      },
+      "paper-laid": {
+        "id": "Paper004",
+        "reason": "三候选中唯一具备清晰均匀横帘直纹的实拍图，掠射光下细棱起伏规整耐看；纹理频率细密一致，平铺无明显块状重复；浅暖香色调与朱雀仿宋、霞鹜文楷及香色、蜜棕、黛青色板自然衔接。",
+        "url": "https://ambientcg.com/view?id=Paper004",
+        "license": "CC0-1.0",
+        "sourceTechnique": "Approximation"
+      },
+      "linen": {
+        "id": "rough_linen",
+        "reason": "平纹经纬编织带天然麻纱粗节，掠射光下有真实织物微起伏而无 `Fabric061` 的机械网点或 `Fabric082A` 的光滑化纤感；平铺无生硬接缝；亚麻肌理与思源宋体、IBM Plex Mono 及群青、黛青、蜜棕精装书脊匹配。",
+        "url": "https://polyhaven.com/a/rough_linen",
+        "license": "CC0-1.0",
+        "sourceTechnique": "按 Poly Haven 官方页登记"
+      },
+      "kraft": {
+        "id": "Paper002",
+        "reason": "保留细碎天然纤维杂点与克制哑光微起伏，掠射光下呈档案牛皮卡纸触感，避开 `Paper005` 重折痕带来的平铺重复与字面扭曲；颗粒分布均匀；暖灰香底能衬清霞鹜文楷手写与 IBM Plex Mono 编号，配蜜棕、胭脂、黛青皆稳。",
+        "url": "https://ambientcg.com/view?id=Paper002",
+        "license": "CC0-1.0",
+        "sourceTechnique": "Approximation"
+      }
+    },
+    "curatedSiteBytes": 3156832,
+    "aigcAndCuratedSiteBytes": 3472055,
+    "siteLimitBytes": 3500000,
+    "previewReceipt": "交付/V18_视觉验收/18.4-r1a/selected-review.json",
+    "maxPrintDeltaE": 2.980406487350756,
+    "failedPrints": [],
+    "printGate": "PASS",
+    "maxPrintMeanLabDeltaE": 0.37840028704672174,
+    "materialSlotAudit": "material-slots.json",
+    "rework": {
+      "paperLaid": "Paper002",
+      "kraft": "Paper004",
+      "seamRatioMax": 1.4243427515029907,
+      "mapsHttpAndShaVerified": 12,
+      "reviewSha256": "601c2bd4a3040f403418ae0c12f0443395a406030c9b48ac918fa79c150cf950"
+    }
+  },
+  "inheritedVolumeOneEvidence": "Gate 18 asset, licence and image validation carried forward. No curated or AIGC sources changed.",
+  "stage": "19.3a-r1",
+  "commit": "aa284955faa91033559a1deb4b753af745503fbb",
+  "commitKind": "candidate worktree base",
+  "round": "19.3a-r1-01",
+  "buildSHA256": "8ad96e6b9fac8bed0524281ef20c85d3626deca5b614a3fc5b02114db7eefe6f",
+  "snapshot": "V18_19.3a-r1_first-screen",
+  "snapshotBase": "V18_19.3a_first-screen",
+  "status": "CONSTITUTION-CONFLICT",
+  "candidateOnly": true,
+  "browser": "158.0.4370.61",
+  "tier": "lite",
+  "viewport": {
+    "NET-A": [
+      20,
+      20,
+      1,
+      1440,
+      900,
+      1
+    ],
+    "NET-M": [
+      10,
+      40,
+      4,
+      390,
+      844,
+      3
+    ],
+    "NET-S": [
+      1.6,
+      150,
+      4,
+      390,
+      844,
+      3
+    ]
+  },
+  "threeRequestedMetrics": {
+    "NET-A-firstFrameMs": {
+      "median": 1144.5999999940395,
+      "min": 1124,
+      "max": 1150.0999999940395,
+      "limit": 1200,
+      "samples": [
+        1124,
+        1150.0999999940395,
+        1145.5999999940395,
+        1133.0999999940395,
+        1144.5999999940395
+      ]
+    },
+    "NET-M-longTasks": {
+      "median": 4,
+      "min": 4,
+      "max": 4,
+      "limit": 4,
+      "samples": [
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    "NET-M-night-studyBytes": {
+      "max": 137832,
+      "limit": 790000,
+      "samples": [
+        137832,
+        137832,
+        137832,
+        137832,
+        137832
+      ]
+    }
+  },
+  "posterMs": {
+    "NET-A": 191.19999998807907,
+    "NET-M": 453,
+    "NET-S": 1005.5
+  },
+  "domEntryMs": {
+    "NET-A": 154.7999999821186,
+    "NET-M": 237.40000000596046,
+    "NET-S": 391.19999998807907
+  },
+  "firstFrameMs": {
+    "NET-A": 1144.5999999940395,
+    "NET-M": 1545.9000000059605,
+    "NET-S": null
+  },
+  "tris": 54194,
+  "drawCalls": 4,
+  "textureMiB": null,
+  "gpuResidentMiB": null,
+  "handoffPeakMiB": null,
+  "frameWorkP95": null,
+  "ledgerAfterRelease": [
+    {
+      "realm": "study",
+      "counts": {},
+      "cover": true,
+      "time": 3977.5999999940395
+    },
+    {
+      "realm": "conservatory",
+      "counts": {},
+      "cover": true,
+      "time": 4399.699999988079
+    }
+  ],
+  "rafPer10sIdle": null,
+  "contrastMin": 11.057,
+  "contrastSource": "19.1b-r1 verified palette ink/paper; identical tokens for quality labels",
+  "overflowX": 0,
+  "minTouchPx": 44,
+  "protected160": "160/160",
+  "protectedSha": "183fd4f8a02752054a05751b9d30341c54aeac659314e0af830accceca3d76f0",
+  "routes": "v17-regression-pass",
+  "routeCounts": {
+    "v17": 14,
+    "mappedPass": 32,
+    "mappedTotal": 32,
+    "mapped404": 0
+  },
+  "faults": {
+    "manualPaperFocus": "FAIL",
+    "desktopAndMobile": "manual-quality-focus.json",
+    "originalCandidate": "manual-quality-focus-original.json",
+    "noScript": {
+      "visible": true,
+      "focused": true,
+      "target": "http://127.0.0.1:4476/stories.html",
+      "http": 200,
+      "textLength": 660
+    },
+    "v18ForcedRead": {
+      "host": "READ_ONLY",
+      "graphics": {
+        "buffer": [
+          300,
+          150
+        ],
+        "live": false,
+        "shadow": null,
+        "shadowEnabled": null,
+        "gpuTimer": false
+      },
+      "posterVisible": true,
+      "frames": 0
+    }
+  },
+  "G2": "PASS",
+  "G3": "no current final verdict",
+  "G4": "FAIL: manual paper-mode focus regression",
+  "build": {
+    "errors": 0,
+    "base": "./",
+    "chunkWarnings": 0,
+    "files": 993,
+    "sha256": "8ad96e6b9fac8bed0524281ef20c85d3626deca5b614a3fc5b02114db7eefe6f"
+  },
+  "tests": {
+    "passed": 22,
+    "skipped": 0,
+    "failed": 0
+  },
+  "packTests": {
+    "passed": 16,
+    "skipped": 0,
+    "failed": 0
+  },
+  "packSync": {
+    "exit": 0,
+    "mode": "check",
+    "entries": 0,
+    "schemaCount": 10,
+    "protectedSha": "183fd4f8a02752054a05751b9d30341c54aeac659314e0af830accceca3d76f0",
+    "postboxMode": "static",
+    "authorizedOn": null,
+    "searchDocs": 202,
+    "searchGzipBytes": 11749,
+    "privacySegments": 553,
+    "searchTruncated": 0,
+    "answersGzipBytes": 0,
+    "maxImage1600Bytes": 0,
+    "totalBytes": 48706,
+    "added": 0,
+    "updated": 0,
+    "deleted": 0,
+    "firstScreenFontBytes": 5344,
+    "fontBytes": {
+      "F1-400": 622864,
+      "F2-400": 184598,
+      "F3-400": 934894,
+      "F4-400": 11809,
+      "F4-400i": 21772,
+      "F5-400": 20090,
+      "F6-400": 58359
+    },
+    "fontFamilies": 6,
+    "fontsBytes": 1865659,
+    "missingGlyphs": {
+      "F1-400": [
+        "U+2705",
+        "U+1F494",
+        "U+1F4A9",
+        "U+1F52A",
+        "U+1FAE1"
+      ],
+      "F2-400": [
+        "U+FF0B",
+        "U+FF1D"
+      ],
+      "F3-400": [],
+      "F4-400": [],
+      "F4-400i": [],
+      "F5-400": [],
+      "F6-400": []
+    },
+    "subsetAttempts": [
+      {
+        "firstScreenFontBytes": 5344,
+        "fontBytes": {
+          "F1-400": 622864,
+          "F2-400": 184598,
+          "F3-400": 934894,
+          "F4-400": 11809,
+          "F4-400i": 21772,
+          "F5-400": 20090,
+          "F6-400": 58359
+        },
+        "mode": 0
+      }
+    ],
+    "packsBytes": 48706,
+    "videoBytes": 0,
+    "videoPackageBytes": {},
+    "elapsedMs": 252,
+    "checkMs": 252,
+    "checkExit": 0,
+    "idempotent": true,
+    "corpusBytes": 304988,
+    "maxFontSliceBytes": 58532
+  },
+  "calibration": {
+    "G1": {
+      "source": "../19.0/g1.json",
+      "currentGateScriptSHA256": "e138be2d4a75610233e811037855571962f6f9fe974ce35d49f58b3b66651f62",
+      "kind": "unchanged-19.0-fixtures",
+      "rows": {
+        "fcpMs": {
+          "good": [
+            108,
+            100
+          ],
+          "bad": null,
+          "badVerdict": null,
+          "verdict": "PASS"
+        },
+        "posterMs": {
+          "good": [
+            85.5,
+            83
+          ],
+          "bad": 1550.300000011921,
+          "badVerdict": "FAIL",
+          "verdict": "PASS"
+        },
+        "domEntryMs": {
+          "good": [
+            39.19999998807907,
+            36.599999994039536
+          ],
+          "bad": null,
+          "badVerdict": null,
+          "verdict": "PASS"
+        },
+        "firstFrameMs": {
+          "good": [
+            486.39999997615814,
+            479.2999999821186
+          ],
+          "bad": null,
+          "badVerdict": null,
+          "verdict": "PASS"
+        },
+        "cls": {
+          "good": [
+            0,
+            0
+          ],
+          "bad": null,
+          "badVerdict": null,
+          "verdict": "PASS"
+        },
+        "longTasks": {
+          "good": [
+            2,
+            2
+          ],
+          "bad": 3,
+          "badVerdict": "FAIL",
+          "verdict": "PASS"
+        },
+        "manifest": {
+          "good": [
+            "PASS",
+            "PASS"
+          ],
+          "bad": "FAIL",
+          "badVerdict": "FAIL",
+          "verdict": "PASS"
+        }
+      }
+    },
+    "studyBytes": {
+      "control": "../19.3a/g1.json",
+      "oldFiveBytes": [
+        793633,
+        793633,
+        793633,
+        793633,
+        793633
+      ],
+      "limit": 790000,
+      "oldVerdict": "FAIL",
+      "currentFiveBytes": [
+        137832,
+        137832,
+        137832,
+        137832,
+        137832
+      ],
+      "source": "bytes.json",
+      "verdict": "PASS"
+    },
+    "G2": {
+      "good": [
+        0,
+        0
+      ],
+      "bad": 1,
+      "badVerdict": "FAIL",
+      "verdict": "PASS",
+      "source": "g2.json"
+    },
+    "G3G4": {
+      "source": "g34-run.log",
+      "currentSuite": null,
+      "previousCompleted": "../19.2/g34.json",
+      "manualQualityFocus": "FAIL",
+      "focusSource": "manual-quality-focus.json",
+      "status": "ABORTED_AT_ASSERTION"
+    }
+  },
+  "distLedger": {
+    "v17": 21316461,
+    "packs": 48706,
+    "fonts": 1865659,
+    "v18": 1119933,
+    "curated": 3156832,
+    "lightmaps": 0,
+    "posters": 84830,
+    "magazine": 0,
+    "total": 27592421,
+    "jsCssBytes": 1840668,
+    "packsVideoBytes": 0,
+    "maxPackVideoBytes": 0,
+    "posterCount": 2,
+    "maxPosterBytes": 48640,
+    "posterMeanBytes": 42203.0,
+    "v18Aigc": 315223,
+    "v18Other": 804710
+  },
+  "distAccounts": {
+    "v17": {
+      "bytes": 21316461,
+      "limitBytes": 23000000,
+      "percent": 92.68026521739131
+    },
+    "packs": {
+      "bytes": 48706,
+      "limitBytes": 17000000,
+      "percent": 0.28650588235294117
+    },
+    "fonts": {
+      "bytes": 1865659,
+      "limitBytes": 4500000,
+      "percent": 41.459088888888886
+    },
+    "v18": {
+      "bytes": 1119933,
+      "limitBytes": 8000000,
+      "percent": 13.9991625
+    },
+    "curated": {
+      "bytes": 3156832,
+      "limitBytes": 3500000,
+      "percent": 90.1952
+    },
+    "lightmaps": {
+      "bytes": 0,
+      "limitBytes": 4000000,
+      "percent": 0.0
+    },
+    "posters": {
+      "bytes": 84830,
+      "limitBytes": 2500000,
+      "percent": 3.3932
+    },
+    "magazine": {
+      "bytes": 0,
+      "limitBytes": 1000000,
+      "percent": 0.0
+    },
+    "total": {
+      "bytes": 27592421,
+      "limitBytes": 63500000,
+      "percent": 43.45263149606299
+    }
+  },
+  "disk": {
+    "b0Bytes": 4033513826,
+    "currentBytes": 4202452025,
+    "incrementBytes": 168938199,
+    "incrementNoNodeModulesBytes": 138293250,
+    "gitPackDeltaBytes": 44487680,
+    "cDriveDeltaBytes": 9,
+    "cDriveFreeDeltaBytes": 50094080,
+    "cTempHitBytes": 39567214,
+    "envRedirectOk": true
+  },
+  "fontWidthDeltaPercent": {
+    "display": 0.0,
+    "caption": 0.052870889288358924
+  },
+  "cost": "¥0",
+  "outbound": "无",
+  "next": "H-2 author decision",
+  "frameComparison": "study-comparison.json",
+  "posterFade": [
+    {
+      "type": "transitionstart",
+      "elapsedMs": 0,
+      "at": 492
+    },
+    {
+      "type": "transitionend",
+      "elapsedMs": 400,
+      "at": 896
+    }
+  ],
+  "sevenPeriods": [
+    {
+      "period": "late_night",
+      "background": "#181313",
+      "overflow": 0
+    },
+    {
+      "period": "predawn",
+      "background": "#282f38",
+      "overflow": 0
+    },
+    {
+      "period": "morning",
+      "background": "#e8e2d7",
+      "overflow": 0
+    },
+    {
+      "period": "noon",
+      "background": "#e8e2d7",
+      "overflow": 0
+    },
+    {
+      "period": "afternoon",
+      "background": "#e4dacf",
+      "overflow": 0
+    },
+    {
+      "period": "dusk",
+      "background": "#382b24",
+      "overflow": 0
+    },
+    {
+      "period": "night",
+      "background": "#201711",
+      "overflow": 0
+    }
+  ],
+  "share": {
+    "og": {
+      "title": "立体手记",
+      "type": "website",
+      "description": "从一间书房走进立体手记，翻读故事、作品和一起走过的片段。",
+      "image": "./share/og-1200x630.webp"
+    },
+    "sizePx": [
+      1200,
+      630
+    ],
+    "bytes": 48198,
+    "descriptionCharacters": 28
+  },
+  "blockingFailures": {
+    "manualPaperFocus": {
+      "expected": "#realm-reader-title",
+      "observed": "BODY",
+      "viewports": [
+        1440,
+        390,
+        360
+      ],
+      "source": "manual-quality-focus.json"
+    },
+    "cTempHitBytes": {
+      "actual": 39567214,
+      "limit": 1000000,
+      "verdict": "FAIL",
+      "source": "disk.json",
+      "newFixtureDirectoriesMovedToD": 14
+    }
+  }
+}

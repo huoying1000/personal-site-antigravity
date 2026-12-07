@@ -4,6 +4,9 @@ import { routeIntent, Superseded, untilAborted, withTimeout } from './intents.mj
 
 import {probeTier, grades, quality, capGrade, frameMonitor, stored} from './tier-probe.mjs';
 import {createScheduler} from './scheduler.mjs';
+import {createPalette,clockNow} from '../../theme/palette-runtime.mjs';
+import {createCover,captureStill} from './freeze-cover.mjs';
+import {preparePasses} from './tier-passes.mjs';
 
 const edges = {
   BOOT: ['POSTER'], POSTER: ['SHELL'], SHELL: ['PROBE'], PROBE: ['READ_ONLY', 'LOADING'],
@@ -101,15 +104,19 @@ export class RealmHost {
     this.tier = tier;
   }
   #pendingTier;
+  #tierRequest = 0;
   async changeTier(grade, manual=true) {
     if(!grades.includes(grade))return;
     const next=capGrade(grade,this.probe?.cap??'cinema');
+    const request=++this.#tierRequest;
     if(manual) {
       stored('localStorage','v18:tier:1',grade);
       stored('sessionStorage','v18:runtime-cap',null);
     } else {
       stored('sessionStorage','v18:runtime-cap',next);
     }
+    if(next!=='read' && this.#ports.ensureGraphics) await this.#ports.ensureGraphics(next);
+    if(request!==this.#tierRequest)return;
     this.#pendingTier=next;
     await this.#applyPending();
   }
@@ -126,7 +133,7 @@ export class RealmHost {
       this.#ports.cover.clear();
       this.#ports.applyTier(next);
       this.tier=next;
-      await this.#ports.openDomRoute(this.#lastIntent);
+      await this.#ports.openDomRoute({ ...this.#lastIntent, initial: false });
     } else if(this.state==='READ_ONLY'){
       if(!this.#ports.applyTier(next)){this.#ports.applyTier('read');return;}
       this.selectTier(next);
@@ -331,7 +338,8 @@ export class RealmHost {
       slot = null;
       this.#lastIntent = intent;
       if (!loading) this.transition('REVEAL');
-      await this.#reveal(job);
+      if (!loading || this.#covered) await this.#reveal(job);
+      else this.sharedLedger.flushDeferred();
       job.check();
       this.transition('LIVE_IDLE');
     } finally {
@@ -343,15 +351,13 @@ export class RealmHost {
 
 /** Browser-only ports stay behind the v18 switch. Pure host tests never create a context. */
 export async function mountBrowserHost({stage,canvas,onTier,markGPU,openInterface,openDomRoute,openGlobalLayer,closeGlobalLayer,restoreFocus,onIntent,onApproach,onMount}) {
-  const [{WebGLRenderer,AgXToneMapping}, {createTierRenderer}, {createPalette,clockNow}, {createCover,captureStill},
-    {roomModule,roomUrl}, {deskModule}] = await Promise.all([
-    import('three'), import('./tier-renderer.mjs'), import('../../theme/palette-runtime.mjs'), import('./freeze-cover.mjs'),
-    import('../temp/v17-room.realm.mjs'), import('../temp/v17-desk.realm.mjs'),
-  ]);
   const palette=createPalette(stage.parentElement);
   const reducedMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
   const cover=createCover(stage,palette,reducedMotion,()=>host.active?.draw(),()=>host.scheduler);
-  let renderer, gl, scheduler;
+  let renderer, gl, scheduler, graphics;
+  async function ensureGraphics(tier) {
+    [graphics] = await Promise.all([graphics ?? import('./browser-graphics.mjs'),preparePasses(tier)]);
+  }
   function openContext() {
     markGPU(true);
     try { return gl=canvas.getContext('webgl2',{antialias:false,alpha:false,powerPreference:'high-performance'}); }
@@ -378,11 +384,11 @@ export async function mountBrowserHost({stage,canvas,onTier,markGPU,openInterfac
     }
     if(!renderer){
       if(!gl && !openContext())return false;
-      try{renderer=new WebGLRenderer({canvas,context:gl,antialias:false,alpha:false});}
+      try{renderer=new graphics.WebGLRenderer({canvas,context:gl,antialias:false,alpha:false});}
       catch{return false;}
-      renderer.toneMapping=AgXToneMapping;renderer.shadowMap.autoUpdate=false;renderer.info.autoReset=false;
+      renderer.toneMapping=graphics.AgXToneMapping;renderer.shadowMap.autoUpdate=false;renderer.info.autoReset=false;
       host.renderer=ports.renderer=renderer;
-      host.pipeline=createTierRenderer(renderer);
+      host.pipeline=graphics.createTierRenderer(renderer);
       host.monitor=frameMonitor(gl,()=>{const index=grades.indexOf(host.tier);
         if(index>=0 && index<3)void host.changeTier(grades[index+1],false);});
       canvas.addEventListener('webglcontextlost',lost);
@@ -394,7 +400,6 @@ export async function mountBrowserHost({stage,canvas,onTier,markGPU,openInterfac
     }
     host.monitor.reset();host.pipeline.apply(next);scheduler.setTier(next);onTier(next);return true;
   }
-  const base=import.meta.env.BASE_URL;
   const debug=new URLSearchParams(location.search).get('debug')==='1';
   const historyLog=[];
   async function read(url,signal,method) {
@@ -402,18 +407,29 @@ export async function mountBrowserHost({stage,canvas,onTier,markGPU,openInterfac
     if (!response.ok) throw Error('Realm asset unavailable: '+response.status);
     return response[method]();
   }
-  const ports={canvas,renderer,applyTier,palette,period:clockNow(),cover,captureStill,reducedMotion,
-    realmModules:{study:deskModule,conservatory:roomModule('conservatory'),archive:roomModule('archive')},
+  const room = id => ({async mount(...args) {
+    const {roomModule} = await import('../temp/v17-room.realm.mjs');
+    return roomModule(id).mount(...args);
+  }});
+  const ports={canvas,renderer,applyTier,ensureGraphics,palette,period:clockNow(),cover,captureStill,reducedMotion,
+    realmModules:{study:{async mount(...args) {
+      const {deskModule} = await import('../temp/v17-desk.realm.mjs');
+      return deskModule.mount(...args);
+    }},conservatory:room('conservatory'),archive:room('archive')},
     assetBytes:{async read(id,signal) {
+      if (id !== 'study') {
+        const {roomUrl} = await import('../temp/v17-room.realm.mjs');
+        return {model:await read(roomUrl,signal,'arrayBuffer')};
+      }
+      const {studyFit,studyImages,studyModel,studyViews} = await import('../temp/study-assets.mjs');
       const period=clockNow();
       const plate=period.mix>=.5?period.second:period.first;
-      const [model,setup,wide,narrow,bookWide,bookNarrow]=await Promise.all([
-        read(id==='study'?base+'v17/desk-v17.glb':roomUrl,signal,'arrayBuffer'),
-        id==='study'?read(base+'v17/layers-v17.json',signal,'json'):null,
-        ...['plate','poster'].flatMap(kind=>['wide','narrow'].map(fit=>id==='study'
-          ?read(base+'v17/plates/'+kind+'-'+plate+'-'+fit+'.webp',signal,'blob'):null)),
+      const fit=studyFit(canvas);
+      const loadImages=(size,job)=>Promise.all(studyImages(plate,size).map(url=>read(url,job,'blob')));
+      const [model,setup,images]=await Promise.all([
+        read(studyModel,signal,'arrayBuffer'), read(studyViews,signal,'json'), loadImages(fit,signal),
       ]);
-      return {model,setup,wide,narrow,bookWide,bookNarrow};
+      return {model,setup,images,fit,loadImages};
     }},
     compileAndDrawFirstFrame(realm,signal) { signal.throwIfAborted(); realm.draw(); markGPU(false); },
     openInterface,openDomRoute,openGlobalLayer,openRead2D:openGlobalLayer,closeGlobalLayer,restoreFocus,onIntent,onApproach,onMount,
@@ -426,6 +442,7 @@ export async function mountBrowserHost({stage,canvas,onTier,markGPU,openInterfac
   host.probe=probeTier(openContext);
   const initial=host.probe.grade;
   host.selectTier(initial);
+  if(initial!=='read') await ensureGraphics(initial);
   if(!applyTier(initial)){
     host.transition('FAILED');host.transition('READ_ONLY');host.tier='read';applyTier('read');
   }

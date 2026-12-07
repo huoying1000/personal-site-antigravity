@@ -1,0 +1,2506 @@
+{
+  "stage": "19.1b",
+  "browserVersion": "158.0.4370.61",
+  "good": [
+    {
+      "verdict": "PASS",
+      "baseline": {
+        "study": {
+          "geometries": 5,
+          "textures": 11,
+          "nativeTextures": 15,
+          "bitmaps": 2,
+          "urls": 0,
+          "programs": 8,
+          "listeners": 4
+        },
+        "conservatory": {
+          "geometries": 113,
+          "textures": 11,
+          "nativeTextures": 15,
+          "bitmaps": 2,
+          "urls": 0,
+          "programs": 8,
+          "listeners": 4
+        },
+        "archive": {
+          "geometries": 113,
+          "textures": 11,
+          "nativeTextures": 15,
+          "bitmaps": 2,
+          "urls": 0,
+          "programs": 8,
+          "listeners": 4
+        }
+      },
+      "samples": [
+        {
+          "realm": "study",
+          "counts": {
+            "geometries": 5,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 0,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": null,
+          "render": {
+            "frame": 5,
+            "calls": 10,
+            "triangles": 84851,
+            "points": 0,
+            "lines": 0
+          }
+        },
+        {
+          "realm": "conservatory",
+          "counts": {
+            "geometries": 113,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 1,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": {
+            "realm": "study",
+            "counts": {},
+            "cover": true,
+            "time": 931.5
+          },
+          "render": {
+            "frame": 35,
+            "calls": 116,
+            "triangles": 17662,
+            "points": 0,
+            "lines": 0
+          }
+        },
+        {
+          "realm": "archive",
+          "counts": {
+            "geometries": 113,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 2,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": {
+            "realm": "conservatory",
+            "counts": {},
+            "cover": true,
+            "time": 2162.5
+          },
+          "render": {
+            "frame": 60,
+            "calls": 116,
+            "triangles": 17662,
+            "points": 0,
+            "lines": 0
+          }
+        },
+        {
+          "realm": "study",
+          "counts": {
+            "geometries": 5,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 3,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": {
+            "realm": "archive",
+            "counts": {},
+            "cover": true,
+            "time": 3015
+          },
+          "render": {
+            "frame": 85,
+            "calls": 8,
+            "triangles": 54198,
+            "points": 0,
+            "lines": 0
+          }
+        },
+        {
+          "realm": "conservatory",
+          "counts": {
+            "geometries": 113,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 4,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": {
+            "realm": "study",
+            "counts": {},
+            "cover": true,
+            "time": 3970.2999999821186
+          },
+          "render": {
+            "frame": 115,
+            "calls": 116,
+            "triangles": 17662,
+            "points": 0,
+            "lines": 0
+          }
+        },
+        {
+          "realm": "archive",
+          "counts": {
+            "geometries": 113,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 5,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": {
+            "realm": "conservatory",
+            "counts": {},
+            "cover": true,
+            "time": 4889.299999982119
+          },
+          "render": {
+            "frame": 140,
+            "calls": 116,
+            "triangles": 17662,
+            "points": 0,
+            "lines": 0
+          }
+        },
+        {
+          "realm": "study",
+          "counts": {
+            "geometries": 5,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 6,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": {
+            "realm": "archive",
+            "counts": {},
+            "cover": true,
+            "time": 6301.9000000059605
+          },
+          "render": {
+            "frame": 170,
+            "calls": 8,
+            "triangles": 54198,
+            "points": 0,
+            "lines": 0
+          }
+        },
+        {
+          "realm": "conservatory",
+          "counts": {
+            "geometries": 113,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 7,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": {
+            "realm": "study",
+            "counts": {},
+            "cover": true,
+            "time": 6980.0999999940395
+          },
+          "render": {
+            "frame": 195,
+            "calls": 116,
+            "triangles": 17662,
+            "points": 0,
+            "lines": 0
+          }
+        },
+        {
+          "realm": "archive",
+          "counts": {
+            "geometries": 113,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 8,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": {
+            "realm": "conservatory",
+            "counts": {},
+            "cover": true,
+            "time": 8232.40000000596
+          },
+          "render": {
+            "frame": 220,
+            "calls": 116,
+            "triangles": 17662,
+            "points": 0,
+            "lines": 0
+          }
+        },
+        {
+          "realm": "study",
+          "counts": {
+            "geometries": 5,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 9,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": {
+            "realm": "archive",
+            "counts": {},
+            "cover": true,
+            "time": 8808.90000000596
+          },
+          "render": {
+            "frame": 245,
+            "calls": 8,
+            "triangles": 54198,
+            "points": 0,
+            "lines": 0
+          }
+        },
+        {
+          "realm": "conservatory",
+          "counts": {
+            "geometries": 113,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 10,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": {
+            "realm": "study",
+            "counts": {},
+            "cover": true,
+            "time": 9774.799999982119
+          },
+          "render": {
+            "frame": 270,
+            "calls": 116,
+            "triangles": 17662,
+            "points": 0,
+            "lines": 0
+          }
+        },
+        {
+          "realm": "archive",
+          "counts": {
+            "geometries": 113,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 11,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": {
+            "realm": "conservatory",
+            "counts": {},
+            "cover": true,
+            "time": 10713
+          },
+          "render": {
+            "frame": 300,
+            "calls": 116,
+            "triangles": 17662,
+            "points": 0,
+            "lines": 0
+          }
+        },
+        {
+          "realm": "study",
+          "counts": {
+            "geometries": 5,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 12,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": {
+            "realm": "archive",
+            "counts": {},
+            "cover": true,
+            "time": 11542.299999982119
+          },
+          "render": {
+            "frame": 330,
+            "calls": 8,
+            "triangles": 54198,
+            "points": 0,
+            "lines": 0
+          }
+        },
+        {
+          "realm": "conservatory",
+          "counts": {
+            "geometries": 113,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 13,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": {
+            "realm": "study",
+            "counts": {},
+            "cover": true,
+            "time": 12773.199999988079
+          },
+          "render": {
+            "frame": 360,
+            "calls": 116,
+            "triangles": 17662,
+            "points": 0,
+            "lines": 0
+          }
+        },
+        {
+          "realm": "archive",
+          "counts": {
+            "geometries": 113,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 14,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": {
+            "realm": "conservatory",
+            "counts": {},
+            "cover": true,
+            "time": 13972.199999988079
+          },
+          "render": {
+            "frame": 385,
+            "calls": 116,
+            "triangles": 17662,
+            "points": 0,
+            "lines": 0
+          }
+        },
+        {
+          "realm": "study",
+          "counts": {
+            "geometries": 5,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 15,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": {
+            "realm": "archive",
+            "counts": {},
+            "cover": true,
+            "time": 14952.40000000596
+          },
+          "render": {
+            "frame": 410,
+            "calls": 8,
+            "triangles": 54198,
+            "points": 0,
+            "lines": 0
+          }
+        },
+        {
+          "realm": "conservatory",
+          "counts": {
+            "geometries": 113,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 16,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": {
+            "realm": "study",
+            "counts": {},
+            "cover": true,
+            "time": 15912.799999982119
+          },
+          "render": {
+            "frame": 440,
+            "calls": 116,
+            "triangles": 17662,
+            "points": 0,
+            "lines": 0
+          }
+        },
+        {
+          "realm": "archive",
+          "counts": {
+            "geometries": 113,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 17,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": {
+            "realm": "conservatory",
+            "counts": {},
+            "cover": true,
+            "time": 16969.90000000596
+          },
+          "render": {
+            "frame": 465,
+            "calls": 116,
+            "triangles": 17662,
+            "points": 0,
+            "lines": 0
+          }
+        },
+        {
+          "realm": "study",
+          "counts": {
+            "geometries": 5,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 18,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": {
+            "realm": "archive",
+            "counts": {},
+            "cover": true,
+            "time": 17789.69999998808
+          },
+          "render": {
+            "frame": 490,
+            "calls": 8,
+            "triangles": 54198,
+            "points": 0,
+            "lines": 0
+          }
+        },
+        {
+          "realm": "conservatory",
+          "counts": {
+            "geometries": 113,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 19,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": {
+            "realm": "study",
+            "counts": {},
+            "cover": true,
+            "time": 18750.5
+          },
+          "render": {
+            "frame": 520,
+            "calls": 116,
+            "triangles": 17662,
+            "points": 0,
+            "lines": 0
+          }
+        },
+        {
+          "realm": "archive",
+          "counts": {
+            "geometries": 113,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 20,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": {
+            "realm": "conservatory",
+            "counts": {},
+            "cover": true,
+            "time": 19804.59999999404
+          },
+          "render": {
+            "frame": 545,
+            "calls": 116,
+            "triangles": 17662,
+            "points": 0,
+            "lines": 0
+          }
+        },
+        {
+          "realm": "study",
+          "counts": {
+            "geometries": 5,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 21,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": {
+            "realm": "archive",
+            "counts": {},
+            "cover": true,
+            "time": 20633.09999999404
+          },
+          "render": {
+            "frame": 570,
+            "calls": 8,
+            "triangles": 54198,
+            "points": 0,
+            "lines": 0
+          }
+        },
+        {
+          "realm": "conservatory",
+          "counts": {
+            "geometries": 113,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 22,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": {
+            "realm": "study",
+            "counts": {},
+            "cover": true,
+            "time": 21567.09999999404
+          },
+          "render": {
+            "frame": 600,
+            "calls": 116,
+            "triangles": 17662,
+            "points": 0,
+            "lines": 0
+          }
+        },
+        {
+          "realm": "archive",
+          "counts": {
+            "geometries": 113,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 23,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": {
+            "realm": "conservatory",
+            "counts": {},
+            "cover": true,
+            "time": 22629.19999998808
+          },
+          "render": {
+            "frame": 625,
+            "calls": 116,
+            "triangles": 17662,
+            "points": 0,
+            "lines": 0
+          }
+        },
+        {
+          "realm": "study",
+          "counts": {
+            "geometries": 5,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 24,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": {
+            "realm": "archive",
+            "counts": {},
+            "cover": true,
+            "time": 23436.79999998212
+          },
+          "render": {
+            "frame": 650,
+            "calls": 8,
+            "triangles": 54198,
+            "points": 0,
+            "lines": 0
+          }
+        },
+        {
+          "realm": "conservatory",
+          "counts": {
+            "geometries": 113,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 25,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": {
+            "realm": "study",
+            "counts": {},
+            "cover": true,
+            "time": 24373.59999999404
+          },
+          "render": {
+            "frame": 680,
+            "calls": 116,
+            "triangles": 17662,
+            "points": 0,
+            "lines": 0
+          }
+        },
+        {
+          "realm": "archive",
+          "counts": {
+            "geometries": 113,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 26,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": {
+            "realm": "conservatory",
+            "counts": {},
+            "cover": true,
+            "time": 25326.59999999404
+          },
+          "render": {
+            "frame": 705,
+            "calls": 116,
+            "triangles": 17662,
+            "points": 0,
+            "lines": 0
+          }
+        },
+        {
+          "realm": "study",
+          "counts": {
+            "geometries": 5,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 27,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": {
+            "realm": "archive",
+            "counts": {},
+            "cover": true,
+            "time": 26300.5
+          },
+          "render": {
+            "frame": 730,
+            "calls": 8,
+            "triangles": 54198,
+            "points": 0,
+            "lines": 0
+          }
+        },
+        {
+          "realm": "conservatory",
+          "counts": {
+            "geometries": 113,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 28,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": {
+            "realm": "study",
+            "counts": {},
+            "cover": true,
+            "time": 27240.90000000596
+          },
+          "render": {
+            "frame": 760,
+            "calls": 116,
+            "triangles": 17662,
+            "points": 0,
+            "lines": 0
+          }
+        },
+        {
+          "realm": "archive",
+          "counts": {
+            "geometries": 113,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 29,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": {
+            "realm": "conservatory",
+            "counts": {},
+            "cover": true,
+            "time": 28190.59999999404
+          },
+          "render": {
+            "frame": 790,
+            "calls": 116,
+            "triangles": 17662,
+            "points": 0,
+            "lines": 0
+          }
+        },
+        {
+          "realm": "study",
+          "counts": {
+            "geometries": 5,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 30,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": {
+            "realm": "archive",
+            "counts": {},
+            "cover": true,
+            "time": 29365.29999998212
+          },
+          "render": {
+            "frame": 820,
+            "calls": 8,
+            "triangles": 54198,
+            "points": 0,
+            "lines": 0
+          }
+        }
+      ],
+      "violations": []
+    },
+    {
+      "verdict": "PASS",
+      "baseline": {
+        "study": {
+          "geometries": 5,
+          "textures": 11,
+          "nativeTextures": 15,
+          "bitmaps": 2,
+          "urls": 0,
+          "programs": 8,
+          "listeners": 4
+        },
+        "conservatory": {
+          "geometries": 113,
+          "textures": 11,
+          "nativeTextures": 15,
+          "bitmaps": 2,
+          "urls": 0,
+          "programs": 8,
+          "listeners": 4
+        },
+        "archive": {
+          "geometries": 113,
+          "textures": 11,
+          "nativeTextures": 15,
+          "bitmaps": 2,
+          "urls": 0,
+          "programs": 8,
+          "listeners": 4
+        }
+      },
+      "samples": [
+        {
+          "realm": "study",
+          "counts": {
+            "geometries": 5,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 0,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": null,
+          "render": {
+            "frame": 5,
+            "calls": 10,
+            "triangles": 84851,
+            "points": 0,
+            "lines": 0
+          }
+        },
+        {
+          "realm": "conservatory",
+          "counts": {
+            "geometries": 113,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 1,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": {
+            "realm": "study",
+            "counts": {},
+            "cover": true,
+            "time": 774.7000000178814
+          },
+          "render": {
+            "frame": 30,
+            "calls": 116,
+            "triangles": 17662,
+            "points": 0,
+            "lines": 0
+          }
+        },
+        {
+          "realm": "archive",
+          "counts": {
+            "geometries": 113,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 2,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": {
+            "realm": "conservatory",
+            "counts": {},
+            "cover": true,
+            "time": 1881.5999999940395
+          },
+          "render": {
+            "frame": 60,
+            "calls": 116,
+            "triangles": 17662,
+            "points": 0,
+            "lines": 0
+          }
+        },
+        {
+          "realm": "study",
+          "counts": {
+            "geometries": 5,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 3,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": {
+            "realm": "archive",
+            "counts": {},
+            "cover": true,
+            "time": 2714.5999999940395
+          },
+          "render": {
+            "frame": 90,
+            "calls": 8,
+            "triangles": 54198,
+            "points": 0,
+            "lines": 0
+          }
+        },
+        {
+          "realm": "conservatory",
+          "counts": {
+            "geometries": 113,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 4,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": {
+            "realm": "study",
+            "counts": {},
+            "cover": true,
+            "time": 3914.9000000059605
+          },
+          "render": {
+            "frame": 120,
+            "calls": 116,
+            "triangles": 17662,
+            "points": 0,
+            "lines": 0
+          }
+        },
+        {
+          "realm": "archive",
+          "counts": {
+            "geometries": 113,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 5,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": {
+            "realm": "conservatory",
+            "counts": {},
+            "cover": true,
+            "time": 4871.200000017881
+          },
+          "render": {
+            "frame": 145,
+            "calls": 116,
+            "triangles": 17662,
+            "points": 0,
+            "lines": 0
+          }
+        },
+        {
+          "realm": "study",
+          "counts": {
+            "geometries": 5,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 6,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": {
+            "realm": "archive",
+            "counts": {},
+            "cover": true,
+            "time": 5871.5999999940395
+          },
+          "render": {
+            "frame": 170,
+            "calls": 8,
+            "triangles": 54198,
+            "points": 0,
+            "lines": 0
+          }
+        },
+        {
+          "realm": "conservatory",
+          "counts": {
+            "geometries": 113,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 7,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": {
+            "realm": "study",
+            "counts": {},
+            "cover": true,
+            "time": 6808.200000017881
+          },
+          "render": {
+            "frame": 200,
+            "calls": 116,
+            "triangles": 17662,
+            "points": 0,
+            "lines": 0
+          }
+        },
+        {
+          "realm": "archive",
+          "counts": {
+            "geometries": 113,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 8,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": {
+            "realm": "conservatory",
+            "counts": {},
+            "cover": true,
+            "time": 7724.5
+          },
+          "render": {
+            "frame": 230,
+            "calls": 116,
+            "triangles": 17662,
+            "points": 0,
+            "lines": 0
+          }
+        },
+        {
+          "realm": "study",
+          "counts": {
+            "geometries": 5,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 9,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": {
+            "realm": "archive",
+            "counts": {},
+            "cover": true,
+            "time": 8868.200000017881
+          },
+          "render": {
+            "frame": 255,
+            "calls": 8,
+            "triangles": 54198,
+            "points": 0,
+            "lines": 0
+          }
+        },
+        {
+          "realm": "conservatory",
+          "counts": {
+            "geometries": 113,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 10,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": {
+            "realm": "study",
+            "counts": {},
+            "cover": true,
+            "time": 9808.40000000596
+          },
+          "render": {
+            "frame": 280,
+            "calls": 116,
+            "triangles": 17662,
+            "points": 0,
+            "lines": 0
+          }
+        },
+        {
+          "realm": "archive",
+          "counts": {
+            "geometries": 113,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 11,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": {
+            "realm": "conservatory",
+            "counts": {},
+            "cover": true,
+            "time": 10714.200000017881
+          },
+          "render": {
+            "frame": 310,
+            "calls": 116,
+            "triangles": 17662,
+            "points": 0,
+            "lines": 0
+          }
+        },
+        {
+          "realm": "study",
+          "counts": {
+            "geometries": 5,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 12,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": {
+            "realm": "archive",
+            "counts": {},
+            "cover": true,
+            "time": 11687.800000011921
+          },
+          "render": {
+            "frame": 335,
+            "calls": 8,
+            "triangles": 54198,
+            "points": 0,
+            "lines": 0
+          }
+        },
+        {
+          "realm": "conservatory",
+          "counts": {
+            "geometries": 113,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 13,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": {
+            "realm": "study",
+            "counts": {},
+            "cover": true,
+            "time": 12655.90000000596
+          },
+          "render": {
+            "frame": 360,
+            "calls": 116,
+            "triangles": 17662,
+            "points": 0,
+            "lines": 0
+          }
+        },
+        {
+          "realm": "archive",
+          "counts": {
+            "geometries": 113,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 14,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": {
+            "realm": "conservatory",
+            "counts": {},
+            "cover": true,
+            "time": 13594.40000000596
+          },
+          "render": {
+            "frame": 390,
+            "calls": 116,
+            "triangles": 17662,
+            "points": 0,
+            "lines": 0
+          }
+        },
+        {
+          "realm": "study",
+          "counts": {
+            "geometries": 5,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 15,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": {
+            "realm": "archive",
+            "counts": {},
+            "cover": true,
+            "time": 14435.300000011921
+          },
+          "render": {
+            "frame": 415,
+            "calls": 8,
+            "triangles": 54198,
+            "points": 0,
+            "lines": 0
+          }
+        },
+        {
+          "realm": "conservatory",
+          "counts": {
+            "geometries": 113,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 16,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": {
+            "realm": "study",
+            "counts": {},
+            "cover": true,
+            "time": 15545.700000017881
+          },
+          "render": {
+            "frame": 440,
+            "calls": 116,
+            "triangles": 17662,
+            "points": 0,
+            "lines": 0
+          }
+        },
+        {
+          "realm": "archive",
+          "counts": {
+            "geometries": 113,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 17,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": {
+            "realm": "conservatory",
+            "counts": {},
+            "cover": true,
+            "time": 16521.70000001788
+          },
+          "render": {
+            "frame": 470,
+            "calls": 116,
+            "triangles": 17662,
+            "points": 0,
+            "lines": 0
+          }
+        },
+        {
+          "realm": "study",
+          "counts": {
+            "geometries": 5,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 18,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": {
+            "realm": "archive",
+            "counts": {},
+            "cover": true,
+            "time": 17501.5
+          },
+          "render": {
+            "frame": 495,
+            "calls": 8,
+            "triangles": 54198,
+            "points": 0,
+            "lines": 0
+          }
+        },
+        {
+          "realm": "conservatory",
+          "counts": {
+            "geometries": 113,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 19,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": {
+            "realm": "study",
+            "counts": {},
+            "cover": true,
+            "time": 18419.09999999404
+          },
+          "render": {
+            "frame": 520,
+            "calls": 116,
+            "triangles": 17662,
+            "points": 0,
+            "lines": 0
+          }
+        },
+        {
+          "realm": "archive",
+          "counts": {
+            "geometries": 113,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 20,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": {
+            "realm": "conservatory",
+            "counts": {},
+            "cover": true,
+            "time": 19365
+          },
+          "render": {
+            "frame": 550,
+            "calls": 116,
+            "triangles": 17662,
+            "points": 0,
+            "lines": 0
+          }
+        },
+        {
+          "realm": "study",
+          "counts": {
+            "geometries": 5,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 21,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": {
+            "realm": "archive",
+            "counts": {},
+            "cover": true,
+            "time": 20234.80000001192
+          },
+          "render": {
+            "frame": 580,
+            "calls": 8,
+            "triangles": 54198,
+            "points": 0,
+            "lines": 0
+          }
+        },
+        {
+          "realm": "conservatory",
+          "counts": {
+            "geometries": 113,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 22,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": {
+            "realm": "study",
+            "counts": {},
+            "cover": true,
+            "time": 22012.09999999404
+          },
+          "render": {
+            "frame": 605,
+            "calls": 116,
+            "triangles": 17662,
+            "points": 0,
+            "lines": 0
+          }
+        },
+        {
+          "realm": "archive",
+          "counts": {
+            "geometries": 113,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 23,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": {
+            "realm": "conservatory",
+            "counts": {},
+            "cover": true,
+            "time": 22555.20000001788
+          },
+          "render": {
+            "frame": 630,
+            "calls": 116,
+            "triangles": 17662,
+            "points": 0,
+            "lines": 0
+          }
+        },
+        {
+          "realm": "study",
+          "counts": {
+            "geometries": 5,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 24,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": {
+            "realm": "archive",
+            "counts": {},
+            "cover": true,
+            "time": 23371.80000001192
+          },
+          "render": {
+            "frame": 655,
+            "calls": 8,
+            "triangles": 54198,
+            "points": 0,
+            "lines": 0
+          }
+        },
+        {
+          "realm": "conservatory",
+          "counts": {
+            "geometries": 113,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 25,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": {
+            "realm": "study",
+            "counts": {},
+            "cover": true,
+            "time": 24309.20000001788
+          },
+          "render": {
+            "frame": 685,
+            "calls": 116,
+            "triangles": 17662,
+            "points": 0,
+            "lines": 0
+          }
+        },
+        {
+          "realm": "archive",
+          "counts": {
+            "geometries": 113,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 26,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": {
+            "realm": "conservatory",
+            "counts": {},
+            "cover": true,
+            "time": 25231.20000001788
+          },
+          "render": {
+            "frame": 710,
+            "calls": 116,
+            "triangles": 17662,
+            "points": 0,
+            "lines": 0
+          }
+        },
+        {
+          "realm": "study",
+          "counts": {
+            "geometries": 5,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 27,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": {
+            "realm": "archive",
+            "counts": {},
+            "cover": true,
+            "time": 26208.5
+          },
+          "render": {
+            "frame": 735,
+            "calls": 8,
+            "triangles": 54198,
+            "points": 0,
+            "lines": 0
+          }
+        },
+        {
+          "realm": "conservatory",
+          "counts": {
+            "geometries": 113,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 28,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": {
+            "realm": "study",
+            "counts": {},
+            "cover": true,
+            "time": 27173.30000001192
+          },
+          "render": {
+            "frame": 765,
+            "calls": 116,
+            "triangles": 17662,
+            "points": 0,
+            "lines": 0
+          }
+        },
+        {
+          "realm": "archive",
+          "counts": {
+            "geometries": 113,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 29,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": {
+            "realm": "conservatory",
+            "counts": {},
+            "cover": true,
+            "time": 28065.80000001192
+          },
+          "render": {
+            "frame": 790,
+            "calls": 116,
+            "triangles": 17662,
+            "points": 0,
+            "lines": 0
+          }
+        },
+        {
+          "realm": "study",
+          "counts": {
+            "geometries": 5,
+            "textures": 11,
+            "nativeTextures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "programs": 8,
+            "listeners": 4
+          },
+          "stills": 0,
+          "native": {
+            "textures": 15,
+            "bitmaps": 2,
+            "urls": 0,
+            "contexts": 1,
+            "leaked": 0,
+            "zeroed": 30,
+            "dirty": 0,
+            "preserved": false
+          },
+          "old": {
+            "realm": "archive",
+            "counts": {},
+            "cover": true,
+            "time": 29060
+          },
+          "render": {
+            "frame": 815,
+            "calls": 8,
+            "triangles": 54198,
+            "points": 0,
+            "lines": 0
+          }
+        }
+      ],
+      "violations": []
+    }
+  ],
+  "bad": {
+    "verdict": "FAIL",
+    "baseline": {
+      "study": {
+        "geometries": 5,
+        "textures": 11,
+        "nativeTextures": 15,
+        "bitmaps": 2,
+        "urls": 0,
+        "programs": 8,
+        "listeners": 4
+      },
+      "conservatory": {
+        "geometries": 113,
+        "textures": 11,
+        "nativeTextures": 15,
+        "bitmaps": 2,
+        "urls": 0,
+        "programs": 8,
+        "listeners": 4
+      },
+      "archive": {
+        "geometries": 113,
+        "textures": 11,
+        "nativeTextures": 15,
+        "bitmaps": 2,
+        "urls": 0,
+        "programs": 8,
+        "listeners": 4
+      }
+    },
+    "samples": [
+      {
+        "realm": "study",
+        "counts": {
+          "geometries": 5,
+          "textures": 11,
+          "nativeTextures": 15,
+          "bitmaps": 2,
+          "urls": 0,
+          "programs": 8,
+          "listeners": 4
+        },
+        "stills": 0,
+        "native": {
+          "textures": 15,
+          "bitmaps": 2,
+          "urls": 0,
+          "contexts": 1,
+          "leaked": 0,
+          "zeroed": 0,
+          "dirty": 0,
+          "preserved": false
+        },
+        "old": null,
+        "render": {
+          "frame": 5,
+          "calls": 10,
+          "triangles": 84851,
+          "points": 0,
+          "lines": 0
+        }
+      },
+      {
+        "realm": "conservatory",
+        "counts": {
+          "geometries": 113,
+          "textures": 11,
+          "nativeTextures": 15,
+          "bitmaps": 2,
+          "urls": 0,
+          "programs": 8,
+          "listeners": 4
+        },
+        "stills": 0,
+        "native": {
+          "textures": 15,
+          "bitmaps": 2,
+          "urls": 0,
+          "contexts": 1,
+          "leaked": 0,
+          "zeroed": 1,
+          "dirty": 0,
+          "preserved": false
+        },
+        "old": {
+          "realm": "study",
+          "counts": {},
+          "cover": true,
+          "time": 786.0999999940395
+        },
+        "render": {
+          "frame": 30,
+          "calls": 116,
+          "triangles": 17662,
+          "points": 0,
+          "lines": 0
+        }
+      },
+      {
+        "realm": "archive",
+        "counts": {
+          "geometries": 113,
+          "textures": 11,
+          "nativeTextures": 15,
+          "bitmaps": 2,
+          "urls": 0,
+          "programs": 8,
+          "listeners": 4
+        },
+        "stills": 0,
+        "native": {
+          "textures": 15,
+          "bitmaps": 2,
+          "urls": 0,
+          "contexts": 1,
+          "leaked": 0,
+          "zeroed": 2,
+          "dirty": 0,
+          "preserved": false
+        },
+        "old": {
+          "realm": "conservatory",
+          "counts": {},
+          "cover": true,
+          "time": 1936.5999999940395
+        },
+        "render": {
+          "frame": 60,
+          "calls": 116,
+          "triangles": 17662,
+          "points": 0,
+          "lines": 0
+        }
+      },
+      {
+        "realm": "study",
+        "counts": {
+          "geometries": 5,
+          "textures": 11,
+          "nativeTextures": 16,
+          "bitmaps": 2,
+          "urls": 0,
+          "programs": 8,
+          "listeners": 4
+        },
+        "stills": 0,
+        "native": {
+          "textures": 16,
+          "bitmaps": 2,
+          "urls": 0,
+          "contexts": 1,
+          "leaked": 1,
+          "zeroed": 3,
+          "dirty": 0,
+          "preserved": false
+        },
+        "old": {
+          "realm": "archive",
+          "counts": {},
+          "cover": true,
+          "time": 2819.4000000059605
+        },
+        "render": {
+          "frame": 85,
+          "calls": 8,
+          "triangles": 54198,
+          "points": 0,
+          "lines": 0
+        }
+      }
+    ],
+    "violations": [
+      {
+        "realm": "study",
+        "differences": {
+          "nativeTextures": 1
+        },
+        "old": {
+          "realm": "archive",
+          "counts": {},
+          "cover": true,
+          "time": 2819.4000000059605
+        },
+        "native": {
+          "textures": 16,
+          "bitmaps": 2,
+          "urls": 0,
+          "contexts": 1,
+          "leaked": 1,
+          "zeroed": 3,
+          "dirty": 0,
+          "preserved": false
+        }
+      }
+    ]
+  },
+  "calibration": {
+    "G2": {
+      "good": [
+        0,
+        0
+      ],
+      "bad": 1,
+      "badVerdict": "FAIL",
+      "verdict": "PASS"
+    }
+  }
+}

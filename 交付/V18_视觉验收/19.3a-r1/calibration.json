@@ -1,0 +1,111 @@
+{
+  "G1": {
+    "source": "../19.0/g1.json",
+    "currentGateScriptSHA256": "e138be2d4a75610233e811037855571962f6f9fe974ce35d49f58b3b66651f62",
+    "kind": "unchanged-19.0-fixtures",
+    "rows": {
+      "fcpMs": {
+        "good": [
+          108,
+          100
+        ],
+        "bad": null,
+        "badVerdict": null,
+        "verdict": "PASS"
+      },
+      "posterMs": {
+        "good": [
+          85.5,
+          83
+        ],
+        "bad": 1550.300000011921,
+        "badVerdict": "FAIL",
+        "verdict": "PASS"
+      },
+      "domEntryMs": {
+        "good": [
+          39.19999998807907,
+          36.599999994039536
+        ],
+        "bad": null,
+        "badVerdict": null,
+        "verdict": "PASS"
+      },
+      "firstFrameMs": {
+        "good": [
+          486.39999997615814,
+          479.2999999821186
+        ],
+        "bad": null,
+        "badVerdict": null,
+        "verdict": "PASS"
+      },
+      "cls": {
+        "good": [
+          0,
+          0
+        ],
+        "bad": null,
+        "badVerdict": null,
+        "verdict": "PASS"
+      },
+      "longTasks": {
+        "good": [
+          2,
+          2
+        ],
+        "bad": 3,
+        "badVerdict": "FAIL",
+        "verdict": "PASS"
+      },
+      "manifest": {
+        "good": [
+          "PASS",
+          "PASS"
+        ],
+        "bad": "FAIL",
+        "badVerdict": "FAIL",
+        "verdict": "PASS"
+      }
+    }
+  },
+  "studyBytes": {
+    "control": "../19.3a/g1.json",
+    "oldFiveBytes": [
+      793633,
+      793633,
+      793633,
+      793633,
+      793633
+    ],
+    "limit": 790000,
+    "oldVerdict": "FAIL",
+    "currentFiveBytes": [
+      137832,
+      137832,
+      137832,
+      137832,
+      137832
+    ],
+    "source": "bytes.json",
+    "verdict": "PASS"
+  },
+  "G2": {
+    "good": [
+      0,
+      0
+    ],
+    "bad": 1,
+    "badVerdict": "FAIL",
+    "verdict": "PASS",
+    "source": "g2.json"
+  },
+  "G3G4": {
+    "source": "g34-run.log",
+    "currentSuite": null,
+    "previousCompleted": "../19.2/g34.json",
+    "manualQualityFocus": "FAIL",
+    "focusSource": "manual-quality-focus.json",
+    "status": "ABORTED_AT_ASSERTION"
+  }
+}

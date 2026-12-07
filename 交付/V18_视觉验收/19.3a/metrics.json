@@ -1,0 +1,733 @@
+{
+  "stage": "19.3a",
+  "commit": "aa284955faa91033559a1deb4b753af745503fbb",
+  "commitKind": "candidate worktree base",
+  "snapshot": "V18_19.3a_first-screen",
+  "snapshotBase": "V18_19.2_tier-scheduler",
+  "status": "CONSTITUTION-CONFLICT",
+  "G1": "FAIL",
+  "g1Profiles": {
+    "NET-A": {
+      "fcpMs": {
+        "median": 176,
+        "min": 168,
+        "max": 392,
+        "limit": 200,
+        "samples": [
+          392,
+          176,
+          176,
+          168,
+          212
+        ]
+      },
+      "posterMs": {
+        "median": 187.80000001192093,
+        "min": 178.7000000178814,
+        "max": 323.5,
+        "limit": 500,
+        "samples": [
+          323.5,
+          187.80000001192093,
+          186.90000000596046,
+          178.7000000178814,
+          196
+        ]
+      },
+      "domEntryMs": {
+        "median": 156.19999998807907,
+        "min": 144.40000000596046,
+        "max": 300.39999997615814,
+        "limit": 600,
+        "samples": [
+          300.39999997615814,
+          144.40000000596046,
+          156.19999998807907,
+          147.10000002384186,
+          158
+        ]
+      },
+      "firstFrameMs": {
+        "median": 1510.5,
+        "min": 1484.2000000178814,
+        "max": 1516.0999999940395,
+        "limit": 1200,
+        "samples": [
+          1516.0999999940395,
+          1513.6000000238419,
+          1510.5,
+          1492.300000011921,
+          1484.2000000178814
+        ]
+      },
+      "cls": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "limit": 0.02,
+        "samples": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "longTasks": {
+        "median": 2,
+        "min": 2,
+        "max": 2,
+        "limit": 2,
+        "samples": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    },
+    "NET-M": {
+      "fcpMs": {
+        "median": 352,
+        "min": 320,
+        "max": 368,
+        "limit": 400,
+        "samples": [
+          320,
+          356,
+          368,
+          352,
+          348
+        ]
+      },
+      "posterMs": {
+        "median": 463.80000001192093,
+        "min": 421.90000000596046,
+        "max": 548.5999999940395,
+        "limit": 900,
+        "samples": [
+          421.90000000596046,
+          460.09999999403954,
+          548.5999999940395,
+          473.5,
+          463.80000001192093
+        ]
+      },
+      "domEntryMs": {
+        "median": 245.2000000178814,
+        "min": 237.2000000178814,
+        "max": 251,
+        "limit": 1100,
+        "samples": [
+          237.2000000178814,
+          245.59999999403954,
+          239.59999999403954,
+          251,
+          245.2000000178814
+        ]
+      },
+      "firstFrameMs": {
+        "median": 2302,
+        "min": 2243.7000000178814,
+        "max": 2480.5,
+        "limit": 2500,
+        "samples": [
+          2249,
+          2371.9000000059605,
+          2480.5,
+          2302,
+          2243.7000000178814
+        ]
+      },
+      "cls": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "limit": 0.02,
+        "samples": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "longTasks": {
+        "median": 5,
+        "min": 5,
+        "max": 5,
+        "limit": 4,
+        "samples": [
+          5,
+          5,
+          5,
+          5,
+          5
+        ]
+      }
+    },
+    "NET-S": {
+      "fcpMs": {
+        "median": 496,
+        "min": 468,
+        "max": 520,
+        "limit": 900,
+        "samples": [
+          484,
+          520,
+          516,
+          496,
+          468
+        ]
+      },
+      "posterMs": {
+        "median": 987.5999999940395,
+        "min": 983,
+        "max": 1062.5999999940395,
+        "limit": 1500,
+        "samples": [
+          1062.5999999940395,
+          983,
+          990.2000000178814,
+          983.9000000059605,
+          987.5999999940395
+        ]
+      },
+      "domEntryMs": {
+        "median": 387.90000000596046,
+        "min": 357.90000000596046,
+        "max": 403.69999998807907,
+        "limit": 2000,
+        "samples": [
+          372.09999999403954,
+          403.69999998807907,
+          401,
+          387.90000000596046,
+          357.90000000596046
+        ]
+      },
+      "firstFrameMs": {
+        "median": null,
+        "min": null,
+        "max": null,
+        "limit": null,
+        "samples": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "cls": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "limit": 0.02,
+        "samples": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "longTasks": {
+        "median": 2,
+        "min": 2,
+        "max": 2,
+        "limit": 4,
+        "samples": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    }
+  },
+  "g1Failures": {
+    "NET-A": [
+      "firstFrameMs"
+    ],
+    "NET-M": [
+      "longTasks"
+    ],
+    "NET-S": []
+  },
+  "firstScreenBytes": {
+    "NET-A": {
+      "max": {
+        "indexHtml": 4022,
+        "shellJS": 70373,
+        "externalCSS": 657,
+        "poster": 48640,
+        "fonts": 5344,
+        "threeAndMeshopt": 179891,
+        "provisionalStudy": 793633,
+        "motion": 0,
+        "total": 1178052
+      },
+      "limits": {
+        "indexHtml": 30000,
+        "shellJS": 120000,
+        "externalCSS": 45000,
+        "poster": 140000,
+        "fonts": 60000,
+        "threeAndMeshopt": 200000,
+        "provisionalStudy": 1090000,
+        "motion": 0,
+        "total": 1685000
+      },
+      "runs": [
+        {
+          "indexHtml": 4022,
+          "shellJS": 70373,
+          "externalCSS": 657,
+          "poster": 48640,
+          "fonts": 5344,
+          "threeAndMeshopt": 179891,
+          "provisionalStudy": 793633,
+          "motion": 0,
+          "total": 1178052
+        },
+        {
+          "indexHtml": 4022,
+          "shellJS": 70373,
+          "externalCSS": 657,
+          "poster": 48640,
+          "fonts": 5344,
+          "threeAndMeshopt": 179891,
+          "provisionalStudy": 793633,
+          "motion": 0,
+          "total": 1178052
+        },
+        {
+          "indexHtml": 4022,
+          "shellJS": 70373,
+          "externalCSS": 657,
+          "poster": 48640,
+          "fonts": 5344,
+          "threeAndMeshopt": 179891,
+          "provisionalStudy": 793633,
+          "motion": 0,
+          "total": 1178052
+        },
+        {
+          "indexHtml": 4022,
+          "shellJS": 70373,
+          "externalCSS": 657,
+          "poster": 48640,
+          "fonts": 5344,
+          "threeAndMeshopt": 179891,
+          "provisionalStudy": 793633,
+          "motion": 0,
+          "total": 1178052
+        },
+        {
+          "indexHtml": 4022,
+          "shellJS": 70373,
+          "externalCSS": 657,
+          "poster": 48640,
+          "fonts": 5344,
+          "threeAndMeshopt": 179891,
+          "provisionalStudy": 793633,
+          "motion": 0,
+          "total": 1178052
+        }
+      ],
+      "failures": []
+    },
+    "NET-M": {
+      "max": {
+        "indexHtml": 4022,
+        "shellJS": 70373,
+        "externalCSS": 657,
+        "poster": 35766,
+        "fonts": 5344,
+        "threeAndMeshopt": 179891,
+        "provisionalStudy": 793633,
+        "motion": 0,
+        "total": 1165178
+      },
+      "limits": {
+        "indexHtml": 30000,
+        "shellJS": 120000,
+        "externalCSS": 45000,
+        "poster": 140000,
+        "fonts": 60000,
+        "threeAndMeshopt": 200000,
+        "provisionalStudy": 790000,
+        "motion": 0,
+        "total": 1385000
+      },
+      "runs": [
+        {
+          "indexHtml": 4022,
+          "shellJS": 70373,
+          "externalCSS": 657,
+          "poster": 35766,
+          "fonts": 5344,
+          "threeAndMeshopt": 179891,
+          "provisionalStudy": 793633,
+          "motion": 0,
+          "total": 1165178
+        },
+        {
+          "indexHtml": 4022,
+          "shellJS": 70373,
+          "externalCSS": 657,
+          "poster": 35766,
+          "fonts": 5344,
+          "threeAndMeshopt": 179891,
+          "provisionalStudy": 793633,
+          "motion": 0,
+          "total": 1165178
+        },
+        {
+          "indexHtml": 4022,
+          "shellJS": 70373,
+          "externalCSS": 657,
+          "poster": 35766,
+          "fonts": 5344,
+          "threeAndMeshopt": 179891,
+          "provisionalStudy": 793633,
+          "motion": 0,
+          "total": 1165178
+        },
+        {
+          "indexHtml": 4022,
+          "shellJS": 70373,
+          "externalCSS": 657,
+          "poster": 35766,
+          "fonts": 5344,
+          "threeAndMeshopt": 179891,
+          "provisionalStudy": 793633,
+          "motion": 0,
+          "total": 1165178
+        },
+        {
+          "indexHtml": 4022,
+          "shellJS": 70373,
+          "externalCSS": 657,
+          "poster": 35766,
+          "fonts": 5344,
+          "threeAndMeshopt": 179891,
+          "provisionalStudy": 793633,
+          "motion": 0,
+          "total": 1165178
+        }
+      ],
+      "failures": [
+        "provisionalStudy"
+      ]
+    },
+    "NET-S": {
+      "max": {
+        "indexHtml": 4022,
+        "shellJS": 70373,
+        "externalCSS": 0,
+        "poster": 35766,
+        "fonts": 5344,
+        "threeAndMeshopt": 4551,
+        "provisionalStudy": 90426,
+        "motion": 0,
+        "total": 221987
+      },
+      "limits": {
+        "indexHtml": 30000,
+        "shellJS": 120000,
+        "externalCSS": 45000,
+        "poster": 140000,
+        "fonts": 60000,
+        "threeAndMeshopt": 200000,
+        "provisionalStudy": 790000,
+        "motion": 0,
+        "total": 1385000
+      },
+      "runs": [
+        {
+          "indexHtml": 4022,
+          "shellJS": 70373,
+          "externalCSS": 0,
+          "poster": 35766,
+          "fonts": 5344,
+          "threeAndMeshopt": 4551,
+          "provisionalStudy": 90426,
+          "motion": 0,
+          "total": 221987
+        },
+        {
+          "indexHtml": 4022,
+          "shellJS": 70373,
+          "externalCSS": 0,
+          "poster": 35766,
+          "fonts": 5344,
+          "threeAndMeshopt": 4551,
+          "provisionalStudy": 90426,
+          "motion": 0,
+          "total": 221987
+        },
+        {
+          "indexHtml": 4022,
+          "shellJS": 70373,
+          "externalCSS": 0,
+          "poster": 35766,
+          "fonts": 5344,
+          "threeAndMeshopt": 4551,
+          "provisionalStudy": 90426,
+          "motion": 0,
+          "total": 221987
+        },
+        {
+          "indexHtml": 4022,
+          "shellJS": 70373,
+          "externalCSS": 0,
+          "poster": 35766,
+          "fonts": 5344,
+          "threeAndMeshopt": 4551,
+          "provisionalStudy": 90426,
+          "motion": 0,
+          "total": 221987
+        },
+        {
+          "indexHtml": 4022,
+          "shellJS": 70373,
+          "externalCSS": 0,
+          "poster": 35766,
+          "fonts": 5344,
+          "threeAndMeshopt": 4551,
+          "provisionalStudy": 90426,
+          "motion": 0,
+          "total": 221987
+        }
+      ],
+      "failures": []
+    }
+  },
+  "posterMs": {
+    "NET-A": 187.80000001192093,
+    "NET-M": 463.80000001192093,
+    "NET-S": 987.5999999940395
+  },
+  "domEntryMs": {
+    "NET-A": 156.19999998807907,
+    "NET-M": 245.2000000178814,
+    "NET-S": 387.90000000596046
+  },
+  "firstFrameMs": {
+    "NET-A": 1510.5,
+    "NET-M": 2302,
+    "NET-S": null
+  },
+  "tier": "lite",
+  "viewport": {
+    "NET-A": [
+      20,
+      20,
+      1,
+      1440,
+      900,
+      1
+    ],
+    "NET-M": [
+      10,
+      40,
+      4,
+      390,
+      844,
+      3
+    ],
+    "NET-S": [
+      1.6,
+      150,
+      4,
+      390,
+      844,
+      3
+    ]
+  },
+  "tris": 50594,
+  "drawCalls": 175,
+  "textureMiB": null,
+  "gpuResidentMiB": null,
+  "handoffPeakMiB": null,
+  "frameWorkP95": null,
+  "ledgerAfterRelease": [
+    {
+      "realm": "study",
+      "counts": {},
+      "cover": true,
+      "time": 3786.100000023842
+    },
+    {
+      "realm": "conservatory",
+      "counts": {},
+      "cover": true,
+      "time": 4320.100000023842
+    }
+  ],
+  "rafPer10sIdle": null,
+  "overflowX": 0,
+  "minTouchPx": 44,
+  "contrastMin": null,
+  "protected160": "160/160",
+  "G2": {
+    "good": [
+      0,
+      0
+    ],
+    "bad": 1,
+    "badVerdict": "FAIL",
+    "verdict": "PASS"
+  },
+  "G3": "PASS 19.2 baseline only",
+  "G4": "PASS 19.2 baseline only",
+  "routes": "v17-regression-pass",
+  "routeCounts": {
+    "v17": 14,
+    "mappedPass": 32,
+    "mappedTotal": 32,
+    "mapped404": 0
+  },
+  "faults": {
+    "v18ForcedRead": {
+      "host": "READ_ONLY",
+      "graphics": {
+        "buffer": [
+          300,
+          150
+        ],
+        "live": false,
+        "shadow": null,
+        "shadowEnabled": null,
+        "gpuTimer": false
+      },
+      "posterVisible": true,
+      "frames": 0
+    },
+    "blockedInitialApplicationJS": "browser.json"
+  },
+  "fontWidthDeltaPercent": {
+    "display": 0.0,
+    "caption": 0.052870889288358924
+  },
+  "manifest": {
+    "staticChunks": [
+      "assets/index-D1XRqxi7.js",
+      "assets/preload-helper-CRzLMJPS.js",
+      "assets/rolldown-runtime-WkwZ5CU-.js",
+      "assets/room-c2-BnDfzb7n.js",
+      "assets/space-routes-Cd9pTgUq.js",
+      "assets/v18-routes-BsZCyK8p.js",
+      "assets/vendor-react-D30i__oY.js"
+    ],
+    "forbidden": [],
+    "verdict": "PASS"
+  },
+  "distLedger": {
+    "v17": 21455190,
+    "packs": 48706,
+    "fonts": 1865659,
+    "v18": 315223,
+    "curated": 3156832,
+    "lightmaps": 0,
+    "posters": 84830,
+    "magazine": 0,
+    "total": 26926440,
+    "jsCssBytes": 1980060,
+    "packsVideoBytes": 0,
+    "maxPackVideoBytes": 0,
+    "posterCount": 2,
+    "maxPosterBytes": 48640,
+    "posterMeanBytes": 42203.0,
+    "v18Aigc": 315223,
+    "v18Other": 0
+  },
+  "studyBytesByPeriod": {
+    "late_night": 759213,
+    "predawn": 827601,
+    "morning": 889763,
+    "noon": 890635,
+    "afternoon": 888581,
+    "dusk": 903367,
+    "night": 793633
+  },
+  "share": {
+    "og": {
+      "title": "立体手记",
+      "description": "从一间书房走进立体手记，翻读故事、作品和一起走过的片段。",
+      "image": "./share/og-1200x630.webp",
+      "type": "website"
+    },
+    "sizePx": [
+      1200,
+      630
+    ],
+    "bytes": 48198,
+    "descriptionCharacters": 28,
+    "title": "立体手记"
+  },
+  "calibration": {
+    "G1": "../19.0/g1.json",
+    "G2": "g2.json"
+  },
+  "build": {
+    "errors": 0,
+    "chunkWarnings": 0,
+    "base": "./"
+  },
+  "cost": "¥0",
+  "outbound": "无",
+  "next": "H-2 waiting_author",
+  "sevenPeriods": [
+    {
+      "period": "late_night",
+      "background": "#181313",
+      "overflow": 0
+    },
+    {
+      "period": "predawn",
+      "background": "#282f38",
+      "overflow": 0
+    },
+    {
+      "period": "morning",
+      "background": "#e8e2d7",
+      "overflow": 0
+    },
+    {
+      "period": "noon",
+      "background": "#e8e2d7",
+      "overflow": 0
+    },
+    {
+      "period": "afternoon",
+      "background": "#e4dacf",
+      "overflow": 0
+    },
+    {
+      "period": "dusk",
+      "background": "#382b24",
+      "overflow": 0
+    },
+    {
+      "period": "night",
+      "background": "#201711",
+      "overflow": 0
+    }
+  ],
+  "disk": {
+    "b0Bytes": 4033513826,
+    "currentBytes": 4198190773,
+    "incrementBytes": 164676947,
+    "incrementNoNodeModulesBytes": 134031998,
+    "gitPackDeltaBytes": 44487680,
+    "cDriveDeltaBytes": 2,
+    "cDriveFreeDeltaBytes": 109203456,
+    "cTempHitBytes": 0,
+    "envRedirectOk": true
+  }
+}

@@ -1,0 +1,49 @@
+Traceback (most recent call last):
+  File "D:\CodexSiteHandoff\website-cache\tmp\19.3a-r1\calibrate-g34.py", line 7, in <module>
+    raise SystemExit(v18_perf_gate.main())
+                     ~~~~~~~~~~~~~~~~~~^^
+  File "D:\CodexSiteHandoff\v17-immersion\tools\v18_perf_gate.py", line 302, in main
+    result = asyncio.run(measure(args))
+  File "D:\Python\Lib\asyncio\runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "D:\Python\Lib\asyncio\runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\Python\Lib\asyncio\base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "D:\CodexSiteHandoff\v17-immersion\tools\v18_perf_gate.py", line 256, in measure
+    return await g34.measure(browser,args.url)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\CodexSiteHandoff\v17-immersion\tools\v18_calibration\g34.py", line 94, in measure
+    await page.wait_for_function("()=>__v18Debug.realmHost().state==='READ_ONLY' && document.activeElement.id==='realm-reader-title'",polling=100)
+  File "D:\Python\Lib\site-packages\playwright\async_api\_generated.py", line 21150, in wait_for_function
+    await self._impl_obj.wait_for_function(
+    ...<4 lines>...
+    )
+  File "D:\Python\Lib\site-packages\playwright\_impl\page.py", line 1609, in wait_for_function
+    return await self._main_frame.wait_for_function(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        expression=expression, arg=arg, timeout=timeout, polling=polling
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\Python\Lib\site-packages\playwright\_impl\frame.py", line 1209, in wait_for_function
+    result = await self._channel.waitForFunction(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<8 lines>...
+    )
+    ^
+  File "D:\Python\Lib\site-packages\playwright\_impl\channel_owner.py", line 398, in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+  File "D:\Python\Lib\site-packages\playwright\_impl\channel_owner.py", line 387, in finish
+    raise e from None
+  File "D:\Python\Lib\site-packages\playwright\_impl\channel_owner.py", line 352, in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python\Lib\site-packages\playwright\_impl\utils\zones.py", line 58, in run_async
+    return await func()
+           ^^^^^^^^^^^^
+playwright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 30000ms exceeded.

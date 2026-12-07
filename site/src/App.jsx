@@ -1,18 +1,13 @@
 import { lowSceneQuality } from './scene-quality.js';
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal, flushSync } from 'react-dom';
-import {
-  AnimatePresence, LayoutGroup, MotionConfig, animate, motion,
-  useIsPresent, useMotionTemplate, useMotionValue, useSpring,
-} from 'motion/react';
 import {deskV17Enabled} from './desk/v17-clock.mjs';
 import DeskHome from './desk/DeskHome.jsx';
 import { firstStory, firstEvent, storyOpening } from './first-visit.js';
 import { useSystemReducedMotion } from './desk/a23-intent.mjs';
 import content from './content.json';
-import realmCaptions from '../content-packs/captions.en.json';
-import realmLabels from './theme/realm-labels.json';
 import { readSpaceHash, spaceHash } from './space-routes.js';
+import { resolveV18Route } from './realms/v18-routes.mjs';
 import './spaces.css';
 import './content.css';
 import './scatter.css';
@@ -21,11 +16,21 @@ import GlobalSearch from './GlobalSearch.jsx';
 import BookScenePreview from './scene/BookScenePreview.jsx';
 import { BOOK_STORY_ID, useBookStory } from './scene/useBookStory.js';
 import { eventKey, hasMapParent, isAlias, leaveMapEntry, readMapEntry, storyLink, subscribeMap, writeMapEntry } from './scene/map-data.js';
-import { RoomHours, RealmQuality } from './lighting/LightingControl.jsx';
+import { RoomHours } from './lighting/LightingControl.jsx';
 import SoundControl from './audio/SoundControl.jsx';
 import ReaderDesk, { ReaderHours, PrintInspect } from './reader/ReaderDesk.jsx';
 import useLastVisit from './useLastVisit.js';
 import { routeTransition } from './route-transition.js';
+import './design-tokens.css';
+import './style.css';
+import './redesign-theme.css';
+import './reader/reader-desk.css';
+import './gallery-secondary.css';
+
+const {
+  AnimatePresence, LayoutGroup, MotionConfig, animate, motion,
+  useIsPresent, useMotionTemplate, useMotionValue, useSpring,
+} = await import('motion/react');
 
 const STORIES = content.stories;
 const BY_ID = new Map(STORIES.map(s => [s.id, s]));
@@ -381,134 +386,11 @@ function readDeskOrigin() {
   return origin?.desk === true && typeof origin.hash === 'string' && isDeskHome(origin.hash) && Number.isFinite(origin.scroll) ? origin : null;
 }
 
-const realmIds={study:'I-01',conservatory:'I-08',archive:'I-04'};
-function realmRoute() {
-  return location.hash.replace(/^#\/?/,'') || 'study';
-}
-export function RealmApp({mountHost}) {
-  const [current,setCurrent]=useState(null), [reader,setReader]=useState(false);
-  const [selected,setSelected]=useState(null);
-  const [tier,setTier]=useState(null);
-  const chooseTier=async grade=>{const host=await ready.current;await host.changeTier(grade);};
-  const [title,setTitle]=useState('study'), [titleHidden,setTitleHidden]=useState(false);
-  const stage=useRef(null), canvas=useRef(null), ready=useRef(null), layerTitle=useRef(null);
-  const positions=useRef(new Map());
-  const intentFor=(id,extras={})=>({realm:id,iface:realmIds[id]??'I-11',pose:id+'.overview',
-    via:id,route:'#/'+id,focusKey:id,...extras});
-  useEffect(()=>{
-    const parent=stage.current.parentElement;
-    function showReader() {
-      parent.dataset.interface='READ_2D';
-      setReader(true);
-      requestAnimationFrame(()=>layerTitle.current?.focus({preventScroll:true}));
-    }
-    function fallback() {
-      if(realmRoute()!=='magazine')history.replaceState({...history.state,v18ReadOrigin:realmRoute()},'','#/magazine');
-      flushSync(()=>{setSelected('magazine');setTier('read');});
-      showReader();
-    }
-    const hostReady=mountHost({onTier:setTier,stage:stage.current,canvas:canvas.current,
-      openDomRoute:fallback,openGlobalLayer:showReader,closeGlobalLayer:()=>setReader(false),
-      onIntent(intent) { setSelected(intent.realm==='global'?'magazine':intent.realm); },
-      onApproach() { setTitleHidden(true); },
-      onMount(id) { setTitle(id); setTitleHidden(false); },
-      openInterface(intent) {
-        if(realmRoute()==='magazine' && intent.realm!=='global') {
-          const state={...history.state};delete state.v18ReadOrigin;
-          history.replaceState(state,'','#/'+intent.realm);
-        }
-        parent.dataset.interface='OPEN_3D';setCurrent(intent.realm);setReader(false);
-      },
-      restoreFocus(intent,signal) {
-        if (intent.initial) return;
-        return new Promise(resolve=>requestAnimationFrame(()=>{
-          if (!signal.aborted) {
-            const pos=intent.restore;
-            if(pos) window.scrollTo({top:pos.scrollY,behavior:'instant'});
-            parent.querySelector('[data-focus-key="'+(pos?.focusKey??intent.focusKey)+'"]')?.focus({preventScroll:true});
-            if(pos && scrollY!==pos.scrollY) window.scrollTo({top:pos.scrollY,behavior:'instant'});
-          }
-          resolve();
-        }));
-      }});
-    ready.current=hostReady;
-    async function sync(initial=false) {
-      const host=await hostReady;
-      const route=realmRoute();
-      const id=route==='magazine' && host.state==='READ_ONLY' ? history.state?.v18ReadOrigin??route : route;
-      if (!Object.hasOwn(realmLabels,id)) {location.reload();return;}
-      const restore=history.state?.v18Position;
-      parent.dataset.interface='OPENING';
-      await host.request(intentFor(id==='magazine'?'global':id,{initial,restore}));
-    }
-    const onPop=()=>void sync();
-    const onKey=event=>{
-      delete parent.dataset.programmatic;
-      if(event.key==='Escape' && history.state?.v18Origin) {
-        event.preventDefault(); parent.dataset.interface='CLOSING'; history.back();
-      }
-    };
-    window.addEventListener('popstate',onPop);
-    window.addEventListener('keydown',onKey);
-    void sync(true).catch(fallback);
-    return ()=>{window.removeEventListener('popstate',onPop);window.removeEventListener('keydown',onKey);};
-  },[mountHost]);
-  async function visit(id,event) {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    if (event.nativeEvent.isTrusted) delete stage.current.parentElement.dataset.programmatic;
-    else stage.current.parentElement.dataset.programmatic='true';
-    const key=event.currentTarget.dataset.focusKey??id;
-    const host=await ready.current;
-    const fromId=realmRoute();
-    const from={route:location.hash,realm:current??'study',iface:realmIds[current??'study'],
-      focusKey:key,scrollY,pose:(current??'study')+'.overview'};
-    positions.current.set(fromId,from);
-    history.replaceState({...history.state,v18Position:from},'');
-    const intent=intentFor(id==='magazine'?'global':id,{route:'#/'+id,focusKey:id});
-    if (id!==fromId) history.pushState({v18Origin:{v:18,from,to:{route:intent.route,iface:intent.iface,focusKey:id},
-      at:performance.now()},v18Position:positions.current.get(id)},'',intent.route);
-    stage.current.parentElement.dataset.interface='OPENING';
-    await host.request(intent);
-  }
-  return <main className="realm-page" data-interface="CLOSED">
-    <style>{`
-      .realm-page{min-height:100svh;background:var(--realm-paper,var(--gallery-boot-bg));color:var(--realm-ink);font-family:"V18 Fangsong",serif}
-      .realm-stage{position:relative;height:calc(100svh - 124px);min-height:280px;overflow:hidden}
-      .realm-stage>canvas{display:block;width:100%;height:100%}
-      .realm-menu{min-height:124px;display:flex;align-items:center;justify-content:space-between;padding:16px clamp(20px,5vw,80px);gap:24px;background:var(--realm-paper);color:var(--realm-ink)}
-      .realm-menu h1{font:normal clamp(25px,3vw,44px)/1.05 "V18 Display",serif;margin:0;color:inherit}
-      .realm-menu h1{transition:opacity 320ms linear}
-      .realm-menu h1[data-leaving=true]{opacity:0;transition-duration:390ms}
-      @media(max-width:650px),(pointer:coarse){.realm-menu h1[data-leaving=true]{transition-duration:330ms}}
-      @media(prefers-reduced-motion:reduce){.realm-menu h1,.realm-menu h1[data-leaving=true]{opacity:1;transition:none}}
-      .realm-menu h1 span{display:block;margin-top:.22em;font:italic .72em/1.2 "V18 Fraunces",Georgia,serif;letter-spacing:.08em}
-      .realm-menu nav{display:flex;gap:clamp(8px,2vw,32px);align-items:center}
-      .realm-menu a,.realm-reader a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;border-bottom:1px solid transparent}
-      .realm-menu a[aria-current=page]{border-color:var(--realm-accent)}
-      .realm-page :focus-visible{outline:2px solid var(--realm-accent);outline-offset:3px}
-      .realm-page[data-programmatic=true] .realm-menu a:focus-visible{outline:none}
-      .realm-reader{position:fixed;inset:0;z-index:5;background:var(--realm-paper);color:var(--realm-ink);padding:clamp(24px,8vw,100px)}
-      @media(max-width:760px){.realm-stage{height:calc(100svh - 145px)}.realm-menu{min-height:145px;align-items:start;flex-direction:column;gap:6px;padding:14px 18px}.realm-menu nav{width:100%;justify-content:space-between;gap:5px}.realm-menu a{font-size:16px}.realm-menu h1 span{font-size:.72em}}
-    `}</style>
-    <section inert={reader?true:undefined} ref={stage} className="realm-stage" aria-label={realmLabels[current??'study']}>
-      <canvas ref={canvas} aria-hidden="true" />
-    </section>
-    <header inert={reader?true:undefined} className="realm-menu"><h1 data-leaving={titleHidden}>{realmLabels[title]}<span lang="en">{realmCaptions['realm.'+title]}</span></h1>
-      {tier && !reader && <RealmQuality value={tier} onChange={chooseTier}/>}
-      <nav aria-label="选择空间">{Object.entries(realmLabels).map(([id,name])=>
-        <a key={id} href={'#/'+id} data-focus-key={id} aria-current={id===selected?'page':undefined}
-          onClick={event=>visit(id,event)}>{name}</a>)}</nav>
-    </header>
-    {reader && <section className="realm-reader" aria-labelledby="realm-reader-title">
-      <h2 ref={layerTitle} id="realm-reader-title" tabIndex="-1">文字版</h2>
-      <p><a href="./stories.html">阅读手记</a></p>
-      {tier==='read' && <><p>在浏览器中打开可看到完整的立体空间</p>
-        <RealmQuality value={tier} onChange={chooseTier}/>
-        <button type="button" onClick={()=>chooseTier('lite')}>仍要看 3D</button></>}
-      {tier!=='read' && <a href="#/study" onClick={e=>{e.preventDefault();history.state?.v18Origin?history.back():visit('study',e);}}>返回房间</a>}
-    </section>}
-  </main>;
+function readSpaceRoute() {
+  const legacy = readSpaceHash();
+  if (legacy || new URLSearchParams(location.search).get('v18') !== '1') return legacy;
+  const route = resolveV18Route(location.hash, location.search);
+  return route?.iface === 'I-03' ? { kind: route.target ? 'space' : 'overview', id: route.target } : null;
 }
 
 export default function App() {
@@ -540,7 +422,7 @@ export default function App() {
   const [originLayoutId, setOriginLayoutId] = useState(() => readDeskOrigin() ? undefined : `frame-${readRoute()}`);
   const [trail, setTrail] = useState(() => readRoute() ? [readRoute()] : []);
   const [reading, setReading] = useState(() => !!readRoute());
-  const [spaceRoute, setSpaceRoute] = useState(() => readSpaceHash() || ((readPeopleHash() || readMapEntry()) ? { kind: 'space', id: 'together' } : null));
+  const [spaceRoute, setSpaceRoute] = useState(() => readSpaceRoute() || ((readPeopleHash() || readMapEntry()) ? { kind: 'space', id: 'together' } : null));
   const [initialPerson, setInitialPerson] = useState(() => readPeopleHash());
   const [mapEntry, setMapEntry] = useState(readMapEntry);
   const lastMap = useRef(mapEntry);
@@ -649,7 +531,7 @@ export default function App() {
       mapReturning.current = false;
       setMapEntry(next);
       const person = readPeopleHash();
-      setSpaceRoute(readSpaceHash() || ((person || next) ? { kind: 'space', id: 'together' } : null));
+      setSpaceRoute(readSpaceRoute() || ((person || next) ? { kind: 'space', id: 'together' } : null));
       setInitialPerson(person);
       const p = readContentHash();
       setContentRoute(p !== null);
