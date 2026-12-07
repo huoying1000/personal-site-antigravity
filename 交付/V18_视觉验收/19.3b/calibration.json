@@ -1,0 +1,372 @@
+{
+  "G1": {
+    "source": "../19.0/g1.json",
+    "currentGateScriptSHA256": "e138be2d4a75610233e811037855571962f6f9fe974ce35d49f58b3b66651f62",
+    "kind": "unchanged-19.0-fixtures",
+    "rows": {
+      "fcpMs": {
+        "good": [
+          108,
+          100
+        ],
+        "bad": null,
+        "badVerdict": null,
+        "verdict": "PASS"
+      },
+      "posterMs": {
+        "good": [
+          85.5,
+          83
+        ],
+        "bad": 1550.300000011921,
+        "badVerdict": "FAIL",
+        "verdict": "PASS"
+      },
+      "domEntryMs": {
+        "good": [
+          39.19999998807907,
+          36.599999994039536
+        ],
+        "bad": null,
+        "badVerdict": null,
+        "verdict": "PASS"
+      },
+      "firstFrameMs": {
+        "good": [
+          486.39999997615814,
+          479.2999999821186
+        ],
+        "bad": null,
+        "badVerdict": null,
+        "verdict": "PASS"
+      },
+      "cls": {
+        "good": [
+          0,
+          0
+        ],
+        "bad": null,
+        "badVerdict": null,
+        "verdict": "PASS"
+      },
+      "longTasks": {
+        "good": [
+          2,
+          2
+        ],
+        "bad": 3,
+        "badVerdict": "FAIL",
+        "verdict": "PASS"
+      },
+      "manifest": {
+        "good": [
+          "PASS",
+          "PASS"
+        ],
+        "bad": "FAIL",
+        "badVerdict": "FAIL",
+        "verdict": "PASS"
+      }
+    }
+  },
+  "G2": {
+    "good": [
+      0,
+      0
+    ],
+    "bad": 1,
+    "badVerdict": "FAIL",
+    "verdict": "PASS"
+  },
+  "G3G4": {
+    "G3": {
+      "verdict": "PASS",
+      "badVerdict": "FAIL"
+    },
+    "G4": {
+      "verdict": "PASS",
+      "badVerdict": "FAIL"
+    }
+  },
+  "paperFocus": "paper-focus.json",
+  "posterContrast": {
+    "threshold": 4.5,
+    "good": [
+      6.108165466820357,
+      6.1660522556170765
+    ],
+    "bad": 2.002180703890018,
+    "badVerdict": "FAIL",
+    "verdict": "PASS"
+  },
+  "posterAsset": {
+    "good": [
+      0,
+      0
+    ],
+    "bad": 1,
+    "badVerdict": "FAIL",
+    "badReason": "ValueError: D:\\CodexSiteHandoff\\website-cache\\tmp\\19.3b\\poster-control\\v18\\poster\\study-afternoon-1440w.webp: overexposure (250)",
+    "verdict": "PASS"
+  },
+  "blenderRepeat": {
+    "verdict": "FAIL",
+    "criterion": "The candidate and an independent render must have identical SHA-256 for each of the 14 PNGs.",
+    "engine": "Blender 4.5.17 LTS, Cycles CPU, 24 samples, seed 1932",
+    "fullRepeat": {
+      "study-afternoon-1440w.png": {
+        "size": [
+          1440,
+          900
+        ],
+        "sha256": [
+          "20ce101a639a2123081a71c3b74392262142429a0e9ddf2fe8c2ac9157587db6",
+          "e726ae99d1973b856fe0b41c64687c19e13118c045e2d4f27f7c7bec90417252"
+        ],
+        "sameSHA256": false,
+        "changedPixels": 1269,
+        "pixelCount": 1296000,
+        "maxChannelDelta": 6,
+        "pngMetadataChanged": true
+      },
+      "study-afternoon-780w.png": {
+        "size": [
+          780,
+          1688
+        ],
+        "sha256": [
+          "b8ffb9616c2985973c671f5ac0637a564ee64d07094d339e19e64a2d5253b186",
+          "5dfd8e4201bb4f97d68daea7b75f4a21328c7db9cff861cc0c54f8de6f71baa7"
+        ],
+        "sameSHA256": false,
+        "changedPixels": 610,
+        "pixelCount": 1316640,
+        "maxChannelDelta": 1,
+        "pngMetadataChanged": true
+      },
+      "study-dusk-1440w.png": {
+        "size": [
+          1440,
+          900
+        ],
+        "sha256": [
+          "1e13e5594157569d8277140f4e47dff80d36c9b8ff5789db17aad79bd65cc465",
+          "544a9f28182dc678a47def2a6a2eada457c96e06391f8acedceefdc93d034032"
+        ],
+        "sameSHA256": false,
+        "changedPixels": 2507,
+        "pixelCount": 1296000,
+        "maxChannelDelta": 7,
+        "pngMetadataChanged": true
+      },
+      "study-dusk-780w.png": {
+        "size": [
+          780,
+          1688
+        ],
+        "sha256": [
+          "b934b53166abfd5c78f5cde7b6c318f85dc6f304cbdb4f488de147aea9b101d9",
+          "7cd0b97d3d98198084d530d9e4ebdade70cefc87b7042cc63eea035f612e627d"
+        ],
+        "sameSHA256": false,
+        "changedPixels": 826,
+        "pixelCount": 1316640,
+        "maxChannelDelta": 1,
+        "pngMetadataChanged": true
+      },
+      "study-late_night-1440w.png": {
+        "size": [
+          1440,
+          900
+        ],
+        "sha256": [
+          "1a315fd3aa0a6759ccff23d40a8a6e2f5db6530de3131a4351cf7ee393e8d82c",
+          "f3faf9449aa4d824c95db06603b2b51eb94d50e0d43951e34fcebd2ad407439d"
+        ],
+        "sameSHA256": false,
+        "changedPixels": 1381,
+        "pixelCount": 1296000,
+        "maxChannelDelta": 1,
+        "pngMetadataChanged": true
+      },
+      "study-late_night-780w.png": {
+        "size": [
+          780,
+          1688
+        ],
+        "sha256": [
+          "84f00c4be3dc9b7393df476c792eedc04c35c4842849a2c245fa21cb18a50146",
+          "731a3a071ff1765536484f3161c86b28073272147a3888bb2bf6ebcf9e0ce676"
+        ],
+        "sameSHA256": false,
+        "changedPixels": 1421,
+        "pixelCount": 1316640,
+        "maxChannelDelta": 1,
+        "pngMetadataChanged": true
+      },
+      "study-morning-1440w.png": {
+        "size": [
+          1440,
+          900
+        ],
+        "sha256": [
+          "90f7ce0be3588231e7b3e529a84f0d429825813fdad8703bce844df29c81cf33",
+          "81e68e76aded10343bcc9040fea8f6df2049e7dc8e03e077d5f43a1e7be063d4"
+        ],
+        "sameSHA256": false,
+        "changedPixels": 1198,
+        "pixelCount": 1296000,
+        "maxChannelDelta": 2,
+        "pngMetadataChanged": true
+      },
+      "study-morning-780w.png": {
+        "size": [
+          780,
+          1688
+        ],
+        "sha256": [
+          "bc8af214e678a266eb83b55c58b11bd3d337d72c68b15130abf11b3fded5e939",
+          "472d2a22ed5b3c0f261b4035830da0122d6d99780133871bcd6e2c518328c611"
+        ],
+        "sameSHA256": false,
+        "changedPixels": 683,
+        "pixelCount": 1316640,
+        "maxChannelDelta": 1,
+        "pngMetadataChanged": true
+      },
+      "study-night-1440w.png": {
+        "size": [
+          1440,
+          900
+        ],
+        "sha256": [
+          "dfe8c8a3151a071bb6b45c2a692213da61bbd18022953198563e4dc09d1fd4cc",
+          "87bd11d88733c2476c9529e9cbf63e8ee43b15a9832935119412048ea3ce55a8"
+        ],
+        "sameSHA256": false,
+        "changedPixels": 2445,
+        "pixelCount": 1296000,
+        "maxChannelDelta": 13,
+        "pngMetadataChanged": true
+      },
+      "study-night-780w.png": {
+        "size": [
+          780,
+          1688
+        ],
+        "sha256": [
+          "c41eda09e158642ae72c642c81b9a20dc3604a66d14aab810eea1ddf97647132",
+          "ed72c2af5f8a036ece3cd1554e0bf3a1fca5bf8f74706b087d0f9a2b6fc80540"
+        ],
+        "sameSHA256": false,
+        "changedPixels": 3104,
+        "pixelCount": 1316640,
+        "maxChannelDelta": 1,
+        "pngMetadataChanged": true
+      },
+      "study-noon-1440w.png": {
+        "size": [
+          1440,
+          900
+        ],
+        "sha256": [
+          "b94f0a4c51be966064294d102780cb55c7b489ecf79be2ab1d981e859beaec72",
+          "8a7a3a6521a0eeea67c96b32ed343273b9e133e7d015e0e3400a51095f057600"
+        ],
+        "sameSHA256": false,
+        "changedPixels": 2144,
+        "pixelCount": 1296000,
+        "maxChannelDelta": 3,
+        "pngMetadataChanged": true
+      },
+      "study-noon-780w.png": {
+        "size": [
+          780,
+          1688
+        ],
+        "sha256": [
+          "e344204afa5d64e8e96d7ac78c789991d7e471dbbd7a39428d271199191beb8d",
+          "7a79b8b51da56c1d851f4be6234979cd56f91c37851f8076e534517fad91de9e"
+        ],
+        "sameSHA256": false,
+        "changedPixels": 777,
+        "pixelCount": 1316640,
+        "maxChannelDelta": 2,
+        "pngMetadataChanged": true
+      },
+      "study-predawn-1440w.png": {
+        "size": [
+          1440,
+          900
+        ],
+        "sha256": [
+          "5de4de0f3fe90065e02d45562a1543cc29ad4b8ce0ab5f72fe5fff17dfe0ae46",
+          "e9a01d573a351ff14a94a645ca204569a13c1a6754cf06be9660f8e030c36b45"
+        ],
+        "sameSHA256": false,
+        "changedPixels": 1654,
+        "pixelCount": 1296000,
+        "maxChannelDelta": 5,
+        "pngMetadataChanged": true
+      },
+      "study-predawn-780w.png": {
+        "size": [
+          780,
+          1688
+        ],
+        "sha256": [
+          "454024c903e60d2b44f75502819a5d0ad3ef2d06f35b9feae729cc00c0ff5aef",
+          "f958457c0e0a7f8a7e27fc3b82afb9a6aefacd0ef07d1d068b62e9e6bf04e81a"
+        ],
+        "sameSHA256": false,
+        "changedPixels": 595,
+        "pixelCount": 1316640,
+        "maxChannelDelta": 1,
+        "pngMetadataChanged": true
+      }
+    },
+    "repairTrial": {
+      "fit": "wide",
+      "scalePercent": 50,
+      "trialSettings": [
+        "CPU OpenImageDenoise",
+        "dither_intensity=0",
+        "PNG telemetry, EXIF and stamp stripped",
+        "render before writing the optional .blend"
+      ],
+      "frames": {
+        "study-afternoon-1440w.png": {
+          "size": [
+            720,
+            450
+          ],
+          "sha256": [
+            "207664ccde1fbbdf819ed08a977a8d0602f4f1875860aecd3510e4a871dc0826",
+            "e5e832a6bfac0f531a46dca26026afd9d05c7a208535d137daed100c42834215"
+          ],
+          "sameSHA256": false,
+          "changedPixels": 414,
+          "pixelCount": 324000,
+          "maxChannelDelta": 7,
+          "pngMetadataChanged": false
+        },
+        "study-late_night-1440w.png": {
+          "size": [
+            720,
+            450
+          ],
+          "sha256": [
+            "92130f2ed9d2dec49e88348e3955f9ae8b232e799fd2cabddc00164216873916",
+            "d0653c1cd2911280afb45b11a52e303561b43bcc61fa2056b8a4e5ee880dde42"
+          ],
+          "sameSHA256": false,
+          "changedPixels": 377,
+          "pixelCount": 324000,
+          "maxChannelDelta": 2,
+          "pngMetadataChanged": false
+        }
+      },
+      "adopted": false
+    }
+  }
+}

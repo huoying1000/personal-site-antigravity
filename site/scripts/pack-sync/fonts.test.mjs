@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 import { create as readFont } from 'fontkit';
+import siteConfig from '../../vite.config.js';
 import { jsonBytes } from './outputs.mjs';
 import { fontDemand, fontFeatures, limits, originalFontDir, planFonts } from './fonts.mjs';
 
@@ -26,7 +27,11 @@ test('all official faces, disjoint ranges, 3500 WenKai glyphs and OpenType featu
   const index = json(join(fonts, 'index.v1.json'));
   const demands = fontDemand(root, entries, index.mode);
   assert.equal(index.stats.fontFamilies, 6);
-  assert.deepEqual(Object.keys(index.faces).filter(face => index.faces[face].firstScreen), ["F4-400i","F6-400"]);
+  assert.deepEqual(Object.keys(index.faces).filter(face => index.faces[face].firstScreen), ['F1-400', 'F4-400i', 'F6-400']);
+  const bootstrap = siteConfig.plugins.find(plugin => plugin.name === 'gallery-first-paint');
+  const html = bootstrap.transformIndexHtml.handler('<!-- gallery-clock -->');
+  const preloadPaths = JSON.parse(html.match(/const bootFonts=(\[[^;]+\]);/)[1]);
+  assert.deepEqual(preloadPaths, [index.faces['F6-400'].firstScreen.path, index.faces['F4-400i'].firstScreen.path]);
   assert.ok(index.stats.firstScreenFontBytes > 0 && index.stats.firstScreenFontBytes <= limits.first);
   assert.ok(index.stats.fontsBytes < limits.all);
   let actualSize = readFileSync(join(fonts, 'index.v1.json')).length;

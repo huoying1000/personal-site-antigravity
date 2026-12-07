@@ -72,7 +72,7 @@ function watchPrefetch(host, direction) {
 }
 
 function titleFor(id) {
-  return id === 'study' ? '立体手记' : realmLabels[id];
+  return id === 'study' ? '随意走走' : realmLabels[id];
 }
 
 function intentFor(id, extras = {}) {
@@ -84,7 +84,7 @@ function intentFor(id, extras = {}) {
 function RealmApp() {
   const [current, setCurrent] = useState('study');
   const [reader, setReader] = useState(false);
-  const [selected, setSelected] = useState(null);
+  const [selected, setSelected] = useState('study');
   const [tier, setTier] = useState(null);
   const [Quality, setQuality] = useState(null);
   const [title, setTitle] = useState('study');
@@ -189,14 +189,21 @@ function RealmApp() {
   }, [canShowQuality, Quality]);
 
   useEffect(() => {
-    if (title === 'study' || document.querySelector('[data-realm-title-font]')) return;
-    for (const font of ['F6-400', 'F4-400i']) {
-      const sheet = document.createElement('link');
-      sheet.rel = 'stylesheet'; sheet.href = base + 'fonts/' + font + '.css';
-      sheet.dataset.realmTitleFont = '';
-      document.head.append(sheet);
+    // Study and its paper fallback have scoped subsets in the critical CSS.
+    if (!canShowQuality || title === 'study') return;
+    const fonts = ['F1-400', 'F6-400', 'F4-400i'];
+    function load() {
+      for (const font of fonts) {
+        if (document.querySelector(`[data-realm-title-font="${font}"]`)) continue;
+        const sheet = document.createElement('link');
+        sheet.rel = 'stylesheet'; sheet.href = base + 'fonts/' + font + '.css';
+        sheet.dataset.realmTitleFont = font;
+        document.head.append(sheet);
+      }
     }
-  }, [title]);
+    const idle = window.requestIdleCallback ? requestIdleCallback(load, {timeout:1000}) : setTimeout(load,0);
+    return () => (window.cancelIdleCallback ?? clearTimeout)(idle);
+  }, [canShowQuality, title]);
 
   function visit(id, event) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -224,12 +231,11 @@ function RealmApp() {
   }
 
   return <main className="realm-page" data-interface="CLOSED">
-    <section inert={modalReader || undefined} ref={stage} className="realm-stage" aria-label={realmLabels[current]}>
-      <canvas ref={canvas} aria-hidden="true" />
-      <img className="realm-poster" data-v18-poster="" alt="" aria-hidden="true" fetchPriority="high" suppressHydrationWarning />
-    </section>
+    <section inert={modalReader || undefined} ref={stage} className="realm-stage" aria-label={realmLabels[current]}><canvas ref={canvas} aria-hidden="true" /><img className="realm-poster" data-v18-poster="" alt="" aria-hidden="true" fetchPriority="high" suppressHydrationWarning /></section>
     <header inert={modalReader || undefined} className="realm-menu">
-      <h1 data-leaving={titleHidden || undefined}>{titleFor(title)}<span lang="en">{realmCaptions['realm.' + title]}</span></h1>
+      <div className="realm-titles" data-leaving={titleHidden || undefined}>
+        <h1>{titleFor(title)}</h1><span className="realm-colophon" lang="en">{title === 'study' ? realmCaptions.colophon : realmCaptions['realm.' + title]}</span>{title === 'study' && <p className="realm-subtitle">从六条线索、一些写下的片段和一个没想完的问题，随意走走。</p>}
+      </div>
       <nav aria-label="选择空间" data-focus-key="study-objects">{Object.entries(realmLabels).map(([id, name]) =>
         <form key={id} action={'#/' + id} onSubmit={event => visit(id, event)}>
           <input type="hidden" name="v18" value="1" />

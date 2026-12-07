@@ -8,16 +8,28 @@ export function attachPoster(image, manifest) {
   const narrow = matchMedia('(max-width: 760px)');
   const root = document.documentElement;
   let frameReady = false;
+  let pendingSource;
 
   function update() {
     if (frameReady) return;
     const poster = pickPoster(manifest, root.dataset.period, narrow.matches);
     if (!poster) return;
     const source = new URL(poster.src, document.baseURI).href;
-    if (image.src !== source) image.src = source;
-    image.decode().then(() => {
-      if (image.src === source) image.dataset.decoded = '';
-    }).catch(() => { /* Keep the time-of-day background if the image is unavailable. */ });
+    if (source === pendingSource) return;
+    pendingSource = source;
+    if (source === image.src && image.hasAttribute('data-decoded')) return;
+    const next = image.hasAttribute('data-decoded') ? new Image() : image;
+    next.decoding = 'async';
+    next.src = source;
+    next.decode().then(() => {
+      if (pendingSource !== source) return;
+      if (!frameReady) {
+        if (next !== image) image.src = source;
+        image.dataset.decoded = '';
+      }
+    }).catch(() => {
+      if (pendingSource === source) pendingSource = undefined;
+    });
   }
 
   narrow.addEventListener('change', update);
@@ -32,6 +44,7 @@ export function attachPoster(image, manifest) {
     },
     restore() {
       frameReady = false;
+      pendingSource = undefined;
       delete image.dataset.revealed;
       update();
     },

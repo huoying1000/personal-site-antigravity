@@ -1,0 +1,48 @@
+
+> yao-chenghan-fragments@0.1.0 test:packs
+> node scripts/run-tests.mjs "scripts/**/*.test.mjs"
+
+鉁?ten approved schemas compile; default static configuration validates (887.3519ms)
+鉁?minimal files for each of the eight content categories (878.9777ms)
+鉁?missing spine, bad root name, and bad captions name the offending path (415.8417ms)
+鉁?directory and id mismatch, duplicates and image filename case fail (373.5701ms)
+鉁?unapproved answer fails before reference validation (375.605ms)
+鉁?changing the protected copy halts step one (301.5633ms)
+鉁?lighttable rejects owner-original and permitted notices are idempotent (1332.587ms)
+鉁?story, person, pack and answer citations must resolve (372.8369ms)
+鉁?WebP widths, EXIF stripping, proof of cache, dominant color and LQIP (1910.6586ms)
+鉁?source width 1200 stays 1200; 800 fails step 5 (735.0166ms)
+鉁?incompressible WebP supplies the final size and rejects quality 70 (2360.297ms)
+鉁?public-only documents and absent proof return exit 6 (691.9852ms)
+鉁?videos and captions copy byte for byte; missing captions exit 2; each video and sum capped (1601.2083ms)
+鉁?procedural-original resolves a real edition ID and rejects an unknown ID (1070.0395ms)
+鉁?all official faces, disjoint ranges, 3500 WenKai glyphs and OpenType features (283.0889ms)
+鉁?a warmed second write is byte-idempotent and new text makes check exit 7 (358.4204ms)
+{"sample":"missing","TMP":"D:\\CodexSiteHandoff\\website-cache\\tmp","TEMP":"D:\\CodexSiteHandoff\\website-cache\\tmp","TMPDIR":"D:\\CodexSiteHandoff\\website-cache\\tmp","actual":"D:\\CodexSiteHandoff\\website-cache\\tmp","writable":true}
+{"sample":"stale","TMP":"D:\\CodexSiteHandoff\\website-cache\\tmp","TEMP":"D:\\CodexSiteHandoff\\website-cache\\tmp","TMPDIR":"D:\\CodexSiteHandoff\\website-cache\\tmp","actual":"D:\\CodexSiteHandoff\\website-cache\\tmp","writable":true}
+{"key":"TMP","value":"","verdict":"FAIL","expected":true}
+{"key":"TMP","value":"C:/simulated","verdict":"FAIL","expected":true}
+{"key":"TMP","value":"E:/simulated","verdict":"FAIL","expected":true}
+{"key":"TMP","value":"D:relative","verdict":"FAIL","expected":true}
+{"key":"TEMP","value":"","verdict":"FAIL","expected":true}
+{"key":"TEMP","value":"C:/simulated","verdict":"FAIL","expected":true}
+{"key":"TEMP","value":"E:/simulated","verdict":"FAIL","expected":true}
+{"key":"TEMP","value":"D:relative","verdict":"FAIL","expected":true}
+{"key":"TMPDIR","value":"","verdict":"FAIL","expected":true}
+{"key":"TMPDIR","value":"C:/simulated","verdict":"FAIL","expected":true}
+{"key":"TMPDIR","value":"E:/simulated","verdict":"FAIL","expected":true}
+{"key":"TMPDIR","value":"D:relative","verdict":"FAIL","expected":true}
+{"key":"actual","value":"","verdict":"FAIL","expected":true}
+{"key":"actual","value":"C:/simulated","verdict":"FAIL","expected":true}
+{"key":"actual","value":"E:/simulated","verdict":"FAIL","expected":true}
+{"key":"actual","value":"D:relative","verdict":"FAIL","expected":true}
+鉁?test children use a writable D drive temp root with missing or stale parent values (106.3384ms)
+鉁?each empty or non-D root is rejected before filesystem access (0.8707ms)
+鈩?tests 18
+鈩?suites 0
+鈩?pass 18
+鈩?fail 0
+鈩?cancelled 0
+鈩?skipped 0
+鈩?todo 0
+鈩?duration_ms 13542.267

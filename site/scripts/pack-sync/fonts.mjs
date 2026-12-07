@@ -87,12 +87,13 @@ export function fontDemand(repo, entries, mode = 0) {
   return new Map(faces.map(({ face }) => {
     const first = scope.firstScreen.find(item => item.face === face);
     const firstCodes = points([first?.caption ? (captions[first.caption] ?? first.text) : first?.text]);
+    const readerCodes = points([first?.readerText]).filter(code => !firstCodes.includes(code));
     const selectors = scope.faces[face];
     const chosen = selectors.flatMap(key => mode === 2 && key === 'interface' && face === 'F2-400'
       ? ui.filter(text => Array.from(text).length <= 12) : values[key]);
     const common = face === 'F5-400' ? basic.filter(code => /[A-Za-z0-9]/.test(String.fromCodePoint(code))) : basic;
-    const requested = distinct([...common, ...firstCodes, ...points(chosen), ...(cjk(face) ? punctuation : [])]);
-    return [face, { requested, first: firstCodes, title: points([...values.titles, ...scope.firstScreen.map(rule => captions[rule.caption] ?? rule.text)]), charsetSha256: hash(glyphs(requested)), level1 }];
+    const requested = distinct([...common, ...firstCodes, ...readerCodes, ...points(chosen), ...(cjk(face) ? punctuation : [])]);
+    return [face, { requested, first: firstCodes, reader: readerCodes, title: points([...values.titles, ...scope.firstScreen.map(rule => captions[rule.caption] ?? rule.text)]), charsetSha256: hash(glyphs(requested)), level1 }];
   }));
 }
 
@@ -129,7 +130,8 @@ function ranges(codes, excluded = []) {
 
 function declarations(face, slice, unicodeRanges) {
   const [family, variant] = face.split('-');
-  return unicodeRanges.map(range => [
+  const rules = face === 'F1-400' ? [unicodeRanges.join(', ')] : unicodeRanges;
+  return rules.map(range => [
     '@font-face {',
     '  font-family: "' + displayNames[family] + '";',
     '  font-weight: ' + Number.parseInt(variant, 10) + ';',
@@ -167,7 +169,9 @@ async function sliceFace(entry, original, source, request, cache, mode) {
     if (absent.length / selected.length > .005) throw new Error(face + ' 标题缺字超 0.5%: ' + glyphs(absent));
   }
   const first = request.first.filter(code => covered.has(code));
-  const remaining = request.requested.filter(code => covered.has(code) && !first.includes(code));
+  const reader = request.reader.filter(code => covered.has(code));
+  const reserved = distinct([...first, ...reader]);
+  const remaining = request.requested.filter(code => covered.has(code) && !reserved.includes(code));
   const slices = [];
   const out = new Map();
   const css = [];
@@ -184,7 +188,7 @@ async function sliceFace(entry, original, source, request, cache, mode) {
       const selected = remaining.slice(start, start + count);
       const bytes = await subset(entry, source, sourceSha, selected, cache, mode);
       if (bytes.length <= limits.slice) {
-        store(String(n).padStart(2, '0'), bytes, face === 'F5-400' ? selected.map(code => 'U+' + cp(code)) : ranges(selected, first));
+        store(String(n).padStart(2, '0'), bytes, face === 'F5-400' ? selected.map(code => 'U+' + cp(code)) : ranges(selected, reserved));
         start += count;
         break;
       }
@@ -193,6 +197,11 @@ async function sliceFace(entry, original, source, request, cache, mode) {
     }
   }
   let firstScreen = null;
+  if (reader.length) {
+    const bytes = await subset(entry, source, sourceSha, reader, cache, mode);
+    if (bytes.length > limits.slice) throw new Error(face + ' 纸本切片超过 60 kB');
+    store('reader', bytes, reader.map(code => 'U+' + cp(code)));
+  }
   if (first.length) {
     const bytes = await subset(entry, source, sourceSha, first, cache, mode);
     if (bytes.length > limits.slice) throw new Error(face + ' 首屏切片超过 60 kB');
@@ -227,7 +236,7 @@ function planFiles(dir, files, managed) {
   return { changes, removed };
 }
 
-const managedFonts = /^(?:index\.v1\.json|F\d-\d+i?\.css|F\d-\d+i?\/F\d-\d+i?-(?:\d+|first)\.woff2)$/;
+const managedFonts = /^(?:index\.v1\.json|F\d-\d+i?\.css|F\d-\d+i?\/F\d-\d+i?-(?:\d+|first|reader)\.woff2)$/;
 
 export async function planFonts({ repo, entries, check, err }) {
   const lock = json(join(repo, 'tools/fonts/fonts.lock.json'));

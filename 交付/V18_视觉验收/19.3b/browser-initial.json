@@ -1,0 +1,625 @@
+{
+  "legacy": [
+    {
+      "path": "/",
+      "selector": ".realm-stage",
+      "status": 200,
+      "actual": "http://127.0.0.1:4484/?v18=1&grade=read",
+      "missing": [],
+      "errors": [],
+      "external": [],
+      "pass": true,
+      "trace": null
+    },
+    {
+      "path": "#cover",
+      "selector": ".realm-stage",
+      "status": 200,
+      "actual": "http://127.0.0.1:4484/?v18=1&grade=read#cover",
+      "missing": [],
+      "errors": [],
+      "external": [],
+      "pass": true,
+      "trace": null
+    },
+    {
+      "path": "#/?ask=1",
+      "selector": "[data-ask-launch]",
+      "status": 200,
+      "actual": "http://127.0.0.1:4484/?v18=1&grade=read#/?ask=1",
+      "missing": [],
+      "errors": [],
+      "external": [],
+      "pass": true,
+      "trace": null
+    },
+    {
+      "path": "?ask=1",
+      "selector": "[data-ask-launch]",
+      "status": 200,
+      "actual": "http://127.0.0.1:4484/?v18=1&grade=read&ask=1",
+      "missing": [],
+      "errors": [],
+      "external": [],
+      "pass": true,
+      "trace": null
+    },
+    {
+      "path": "#fragments",
+      "selector": ".fragments-header",
+      "status": 200,
+      "actual": "http://127.0.0.1:4484/?v18=1&grade=read#fragments",
+      "missing": [],
+      "errors": [],
+      "external": [],
+      "pass": true,
+      "trace": null
+    },
+    {
+      "path": "#story=P110",
+      "selector": ".reader-panel[data-story-id=P110]",
+      "status": 200,
+      "actual": "http://127.0.0.1:4484/?v18=1&grade=read#story=P110",
+      "missing": [],
+      "errors": [],
+      "external": [],
+      "pass": true,
+      "trace": null
+    },
+    {
+      "path": "#story=P105",
+      "selector": ".reader-panel[data-story-id=P105]",
+      "status": 200,
+      "actual": "http://127.0.0.1:4484/?v18=1&grade=read#story=P105",
+      "missing": [],
+      "errors": [],
+      "external": [],
+      "pass": true,
+      "trace": null
+    },
+    {
+      "path": "#spaces",
+      "selector": ".spaces-overview",
+      "status": 200,
+      "actual": "http://127.0.0.1:4484/?v18=1&grade=read#spaces",
+      "missing": [],
+      "errors": [],
+      "external": [],
+      "pass": true,
+      "trace": null
+    },
+    {
+      "path": "#people",
+      "selector": ".realm-stage",
+      "status": 200,
+      "actual": "http://127.0.0.1:4484/?v18=1&grade=read#people",
+      "missing": [],
+      "errors": [],
+      "external": [],
+      "pass": true,
+      "trace": null
+    },
+    {
+      "path": "#/people/人物052",
+      "selector": ".person-page h3",
+      "status": 200,
+      "actual": "http://127.0.0.1:4484/?v18=1&grade=read#/people/%E4%BA%BA%E7%89%A9052",
+      "missing": [],
+      "errors": [],
+      "external": [],
+      "pass": true,
+      "trace": null
+    },
+    {
+      "path": "#people/人物005",
+      "selector": ".person-page h3",
+      "status": 200,
+      "actual": "http://127.0.0.1:4484/?v18=1&grade=read#/people/%E4%BA%BA%E7%89%A9005",
+      "missing": [],
+      "errors": [],
+      "external": [],
+      "pass": true,
+      "trace": null
+    },
+    {
+      "path": "#map/person/052",
+      "selector": ".map-timeline",
+      "status": 200,
+      "actual": "http://127.0.0.1:4484/?v18=1&grade=read#map/person/052",
+      "missing": [],
+      "errors": [],
+      "external": [],
+      "pass": false,
+      "trace": "Locator.wait_for: Timeout 5500ms exceeded.\nCall log:\n  - waiting for locator(\".map-timeline\").first to be visible\n"
+    },
+    {
+      "path": "#/content",
+      "selector": ".content-row .content-row-main",
+      "status": 200,
+      "actual": "http://127.0.0.1:4484/?v18=1&grade=read#/content",
+      "missing": [],
+      "errors": [],
+      "external": [],
+      "pass": true,
+      "trace": null
+    },
+    {
+      "path": "#content",
+      "selector": ".content-row .content-row-main",
+      "status": 200,
+      "actual": "http://127.0.0.1:4484/?v18=1&grade=read#content",
+      "missing": [],
+      "errors": [],
+      "external": [],
+      "pass": true,
+      "trace": null
+    },
+    {
+      "path": "#/content/C2-NOW-01",
+      "selector": ".content-reading .content-body",
+      "status": 200,
+      "actual": "http://127.0.0.1:4484/?v18=1&grade=read#/content/C2-NOW-01",
+      "missing": [],
+      "errors": [],
+      "external": [],
+      "pass": true,
+      "trace": null
+    },
+    {
+      "path": "#content/C2-NOW-01",
+      "selector": ".content-reading .content-body",
+      "status": 200,
+      "actual": "http://127.0.0.1:4484/?v18=1&grade=read#content/C2-NOW-01",
+      "missing": [],
+      "errors": [],
+      "external": [],
+      "pass": true,
+      "trace": null
+    },
+    {
+      "path": "#space=now",
+      "selector": ".spaces-space-head h3",
+      "status": 200,
+      "actual": "http://127.0.0.1:4484/?v18=1&grade=read#space=now",
+      "missing": [],
+      "errors": [],
+      "external": [],
+      "pass": true,
+      "trace": null
+    },
+    {
+      "path": "#space=%E6%AD%A4%E5%88%BB",
+      "selector": ".spaces-space-head h3",
+      "status": 200,
+      "actual": "http://127.0.0.1:4484/?v18=1&grade=read#space=%E6%AD%A4%E5%88%BB",
+      "missing": [],
+      "errors": [],
+      "external": [],
+      "pass": true,
+      "trace": null
+    },
+    {
+      "path": "#space=interest",
+      "selector": ".spaces-space-head h3",
+      "status": 200,
+      "actual": "http://127.0.0.1:4484/?v18=1&grade=read#space=interest",
+      "missing": [],
+      "errors": [],
+      "external": [],
+      "pass": true,
+      "trace": null
+    },
+    {
+      "path": "#space=%E5%85%B4%E8%B6%A3",
+      "selector": ".spaces-space-head h3",
+      "status": 200,
+      "actual": "http://127.0.0.1:4484/?v18=1&grade=read#space=%E5%85%B4%E8%B6%A3",
+      "missing": [],
+      "errors": [],
+      "external": [],
+      "pass": true,
+      "trace": null
+    },
+    {
+      "path": "#space=thought",
+      "selector": ".spaces-space-head h3",
+      "status": 200,
+      "actual": "http://127.0.0.1:4484/?v18=1&grade=read#space=thought",
+      "missing": [],
+      "errors": [],
+      "external": [],
+      "pass": true,
+      "trace": null
+    },
+    {
+      "path": "#space=%E6%80%9D%E6%83%B3",
+      "selector": ".spaces-space-head h3",
+      "status": 200,
+      "actual": "http://127.0.0.1:4484/?v18=1&grade=read#space=%E6%80%9D%E6%83%B3",
+      "missing": [],
+      "errors": [],
+      "external": [],
+      "pass": true,
+      "trace": null
+    },
+    {
+      "path": "#space=make",
+      "selector": ".spaces-space-head h3",
+      "status": 200,
+      "actual": "http://127.0.0.1:4484/?v18=1&grade=read#space=make",
+      "missing": [],
+      "errors": [],
+      "external": [],
+      "pass": true,
+      "trace": null
+    },
+    {
+      "path": "#space=%E5%8A%A8%E6%89%8B",
+      "selector": ".spaces-space-head h3",
+      "status": 200,
+      "actual": "http://127.0.0.1:4484/?v18=1&grade=read#space=%E5%8A%A8%E6%89%8B",
+      "missing": [],
+      "errors": [],
+      "external": [],
+      "pass": true,
+      "trace": null
+    },
+    {
+      "path": "#space=together",
+      "selector": ".spaces-space-head h3",
+      "status": 200,
+      "actual": "http://127.0.0.1:4484/?v18=1&grade=read#space=together",
+      "missing": [],
+      "errors": [],
+      "external": [],
+      "pass": true,
+      "trace": null
+    },
+    {
+      "path": "#space=%E4%B8%80%E8%B5%B7%E8%B5%B0%E8%BF%87",
+      "selector": ".spaces-space-head h3",
+      "status": 200,
+      "actual": "http://127.0.0.1:4484/?v18=1&grade=read#space=%E4%B8%80%E8%B5%B7%E8%B5%B0%E8%BF%87",
+      "missing": [],
+      "errors": [],
+      "external": [],
+      "pass": true,
+      "trace": null
+    },
+    {
+      "path": "#space=unfinished",
+      "selector": ".spaces-space-head h3",
+      "status": 200,
+      "actual": "http://127.0.0.1:4484/?v18=1&grade=read#space=unfinished",
+      "missing": [],
+      "errors": [],
+      "external": [],
+      "pass": true,
+      "trace": null
+    },
+    {
+      "path": "#space=%E6%9C%AA%E5%AE%8C%E5%BE%85%E7%BB%AD",
+      "selector": ".spaces-space-head h3",
+      "status": 200,
+      "actual": "http://127.0.0.1:4484/?v18=1&grade=read#space=%E6%9C%AA%E5%AE%8C%E5%BE%85%E7%BB%AD",
+      "missing": [],
+      "errors": [],
+      "external": [],
+      "pass": true,
+      "trace": null
+    },
+    {
+      "path": "#/shelf",
+      "selector": ".spaces-overview",
+      "status": 200,
+      "actual": "http://127.0.0.1:4484/?v18=1&grade=read#/shelf",
+      "missing": [],
+      "errors": [],
+      "external": [],
+      "pass": true,
+      "trace": null
+    },
+    {
+      "path": "#/shelf/bay/make",
+      "selector": ".spaces-space-head h3",
+      "status": 200,
+      "actual": "http://127.0.0.1:4484/?v18=1&grade=read#/shelf/bay/make",
+      "missing": [],
+      "errors": [],
+      "external": [],
+      "pass": true,
+      "trace": null
+    },
+    {
+      "path": "#/study/now",
+      "selector": ".realm-stage",
+      "status": 200,
+      "actual": "http://127.0.0.1:4484/?v18=1&grade=read#/study/now",
+      "missing": [],
+      "errors": [],
+      "external": [],
+      "pass": true,
+      "trace": null
+    },
+    {
+      "path": "#/archive/wall",
+      "selector": ".realm-stage",
+      "status": 200,
+      "actual": "http://127.0.0.1:4484/?v18=1&grade=read#/archive/wall",
+      "missing": [],
+      "errors": [],
+      "external": [],
+      "pass": true,
+      "trace": null
+    }
+  ],
+  "posters": [
+    {
+      "width": 1440,
+      "height": 900,
+      "period": "afternoon",
+      "firstTab": "study",
+      "loaded": "http://127.0.0.1:4484/v18/poster/study-afternoon-1440w.webp",
+      "minHeight": 44
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "period": "night",
+      "firstTab": "study",
+      "loaded": "http://127.0.0.1:4484/v18/poster/study-night-1440w.webp",
+      "minHeight": 44
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "period": "afternoon",
+      "firstTab": "study",
+      "loaded": "http://127.0.0.1:4484/v18/poster/study-afternoon-780w.webp",
+      "minHeight": 44
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "period": "night",
+      "firstTab": "study",
+      "loaded": "http://127.0.0.1:4484/v18/poster/study-night-780w.webp",
+      "minHeight": 44
+    },
+    {
+      "width": 360,
+      "height": 780,
+      "period": "night",
+      "firstTab": "study",
+      "loaded": "http://127.0.0.1:4484/v18/poster/study-night-780w.webp",
+      "minHeight": 44
+    }
+  ],
+  "fonts": {
+    "c1": 341,
+    "e1": 292.421875,
+    "c0": 340.96875,
+    "e0": 291.75,
+    "fonts": [
+      "http://127.0.0.1:4484/fonts/F6-400/F6-400-first.woff2",
+      "http://127.0.0.1:4484/fonts/F4-400i/F4-400i-first.woff2"
+    ]
+  },
+  "hydration": {
+    "sameNode": true,
+    "prefetchAfterIdleMs": 3634.699999988079,
+    "returnedHash": "",
+    "focus": "conservatory",
+    "errors": [
+      "[.WebGL-0x72cc00d11a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "[.WebGL-0x72cc00d11a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "[.WebGL-0x72cc00d11a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+    ],
+    "host": {
+      "tier": "lite",
+      "probe": {
+        "grade": "lite",
+        "cap": "cinema",
+        "p50": null,
+        "elapsedMs": 0.800000011920929
+      },
+      "policy": {
+        "dpr": 1,
+        "pixels": 500000,
+        "shadow": 0,
+        "aa": null,
+        "rain": "still",
+        "caustics": "still",
+        "bloom": false,
+        "grain": null,
+        "wind": "static",
+        "animals": "tap"
+      },
+      "windows": [],
+      "reasons": [],
+      "state": "LIVE_IDLE",
+      "generation": 3,
+      "realm": "study",
+      "covered": false,
+      "ledger": {
+        "geometry": 4,
+        "material": 5,
+        "abort": 1,
+        "texture": 2,
+        "pass": 1
+      },
+      "shared": {},
+      "events": [
+        {
+          "from": "[*]",
+          "to": "BOOT",
+          "reason": "transition",
+          "generation": 0
+        },
+        {
+          "from": "BOOT",
+          "to": "POSTER",
+          "reason": "transition",
+          "generation": 0,
+          "at": 357.10000002384186
+        },
+        {
+          "from": "POSTER",
+          "to": "SHELL",
+          "reason": "transition",
+          "generation": 0,
+          "at": 357.10000002384186
+        },
+        {
+          "from": "SHELL",
+          "to": "PROBE",
+          "reason": "transition",
+          "generation": 0,
+          "at": 357.19999998807907
+        },
+        {
+          "from": "PROBE",
+          "to": "LOADING",
+          "reason": "transition",
+          "generation": 0,
+          "at": 358.10000002384186
+        },
+        {
+          "from": "LOADING",
+          "to": "LIVE_IDLE",
+          "reason": "transition",
+          "generation": 1,
+          "at": 1041.4000000357628
+        },
+        {
+          "from": "LIVE_IDLE",
+          "to": "APPROACH",
+          "reason": "transition",
+          "generation": 2,
+          "at": 4756.699999988079
+        },
+        {
+          "from": "APPROACH",
+          "to": "FREEZE",
+          "reason": "transition",
+          "generation": 2,
+          "at": 4758.5
+        },
+        {
+          "from": "FREEZE",
+          "to": "RELEASE",
+          "reason": "transition",
+          "generation": 2,
+          "at": 4898.300000011921
+        },
+        {
+          "from": "RELEASE",
+          "to": "FETCH",
+          "reason": "transition",
+          "generation": 2,
+          "at": 4956.5
+        },
+        {
+          "from": "FETCH",
+          "to": "MOUNT",
+          "reason": "transition",
+          "generation": 2,
+          "at": 5017.400000035763
+        },
+        {
+          "from": "MOUNT",
+          "to": "REVEAL",
+          "reason": "transition",
+          "generation": 2,
+          "at": 5185.699999988079
+        },
+        {
+          "from": "REVEAL",
+          "to": "LIVE_IDLE",
+          "reason": "transition",
+          "generation": 2,
+          "at": 5191.699999988079
+        },
+        {
+          "from": "LIVE_IDLE",
+          "to": "APPROACH",
+          "reason": "transition",
+          "generation": 3,
+          "at": 5207.199999988079
+        },
+        {
+          "from": "APPROACH",
+          "to": "FREEZE",
+          "reason": "transition",
+          "generation": 3,
+          "at": 5210.300000011921
+        },
+        {
+          "from": "FREEZE",
+          "to": "RELEASE",
+          "reason": "transition",
+          "generation": 3,
+          "at": 5552.600000023842
+        },
+        {
+          "from": "RELEASE",
+          "to": "FETCH",
+          "reason": "transition",
+          "generation": 3,
+          "at": 5562.699999988079
+        },
+        {
+          "from": "FETCH",
+          "to": "MOUNT",
+          "reason": "transition",
+          "generation": 3,
+          "at": 5581
+        },
+        {
+          "from": "MOUNT",
+          "to": "REVEAL",
+          "reason": "transition",
+          "generation": 3,
+          "at": 5926.300000011921
+        },
+        {
+          "from": "REVEAL",
+          "to": "LIVE_IDLE",
+          "reason": "transition",
+          "generation": 3,
+          "at": 5927.600000023842
+        }
+      ]
+    },
+    "resources": {
+      "released": [
+        {
+          "realm": "study",
+          "counts": {},
+          "cover": true,
+          "time": 4956.100000023842
+        },
+        {
+          "realm": "conservatory",
+          "counts": {},
+          "cover": true,
+          "time": 5562.699999988079
+        }
+      ],
+      "memory": {
+        "geometries": 4,
+        "textures": 3
+      },
+      "programs": 3,
+      "render": {
+        "frame": 18,
+        "calls": 4,
+        "triangles": 54194,
+        "points": 0,
+        "lines": 0
+      },
+      "stills": 0,
+      "time": 5961.199999988079
+    }
+  }
+}

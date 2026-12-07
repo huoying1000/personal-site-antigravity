@@ -1,0 +1,115 @@
+{
+  "verdict": "PASS",
+  "encodingControl": {
+    "png": [
+      "a7b42a4509d754220ea4e5b82611b2f650729bc87397becafc7a59df1c975d83",
+      "a7b42a4509d754220ea4e5b82611b2f650729bc87397becafc7a59df1c975d83"
+    ],
+    "webp": [
+      "ae813ba2640e8ff93189726a6f78b991ab680fec2f48853dd085beac99e63708",
+      "ae813ba2640e8ff93189726a6f78b991ab680fec2f48853dd085beac99e63708"
+    ]
+  },
+  "probeCases": {
+    "single-denoise-1": {
+      "nonzeros": 369,
+      "max": 4,
+      "pixels": [
+        "79d50469c43483fa59b276a8261deb1768513c6a8c1e11857abd1e5c21a2cdaf",
+        "47cae1dbc8373c1e0abaea5d74c093b6131783922b2afdd562fa295852f3efa2"
+      ],
+      "canonicalMatch": false
+    },
+    "single-raw-1": {
+      "nonzeros": 51,
+      "max": 16,
+      "pixels": [
+        "f62ed421212602c8458e954a14b753968df0a7cc2d9c53598d2b82043662f1b0",
+        "3dd6dfaef43dda178380051bad30f4cc9c95d93fd3eeb57337918043f67cc1d5"
+      ],
+      "canonicalMatch": false
+    },
+    "parallel-raw-1": {
+      "nonzeros": 18,
+      "max": 3,
+      "pixels": [
+        "d1fcbf286f1d31366eb5226006aab9528c31ed2910b4b09ebdea2c97e60eb145",
+        "d44c3cce7fd6c44af0e6a702680b0d80c918d92585dc1eb89e30392a3c4401f7"
+      ],
+      "canonicalMatch": false
+    },
+    "parallel-denoise-1": {
+      "nonzeros": 484,
+      "max": 4,
+      "pixels": [
+        "8e812c74a68d6fe1854874aa73f05dd0cfdfd5adbad8e66f6f4beb1194c572d5",
+        "f10828e2205a82c48c7bfec826e0bfb67fbe563792d9368cfb99f9eecbb7db90"
+      ],
+      "canonicalMatch": false
+    },
+    "cpu-convention-1": {
+      "nonzeros": 346,
+      "max": 4,
+      "pixels": [
+        "88e14831b56ef3dddcc244b42f3f38c34f9e6885557abe78f377fc0c13a9ad1d",
+        "c8ed9045a6f34f7086f5d642d4adc04da93e987cf8591281269cdd29caf916b8"
+      ],
+      "canonicalMatch": false
+    },
+    "cpu-no-dof-1": {
+      "nonzeros": 26,
+      "max": 1,
+      "pixels": [
+        "6bb1b4872276c919896ccf7458bd7976ecba099ff81678b482e695f926efe233",
+        "c60aa6cf77f2f5286086a3c90e9983dc12f31754de7aba4f0f70920af6840fc4"
+      ],
+      "canonicalMatch": false
+    },
+    "cpu-no-mods-1": {
+      "nonzeros": 0,
+      "max": 0,
+      "pixels": [
+        "4d0c51d22bc5c05f3d069eb8ff87302996bb8c729efde47bd0f030bfe09b8b63",
+        "4d0c51d22bc5c05f3d069eb8ff87302996bb8c729efde47bd0f030bfe09b8b63"
+      ],
+      "canonicalMatch": true
+    },
+    "cpu-strip-bevel-1": {
+      "nonzeros": 0,
+      "max": 0,
+      "pixels": [
+        "1d510932201ce9cc162dd4ad68f7f61294d80387480bc08eb1197f92e2efa812",
+        "1d510932201ce9cc162dd4ad68f7f61294d80387480bc08eb1197f92e2efa812"
+      ],
+      "canonicalMatch": true
+    },
+    "cpu-freeze-1": {
+      "nonzeros": 13,
+      "max": 1,
+      "pixels": [
+        "abb2aef14daec9a0a6cbab06557c57bb0cb7d45699de81fccf67a2d24e4c68dc",
+        "22a37a84ebfea5b690357511f50bc30e724ff20cf07dadd5391eeaa6b6d1504c"
+      ],
+      "canonicalMatch": false
+    },
+    "frozen-wide-1": {
+      "nonzeros": 0,
+      "max": 0,
+      "pixels": [
+        "704edb3f10fc42151473ce0ec8ce4ae0424a5da8cb04145e05c5fb03d4181b2a",
+        "704edb3f10fc42151473ce0ec8ce4ae0424a5da8cb04145e05c5fb03d4181b2a"
+      ],
+      "canonicalMatch": true
+    },
+    "frozen-narrow-1": {
+      "nonzeros": 0,
+      "max": 0,
+      "pixels": [
+        "a10ee7d12c5d2bebdd5a3dd96f9522d3b04d302c8a7b3dde893f0fda00600394",
+        "a10ee7d12c5d2bebdd5a3dd96f9522d3b04d302c8a7b3dde893f0fda00600394"
+      ],
+      "canonicalMatch": true
+    }
+  },
+  "lesson": "The mismatch happens before PNG/WebP encoding. Baked bevel meshes are a fixed scene input, not a cached frame."
+}

@@ -1,0 +1,1253 @@
+[
+  {
+    "seq": 1,
+    "profile": "NET-A",
+    "num": 1,
+    "revision": "r3",
+    "pid": 50244,
+    "requests": [
+      {
+        "id": "139864.3",
+        "url": "http://127.0.0.1:4491/fonts/F6-400/F6-400-first.woff2",
+        "type": "Font",
+        "initiator": {
+          "type": "script",
+          "stack": {
+            "callFrames": [
+              {
+                "functionName": "applyRealmBoot",
+                "scriptId": "6",
+                "url": "http://127.0.0.1:4491/?v18=1&debug=1",
+                "lineNumber": 131,
+                "columnNumber": 16
+              },
+              {
+                "functionName": "",
+                "scriptId": "6",
+                "url": "http://127.0.0.1:4491/?v18=1&debug=1",
+                "lineNumber": 134,
+                "columnNumber": 19
+              }
+            ]
+          }
+        },
+        "start": 317794.805499,
+        "mode": "strict-origin-when-cross-origin",
+        "priority": "High",
+        "dataBytes": 1084,
+        "requestHeaders": {
+          "Origin": "http://127.0.0.1:4491",
+          "Sec-Fetch-Dest": "font",
+          "Sec-Fetch-Mode": "cors",
+          "Sec-Fetch-Site": "same-origin"
+        },
+        "response": 317794.838851,
+        "status": 200,
+        "length": "1084",
+        "fromDiskCache": false,
+        "protocol": "http/1.1",
+        "finish": 317794.836606,
+        "wireBytesWithHeaders": 1283,
+        "startMsAfterDocumentRequest": 64.992,
+        "finishMsAfterDocumentRequest": 96.099,
+        "responseMsAfterDocumentRequest": 98.344
+      },
+      {
+        "id": "139864.4",
+        "url": "http://127.0.0.1:4491/fonts/F4-400i/F4-400i-first.woff2",
+        "type": "Font",
+        "initiator": {
+          "type": "script",
+          "stack": {
+            "callFrames": [
+              {
+                "functionName": "applyRealmBoot",
+                "scriptId": "6",
+                "url": "http://127.0.0.1:4491/?v18=1&debug=1",
+                "lineNumber": 131,
+                "columnNumber": 16
+              },
+              {
+                "functionName": "",
+                "scriptId": "6",
+                "url": "http://127.0.0.1:4491/?v18=1&debug=1",
+                "lineNumber": 134,
+                "columnNumber": 19
+              }
+            ]
+          }
+        },
+        "start": 317794.80558,
+        "mode": "strict-origin-when-cross-origin",
+        "priority": "High",
+        "dataBytes": 4920,
+        "requestHeaders": {
+          "Origin": "http://127.0.0.1:4491",
+          "Sec-Fetch-Dest": "font",
+          "Sec-Fetch-Mode": "cors",
+          "Sec-Fetch-Site": "same-origin"
+        },
+        "response": 317794.839089,
+        "status": 200,
+        "length": "4920",
+        "fromDiskCache": false,
+        "protocol": "http/1.1",
+        "finish": 317794.836844,
+        "wireBytesWithHeaders": 5119,
+        "startMsAfterDocumentRequest": 65.073,
+        "finishMsAfterDocumentRequest": 96.337,
+        "responseMsAfterDocumentRequest": 98.582
+      },
+      {
+        "id": "139864.6",
+        "url": "http://127.0.0.1:4491/fonts/F1-400/F1-400-first.woff2",
+        "type": "Font",
+        "initiator": {
+          "type": "parser",
+          "url": "http://127.0.0.1:4491/?v18=1&debug=1",
+          "lineNumber": 172,
+          "columnNumber": 1
+        },
+        "start": 317794.808553,
+        "mode": "strict-origin-when-cross-origin",
+        "priority": "VeryHigh",
+        "dataBytes": 10552,
+        "requestHeaders": {
+          "Origin": "http://127.0.0.1:4491",
+          "Sec-Fetch-Dest": "font",
+          "Sec-Fetch-Mode": "cors",
+          "Sec-Fetch-Site": "same-origin"
+        },
+        "response": 317794.854336,
+        "status": 200,
+        "length": "10552",
+        "fromDiskCache": false,
+        "protocol": "http/1.1",
+        "finish": 317794.852132,
+        "wireBytesWithHeaders": 10752,
+        "startMsAfterDocumentRequest": 68.046,
+        "finishMsAfterDocumentRequest": 111.625,
+        "responseMsAfterDocumentRequest": 113.829
+      },
+      {
+        "id": "139864.9",
+        "url": "http://127.0.0.1:4491/fonts/F1-400/F1-400-reader.woff2",
+        "type": "Font",
+        "initiator": {
+          "type": "other"
+        },
+        "start": 317795.304692,
+        "mode": "strict-origin-when-cross-origin",
+        "priority": "VeryHigh",
+        "dataBytes": 7508,
+        "requestHeaders": {
+          "Origin": "http://127.0.0.1:4491",
+          "Sec-Fetch-Dest": "font",
+          "Sec-Fetch-Mode": "cors",
+          "Sec-Fetch-Site": "same-origin"
+        },
+        "response": 317795.349755,
+        "status": 200,
+        "length": "7508",
+        "fromDiskCache": false,
+        "protocol": "http/1.1",
+        "finish": 317795.347148,
+        "wireBytesWithHeaders": 7707,
+        "startMsAfterDocumentRequest": 564.185,
+        "finishMsAfterDocumentRequest": 606.641,
+        "responseMsAfterDocumentRequest": 609.248
+      }
+    ],
+    "payloadBytes": 24064,
+    "duplicates": {},
+    "verified": true
+  },
+  {
+    "seq": 2,
+    "profile": "NET-A",
+    "num": 1,
+    "revision": "19.3a",
+    "pid": 50244,
+    "requests": [
+      {
+        "id": "101788.10",
+        "url": "http://127.0.0.1:4478/fonts/F6-400/F6-400-first.woff2",
+        "type": "Font",
+        "initiator": {
+          "type": "script",
+          "stack": {
+            "callFrames": [
+              {
+                "functionName": "applyRealmBoot",
+                "scriptId": "6",
+                "url": "http://127.0.0.1:4478/?v18=1&debug=1",
+                "lineNumber": 70,
+                "columnNumber": 16
+              },
+              {
+                "functionName": "",
+                "scriptId": "6",
+                "url": "http://127.0.0.1:4478/?v18=1&debug=1",
+                "lineNumber": 73,
+                "columnNumber": 19
+              }
+            ]
+          }
+        },
+        "start": 317800.950152,
+        "mode": "strict-origin-when-cross-origin",
+        "priority": "High",
+        "dataBytes": 964,
+        "requestHeaders": {
+          "Origin": "http://127.0.0.1:4478",
+          "Sec-Fetch-Dest": "font",
+          "Sec-Fetch-Mode": "cors",
+          "Sec-Fetch-Site": "same-origin"
+        },
+        "response": 317801.03253,
+        "status": 200,
+        "length": "964",
+        "fromDiskCache": false,
+        "protocol": "http/1.1",
+        "finish": 317801.02799,
+        "wireBytesWithHeaders": 1162,
+        "startMsAfterDocumentRequest": 64.385,
+        "finishMsAfterDocumentRequest": 142.223,
+        "responseMsAfterDocumentRequest": 146.763
+      },
+      {
+        "id": "101788.11",
+        "url": "http://127.0.0.1:4478/fonts/F4-400i/F4-400i-first.woff2",
+        "type": "Font",
+        "initiator": {
+          "type": "script",
+          "stack": {
+            "callFrames": [
+              {
+                "functionName": "applyRealmBoot",
+                "scriptId": "6",
+                "url": "http://127.0.0.1:4478/?v18=1&debug=1",
+                "lineNumber": 70,
+                "columnNumber": 16
+              },
+              {
+                "functionName": "",
+                "scriptId": "6",
+                "url": "http://127.0.0.1:4478/?v18=1&debug=1",
+                "lineNumber": 73,
+                "columnNumber": 19
+              }
+            ]
+          }
+        },
+        "start": 317800.95044,
+        "mode": "strict-origin-when-cross-origin",
+        "priority": "High",
+        "dataBytes": 4380,
+        "requestHeaders": {
+          "Origin": "http://127.0.0.1:4478",
+          "Sec-Fetch-Dest": "font",
+          "Sec-Fetch-Mode": "cors",
+          "Sec-Fetch-Site": "same-origin"
+        },
+        "response": 317801.03264,
+        "status": 200,
+        "length": "4380",
+        "fromDiskCache": false,
+        "protocol": "http/1.1",
+        "finish": 317801.028172,
+        "wireBytesWithHeaders": 4579,
+        "startMsAfterDocumentRequest": 64.673,
+        "finishMsAfterDocumentRequest": 142.405,
+        "responseMsAfterDocumentRequest": 146.873
+      }
+    ],
+    "payloadBytes": 5344,
+    "duplicates": {},
+    "verified": true
+  },
+  {
+    "seq": 3,
+    "profile": "NET-A",
+    "num": 2,
+    "revision": "19.3a",
+    "pid": 50244,
+    "requests": [
+      {
+        "id": "99100.10",
+        "url": "http://127.0.0.1:4478/fonts/F6-400/F6-400-first.woff2",
+        "type": "Font",
+        "initiator": {
+          "type": "script",
+          "stack": {
+            "callFrames": [
+              {
+                "functionName": "applyRealmBoot",
+                "scriptId": "6",
+                "url": "http://127.0.0.1:4478/?v18=1&debug=1",
+                "lineNumber": 70,
+                "columnNumber": 16
+              },
+              {
+                "functionName": "",
+                "scriptId": "6",
+                "url": "http://127.0.0.1:4478/?v18=1&debug=1",
+                "lineNumber": 73,
+                "columnNumber": 19
+              }
+            ]
+          }
+        },
+        "start": 317804.514812,
+        "mode": "strict-origin-when-cross-origin",
+        "priority": "High",
+        "dataBytes": 964,
+        "requestHeaders": {
+          "Origin": "http://127.0.0.1:4478",
+          "Sec-Fetch-Dest": "font",
+          "Sec-Fetch-Mode": "cors",
+          "Sec-Fetch-Site": "same-origin"
+        },
+        "response": 317804.585743,
+        "status": 200,
+        "length": "964",
+        "fromDiskCache": false,
+        "protocol": "http/1.1",
+        "finish": 317804.583249,
+        "wireBytesWithHeaders": 1162,
+        "startMsAfterDocumentRequest": 55.255,
+        "finishMsAfterDocumentRequest": 123.692,
+        "responseMsAfterDocumentRequest": 126.186
+      },
+      {
+        "id": "99100.11",
+        "url": "http://127.0.0.1:4478/fonts/F4-400i/F4-400i-first.woff2",
+        "type": "Font",
+        "initiator": {
+          "type": "script",
+          "stack": {
+            "callFrames": [
+              {
+                "functionName": "applyRealmBoot",
+                "scriptId": "6",
+                "url": "http://127.0.0.1:4478/?v18=1&debug=1",
+                "lineNumber": 70,
+                "columnNumber": 16
+              },
+              {
+                "functionName": "",
+                "scriptId": "6",
+                "url": "http://127.0.0.1:4478/?v18=1&debug=1",
+                "lineNumber": 73,
+                "columnNumber": 19
+              }
+            ]
+          }
+        },
+        "start": 317804.515095,
+        "mode": "strict-origin-when-cross-origin",
+        "priority": "High",
+        "dataBytes": 4380,
+        "requestHeaders": {
+          "Origin": "http://127.0.0.1:4478",
+          "Sec-Fetch-Dest": "font",
+          "Sec-Fetch-Mode": "cors",
+          "Sec-Fetch-Site": "same-origin"
+        },
+        "response": 317804.598966,
+        "status": 200,
+        "length": "4380",
+        "fromDiskCache": false,
+        "protocol": "http/1.1",
+        "finish": 317804.595188,
+        "wireBytesWithHeaders": 4579,
+        "startMsAfterDocumentRequest": 55.538,
+        "finishMsAfterDocumentRequest": 135.631,
+        "responseMsAfterDocumentRequest": 139.409
+      }
+    ],
+    "payloadBytes": 5344,
+    "duplicates": {},
+    "verified": true
+  },
+  {
+    "seq": 4,
+    "profile": "NET-A",
+    "num": 2,
+    "revision": "r3",
+    "pid": 50244,
+    "requests": [
+      {
+        "id": "138668.3",
+        "url": "http://127.0.0.1:4491/fonts/F6-400/F6-400-first.woff2",
+        "type": "Font",
+        "initiator": {
+          "type": "script",
+          "stack": {
+            "callFrames": [
+              {
+                "functionName": "applyRealmBoot",
+                "scriptId": "6",
+                "url": "http://127.0.0.1:4491/?v18=1&debug=1",
+                "lineNumber": 131,
+                "columnNumber": 16
+              },
+              {
+                "functionName": "",
+                "scriptId": "6",
+                "url": "http://127.0.0.1:4491/?v18=1&debug=1",
+                "lineNumber": 134,
+                "columnNumber": 19
+              }
+            ]
+          }
+        },
+        "start": 317808.068145,
+        "mode": "strict-origin-when-cross-origin",
+        "priority": "High",
+        "dataBytes": 1084,
+        "requestHeaders": {
+          "Origin": "http://127.0.0.1:4491",
+          "Sec-Fetch-Dest": "font",
+          "Sec-Fetch-Mode": "cors",
+          "Sec-Fetch-Site": "same-origin"
+        },
+        "response": 317808.107362,
+        "status": 200,
+        "length": "1084",
+        "fromDiskCache": false,
+        "protocol": "http/1.1",
+        "finish": 317808.105173,
+        "wireBytesWithHeaders": 1283,
+        "startMsAfterDocumentRequest": 59.073,
+        "finishMsAfterDocumentRequest": 96.101,
+        "responseMsAfterDocumentRequest": 98.29
+      },
+      {
+        "id": "138668.4",
+        "url": "http://127.0.0.1:4491/fonts/F4-400i/F4-400i-first.woff2",
+        "type": "Font",
+        "initiator": {
+          "type": "script",
+          "stack": {
+            "callFrames": [
+              {
+                "functionName": "applyRealmBoot",
+                "scriptId": "6",
+                "url": "http://127.0.0.1:4491/?v18=1&debug=1",
+                "lineNumber": 131,
+                "columnNumber": 16
+              },
+              {
+                "functionName": "",
+                "scriptId": "6",
+                "url": "http://127.0.0.1:4491/?v18=1&debug=1",
+                "lineNumber": 134,
+                "columnNumber": 19
+              }
+            ]
+          }
+        },
+        "start": 317808.068212,
+        "mode": "strict-origin-when-cross-origin",
+        "priority": "High",
+        "dataBytes": 4920,
+        "requestHeaders": {
+          "Origin": "http://127.0.0.1:4491",
+          "Sec-Fetch-Dest": "font",
+          "Sec-Fetch-Mode": "cors",
+          "Sec-Fetch-Site": "same-origin"
+        },
+        "response": 317808.120985,
+        "status": 200,
+        "length": "4920",
+        "fromDiskCache": false,
+        "protocol": "http/1.1",
+        "finish": 317808.119728,
+        "wireBytesWithHeaders": 5119,
+        "startMsAfterDocumentRequest": 59.14,
+        "finishMsAfterDocumentRequest": 110.656,
+        "responseMsAfterDocumentRequest": 111.913
+      },
+      {
+        "id": "138668.6",
+        "url": "http://127.0.0.1:4491/fonts/F1-400/F1-400-first.woff2",
+        "type": "Font",
+        "initiator": {
+          "type": "parser",
+          "url": "http://127.0.0.1:4491/?v18=1&debug=1",
+          "lineNumber": 172,
+          "columnNumber": 1
+        },
+        "start": 317808.071201,
+        "mode": "strict-origin-when-cross-origin",
+        "priority": "VeryHigh",
+        "dataBytes": 10552,
+        "requestHeaders": {
+          "Origin": "http://127.0.0.1:4491",
+          "Sec-Fetch-Dest": "font",
+          "Sec-Fetch-Mode": "cors",
+          "Sec-Fetch-Site": "same-origin"
+        },
+        "response": 317808.132144,
+        "status": 200,
+        "length": "10552",
+        "fromDiskCache": false,
+        "protocol": "http/1.1",
+        "finish": 317808.120034,
+        "wireBytesWithHeaders": 10752,
+        "startMsAfterDocumentRequest": 62.129,
+        "finishMsAfterDocumentRequest": 110.962,
+        "responseMsAfterDocumentRequest": 123.072
+      }
+    ],
+    "payloadBytes": 16556,
+    "duplicates": {},
+    "verified": true
+  },
+  {
+    "seq": 5,
+    "profile": "NET-A",
+    "num": 3,
+    "revision": "r3",
+    "pid": 50244,
+    "requests": [
+      {
+        "id": "119004.3",
+        "url": "http://127.0.0.1:4491/fonts/F6-400/F6-400-first.woff2",
+        "type": "Font",
+        "initiator": {
+          "type": "script",
+          "stack": {
+            "callFrames": [
+              {
+                "functionName": "applyRealmBoot",
+                "scriptId": "6",
+                "url": "http://127.0.0.1:4491/?v18=1&debug=1",
+                "lineNumber": 131,
+                "columnNumber": 16
+              },
+              {
+                "functionName": "",
+                "scriptId": "6",
+                "url": "http://127.0.0.1:4491/?v18=1&debug=1",
+                "lineNumber": 134,
+                "columnNumber": 19
+              }
+            ]
+          }
+        },
+        "start": 317811.618456,
+        "mode": "strict-origin-when-cross-origin",
+        "priority": "High",
+        "dataBytes": 1084,
+        "requestHeaders": {
+          "Origin": "http://127.0.0.1:4491",
+          "Sec-Fetch-Dest": "font",
+          "Sec-Fetch-Mode": "cors",
+          "Sec-Fetch-Site": "same-origin"
+        },
+        "response": 317811.672496,
+        "status": 200,
+        "length": "1084",
+        "fromDiskCache": false,
+        "protocol": "http/1.1",
+        "finish": 317811.669932,
+        "wireBytesWithHeaders": 1283,
+        "startMsAfterDocumentRequest": 61.876,
+        "finishMsAfterDocumentRequest": 113.352,
+        "responseMsAfterDocumentRequest": 115.916
+      },
+      {
+        "id": "119004.4",
+        "url": "http://127.0.0.1:4491/fonts/F4-400i/F4-400i-first.woff2",
+        "type": "Font",
+        "initiator": {
+          "type": "script",
+          "stack": {
+            "callFrames": [
+              {
+                "functionName": "applyRealmBoot",
+                "scriptId": "6",
+                "url": "http://127.0.0.1:4491/?v18=1&debug=1",
+                "lineNumber": 131,
+                "columnNumber": 16
+              },
+              {
+                "functionName": "",
+                "scriptId": "6",
+                "url": "http://127.0.0.1:4491/?v18=1&debug=1",
+                "lineNumber": 134,
+                "columnNumber": 19
+              }
+            ]
+          }
+        },
+        "start": 317811.618532,
+        "mode": "strict-origin-when-cross-origin",
+        "priority": "High",
+        "dataBytes": 4920,
+        "requestHeaders": {
+          "Origin": "http://127.0.0.1:4491",
+          "Sec-Fetch-Dest": "font",
+          "Sec-Fetch-Mode": "cors",
+          "Sec-Fetch-Site": "same-origin"
+        },
+        "response": 317811.672826,
+        "status": 200,
+        "length": "4920",
+        "fromDiskCache": false,
+        "protocol": "http/1.1",
+        "finish": 317811.670158,
+        "wireBytesWithHeaders": 5119,
+        "startMsAfterDocumentRequest": 61.952,
+        "finishMsAfterDocumentRequest": 113.578,
+        "responseMsAfterDocumentRequest": 116.246
+      },
+      {
+        "id": "119004.6",
+        "url": "http://127.0.0.1:4491/fonts/F1-400/F1-400-first.woff2",
+        "type": "Font",
+        "initiator": {
+          "type": "parser",
+          "url": "http://127.0.0.1:4491/?v18=1&debug=1",
+          "lineNumber": 172,
+          "columnNumber": 1
+        },
+        "start": 317811.621352,
+        "mode": "strict-origin-when-cross-origin",
+        "priority": "VeryHigh",
+        "dataBytes": 10552,
+        "requestHeaders": {
+          "Origin": "http://127.0.0.1:4491",
+          "Sec-Fetch-Dest": "font",
+          "Sec-Fetch-Mode": "cors",
+          "Sec-Fetch-Site": "same-origin"
+        },
+        "response": 317811.686666,
+        "status": 200,
+        "length": "10552",
+        "fromDiskCache": false,
+        "protocol": "http/1.1",
+        "finish": 317811.684214,
+        "wireBytesWithHeaders": 10752,
+        "startMsAfterDocumentRequest": 64.772,
+        "finishMsAfterDocumentRequest": 127.634,
+        "responseMsAfterDocumentRequest": 130.086
+      },
+      {
+        "id": "119004.9",
+        "url": "http://127.0.0.1:4491/fonts/F1-400/F1-400-reader.woff2",
+        "type": "Font",
+        "initiator": {
+          "type": "other"
+        },
+        "start": 317812.10586,
+        "mode": "strict-origin-when-cross-origin",
+        "priority": "VeryHigh",
+        "dataBytes": 7508,
+        "requestHeaders": {
+          "Origin": "http://127.0.0.1:4491",
+          "Sec-Fetch-Dest": "font",
+          "Sec-Fetch-Mode": "cors",
+          "Sec-Fetch-Site": "same-origin"
+        },
+        "response": 317812.151638,
+        "status": 200,
+        "length": "7508",
+        "fromDiskCache": false,
+        "protocol": "http/1.1",
+        "finish": 317812.149397,
+        "wireBytesWithHeaders": 7707,
+        "startMsAfterDocumentRequest": 549.28,
+        "finishMsAfterDocumentRequest": 592.817,
+        "responseMsAfterDocumentRequest": 595.058
+      }
+    ],
+    "payloadBytes": 24064,
+    "duplicates": {},
+    "verified": true
+  },
+  {
+    "seq": 6,
+    "profile": "NET-A",
+    "num": 3,
+    "revision": "19.3a",
+    "pid": 50244,
+    "requests": [
+      {
+        "id": "33372.10",
+        "url": "http://127.0.0.1:4478/fonts/F6-400/F6-400-first.woff2",
+        "type": "Font",
+        "initiator": {
+          "type": "script",
+          "stack": {
+            "callFrames": [
+              {
+                "functionName": "applyRealmBoot",
+                "scriptId": "6",
+                "url": "http://127.0.0.1:4478/?v18=1&debug=1",
+                "lineNumber": 70,
+                "columnNumber": 16
+              },
+              {
+                "functionName": "",
+                "scriptId": "6",
+                "url": "http://127.0.0.1:4478/?v18=1&debug=1",
+                "lineNumber": 73,
+                "columnNumber": 19
+              }
+            ]
+          }
+        },
+        "start": 317817.746625,
+        "mode": "strict-origin-when-cross-origin",
+        "priority": "High",
+        "dataBytes": 964,
+        "requestHeaders": {
+          "Origin": "http://127.0.0.1:4478",
+          "Sec-Fetch-Dest": "font",
+          "Sec-Fetch-Mode": "cors",
+          "Sec-Fetch-Site": "same-origin"
+        },
+        "response": 317817.840912,
+        "status": 200,
+        "length": "964",
+        "fromDiskCache": false,
+        "protocol": "http/1.1",
+        "finish": 317817.831184,
+        "wireBytesWithHeaders": 1162,
+        "startMsAfterDocumentRequest": 58.909,
+        "finishMsAfterDocumentRequest": 143.468,
+        "responseMsAfterDocumentRequest": 153.196
+      },
+      {
+        "id": "33372.11",
+        "url": "http://127.0.0.1:4478/fonts/F4-400i/F4-400i-first.woff2",
+        "type": "Font",
+        "initiator": {
+          "type": "script",
+          "stack": {
+            "callFrames": [
+              {
+                "functionName": "applyRealmBoot",
+                "scriptId": "6",
+                "url": "http://127.0.0.1:4478/?v18=1&debug=1",
+                "lineNumber": 70,
+                "columnNumber": 16
+              },
+              {
+                "functionName": "",
+                "scriptId": "6",
+                "url": "http://127.0.0.1:4478/?v18=1&debug=1",
+                "lineNumber": 73,
+                "columnNumber": 19
+              }
+            ]
+          }
+        },
+        "start": 317817.746953,
+        "mode": "strict-origin-when-cross-origin",
+        "priority": "High",
+        "dataBytes": 4380,
+        "requestHeaders": {
+          "Origin": "http://127.0.0.1:4478",
+          "Sec-Fetch-Dest": "font",
+          "Sec-Fetch-Mode": "cors",
+          "Sec-Fetch-Site": "same-origin"
+        },
+        "response": 317817.841037,
+        "status": 200,
+        "length": "4380",
+        "fromDiskCache": false,
+        "protocol": "http/1.1",
+        "finish": 317817.831394,
+        "wireBytesWithHeaders": 4579,
+        "startMsAfterDocumentRequest": 59.237,
+        "finishMsAfterDocumentRequest": 143.678,
+        "responseMsAfterDocumentRequest": 153.321
+      }
+    ],
+    "payloadBytes": 5344,
+    "duplicates": {},
+    "verified": true
+  },
+  {
+    "seq": 7,
+    "profile": "NET-A",
+    "num": 4,
+    "revision": "19.3a",
+    "pid": 50244,
+    "requests": [
+      {
+        "id": "91768.10",
+        "url": "http://127.0.0.1:4478/fonts/F6-400/F6-400-first.woff2",
+        "type": "Font",
+        "initiator": {
+          "type": "script",
+          "stack": {
+            "callFrames": [
+              {
+                "functionName": "applyRealmBoot",
+                "scriptId": "6",
+                "url": "http://127.0.0.1:4478/?v18=1&debug=1",
+                "lineNumber": 70,
+                "columnNumber": 16
+              },
+              {
+                "functionName": "",
+                "scriptId": "6",
+                "url": "http://127.0.0.1:4478/?v18=1&debug=1",
+                "lineNumber": 73,
+                "columnNumber": 19
+              }
+            ]
+          }
+        },
+        "start": 317821.285206,
+        "mode": "strict-origin-when-cross-origin",
+        "priority": "High",
+        "dataBytes": 964,
+        "requestHeaders": {
+          "Origin": "http://127.0.0.1:4478",
+          "Sec-Fetch-Dest": "font",
+          "Sec-Fetch-Mode": "cors",
+          "Sec-Fetch-Site": "same-origin"
+        },
+        "response": 317821.354202,
+        "status": 200,
+        "length": "964",
+        "fromDiskCache": false,
+        "protocol": "http/1.1",
+        "finish": 317821.3516,
+        "wireBytesWithHeaders": 1162,
+        "startMsAfterDocumentRequest": 57.931,
+        "finishMsAfterDocumentRequest": 124.325,
+        "responseMsAfterDocumentRequest": 126.927
+      },
+      {
+        "id": "91768.11",
+        "url": "http://127.0.0.1:4478/fonts/F4-400i/F4-400i-first.woff2",
+        "type": "Font",
+        "initiator": {
+          "type": "script",
+          "stack": {
+            "callFrames": [
+              {
+                "functionName": "applyRealmBoot",
+                "scriptId": "6",
+                "url": "http://127.0.0.1:4478/?v18=1&debug=1",
+                "lineNumber": 70,
+                "columnNumber": 16
+              },
+              {
+                "functionName": "",
+                "scriptId": "6",
+                "url": "http://127.0.0.1:4478/?v18=1&debug=1",
+                "lineNumber": 73,
+                "columnNumber": 19
+              }
+            ]
+          }
+        },
+        "start": 317821.285494,
+        "mode": "strict-origin-when-cross-origin",
+        "priority": "High",
+        "dataBytes": 4380,
+        "requestHeaders": {
+          "Origin": "http://127.0.0.1:4478",
+          "Sec-Fetch-Dest": "font",
+          "Sec-Fetch-Mode": "cors",
+          "Sec-Fetch-Site": "same-origin"
+        },
+        "response": 317821.367191,
+        "status": 200,
+        "length": "4380",
+        "fromDiskCache": false,
+        "protocol": "http/1.1",
+        "finish": 317821.363062,
+        "wireBytesWithHeaders": 4579,
+        "startMsAfterDocumentRequest": 58.219,
+        "finishMsAfterDocumentRequest": 135.787,
+        "responseMsAfterDocumentRequest": 139.916
+      }
+    ],
+    "payloadBytes": 5344,
+    "duplicates": {},
+    "verified": true
+  },
+  {
+    "seq": 8,
+    "profile": "NET-A",
+    "num": 4,
+    "revision": "r3",
+    "pid": 50244,
+    "requests": [
+      {
+        "id": "107796.3",
+        "url": "http://127.0.0.1:4491/fonts/F6-400/F6-400-first.woff2",
+        "type": "Font",
+        "initiator": {
+          "type": "script",
+          "stack": {
+            "callFrames": [
+              {
+                "functionName": "applyRealmBoot",
+                "scriptId": "6",
+                "url": "http://127.0.0.1:4491/?v18=1&debug=1",
+                "lineNumber": 131,
+                "columnNumber": 16
+              },
+              {
+                "functionName": "",
+                "scriptId": "6",
+                "url": "http://127.0.0.1:4491/?v18=1&debug=1",
+                "lineNumber": 134,
+                "columnNumber": 19
+              }
+            ]
+          }
+        },
+        "start": 317824.829132,
+        "mode": "strict-origin-when-cross-origin",
+        "priority": "High",
+        "dataBytes": 1084,
+        "requestHeaders": {
+          "Origin": "http://127.0.0.1:4491",
+          "Sec-Fetch-Dest": "font",
+          "Sec-Fetch-Mode": "cors",
+          "Sec-Fetch-Site": "same-origin"
+        },
+        "response": 317824.882003,
+        "status": 200,
+        "length": "1084",
+        "fromDiskCache": false,
+        "protocol": "http/1.1",
+        "finish": 317824.879924,
+        "wireBytesWithHeaders": 1283,
+        "startMsAfterDocumentRequest": 62.242,
+        "finishMsAfterDocumentRequest": 113.034,
+        "responseMsAfterDocumentRequest": 115.113
+      },
+      {
+        "id": "107796.4",
+        "url": "http://127.0.0.1:4491/fonts/F4-400i/F4-400i-first.woff2",
+        "type": "Font",
+        "initiator": {
+          "type": "script",
+          "stack": {
+            "callFrames": [
+              {
+                "functionName": "applyRealmBoot",
+                "scriptId": "6",
+                "url": "http://127.0.0.1:4491/?v18=1&debug=1",
+                "lineNumber": 131,
+                "columnNumber": 16
+              },
+              {
+                "functionName": "",
+                "scriptId": "6",
+                "url": "http://127.0.0.1:4491/?v18=1&debug=1",
+                "lineNumber": 134,
+                "columnNumber": 19
+              }
+            ]
+          }
+        },
+        "start": 317824.829203,
+        "mode": "strict-origin-when-cross-origin",
+        "priority": "High",
+        "dataBytes": 4920,
+        "requestHeaders": {
+          "Origin": "http://127.0.0.1:4491",
+          "Sec-Fetch-Dest": "font",
+          "Sec-Fetch-Mode": "cors",
+          "Sec-Fetch-Site": "same-origin"
+        },
+        "response": 317824.882447,
+        "status": 200,
+        "length": "4920",
+        "fromDiskCache": false,
+        "protocol": "http/1.1",
+        "finish": 317824.880123,
+        "wireBytesWithHeaders": 5119,
+        "startMsAfterDocumentRequest": 62.313,
+        "finishMsAfterDocumentRequest": 113.233,
+        "responseMsAfterDocumentRequest": 115.557
+      },
+      {
+        "id": "107796.6",
+        "url": "http://127.0.0.1:4491/fonts/F1-400/F1-400-first.woff2",
+        "type": "Font",
+        "initiator": {
+          "type": "parser",
+          "url": "http://127.0.0.1:4491/?v18=1&debug=1",
+          "lineNumber": 172,
+          "columnNumber": 1
+        },
+        "start": 317824.832688,
+        "mode": "strict-origin-when-cross-origin",
+        "priority": "VeryHigh",
+        "dataBytes": 10552,
+        "requestHeaders": {
+          "Origin": "http://127.0.0.1:4491",
+          "Sec-Fetch-Dest": "font",
+          "Sec-Fetch-Mode": "cors",
+          "Sec-Fetch-Site": "same-origin"
+        },
+        "response": 317824.895464,
+        "status": 200,
+        "length": "10552",
+        "fromDiskCache": false,
+        "protocol": "http/1.1",
+        "finish": 317824.893677,
+        "wireBytesWithHeaders": 10752,
+        "startMsAfterDocumentRequest": 65.798,
+        "finishMsAfterDocumentRequest": 126.787,
+        "responseMsAfterDocumentRequest": 128.574
+      }
+    ],
+    "payloadBytes": 16556,
+    "duplicates": {},
+    "verified": true
+  },
+  {
+    "seq": 9,
+    "profile": "NET-A",
+    "num": 5,
+    "revision": "r3",
+    "pid": 50244,
+    "requests": [
+      {
+        "id": "127060.3",
+        "url": "http://127.0.0.1:4491/fonts/F6-400/F6-400-first.woff2",
+        "type": "Font",
+        "initiator": {
+          "type": "script",
+          "stack": {
+            "callFrames": [
+              {
+                "functionName": "applyRealmBoot",
+                "scriptId": "6",
+                "url": "http://127.0.0.1:4491/?v18=1&debug=1",
+                "lineNumber": 131,
+                "columnNumber": 16
+              },
+              {
+                "functionName": "",
+                "scriptId": "6",
+                "url": "http://127.0.0.1:4491/?v18=1&debug=1",
+                "lineNumber": 134,
+                "columnNumber": 19
+              }
+            ]
+          }
+        },
+        "start": 317828.376679,
+        "mode": "strict-origin-when-cross-origin",
+        "priority": "High",
+        "dataBytes": 1084,
+        "requestHeaders": {
+          "Origin": "http://127.0.0.1:4491",
+          "Sec-Fetch-Dest": "font",
+          "Sec-Fetch-Mode": "cors",
+          "Sec-Fetch-Site": "same-origin"
+        },
+        "response": 317828.432163,
+        "status": 200,
+        "length": "1084",
+        "fromDiskCache": false,
+        "protocol": "http/1.1",
+        "finish": 317828.429229,
+        "wireBytesWithHeaders": 1283,
+        "startMsAfterDocumentRequest": 57.746,
+        "finishMsAfterDocumentRequest": 110.296,
+        "responseMsAfterDocumentRequest": 113.23
+      },
+      {
+        "id": "127060.4",
+        "url": "http://127.0.0.1:4491/fonts/F4-400i/F4-400i-first.woff2",
+        "type": "Font",
+        "initiator": {
+          "type": "script",
+          "stack": {
+            "callFrames": [
+              {
+                "functionName": "applyRealmBoot",
+                "scriptId": "6",
+                "url": "http://127.0.0.1:4491/?v18=1&debug=1",
+                "lineNumber": 131,
+                "columnNumber": 16
+              },
+              {
+                "functionName": "",
+                "scriptId": "6",
+                "url": "http://127.0.0.1:4491/?v18=1&debug=1",
+                "lineNumber": 134,
+                "columnNumber": 19
+              }
+            ]
+          }
+        },
+        "start": 317828.376744,
+        "mode": "strict-origin-when-cross-origin",
+        "priority": "High",
+        "dataBytes": 4920,
+        "requestHeaders": {
+          "Origin": "http://127.0.0.1:4491",
+          "Sec-Fetch-Dest": "font",
+          "Sec-Fetch-Mode": "cors",
+          "Sec-Fetch-Site": "same-origin"
+        },
+        "response": 317828.431916,
+        "status": 200,
+        "length": "4920",
+        "fromDiskCache": false,
+        "protocol": "http/1.1",
+        "finish": 317828.429404,
+        "wireBytesWithHeaders": 5119,
+        "startMsAfterDocumentRequest": 57.811,
+        "finishMsAfterDocumentRequest": 110.471,
+        "responseMsAfterDocumentRequest": 112.983
+      },
+      {
+        "id": "127060.6",
+        "url": "http://127.0.0.1:4491/fonts/F1-400/F1-400-first.woff2",
+        "type": "Font",
+        "initiator": {
+          "type": "parser",
+          "url": "http://127.0.0.1:4491/?v18=1&debug=1",
+          "lineNumber": 172,
+          "columnNumber": 1
+        },
+        "start": 317828.379002,
+        "mode": "strict-origin-when-cross-origin",
+        "priority": "VeryHigh",
+        "dataBytes": 10552,
+        "requestHeaders": {
+          "Origin": "http://127.0.0.1:4491",
+          "Sec-Fetch-Dest": "font",
+          "Sec-Fetch-Mode": "cors",
+          "Sec-Fetch-Site": "same-origin"
+        },
+        "response": 317828.447035,
+        "status": 200,
+        "length": "10552",
+        "fromDiskCache": false,
+        "protocol": "http/1.1",
+        "finish": 317828.443569,
+        "wireBytesWithHeaders": 10752,
+        "startMsAfterDocumentRequest": 60.069,
+        "finishMsAfterDocumentRequest": 124.636,
+        "responseMsAfterDocumentRequest": 128.102
+      }
+    ],
+    "payloadBytes": 16556,
+    "duplicates": {},
+    "verified": true
+  },
+  {
+    "seq": 10,
+    "profile": "NET-A",
+    "num": 5,
+    "revision": "19.3a",
+    "pid": 50244,
+    "requests": [
+      {
+        "id": "31112.10",
+        "url": "http://127.0.0.1:4478/fonts/F6-400/F6-400-first.woff2",
+        "type": "Font",
+        "initiator": {
+          "type": "script",
+          "stack": {
+            "callFrames": [
+              {
+                "functionName": "applyRealmBoot",
+                "scriptId": "6",
+                "url": "http://127.0.0.1:4478/?v18=1&debug=1",
+                "lineNumber": 70,
+                "columnNumber": 16
+              },
+              {
+                "functionName": "",
+                "scriptId": "6",
+                "url": "http://127.0.0.1:4478/?v18=1&debug=1",
+                "lineNumber": 73,
+                "columnNumber": 19
+              }
+            ]
+          }
+        },
+        "start": 317831.918452,
+        "mode": "strict-origin-when-cross-origin",
+        "priority": "High",
+        "dataBytes": 964,
+        "requestHeaders": {
+          "Origin": "http://127.0.0.1:4478",
+          "Sec-Fetch-Dest": "font",
+          "Sec-Fetch-Mode": "cors",
+          "Sec-Fetch-Site": "same-origin"
+        },
+        "response": 317832.000936,
+        "status": 200,
+        "length": "964",
+        "fromDiskCache": false,
+        "protocol": "http/1.1",
+        "finish": 317831.997107,
+        "wireBytesWithHeaders": 1162,
+        "startMsAfterDocumentRequest": 59.404,
+        "finishMsAfterDocumentRequest": 138.059,
+        "responseMsAfterDocumentRequest": 141.888
+      },
+      {
+        "id": "31112.11",
+        "url": "http://127.0.0.1:4478/fonts/F4-400i/F4-400i-first.woff2",
+        "type": "Font",
+        "initiator": {
+          "type": "script",
+          "stack": {
+            "callFrames": [
+              {
+                "functionName": "applyRealmBoot",
+                "scriptId": "6",
+                "url": "http://127.0.0.1:4478/?v18=1&debug=1",
+                "lineNumber": 70,
+                "columnNumber": 16
+              },
+              {
+                "functionName": "",
+                "scriptId": "6",
+                "url": "http://127.0.0.1:4478/?v18=1&debug=1",
+                "lineNumber": 73,
+                "columnNumber": 19
+              }
+            ]
+          }
+        },
+        "start": 317831.918798,
+        "mode": "strict-origin-when-cross-origin",
+        "priority": "High",
+        "dataBytes": 4380,
+        "requestHeaders": {
+          "Origin": "http://127.0.0.1:4478",
+          "Sec-Fetch-Dest": "font",
+          "Sec-Fetch-Mode": "cors",
+          "Sec-Fetch-Site": "same-origin"
+        },
+        "response": 317832.000813,
+        "status": 200,
+        "length": "4380",
+        "fromDiskCache": false,
+        "protocol": "http/1.1",
+        "finish": 317831.997201,
+        "wireBytesWithHeaders": 4579,
+        "startMsAfterDocumentRequest": 59.75,
+        "finishMsAfterDocumentRequest": 138.153,
+        "responseMsAfterDocumentRequest": 141.765
+      }
+    ],
+    "payloadBytes": 5344,
+    "duplicates": {},
+    "verified": true
+  }
+]

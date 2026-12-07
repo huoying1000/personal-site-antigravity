@@ -439,7 +439,7 @@ export async function mountBrowserHost({stage,canvas,onTier,markGPU,openInterfac
   const host=getRealmHost(ports);
   host.motionMs=()=>reducedMotion()?0:matchMedia('(max-width: 650px), (pointer: coarse)').matches?550:650;
   host.transition('POSTER'); host.transition('SHELL'); host.transition('PROBE');
-  host.probe=probeTier(openContext);
+  host.probe=await probeTier(openContext);
   const initial=host.probe.grade;
   host.selectTier(initial);
   if(initial!=='read') await ensureGraphics(initial);

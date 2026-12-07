@@ -1,0 +1,273 @@
+{
+  "stage": "19.2",
+  "browser": "158.0.4370.61",
+  "g3Good": [
+    {
+      "study": {
+        "idle": 10,
+        "hidden": 0,
+        "offscreen": 0,
+        "covered": 0
+      },
+      "archive": {
+        "idle": 10,
+        "hidden": 0,
+        "offscreen": 0,
+        "covered": 0
+      },
+      "conservatory": {
+        "idle": 10,
+        "hidden": 0,
+        "offscreen": 0,
+        "covered": 0
+      }
+    },
+    {
+      "study": {
+        "idle": 10,
+        "hidden": 0,
+        "offscreen": 0,
+        "covered": 0
+      },
+      "archive": {
+        "idle": 10,
+        "hidden": 0,
+        "offscreen": 0,
+        "covered": 0
+      },
+      "conservatory": {
+        "idle": 10,
+        "hidden": 0,
+        "offscreen": 0,
+        "covered": 0
+      }
+    }
+  ],
+  "g3Bad": {
+    "study": {
+      "idle": 3010
+    }
+  },
+  "workloads": [
+    {
+      "grade": "cinema",
+      "p95": [
+        4.599999964237213,
+        2.11056
+      ],
+      "injectedFrames": 0,
+      "realm": "study",
+      "generation": 1,
+      "contexts": 1,
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "grade": "cinema",
+      "p95": [
+        4,
+        2.216608
+      ],
+      "injectedFrames": 0,
+      "realm": "study",
+      "generation": 1,
+      "contexts": 1,
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "grade": "light",
+      "p95": [
+        36,
+        33.19999998807907
+      ],
+      "injectedFrames": 270,
+      "realm": "study",
+      "generation": 1,
+      "contexts": 1,
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    }
+  ],
+  "profiles": {
+    "read": {
+      "buffer": [
+        300,
+        150
+      ],
+      "live": false,
+      "shadow": null,
+      "shadowEnabled": null,
+      "gpuTimer": false,
+      "contexts": 0,
+      "probe": {
+        "grade": "read",
+        "cap": "cinema",
+        "p50": null,
+        "elapsedMs": 0.5
+      },
+      "policy": {
+        "dpr": 0,
+        "pixels": 0,
+        "shadow": 0,
+        "aa": null,
+        "rain": "still",
+        "caustics": "still",
+        "bloom": false,
+        "grain": null,
+        "wind": "static",
+        "animals": "dom"
+      },
+      "pending": null
+    },
+    "cinema": {
+      "buffer": [
+        2433,
+        1520
+      ],
+      "live": true,
+      "shadow": 2048,
+      "shadowEnabled": true,
+      "gpuTimer": true,
+      "contexts": 1,
+      "probe": {
+        "grade": "cinema",
+        "cap": "cinema",
+        "p50": null,
+        "elapsedMs": 0.5
+      },
+      "policy": {
+        "dpr": 2,
+        "pixels": 3700000,
+        "shadow": 2048,
+        "aa": "SMAA",
+        "rain": "refraction",
+        "caustics": "shader",
+        "bloom": true,
+        "grain": "shader",
+        "wind": "full",
+        "animals": "animated"
+      },
+      "pending": null
+    },
+    "light": {
+      "buffer": [
+        2154,
+        1346
+      ],
+      "live": true,
+      "shadow": 1024,
+      "shadowEnabled": true,
+      "gpuTimer": true,
+      "contexts": 1,
+      "probe": {
+        "grade": "light",
+        "cap": "cinema",
+        "p50": null,
+        "elapsedMs": 0.6000000238418579
+      },
+      "policy": {
+        "dpr": 1.5,
+        "pixels": 2900000,
+        "shadow": 1024,
+        "aa": "FXAA",
+        "rain": "mask-sequence",
+        "caustics": "mask-sequence",
+        "bloom": false,
+        "grain": "css",
+        "wind": "grouped",
+        "animals": "animated"
+      },
+      "pending": null
+    },
+    "lite": {
+      "buffer": [
+        894,
+        559
+      ],
+      "live": true,
+      "shadow": 0,
+      "shadowEnabled": false,
+      "gpuTimer": true,
+      "contexts": 1,
+      "probe": {
+        "grade": "lite",
+        "cap": "cinema",
+        "p50": null,
+        "elapsedMs": 0.7000000476837158
+      },
+      "policy": {
+        "dpr": 1,
+        "pixels": 500000,
+        "shadow": 0,
+        "aa": null,
+        "rain": "still",
+        "caustics": "still",
+        "bloom": false,
+        "grain": null,
+        "wind": "static",
+        "animals": "tap"
+      },
+      "pending": null
+    },
+    "auto": {
+      "buffer": [
+        2433,
+        1520
+      ],
+      "live": true,
+      "shadow": 2048,
+      "shadowEnabled": true,
+      "gpuTimer": true,
+      "contexts": 1,
+      "probe": {
+        "grade": "cinema",
+        "cap": "cinema",
+        "p50": 0.19999998807907104,
+        "elapsedMs": 12.600000023841858
+      },
+      "policy": {
+        "dpr": 2,
+        "pixels": 3700000,
+        "shadow": 2048,
+        "aa": "SMAA",
+        "rain": "refraction",
+        "caustics": "shader",
+        "bloom": true,
+        "grain": "shader",
+        "wind": "full",
+        "animals": "animated"
+      },
+      "pending": null
+    },
+    "manual-1440": {
+      "contexts": 1,
+      "saved": "light",
+      "tier": "light",
+      "overflow": 0,
+      "readContexts": 0
+    },
+    "manual-390": {
+      "contexts": 1,
+      "saved": "light",
+      "tier": "light",
+      "overflow": 0,
+      "readContexts": 0
+    },
+    "manual-360": {
+      "contexts": 1,
+      "saved": "light",
+      "tier": "light",
+      "overflow": 0,
+      "readContexts": 0
+    }
+  },
+  "errors": [],
+  "calibration": {
+    "G3": {
+      "verdict": "PASS",
+      "badVerdict": "FAIL"
+    },
+    "G4": {
+      "verdict": "PASS",
+      "badVerdict": "FAIL"
+    }
+  }
+}

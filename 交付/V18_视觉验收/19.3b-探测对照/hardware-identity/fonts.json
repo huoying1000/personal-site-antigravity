@@ -1,0 +1,137 @@
+[
+  {
+    "seq": 1,
+    "profile": "NET-A",
+    "num": 1,
+    "revision": "r3",
+    "pid": 89780,
+    "requests": [
+      {
+        "id": "115960.3",
+        "url": "http://127.0.0.1:4491/fonts/F6-400/F6-400-first.woff2",
+        "type": "Font",
+        "initiator": {
+          "type": "script",
+          "stack": {
+            "callFrames": [
+              {
+                "functionName": "applyRealmBoot",
+                "scriptId": "6",
+                "url": "http://127.0.0.1:4491/?v18=1&debug=1",
+                "lineNumber": 131,
+                "columnNumber": 16
+              },
+              {
+                "functionName": "",
+                "scriptId": "6",
+                "url": "http://127.0.0.1:4491/?v18=1&debug=1",
+                "lineNumber": 134,
+                "columnNumber": 19
+              }
+            ]
+          }
+        },
+        "start": 317864.08036,
+        "mode": "strict-origin-when-cross-origin",
+        "priority": "High",
+        "dataBytes": 1084,
+        "requestHeaders": {
+          "Origin": "http://127.0.0.1:4491",
+          "Sec-Fetch-Dest": "font",
+          "Sec-Fetch-Mode": "cors",
+          "Sec-Fetch-Site": "same-origin"
+        },
+        "response": 317864.133042,
+        "status": 200,
+        "length": "1084",
+        "fromDiskCache": false,
+        "protocol": "http/1.1",
+        "finish": 317864.130377,
+        "wireBytesWithHeaders": 1283,
+        "startMsAfterDocumentRequest": 63.495,
+        "finishMsAfterDocumentRequest": 113.512,
+        "responseMsAfterDocumentRequest": 116.177
+      },
+      {
+        "id": "115960.4",
+        "url": "http://127.0.0.1:4491/fonts/F4-400i/F4-400i-first.woff2",
+        "type": "Font",
+        "initiator": {
+          "type": "script",
+          "stack": {
+            "callFrames": [
+              {
+                "functionName": "applyRealmBoot",
+                "scriptId": "6",
+                "url": "http://127.0.0.1:4491/?v18=1&debug=1",
+                "lineNumber": 131,
+                "columnNumber": 16
+              },
+              {
+                "functionName": "",
+                "scriptId": "6",
+                "url": "http://127.0.0.1:4491/?v18=1&debug=1",
+                "lineNumber": 134,
+                "columnNumber": 19
+              }
+            ]
+          }
+        },
+        "start": 317864.080427,
+        "mode": "strict-origin-when-cross-origin",
+        "priority": "High",
+        "dataBytes": 4920,
+        "requestHeaders": {
+          "Origin": "http://127.0.0.1:4491",
+          "Sec-Fetch-Dest": "font",
+          "Sec-Fetch-Mode": "cors",
+          "Sec-Fetch-Site": "same-origin"
+        },
+        "response": 317864.13346,
+        "status": 200,
+        "length": "4920",
+        "fromDiskCache": false,
+        "protocol": "http/1.1",
+        "finish": 317864.130575,
+        "wireBytesWithHeaders": 5119,
+        "startMsAfterDocumentRequest": 63.562,
+        "finishMsAfterDocumentRequest": 113.71,
+        "responseMsAfterDocumentRequest": 116.595
+      },
+      {
+        "id": "115960.6",
+        "url": "http://127.0.0.1:4491/fonts/F1-400/F1-400-first.woff2",
+        "type": "Font",
+        "initiator": {
+          "type": "parser",
+          "url": "http://127.0.0.1:4491/?v18=1&debug=1",
+          "lineNumber": 172,
+          "columnNumber": 1
+        },
+        "start": 317864.082985,
+        "mode": "strict-origin-when-cross-origin",
+        "priority": "VeryHigh",
+        "dataBytes": 10552,
+        "requestHeaders": {
+          "Origin": "http://127.0.0.1:4491",
+          "Sec-Fetch-Dest": "font",
+          "Sec-Fetch-Mode": "cors",
+          "Sec-Fetch-Site": "same-origin"
+        },
+        "response": 317864.149043,
+        "status": 200,
+        "length": "10552",
+        "fromDiskCache": false,
+        "protocol": "http/1.1",
+        "finish": 317864.145726,
+        "wireBytesWithHeaders": 10752,
+        "startMsAfterDocumentRequest": 66.12,
+        "finishMsAfterDocumentRequest": 128.861,
+        "responseMsAfterDocumentRequest": 132.178
+      }
+    ],
+    "payloadBytes": 16556,
+    "duplicates": {},
+    "verified": true
+  }
+]

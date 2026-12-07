@@ -1,0 +1,310 @@
+{
+  "G1": {
+    "fcpMs": {
+      "good": [
+        {
+          "median": 28,
+          "min": 24,
+          "max": 124,
+          "limit": 200,
+          "samples": [
+            124,
+            28,
+            28,
+            28,
+            24
+          ]
+        },
+        {
+          "median": 28,
+          "min": 24,
+          "max": 120,
+          "limit": 200,
+          "samples": [
+            24,
+            28,
+            32,
+            120,
+            24
+          ]
+        }
+      ],
+      "bad": null,
+      "badVerdict": null,
+      "verdict": "PASS"
+    },
+    "posterMs": {
+      "good": [
+        {
+          "median": 32.30000001192093,
+          "min": 30,
+          "max": 46.5,
+          "limit": 500,
+          "samples": [
+            46.5,
+            33.40000003576279,
+            32.30000001192093,
+            30,
+            30.5
+          ]
+        },
+        {
+          "median": 31,
+          "min": 30.600000023841858,
+          "max": 117.39999997615814,
+          "limit": 500,
+          "samples": [
+            30.600000023841858,
+            30.799999952316284,
+            34.59999996423721,
+            117.39999997615814,
+            31
+          ]
+        }
+      ],
+      "bad": {
+        "median": 1534.699999988079,
+        "min": 1531.199999988079,
+        "max": 1544.3999999761581,
+        "limit": 500,
+        "samples": [
+          1533.800000011921,
+          1542.699999988079,
+          1544.3999999761581,
+          1534.699999988079,
+          1531.199999988079
+        ]
+      },
+      "badVerdict": "FAIL",
+      "verdict": "PASS"
+    },
+    "domEntryMs": {
+      "good": [
+        {
+          "median": 16,
+          "min": 14.600000023841858,
+          "max": 37.60000002384186,
+          "limit": 600,
+          "samples": [
+            37.60000002384186,
+            16.400000035762787,
+            16,
+            15.699999988079071,
+            14.600000023841858
+          ]
+        },
+        {
+          "median": 15.599999964237213,
+          "min": 15,
+          "max": 16.5,
+          "limit": 600,
+          "samples": [
+            15.300000011920929,
+            15,
+            16.5,
+            16.299999952316284,
+            15.599999964237213
+          ]
+        }
+      ],
+      "bad": null,
+      "badVerdict": null,
+      "verdict": "PASS"
+    },
+    "firstFrameMs": {
+      "good": [
+        {
+          "median": 470.0999999642372,
+          "min": 467.89999997615814,
+          "max": 475.89999997615814,
+          "limit": 1200,
+          "samples": [
+            475.89999997615814,
+            471.5,
+            470.0999999642372,
+            467.89999997615814,
+            468.9000000357628
+          ]
+        },
+        {
+          "median": 469.0999999642372,
+          "min": 468.2999999523163,
+          "max": 472.0999999642372,
+          "limit": 1200,
+          "samples": [
+            468.60000002384186,
+            469.0999999642372,
+            469.30000001192093,
+            472.0999999642372,
+            468.2999999523163
+          ]
+        }
+      ],
+      "bad": null,
+      "badVerdict": null,
+      "verdict": "PASS"
+    },
+    "cls": {
+      "good": [
+        {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "limit": 0.02,
+          "samples": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "limit": 0.02,
+          "samples": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "bad": null,
+      "badVerdict": null,
+      "verdict": "PASS"
+    },
+    "longTasks": {
+      "good": [
+        {
+          "median": 2,
+          "min": 2,
+          "max": 2,
+          "limit": 2,
+          "samples": [
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "median": 2,
+          "min": 2,
+          "max": 2,
+          "limit": 2,
+          "samples": [
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        }
+      ],
+      "bad": {
+        "median": 3,
+        "min": 3,
+        "max": 3,
+        "limit": 2,
+        "samples": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      "badVerdict": "FAIL",
+      "verdict": "PASS"
+    },
+    "manifest": {
+      "good": [
+        {
+          "staticChunks": [
+            "_preload-helper-CRzLMJPS.js",
+            "_rolldown-runtime-WkwZ5CU-.js",
+            "_room-c2-BnDfzb7n.js",
+            "_space-routes-Cd9pTgUq.js",
+            "_study-assets-Cw3mYjaM.js",
+            "_v18-routes-BsZCyK8p.js",
+            "_vendor-react-D30i__oY.js",
+            "index.html"
+          ],
+          "offenders": [],
+          "verdict": "PASS"
+        },
+        {
+          "staticChunks": [
+            "_preload-helper-CRzLMJPS.js",
+            "_rolldown-runtime-WkwZ5CU-.js",
+            "_room-c2-BnDfzb7n.js",
+            "_space-routes-Cd9pTgUq.js",
+            "_study-assets-Cw3mYjaM.js",
+            "_v18-routes-BsZCyK8p.js",
+            "_vendor-react-D30i__oY.js",
+            "index.html"
+          ],
+          "offenders": [],
+          "verdict": "PASS"
+        }
+      ],
+      "bad": {
+        "verdict": "FAIL",
+        "reason": "RolldownError: First-screen static dependency: assets/vendor-three-core-vz46EHwa.js",
+        "exit": 1
+      },
+      "badVerdict": "FAIL",
+      "verdict": "PASS"
+    }
+  },
+  "G2": {
+    "good": [
+      0,
+      0
+    ],
+    "bad": 1,
+    "badVerdict": "FAIL",
+    "verdict": "PASS"
+  },
+  "G3G4": {
+    "G3": {
+      "verdict": "PASS",
+      "badVerdict": "FAIL"
+    },
+    "G4": {
+      "verdict": "PASS",
+      "badVerdict": "FAIL"
+    }
+  },
+  "posterContrast": {
+    "threshold": 4.5,
+    "good": [
+      6.108165466820357,
+      6.1660522556170765
+    ],
+    "bad": 2.002180703890018,
+    "badVerdict": "FAIL",
+    "verdict": "PASS"
+  },
+  "posterAsset": {
+    "source": "../19.3b-r1/calibration.json",
+    "good": [
+      0,
+      0
+    ],
+    "bad": 1,
+    "badVerdict": "FAIL",
+    "badReason": "ValueError: D:\\CodexSiteHandoff\\website-cache\\tmp\\19.3b-repeat\\poster-control\\v18\\poster\\study-afternoon-1440w.webp: overexposure (250)",
+    "verdict": "PASS"
+  },
+  "blenderRepeat": {
+    "source": "../19.3b-r1/blender-repeat-calibration.json",
+    "verified": "verified-hashes.json",
+    "verdict": "PASS"
+  }
+}

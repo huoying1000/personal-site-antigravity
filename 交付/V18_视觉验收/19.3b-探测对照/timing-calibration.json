@@ -1,0 +1,1389 @@
+{
+  "meta": {
+    "pid": 90480,
+    "path": "D:\\CodexSiteHandoff\\website-cache\\playwright\\chromium-1255\\chrome-win64\\chrome.exe",
+    "browser": {
+      "protocolVersion": "1.3",
+      "product": "Chrome/159.0.8154.6",
+      "revision": "@98a2592026af8d673b9fa83b626ac68bdf4ae78a",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "jsVersion": "15.9.128.1"
+    },
+    "flags": [
+      "--disable-breakpad",
+      "--disable-crash-reporter",
+      "--disable-background-networking",
+      "--disable-component-update",
+      "--enable-gpu"
+    ],
+    "webVitals": "D:/CodexSiteHandoff/website-cache/tmp/19.3b-chromium/node_modules/web-vitals/dist/web-vitals.iife.js",
+    "webVitalsSHA256": "1e5e9b9af6b8d71cfef508e5a869c53b4cf2bbccad8c9b5ac664c34e93f6151a"
+  },
+  "groups": {
+    "good1": {
+      "runs": [
+        {
+          "fcpMs": 124,
+          "posterMs": 46.5,
+          "domEntryMs": 37.60000002384186,
+          "firstFrameMs": 475.89999997615814,
+          "cls": 0,
+          "longTasks": 2,
+          "taskDurations": [
+            65,
+            65
+          ],
+          "posterUrl": "http://127.0.0.1:4491/__g1__/poster.svg",
+          "vitals": {
+            "name": "FCP",
+            "id": "v6-1796634162150-1841201560574",
+            "value": 124,
+            "entries": [
+              {
+                "name": "first-contentful-paint",
+                "startTime": 124
+              }
+            ],
+            "rating": "good"
+          },
+          "canvasFirstMarkedMs": 475.89999997615814,
+          "resources": [
+            {
+              "name": "http://127.0.0.1:4491/__g1__/poster.svg",
+              "initiatorType": "img",
+              "transferSize": 418,
+              "encodedBodySize": 118
+            },
+            {
+              "name": "http://127.0.0.1:4491/favicon.ico",
+              "initiatorType": "other",
+              "transferSize": 0,
+              "encodedBodySize": 0
+            }
+          ]
+        },
+        {
+          "fcpMs": 28,
+          "posterMs": 33.40000003576279,
+          "domEntryMs": 16.400000035762787,
+          "firstFrameMs": 471.5,
+          "cls": 0,
+          "longTasks": 2,
+          "taskDurations": [
+            65,
+            65
+          ],
+          "vitals": {
+            "name": "FCP",
+            "id": "v6-1796634165698-5343284106462",
+            "value": 28,
+            "entries": [
+              {
+                "name": "first-contentful-paint",
+                "startTime": 28
+              }
+            ],
+            "rating": "good"
+          },
+          "posterUrl": "http://127.0.0.1:4491/__g1__/poster.svg",
+          "canvasFirstMarkedMs": 471.5,
+          "resources": [
+            {
+              "name": "http://127.0.0.1:4491/__g1__/poster.svg",
+              "initiatorType": "img",
+              "transferSize": 418,
+              "encodedBodySize": 118
+            },
+            {
+              "name": "http://127.0.0.1:4491/favicon.ico",
+              "initiatorType": "other",
+              "transferSize": 0,
+              "encodedBodySize": 0
+            }
+          ]
+        },
+        {
+          "fcpMs": 28,
+          "posterMs": 32.30000001192093,
+          "domEntryMs": 16,
+          "firstFrameMs": 470.0999999642372,
+          "cls": 0,
+          "longTasks": 2,
+          "taskDurations": [
+            65,
+            65
+          ],
+          "posterUrl": "http://127.0.0.1:4491/__g1__/poster.svg",
+          "vitals": {
+            "name": "FCP",
+            "id": "v6-1796634169242-9303449160458",
+            "value": 28,
+            "entries": [
+              {
+                "name": "first-contentful-paint",
+                "startTime": 28
+              }
+            ],
+            "rating": "good"
+          },
+          "canvasFirstMarkedMs": 470.0999999642372,
+          "resources": [
+            {
+              "name": "http://127.0.0.1:4491/__g1__/poster.svg",
+              "initiatorType": "img",
+              "transferSize": 418,
+              "encodedBodySize": 118
+            },
+            {
+              "name": "http://127.0.0.1:4491/favicon.ico",
+              "initiatorType": "other",
+              "transferSize": 0,
+              "encodedBodySize": 0
+            }
+          ]
+        },
+        {
+          "fcpMs": 28,
+          "posterMs": 30,
+          "domEntryMs": 15.699999988079071,
+          "firstFrameMs": 467.89999997615814,
+          "cls": 0,
+          "longTasks": 2,
+          "taskDurations": [
+            65,
+            65
+          ],
+          "posterUrl": "http://127.0.0.1:4491/__g1__/poster.svg",
+          "vitals": {
+            "name": "FCP",
+            "id": "v6-1796634172785-7836238023492",
+            "value": 28,
+            "entries": [
+              {
+                "name": "first-contentful-paint",
+                "startTime": 28
+              }
+            ],
+            "rating": "good"
+          },
+          "canvasFirstMarkedMs": 467.89999997615814,
+          "resources": [
+            {
+              "name": "http://127.0.0.1:4491/__g1__/poster.svg",
+              "initiatorType": "img",
+              "transferSize": 418,
+              "encodedBodySize": 118
+            },
+            {
+              "name": "http://127.0.0.1:4491/favicon.ico",
+              "initiatorType": "other",
+              "transferSize": 0,
+              "encodedBodySize": 0
+            }
+          ]
+        },
+        {
+          "fcpMs": 24,
+          "posterMs": 30.5,
+          "domEntryMs": 14.600000023841858,
+          "firstFrameMs": 468.9000000357628,
+          "cls": 0,
+          "longTasks": 2,
+          "taskDurations": [
+            65,
+            65
+          ],
+          "vitals": {
+            "name": "FCP",
+            "id": "v6-1796634176321-8641140885336",
+            "value": 24,
+            "entries": [
+              {
+                "name": "first-contentful-paint",
+                "startTime": 24
+              }
+            ],
+            "rating": "good"
+          },
+          "posterUrl": "http://127.0.0.1:4491/__g1__/poster.svg",
+          "canvasFirstMarkedMs": 468.9000000357628,
+          "resources": [
+            {
+              "name": "http://127.0.0.1:4491/__g1__/poster.svg",
+              "initiatorType": "img",
+              "transferSize": 418,
+              "encodedBodySize": 118
+            },
+            {
+              "name": "http://127.0.0.1:4491/favicon.ico",
+              "initiatorType": "other",
+              "transferSize": 0,
+              "encodedBodySize": 0
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "fcpMs": {
+          "median": 28,
+          "min": 24,
+          "max": 124,
+          "limit": 200,
+          "samples": [
+            124,
+            28,
+            28,
+            28,
+            24
+          ]
+        },
+        "posterMs": {
+          "median": 32.30000001192093,
+          "min": 30,
+          "max": 46.5,
+          "limit": 500,
+          "samples": [
+            46.5,
+            33.40000003576279,
+            32.30000001192093,
+            30,
+            30.5
+          ]
+        },
+        "domEntryMs": {
+          "median": 16,
+          "min": 14.600000023841858,
+          "max": 37.60000002384186,
+          "limit": 600,
+          "samples": [
+            37.60000002384186,
+            16.400000035762787,
+            16,
+            15.699999988079071,
+            14.600000023841858
+          ]
+        },
+        "firstFrameMs": {
+          "median": 470.0999999642372,
+          "min": 467.89999997615814,
+          "max": 475.89999997615814,
+          "limit": 1200,
+          "samples": [
+            475.89999997615814,
+            471.5,
+            470.0999999642372,
+            467.89999997615814,
+            468.9000000357628
+          ]
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "limit": 0.02,
+          "samples": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "longTasks": {
+          "median": 2,
+          "min": 2,
+          "max": 2,
+          "limit": 2,
+          "samples": [
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        }
+      }
+    },
+    "good2": {
+      "runs": [
+        {
+          "fcpMs": 24,
+          "posterMs": 30.600000023841858,
+          "domEntryMs": 15.300000011920929,
+          "firstFrameMs": 468.60000002384186,
+          "cls": 0,
+          "longTasks": 2,
+          "taskDurations": [
+            65,
+            65
+          ],
+          "vitals": {
+            "name": "FCP",
+            "id": "v6-1796634179861-8520510643261",
+            "value": 24,
+            "entries": [
+              {
+                "name": "first-contentful-paint",
+                "startTime": 24
+              }
+            ],
+            "rating": "good"
+          },
+          "posterUrl": "http://127.0.0.1:4491/__g1__/poster.svg",
+          "canvasFirstMarkedMs": 468.60000002384186,
+          "resources": [
+            {
+              "name": "http://127.0.0.1:4491/__g1__/poster.svg",
+              "initiatorType": "img",
+              "transferSize": 418,
+              "encodedBodySize": 118
+            },
+            {
+              "name": "http://127.0.0.1:4491/favicon.ico",
+              "initiatorType": "other",
+              "transferSize": 0,
+              "encodedBodySize": 0
+            }
+          ]
+        },
+        {
+          "fcpMs": 28,
+          "posterMs": 30.799999952316284,
+          "domEntryMs": 15,
+          "firstFrameMs": 469.0999999642372,
+          "cls": 0,
+          "longTasks": 2,
+          "taskDurations": [
+            65,
+            65
+          ],
+          "vitals": {
+            "name": "FCP",
+            "id": "v6-1796634183400-8050959596204",
+            "value": 28,
+            "entries": [
+              {
+                "name": "first-contentful-paint",
+                "startTime": 28
+              }
+            ],
+            "rating": "good"
+          },
+          "posterUrl": "http://127.0.0.1:4491/__g1__/poster.svg",
+          "canvasFirstMarkedMs": 469.0999999642372,
+          "resources": [
+            {
+              "name": "http://127.0.0.1:4491/__g1__/poster.svg",
+              "initiatorType": "img",
+              "transferSize": 418,
+              "encodedBodySize": 118
+            },
+            {
+              "name": "http://127.0.0.1:4491/favicon.ico",
+              "initiatorType": "other",
+              "transferSize": 0,
+              "encodedBodySize": 0
+            }
+          ]
+        },
+        {
+          "fcpMs": 32,
+          "posterMs": 34.59999996423721,
+          "domEntryMs": 16.5,
+          "firstFrameMs": 469.30000001192093,
+          "cls": 0,
+          "longTasks": 2,
+          "taskDurations": [
+            65,
+            65
+          ],
+          "posterUrl": "http://127.0.0.1:4491/__g1__/poster.svg",
+          "vitals": {
+            "name": "FCP",
+            "id": "v6-1796634186965-3032955174040",
+            "value": 32,
+            "entries": [
+              {
+                "name": "first-contentful-paint",
+                "startTime": 32
+              }
+            ],
+            "rating": "good"
+          },
+          "canvasFirstMarkedMs": 469.30000001192093,
+          "resources": [
+            {
+              "name": "http://127.0.0.1:4491/__g1__/poster.svg",
+              "initiatorType": "img",
+              "transferSize": 418,
+              "encodedBodySize": 118
+            },
+            {
+              "name": "http://127.0.0.1:4491/favicon.ico",
+              "initiatorType": "other",
+              "transferSize": 0,
+              "encodedBodySize": 0
+            }
+          ]
+        },
+        {
+          "fcpMs": 120,
+          "posterMs": 117.39999997615814,
+          "domEntryMs": 16.299999952316284,
+          "firstFrameMs": 472.0999999642372,
+          "cls": 0,
+          "longTasks": 2,
+          "taskDurations": [
+            65,
+            65
+          ],
+          "posterUrl": "http://127.0.0.1:4491/__g1__/poster.svg",
+          "vitals": {
+            "name": "FCP",
+            "id": "v6-1796634190511-5795766461692",
+            "value": 120,
+            "entries": [
+              {
+                "name": "first-contentful-paint",
+                "startTime": 120
+              }
+            ],
+            "rating": "good"
+          },
+          "canvasFirstMarkedMs": 472.0999999642372,
+          "resources": [
+            {
+              "name": "http://127.0.0.1:4491/__g1__/poster.svg",
+              "initiatorType": "img",
+              "transferSize": 418,
+              "encodedBodySize": 118
+            },
+            {
+              "name": "http://127.0.0.1:4491/favicon.ico",
+              "initiatorType": "other",
+              "transferSize": 0,
+              "encodedBodySize": 0
+            }
+          ]
+        },
+        {
+          "fcpMs": 24,
+          "posterMs": 31,
+          "domEntryMs": 15.599999964237213,
+          "firstFrameMs": 468.2999999523163,
+          "cls": 0,
+          "longTasks": 2,
+          "taskDurations": [
+            65,
+            65
+          ],
+          "vitals": {
+            "name": "FCP",
+            "id": "v6-1796634194049-9105049234045",
+            "value": 24,
+            "entries": [
+              {
+                "name": "first-contentful-paint",
+                "startTime": 24
+              }
+            ],
+            "rating": "good"
+          },
+          "posterUrl": "http://127.0.0.1:4491/__g1__/poster.svg",
+          "canvasFirstMarkedMs": 468.2999999523163,
+          "resources": [
+            {
+              "name": "http://127.0.0.1:4491/__g1__/poster.svg",
+              "initiatorType": "img",
+              "transferSize": 418,
+              "encodedBodySize": 118
+            },
+            {
+              "name": "http://127.0.0.1:4491/favicon.ico",
+              "initiatorType": "other",
+              "transferSize": 0,
+              "encodedBodySize": 0
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "fcpMs": {
+          "median": 28,
+          "min": 24,
+          "max": 120,
+          "limit": 200,
+          "samples": [
+            24,
+            28,
+            32,
+            120,
+            24
+          ]
+        },
+        "posterMs": {
+          "median": 31,
+          "min": 30.600000023841858,
+          "max": 117.39999997615814,
+          "limit": 500,
+          "samples": [
+            30.600000023841858,
+            30.799999952316284,
+            34.59999996423721,
+            117.39999997615814,
+            31
+          ]
+        },
+        "domEntryMs": {
+          "median": 15.599999964237213,
+          "min": 15,
+          "max": 16.5,
+          "limit": 600,
+          "samples": [
+            15.300000011920929,
+            15,
+            16.5,
+            16.299999952316284,
+            15.599999964237213
+          ]
+        },
+        "firstFrameMs": {
+          "median": 469.0999999642372,
+          "min": 468.2999999523163,
+          "max": 472.0999999642372,
+          "limit": 1200,
+          "samples": [
+            468.60000002384186,
+            469.0999999642372,
+            469.30000001192093,
+            472.0999999642372,
+            468.2999999523163
+          ]
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "limit": 0.02,
+          "samples": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "longTasks": {
+          "median": 2,
+          "min": 2,
+          "max": 2,
+          "limit": 2,
+          "samples": [
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        }
+      }
+    },
+    "poster": {
+      "runs": [
+        {
+          "fcpMs": 28,
+          "posterMs": 1533.800000011921,
+          "domEntryMs": 16.400000035762787,
+          "firstFrameMs": 1973.9000000357628,
+          "cls": 0,
+          "longTasks": 2,
+          "taskDurations": [
+            65,
+            65
+          ],
+          "vitals": {
+            "name": "FCP",
+            "id": "v6-1796634197592-7256386331734",
+            "value": 28,
+            "entries": [
+              {
+                "name": "first-contentful-paint",
+                "startTime": 28
+              }
+            ],
+            "rating": "good"
+          },
+          "posterUrl": "http://127.0.0.1:4491/__g1__/poster.svg",
+          "canvasFirstMarkedMs": 1973.9000000357628,
+          "resources": [
+            {
+              "name": "http://127.0.0.1:4491/__g1__/poster.svg",
+              "initiatorType": "img",
+              "transferSize": 418,
+              "encodedBodySize": 118
+            },
+            {
+              "name": "http://127.0.0.1:4491/favicon.ico",
+              "initiatorType": "other",
+              "transferSize": 0,
+              "encodedBodySize": 0
+            }
+          ]
+        },
+        {
+          "fcpMs": 32,
+          "posterMs": 1542.699999988079,
+          "domEntryMs": 17.400000035762787,
+          "firstFrameMs": 1980.699999988079,
+          "cls": 0,
+          "longTasks": 2,
+          "taskDurations": [
+            65,
+            65
+          ],
+          "vitals": {
+            "name": "FCP",
+            "id": "v6-1796634201135-4004644339308",
+            "value": 32,
+            "entries": [
+              {
+                "name": "first-contentful-paint",
+                "startTime": 32
+              }
+            ],
+            "rating": "good"
+          },
+          "posterUrl": "http://127.0.0.1:4491/__g1__/poster.svg",
+          "canvasFirstMarkedMs": 1980.699999988079,
+          "resources": [
+            {
+              "name": "http://127.0.0.1:4491/__g1__/poster.svg",
+              "initiatorType": "img",
+              "transferSize": 418,
+              "encodedBodySize": 118
+            },
+            {
+              "name": "http://127.0.0.1:4491/favicon.ico",
+              "initiatorType": "other",
+              "transferSize": 0,
+              "encodedBodySize": 0
+            }
+          ]
+        },
+        {
+          "fcpMs": 32,
+          "posterMs": 1544.3999999761581,
+          "domEntryMs": 18.100000023841858,
+          "firstFrameMs": 1983.199999988079,
+          "cls": 0,
+          "longTasks": 2,
+          "taskDurations": [
+            65,
+            65
+          ],
+          "vitals": {
+            "name": "FCP",
+            "id": "v6-1796634204704-7579988004059",
+            "value": 32,
+            "entries": [
+              {
+                "name": "first-contentful-paint",
+                "startTime": 32
+              }
+            ],
+            "rating": "good"
+          },
+          "posterUrl": "http://127.0.0.1:4491/__g1__/poster.svg",
+          "canvasFirstMarkedMs": 1983.199999988079,
+          "resources": [
+            {
+              "name": "http://127.0.0.1:4491/__g1__/poster.svg",
+              "initiatorType": "img",
+              "transferSize": 418,
+              "encodedBodySize": 118
+            },
+            {
+              "name": "http://127.0.0.1:4491/favicon.ico",
+              "initiatorType": "other",
+              "transferSize": 0,
+              "encodedBodySize": 0
+            }
+          ]
+        },
+        {
+          "fcpMs": 28,
+          "posterMs": 1534.699999988079,
+          "domEntryMs": 16,
+          "firstFrameMs": 1975.6000000238419,
+          "cls": 0,
+          "longTasks": 2,
+          "taskDurations": [
+            65,
+            65
+          ],
+          "vitals": {
+            "name": "FCP",
+            "id": "v6-1796634208241-2905574654758",
+            "value": 28,
+            "entries": [
+              {
+                "name": "first-contentful-paint",
+                "startTime": 28
+              }
+            ],
+            "rating": "good"
+          },
+          "posterUrl": "http://127.0.0.1:4491/__g1__/poster.svg",
+          "canvasFirstMarkedMs": 1975.6000000238419,
+          "resources": [
+            {
+              "name": "http://127.0.0.1:4491/__g1__/poster.svg",
+              "initiatorType": "img",
+              "transferSize": 418,
+              "encodedBodySize": 118
+            },
+            {
+              "name": "http://127.0.0.1:4491/favicon.ico",
+              "initiatorType": "other",
+              "transferSize": 0,
+              "encodedBodySize": 0
+            }
+          ]
+        },
+        {
+          "fcpMs": 28,
+          "posterMs": 1531.199999988079,
+          "domEntryMs": 17.5,
+          "firstFrameMs": 1968.699999988079,
+          "cls": 0,
+          "longTasks": 2,
+          "taskDurations": [
+            65,
+            65
+          ],
+          "vitals": {
+            "name": "FCP",
+            "id": "v6-1796634211789-9666296104094",
+            "value": 28,
+            "entries": [
+              {
+                "name": "first-contentful-paint",
+                "startTime": 28
+              }
+            ],
+            "rating": "good"
+          },
+          "posterUrl": "http://127.0.0.1:4491/__g1__/poster.svg",
+          "canvasFirstMarkedMs": 1968.699999988079,
+          "resources": [
+            {
+              "name": "http://127.0.0.1:4491/__g1__/poster.svg",
+              "initiatorType": "img",
+              "transferSize": 418,
+              "encodedBodySize": 118
+            },
+            {
+              "name": "http://127.0.0.1:4491/favicon.ico",
+              "initiatorType": "other",
+              "transferSize": 0,
+              "encodedBodySize": 0
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "fcpMs": {
+          "median": 28,
+          "min": 28,
+          "max": 32,
+          "limit": 200,
+          "samples": [
+            28,
+            32,
+            32,
+            28,
+            28
+          ]
+        },
+        "posterMs": {
+          "median": 1534.699999988079,
+          "min": 1531.199999988079,
+          "max": 1544.3999999761581,
+          "limit": 500,
+          "samples": [
+            1533.800000011921,
+            1542.699999988079,
+            1544.3999999761581,
+            1534.699999988079,
+            1531.199999988079
+          ]
+        },
+        "domEntryMs": {
+          "median": 17.400000035762787,
+          "min": 16,
+          "max": 18.100000023841858,
+          "limit": 600,
+          "samples": [
+            16.400000035762787,
+            17.400000035762787,
+            18.100000023841858,
+            16,
+            17.5
+          ]
+        },
+        "firstFrameMs": {
+          "median": 1975.6000000238419,
+          "min": 1968.699999988079,
+          "max": 1983.199999988079,
+          "limit": 1200,
+          "samples": [
+            1973.9000000357628,
+            1980.699999988079,
+            1983.199999988079,
+            1975.6000000238419,
+            1968.699999988079
+          ]
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "limit": 0.02,
+          "samples": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "longTasks": {
+          "median": 2,
+          "min": 2,
+          "max": 2,
+          "limit": 2,
+          "samples": [
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        }
+      }
+    },
+    "long": {
+      "runs": [
+        {
+          "fcpMs": 28,
+          "posterMs": 31.5,
+          "domEntryMs": 15.300000011920929,
+          "firstFrameMs": 469,
+          "cls": 0,
+          "longTasks": 3,
+          "taskDurations": [
+            65,
+            65,
+            300
+          ],
+          "vitals": {
+            "name": "FCP",
+            "id": "v6-1796634215329-6194605886755",
+            "value": 28,
+            "entries": [
+              {
+                "name": "first-contentful-paint",
+                "startTime": 28
+              }
+            ],
+            "rating": "good"
+          },
+          "posterUrl": "http://127.0.0.1:4491/__g1__/poster.svg",
+          "canvasFirstMarkedMs": 469,
+          "resources": [
+            {
+              "name": "http://127.0.0.1:4491/__g1__/poster.svg",
+              "initiatorType": "img",
+              "transferSize": 418,
+              "encodedBodySize": 118
+            },
+            {
+              "name": "http://127.0.0.1:4491/favicon.ico",
+              "initiatorType": "other",
+              "transferSize": 0,
+              "encodedBodySize": 0
+            }
+          ]
+        },
+        {
+          "fcpMs": 36,
+          "posterMs": 36.80000001192093,
+          "domEntryMs": 18,
+          "firstFrameMs": 474.19999998807907,
+          "cls": 0,
+          "longTasks": 3,
+          "taskDurations": [
+            65,
+            65,
+            300
+          ],
+          "posterUrl": "http://127.0.0.1:4491/__g1__/poster.svg",
+          "vitals": {
+            "name": "FCP",
+            "id": "v6-1796634218886-5944982347357",
+            "value": 36,
+            "entries": [
+              {
+                "name": "first-contentful-paint",
+                "startTime": 36
+              }
+            ],
+            "rating": "good"
+          },
+          "canvasFirstMarkedMs": 474.19999998807907,
+          "resources": [
+            {
+              "name": "http://127.0.0.1:4491/__g1__/poster.svg",
+              "initiatorType": "img",
+              "transferSize": 418,
+              "encodedBodySize": 118
+            },
+            {
+              "name": "http://127.0.0.1:4491/favicon.ico",
+              "initiatorType": "other",
+              "transferSize": 0,
+              "encodedBodySize": 0
+            }
+          ]
+        },
+        {
+          "fcpMs": 24,
+          "posterMs": 29.5,
+          "domEntryMs": 13.900000035762787,
+          "firstFrameMs": 468.19999998807907,
+          "cls": 0,
+          "longTasks": 3,
+          "taskDurations": [
+            65,
+            65,
+            300
+          ],
+          "vitals": {
+            "name": "FCP",
+            "id": "v6-1796634222426-6909472340440",
+            "value": 24,
+            "entries": [
+              {
+                "name": "first-contentful-paint",
+                "startTime": 24
+              }
+            ],
+            "rating": "good"
+          },
+          "posterUrl": "http://127.0.0.1:4491/__g1__/poster.svg",
+          "canvasFirstMarkedMs": 468.19999998807907,
+          "resources": [
+            {
+              "name": "http://127.0.0.1:4491/__g1__/poster.svg",
+              "initiatorType": "img",
+              "transferSize": 418,
+              "encodedBodySize": 118
+            },
+            {
+              "name": "http://127.0.0.1:4491/favicon.ico",
+              "initiatorType": "other",
+              "transferSize": 0,
+              "encodedBodySize": 0
+            }
+          ]
+        },
+        {
+          "fcpMs": 24,
+          "posterMs": 30.5,
+          "domEntryMs": 15.699999988079071,
+          "firstFrameMs": 468.19999998807907,
+          "cls": 0,
+          "longTasks": 3,
+          "taskDurations": [
+            65,
+            65,
+            300
+          ],
+          "posterUrl": "http://127.0.0.1:4491/__g1__/poster.svg",
+          "vitals": {
+            "name": "FCP",
+            "id": "v6-1796634225973-7388760997581",
+            "value": 24,
+            "entries": [
+              {
+                "name": "first-contentful-paint",
+                "startTime": 24
+              }
+            ],
+            "rating": "good"
+          },
+          "canvasFirstMarkedMs": 468.19999998807907,
+          "resources": [
+            {
+              "name": "http://127.0.0.1:4491/__g1__/poster.svg",
+              "initiatorType": "img",
+              "transferSize": 418,
+              "encodedBodySize": 118
+            },
+            {
+              "name": "http://127.0.0.1:4491/favicon.ico",
+              "initiatorType": "other",
+              "transferSize": 0,
+              "encodedBodySize": 0
+            }
+          ]
+        },
+        {
+          "fcpMs": 24,
+          "posterMs": 29.399999976158142,
+          "domEntryMs": 14.5,
+          "firstFrameMs": 466,
+          "cls": 0,
+          "longTasks": 3,
+          "taskDurations": [
+            65,
+            65,
+            300
+          ],
+          "vitals": {
+            "name": "FCP",
+            "id": "v6-1796634229507-7930865734406",
+            "value": 24,
+            "entries": [
+              {
+                "name": "first-contentful-paint",
+                "startTime": 24
+              }
+            ],
+            "rating": "good"
+          },
+          "posterUrl": "http://127.0.0.1:4491/__g1__/poster.svg",
+          "canvasFirstMarkedMs": 466,
+          "resources": [
+            {
+              "name": "http://127.0.0.1:4491/__g1__/poster.svg",
+              "initiatorType": "img",
+              "transferSize": 418,
+              "encodedBodySize": 118
+            },
+            {
+              "name": "http://127.0.0.1:4491/favicon.ico",
+              "initiatorType": "other",
+              "transferSize": 0,
+              "encodedBodySize": 0
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "fcpMs": {
+          "median": 24,
+          "min": 24,
+          "max": 36,
+          "limit": 200,
+          "samples": [
+            28,
+            36,
+            24,
+            24,
+            24
+          ]
+        },
+        "posterMs": {
+          "median": 30.5,
+          "min": 29.399999976158142,
+          "max": 36.80000001192093,
+          "limit": 500,
+          "samples": [
+            31.5,
+            36.80000001192093,
+            29.5,
+            30.5,
+            29.399999976158142
+          ]
+        },
+        "domEntryMs": {
+          "median": 15.300000011920929,
+          "min": 13.900000035762787,
+          "max": 18,
+          "limit": 600,
+          "samples": [
+            15.300000011920929,
+            18,
+            13.900000035762787,
+            15.699999988079071,
+            14.5
+          ]
+        },
+        "firstFrameMs": {
+          "median": 468.19999998807907,
+          "min": 466,
+          "max": 474.19999998807907,
+          "limit": 1200,
+          "samples": [
+            469,
+            474.19999998807907,
+            468.19999998807907,
+            468.19999998807907,
+            466
+          ]
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "limit": 0.02,
+          "samples": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "longTasks": {
+          "median": 3,
+          "min": 3,
+          "max": 3,
+          "limit": 2,
+          "samples": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        }
+      }
+    }
+  },
+  "scores": {
+    "fcpMs": {
+      "good": [
+        {
+          "median": 28,
+          "min": 24,
+          "max": 124,
+          "limit": 200,
+          "samples": [
+            124,
+            28,
+            28,
+            28,
+            24
+          ]
+        },
+        {
+          "median": 28,
+          "min": 24,
+          "max": 120,
+          "limit": 200,
+          "samples": [
+            24,
+            28,
+            32,
+            120,
+            24
+          ]
+        }
+      ],
+      "bad": null,
+      "badVerdict": null,
+      "verdict": "PASS"
+    },
+    "posterMs": {
+      "good": [
+        {
+          "median": 32.30000001192093,
+          "min": 30,
+          "max": 46.5,
+          "limit": 500,
+          "samples": [
+            46.5,
+            33.40000003576279,
+            32.30000001192093,
+            30,
+            30.5
+          ]
+        },
+        {
+          "median": 31,
+          "min": 30.600000023841858,
+          "max": 117.39999997615814,
+          "limit": 500,
+          "samples": [
+            30.600000023841858,
+            30.799999952316284,
+            34.59999996423721,
+            117.39999997615814,
+            31
+          ]
+        }
+      ],
+      "bad": {
+        "median": 1534.699999988079,
+        "min": 1531.199999988079,
+        "max": 1544.3999999761581,
+        "limit": 500,
+        "samples": [
+          1533.800000011921,
+          1542.699999988079,
+          1544.3999999761581,
+          1534.699999988079,
+          1531.199999988079
+        ]
+      },
+      "badVerdict": "FAIL",
+      "verdict": "PASS"
+    },
+    "domEntryMs": {
+      "good": [
+        {
+          "median": 16,
+          "min": 14.600000023841858,
+          "max": 37.60000002384186,
+          "limit": 600,
+          "samples": [
+            37.60000002384186,
+            16.400000035762787,
+            16,
+            15.699999988079071,
+            14.600000023841858
+          ]
+        },
+        {
+          "median": 15.599999964237213,
+          "min": 15,
+          "max": 16.5,
+          "limit": 600,
+          "samples": [
+            15.300000011920929,
+            15,
+            16.5,
+            16.299999952316284,
+            15.599999964237213
+          ]
+        }
+      ],
+      "bad": null,
+      "badVerdict": null,
+      "verdict": "PASS"
+    },
+    "firstFrameMs": {
+      "good": [
+        {
+          "median": 470.0999999642372,
+          "min": 467.89999997615814,
+          "max": 475.89999997615814,
+          "limit": 1200,
+          "samples": [
+            475.89999997615814,
+            471.5,
+            470.0999999642372,
+            467.89999997615814,
+            468.9000000357628
+          ]
+        },
+        {
+          "median": 469.0999999642372,
+          "min": 468.2999999523163,
+          "max": 472.0999999642372,
+          "limit": 1200,
+          "samples": [
+            468.60000002384186,
+            469.0999999642372,
+            469.30000001192093,
+            472.0999999642372,
+            468.2999999523163
+          ]
+        }
+      ],
+      "bad": null,
+      "badVerdict": null,
+      "verdict": "PASS"
+    },
+    "cls": {
+      "good": [
+        {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "limit": 0.02,
+          "samples": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "limit": 0.02,
+          "samples": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "bad": null,
+      "badVerdict": null,
+      "verdict": "PASS"
+    },
+    "longTasks": {
+      "good": [
+        {
+          "median": 2,
+          "min": 2,
+          "max": 2,
+          "limit": 2,
+          "samples": [
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "median": 2,
+          "min": 2,
+          "max": 2,
+          "limit": 2,
+          "samples": [
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        }
+      ],
+      "bad": {
+        "median": 3,
+        "min": 3,
+        "max": 3,
+        "limit": 2,
+        "samples": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      "badVerdict": "FAIL",
+      "verdict": "PASS"
+    }
+  }
+}

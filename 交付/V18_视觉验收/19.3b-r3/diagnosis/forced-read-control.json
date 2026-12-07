@@ -1,0 +1,3328 @@
+{
+  "g1": {
+    "fcpMs": 444,
+    "posterMs": 301.69999998807907,
+    "domEntryMs": 120,
+    "firstFrameMs": null,
+    "cls": 6.897866833847736e-05,
+    "longTasks": 0,
+    "taskDurations": [],
+    "posterUrl": "http://127.0.0.1:4490/v18/poster/study-noon-1440w.webp"
+  },
+  "events": [
+    {
+      "name": "DOM",
+      "at": 66.09999996423721,
+      "state": [
+        null,
+        null,
+        false,
+        false
+      ],
+      "probe": null,
+      "history": null
+    },
+    {
+      "name": "DOM",
+      "at": 348.5999999642372,
+      "state": [
+        "READ_ONLY",
+        "read",
+        false,
+        false
+      ],
+      "probe": {
+        "grade": "read",
+        "cap": "cinema",
+        "p50": null,
+        "elapsedMs": 0.5999999642372131
+      },
+      "history": [
+        {
+          "from": "[*]",
+          "to": "BOOT",
+          "reason": "transition",
+          "generation": 0
+        },
+        {
+          "from": "BOOT",
+          "to": "POSTER",
+          "reason": "transition",
+          "generation": 0,
+          "at": 346.89999997615814
+        },
+        {
+          "from": "POSTER",
+          "to": "SHELL",
+          "reason": "transition",
+          "generation": 0,
+          "at": 346.89999997615814
+        },
+        {
+          "from": "SHELL",
+          "to": "PROBE",
+          "reason": "transition",
+          "generation": 0,
+          "at": 346.89999997615814
+        },
+        {
+          "from": "PROBE",
+          "to": "READ_ONLY",
+          "reason": "transition",
+          "generation": 0,
+          "at": 347.5999999642372
+        }
+      ]
+    },
+    {
+      "name": "DOM",
+      "at": 350.89999997615814,
+      "state": [
+        "READ_ONLY",
+        "read",
+        true,
+        false
+      ],
+      "probe": {
+        "grade": "read",
+        "cap": "cinema",
+        "p50": null,
+        "elapsedMs": 0.5999999642372131
+      },
+      "history": [
+        {
+          "from": "[*]",
+          "to": "BOOT",
+          "reason": "transition",
+          "generation": 0
+        },
+        {
+          "from": "BOOT",
+          "to": "POSTER",
+          "reason": "transition",
+          "generation": 0,
+          "at": 346.89999997615814
+        },
+        {
+          "from": "POSTER",
+          "to": "SHELL",
+          "reason": "transition",
+          "generation": 0,
+          "at": 346.89999997615814
+        },
+        {
+          "from": "SHELL",
+          "to": "PROBE",
+          "reason": "transition",
+          "generation": 0,
+          "at": 346.89999997615814
+        },
+        {
+          "from": "PROBE",
+          "to": "READ_ONLY",
+          "reason": "transition",
+          "generation": 0,
+          "at": 347.5999999642372
+        }
+      ]
+    },
+    {
+      "name": "DOM",
+      "at": 453.80000001192093,
+      "state": [
+        "READ_ONLY",
+        "read",
+        true,
+        true
+      ],
+      "probe": {
+        "grade": "read",
+        "cap": "cinema",
+        "p50": null,
+        "elapsedMs": 0.5999999642372131
+      },
+      "history": [
+        {
+          "from": "[*]",
+          "to": "BOOT",
+          "reason": "transition",
+          "generation": 0
+        },
+        {
+          "from": "BOOT",
+          "to": "POSTER",
+          "reason": "transition",
+          "generation": 0,
+          "at": 346.89999997615814
+        },
+        {
+          "from": "POSTER",
+          "to": "SHELL",
+          "reason": "transition",
+          "generation": 0,
+          "at": 346.89999997615814
+        },
+        {
+          "from": "SHELL",
+          "to": "PROBE",
+          "reason": "transition",
+          "generation": 0,
+          "at": 346.89999997615814
+        },
+        {
+          "from": "PROBE",
+          "to": "READ_ONLY",
+          "reason": "transition",
+          "generation": 0,
+          "at": 347.5999999642372
+        }
+      ]
+    }
+  ],
+  "host": {
+    "tier": "read",
+    "probe": {
+      "grade": "read",
+      "cap": "cinema",
+      "p50": null,
+      "elapsedMs": 0.5999999642372131
+    },
+    "policy": {
+      "dpr": 0,
+      "pixels": 0,
+      "shadow": 0,
+      "aa": null,
+      "rain": "still",
+      "caustics": "still",
+      "bloom": false,
+      "grain": null,
+      "wind": "static",
+      "animals": "dom"
+    },
+    "windows": null,
+    "reasons": null,
+    "state": "READ_ONLY",
+    "generation": 1,
+    "realm": null,
+    "covered": false,
+    "ledger": {},
+    "shared": {},
+    "events": [
+      {
+        "from": "[*]",
+        "to": "BOOT",
+        "reason": "transition",
+        "generation": 0
+      },
+      {
+        "from": "BOOT",
+        "to": "POSTER",
+        "reason": "transition",
+        "generation": 0,
+        "at": 346.89999997615814
+      },
+      {
+        "from": "POSTER",
+        "to": "SHELL",
+        "reason": "transition",
+        "generation": 0,
+        "at": 346.89999997615814
+      },
+      {
+        "from": "SHELL",
+        "to": "PROBE",
+        "reason": "transition",
+        "generation": 0,
+        "at": 346.89999997615814
+      },
+      {
+        "from": "PROBE",
+        "to": "READ_ONLY",
+        "reason": "transition",
+        "generation": 0,
+        "at": 347.5999999642372
+      }
+    ]
+  },
+  "boot": [
+    {
+      "href": "http://127.0.0.1:4490/v18/poster/study-noon-1440w.webp",
+      "as": "image",
+      "crossorigin": null
+    },
+    {
+      "href": "http://127.0.0.1:4490/fonts/F6-400/F6-400-first.woff2",
+      "as": "font",
+      "crossorigin": "anonymous"
+    },
+    {
+      "href": "http://127.0.0.1:4490/fonts/F4-400i/F4-400i-first.woff2",
+      "as": "font",
+      "crossorigin": "anonymous"
+    }
+  ],
+  "faces": [
+    {
+      "family": "V18 Serif",
+      "range": "U+3001, U+3002, U+4E00, U+4E0B, U+4E2A, U+4E66, U+4E9B, U+4EBA, U+4ECE, U+5149, U+516D, U+5199, U+548C, U+5B57, U+5B8C, U+60F3, U+610F, U+623F, U+6587, U+6761, U+6848, U+6863, U+6BB5, U+6CA1, U+7247, U+7248, U+7269, U+73BB, U+7483, U+7684, U+7D22, U+7EBF, U+82B1, U+8D70, U+91C7, U+95EE, U+968F, U+9898, U+9986, U+FF0C"
+    },
+    {
+      "family": "V18 Display Boot",
+      "range": "U+610F, U+8D70, U+968F"
+    },
+    {
+      "family": "V18 Display Fallback",
+      "range": "U+0-10FFFF"
+    },
+    {
+      "family": "V18 Fraunces Boot",
+      "range": "U+20, U+41, U+4E, U+52, U+54, U+62, U+65, U+68, U+69, U+6B, U+6D, U+6E, U+6F, U+72, U+73, U+74"
+    },
+    {
+      "family": "V18 Fraunces Fallback",
+      "range": "U+0-10FFFF"
+    },
+    {
+      "family": "V18 Serif",
+      "range": "U+4E2B-4E65"
+    },
+    {
+      "family": "V18 Serif",
+      "range": "U+4ECF-5148"
+    },
+    {
+      "family": "V18 Serif",
+      "range": "U+519A-526A"
+    },
+    {
+      "family": "V18 Serif",
+      "range": "U+526F-548B"
+    },
+    {
+      "family": "V18 Serif",
+      "range": "U+5634-5B56"
+    },
+    {
+      "family": "V18 Serif",
+      "range": "U+5BE5-603C"
+    },
+    {
+      "family": "V18 Serif",
+      "range": "U+6240-63E1"
+    },
+    {
+      "family": "V18 Serif",
+      "range": "U+63E3-6586"
+    },
+    {
+      "family": "V18 Serif",
+      "range": "U+6CA2-6F2B"
+    },
+    {
+      "family": "V18 Serif",
+      "range": "U+7685-7834"
+    },
+    {
+      "family": "V18 Serif",
+      "range": "U+7838-7D21"
+    },
+    {
+      "family": "V18 Serif",
+      "range": "U+82B2-8B66"
+    },
+    {
+      "family": "V18 Serif",
+      "range": "U+8BA1-8D6F"
+    },
+    {
+      "family": "V18 Serif",
+      "range": "U+95EF-968E"
+    },
+    {
+      "family": "V18 Serif",
+      "range": "U+3001"
+    },
+    {
+      "family": "V18 Serif",
+      "range": "U+3002"
+    },
+    {
+      "family": "V18 Serif",
+      "range": "U+4E00"
+    },
+    {
+      "family": "V18 Serif",
+      "range": "U+4E0B"
+    },
+    {
+      "family": "V18 Serif",
+      "range": "U+4E2A"
+    },
+    {
+      "family": "V18 Serif",
+      "range": "U+4E66"
+    },
+    {
+      "family": "V18 Serif",
+      "range": "U+4E9B"
+    },
+    {
+      "family": "V18 Serif",
+      "range": "U+4EBA"
+    },
+    {
+      "family": "V18 Serif",
+      "range": "U+4ECE"
+    },
+    {
+      "family": "V18 Serif",
+      "range": "U+5149"
+    },
+    {
+      "family": "V18 Serif",
+      "range": "U+516D"
+    },
+    {
+      "family": "V18 Serif",
+      "range": "U+5199"
+    },
+    {
+      "family": "V18 Serif",
+      "range": "U+548C"
+    },
+    {
+      "family": "V18 Serif",
+      "range": "U+5B57"
+    },
+    {
+      "family": "V18 Serif",
+      "range": "U+5B8C"
+    },
+    {
+      "family": "V18 Serif",
+      "range": "U+60F3"
+    },
+    {
+      "family": "V18 Serif",
+      "range": "U+610F"
+    },
+    {
+      "family": "V18 Serif",
+      "range": "U+623F"
+    },
+    {
+      "family": "V18 Serif",
+      "range": "U+6587"
+    },
+    {
+      "family": "V18 Serif",
+      "range": "U+6761"
+    },
+    {
+      "family": "V18 Serif",
+      "range": "U+6848"
+    },
+    {
+      "family": "V18 Serif",
+      "range": "U+6863"
+    },
+    {
+      "family": "V18 Serif",
+      "range": "U+6BB5"
+    },
+    {
+      "family": "V18 Serif",
+      "range": "U+6CA1"
+    },
+    {
+      "family": "V18 Serif",
+      "range": "U+7247"
+    },
+    {
+      "family": "V18 Serif",
+      "range": "U+7248"
+    },
+    {
+      "family": "V18 Serif",
+      "range": "U+7269"
+    },
+    {
+      "family": "V18 Serif",
+      "range": "U+73BB"
+    },
+    {
+      "family": "V18 Serif",
+      "range": "U+7483"
+    },
+    {
+      "family": "V18 Serif",
+      "range": "U+7684"
+    },
+    {
+      "family": "V18 Serif",
+      "range": "U+7D22"
+    },
+    {
+      "family": "V18 Serif",
+      "range": "U+7EBF"
+    },
+    {
+      "family": "V18 Serif",
+      "range": "U+82B1"
+    },
+    {
+      "family": "V18 Serif",
+      "range": "U+8D70"
+    },
+    {
+      "family": "V18 Serif",
+      "range": "U+91C7"
+    },
+    {
+      "family": "V18 Serif",
+      "range": "U+95EE"
+    },
+    {
+      "family": "V18 Serif",
+      "range": "U+968F"
+    },
+    {
+      "family": "V18 Serif",
+      "range": "U+9898"
+    },
+    {
+      "family": "V18 Serif",
+      "range": "U+9986"
+    },
+    {
+      "family": "V18 Serif",
+      "range": "U+FF0C"
+    }
+  ],
+  "resources": [
+    {
+      "name": "http://127.0.0.1:4490/fonts/F6-400/F6-400-first.woff2",
+      "start": 68.30000001192093,
+      "end": 117,
+      "bytes": 1084,
+      "initiator": "link"
+    },
+    {
+      "name": "http://127.0.0.1:4490/fonts/F4-400i/F4-400i-first.woff2",
+      "start": 68.39999997615814,
+      "end": 117.30000001192093,
+      "bytes": 4920,
+      "initiator": "link"
+    },
+    {
+      "name": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "start": 70.80000001192093,
+      "end": 120.59999996423721,
+      "bytes": 10552,
+      "initiator": "css"
+    },
+    {
+      "name": "http://127.0.0.1:4490/fonts/F1-400.css",
+      "start": 453.69999998807907,
+      "end": 502.80000001192093,
+      "bytes": 591,
+      "initiator": "link"
+    },
+    {
+      "name": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "start": 510,
+      "end": 564.0999999642372,
+      "bytes": 10552,
+      "initiator": "css"
+    },
+    {
+      "name": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "start": 510,
+      "end": 564.1999999880791,
+      "bytes": 10552,
+      "initiator": "css"
+    },
+    {
+      "name": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "start": 510,
+      "end": 563.8000000119209,
+      "bytes": 10552,
+      "initiator": "css"
+    },
+    {
+      "name": "http://127.0.0.1:4490/fonts/F1-400/F1-400-12.woff2",
+      "start": 510.30000001192093,
+      "end": 616.6999999880791,
+      "bytes": 46180,
+      "initiator": "css"
+    },
+    {
+      "name": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "start": 510.30000001192093,
+      "end": 625.1999999880791,
+      "bytes": 10552,
+      "initiator": "css"
+    },
+    {
+      "name": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "start": 510.30000001192093,
+      "end": 625.5,
+      "bytes": 10552,
+      "initiator": "css"
+    },
+    {
+      "name": "http://127.0.0.1:4490/fonts/F1-400/F1-400-06.woff2",
+      "start": 510.30000001192093,
+      "end": 626.1999999880791,
+      "bytes": 46996,
+      "initiator": "css"
+    },
+    {
+      "name": "http://127.0.0.1:4490/fonts/F1-400/F1-400-13.woff2",
+      "start": 510.30000001192093,
+      "end": 626.3999999761581,
+      "bytes": 48184,
+      "initiator": "css"
+    },
+    {
+      "name": "http://127.0.0.1:4490/fonts/F1-400/F1-400-11.woff2",
+      "start": 510.39999997615814,
+      "end": 642,
+      "bytes": 47724,
+      "initiator": "css"
+    },
+    {
+      "name": "http://127.0.0.1:4490/fonts/F1-400/F1-400-10.woff2",
+      "start": 510.39999997615814,
+      "end": 687.6999999880791,
+      "bytes": 51360,
+      "initiator": "css"
+    },
+    {
+      "name": "http://127.0.0.1:4490/fonts/F1-400/F1-400-09.woff2",
+      "start": 510.39999997615814,
+      "end": 764.6999999880791,
+      "bytes": 45732,
+      "initiator": "css"
+    },
+    {
+      "name": "http://127.0.0.1:4490/fonts/F1-400/F1-400-08.woff2",
+      "start": 510.39999997615814,
+      "end": 766,
+      "bytes": 48564,
+      "initiator": "css"
+    },
+    {
+      "name": "http://127.0.0.1:4490/fonts/F1-400/F1-400-05.woff2",
+      "start": 510.5,
+      "end": 749.8000000119209,
+      "bytes": 38884,
+      "initiator": "css"
+    },
+    {
+      "name": "http://127.0.0.1:4490/fonts/F1-400/F1-400-07.woff2",
+      "start": 510.5,
+      "end": 765.3000000119209,
+      "bytes": 45680,
+      "initiator": "css"
+    },
+    {
+      "name": "http://127.0.0.1:4490/fonts/F1-400/F1-400-04.woff2",
+      "start": 510.5,
+      "end": 766.1999999880791,
+      "bytes": 42972,
+      "initiator": "css"
+    },
+    {
+      "name": "http://127.0.0.1:4490/fonts/F1-400/F1-400-03.woff2",
+      "start": 510.5,
+      "end": 780.8000000119209,
+      "bytes": 36536,
+      "initiator": "css"
+    },
+    {
+      "name": "http://127.0.0.1:4490/fonts/F1-400/F1-400-02.woff2",
+      "start": 510.5,
+      "end": 797.0999999642372,
+      "bytes": 38036,
+      "initiator": "css"
+    },
+    {
+      "name": "http://127.0.0.1:4490/fonts/F1-400/F1-400-02.woff2",
+      "start": 510.5999999642372,
+      "end": 858.3999999761581,
+      "bytes": 38036,
+      "initiator": "css"
+    },
+    {
+      "name": "http://127.0.0.1:4490/fonts/F1-400/F1-400-01.woff2",
+      "start": 510.5999999642372,
+      "end": 873.5999999642372,
+      "bytes": 51872,
+      "initiator": "css"
+    },
+    {
+      "name": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "start": 511.5,
+      "end": 827.5,
+      "bytes": 10552,
+      "initiator": "css"
+    },
+    {
+      "name": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "start": 511.5999999642372,
+      "end": 828.0999999642372,
+      "bytes": 10552,
+      "initiator": "css"
+    },
+    {
+      "name": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "start": 511.5999999642372,
+      "end": 829,
+      "bytes": 10552,
+      "initiator": "css"
+    },
+    {
+      "name": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "start": 511.5999999642372,
+      "end": 843.6999999880791,
+      "bytes": 10552,
+      "initiator": "css"
+    },
+    {
+      "name": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "start": 511.69999998807907,
+      "end": 888.8999999761581,
+      "bytes": 10552,
+      "initiator": "css"
+    },
+    {
+      "name": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "start": 511.69999998807907,
+      "end": 889.0999999642372,
+      "bytes": 10552,
+      "initiator": "css"
+    },
+    {
+      "name": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "start": 511.69999998807907,
+      "end": 889.3000000119209,
+      "bytes": 10552,
+      "initiator": "css"
+    },
+    {
+      "name": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "start": 511.80000001192093,
+      "end": 890.3999999761581,
+      "bytes": 10552,
+      "initiator": "css"
+    },
+    {
+      "name": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "start": 511.80000001192093,
+      "end": 904.3999999761581,
+      "bytes": 10552,
+      "initiator": "css"
+    },
+    {
+      "name": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "start": 511.80000001192093,
+      "end": 920.3000000119209,
+      "bytes": 10552,
+      "initiator": "css"
+    },
+    {
+      "name": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "start": 511.80000001192093,
+      "end": 951.3000000119209,
+      "bytes": 10552,
+      "initiator": "css"
+    },
+    {
+      "name": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "start": 511.80000001192093,
+      "end": 951.5,
+      "bytes": 10552,
+      "initiator": "css"
+    },
+    {
+      "name": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "start": 511.89999997615814,
+      "end": 951.5999999642372,
+      "bytes": 10552,
+      "initiator": "css"
+    },
+    {
+      "name": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "start": 511.89999997615814,
+      "end": 952.3000000119209,
+      "bytes": 10552,
+      "initiator": "css"
+    },
+    {
+      "name": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "start": 511.89999997615814,
+      "end": 953.0999999642372,
+      "bytes": 10552,
+      "initiator": "css"
+    },
+    {
+      "name": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "start": 511.89999997615814,
+      "end": 965.5999999642372,
+      "bytes": 10552,
+      "initiator": "css"
+    },
+    {
+      "name": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "start": 512,
+      "end": 1013.1999999880791,
+      "bytes": 10552,
+      "initiator": "css"
+    },
+    {
+      "name": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "start": 512,
+      "end": 1013.3999999761581,
+      "bytes": 10552,
+      "initiator": "css"
+    },
+    {
+      "name": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "start": 512,
+      "end": 1013.5999999642372,
+      "bytes": 10552,
+      "initiator": "css"
+    },
+    {
+      "name": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "start": 512,
+      "end": 1013.8999999761581,
+      "bytes": 10552,
+      "initiator": "css"
+    },
+    {
+      "name": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "start": 512.0999999642372,
+      "end": 1013.6999999880791,
+      "bytes": 10552,
+      "initiator": "css"
+    },
+    {
+      "name": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "start": 512.0999999642372,
+      "end": 1015.5,
+      "bytes": 10552,
+      "initiator": "css"
+    },
+    {
+      "name": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "start": 512.0999999642372,
+      "end": 1076.800000011921,
+      "bytes": 10552,
+      "initiator": "css"
+    },
+    {
+      "name": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "start": 512.3999999761581,
+      "end": 1077.300000011921,
+      "bytes": 10552,
+      "initiator": "css"
+    },
+    {
+      "name": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "start": 512.5,
+      "end": 1076,
+      "bytes": 10552,
+      "initiator": "css"
+    },
+    {
+      "name": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "start": 512.5,
+      "end": 1077,
+      "bytes": 10552,
+      "initiator": "css"
+    },
+    {
+      "name": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "start": 512.5,
+      "end": 1077.8999999761581,
+      "bytes": 10552,
+      "initiator": "css"
+    },
+    {
+      "name": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "start": 512.5999999642372,
+      "end": 1078,
+      "bytes": 10552,
+      "initiator": "css"
+    },
+    {
+      "name": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "start": 512.5999999642372,
+      "end": 1136.5,
+      "bytes": 10552,
+      "initiator": "css"
+    },
+    {
+      "name": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "start": 512.5999999642372,
+      "end": 1137.199999988079,
+      "bytes": 10552,
+      "initiator": "css"
+    },
+    {
+      "name": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "start": 512.5999999642372,
+      "end": 1137.0999999642372,
+      "bytes": 10552,
+      "initiator": "css"
+    },
+    {
+      "name": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "start": 512.5999999642372,
+      "end": 1137.3999999761581,
+      "bytes": 10552,
+      "initiator": "css"
+    },
+    {
+      "name": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "start": 512.5999999642372,
+      "end": 1137.5,
+      "bytes": 10552,
+      "initiator": "css"
+    },
+    {
+      "name": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "start": 512.5999999642372,
+      "end": 1137.699999988079,
+      "bytes": 10552,
+      "initiator": "css"
+    },
+    {
+      "name": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "start": 512.6999999880791,
+      "end": 1167.699999988079,
+      "bytes": 10552,
+      "initiator": "css"
+    }
+  ],
+  "requests": [
+    {
+      "id": "20B67452515A831ADE6E707EB722E91F",
+      "url": "http://127.0.0.1:4490/?v18=1&debug=1&grade=read",
+      "type": "Document",
+      "initiator": {
+        "type": "other"
+      },
+      "start": 299528.698509,
+      "mode": "unsafe-url",
+      "priority": "VeryHigh",
+      "dataBytes": 16084,
+      "requestHeaders": {
+        "Cookie": true,
+        "Sec-Fetch-Dest": "document",
+        "Sec-Fetch-Mode": "navigate",
+        "Sec-Fetch-Site": "none"
+      },
+      "response": 299528.751585,
+      "status": 200,
+      "length": "5043",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299528.750461,
+      "wireBytesWithHeaders": 5278,
+      "startMsAfterDocumentRequest": 0.0,
+      "finishMsAfterDocumentRequest": 51.952,
+      "responseMsAfterDocumentRequest": 53.076
+    },
+    {
+      "id": "127180.2",
+      "url": "http://127.0.0.1:4490/v18/poster/study-noon-1440w.webp",
+      "type": "Image",
+      "initiator": {
+        "type": "script",
+        "stack": {
+          "callFrames": [
+            {
+              "functionName": "applyRealmBoot",
+              "scriptId": "7",
+              "url": "http://127.0.0.1:4490/?v18=1&debug=1&grade=read",
+              "lineNumber": 121,
+              "columnNumber": 16
+            },
+            {
+              "functionName": "",
+              "scriptId": "7",
+              "url": "http://127.0.0.1:4490/?v18=1&debug=1&grade=read",
+              "lineNumber": 134,
+              "columnNumber": 19
+            }
+          ]
+        }
+      },
+      "start": 299528.762077,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "High",
+      "dataBytes": 58094,
+      "requestHeaders": {
+        "Cookie": true,
+        "Sec-Fetch-Dest": "image",
+        "Sec-Fetch-Mode": "no-cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299528.812219,
+      "status": 200,
+      "length": "58094",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299528.841946,
+      "wireBytesWithHeaders": 58294,
+      "startMsAfterDocumentRequest": 63.568,
+      "finishMsAfterDocumentRequest": 143.437,
+      "responseMsAfterDocumentRequest": 113.71
+    },
+    {
+      "id": "127180.3",
+      "url": "http://127.0.0.1:4490/fonts/F6-400/F6-400-first.woff2",
+      "type": "Font",
+      "initiator": {
+        "type": "script",
+        "stack": {
+          "callFrames": [
+            {
+              "functionName": "applyRealmBoot",
+              "scriptId": "7",
+              "url": "http://127.0.0.1:4490/?v18=1&debug=1&grade=read",
+              "lineNumber": 131,
+              "columnNumber": 16
+            },
+            {
+              "functionName": "",
+              "scriptId": "7",
+              "url": "http://127.0.0.1:4490/?v18=1&debug=1&grade=read",
+              "lineNumber": 134,
+              "columnNumber": 19
+            }
+          ]
+        }
+      },
+      "start": 299528.762598,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "High",
+      "dataBytes": 1084,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "font",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299528.813358,
+      "status": 200,
+      "length": "1084",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299528.811324,
+      "wireBytesWithHeaders": 1283,
+      "startMsAfterDocumentRequest": 64.089,
+      "finishMsAfterDocumentRequest": 112.815,
+      "responseMsAfterDocumentRequest": 114.849
+    },
+    {
+      "id": "127180.4",
+      "url": "http://127.0.0.1:4490/fonts/F4-400i/F4-400i-first.woff2",
+      "type": "Font",
+      "initiator": {
+        "type": "script",
+        "stack": {
+          "callFrames": [
+            {
+              "functionName": "applyRealmBoot",
+              "scriptId": "7",
+              "url": "http://127.0.0.1:4490/?v18=1&debug=1&grade=read",
+              "lineNumber": 131,
+              "columnNumber": 16
+            },
+            {
+              "functionName": "",
+              "scriptId": "7",
+              "url": "http://127.0.0.1:4490/?v18=1&debug=1&grade=read",
+              "lineNumber": 134,
+              "columnNumber": 19
+            }
+          ]
+        }
+      },
+      "start": 299528.762694,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "High",
+      "dataBytes": 4920,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "font",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299528.813902,
+      "status": 200,
+      "length": "4920",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299528.811547,
+      "wireBytesWithHeaders": 5119,
+      "startMsAfterDocumentRequest": 64.185,
+      "finishMsAfterDocumentRequest": 113.038,
+      "responseMsAfterDocumentRequest": 115.393
+    },
+    {
+      "id": "127180.6",
+      "url": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "type": "Font",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:4490/?v18=1&debug=1&grade=read",
+        "lineNumber": 172,
+        "columnNumber": 0
+      },
+      "start": 299528.765045,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "VeryHigh",
+      "dataBytes": 10552,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "font",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299528.818776,
+      "status": 200,
+      "length": "10552",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299528.814969,
+      "wireBytesWithHeaders": 10752,
+      "startMsAfterDocumentRequest": 66.536,
+      "finishMsAfterDocumentRequest": 116.46,
+      "responseMsAfterDocumentRequest": 120.267
+    },
+    {
+      "id": "127180.9",
+      "url": "http://127.0.0.1:4490/assets/rolldown-runtime-WkwZ5CU-.js",
+      "type": "Script",
+      "initiator": {
+        "type": "script",
+        "url": "about:client",
+        "lineNumber": 0,
+        "columnNumber": 0
+      },
+      "start": 299528.819252,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "High",
+      "dataBytes": 599,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "script",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299528.846799,
+      "status": 200,
+      "length": "342",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299528.842606,
+      "wireBytesWithHeaders": 567,
+      "startMsAfterDocumentRequest": 120.743,
+      "finishMsAfterDocumentRequest": 144.097,
+      "responseMsAfterDocumentRequest": 148.29
+    },
+    {
+      "id": "127180.10",
+      "url": "http://127.0.0.1:4490/assets/vendor-react-D30i__oY.js",
+      "type": "Script",
+      "initiator": {
+        "type": "script",
+        "url": "about:client",
+        "lineNumber": 0,
+        "columnNumber": 0
+      },
+      "start": 299528.819381,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "High",
+      "dataBytes": 219331,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "script",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299528.875929,
+      "status": 200,
+      "length": "62958",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299528.872331,
+      "wireBytesWithHeaders": 63185,
+      "startMsAfterDocumentRequest": 120.872,
+      "finishMsAfterDocumentRequest": 173.822,
+      "responseMsAfterDocumentRequest": 177.42
+    },
+    {
+      "id": "127180.11",
+      "url": "http://127.0.0.1:4490/assets/space-routes-Cd9pTgUq.js",
+      "type": "Script",
+      "initiator": {
+        "type": "script",
+        "url": "about:client",
+        "lineNumber": 0,
+        "columnNumber": 0
+      },
+      "start": 299528.819414,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "High",
+      "dataBytes": 1680,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "script",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299528.847041,
+      "status": 200,
+      "length": "774",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299528.843906,
+      "wireBytesWithHeaders": 999,
+      "startMsAfterDocumentRequest": 120.905,
+      "finishMsAfterDocumentRequest": 145.397,
+      "responseMsAfterDocumentRequest": 148.532
+    },
+    {
+      "id": "127180.12",
+      "url": "http://127.0.0.1:4490/assets/v18-routes-BsZCyK8p.js",
+      "type": "Script",
+      "initiator": {
+        "type": "script",
+        "url": "about:client",
+        "lineNumber": 0,
+        "columnNumber": 0
+      },
+      "start": 299528.819451,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "High",
+      "dataBytes": 2277,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "script",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299528.847472,
+      "status": 200,
+      "length": "1018",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299528.844723,
+      "wireBytesWithHeaders": 1244,
+      "startMsAfterDocumentRequest": 120.942,
+      "finishMsAfterDocumentRequest": 146.214,
+      "responseMsAfterDocumentRequest": 148.963
+    },
+    {
+      "id": "127180.13",
+      "url": "http://127.0.0.1:4490/assets/room-c2-BnDfzb7n.js",
+      "type": "Script",
+      "initiator": {
+        "type": "script",
+        "url": "about:client",
+        "lineNumber": 0,
+        "columnNumber": 0
+      },
+      "start": 299528.819481,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "High",
+      "dataBytes": 74,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "script",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299528.84726,
+      "status": 200,
+      "length": "74",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299528.845214,
+      "wireBytesWithHeaders": 276,
+      "startMsAfterDocumentRequest": 120.972,
+      "finishMsAfterDocumentRequest": 146.705,
+      "responseMsAfterDocumentRequest": 148.751
+    },
+    {
+      "id": "127180.14",
+      "url": "http://127.0.0.1:4490/assets/study-assets-Cw3mYjaM.js",
+      "type": "Script",
+      "initiator": {
+        "type": "script",
+        "url": "about:client",
+        "lineNumber": 0,
+        "columnNumber": 0
+      },
+      "start": 299528.819511,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "High",
+      "dataBytes": 240,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "script",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299528.873319,
+      "status": 200,
+      "length": "240",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299528.872765,
+      "wireBytesWithHeaders": 443,
+      "startMsAfterDocumentRequest": 121.002,
+      "finishMsAfterDocumentRequest": 174.256,
+      "responseMsAfterDocumentRequest": 174.81
+    },
+    {
+      "id": "127180.15",
+      "url": "http://127.0.0.1:4490/assets/preload-helper-CRzLMJPS.js",
+      "type": "Script",
+      "initiator": {
+        "type": "script",
+        "url": "about:client",
+        "lineNumber": 0,
+        "columnNumber": 0
+      },
+      "start": 299528.819539,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "High",
+      "dataBytes": 1534,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "script",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299528.888718,
+      "status": 200,
+      "length": "725",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299528.887666,
+      "wireBytesWithHeaders": 950,
+      "startMsAfterDocumentRequest": 121.03,
+      "finishMsAfterDocumentRequest": 189.157,
+      "responseMsAfterDocumentRequest": 190.209
+    },
+    {
+      "id": "127180.16",
+      "url": "http://127.0.0.1:4490/assets/index-Dahw9_Hn.js",
+      "type": "Script",
+      "initiator": {
+        "type": "script",
+        "stack": {
+          "callFrames": [
+            {
+              "functionName": "start",
+              "scriptId": "9",
+              "url": "http://127.0.0.1:4490/?v18=1&debug=1&grade=read",
+              "lineNumber": 165,
+              "columnNumber": 16
+            }
+          ]
+        }
+      },
+      "start": 299528.819702,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "High",
+      "dataBytes": 11132,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "script",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299528.888925,
+      "status": 200,
+      "length": "4633",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299528.88795,
+      "wireBytesWithHeaders": 4859,
+      "startMsAfterDocumentRequest": 121.193,
+      "finishMsAfterDocumentRequest": 189.441,
+      "responseMsAfterDocumentRequest": 190.416
+    },
+    {
+      "id": "127180.17",
+      "url": "http://127.0.0.1:4490/assets/realm-host-D9MSG27W.js",
+      "type": "Script",
+      "initiator": {
+        "type": "script",
+        "url": "about:client",
+        "lineNumber": 0,
+        "columnNumber": 0
+      },
+      "start": 299528.994758,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "High",
+      "dataBytes": 23141,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "script",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.040071,
+      "status": 200,
+      "length": "8913",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.039535,
+      "wireBytesWithHeaders": 9139,
+      "startMsAfterDocumentRequest": 296.249,
+      "finishMsAfterDocumentRequest": 341.026,
+      "responseMsAfterDocumentRequest": 341.562
+    },
+    {
+      "id": "127180.18",
+      "url": "http://127.0.0.1:4490/assets/tier-probe-C-fiQlBg.js",
+      "type": "Script",
+      "initiator": {
+        "type": "script",
+        "url": "about:client",
+        "lineNumber": 0,
+        "columnNumber": 0
+      },
+      "start": 299528.99509,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "High",
+      "dataBytes": 5456,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "script",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.038749,
+      "status": 200,
+      "length": "2464",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.037396,
+      "wireBytesWithHeaders": 2690,
+      "startMsAfterDocumentRequest": 296.581,
+      "finishMsAfterDocumentRequest": 338.887,
+      "responseMsAfterDocumentRequest": 340.24
+    },
+    {
+      "id": "127180.19",
+      "url": "http://127.0.0.1:4490/assets/demand-frames-DBQuxpUs.js",
+      "type": "Script",
+      "initiator": {
+        "type": "script",
+        "url": "about:client",
+        "lineNumber": 0,
+        "columnNumber": 0
+      },
+      "start": 299528.99519,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "High",
+      "dataBytes": 554,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "script",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.038435,
+      "status": 200,
+      "length": "289",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.037041,
+      "wireBytesWithHeaders": 514,
+      "startMsAfterDocumentRequest": 296.681,
+      "finishMsAfterDocumentRequest": 338.532,
+      "responseMsAfterDocumentRequest": 339.926
+    },
+    {
+      "id": "127180.20",
+      "url": "http://127.0.0.1:4490/assets/gallery-periods-DdNyPZGY.js",
+      "type": "Script",
+      "initiator": {
+        "type": "script",
+        "url": "about:client",
+        "lineNumber": 0,
+        "columnNumber": 0
+      },
+      "start": 299528.995237,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "High",
+      "dataBytes": 673,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "script",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.038656,
+      "status": 200,
+      "length": "414",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.037208,
+      "wireBytesWithHeaders": 639,
+      "startMsAfterDocumentRequest": 296.728,
+      "finishMsAfterDocumentRequest": 338.699,
+      "responseMsAfterDocumentRequest": 340.147
+    },
+    {
+      "id": "127180.21",
+      "url": "http://127.0.0.1:4490/assets/LightingControl-Cbo9T2S6.js",
+      "type": "Script",
+      "initiator": {
+        "type": "script",
+        "url": "about:client",
+        "lineNumber": 0,
+        "columnNumber": 0
+      },
+      "start": 299529.145162,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "High",
+      "dataBytes": 61,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "script",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.198434,
+      "status": 200,
+      "length": "61",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.197177,
+      "wireBytesWithHeaders": 263,
+      "startMsAfterDocumentRequest": 446.653,
+      "finishMsAfterDocumentRequest": 498.668,
+      "responseMsAfterDocumentRequest": 499.925
+    },
+    {
+      "id": "127180.22",
+      "url": "http://127.0.0.1:4490/assets/LightingControl-CLDkZjbL.js",
+      "type": "Script",
+      "initiator": {
+        "type": "script",
+        "url": "about:client",
+        "lineNumber": 0,
+        "columnNumber": 0
+      },
+      "start": 299529.145434,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "High",
+      "dataBytes": 3376,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "script",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.198686,
+      "status": 200,
+      "length": "1353",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.197261,
+      "wireBytesWithHeaders": 1579,
+      "startMsAfterDocumentRequest": 446.925,
+      "finishMsAfterDocumentRequest": 498.752,
+      "responseMsAfterDocumentRequest": 500.177
+    },
+    {
+      "id": "127180.23",
+      "url": "http://127.0.0.1:4490/assets/lighting-store-BTTG-lb_.js",
+      "type": "Script",
+      "initiator": {
+        "type": "script",
+        "url": "about:client",
+        "lineNumber": 0,
+        "columnNumber": 0
+      },
+      "start": 299529.145634,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "High",
+      "dataBytes": 4460,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "script",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.198781,
+      "status": 200,
+      "length": "1888",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.19734,
+      "wireBytesWithHeaders": 2114,
+      "startMsAfterDocumentRequest": 447.125,
+      "finishMsAfterDocumentRequest": 498.831,
+      "responseMsAfterDocumentRequest": 500.272
+    },
+    {
+      "id": "127180.24",
+      "url": "http://127.0.0.1:4490/assets/LightingControl-4xOzwIlE.css",
+      "type": "Stylesheet",
+      "initiator": {
+        "type": "script",
+        "stack": {
+          "callFrames": [
+            {
+              "functionName": "",
+              "scriptId": "30",
+              "url": "http://127.0.0.1:4490/assets/preload-helper-CRzLMJPS.js",
+              "lineNumber": 0,
+              "columnNumber": 1113
+            },
+            {
+              "functionName": "r",
+              "scriptId": "30",
+              "url": "http://127.0.0.1:4490/assets/preload-helper-CRzLMJPS.js",
+              "lineNumber": 0,
+              "columnNumber": 147
+            },
+            {
+              "functionName": "",
+              "scriptId": "30",
+              "url": "http://127.0.0.1:4490/assets/preload-helper-CRzLMJPS.js",
+              "lineNumber": 0,
+              "columnNumber": 692
+            },
+            {
+              "functionName": "i",
+              "scriptId": "30",
+              "url": "http://127.0.0.1:4490/assets/preload-helper-CRzLMJPS.js",
+              "lineNumber": 0,
+              "columnNumber": 650
+            },
+            {
+              "functionName": "t",
+              "scriptId": "31",
+              "url": "http://127.0.0.1:4490/assets/index-Dahw9_Hn.js",
+              "lineNumber": 1,
+              "columnNumber": 6155
+            }
+          ]
+        }
+      },
+      "start": 299529.146029,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "VeryHigh",
+      "dataBytes": 1823,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "style",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.197733,
+      "status": 200,
+      "length": "657",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.196959,
+      "wireBytesWithHeaders": 875,
+      "startMsAfterDocumentRequest": 447.52,
+      "finishMsAfterDocumentRequest": 498.45,
+      "responseMsAfterDocumentRequest": 499.224
+    },
+    {
+      "id": "127180.25",
+      "url": "http://127.0.0.1:4490/fonts/F1-400.css",
+      "type": "Stylesheet",
+      "initiator": {
+        "type": "script",
+        "stack": {
+          "callFrames": [
+            {
+              "functionName": "t",
+              "scriptId": "31",
+              "url": "http://127.0.0.1:4490/assets/index-Dahw9_Hn.js",
+              "lineNumber": 1,
+              "columnNumber": 6791
+            }
+          ]
+        }
+      },
+      "start": 299529.147891,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "VeryHigh",
+      "dataBytes": 17674,
+      "requestHeaders": {
+        "Cookie": true,
+        "Sec-Fetch-Dest": "style",
+        "Sec-Fetch-Mode": "no-cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.198109,
+      "status": 200,
+      "length": "591",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.19711,
+      "wireBytesWithHeaders": 809,
+      "startMsAfterDocumentRequest": 449.382,
+      "finishMsAfterDocumentRequest": 498.601,
+      "responseMsAfterDocumentRequest": 499.6
+    },
+    {
+      "id": "127180.103",
+      "url": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "type": "Font",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:4490/fonts/F1-400.css"
+      },
+      "start": 299529.204205,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "VeryHigh",
+      "dataBytes": 10552,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "font",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.259948,
+      "status": 200,
+      "length": "10552",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.258371,
+      "wireBytesWithHeaders": 10752,
+      "startMsAfterDocumentRequest": 505.696,
+      "finishMsAfterDocumentRequest": 559.862,
+      "responseMsAfterDocumentRequest": 561.439
+    },
+    {
+      "id": "127180.96",
+      "url": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "type": "Font",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:4490/fonts/F1-400.css"
+      },
+      "start": 299529.204282,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "VeryHigh",
+      "dataBytes": 10552,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "font",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.261029,
+      "status": 200,
+      "length": "10552",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.258461,
+      "wireBytesWithHeaders": 10752,
+      "startMsAfterDocumentRequest": 505.773,
+      "finishMsAfterDocumentRequest": 559.952,
+      "responseMsAfterDocumentRequest": 562.52
+    },
+    {
+      "id": "127180.91",
+      "url": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "type": "Font",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:4490/fonts/F1-400.css"
+      },
+      "start": 299529.204305,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "VeryHigh",
+      "dataBytes": 10552,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "font",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.261223,
+      "status": 200,
+      "length": "10552",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.258177,
+      "wireBytesWithHeaders": 10752,
+      "startMsAfterDocumentRequest": 505.796,
+      "finishMsAfterDocumentRequest": 559.668,
+      "responseMsAfterDocumentRequest": 562.714
+    },
+    {
+      "id": "127180.72",
+      "url": "http://127.0.0.1:4490/fonts/F1-400/F1-400-13.woff2",
+      "type": "Font",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:4490/fonts/F1-400.css"
+      },
+      "start": 299529.204547,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "VeryHigh",
+      "dataBytes": 48184,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "font",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.327234,
+      "status": 200,
+      "length": "48184",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.320647,
+      "wireBytesWithHeaders": 48384,
+      "startMsAfterDocumentRequest": 506.038,
+      "finishMsAfterDocumentRequest": 622.138,
+      "responseMsAfterDocumentRequest": 628.725
+    },
+    {
+      "id": "127180.68",
+      "url": "http://127.0.0.1:4490/fonts/F1-400/F1-400-12.woff2",
+      "type": "Font",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:4490/fonts/F1-400.css"
+      },
+      "start": 299529.204573,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "VeryHigh",
+      "dataBytes": 46180,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "font",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.313243,
+      "status": 200,
+      "length": "46180",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.310946,
+      "wireBytesWithHeaders": 46380,
+      "startMsAfterDocumentRequest": 506.064,
+      "finishMsAfterDocumentRequest": 612.437,
+      "responseMsAfterDocumentRequest": 614.734
+    },
+    {
+      "id": "127180.48",
+      "url": "http://127.0.0.1:4490/fonts/F1-400/F1-400-06.woff2",
+      "type": "Font",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:4490/fonts/F1-400.css"
+      },
+      "start": 299529.204594,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "VeryHigh",
+      "dataBytes": 46996,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "font",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.325399,
+      "status": 200,
+      "length": "46996",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.320475,
+      "wireBytesWithHeaders": 47196,
+      "startMsAfterDocumentRequest": 506.085,
+      "finishMsAfterDocumentRequest": 621.966,
+      "responseMsAfterDocumentRequest": 626.89
+    },
+    {
+      "id": "127180.107",
+      "url": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "type": "Font",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:4490/fonts/F1-400.css"
+      },
+      "start": 299529.204656,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "VeryHigh",
+      "dataBytes": 10552,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "font",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.323298,
+      "status": 200,
+      "length": "10552",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.319824,
+      "wireBytesWithHeaders": 10752,
+      "startMsAfterDocumentRequest": 506.147,
+      "finishMsAfterDocumentRequest": 621.315,
+      "responseMsAfterDocumentRequest": 624.789
+    },
+    {
+      "id": "127180.92",
+      "url": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "type": "Font",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:4490/fonts/F1-400.css"
+      },
+      "start": 299529.204674,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "VeryHigh",
+      "dataBytes": 10552,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "font",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.322539,
+      "status": 200,
+      "length": "10552",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.319584,
+      "wireBytesWithHeaders": 10752,
+      "startMsAfterDocumentRequest": 506.165,
+      "finishMsAfterDocumentRequest": 621.075,
+      "responseMsAfterDocumentRequest": 624.03
+    },
+    {
+      "id": "127180.67",
+      "url": "http://127.0.0.1:4490/fonts/F1-400/F1-400-11.woff2",
+      "type": "Font",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:4490/fonts/F1-400.css"
+      },
+      "start": 299529.204697,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "VeryHigh",
+      "dataBytes": 47724,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "font",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.33992,
+      "status": 200,
+      "length": "47724",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.336277,
+      "wireBytesWithHeaders": 47924,
+      "startMsAfterDocumentRequest": 506.188,
+      "finishMsAfterDocumentRequest": 637.768,
+      "responseMsAfterDocumentRequest": 641.411
+    },
+    {
+      "id": "127180.63",
+      "url": "http://127.0.0.1:4490/fonts/F1-400/F1-400-10.woff2",
+      "type": "Font",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:4490/fonts/F1-400.css"
+      },
+      "start": 299529.204714,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "VeryHigh",
+      "dataBytes": 51360,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "font",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.385245,
+      "status": 200,
+      "length": "51360",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.381975,
+      "wireBytesWithHeaders": 51560,
+      "startMsAfterDocumentRequest": 506.205,
+      "finishMsAfterDocumentRequest": 683.466,
+      "responseMsAfterDocumentRequest": 686.736
+    },
+    {
+      "id": "127180.62",
+      "url": "http://127.0.0.1:4490/fonts/F1-400/F1-400-09.woff2",
+      "type": "Font",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:4490/fonts/F1-400.css"
+      },
+      "start": 299529.20474,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "VeryHigh",
+      "dataBytes": 45732,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "font",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.463047,
+      "status": 200,
+      "length": "45732",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.458956,
+      "wireBytesWithHeaders": 45932,
+      "startMsAfterDocumentRequest": 506.231,
+      "finishMsAfterDocumentRequest": 760.447,
+      "responseMsAfterDocumentRequest": 764.538
+    },
+    {
+      "id": "127180.56",
+      "url": "http://127.0.0.1:4490/fonts/F1-400/F1-400-08.woff2",
+      "type": "Font",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:4490/fonts/F1-400.css"
+      },
+      "start": 299529.204758,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "VeryHigh",
+      "dataBytes": 48564,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "font",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.467033,
+      "status": 200,
+      "length": "48564",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.460272,
+      "wireBytesWithHeaders": 48764,
+      "startMsAfterDocumentRequest": 506.249,
+      "finishMsAfterDocumentRequest": 761.763,
+      "responseMsAfterDocumentRequest": 768.524
+    },
+    {
+      "id": "127180.49",
+      "url": "http://127.0.0.1:4490/fonts/F1-400/F1-400-07.woff2",
+      "type": "Font",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:4490/fonts/F1-400.css"
+      },
+      "start": 299529.204777,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "VeryHigh",
+      "dataBytes": 45680,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "font",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.464284,
+      "status": 200,
+      "length": "45680",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.459607,
+      "wireBytesWithHeaders": 45880,
+      "startMsAfterDocumentRequest": 506.268,
+      "finishMsAfterDocumentRequest": 761.098,
+      "responseMsAfterDocumentRequest": 765.775
+    },
+    {
+      "id": "127180.44",
+      "url": "http://127.0.0.1:4490/fonts/F1-400/F1-400-05.woff2",
+      "type": "Font",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:4490/fonts/F1-400.css"
+      },
+      "start": 299529.204801,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "VeryHigh",
+      "dataBytes": 38884,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "font",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.446773,
+      "status": 200,
+      "length": "38884",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.444152,
+      "wireBytesWithHeaders": 39084,
+      "startMsAfterDocumentRequest": 506.292,
+      "finishMsAfterDocumentRequest": 745.643,
+      "responseMsAfterDocumentRequest": 748.264
+    },
+    {
+      "id": "127180.41",
+      "url": "http://127.0.0.1:4490/fonts/F1-400/F1-400-04.woff2",
+      "type": "Font",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:4490/fonts/F1-400.css"
+      },
+      "start": 299529.204823,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "VeryHigh",
+      "dataBytes": 42972,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "font",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.465389,
+      "status": 200,
+      "length": "42972",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.460467,
+      "wireBytesWithHeaders": 43172,
+      "startMsAfterDocumentRequest": 506.314,
+      "finishMsAfterDocumentRequest": 761.958,
+      "responseMsAfterDocumentRequest": 766.88
+    },
+    {
+      "id": "127180.39",
+      "url": "http://127.0.0.1:4490/fonts/F1-400/F1-400-03.woff2",
+      "type": "Font",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:4490/fonts/F1-400.css"
+      },
+      "start": 299529.204842,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "VeryHigh",
+      "dataBytes": 36536,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "font",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.477354,
+      "status": 200,
+      "length": "36536",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.475168,
+      "wireBytesWithHeaders": 36736,
+      "startMsAfterDocumentRequest": 506.333,
+      "finishMsAfterDocumentRequest": 776.659,
+      "responseMsAfterDocumentRequest": 778.845
+    },
+    {
+      "id": "127180.38",
+      "url": "http://127.0.0.1:4490/fonts/F1-400/F1-400-02.woff2",
+      "type": "Font",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:4490/fonts/F1-400.css"
+      },
+      "start": 299529.204863,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "VeryHigh",
+      "dataBytes": 38036,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "font",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.495014,
+      "status": 200,
+      "length": "38036",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.4914,
+      "wireBytesWithHeaders": 38236,
+      "startMsAfterDocumentRequest": 506.354,
+      "finishMsAfterDocumentRequest": 792.891,
+      "responseMsAfterDocumentRequest": 796.505
+    },
+    {
+      "id": "127180.35",
+      "url": "http://127.0.0.1:4490/fonts/F1-400/F1-400-02.woff2",
+      "type": "Font",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:4490/fonts/F1-400.css"
+      },
+      "start": 299529.204882,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "VeryHigh",
+      "dataBytes": 38036,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "font",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.557018,
+      "status": 200,
+      "length": "38036",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.552722,
+      "wireBytesWithHeaders": 38236,
+      "startMsAfterDocumentRequest": 506.373,
+      "finishMsAfterDocumentRequest": 854.213,
+      "responseMsAfterDocumentRequest": 858.509
+    },
+    {
+      "id": "127180.30",
+      "url": "http://127.0.0.1:4490/fonts/F1-400/F1-400-01.woff2",
+      "type": "Font",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:4490/fonts/F1-400.css"
+      },
+      "start": 299529.204908,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "VeryHigh",
+      "dataBytes": 51872,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "font",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.570735,
+      "status": 200,
+      "length": "51872",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.567902,
+      "wireBytesWithHeaders": 52072,
+      "startMsAfterDocumentRequest": 506.399,
+      "finishMsAfterDocumentRequest": 869.393,
+      "responseMsAfterDocumentRequest": 872.226
+    },
+    {
+      "id": "127180.117",
+      "url": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "type": "Font",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:4490/fonts/F1-400.css"
+      },
+      "start": 299529.205808,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "VeryHigh",
+      "dataBytes": 10552,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "font",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.52545,
+      "status": 200,
+      "length": "10552",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.521842,
+      "wireBytesWithHeaders": 10752,
+      "startMsAfterDocumentRequest": 507.299,
+      "finishMsAfterDocumentRequest": 823.333,
+      "responseMsAfterDocumentRequest": 826.941
+    },
+    {
+      "id": "127180.115",
+      "url": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "type": "Font",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:4490/fonts/F1-400.css"
+      },
+      "start": 299529.205868,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "VeryHigh",
+      "dataBytes": 10552,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "font",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.526113,
+      "status": 200,
+      "length": "10552",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.522397,
+      "wireBytesWithHeaders": 10752,
+      "startMsAfterDocumentRequest": 507.359,
+      "finishMsAfterDocumentRequest": 823.888,
+      "responseMsAfterDocumentRequest": 827.604
+    },
+    {
+      "id": "127180.114",
+      "url": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "type": "Font",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:4490/fonts/F1-400.css"
+      },
+      "start": 299529.205889,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "VeryHigh",
+      "dataBytes": 10552,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "font",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.52678,
+      "status": 200,
+      "length": "10552",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.523323,
+      "wireBytesWithHeaders": 10752,
+      "startMsAfterDocumentRequest": 507.38,
+      "finishMsAfterDocumentRequest": 824.814,
+      "responseMsAfterDocumentRequest": 828.271
+    },
+    {
+      "id": "127180.113",
+      "url": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "type": "Font",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:4490/fonts/F1-400.css"
+      },
+      "start": 299529.205915,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "VeryHigh",
+      "dataBytes": 10552,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "font",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.540095,
+      "status": 200,
+      "length": "10552",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.538019,
+      "wireBytesWithHeaders": 10752,
+      "startMsAfterDocumentRequest": 507.406,
+      "finishMsAfterDocumentRequest": 839.51,
+      "responseMsAfterDocumentRequest": 841.586
+    },
+    {
+      "id": "127180.111",
+      "url": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "type": "Font",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:4490/fonts/F1-400.css"
+      },
+      "start": 299529.205938,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "VeryHigh",
+      "dataBytes": 10552,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "font",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.586252,
+      "status": 200,
+      "length": "10552",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.583168,
+      "wireBytesWithHeaders": 10752,
+      "startMsAfterDocumentRequest": 507.429,
+      "finishMsAfterDocumentRequest": 884.659,
+      "responseMsAfterDocumentRequest": 887.743
+    },
+    {
+      "id": "127180.109",
+      "url": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "type": "Font",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:4490/fonts/F1-400.css"
+      },
+      "start": 299529.205963,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "VeryHigh",
+      "dataBytes": 10552,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "font",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.58699,
+      "status": 200,
+      "length": "10552",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.583417,
+      "wireBytesWithHeaders": 10752,
+      "startMsAfterDocumentRequest": 507.454,
+      "finishMsAfterDocumentRequest": 884.908,
+      "responseMsAfterDocumentRequest": 888.481
+    },
+    {
+      "id": "127180.108",
+      "url": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "type": "Font",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:4490/fonts/F1-400.css"
+      },
+      "start": 299529.205978,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "VeryHigh",
+      "dataBytes": 10552,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "font",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.587529,
+      "status": 200,
+      "length": "10552",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.583664,
+      "wireBytesWithHeaders": 10752,
+      "startMsAfterDocumentRequest": 507.469,
+      "finishMsAfterDocumentRequest": 885.155,
+      "responseMsAfterDocumentRequest": 889.02
+    },
+    {
+      "id": "127180.102",
+      "url": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "type": "Font",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:4490/fonts/F1-400.css"
+      },
+      "start": 299529.206001,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "VeryHigh",
+      "dataBytes": 10552,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "font",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.587936,
+      "status": 200,
+      "length": "10552",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.584761,
+      "wireBytesWithHeaders": 10752,
+      "startMsAfterDocumentRequest": 507.492,
+      "finishMsAfterDocumentRequest": 886.252,
+      "responseMsAfterDocumentRequest": 889.427
+    },
+    {
+      "id": "127180.101",
+      "url": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "type": "Font",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:4490/fonts/F1-400.css"
+      },
+      "start": 299529.20602,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "VeryHigh",
+      "dataBytes": 10552,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "font",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.600397,
+      "status": 200,
+      "length": "10552",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.598724,
+      "wireBytesWithHeaders": 10752,
+      "startMsAfterDocumentRequest": 507.511,
+      "finishMsAfterDocumentRequest": 900.215,
+      "responseMsAfterDocumentRequest": 901.888
+    },
+    {
+      "id": "127180.100",
+      "url": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "type": "Font",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:4490/fonts/F1-400.css"
+      },
+      "start": 299529.206039,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "VeryHigh",
+      "dataBytes": 10552,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "font",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.615611,
+      "status": 200,
+      "length": "10552",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.614529,
+      "wireBytesWithHeaders": 10752,
+      "startMsAfterDocumentRequest": 507.53,
+      "finishMsAfterDocumentRequest": 916.02,
+      "responseMsAfterDocumentRequest": 917.102
+    },
+    {
+      "id": "127180.97",
+      "url": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "type": "Font",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:4490/fonts/F1-400.css"
+      },
+      "start": 299529.206067,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "VeryHigh",
+      "dataBytes": 10552,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "font",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.648803,
+      "status": 200,
+      "length": "10552",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.645581,
+      "wireBytesWithHeaders": 10752,
+      "startMsAfterDocumentRequest": 507.558,
+      "finishMsAfterDocumentRequest": 947.072,
+      "responseMsAfterDocumentRequest": 950.294
+    },
+    {
+      "id": "127180.94",
+      "url": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "type": "Font",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:4490/fonts/F1-400.css"
+      },
+      "start": 299529.206087,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "VeryHigh",
+      "dataBytes": 10552,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "font",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.649277,
+      "status": 200,
+      "length": "10552",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.645807,
+      "wireBytesWithHeaders": 10752,
+      "startMsAfterDocumentRequest": 507.578,
+      "finishMsAfterDocumentRequest": 947.298,
+      "responseMsAfterDocumentRequest": 950.768
+    },
+    {
+      "id": "127180.93",
+      "url": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "type": "Font",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:4490/fonts/F1-400.css"
+      },
+      "start": 299529.206106,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "VeryHigh",
+      "dataBytes": 10552,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "font",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.649663,
+      "status": 200,
+      "length": "10552",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.645943,
+      "wireBytesWithHeaders": 10752,
+      "startMsAfterDocumentRequest": 507.597,
+      "finishMsAfterDocumentRequest": 947.434,
+      "responseMsAfterDocumentRequest": 951.154
+    },
+    {
+      "id": "127180.90",
+      "url": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "type": "Font",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:4490/fonts/F1-400.css"
+      },
+      "start": 299529.206133,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "VeryHigh",
+      "dataBytes": 10552,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "font",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.650431,
+      "status": 200,
+      "length": "10552",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.646565,
+      "wireBytesWithHeaders": 10752,
+      "startMsAfterDocumentRequest": 507.624,
+      "finishMsAfterDocumentRequest": 948.056,
+      "responseMsAfterDocumentRequest": 951.922
+    },
+    {
+      "id": "127180.89",
+      "url": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "type": "Font",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:4490/fonts/F1-400.css"
+      },
+      "start": 299529.20615,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "VeryHigh",
+      "dataBytes": 10552,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "font",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.651281,
+      "status": 200,
+      "length": "10552",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.64734,
+      "wireBytesWithHeaders": 10752,
+      "startMsAfterDocumentRequest": 507.641,
+      "finishMsAfterDocumentRequest": 948.831,
+      "responseMsAfterDocumentRequest": 952.772
+    },
+    {
+      "id": "127180.88",
+      "url": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "type": "Font",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:4490/fonts/F1-400.css"
+      },
+      "start": 299529.206172,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "VeryHigh",
+      "dataBytes": 10552,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "font",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.66415,
+      "status": 200,
+      "length": "10552",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.659843,
+      "wireBytesWithHeaders": 10752,
+      "startMsAfterDocumentRequest": 507.663,
+      "finishMsAfterDocumentRequest": 961.334,
+      "responseMsAfterDocumentRequest": 965.641
+    },
+    {
+      "id": "127180.86",
+      "url": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "type": "Font",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:4490/fonts/F1-400.css"
+      },
+      "start": 299529.206236,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "VeryHigh",
+      "dataBytes": 10552,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "font",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.715734,
+      "status": 200,
+      "length": "10552",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.708185,
+      "wireBytesWithHeaders": 10752,
+      "startMsAfterDocumentRequest": 507.727,
+      "finishMsAfterDocumentRequest": 1009.676,
+      "responseMsAfterDocumentRequest": 1017.225
+    },
+    {
+      "id": "127180.84",
+      "url": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "type": "Font",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:4490/fonts/F1-400.css"
+      },
+      "start": 299529.206253,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "VeryHigh",
+      "dataBytes": 10552,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "font",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.711725,
+      "status": 200,
+      "length": "10552",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.707492,
+      "wireBytesWithHeaders": 10752,
+      "startMsAfterDocumentRequest": 507.744,
+      "finishMsAfterDocumentRequest": 1008.983,
+      "responseMsAfterDocumentRequest": 1013.216
+    },
+    {
+      "id": "127180.82",
+      "url": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "type": "Font",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:4490/fonts/F1-400.css"
+      },
+      "start": 299529.206271,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "VeryHigh",
+      "dataBytes": 10552,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "font",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.712764,
+      "status": 200,
+      "length": "10552",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.707743,
+      "wireBytesWithHeaders": 10752,
+      "startMsAfterDocumentRequest": 507.762,
+      "finishMsAfterDocumentRequest": 1009.234,
+      "responseMsAfterDocumentRequest": 1014.255
+    },
+    {
+      "id": "127180.81",
+      "url": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "type": "Font",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:4490/fonts/F1-400.css"
+      },
+      "start": 299529.206291,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "VeryHigh",
+      "dataBytes": 10552,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "font",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.713621,
+      "status": 200,
+      "length": "10552",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.707897,
+      "wireBytesWithHeaders": 10752,
+      "startMsAfterDocumentRequest": 507.782,
+      "finishMsAfterDocumentRequest": 1009.388,
+      "responseMsAfterDocumentRequest": 1015.112
+    },
+    {
+      "id": "127180.80",
+      "url": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "type": "Font",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:4490/fonts/F1-400.css"
+      },
+      "start": 299529.206314,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "VeryHigh",
+      "dataBytes": 10552,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "font",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.714849,
+      "status": 200,
+      "length": "10552",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.708025,
+      "wireBytesWithHeaders": 10752,
+      "startMsAfterDocumentRequest": 507.805,
+      "finishMsAfterDocumentRequest": 1009.516,
+      "responseMsAfterDocumentRequest": 1016.34
+    },
+    {
+      "id": "127180.79",
+      "url": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "type": "Font",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:4490/fonts/F1-400.css"
+      },
+      "start": 299529.206341,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "VeryHigh",
+      "dataBytes": 10552,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "font",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.716396,
+      "status": 200,
+      "length": "10552",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.70977,
+      "wireBytesWithHeaders": 10752,
+      "startMsAfterDocumentRequest": 507.832,
+      "finishMsAfterDocumentRequest": 1011.261,
+      "responseMsAfterDocumentRequest": 1017.887
+    },
+    {
+      "id": "127180.78",
+      "url": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "type": "Font",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:4490/fonts/F1-400.css"
+      },
+      "start": 299529.206356,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "VeryHigh",
+      "dataBytes": 10552,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "font",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.828806,
+      "status": 200,
+      "length": "10552",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.77107,
+      "wireBytesWithHeaders": 10752,
+      "startMsAfterDocumentRequest": 507.847,
+      "finishMsAfterDocumentRequest": 1072.561,
+      "responseMsAfterDocumentRequest": 1130.297
+    },
+    {
+      "id": "127180.112",
+      "url": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "type": "Font",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:4490/fonts/F1-400.css"
+      },
+      "start": 299529.206683,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "VeryHigh",
+      "dataBytes": 10552,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "font",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.829219,
+      "status": 200,
+      "length": "10552",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.771554,
+      "wireBytesWithHeaders": 10752,
+      "startMsAfterDocumentRequest": 508.174,
+      "finishMsAfterDocumentRequest": 1073.045,
+      "responseMsAfterDocumentRequest": 1130.71
+    },
+    {
+      "id": "127180.95",
+      "url": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "type": "Font",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:4490/fonts/F1-400.css"
+      },
+      "start": 299529.206712,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "VeryHigh",
+      "dataBytes": 10552,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "font",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.828497,
+      "status": 200,
+      "length": "10552",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.770279,
+      "wireBytesWithHeaders": 10752,
+      "startMsAfterDocumentRequest": 508.203,
+      "finishMsAfterDocumentRequest": 1071.77,
+      "responseMsAfterDocumentRequest": 1129.988
+    },
+    {
+      "id": "127180.87",
+      "url": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "type": "Font",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:4490/fonts/F1-400.css"
+      },
+      "start": 299529.206735,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "VeryHigh",
+      "dataBytes": 10552,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "font",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.829035,
+      "status": 200,
+      "length": "10552",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.771287,
+      "wireBytesWithHeaders": 10752,
+      "startMsAfterDocumentRequest": 508.226,
+      "finishMsAfterDocumentRequest": 1072.778,
+      "responseMsAfterDocumentRequest": 1130.526
+    },
+    {
+      "id": "127180.83",
+      "url": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "type": "Font",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:4490/fonts/F1-400.css"
+      },
+      "start": 299529.206764,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "VeryHigh",
+      "dataBytes": 10552,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "font",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.82939,
+      "status": 200,
+      "length": "10552",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.772161,
+      "wireBytesWithHeaders": 10752,
+      "startMsAfterDocumentRequest": 508.255,
+      "finishMsAfterDocumentRequest": 1073.652,
+      "responseMsAfterDocumentRequest": 1130.881
+    },
+    {
+      "id": "127180.110",
+      "url": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "type": "Font",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:4490/fonts/F1-400.css"
+      },
+      "start": 299529.206804,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "VeryHigh",
+      "dataBytes": 10552,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "font",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.829554,
+      "status": 200,
+      "length": "10552",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.772262,
+      "wireBytesWithHeaders": 10752,
+      "startMsAfterDocumentRequest": 508.295,
+      "finishMsAfterDocumentRequest": 1073.753,
+      "responseMsAfterDocumentRequest": 1131.045
+    },
+    {
+      "id": "127180.106",
+      "url": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "type": "Font",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:4490/fonts/F1-400.css"
+      },
+      "start": 299529.206826,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "VeryHigh",
+      "dataBytes": 10552,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "font",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.835372,
+      "status": 200,
+      "length": "10552",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.831354,
+      "wireBytesWithHeaders": 10752,
+      "startMsAfterDocumentRequest": 508.317,
+      "finishMsAfterDocumentRequest": 1132.845,
+      "responseMsAfterDocumentRequest": 1136.863
+    },
+    {
+      "id": "127180.105",
+      "url": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "type": "Font",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:4490/fonts/F1-400.css"
+      },
+      "start": 299529.206852,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "VeryHigh",
+      "dataBytes": 10552,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "font",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.835028,
+      "status": 200,
+      "length": "10552",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.831508,
+      "wireBytesWithHeaders": 10752,
+      "startMsAfterDocumentRequest": 508.343,
+      "finishMsAfterDocumentRequest": 1132.999,
+      "responseMsAfterDocumentRequest": 1136.519
+    },
+    {
+      "id": "127180.116",
+      "url": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "type": "Font",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:4490/fonts/F1-400.css"
+      },
+      "start": 299529.206874,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "VeryHigh",
+      "dataBytes": 10552,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "font",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.83437,
+      "status": 200,
+      "length": "10552",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.830771,
+      "wireBytesWithHeaders": 10752,
+      "startMsAfterDocumentRequest": 508.365,
+      "finishMsAfterDocumentRequest": 1132.262,
+      "responseMsAfterDocumentRequest": 1135.861
+    },
+    {
+      "id": "127180.104",
+      "url": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "type": "Font",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:4490/fonts/F1-400.css"
+      },
+      "start": 299529.206903,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "VeryHigh",
+      "dataBytes": 10552,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "font",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.836178,
+      "status": 200,
+      "length": "10552",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.831626,
+      "wireBytesWithHeaders": 10752,
+      "startMsAfterDocumentRequest": 508.394,
+      "finishMsAfterDocumentRequest": 1133.117,
+      "responseMsAfterDocumentRequest": 1137.669
+    },
+    {
+      "id": "127180.99",
+      "url": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "type": "Font",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:4490/fonts/F1-400.css"
+      },
+      "start": 299529.206924,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "VeryHigh",
+      "dataBytes": 10552,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "font",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.836941,
+      "status": 200,
+      "length": "10552",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.831811,
+      "wireBytesWithHeaders": 10752,
+      "startMsAfterDocumentRequest": 508.415,
+      "finishMsAfterDocumentRequest": 1133.302,
+      "responseMsAfterDocumentRequest": 1138.432
+    },
+    {
+      "id": "127180.98",
+      "url": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "type": "Font",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:4490/fonts/F1-400.css"
+      },
+      "start": 299529.206941,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "VeryHigh",
+      "dataBytes": 10552,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "font",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.837629,
+      "status": 200,
+      "length": "10552",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.831952,
+      "wireBytesWithHeaders": 10752,
+      "startMsAfterDocumentRequest": 508.432,
+      "finishMsAfterDocumentRequest": 1133.443,
+      "responseMsAfterDocumentRequest": 1139.12
+    },
+    {
+      "id": "127180.85",
+      "url": "http://127.0.0.1:4490/fonts/F1-400/F1-400-first.woff2",
+      "type": "Font",
+      "initiator": {
+        "type": "parser",
+        "url": "http://127.0.0.1:4490/fonts/F1-400.css"
+      },
+      "start": 299529.206968,
+      "mode": "strict-origin-when-cross-origin",
+      "priority": "VeryHigh",
+      "dataBytes": 10552,
+      "requestHeaders": {
+        "Cookie": true,
+        "Origin": "http://127.0.0.1:4490",
+        "Sec-Fetch-Dest": "font",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin"
+      },
+      "response": 299529.863405,
+      "status": 200,
+      "length": "10552",
+      "fromDiskCache": false,
+      "protocol": "http/1.1",
+      "finish": 299529.862012,
+      "wireBytesWithHeaders": 10752,
+      "startMsAfterDocumentRequest": 508.459,
+      "finishMsAfterDocumentRequest": 1163.503,
+      "responseMsAfterDocumentRequest": 1164.896
+    }
+  ],
+  "browser": "158.0.4370.61"
+}

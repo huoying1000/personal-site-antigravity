@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "D:\CodexSiteHandoff\website-cache\tmp\19.3b-r2\bytes.py", line 14, in <module>
+    raw=read(out/'g1.json')
+  File "D:\CodexSiteHandoff\website-cache\tmp\19.3b-r2\bytes.py", line 9, in <lambda>
+    read=lambda p: json.loads(p.read_text('utf-8-sig'))
+                              ~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\Python\Lib\pathlib\__init__.py", line 787, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python\Lib\pathlib\__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '交付\\V18_视觉验收\\19.3b-r2\\g1.json'

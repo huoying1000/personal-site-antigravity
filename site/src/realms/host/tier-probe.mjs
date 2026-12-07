@@ -33,7 +33,9 @@ export function stored(area, key, value) {
 
 // Use the eventual renderer context at thumbnail size. Read back a pixel to include
 // completion of the instanced draw and fullscreen pass, not the display refresh rate.
-function warmup(gl, deadline) {
+const yieldProbe = () => globalThis.scheduler?.yield?.() ?? new Promise(resolve => setTimeout(resolve, 0));
+
+async function warmup(gl, deadline) {
   const program = gl.createProgram(), shaders = [];
   const samples = [];
   try {
@@ -48,16 +50,22 @@ function warmup(gl, deadline) {
       gl.attachShader(program,shader);
     }
     gl.linkProgram(program);
+    await yieldProbe();
     if (!gl.getProgramParameter(program,gl.LINK_STATUS)) return Infinity;
     gl.useProgram(program);
     gl.viewport(0,0,Math.min(256,gl.drawingBufferWidth),Math.min(144,gl.drawingBufferHeight));
     const pixel=new Uint8Array(4);
+    let sliceStart=performance.now();
     while (samples.length<12 && performance.now()<deadline) {
       const start=performance.now();
       gl.drawArraysInstanced(gl.TRIANGLES,0,3,256);
       gl.drawArrays(gl.TRIANGLES,0,3);
       gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel);
       samples.push(performance.now()-start);
+      if (samples.length<12 && performance.now()-sliceStart>=8) {
+        await yieldProbe();
+        sliceStart=performance.now();
+      }
     }
     samples.sort((a,b)=>a-b);
     return samples[Math.floor(samples.length/2)] ?? Infinity;
@@ -68,7 +76,7 @@ function warmup(gl, deadline) {
   }
 }
 
-export function probeTier(openContext) {
+export async function probeTier(openContext) {
   const start=performance.now();
   const cap=deviceCap(navigator.userAgent,navigator.maxTouchPoints);
   const forced=new URLSearchParams(location.search).get('grade');
@@ -87,7 +95,9 @@ export function probeTier(openContext) {
   if (stored('localStorage','v12:desk-quality:1')==='low') return result('light');
   const coarse=matchMedia('(pointer: coarse)').matches;
   const mem=navigator.deviceMemory ?? (coarse?4:8), size=gl.getParameter(gl.MAX_TEXTURE_SIZE);
-  const p50=warmup(gl,Math.min(start+180,performance.now()+160));
+  const deadline=Math.min(start+180,performance.now()+160);
+  await yieldProbe();
+  const p50=await warmup(gl,deadline);
   if (!coarse && mem>=8 && size>=8192 && p50<=6) return result('cinema',p50);
   if (p50<=14 && size>=4096) return result(coarse && (mem<=4 || /iP(?:hone|ad|od)|Macintosh/.test(navigator.userAgent))?'lite':'light',p50);
   return result(p50<=22?'lite':'read',p50);

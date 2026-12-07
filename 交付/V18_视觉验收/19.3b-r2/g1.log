@@ -1,0 +1,55 @@
+✗ Build failed in 227ms
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+Build failed with 1 error:
+
+[plugin first-screen-static-imports]
+RolldownError: First-screen static dependency: assets/vendor-three-core-vz46EHwa.js
+    at error (file:///D:/CodexSiteHandoff/v17-immersion/site/node_modules/rolldown/dist/shared/logs-DyTyzzWG.mjs:164:24)
+    at PluginContextImpl.error (file:///D:/CodexSiteHandoff/v17-immersion/site/node_modules/rolldown/dist/shared/bindingify-input-options-CM8bmcLg.mjs:286:10)
+    at inspect (file:///D:/CodexSiteHandoff/v17-immersion/site/node_modules/.vite-temp/vite.config.js.timestamp-1796613779348-a7d209a21f81b.mjs:479:59)
+    at file:///D:/CodexSiteHandoff/v17-immersion/site/node_modules/.vite-temp/vite.config.js.timestamp-1796613779348-a7d209a21f81b.mjs:480:38
+    at Array.forEach (<anonymous>)
+    at inspect (file:///D:/CodexSiteHandoff/v17-immersion/site/node_modules/.vite-temp/vite.config.js.timestamp-1796613779348-a7d209a21f81b.mjs:480:20)
+    at Array.forEach (<anonymous>)
+    at PluginContextImpl.generateBundle (file:///D:/CodexSiteHandoff/v17-immersion/site/node_modules/.vite-temp/vite.config.js.timestamp-1796613779348-a7d209a21f81b.mjs:482:86)
+    at PluginContextImpl.handler (file:///D:/CodexSiteHandoff/v17-immersion/site/node_modules/vite/dist/node/chunks/node.js:35108:13)
+    at plugin (file:///D:/CodexSiteHandoff/v17-immersion/site/node_modules/rolldown/dist/shared/bindingify-input-options-CM8bmcLg.mjs:1928:17)
+    at aggregateBindingErrorsIntoJsError (file:///D:/CodexSiteHandoff/v17-immersion/site/node_modules/rolldown/dist/shared/error-BJ9uQLIS.mjs:50:18)
+    at unwrapBindingResult (file:///D:/CodexSiteHandoff/v17-immersion/site/node_modules/rolldown/dist/shared/error-BJ9uQLIS.mjs:20:128)
+    at #build (file:///D:/CodexSiteHandoff/v17-immersion/site/node_modules/rolldown/dist/shared/rolldown-DWd2aEL4.mjs:146:34)
+    at async buildEnvironment (file:///D:/CodexSiteHandoff/v17-immersion/site/node_modules/vite/dist/node/chunks/node.js:34849:66)
+    at async Object.build (file:///D:/CodexSiteHandoff/v17-immersion/site/node_modules/vite/dist/node/chunks/node.js:35270:19)
+    at async file:///D:/CodexSiteHandoff/v17-immersion/site/[eval1]:4:1 {
+  errors: [Getter/Setter]
+}
+
+Node.js v24.22.1
+Traceback (most recent call last):
+  File "D:\CodexSiteHandoff\v17-immersion\tools\v18_perf_gate.py", line 314, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "D:\CodexSiteHandoff\v17-immersion\tools\v18_perf_gate.py", line 302, in main
+    result = asyncio.run(measure(args))
+  File "D:\Python\Lib\asyncio\runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "D:\Python\Lib\asyncio\runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\Python\Lib\asyncio\base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "D:\CodexSiteHandoff\v17-immersion\tools\v18_perf_gate.py", line 275, in measure
+    bad = build_manifest(True)
+  File "D:\CodexSiteHandoff\v17-immersion\tools\v18_perf_gate.py", line 120, in build_manifest
+    subprocess.run(["node", "--input-type=module", "-e", g1_fixtures.MANIFEST_BUILD,
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    output, "bad" if fault else "good"], cwd=ROOT / "site", check=True)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python\Lib\subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['node', '--input-type=module', '-e', '\nimport { build } from \'vite\';\nconst [outDir, fault] = process.argv.slice(1);\nawait build({\n  logLevel: \'error\',\n  plugins: fault === \'bad\' ? [{\n    name: \'g1-static-three-fixture\',\n    enforce: \'pre\',\n    transform(code, id) {\n      if (id.replaceAll(\'\\\\\', \'/\').endsWith(\'/src/main.jsx\')) {\n        return "import { Scene as G1Scene } from \'three\';\\n" + code +\n          "\\nglobalThis.__g1StaticThree = G1Scene;";\n      }\n    },\n  }] : [],\n  build: { outDir, manifest: true, copyPublicDir: false },\n});\n', 'D:\\CodexSiteHandoff\\website-cache\\tmp\\19.0-manifest-jj6mwjzd', 'bad']' returned non-zero exit status 1.

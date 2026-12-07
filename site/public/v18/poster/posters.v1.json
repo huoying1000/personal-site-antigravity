@@ -2,20 +2,104 @@
   "schema": "v18/posters@1",
   "fallback": "afternoon",
   "study": {
+    "late_night": {
+      "1440w": {
+        "src": "v18/poster/study-late_night-1440w.webp",
+        "width": 1440,
+        "height": 900,
+        "bytes": 23258
+      },
+      "780w": {
+        "src": "v18/poster/study-late_night-780w.webp",
+        "width": 780,
+        "height": 1688,
+        "bytes": 24718
+      }
+    },
+    "predawn": {
+      "1440w": {
+        "src": "v18/poster/study-predawn-1440w.webp",
+        "width": 1440,
+        "height": 900,
+        "bytes": 39788
+      },
+      "780w": {
+        "src": "v18/poster/study-predawn-780w.webp",
+        "width": 780,
+        "height": 1688,
+        "bytes": 31492
+      }
+    },
+    "morning": {
+      "1440w": {
+        "src": "v18/poster/study-morning-1440w.webp",
+        "width": 1440,
+        "height": 900,
+        "bytes": 54444
+      },
+      "780w": {
+        "src": "v18/poster/study-morning-780w.webp",
+        "width": 780,
+        "height": 1688,
+        "bytes": 41128
+      }
+    },
+    "noon": {
+      "1440w": {
+        "src": "v18/poster/study-noon-1440w.webp",
+        "width": 1440,
+        "height": 900,
+        "bytes": 58094
+      },
+      "780w": {
+        "src": "v18/poster/study-noon-780w.webp",
+        "width": 780,
+        "height": 1688,
+        "bytes": 44380
+      }
+    },
     "afternoon": {
       "1440w": {
         "src": "v18/poster/study-afternoon-1440w.webp",
         "width": 1440,
-        "height": 776,
-        "bytes": 48640
+        "height": 900,
+        "bytes": 56282
       },
       "780w": {
         "src": "v18/poster/study-afternoon-780w.webp",
         "width": 780,
-        "height": 1304,
-        "bytes": 35766
+        "height": 1688,
+        "bytes": 44442
+      }
+    },
+    "dusk": {
+      "1440w": {
+        "src": "v18/poster/study-dusk-1440w.webp",
+        "width": 1440,
+        "height": 900,
+        "bytes": 47670
+      },
+      "780w": {
+        "src": "v18/poster/study-dusk-780w.webp",
+        "width": 780,
+        "height": 1688,
+        "bytes": 37388
+      }
+    },
+    "night": {
+      "1440w": {
+        "src": "v18/poster/study-night-1440w.webp",
+        "width": 1440,
+        "height": 900,
+        "bytes": 33526
+      },
+      "780w": {
+        "src": "v18/poster/study-night-780w.webp",
+        "width": 780,
+        "height": 1688,
+        "bytes": 29972
       }
     }
   },
-  "placeholder": true
+  "placeholder": false
 }

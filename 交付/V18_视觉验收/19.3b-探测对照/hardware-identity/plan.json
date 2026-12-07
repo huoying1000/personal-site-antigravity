@@ -1,0 +1,73 @@
+{
+  "order": [
+    [
+      "NET-A",
+      1,
+      "r3"
+    ]
+  ],
+  "flags": [
+    "--disable-breakpad",
+    "--disable-crash-reporter",
+    "--disable-background-networking",
+    "--disable-component-update",
+    "--enable-gpu"
+  ],
+  "windowMs": 3000,
+  "limits": {
+    "NET-A": [
+      200,
+      500,
+      600,
+      1200,
+      0.02,
+      2
+    ],
+    "NET-M": [
+      400,
+      900,
+      1100,
+      2500,
+      0.02,
+      4
+    ],
+    "NET-S": [
+      900,
+      1500,
+      2000,
+      null,
+      0.02,
+      4
+    ]
+  },
+  "cdp": {
+    "NET-A": [
+      20,
+      20,
+      1,
+      1440,
+      900,
+      1
+    ],
+    "NET-M": [
+      10,
+      40,
+      4,
+      390,
+      844,
+      3
+    ],
+    "NET-S": [
+      1.6,
+      150,
+      4,
+      390,
+      844,
+      3
+    ]
+  },
+  "deadlineA": 6000,
+  "missingAChargedMs": 6000,
+  "firstFrame5Of5": true,
+  "observer": "previous protocol; diagnostic debug=1; retain original sample wait and clock"
+}

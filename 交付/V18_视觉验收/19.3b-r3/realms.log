@@ -1,0 +1,35 @@
+
+> yao-chenghan-fragments@0.1.0 test:realms
+> node scripts/run-tests.mjs "src/realms/**/*.test.mjs" "src/theme/*.test.mjs"
+
+✔ A1 normal graph is traversed by lifecycle, navigation, retry and failure scenarios (6.5129ms)
+ℹ A1_EDGES ["APPROACH>FREEZE","BOOT>POSTER","CONTEXT_LOST>READ_ONLY","FAILED>READ_ONLY","FETCH>FAILED","FETCH>MOUNT","FREEZE>RELEASE","HIDDEN>LIVE_IDLE","LIVE_ACTIVE>APPROACH","LIVE_ACTIVE>CONTEXT_LOST","LIVE_ACTIVE>HIDDEN","LIVE_ACTIVE>LIVE_IDLE","LIVE_IDLE>APPROACH","LIVE_IDLE>CONTEXT_LOST","LIVE_IDLE>HIDDEN","LIVE_IDLE>LIVE_ACTIVE","LOADING>FAILED","LOADING>LIVE_IDLE","MOUNT>FAILED","MOUNT>REVEAL","POSTER>SHELL","PROBE>LOADING","PROBE>READ_ONLY","READ_ONLY>LOADING","RELEASE>FETCH","REVEAL>LIVE_IDLE","SHELL>PROBE","[*]>BOOT"]
+✔ only the fifth synchronous request reaches bytes, mount, interface and focus (0.7516ms)
+✔ read-only routes and the live same-realm, global and foreign reader rows (0.5267ms)
+✔ IllegalTransition is logged and propagates to its caller (0.7978ms)
+✔ AbortError during mount drains partial allocations and handles the still (0.6827ms)
+✔ Superseded during mount drains partial allocations and handles the still (0.3098ms)
+✔ TimeoutError during mount drains partial allocations and handles the still (0.2349ms)
+✔ a stale mount returning after abort is disposed before another GPU job can draw (4.2168ms)
+✔ global arriving after RELEASE restores the previous realm and opens without requesting global bytes (0.5423ms)
+✔ desktop and mobile deadlines count only visible time and unlock abandoned byte reads (0.7408ms)
+✔ timeout cancels even an unresolved operation; serial queue releases a rejected job (0.7087ms)
+✔ a slow GPU mount cannot hold DOM navigation hostage or overlap the next retry (0.6263ms)
+✔ owned resources drain once, in reverse order, continuing past a failing destructor (19.6823ms)
+✔ shared resources survive reacquisition before reveal; partial factory allocations drain (0.2543ms)
+✔ manual paper requested during a handoff waits for the new realm and restores that pose (0.8858ms)
+✔ ambient stops after 20s, caps at 30 fps, and never starts in lite or reduced motion (5.0248ms)
+✔ overlapping media owners and full cover stop callbacks; tween pauses its clock while hidden (1.2096ms)
+✔ browser family ceilings, unsupported versions and mobile caps (0.4766ms)
+✔ frame monitor measures real work and drops a full second on both sides of visibility events (7.3428ms)
+✔ all V17 entry forms keep their address and map to the intended feature (2.5002ms)
+✔ canonical interface contracts resolve, including counterparts without a leading slash (0.3742ms)
+✔ six registered palettes provide five roles and AA text in both periods (3.3431ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 126.8096

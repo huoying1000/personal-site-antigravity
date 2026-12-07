@@ -1,0 +1,305 @@
+{
+  "verdict": "PASS",
+  "buildVersion": "Blender 4.5.17 LTS 2f5ec98689b8",
+  "renderSettings": {
+    "engine": "Cycles CPU",
+    "threads": 16,
+    "samples": 24,
+    "adaptiveSampling": false,
+    "seed": 1932,
+    "dithering": false,
+    "denoise": "CPU OpenImageDenoise",
+    "colorManagement": "AgX Base Contrast",
+    "pixelAspect": "1:1",
+    "png": "RGB 8-bit; no volatile metadata; pixel data unchanged"
+  },
+  "sceneInputs": {
+    "study-narrow.blend": "99346b850d71f6ff67adb7c29a9026363886012ef8740463bab6813db3b256ce",
+    "study-wide.blend": "16e0cdc6e00f4b7268ae487e0069f89b5d28d2cc1c9fca6ddd0d67a6c4dce14a"
+  },
+  "generatedFrom": "462d1cff4547e7f711a7d57ba0b4bb006dd2d820a72f82f7e404566465ac3c60",
+  "sourceScript": "90e50b5ed6bdbccf11325abda523af8faafe8d257591eedd2e5e31b82c24f607",
+  "inputViewConfig": "d711b4d3f8ab9994dfa6b309eb4aaab36b44070c894851466aa3ef869bc47af9",
+  "files": {
+    "study-afternoon-1440w.png": {
+      "sha256": [
+        "e89ec6350739bd298cb8cdaeb5ac4ff2ec3bc2a81eb66b10bfd4c4907b34f090",
+        "e89ec6350739bd298cb8cdaeb5ac4ff2ec3bc2a81eb66b10bfd4c4907b34f090"
+      ],
+      "maxChannel": [
+        231,
+        231
+      ],
+      "overexposedPixels": [
+        0,
+        0
+      ],
+      "match": true,
+      "previousCandidateMeanAbsoluteRGBDelta": [
+        0.28097453703703706,
+        0.2805300925925926,
+        0.28105324074074073
+      ]
+    },
+    "study-afternoon-780w.png": {
+      "sha256": [
+        "276e3e67004b31d6e092aaecd3c18560e1de8dd8b809eade3722d5bfdf8747f2",
+        "276e3e67004b31d6e092aaecd3c18560e1de8dd8b809eade3722d5bfdf8747f2"
+      ],
+      "maxChannel": [
+        234,
+        234
+      ],
+      "overexposedPixels": [
+        0,
+        0
+      ],
+      "match": true,
+      "previousCandidateMeanAbsoluteRGBDelta": [
+        0.27957528253736785,
+        0.2793254040588164,
+        0.2797317414023575
+      ]
+    },
+    "study-dusk-1440w.png": {
+      "sha256": [
+        "25bf19b14c39acd9289b3a6097975c0221030a4e5442d6ed7e0fdce249bb2e54",
+        "25bf19b14c39acd9289b3a6097975c0221030a4e5442d6ed7e0fdce249bb2e54"
+      ],
+      "maxChannel": [
+        216,
+        216
+      ],
+      "overexposedPixels": [
+        0,
+        0
+      ],
+      "match": true,
+      "previousCandidateMeanAbsoluteRGBDelta": [
+        0.28084799382716047,
+        0.2802461419753086,
+        0.2792461419753086
+      ]
+    },
+    "study-dusk-780w.png": {
+      "sha256": [
+        "ec94003ea637a177f97b187c6ffb6910dbcccbb372977d127dda339f7dd278ee",
+        "ec94003ea637a177f97b187c6ffb6910dbcccbb372977d127dda339f7dd278ee"
+      ],
+      "maxChannel": [
+        229,
+        229
+      ],
+      "overexposedPixels": [
+        0,
+        0
+      ],
+      "match": true,
+      "previousCandidateMeanAbsoluteRGBDelta": [
+        0.27796816138048364,
+        0.2793838862559242,
+        0.28059454368696074
+      ]
+    },
+    "study-late_night-1440w.png": {
+      "sha256": [
+        "32896b2913e62432435be16e170bbab0be9d278764ded5320a3b222bd7b25181",
+        "32896b2913e62432435be16e170bbab0be9d278764ded5320a3b222bd7b25181"
+      ],
+      "maxChannel": [
+        217,
+        217
+      ],
+      "overexposedPixels": [
+        0,
+        0
+      ],
+      "match": true,
+      "previousCandidateMeanAbsoluteRGBDelta": [
+        0.198375,
+        0.20748611111111112,
+        0.2656257716049383
+      ]
+    },
+    "study-late_night-780w.png": {
+      "sha256": [
+        "6145ab14e432297d38d9ace1c0a351c6ca505c6bf57c0572cf51e44ef112648d",
+        "6145ab14e432297d38d9ace1c0a351c6ca505c6bf57c0572cf51e44ef112648d"
+      ],
+      "maxChannel": [
+        230,
+        230
+      ],
+      "overexposedPixels": [
+        0,
+        0
+      ],
+      "match": true,
+      "previousCandidateMeanAbsoluteRGBDelta": [
+        0.2570429274516952,
+        0.2825609126260785,
+        0.2260352108397132
+      ]
+    },
+    "study-morning-1440w.png": {
+      "sha256": [
+        "1a54034f45cb60cca1cf10d0ef7b1ca85e46a0c1c804905b0a909cd66d0afa31",
+        "1a54034f45cb60cca1cf10d0ef7b1ca85e46a0c1c804905b0a909cd66d0afa31"
+      ],
+      "maxChannel": [
+        232,
+        232
+      ],
+      "overexposedPixels": [
+        0,
+        0
+      ],
+      "match": true,
+      "previousCandidateMeanAbsoluteRGBDelta": [
+        0.28127546296296296,
+        0.2813341049382716,
+        0.28017592592592594
+      ]
+    },
+    "study-morning-780w.png": {
+      "sha256": [
+        "6d75a71e59d8179b66bc308455c57cd4b4ee5e08a517d4ce7588d223f987f25f",
+        "6d75a71e59d8179b66bc308455c57cd4b4ee5e08a517d4ce7588d223f987f25f"
+      ],
+      "maxChannel": [
+        234,
+        234
+      ],
+      "overexposedPixels": [
+        0,
+        0
+      ],
+      "match": true,
+      "previousCandidateMeanAbsoluteRGBDelta": [
+        0.2809120184712602,
+        0.2796732592052497,
+        0.2802831449750881
+      ]
+    },
+    "study-night-1440w.png": {
+      "sha256": [
+        "ece25f349a8cc5eb08013d3c9b561204452c2ecab064475f0b37cb61083b81b2",
+        "ece25f349a8cc5eb08013d3c9b561204452c2ecab064475f0b37cb61083b81b2"
+      ],
+      "maxChannel": [
+        232,
+        232
+      ],
+      "overexposedPixels": [
+        0,
+        0
+      ],
+      "match": true,
+      "previousCandidateMeanAbsoluteRGBDelta": [
+        0.2783047839506173,
+        0.2794220679012346,
+        0.2806033950617284
+      ]
+    },
+    "study-night-780w.png": {
+      "sha256": [
+        "dc0ce4cea8fca98b0e9456c2994b8827890f7a26d23096ebcf2f5b057a289a3e",
+        "dc0ce4cea8fca98b0e9456c2994b8827890f7a26d23096ebcf2f5b057a289a3e"
+      ],
+      "maxChannel": [
+        241,
+        241
+      ],
+      "overexposedPixels": [
+        0,
+        0
+      ],
+      "match": true,
+      "previousCandidateMeanAbsoluteRGBDelta": [
+        0.27717675294689514,
+        0.28252521570057115,
+        0.27939983594604445
+      ]
+    },
+    "study-noon-1440w.png": {
+      "sha256": [
+        "d23d632d507167570b06a47c4c155ced64d83a098b661c4fa706e1680a0d0152",
+        "d23d632d507167570b06a47c4c155ced64d83a098b661c4fa706e1680a0d0152"
+      ],
+      "maxChannel": [
+        226,
+        226
+      ],
+      "overexposedPixels": [
+        0,
+        0
+      ],
+      "match": true,
+      "previousCandidateMeanAbsoluteRGBDelta": [
+        0.28040817901234566,
+        0.2805871913580247,
+        0.280616512345679
+      ]
+    },
+    "study-noon-780w.png": {
+      "sha256": [
+        "f890c8f6acf9cf4360652fdaa96482817caced1d7fbaddeb9659df88f898cac3",
+        "f890c8f6acf9cf4360652fdaa96482817caced1d7fbaddeb9659df88f898cac3"
+      ],
+      "maxChannel": [
+        232,
+        232
+      ],
+      "overexposedPixels": [
+        0,
+        0
+      ],
+      "match": true,
+      "previousCandidateMeanAbsoluteRGBDelta": [
+        0.28113835216915783,
+        0.28054973265281324,
+        0.2799519990278284
+      ]
+    },
+    "study-predawn-1440w.png": {
+      "sha256": [
+        "df3bbc0fbc3a80b53b4bf19cdac9f09776b944bcb82da4f3c1d0b6775b0ed343",
+        "df3bbc0fbc3a80b53b4bf19cdac9f09776b944bcb82da4f3c1d0b6775b0ed343"
+      ],
+      "maxChannel": [
+        190,
+        190
+      ],
+      "overexposedPixels": [
+        0,
+        0
+      ],
+      "match": true,
+      "previousCandidateMeanAbsoluteRGBDelta": [
+        0.2785663580246914,
+        0.28060802469135804,
+        0.2803009259259259
+      ]
+    },
+    "study-predawn-780w.png": {
+      "sha256": [
+        "79d0174384415f8dcb89cdbbd7cf6788f539961477c8ae45c3a334001f51ffa3",
+        "79d0174384415f8dcb89cdbbd7cf6788f539961477c8ae45c3a334001f51ffa3"
+      ],
+      "maxChannel": [
+        188,
+        188
+      ],
+      "overexposedPixels": [
+        0,
+        0
+      ],
+      "match": true,
+      "previousCandidateMeanAbsoluteRGBDelta": [
+        0.27766815530441125,
+        0.27977047636407826,
+        0.2790033722201969
+      ]
+    }
+  }
+}

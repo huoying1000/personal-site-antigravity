@@ -1,0 +1,629 @@
+{
+  "G1": "PASS",
+  "allHardware": true,
+  "profiles": {
+    "NET-A": {
+      "summary": {
+        "fcpMs": {
+          "median": 132,
+          "min": 124,
+          "max": 232,
+          "limit": 200,
+          "samples": [
+            232,
+            124,
+            128,
+            132,
+            132
+          ]
+        },
+        "posterMs": {
+          "median": 149.30000001192093,
+          "min": 143.29999995231628,
+          "max": 244,
+          "limit": 500,
+          "samples": [
+            244,
+            149.30000001192093,
+            149.30000001192093,
+            154.19999998807907,
+            143.29999995231628
+          ]
+        },
+        "domEntryMs": {
+          "median": 109,
+          "min": 105.90000003576279,
+          "max": 112.39999997615814,
+          "limit": 600,
+          "samples": [
+            109,
+            112.39999997615814,
+            105.90000003576279,
+            109.10000002384186,
+            108.39999997615814
+          ]
+        },
+        "firstFrameMs": {
+          "median": 1126.3999999761581,
+          "min": 1101.300000011921,
+          "max": 1181.199999988079,
+          "limit": 1200,
+          "samples": [
+            1181.199999988079,
+            1101.300000011921,
+            1138.9000000357628,
+            1126.3999999761581,
+            1112.5
+          ]
+        },
+        "cls": {
+          "median": 4.99975887345679e-06,
+          "min": 0,
+          "max": 4.99975887345679e-06,
+          "limit": 0.02,
+          "samples": [
+            4.99975887345679e-06,
+            0,
+            4.99975887345679e-06,
+            4.99975887345679e-06,
+            4.99975887345679e-06
+          ]
+        },
+        "longTasks": {
+          "median": 1,
+          "min": 1,
+          "max": 1,
+          "limit": 2,
+          "samples": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "limitsBytes": {
+        "indexHtml": 30000,
+        "shellJS": 120000,
+        "externalCSS": 45000,
+        "poster": 140000,
+        "fonts": 60000,
+        "threeAndMeshopt": 200000,
+        "provisionalStudy": 1090000,
+        "motion": 0,
+        "total": 1685000
+      },
+      "runs": [
+        {
+          "sequence": 1,
+          "bytes": {
+            "indexHtml": 5070,
+            "shellJS": 70754,
+            "externalCSS": 657,
+            "poster": 56282,
+            "fonts": 16556,
+            "threeAndMeshopt": 146473,
+            "provisionalStudy": 243366,
+            "motion": 0,
+            "total": 614666
+          },
+          "fontRequests": 3,
+          "duplicateURLs": {},
+          "fontBytesVerified": true,
+          "canvasFirstMarkedMs": 782.3000000119209
+        },
+        {
+          "sequence": 2,
+          "bytes": {
+            "indexHtml": 5070,
+            "shellJS": 70754,
+            "externalCSS": 657,
+            "poster": 56282,
+            "fonts": 16556,
+            "threeAndMeshopt": 146473,
+            "provisionalStudy": 243366,
+            "motion": 0,
+            "total": 614666
+          },
+          "fontRequests": 3,
+          "duplicateURLs": {},
+          "fontBytesVerified": true,
+          "canvasFirstMarkedMs": 701.1000000238419
+        },
+        {
+          "sequence": 3,
+          "bytes": {
+            "indexHtml": 5070,
+            "shellJS": 70754,
+            "externalCSS": 657,
+            "poster": 56282,
+            "fonts": 16556,
+            "threeAndMeshopt": 146473,
+            "provisionalStudy": 243366,
+            "motion": 0,
+            "total": 614666
+          },
+          "fontRequests": 3,
+          "duplicateURLs": {},
+          "fontBytesVerified": true,
+          "canvasFirstMarkedMs": 735.7000000476837
+        },
+        {
+          "sequence": 4,
+          "bytes": {
+            "indexHtml": 5070,
+            "shellJS": 70754,
+            "externalCSS": 657,
+            "poster": 56282,
+            "fonts": 16556,
+            "threeAndMeshopt": 146473,
+            "provisionalStudy": 243366,
+            "motion": 0,
+            "total": 614666
+          },
+          "fontRequests": 3,
+          "duplicateURLs": {},
+          "fontBytesVerified": true,
+          "canvasFirstMarkedMs": 724.1999999880791
+        },
+        {
+          "sequence": 5,
+          "bytes": {
+            "indexHtml": 5070,
+            "shellJS": 70754,
+            "externalCSS": 657,
+            "poster": 56282,
+            "fonts": 16556,
+            "threeAndMeshopt": 146473,
+            "provisionalStudy": 243366,
+            "motion": 0,
+            "total": 614666
+          },
+          "fontRequests": 3,
+          "duplicateURLs": {},
+          "fontBytesVerified": true,
+          "canvasFirstMarkedMs": 707.5999999642372
+        }
+      ],
+      "checks": {
+        "fcpMs": true,
+        "posterMs": true,
+        "domEntryMs": true,
+        "firstFrameMs": true,
+        "cls": true,
+        "longTasks": true,
+        "bytesAll": true,
+        "fontsAll": true,
+        "fcpAllRecorded": true,
+        "five3D": true
+      }
+    },
+    "NET-M": {
+      "summary": {
+        "fcpMs": {
+          "median": 240,
+          "min": 228,
+          "max": 340,
+          "limit": 400,
+          "samples": [
+            340,
+            228,
+            240,
+            232,
+            244
+          ]
+        },
+        "posterMs": {
+          "median": 267.39999997615814,
+          "min": 249.39999997615814,
+          "max": 341.2999999523163,
+          "limit": 900,
+          "samples": [
+            341.2999999523163,
+            249.39999997615814,
+            267.39999997615814,
+            253.19999998807907,
+            272.9000000357628
+          ]
+        },
+        "domEntryMs": {
+          "median": 176.39999997615814,
+          "min": 171.5,
+          "max": 184.30000001192093,
+          "limit": 1100,
+          "samples": [
+            176.39999997615814,
+            171.5,
+            183,
+            171.5,
+            184.30000001192093
+          ]
+        },
+        "firstFrameMs": {
+          "median": 1501.1000000238419,
+          "min": 1477.6000000238419,
+          "max": 1548.0999999642372,
+          "limit": 2500,
+          "samples": [
+            1548.0999999642372,
+            1477.6000000238419,
+            1497.5,
+            1509.5,
+            1501.1000000238419
+          ]
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "limit": 0.02,
+          "samples": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "longTasks": {
+          "median": 2,
+          "min": 1,
+          "max": 3,
+          "limit": 4,
+          "samples": [
+            2,
+            1,
+            2,
+            2,
+            3
+          ]
+        }
+      },
+      "limitsBytes": {
+        "indexHtml": 30000,
+        "shellJS": 120000,
+        "externalCSS": 45000,
+        "poster": 140000,
+        "fonts": 60000,
+        "threeAndMeshopt": 200000,
+        "provisionalStudy": 790000,
+        "motion": 0,
+        "total": 1385000
+      },
+      "runs": [
+        {
+          "sequence": 6,
+          "bytes": {
+            "indexHtml": 5070,
+            "shellJS": 70754,
+            "externalCSS": 657,
+            "poster": 44442,
+            "fonts": 16556,
+            "threeAndMeshopt": 146473,
+            "provisionalStudy": 143076,
+            "motion": 0,
+            "total": 465159
+          },
+          "fontRequests": 3,
+          "duplicateURLs": {},
+          "fontBytesVerified": true,
+          "canvasFirstMarkedMs": 1139.8999999761581
+        },
+        {
+          "sequence": 7,
+          "bytes": {
+            "indexHtml": 5070,
+            "shellJS": 70754,
+            "externalCSS": 657,
+            "poster": 44442,
+            "fonts": 16556,
+            "threeAndMeshopt": 146473,
+            "provisionalStudy": 143076,
+            "motion": 0,
+            "total": 465159
+          },
+          "fontRequests": 3,
+          "duplicateURLs": {},
+          "fontBytesVerified": true,
+          "canvasFirstMarkedMs": 1071.1000000238419
+        },
+        {
+          "sequence": 8,
+          "bytes": {
+            "indexHtml": 5070,
+            "shellJS": 70754,
+            "externalCSS": 657,
+            "poster": 44442,
+            "fonts": 16556,
+            "threeAndMeshopt": 146473,
+            "provisionalStudy": 143076,
+            "motion": 0,
+            "total": 465159
+          },
+          "fontRequests": 3,
+          "duplicateURLs": {},
+          "fontBytesVerified": true,
+          "canvasFirstMarkedMs": 1094.0999999642372
+        },
+        {
+          "sequence": 9,
+          "bytes": {
+            "indexHtml": 5070,
+            "shellJS": 70754,
+            "externalCSS": 657,
+            "poster": 44442,
+            "fonts": 16556,
+            "threeAndMeshopt": 146473,
+            "provisionalStudy": 143076,
+            "motion": 0,
+            "total": 465159
+          },
+          "fontRequests": 3,
+          "duplicateURLs": {},
+          "fontBytesVerified": true,
+          "canvasFirstMarkedMs": 1101.300000011921
+        },
+        {
+          "sequence": 10,
+          "bytes": {
+            "indexHtml": 5070,
+            "shellJS": 70754,
+            "externalCSS": 657,
+            "poster": 44442,
+            "fonts": 16556,
+            "threeAndMeshopt": 146473,
+            "provisionalStudy": 143076,
+            "motion": 0,
+            "total": 465159
+          },
+          "fontRequests": 3,
+          "duplicateURLs": {},
+          "fontBytesVerified": true,
+          "canvasFirstMarkedMs": 1098.7000000476837
+        }
+      ],
+      "checks": {
+        "fcpMs": true,
+        "posterMs": true,
+        "domEntryMs": true,
+        "firstFrameMs": true,
+        "cls": true,
+        "longTasks": true,
+        "bytesAll": true,
+        "fontsAll": true,
+        "fcpAllRecorded": true,
+        "longTasksEach": true
+      }
+    },
+    "NET-S": {
+      "summary": {
+        "fcpMs": {
+          "median": 472,
+          "min": 452,
+          "max": 484,
+          "limit": 900,
+          "samples": [
+            484,
+            476,
+            452,
+            472,
+            456
+          ]
+        },
+        "posterMs": {
+          "median": 847.6000000238419,
+          "min": 825.3000000119209,
+          "max": 873,
+          "limit": 1500,
+          "samples": [
+            825.3000000119209,
+            830.1999999880791,
+            847.6000000238419,
+            868.8000000119209,
+            873
+          ]
+        },
+        "domEntryMs": {
+          "median": 394.4000000357628,
+          "min": 387,
+          "max": 406,
+          "limit": 2000,
+          "samples": [
+            389.69999998807907,
+            405.10000002384186,
+            387,
+            406,
+            394.4000000357628
+          ]
+        },
+        "firstFrameMs": {
+          "median": null,
+          "min": null,
+          "max": null,
+          "limit": null,
+          "samples": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "limit": 0.02,
+          "samples": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "longTasks": {
+          "median": 1,
+          "min": 1,
+          "max": 2,
+          "limit": 4,
+          "samples": [
+            1,
+            1,
+            1,
+            2,
+            1
+          ]
+        }
+      },
+      "limitsBytes": {
+        "indexHtml": 30000,
+        "shellJS": 120000,
+        "externalCSS": 45000,
+        "poster": 140000,
+        "fonts": 60000,
+        "threeAndMeshopt": 200000,
+        "provisionalStudy": 790000,
+        "motion": 0,
+        "total": 1385000
+      },
+      "runs": [
+        {
+          "sequence": 11,
+          "bytes": {
+            "indexHtml": 5070,
+            "shellJS": 70754,
+            "externalCSS": 0,
+            "poster": 44442,
+            "fonts": 16556,
+            "threeAndMeshopt": 146473,
+            "provisionalStudy": 143076,
+            "motion": 0,
+            "total": 461200
+          },
+          "fontRequests": 3,
+          "duplicateURLs": {},
+          "fontBytesVerified": true,
+          "canvasFirstMarkedMs": 3497
+        },
+        {
+          "sequence": 12,
+          "bytes": {
+            "indexHtml": 5070,
+            "shellJS": 70754,
+            "externalCSS": 0,
+            "poster": 44442,
+            "fonts": 16556,
+            "threeAndMeshopt": 146473,
+            "provisionalStudy": 143076,
+            "motion": 0,
+            "total": 461200
+          },
+          "fontRequests": 3,
+          "duplicateURLs": {},
+          "fontBytesVerified": true,
+          "canvasFirstMarkedMs": 3523.900000035763
+        },
+        {
+          "sequence": 13,
+          "bytes": {
+            "indexHtml": 5070,
+            "shellJS": 70754,
+            "externalCSS": 0,
+            "poster": 44442,
+            "fonts": 16556,
+            "threeAndMeshopt": 146473,
+            "provisionalStudy": 143076,
+            "motion": 0,
+            "total": 461200
+          },
+          "fontRequests": 3,
+          "duplicateURLs": {},
+          "fontBytesVerified": true,
+          "canvasFirstMarkedMs": 3481.5
+        },
+        {
+          "sequence": 14,
+          "bytes": {
+            "indexHtml": 5070,
+            "shellJS": 70754,
+            "externalCSS": 0,
+            "poster": 44442,
+            "fonts": 16556,
+            "threeAndMeshopt": 146473,
+            "provisionalStudy": 143076,
+            "motion": 0,
+            "total": 461200
+          },
+          "fontRequests": 3,
+          "duplicateURLs": {},
+          "fontBytesVerified": true,
+          "canvasFirstMarkedMs": 3517.300000011921
+        },
+        {
+          "sequence": 15,
+          "bytes": {
+            "indexHtml": 5070,
+            "shellJS": 70754,
+            "externalCSS": 0,
+            "poster": 44442,
+            "fonts": 16556,
+            "threeAndMeshopt": 146473,
+            "provisionalStudy": 143076,
+            "motion": 0,
+            "total": 461200
+          },
+          "fontRequests": 3,
+          "duplicateURLs": {},
+          "fontBytesVerified": true,
+          "canvasFirstMarkedMs": 3465.199999988079
+        }
+      ],
+      "checks": {
+        "fcpMs": true,
+        "posterMs": true,
+        "domEntryMs": true,
+        "firstFrameMs": true,
+        "cls": true,
+        "longTasks": true,
+        "bytesAll": true,
+        "fontsAll": true,
+        "fcpAllRecorded": true
+      }
+    }
+  },
+  "checks": {
+    "manifest": true,
+    "NET-A fcpMs": true,
+    "NET-A posterMs": true,
+    "NET-A domEntryMs": true,
+    "NET-A firstFrameMs": true,
+    "NET-A cls": true,
+    "NET-A longTasks": true,
+    "NET-A bytesAll": true,
+    "NET-A fontsAll": true,
+    "NET-A fcpAllRecorded": true,
+    "NET-A five3D": true,
+    "NET-M fcpMs": true,
+    "NET-M posterMs": true,
+    "NET-M domEntryMs": true,
+    "NET-M firstFrameMs": true,
+    "NET-M cls": true,
+    "NET-M longTasks": true,
+    "NET-M bytesAll": true,
+    "NET-M fontsAll": true,
+    "NET-M fcpAllRecorded": true,
+    "NET-M longTasksEach": true,
+    "NET-S fcpMs": true,
+    "NET-S posterMs": true,
+    "NET-S domEntryMs": true,
+    "NET-S firstFrameMs": true,
+    "NET-S cls": true,
+    "NET-S longTasks": true,
+    "NET-S bytesAll": true,
+    "NET-S fontsAll": true,
+    "NET-S fcpAllRecorded": true
+  },
+  "failures": []
+}

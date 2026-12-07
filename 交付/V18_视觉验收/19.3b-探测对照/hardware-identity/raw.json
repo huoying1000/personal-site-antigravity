@@ -1,0 +1,590 @@
+[
+  {
+    "seq": 1,
+    "profile": "NET-A",
+    "num": 1,
+    "revision": "r3",
+    "pid": 89780,
+    "start": "2026-12-07T08:59:32.198472+00:00",
+    "end": "2026-12-07T08:59:35.787958+00:00",
+    "raw": {
+      "fcpMs": 428,
+      "posterMs": 282.0999999642372,
+      "domEntryMs": 118,
+      "firstFrameMs": 1232.2999999523163,
+      "cls": 4.99975887345679e-06,
+      "longTasks": 2,
+      "taskDurations": [
+        60,
+        180
+      ],
+      "posterUrl": "http://127.0.0.1:4491/v18/poster/study-afternoon-1440w.webp",
+      "vitals": {
+        "name": "FCP",
+        "id": "v6-1796633972427-3393966513310",
+        "value": 428,
+        "entries": [
+          {
+            "name": "first-contentful-paint",
+            "startTime": 428
+          }
+        ],
+        "rating": "good"
+      },
+      "canvasFirstMarkedMs": 830.7999999523163,
+      "diagnostic": {
+        "host": {
+          "tier": "cinema",
+          "probe": {
+            "grade": "cinema",
+            "cap": "cinema",
+            "p50": 0.20000004768371582,
+            "elapsedMs": 83.89999997615814
+          },
+          "policy": {
+            "dpr": 2,
+            "pixels": 3700000,
+            "shadow": 2048,
+            "aa": "SMAA",
+            "rain": "refraction",
+            "caustics": "shader",
+            "bloom": true,
+            "grain": "shader",
+            "wind": "full",
+            "animals": "animated"
+          },
+          "windows": [],
+          "reasons": [],
+          "state": "LIVE_IDLE",
+          "generation": 1,
+          "realm": "study",
+          "covered": false,
+          "ledger": {
+            "geometry": 4,
+            "material": 5,
+            "abort": 1,
+            "texture": 2,
+            "pass": 1
+          },
+          "shared": {},
+          "events": [
+            {
+              "from": "[*]",
+              "to": "BOOT",
+              "reason": "transition",
+              "generation": 0
+            },
+            {
+              "from": "BOOT",
+              "to": "POSTER",
+              "reason": "transition",
+              "generation": 0,
+              "at": 366.2999999523163
+            },
+            {
+              "from": "POSTER",
+              "to": "SHELL",
+              "reason": "transition",
+              "generation": 0,
+              "at": 366.2999999523163
+            },
+            {
+              "from": "SHELL",
+              "to": "PROBE",
+              "reason": "transition",
+              "generation": 0,
+              "at": 366.2999999523163
+            },
+            {
+              "from": "PROBE",
+              "to": "LOADING",
+              "reason": "transition",
+              "generation": 0,
+              "at": 450.2999999523163
+            },
+            {
+              "from": "LOADING",
+              "to": "LIVE_IDLE",
+              "reason": "transition",
+              "generation": 1,
+              "at": 830.3999999761581
+            }
+          ]
+        },
+        "probeP50": 0.20000004768371582,
+        "info": {
+          "when": "after G1 observation",
+          "sameProbeContext": true,
+          "extension": true,
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "opened": 367.0999999642372,
+        "gotAt": 425.5999999642372,
+        "extAt": 3404.5,
+        "calls": 1,
+        "observedAt": 3404.899999976158,
+        "paper": false,
+        "resources": [
+          {
+            "url": "http://127.0.0.1:4491/v18/poster/study-afternoon-1440w.webp",
+            "start": 64.09999996423721,
+            "end": 144.69999998807907,
+            "initiator": "link"
+          },
+          {
+            "url": "http://127.0.0.1:4491/fonts/F6-400/F6-400-first.woff2",
+            "start": 64.29999995231628,
+            "end": 114.29999995231628,
+            "initiator": "link"
+          },
+          {
+            "url": "http://127.0.0.1:4491/fonts/F4-400i/F4-400i-first.woff2",
+            "start": 64.39999997615814,
+            "end": 114.39999997615814,
+            "initiator": "link"
+          },
+          {
+            "url": "http://127.0.0.1:4491/fonts/F1-400/F1-400-first.woff2",
+            "start": 66.89999997615814,
+            "end": 129.69999998807907,
+            "initiator": "css"
+          },
+          {
+            "url": "http://127.0.0.1:4491/assets/rolldown-runtime-WkwZ5CU-.js",
+            "start": 133.69999998807907,
+            "end": 176.39999997615814,
+            "initiator": "script"
+          },
+          {
+            "url": "http://127.0.0.1:4491/assets/vendor-react-D30i__oY.js",
+            "start": 133.69999998807907,
+            "end": 208,
+            "initiator": "script"
+          },
+          {
+            "url": "http://127.0.0.1:4491/assets/space-routes-Cd9pTgUq.js",
+            "start": 133.79999995231628,
+            "end": 176.0999999642372,
+            "initiator": "script"
+          },
+          {
+            "url": "http://127.0.0.1:4491/assets/study-assets-Cw3mYjaM.js",
+            "start": 133.89999997615814,
+            "end": 176.5,
+            "initiator": "script"
+          },
+          {
+            "url": "http://127.0.0.1:4491/assets/room-c2-BnDfzb7n.js",
+            "start": 133.89999997615814,
+            "end": 176.29999995231628,
+            "initiator": "script"
+          },
+          {
+            "url": "http://127.0.0.1:4491/assets/v18-routes-BsZCyK8p.js",
+            "start": 133.89999997615814,
+            "end": 176.19999998807907,
+            "initiator": "script"
+          },
+          {
+            "url": "http://127.0.0.1:4491/assets/preload-helper-CRzLMJPS.js",
+            "start": 133.89999997615814,
+            "end": 208.29999995231628,
+            "initiator": "script"
+          },
+          {
+            "url": "http://127.0.0.1:4491/assets/index-BnLAaIrG.js",
+            "start": 134.0999999642372,
+            "end": 223.19999998807907,
+            "initiator": "script"
+          },
+          {
+            "url": "http://127.0.0.1:4491/assets/realm-host-D9MSG27W.js",
+            "start": 302,
+            "end": 363.89999997615814,
+            "initiator": "script"
+          },
+          {
+            "url": "http://127.0.0.1:4491/assets/tier-probe-C-fiQlBg.js",
+            "start": 302.2999999523163,
+            "end": 349.39999997615814,
+            "initiator": "script"
+          },
+          {
+            "url": "http://127.0.0.1:4491/assets/demand-frames-DBQuxpUs.js",
+            "start": 302.39999997615814,
+            "end": 349.39999997615814,
+            "initiator": "script"
+          },
+          {
+            "url": "http://127.0.0.1:4491/assets/gallery-periods-DdNyPZGY.js",
+            "start": 302.5,
+            "end": 349,
+            "initiator": "script"
+          },
+          {
+            "url": "http://127.0.0.1:4491/v18/study/desk.glb",
+            "start": 303.19999998807907,
+            "end": 396.69999998807907,
+            "initiator": "link"
+          },
+          {
+            "url": "http://127.0.0.1:4491/v18/study/views.json",
+            "start": 303.2999999523163,
+            "end": 349.0999999642372,
+            "initiator": "link"
+          },
+          {
+            "url": "http://127.0.0.1:4491/v18/study/book-afternoon-wide.webp",
+            "start": 303.2999999523163,
+            "end": 504,
+            "initiator": "link"
+          },
+          {
+            "url": "http://127.0.0.1:4491/v17/plates/plate-afternoon-wide.webp",
+            "start": 303.2999999523163,
+            "end": 551.1999999880791,
+            "initiator": "link"
+          },
+          {
+            "url": "http://127.0.0.1:4491/assets/browser-graphics-CYVya3bg.js",
+            "start": 303.69999998807907,
+            "end": 395.7999999523163,
+            "initiator": "script"
+          },
+          {
+            "url": "http://127.0.0.1:4491/assets/vendor-three-webgl-CcGOWWfC.js",
+            "start": 303.69999998807907,
+            "end": 519.8999999761581,
+            "initiator": "script"
+          },
+          {
+            "url": "http://127.0.0.1:4491/assets/vendor-three-core-vz46EHwa.js",
+            "start": 303.7999999523163,
+            "end": 504.0999999642372,
+            "initiator": "script"
+          },
+          {
+            "url": "http://127.0.0.1:4491/assets/v17-desk.realm-BlFcCgXm.js",
+            "start": 304,
+            "end": 427.0999999642372,
+            "initiator": "script"
+          },
+          {
+            "url": "http://127.0.0.1:4491/assets/realm-model-CMjVglz6.js",
+            "start": 304,
+            "end": 441.5,
+            "initiator": "script"
+          },
+          {
+            "url": "http://127.0.0.1:4491/assets/meshopt-decoder-DDLmvpjg.js",
+            "start": 304.0999999642372,
+            "end": 488.69999998807907,
+            "initiator": "script"
+          },
+          {
+            "url": "http://127.0.0.1:4491/assets/GLTFLoader-BH4jeyTq.js",
+            "start": 304.0999999642372,
+            "end": 488.39999997615814,
+            "initiator": "script"
+          },
+          {
+            "url": "http://127.0.0.1:4491/assets/room-cyclorama-4jZ3G4i_.js",
+            "start": 304.2999999523163,
+            "end": 536,
+            "initiator": "script"
+          },
+          {
+            "url": "http://127.0.0.1:4491/assets/FXAAPass-D6NJvIsW.js",
+            "start": 450.89999997615814,
+            "end": 535.7999999523163,
+            "initiator": "script"
+          },
+          {
+            "url": "http://127.0.0.1:4491/assets/Pass-CL-lXkgP.js",
+            "start": 451.0999999642372,
+            "end": 536.1999999880791,
+            "initiator": "script"
+          },
+          {
+            "url": "http://127.0.0.1:4491/assets/OutputPass-B-7x-KCV.js",
+            "start": 451.0999999642372,
+            "end": 536.3999999761581,
+            "initiator": "script"
+          },
+          {
+            "url": "http://127.0.0.1:4491/assets/SMAAPass-CHxB-4Gy.js",
+            "start": 451.2999999523163,
+            "end": 566.8999999761581,
+            "initiator": "script"
+          },
+          {
+            "url": "http://127.0.0.1:4491/assets/study-assets-CPnA7jzQ.js",
+            "start": 575.5,
+            "end": 613.5,
+            "initiator": "script"
+          },
+          {
+            "url": "http://127.0.0.1:4491/assets/LightingControl-Cbo9T2S6.js",
+            "start": 835.7999999523163,
+            "end": 877,
+            "initiator": "script"
+          },
+          {
+            "url": "http://127.0.0.1:4491/assets/LightingControl-CLDkZjbL.js",
+            "start": 835.8999999761581,
+            "end": 877,
+            "initiator": "script"
+          },
+          {
+            "url": "http://127.0.0.1:4491/assets/lighting-store-BTTG-lb_.js",
+            "start": 835.8999999761581,
+            "end": 877.0999999642372,
+            "initiator": "script"
+          },
+          {
+            "url": "http://127.0.0.1:4491/assets/LightingControl-4xOzwIlE.css",
+            "start": 836,
+            "end": 876.6999999880791,
+            "initiator": "link"
+          }
+        ],
+        "paint": [
+          {
+            "name": "first-paint",
+            "start": 428
+          },
+          {
+            "name": "first-contentful-paint",
+            "start": 428
+          }
+        ]
+      },
+      "resources": [
+        {
+          "name": "http://127.0.0.1:4491/v18/poster/study-afternoon-1440w.webp",
+          "initiatorType": "link",
+          "transferSize": 56582,
+          "encodedBodySize": 56282
+        },
+        {
+          "name": "http://127.0.0.1:4491/fonts/F6-400/F6-400-first.woff2",
+          "initiatorType": "link",
+          "transferSize": 1384,
+          "encodedBodySize": 1084
+        },
+        {
+          "name": "http://127.0.0.1:4491/fonts/F4-400i/F4-400i-first.woff2",
+          "initiatorType": "link",
+          "transferSize": 5220,
+          "encodedBodySize": 4920
+        },
+        {
+          "name": "http://127.0.0.1:4491/fonts/F1-400/F1-400-first.woff2",
+          "initiatorType": "css",
+          "transferSize": 10852,
+          "encodedBodySize": 10552
+        },
+        {
+          "name": "http://127.0.0.1:4491/assets/rolldown-runtime-WkwZ5CU-.js",
+          "initiatorType": "script",
+          "transferSize": 642,
+          "encodedBodySize": 342
+        },
+        {
+          "name": "http://127.0.0.1:4491/assets/vendor-react-D30i__oY.js",
+          "initiatorType": "script",
+          "transferSize": 63258,
+          "encodedBodySize": 62958
+        },
+        {
+          "name": "http://127.0.0.1:4491/assets/space-routes-Cd9pTgUq.js",
+          "initiatorType": "script",
+          "transferSize": 1074,
+          "encodedBodySize": 774
+        },
+        {
+          "name": "http://127.0.0.1:4491/assets/study-assets-Cw3mYjaM.js",
+          "initiatorType": "script",
+          "transferSize": 540,
+          "encodedBodySize": 240
+        },
+        {
+          "name": "http://127.0.0.1:4491/assets/room-c2-BnDfzb7n.js",
+          "initiatorType": "script",
+          "transferSize": 374,
+          "encodedBodySize": 74
+        },
+        {
+          "name": "http://127.0.0.1:4491/assets/v18-routes-BsZCyK8p.js",
+          "initiatorType": "script",
+          "transferSize": 1318,
+          "encodedBodySize": 1018
+        },
+        {
+          "name": "http://127.0.0.1:4491/assets/preload-helper-CRzLMJPS.js",
+          "initiatorType": "script",
+          "transferSize": 1025,
+          "encodedBodySize": 725
+        },
+        {
+          "name": "http://127.0.0.1:4491/assets/index-BnLAaIrG.js",
+          "initiatorType": "script",
+          "transferSize": 4923,
+          "encodedBodySize": 4623
+        },
+        {
+          "name": "http://127.0.0.1:4491/assets/realm-host-D9MSG27W.js",
+          "initiatorType": "script",
+          "transferSize": 9213,
+          "encodedBodySize": 8913
+        },
+        {
+          "name": "http://127.0.0.1:4491/assets/tier-probe-C-fiQlBg.js",
+          "initiatorType": "script",
+          "transferSize": 2764,
+          "encodedBodySize": 2464
+        },
+        {
+          "name": "http://127.0.0.1:4491/assets/demand-frames-DBQuxpUs.js",
+          "initiatorType": "script",
+          "transferSize": 589,
+          "encodedBodySize": 289
+        },
+        {
+          "name": "http://127.0.0.1:4491/assets/gallery-periods-DdNyPZGY.js",
+          "initiatorType": "script",
+          "transferSize": 714,
+          "encodedBodySize": 414
+        },
+        {
+          "name": "http://127.0.0.1:4491/v18/study/desk.glb",
+          "initiatorType": "link",
+          "transferSize": 68094,
+          "encodedBodySize": 67794
+        },
+        {
+          "name": "http://127.0.0.1:4491/v18/study/views.json",
+          "initiatorType": "link",
+          "transferSize": 826,
+          "encodedBodySize": 526
+        },
+        {
+          "name": "http://127.0.0.1:4491/v18/study/book-afternoon-wide.webp",
+          "initiatorType": "link",
+          "transferSize": 62816,
+          "encodedBodySize": 62516
+        },
+        {
+          "name": "http://127.0.0.1:4491/v17/plates/plate-afternoon-wide.webp",
+          "initiatorType": "link",
+          "transferSize": 112830,
+          "encodedBodySize": 112530
+        },
+        {
+          "name": "http://127.0.0.1:4491/assets/browser-graphics-CYVya3bg.js",
+          "initiatorType": "script",
+          "transferSize": 963,
+          "encodedBodySize": 663
+        },
+        {
+          "name": "http://127.0.0.1:4491/assets/vendor-three-webgl-CcGOWWfC.js",
+          "initiatorType": "script",
+          "transferSize": 77119,
+          "encodedBodySize": 76819
+        },
+        {
+          "name": "http://127.0.0.1:4491/assets/vendor-three-core-vz46EHwa.js",
+          "initiatorType": "script",
+          "transferSize": 63148,
+          "encodedBodySize": 62848
+        },
+        {
+          "name": "http://127.0.0.1:4491/assets/v17-desk.realm-BlFcCgXm.js",
+          "initiatorType": "script",
+          "transferSize": 1418,
+          "encodedBodySize": 1118
+        },
+        {
+          "name": "http://127.0.0.1:4491/assets/realm-model-CMjVglz6.js",
+          "initiatorType": "script",
+          "transferSize": 1603,
+          "encodedBodySize": 1303
+        },
+        {
+          "name": "http://127.0.0.1:4491/assets/meshopt-decoder-DDLmvpjg.js",
+          "initiatorType": "script",
+          "transferSize": 7106,
+          "encodedBodySize": 6806
+        },
+        {
+          "name": "http://127.0.0.1:4491/assets/GLTFLoader-BH4jeyTq.js",
+          "initiatorType": "script",
+          "transferSize": 14402,
+          "encodedBodySize": 14102
+        },
+        {
+          "name": "http://127.0.0.1:4491/assets/room-cyclorama-4jZ3G4i_.js",
+          "initiatorType": "script",
+          "transferSize": 2420,
+          "encodedBodySize": 2120
+        },
+        {
+          "name": "http://127.0.0.1:4491/assets/FXAAPass-D6NJvIsW.js",
+          "initiatorType": "script",
+          "transferSize": 2303,
+          "encodedBodySize": 2003
+        },
+        {
+          "name": "http://127.0.0.1:4491/assets/Pass-CL-lXkgP.js",
+          "initiatorType": "script",
+          "transferSize": 666,
+          "encodedBodySize": 366
+        },
+        {
+          "name": "http://127.0.0.1:4491/assets/OutputPass-B-7x-KCV.js",
+          "initiatorType": "script",
+          "transferSize": 1271,
+          "encodedBodySize": 971
+        },
+        {
+          "name": "http://127.0.0.1:4491/assets/SMAAPass-CHxB-4Gy.js",
+          "initiatorType": "script",
+          "transferSize": 37677,
+          "encodedBodySize": 37377
+        },
+        {
+          "name": "http://127.0.0.1:4491/assets/study-assets-CPnA7jzQ.js",
+          "initiatorType": "script",
+          "transferSize": 403,
+          "encodedBodySize": 103
+        },
+        {
+          "name": "http://127.0.0.1:4491/assets/LightingControl-Cbo9T2S6.js",
+          "initiatorType": "script",
+          "transferSize": 361,
+          "encodedBodySize": 61
+        },
+        {
+          "name": "http://127.0.0.1:4491/assets/LightingControl-CLDkZjbL.js",
+          "initiatorType": "script",
+          "transferSize": 1653,
+          "encodedBodySize": 1353
+        },
+        {
+          "name": "http://127.0.0.1:4491/assets/lighting-store-BTTG-lb_.js",
+          "initiatorType": "script",
+          "transferSize": 2188,
+          "encodedBodySize": 1888
+        },
+        {
+          "name": "http://127.0.0.1:4491/assets/LightingControl-4xOzwIlE.css",
+          "initiatorType": "link",
+          "transferSize": 957,
+          "encodedBodySize": 657
+        }
+      ]
+    },
+    "firstFrameForMedianMs": 1232.2999999523163
+  }
+]

@@ -16,11 +16,36 @@ function applyRealmBoot() {
   if (new URLSearchParams(location.search).get('v18') !== '1' || !realmScreen(location.hash, location.search)) return;
   root.dataset.v18Realm = '';
   for (const [role, color] of Object.entries(palettes[root.dataset.period])) root.style.setProperty('--realm-' + role, color);
+  const poster = pickPoster(posterManifest, root.dataset.period, matchMedia('(max-width: 760px)').matches);
+  if (poster) {
+    const link = document.createElement('link');
+    link.rel = 'preload'; link.as = 'image'; link.href = poster.src;
+    link.fetchPriority = 'high';
+    document.head.append(link);
+  }
   for (const path of bootFonts) {
     const link = document.createElement('link');
     link.rel = 'preload'; link.as = 'font'; link.type = 'font/woff2'; link.crossOrigin = 'anonymous';
     link.href = './fonts/' + path;
+    link.fetchPriority = 'high';
     document.head.append(link);
+  }
+}
+
+function startPageModules(template) {
+  function start() {
+    document.head.append(...template.content.querySelectorAll('link'));
+    const script = document.createElement('script');
+    script.type = 'module';
+    script.crossOrigin = 'anonymous';
+    script.src = template.content.querySelector('script').src;
+    document.head.append(script);
+    template.remove();
+  }
+  if (document.documentElement.hasAttribute('data-v18-realm') && !document.hidden) {
+    requestAnimationFrame(() => setTimeout(start, 0));
+  } else {
+    start();
   }
 }
 
@@ -31,17 +56,36 @@ export default defineConfig({
     transformIndexHtml: {
       order:'pre',
       handler(html) {
+        const serif = faces['F1-400'].firstScreen;
+        const serifFace = `@font-face{font-family:"V18 Serif";font-weight:400;font-display:swap;src:url("./fonts/${serif.path}") format("woff2");unicode-range:${serif.ranges.join(',')}}`;
+        const posterManifest = JSON.parse(read('./public/v18/poster/posters.v1.json'));
         const code = [`const periods=${JSON.stringify(periods)};`, galleryTime, galleryBackground, initGalleryClock,
           `const palettes=${JSON.stringify(palettes)};const bootFonts=${JSON.stringify(bootFonts)};`,
-          realmScreen, applyRealmBoot, 'initGalleryClock();applyRealmBoot();'].join('\n');
-        const posterManifest = JSON.parse(read('./public/v18/poster/posters.v1.json'));
-        const poster = [pickPoster, attachPoster,
-          `if(document.documentElement.hasAttribute('data-v18-realm')) window.v18Poster=attachPoster(document.querySelector('[data-v18-poster]'),${JSON.stringify(posterManifest)});`].join('\n');
+          `const posterManifest=${JSON.stringify(posterManifest)};`, pickPoster, attachPoster, realmScreen, applyRealmBoot,
+          `initGalleryClock();applyRealmBoot();if(document.documentElement.hasAttribute('data-v18-realm'))window.attachRealmPoster=()=>attachPoster(document.querySelector('[data-v18-poster]'),posterManifest);`].join('\n');
+        const poster = 'if(window.attachRealmPoster) window.v18Poster=window.attachRealmPoster();';
         return html.replace('<!-- gallery-clock -->', `<script>{${code}}</script>`)
-          .replace('<!-- realm-critical-css -->', () => `<style>${read('./src/realms/first-screen.css')}</style>`)
+          .replace('<!-- realm-critical-css -->', () => `<style>${serifFace}\n${read('./src/realms/first-screen.css')}</style>`)
           .replace('<!-- realm-poster -->', () => `<script>{${poster}}</script>`);
       }
     }
+  }, {
+    name: 'paint-static-realm-before-hydration',
+    apply: 'build',
+    transformIndexHtml: {
+      order: 'post',
+      handler(html) {
+        // Move Vite's own entry and preload hints together. Its import graph,
+        // crossorigin mode and deployment-relative asset URLs stay intact.
+        const modules = [];
+        const page = html.replace(/<script type="module"[^>]* src="[^"]+"[^>]*><\/script>|<link rel="modulepreload"[^>]*>/g, tag => {
+          modules.push(tag);
+          return '';
+        });
+        if (modules.filter(tag => tag.startsWith('<script')).length !== 1) throw Error('Expected one page entry');
+        return page.replace('</body>', () => `<template id="page-modules">${modules.join('')}</template><script>(${startPageModules})(document.getElementById('page-modules'))</script></body>`);
+      },
+    },
   }, {
     name: 'first-screen-static-imports',
     generateBundle(_options, bundle) {

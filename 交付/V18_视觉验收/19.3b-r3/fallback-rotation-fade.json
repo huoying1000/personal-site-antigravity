@@ -1,0 +1,38 @@
+{
+  "noScript": {
+    "visible": true,
+    "focused": true,
+    "target": "http://127.0.0.1:4491/stories.html",
+    "http": 200,
+    "textLength": 660
+  },
+  "orientation": {
+    "before": [
+      "/v18/study/desk.glb",
+      "/v18/study/views.json",
+      "/v17/plates/plate-night-narrow.webp",
+      "/v18/study/book-night-narrow.webp"
+    ],
+    "after": [
+      "/v18/study/desk.glb",
+      "/v18/study/views.json",
+      "/v17/plates/plate-night-narrow.webp",
+      "/v18/study/book-night-narrow.webp",
+      "/v17/plates/plate-night-wide.webp",
+      "/v18/study/book-night-wide.webp"
+    ],
+    "resizedMatchesDirect": true
+  },
+  "fade": [
+    {
+      "type": "transitionstart",
+      "elapsedMs": 0,
+      "at": 424.19999998807907
+    },
+    {
+      "type": "transitionend",
+      "elapsedMs": 400,
+      "at": 825.2999999523163
+    }
+  ]
+}
