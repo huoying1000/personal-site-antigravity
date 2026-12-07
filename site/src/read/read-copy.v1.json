@@ -1,0 +1,26 @@
+{
+  "schema": "v18/read-copy@1",
+  "magazine": {
+    "title": "随意走走",
+    "subtitle": "A Notebook in Three Rooms",
+    "kicker": "纸本",
+    "toc": "目录",
+    "feature": "本期主篇",
+    "people": "人物档案馆",
+    "modes": { "section": "按栏目", "time": "按时间", "scatter": "散页" },
+    "modesLabel": "排列方式",
+    "phoneHint": "竖着读是单页，横过来是对开。",
+    "back": "回到房间",
+    "retry3d": "重试 3D",
+    "count": "篇"
+  },
+  "faults": {
+    "nowebgl": { "line": "这台设备暂时看不了立体的房间，内容都在，换成纸本来读。", "actions": [["read", "开始阅读"]] },
+    "contextlost": { "line": "画面刚刚停了一下，你看到的内容都还在。", "actions": [["retry3d", "重试 3D"], ["read", "继续阅读"]] },
+    "assets404": { "line": "这个房间的东西没有送到，先看纸本版吧。", "actions": [["read", "继续阅读"], ["retry", "再试一次"]] },
+    "manifest404": { "line": "目录没有加载出来，先从这几篇读起。", "actions": [["retry", "再试一次"]], "pieces": ["C2-NOW-02", "C2-THOUGHT-01", "C2-TRAVEL-01"] }
+  },
+  "audio": { "unavailable": "声音暂时不可用" },
+  "inapp": { "line": "在浏览器中打开可看到完整的立体空间", "action": "知道了" },
+  "reducedWait": "正在走过去…"
+}
