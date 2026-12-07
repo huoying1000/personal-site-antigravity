@@ -214,7 +214,7 @@
     "verificationReport": "交付/V17_终审总检/v17_final_compliance_audit.json",
     "summary": "交付/V17_GateE_立体沉浸终审与发布授权简报.md"
   },
-  "next": "🔁【接力卡 · 19.3a → 19.3b】\n- 刚完成：19.3a 已验收并推送 5a9588f。UTF-8 通用门禁 61 PASS／4 N/A／0 FAIL，既有快照散列一致。\n- 下一步找：Codex\n- 模型与强度：gpt-6.2-sol / high\n- 复制下面这段发给它：\n  「按卷二 19.3b 制作七时段首屏及 DOM 文字层，按 S-3 生成九张与 R1 并排图后提交审美复核材料。」\n- 需要一起给它的文件：卷二规划书、R1/R2 原型、交付/V18_视觉验收/19.3a-r2/static-gate-utf8.md\n- 你（作者）需要做的事：等 Claude 复核通过后看样。",
+  "next": "🔁【接力卡 · 19.3b-W1】\n- 刚完成：返工 3 与 W1 的完整候选通过 42/42，候选提交 9b11acc。\n- 下一步找：作者本人\n- 模型与强度：不用切换\n- 复制下面这段发给它：\n  「复看仓库中 19.3b-W1 的截图与对比度；确认通过后进入 19.4a。」\n- 需要一起给它的文件：仓库交付/V18_视觉验收/19.3b-W1/\n- 你（作者）需要做的事：从仓库复看 19.3b-W1。",
   "scope": "Windows 本机生产构建、回环预览和 codex/v17-immersion 工作分支",
   "v17": {
     "sourceSha": "ca7419cae72b75e431ecc228fd78f698eac82394",
@@ -487,10 +487,10 @@
     "constitutionBlob": "6d25e8602b6de4fdd4ecb1161bd7d5e47ac7b005",
     "branch": "codex/v18-realms",
     "volume": "卷二",
-    "stage": "19.3a-r2",
-    "stageStatus": "done",
-    "lastCommit": "5a9588fd4cb465084742ab126d34761d1d2a279a",
-    "lastSnapshot": "V18_19.3a-r2_first-screen",
+    "stage": "19.3b-W1",
+    "stageStatus": "waiting_author",
+    "lastCommit": "9b11acca7b2befc66109cb645d0c93e81ba2c17b",
+    "lastSnapshot": "V18_19.3b-W1_三处对比度候选.zip",
     "codexModel": "gpt-6.2-astra",
     "codexEffort": "high",
     "gates": {
@@ -507,8 +507,8 @@
       "G3": true,
       "G4": true,
       "G5": null,
-      "distMB": 27.59259,
-      "v18IncrementGB": 0.173316984,
+      "distMB": 28.079055,
+      "v18IncrementGB": 0.305155429,
       "cDriveDeltaMB": 0.0,
       "INV-06": true,
       "INV-07": true
@@ -519,7 +519,7 @@
       "b0GitPackBytes": 137413632,
       "b0At": "2026-12-06T15:46:36+08:00"
     },
-    "blockers": [],
+    "blockers": ["19.3b-W1 42/42，候选待作者从仓库复看；通过即开 19.4a。"],
     "materials": {
       "lighttable": "未开始",
       "artifacts": "未开始",
@@ -537,7 +537,7 @@
       "minutesUsed": 185,
       "estimateWeeks": null
     },
-    "relayCard": "🔁【接力卡 · 19.3a → 19.3b】\n- 刚完成：19.3a 已验收并推送 5a9588f。UTF-8 通用门禁 61 PASS／4 N/A／0 FAIL，既有快照散列一致。\n- 下一步找：Codex\n- 模型与强度：gpt-6.2-sol / high\n- 复制下面这段发给它：\n  「按卷二 19.3b 制作七时段首屏及 DOM 文字层，按 S-3 生成九张与 R1 并排图后提交审美复核材料。」\n- 需要一起给它的文件：卷二规划书、R1/R2 原型、交付/V18_视觉验收/19.3a-r2/static-gate-utf8.md\n- 你（作者）需要做的事：等 Claude 复核通过后看样。",
+    "relayCard": "🔁【接力卡 · 19.3b-W1】\n- 刚完成：返工 3 与 W1 的完整候选通过 42/42，候选提交 9b11acc。\n- 下一步找：作者本人\n- 模型与强度：不用切换\n- 复制下面这段发给它：\n  「复看仓库中 19.3b-W1 的截图与对比度；确认通过后进入 19.4a。」\n- 需要一起给它的文件：仓库交付/V18_视觉验收/19.3b-W1/\n- 你（作者）需要做的事：从仓库复看 19.3b-W1。",
     "fontCompare": {
       "path": "交付/V18_视觉验收/18.3b-r1/font-compare.webp",
       "sha256": "2493d5bc9e07090a78c93cf5e24b134139c14d10dc3ee1c22cb80e81a2e5d542",
