@@ -13,7 +13,7 @@ export default function FaultPage({ kind = 'nowebgl', onAction = () => {}, title
   const fault = copy.faults[kind] ?? copy.faults.nowebgl;
   const own = useRef(null);
   const ref = titleRef ?? own;
-  useEffect(() => { ensureReadFonts(['F1-400']); }, []);
+  useEffect(() => { ensureReadFonts(['F6-400', 'F1-400']); }, []);
   useEffect(() => { if (autoFocus) ref.current?.focus({ preventScroll: true }); }, [kind]);
   const list = kind === 'manifest404' ? pieces(sections, fault.pieces) : [];
   return (

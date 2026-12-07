@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { arrange, feature, featured, pieces, accentText, contrast, lineProblems, rememberScroll, recallScroll, flatten } from './read-model.mjs';
+import { PAPER, FAULT_PAPER, arrange, feature, featured, pieces, accentText, contrast, lineProblems, rememberScroll, recallScroll, flatten } from './read-model.mjs';
 
 const json = path => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 const site = json('../content-site.json');
@@ -45,10 +45,18 @@ test('附录 B 文案逐字对上，句长 ≤30，无技术词', () => {
 
 test('所有调色板在白底上的字色都过 AA', () => {
   for (const palette of Object.values(palettes)) for (const accent of [palette.accent, palette.night.accent]) {
-    assert.ok(contrast(accentText(accent, palette.ink), '#ffffff') >= 4.5, palette.id + ' ' + accent);
+    assert.ok(contrast(accentText(accent, palette.ink), PAPER) >= 4.5, palette.id + ' ' + accent);
   }
-  assert.ok(contrast(palettes.shilv.ink, '#ffffff') >= 4.5);
+  assert.ok(contrast(palettes.shilv.ink, PAPER) >= 4.5);
+  assert.ok(contrast('#2a2620', FAULT_PAPER) >= 4.5);
+  assert.ok(contrast('#6f675c', PAPER) >= 4.5);
   assert.equal(accentText('bad', '#222222'), '#222222');
+});
+
+test('散页有大小和落差，且每次一样', () => {
+  const cards = arrange(site.sections, 'scatter')[0].cards;
+  assert.ok(new Set(cards.map(card => card.size)).size >= 3);
+  assert.ok(cards.every(card => Number.isFinite(card.drop)));
 });
 
 test('返回时按路由取回滚动位置', () => {

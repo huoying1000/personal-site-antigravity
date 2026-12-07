@@ -12,7 +12,7 @@ export function arrange(sections, mode) {
   if (mode === 'scatter') {
     const cards = flatten(sections);
     // 固定洗牌：同一份内容每次排出来一样，避免回来时找不到刚才那张。
-    const keyed = cards.map(card => [hash(card.piece_id), card]).sort((a, b) => a[0] - b[0]).map(([, card], i) => ({ ...card, tilt: ((hash(card.piece_id + i) % 5) - 2) * 0.6 }));
+    const keyed = cards.map(card => [hash(card.piece_id), card]).sort((a, b) => a[0] - b[0]).map(([, card], i) => ({ ...card, tilt: ((hash(card.piece_id + i) % 5) - 2) * 0.6, size: ['s', 'm', 'l', 'm'][hash(card.piece_id + 'size') % 4], drop: (hash(card.piece_id + 'drop') % 4) * 8 }));
     return [{ id: 'scatter', name: null, cards: keyed }];
   }
   return sections.map(section => ({ ...section, cards: section.cards.map(card => ({ ...card, section: section.id, sectionName: section.name })) }));
@@ -47,7 +47,9 @@ export function contrast(a, b) {
   return (x + .05) / (y + .05);
 }
 // accent 只在过 AA 时才拿来当字色，否则字用墨色，accent 退到线和底纹。
-export function accentText(accent, ink, paper = '#ffffff') {
+export const PAPER = '#fbfaf6';
+export const FAULT_PAPER = '#f7f1e3';
+export function accentText(accent, ink, paper = PAPER) {
   return /^#[0-9a-f]{6}$/i.test(accent || '') && contrast(accent, paper) >= 4.5 ? accent : ink;
 }
 
