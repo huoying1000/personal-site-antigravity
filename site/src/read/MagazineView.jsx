@@ -48,7 +48,7 @@ export default function MagazineView({
   }, [route]);
 
   const card = (item, i) => (
-    <li key={item.piece_id} className="v18-card" style={item.tilt ? { '--tilt': item.tilt + 'deg' } : undefined}>
+    <li key={item.piece_id} className="v18-card" data-size={item.size} style={item.tilt != null ? { '--tilt': item.tilt + 'deg', '--drop': item.drop + 'px' } : undefined}>
       <a href={'#/content/' + item.piece_id}>
         <span className="v18-meta"><span className="v18-num">{mode === 'section' ? pad(i + 1) : day(item.date)}</span>{mode !== 'section' && <span>{item.sectionName}</span>}</span>
         <span className="v18-card-title">{item.title}</span>
@@ -61,10 +61,12 @@ export default function MagazineView({
     <div className="v18-magazine" ref={scroller} style={{ '--mag-accent': accent, '--mag-accent-ink': accentInk, '--mag-ink': ink }}>
       <p className="v18-mag-hint">{text.phoneHint}</p>
       <article className="v18-spread" aria-labelledby="v18-mag-title">
-        <header className="v18-page v18-page-left">
-          <p className="v18-kicker"><span className="v18-num">{pad(total)}</span> {text.count} · {text.kicker}</p>
-          <h1 id="v18-mag-title" ref={title} tabIndex={-1}>{text.title}</h1>
-          <p className="v18-subtitle" lang="en">{text.subtitle}</p>
+        <div className="v18-page v18-page-left">
+          <header className="v18-mast">
+            <p className="v18-kicker"><span className="v18-num">{pad(total)}</span> {text.count} · {text.kicker}</p>
+            <h1 id="v18-mag-title" ref={title} tabIndex={-1}>{text.title}</h1>
+            <p className="v18-subtitle" lang="en">{text.subtitle}</p>
+          </header>
           <nav aria-label={text.toc} className="v18-toc">
             <ol>
               {sections.map((section, i) => (
@@ -79,7 +81,7 @@ export default function MagazineView({
             {onBack && <button type="button" className="v18-textbtn" onClick={onBack}>{text.back}</button>}
             {onRetry3d && <button type="button" className="v18-textbtn" onClick={onRetry3d}>{text.retry3d}</button>}
           </p>
-        </header>
+        </div>
         <section className="v18-page v18-page-right" aria-label={text.feature}>
           <a className="v18-feature" href={'#/content/' + lead.piece_id}>
             <span className="v18-meta"><span>{text.feature}</span><span>{lead.sectionName}</span><span className="v18-num">{lead.date.replaceAll('-', '.')}</span></span>
@@ -93,7 +95,7 @@ export default function MagazineView({
           <ol className="v18-picks">
             {picks.map(item => (
               <li key={item.piece_id}><a href={'#/content/' + item.piece_id}>
-                <span className="v18-meta"><span>{item.sectionName}</span></span>
+                <span className="v18-meta"><span className="v18-num">{day(item.date)}</span><span>{item.sectionName}</span></span>
                 <span className="v18-card-title">{item.title}</span>
               </a></li>
             ))}
