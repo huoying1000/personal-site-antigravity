@@ -2,6 +2,7 @@ import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {FX, parseEffects, createSteam, createClock} from './effects.mjs';
 import {buildAtlas, lightsFromPeriod, createLightmapUniforms, attachLightmap, sunDirection, windowDrift} from './lightmap.mjs';
 
 // V18 20.1a · 境一书房「穿过书架」. Real 3D: the modelled room, desk, lamp and two Rijksmuseum prints,
@@ -131,9 +132,6 @@ export const studyCModule = {
       signal.throwIfAborted();
       ledger.track('texture', tex);
       attachLightmap(atlas, tex, lmUniforms, setup.lightmap.ao);
-      // The window pattern drifts a few millimetres; the host draws on demand, so a 1 fps heartbeat redraws it.
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && query.get('drift') !== '0')
-        beat = setInterval(() => { if (!disposed && !document.hidden && host.active?.id === 'study') draw(); }, 1000);
     }
 
     // Sunbeam dust along the window shaft.
@@ -154,6 +152,25 @@ export const studyCModule = {
       const m = ledger.track('material', new T.PointsMaterial({map: dot, size: setup.dust.size, transparent: true,
         opacity: setup.dust.opacity, blending: T.AdditiveBlending, depthWrite: false}));
       const dust = new T.Points(g, m); dust.frustumCulled = false; scene.add(dust);
+    }
+
+    // Tea steam and wall clock (20.1b step 2). Not in the 20.1a fixed-afternoon mode (?lm=off).
+    // Still under reduced motion, a restricted tier (lite/read/save-data) or ?steam=still / ?clock=freeze.
+    const restricted = () => host.tier === 'lite' || host.tier === 'read' || !!navigator.connection?.saveData;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const fx = mode === 'off' ? {steam: 'off', clock: 'off', steamLive: false, clockLive: false} : parseEffects(globalThis.location?.search, {reduced, restricted: restricted()});
+    const steam = fx.steam !== 'off' ? createSteam(ledger) : null;
+    if (steam) scene.add(steam.points);
+    const clock = fx.clock !== 'off' ? createClock(ledger) : null;
+    if (clock) { scene.add(clock.mesh); clock.update(new Date(), fx.clockLive); }
+    const drifting = baked && !reduced && query.get('drift') !== '0';
+    // The host draws on demand: one heartbeat (200 ms with live steam, else 1 s) redraws what moves.
+    if (drifting || fx.steamLive || fx.clockLive) {
+      beat = setInterval(() => {
+        if (disposed || document.hidden || host.active?.id !== 'study' || restricted()) return;
+        const changed = clock && fx.clockLive ? clock.update(new Date(), true) : false;
+        if (fx.steamLive || drifting || changed) draw();
+      }, fx.steamLive ? 200 : 1000);
     }
 
     // Foreground defocus targets.
@@ -179,6 +196,7 @@ export const studyCModule = {
     const fgPlane = new T.Mesh(quad, composite);
     fgPlane.frustumCulled = false; fgPlane.renderOrder = 1e6; scene.add(fgPlane);
 
+    const gapAdd = +query.get('gapr') || 0; // acceptance preview only: opens the right bookcase gap onto the cup
     const camera = new T.PerspectiveCamera(34, 1, .05, 30);
     let push = 0, direction = 1;
     const target = new T.Vector3(), right = new T.Vector3(), clear = new T.Color();
@@ -220,8 +238,10 @@ export const studyCModule = {
       camera.lookAt(target);
       camera.updateProjectionMatrix();
       if (gapL) gapL.position.x = spec.gapShift[0];
-      if (gapR) gapR.position.x = spec.gapShift[1];
+      if (gapR) gapR.position.x = spec.gapShift[1] + gapAdd;
       renderForeground(width, height);
+      if (steam) { steam.uniforms.uTime.value = fx.steamLive && !restricted() ? performance.now() / 1000 : FX.steam.stillTime;
+        steam.uniforms.uPx.value = height * Math.min(globalThis.devicePixelRatio || 1, 2) * .5 * camera.projectionMatrix.elements[5]; }
       if (baked && query.get('drift') !== '0') windowDrift(performance.now() / 1000, lmUniforms.uWinShift.value);
       host.pipeline.render(scene, camera, shadowKey, width, height);
       return canvas;

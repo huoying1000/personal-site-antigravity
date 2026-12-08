@@ -73,10 +73,12 @@ async def case(browser, period, w, h, dpr, reduced, shots):
     out["secondFocus"] = await page.evaluate("document.activeElement?.getAttribute('data-focus-key')")
     await page.keyboard.press("Enter")
     await page.wait_for_function("location.hash.endsWith('/conservatory')", timeout=8000)
-    await page.wait_for_function("window.__v18Debug.realmHost().state === 'LIVE_IDLE' || window.__v18Debug.realmHost().state === 'READ_ONLY'", timeout=30000)
+    # 20.1b: the conservatory is an unbuilt room, so Enter opens the visible placeholder page (host state HIDDEN behind it, focus on its h1);
+    # the old wait for LIVE_IDLE/READ_ONLY could never be true there. Wait for that page instead; every later assertion is unchanged.
+    await page.wait_for_function("(() => { const p = document.querySelector('.v18-placeholder'); return !!p && p.getClientRects().length > 0 && getComputedStyle(p).visibility !== 'hidden'; })()", timeout=30000)
     await page.wait_for_timeout(800)
     await save(page, folder, "c4-paper-switch-conservatory", w)
-    out["afterEnter"] = await page.evaluate("({hash: location.hash, realm: window.__v18Debug.realmHost().realm, focus: document.activeElement?.getAttribute('data-focus-key') || document.activeElement?.tagName})")
+    out["afterEnter"] = await page.evaluate("({placeholderVisible: !!document.querySelector('.v18-placeholder')?.getClientRects().length, hash: location.hash, realm: window.__v18Debug.realmHost().realm, focus: document.activeElement?.getAttribute('data-focus-key') || document.activeElement?.tagName})")
     await page.go_back()
     await page.wait_for_function("location.hash.endsWith('/study')", timeout=8000)
     await page.wait_for_timeout(1500)
@@ -84,7 +86,7 @@ async def case(browser, period, w, h, dpr, reduced, shots):
     await save(page, folder, "c4-return-focus-study", w)
     await ctx.close()
     normal = not reduced
-    out["pass"] = bool(out["entryReachable"] and out["afterEnter"]["hash"].endswith("/conservatory")
+    out["pass"] = bool(out["entryReachable"] and out["afterEnter"]["hash"].endswith("/conservatory") and out["afterEnter"]["placeholderVisible"]
                        and out["afterBack"]["hash"].endswith("/study") and out["afterBack"]["focus"] not in (None, "BODY")
                        and out["maxTextMovePx"] == 0
                        and ((normal and out["overlapFrames"] <= 1) or (not normal and out["posterGoneMs"] is not None and out["posterGoneMs"] <= 17)))

@@ -17,7 +17,7 @@ async def shot(browser, mode, period, w, h, dpr, out, extra="", name=None):
     page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
     await page.clock.install(time=rig.PERIOD_TIME[period]); await page.clock.resume()
     t0 = time.time()
-    await page.goto(f"{rig.URL}?v18=1&debug=1&grade=cinema&lm={mode}&lp={period}&drift=0{extra}#/study", wait_until="load")
+    await page.goto(f"{rig.URL}?v18=1&debug=1&grade=cinema&lm={mode}&lp={period}&drift=0{"" if "steam=" in extra else "&steam=still"}{"" if "clock=" in extra else "&clock=freeze"}{extra}#/study", wait_until="load")
     await page.wait_for_selector("canvas[data-v18-first-frame] + .realm-poster[data-revealed]", state="attached", timeout=30000)
     ms = int((time.time() - t0) * 1000)
     await page.wait_for_timeout(900)

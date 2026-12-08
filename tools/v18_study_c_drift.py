@@ -15,7 +15,7 @@ async def frames(browser, drift, gap_ms):
     ctx = await browser.new_context(viewport={"width": 1440, "height": 900}, service_workers="block")
     page = await ctx.new_page()
     await page.clock.install(time=rig.PERIOD_TIME["afternoon"]); await page.clock.resume()
-    await page.goto(f"{rig.URL}?v18=1&debug=1&grade=cinema{'' if drift else '&drift=0'}#/study", wait_until="load")
+    await page.goto(f"{rig.URL}?v18=1&debug=1&grade=cinema&steam=off&clock=off{'' if drift else '&drift=0'}#/study", wait_until="load")
     await page.wait_for_selector("canvas[data-v18-first-frame] + .realm-poster[data-revealed]", state="attached", timeout=30000)
     await page.evaluate(HIDE); await page.wait_for_timeout(1200)
     shots = []

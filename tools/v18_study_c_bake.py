@@ -41,6 +41,7 @@ async def main():
     ap.add_argument("--ao", type=int, default=32); ap.add_argument("--aomax", type=float, default=.7)
     ap.add_argument("--depth", type=int, default=4096)
     ap.add_argument("--out", default=str(SITE / "public/v18/study-c"))
+    ap.add_argument("--export-atlas", default="", help="write the runtime atlas (world positions, normals, UV2) as JSON for the Blender baker and stop")
     ap.add_argument("--only", default="", help="also bake the per-period sun maps of these periods (comma list; the 20.1b trial baked all seven and rejected them)")
     a = ap.parse_args()
     rig.env()
@@ -72,6 +73,10 @@ async def main():
         await page.goto("http://bake.test/bake.html")
         await page.wait_for_function("window.bakeReady === true", timeout=20000)
         print("renderer:", await rig.renderer_info(page))
+        if a.export_atlas:
+            ex = await page.evaluate("cfg => window.exportAtlas(cfg)", {"size": a.size, "glb": "/v18/study-c/study-c.glb", "fg": scene["nodes"]["foreground"] + ["Lamp_Shade"]})
+            Path(a.export_atlas).parent.mkdir(parents=True, exist_ok=True); Path(a.export_atlas).write_text(json.dumps(ex), encoding="utf8")
+            print("atlas exported:", a.export_atlas, len(ex["meshes"]), "meshes"); await browser.close(); return
         cfg = {"size": a.size, "glb": "/v18/study-c/study-c.glb", "fg": scene["nodes"]["foreground"] + ["Lamp_Shade"], "sunDirs": want, "aoCount": a.ao, "aoMax": a.aomax,
                "depthRes": a.depth, "center": [0, 1.5, -.5], "extent": 4.4}
         res = await page.evaluate("cfg => window.bake(cfg)", cfg)

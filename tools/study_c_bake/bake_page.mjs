@@ -86,4 +86,20 @@ window.bake = async cfg => {
   out.ao = {B: b64(B), A: b64(W)};
   return out;
 };
+// Export the runtime atlas (world-space positions, normals, UV2) so another baker (Blender) works on identical geometry and charts.
+window.exportAtlas = async cfg => {
+  const {size, glb, fg} = cfg;
+  const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(glb);
+  const root = gltf.scene; root.updateMatrixWorld(true);
+  const atlas = buildAtlas(root, {size, fg});
+  const shell = /^(Room_|Lamp_Shade|Lamp_Bulb|FG_)/, aoShell = /^(Room_Outside|Lamp_Shade|Lamp_Bulb|FG_)/;
+  const f32 = a => b64(new Uint8Array(new Float32Array(a).buffer));
+  const meshes = atlas.meshes.map(m => {
+    const g = m.geometry, pos = g.attributes.position, nrm = g.attributes.normal, uv1 = g.attributes.uv1, v = new T.Vector3(), n = new T.Vector3(), nm = new T.Matrix3().getNormalMatrix(m.matrixWorld);
+    const P = new Float32Array(pos.count * 3), N = new Float32Array(pos.count * 3);
+    for (let i = 0; i < pos.count; i++) { v.fromBufferAttribute(pos, i).applyMatrix4(m.matrixWorld); P.set([v.x, v.y, v.z], i * 3); n.fromBufferAttribute(nrm, i).applyMatrix3(nm).normalize(); N.set([n.x, n.y, n.z], i * 3); }
+    return {name: m.name, count: pos.count, pos: f32(P), nrm: f32(N), uv1: f32(uv1.array), sunOcc: !shell.test(m.name), aoOcc: !aoShell.test(m.name)};
+  });
+  return {size, atlas: {density: atlas.density, charts: atlas.charts, constUV: atlas.constUV}, meshes};
+};
 window.bakeReady = true;

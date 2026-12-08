@@ -69,6 +69,19 @@ def main():
     add("C4 焦点：进花房并返回，焦点落回入口（360/390 触摸、1440 鼠标）", "；".join(f"{w}px 焦点 {v['focusAfterBack']['text']}" for w, v in i["B_route"].items()), "路由+焦点", all(v["pass"] for v in i["B_route"].values()))
     add("转向 390↔844×390、360↔780×360", "；".join(f"{w}px 竖屏帧返回 RMSE {v['rmse_portrait_vs_return']}" for w, v in i["C_rotate"].items()), "切 pose、可恢复", all(v["pass"] for v in i["C_rotate"].values()))
     add("首访静音", f"AudioContext {i['D_audio']['audioContexts'] or '未创建'} · 播放中 <audio> {i['D_audio']['audios']}", "无声", not i["D_audio"]["audios"])
+    if (ev / "c4/metrics/c4-focus.json").is_file():  # 20.1b补齐卡：真实键盘 Tab/Enter/Back，dusk/afternoon × 390/1440 × 正常/减动态
+        c4 = J(ev / "c4/metrics/c4-focus.json")["rows"]
+        add("C4 键盘焦点（真实 Tab/Enter/Back；占位页可见后等待）", f"{sum(1 for r in c4 if r['pass'])}/{len(c4)} 场景；返回后焦点均落回入口 {sorted({r['afterBack']['focus'] for r in c4 if 'afterBack' in r})}", "8/8", all(r["pass"] for r in c4),
+            "tools/v18_c4_focus.py 仅把『等 LIVE_IDLE/READ_ONLY』改为『等 .v18-placeholder 可见』，断言不变")
+    if (ev / "fx/fx.json").is_file():
+        fx = J(ev / "fx/fx.json")["rows"]
+        add("茶汽 + 挂钟：实时变化 / 减动态静止 / 受限(lite)静止 / 隐藏页静止 / Poster 开关两次加载逐像素一致", "；".join(f"{r['case']} 钟{r.get('clockChangedPx','-')}px 汽{r.get('steamChangedPx','-')}px" for r in fx), "该动才动，该静必静", all(r["pass"] for r in fx))
+    bc = ev.parent / "blender/compare.json"
+    if (ev / "blender/ao0.7/compare.json").is_file(): bc = ev / "blender/ao0.7/compare.json"
+    if bc.is_file() and (bc.parent.parent / "blender-view.json" if bc.parent.name.startswith("ao") else bc.parent / "blender-view.json").is_file():
+        v = J(bc.parent.parent / "blender-view.json" if bc.parent.name.startswith("ao") else bc.parent / "blender-view.json"); cmp_ = J(bc)
+        add("Blender 4.5.17 / Cycles 单套 UV2 烘焙（等价性，不替换已发布图）", f"{KB(cmp_['bytes'])}（Chromium 版 {KB(cmp_['chromiumBytes'])}）；R 与 Chromium 朝光面不一致 {cmp_['R_sun']['binaryDisagree'] * 100:.1f}%，B 相关 {cmp_['B_ao']['corr']}；对实时阴影基准整帧均差 noon/dusk/night：Chromium {v['noon']['chromiumVsRt']}/{v['dusk']['chromiumVsRt']}/{v['night']['chromiumVsRt']}，Blender {v['noon']['ao07']['vsRt']}/{v['dusk']['ao07']['vsRt']}/{v['night']['ao07']['vsRt']}", "保住画面、预算、窗口独立", None,
+            "记录：未替换发布的 lightmap-one.webp；Blender AO 更暗（均值 0.82 对 0.95），窗口仍为运行时解析")
     g = run("node scripts/protected-guard.mjs", SITE).strip().splitlines()[-1:] or [""]
     add("INV-01 受保护文件", g[0].replace("[protected-guard] ", ""), "160/160", "160/160 OK" in g[0])
     bl = (ev / "build.log").read_text(encoding="utf8", errors="replace")
