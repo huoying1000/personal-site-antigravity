@@ -3,6 +3,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {FX, parseEffects, createSteam, createClock} from './effects.mjs';
+import {LAMP, lampLevel, INTRO, introBack, introEligible, projectRect, sameRect, HOTSPOTS} from './interact.mjs';
 import {buildAtlas, lightsFromPeriod, createLightmapUniforms, attachLightmap, sunDirection, windowDrift} from './lightmap.mjs';
 
 // V18 20.1a · 境一书房「穿过书架」. Real 3D: the modelled room, desk, lamp and two Rijksmuseum prints,
@@ -35,6 +36,7 @@ const blurFragment = `uniform sampler2D map; uniform vec2 step; varying vec2 vUv
     gl_FragColor=c;
   }`;
 
+let introSpent = false; // the push-in plays at most once per page life
 export function narrowFor(width, height) { return width < height; }
 // Pose key for a canvas box: landscape → wide; portrait → narrow (390 class) or narrow360 (< 375 css px).
 // Falls back to narrow when a scene.json predates narrow360.
@@ -117,8 +119,9 @@ export const studyCModule = {
     key.castShadow = true; key.shadow.mapSize.set(1024, 1024);
     ledger.track('pass', key.shadow);
     const point = d => { const p = new T.PointLight(d.color, d.intensity, d.distance, d.decay); p.position.copy(v3(d.position)); return p; };
+    const lampLight = point(L.lamp), lampBase = L.lamp.intensity;
     const lights = [key, key.target, new T.HemisphereLight(L.hemisphere.sky, L.hemisphere.ground, L.hemisphere.intensity),
-      point(L.fill), point(L.lamp), point(L.shelf), point(L.floorBounce)];
+      point(L.fill), lampLight, point(L.shelf), point(L.floorBounce)];
     for (const l of lights) { l.layers.enableAll(); scene.add(l); }
     host.renderer.shadowMap.needsUpdate = true;
     // Baked modes: no shadow map. The pipeline still wants a key light to toggle, so it gets a detached stand-in.
@@ -196,6 +199,98 @@ export const studyCModule = {
     const fgPlane = new T.Mesh(quad, composite);
     fgPlane.frustumCulled = false; fgPlane.renderOrder = 1e6; scene.add(fgPlane);
 
+
+    // ---- 20.2 interaction: lamp switch, magazine hotspot, first-visit push-in ----
+    const shadeMat = [].concat(root.getObjectByName('Lamp_Shade')?.material ?? []), bulbMat = [].concat(root.getObjectByName('Lamp_Bulb')?.material ?? []);
+    const emissiveBase = [...shadeMat, ...bulbMat].map(m => m.emissiveIntensity);
+    let lampOn = true, lampRaf = 0, back = 0, introRaf = 0, introState = 'off';
+    function setLamp(level) {
+      lampLight.intensity = lampBase * level;
+      [...shadeMat, ...bulbMat].forEach((m, i) => { m.emissiveIntensity = emissiveBase[i] * (LAMP.glowOff + (1 - LAMP.glowOff) * level); });
+    }
+    function toggleLamp() {
+      lampOn = !lampOn;
+      cancelAnimationFrame(lampRaf);
+      for (const b of hot.querySelectorAll('[data-hot=lamp]')) b.setAttribute('aria-pressed', String(lampOn));
+      page.dataset.lamp = lampOn ? 'on' : 'off';
+      const t0 = performance.now(), ms = lampOn ? LAMP.onMs : LAMP.offMs;
+      if (reduced) { setLamp(lampOn ? 1 : 0); draw(); return; }
+      const step = now => {
+        if (disposed) return;
+        const t = (now - t0) / ms;
+        setLamp(lampLevel(lampOn, t)); draw();
+        if (t < 1) lampRaf = requestAnimationFrame(step);
+      };
+      lampRaf = requestAnimationFrame(step);
+    }
+    const page = host.canvas.closest('.realm-page') ?? host.canvas.parentElement;
+    const hot = document.createElement('div');
+    hot.className = 'study-hot';
+    const worldBoxes = new Map();
+    for (const spec of HOTSPOTS) {
+      const box = new T.Box3();
+      for (const name of spec.nodes) { const n = root.getObjectByName(name); if (n) box.expandByObject(n); }
+      if (box.isEmpty()) continue;
+      worldBoxes.set(spec.id, box);
+      const button = document.createElement('button');
+      button.type = 'button'; button.className = 'study-hot-btn'; button.dataset.hot = spec.id;
+      button.setAttribute('aria-label', spec.label);
+      if (spec.toggle) button.setAttribute('aria-pressed', 'true'); else button.dataset.focusKey = 'hot-' + spec.id;
+      button.addEventListener('click', () => {
+        if (spec.toggle) toggleLamp();
+        else window.dispatchEvent(new CustomEvent('v18:visit', {detail: {id: spec.id, key: 'hot-' + spec.id}}));
+      });
+      hot.append(button);
+    }
+    page.dataset.lamp = 'on';
+    page.append(hot);
+    const hotRects = new Map();
+    function placeHotspots(width, height) {
+      for (const button of hot.children) {
+        const rect = projectRect(worldBoxes.get(button.dataset.hot), camera, width, height);
+        if (sameRect(rect, hotRects.get(button))) continue;
+        hotRects.set(button, rect);
+        Object.assign(button.style, {left: rect.left + 'px', top: rect.top + 'px', width: rect.width + 'px', height: rect.height + 'px'});
+      }
+    }
+    // First visit only: the camera comes in from behind the bookcase gap toward the magazine; any input ends it at once.
+    const intro = introEligible({search: globalThis.location?.search, reduced, restricted: restricted(), webdriver: !!navigator.webdriver,
+      seen: (() => { try { return !!localStorage.getItem(INTRO.key); } catch { return false; } })(), inSite: !!history.state?.v18Origin, spent: introSpent});
+    const poster = page.querySelector('[data-v18-poster]');
+    const cancels = [];
+    function endIntro(state) {
+      if (introState !== 'armed' && introState !== 'running') return;
+      introState = state; page.dataset.intro = state;
+      cancelAnimationFrame(introRaf); back = 0;
+      for (const c of cancels.splice(0)) c();
+      if (!disposed) draw();
+    }
+    function playIntro() {
+      if (introState !== 'armed') return;
+      introState = 'running'; page.dataset.intro = 'running';
+      introSpent = true;
+      try { localStorage.setItem(INTRO.key, '1'); } catch { /* Storage is optional. */ }
+      const t0 = performance.now();
+      const step = now => {
+        if (disposed || introState !== 'running') return;
+        const t = (now - t0) / INTRO.ms;
+        back = introBack(t); draw();
+        if (t < 1) introRaf = requestAnimationFrame(step); else endIntro('done');
+      };
+      introRaf = requestAnimationFrame(step);
+    }
+    if (intro) {
+      introState = 'armed'; page.dataset.intro = 'armed'; back = INTRO.back;
+      for (const type of ['pointerdown', 'keydown', 'wheel', 'touchstart']) {
+        const on = () => endIntro('skipped');
+        window.addEventListener(type, on, {capture: true, passive: true}); cancels.push(() => window.removeEventListener(type, on, {capture: true}));
+      }
+      const watch = new MutationObserver(() => { if (poster?.hasAttribute('data-revealed')) { watch.disconnect(); playIntro(); } });
+      if (poster) watch.observe(poster, {attributes: true, attributeFilter: ['data-revealed']});
+      const fallback = setTimeout(() => { watch.disconnect(); playIntro(); }, 2500);
+      cancels.push(() => { watch.disconnect(); clearTimeout(fallback); });
+    }
+
     const gapAdd = +query.get('gapr') || 0; // acceptance preview only: opens the right bookcase gap onto the cup
     const camera = new T.PerspectiveCamera(34, 1, .05, 30);
     let push = 0, direction = 1;
@@ -232,6 +327,7 @@ export const studyCModule = {
       camera.position.fromArray(spec.eye);
       target.fromArray(spec.at);
       camera.position.lerp(target, push * .083);
+      camera.position.z += back;
       right.subVectors(target, camera.position).cross(camera.up).normalize()
         .multiplyScalar(direction * push * .045 * target.distanceTo(camera.position));
       target.add(right);
@@ -244,12 +340,14 @@ export const studyCModule = {
         steam.uniforms.uPx.value = height * Math.min(globalThis.devicePixelRatio || 1, 2) * .5 * camera.projectionMatrix.elements[5]; }
       if (baked && query.get('drift') !== '0') windowDrift(performance.now() / 1000, lmUniforms.uWinShift.value);
       host.pipeline.render(scene, camera, shadowKey, width, height);
+      placeHotspots(width, height);
       return canvas;
     }
     function draw() { if (disposed) return; return host.monitor.measure(render); }
     return {id: 'study', root, camera, scene, draw, focusKey: 'study', fgNodes,
       goto() { push = 0; draw(); },
       async approach(via, job) {
+        endIntro('skipped');
         direction = via === 'archive' ? 1 : -1;
         const duration = host.motionMs(), initial = push;
         await host.scheduler.animate(duration, job, t => {
@@ -259,7 +357,7 @@ export const studyCModule = {
         });
       },
       stop() {},
-      dispose() { if (disposed) return; disposed = true; clearInterval(beat); root.removeFromParent(); scene.clear(); ledger.drain(); },
+      dispose() { if (disposed) return; disposed = true; clearInterval(beat); cancelAnimationFrame(lampRaf); cancelAnimationFrame(introRaf); for (const c of cancels.splice(0)) c(); hot.remove(); delete page.dataset.intro; delete page.dataset.lamp; root.removeFromParent(); scene.clear(); ledger.drain(); },
     };
   },
 };
