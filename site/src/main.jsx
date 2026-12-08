@@ -352,7 +352,7 @@ function RealmApp() {
         {tier === 'read' && inAppBrowser && !hintOff && <views.InAppHint onDismiss={dismissHint} />}
         {faultKind
           ? <views.Fault kind={faultKind} titleRef={layerTitle} onAction={faultAction} />
-          : <views.Magazine titleRef={layerTitle} accent={css('--realm-accent')} ink={css('--realm-ink')} peopleHref={null}
+          : <views.Magazine titleRef={layerTitle} accent={css('--realm-accent')} peopleHref={null}
               poster={{ wide: posterFor(document.documentElement.dataset.period, '1440w'), narrow: posterFor(document.documentElement.dataset.period, '780w') }}
               rooms={entryLabels} activeRoom={selected} onVisit={visit} onBack={closeReader}
               onRetry3d={tier === 'read' ? retryReader3d : undefined} />}

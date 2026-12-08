@@ -48,6 +48,7 @@ export function contrast(a, b) {
 }
 // accent 只在过 AA 时才拿来当字色，否则字用墨色，accent 退到线和底纹。
 export const PAPER = '#fbfaf6';
+export const MAGAZINE_INK = '#2a2620';
 export const FAULT_PAPER = '#f7f1e3';
 export function accentText(accent, ink, paper = PAPER) {
   return /^#[0-9a-f]{6}$/i.test(accent || '') && contrast(accent, paper) >= 4.5 ? accent : ink;

@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import site from '../content-site.json';
 import copy from './read-copy.v1.json';
-import { MODES, arrange, featured, flatten, accentText, rememberScroll, recallScroll } from './read-model.mjs';
+import { MODES, PAPER, MAGAZINE_INK, arrange, featured, flatten, accentText, rememberScroll, recallScroll } from './read-model.mjs';
 import { ensureReadFonts } from './fonts.mjs';
 import './magazine.css';
 
@@ -12,11 +12,10 @@ const day = date => date.slice(5).replace('-', '.');
 const FOCUS_KEY = 'v18:magazine:focus:1';
 const storage = () => { try { return sessionStorage; } catch { return null; } };
 
-// #/magazine。白底 + 当前境的一个 accent。宿主传入 accent / ink（取自 --realm-accent / --realm-ink）和当时段海报。
+// #/magazine。纸与墨固定，宿主只传随时段变化的 accent 和海报。
 export default function MagazineView({
   sections = site.sections,
   accent = '#2f3e5c',
-  ink = '#2a2620',
   poster = { wide: 'v18/poster/study-afternoon-1440w.webp', narrow: 'v18/poster/study-afternoon-780w.webp' },
   peopleHref = null,
   peopleCount = null,
@@ -36,7 +35,7 @@ export default function MagazineView({
   const groups = useMemo(() => arrange(sections, mode), [sections, mode]);
   const [lead, ...picks] = useMemo(() => featured(sections, 4), [sections]);
   const total = useMemo(() => flatten(sections).length, [sections]);
-  const accentInk = accentText(accent, ink);
+  const accentInk = accentText(accent, MAGAZINE_INK, PAPER);
 
   useLayoutEffect(() => {
     ensureReadFonts();
@@ -75,7 +74,7 @@ export default function MagazineView({
   );
 
   return (
-    <div className="v18-magazine" ref={scroller} style={{ '--mag-accent': accent, '--mag-accent-ink': accentInk, '--mag-ink': ink }}>
+    <div className="v18-magazine" ref={scroller} style={{ '--mag-paper': PAPER, '--mag-ink': MAGAZINE_INK, '--mag-accent': accent, '--mag-accent-ink': accentInk }}>
       <p className="v18-mag-hint">{text.phoneHint}</p>
       {rooms && <nav className="v18-room-nav" aria-label="选择空间">
         {Object.entries(rooms).map(([id, label]) => <a key={id} href={'#/' + id} data-read-route={id}
