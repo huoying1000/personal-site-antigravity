@@ -39,8 +39,8 @@
    "pageErrors": [],
    "requested": [
     "desk.glb",
-    "plate-morning-wide.webp",
-    "book-morning-wide.webp",
+    "plate-noon-wide.webp",
+    "book-noon-wide.webp",
     "manifest.v1.json"
    ],
    "steps": {
@@ -127,8 +127,8 @@
    "pageErrors": [],
    "requested": [
     "desk.glb",
-    "plate-morning-narrow.webp",
-    "book-morning-narrow.webp",
+    "plate-noon-narrow.webp",
+    "book-noon-narrow.webp",
     "manifest.v1.json"
    ],
    "steps": {
@@ -215,12 +215,12 @@
    "pageErrors": [],
    "requested": [
     "desk.glb",
-    "plate-morning-wide.webp",
-    "book-morning-wide.webp",
+    "plate-noon-wide.webp",
+    "book-noon-wide.webp",
     "manifest.v1.json",
     "desk.glb",
-    "plate-morning-wide.webp",
-    "book-morning-wide.webp"
+    "plate-noon-wide.webp",
+    "book-noon-wide.webp"
    ],
    "steps": {
     "trigger": "loseContext() called",
@@ -335,12 +335,12 @@
    "pageErrors": [],
    "requested": [
     "desk.glb",
-    "plate-morning-narrow.webp",
-    "book-morning-narrow.webp",
+    "plate-noon-narrow.webp",
+    "book-noon-narrow.webp",
     "manifest.v1.json",
     "desk.glb",
-    "plate-morning-narrow.webp",
-    "book-morning-narrow.webp"
+    "plate-noon-narrow.webp",
+    "book-noon-narrow.webp"
    ],
    "steps": {
     "trigger": "loseContext() called",
@@ -458,12 +458,12 @@
    "pageErrors": [],
    "requested": [
     "desk.glb",
-    "plate-morning-wide.webp",
-    "book-morning-wide.webp",
+    "plate-noon-wide.webp",
+    "book-noon-wide.webp",
     "manifest.v1.json",
     "desk.glb",
-    "plate-morning-wide.webp",
-    "book-morning-wide.webp"
+    "plate-noon-wide.webp",
+    "book-noon-wide.webp"
    ],
    "steps": {
     "trigger": "route/init applied before navigation",
@@ -592,12 +592,12 @@
    "pageErrors": [],
    "requested": [
     "desk.glb",
-    "plate-morning-narrow.webp",
-    "book-morning-narrow.webp",
+    "plate-noon-narrow.webp",
+    "book-noon-narrow.webp",
     "manifest.v1.json",
     "desk.glb",
-    "plate-morning-narrow.webp",
-    "book-morning-narrow.webp"
+    "plate-noon-narrow.webp",
+    "book-noon-narrow.webp"
    ],
    "steps": {
     "trigger": "route/init applied before navigation",
@@ -720,16 +720,16 @@
     1
    ],
    "requests404": [
-    "plate-morning-wide.webp",
-    "book-morning-wide.webp",
+    "plate-noon-wide.webp",
+    "book-noon-wide.webp",
     "plate-noon-wide.webp",
     "book-noon-wide.webp"
    ],
    "pageErrors": [],
    "requested": [
     "desk.glb",
-    "plate-morning-wide.webp",
-    "book-morning-wide.webp",
+    "plate-noon-wide.webp",
+    "book-noon-wide.webp",
     "manifest.v1.json",
     "desk.glb",
     "plate-noon-wide.webp",
@@ -844,7 +844,7 @@
    "formalPage": true,
    "triggerSeen": true,
    "triggered": true,
-   "triggerEvidence": "404 实际命中 plate-morning-wide.webp, book-morning-wide.webp, plate-noon-wide.webp, book-noon-wide.webp",
+   "triggerEvidence": "404 实际命中 plate-noon-wide.webp, book-noon-wide.webp, plate-noon-wide.webp, book-noon-wide.webp",
    "status": "PASS"
   },
   {
@@ -1019,7 +1019,7 @@
       "sound": [
        "开启声音"
       ],
-      "url": "http://127.0.0.1:4396/",
+      "url": "http://127.0.0.1:4397/",
       "textLen": 114
      },
      "after": {
@@ -1044,15 +1044,15 @@
        "声音",
        "重试声音"
       ],
-      "url": "http://127.0.0.1:4396/",
+      "url": "http://127.0.0.1:4397/",
       "textLen": 286
      },
      "toggle": {
       "title": "声音暂时不可用",
       "ariaDisabled": "true"
      },
-     "operated": "http://127.0.0.1:4396/#space=%E4%B8%80%E8%B5%B7%E8%B5%B0%E8%BF%87",
-     "returned": "http://127.0.0.1:4396/",
+     "operated": "http://127.0.0.1:4397/#space=%E4%B8%80%E8%B5%B7%E8%B5%B0%E8%BF%87",
+     "returned": "http://127.0.0.1:4397/",
      "readableOk": true,
      "operableOk": true,
      "returnableOk": true,
@@ -1107,7 +1107,7 @@
       "sound": [
        "开启声音"
       ],
-      "url": "http://127.0.0.1:4396/",
+      "url": "http://127.0.0.1:4397/",
       "textLen": 114
      },
      "after": {
@@ -1132,15 +1132,15 @@
        "声音",
        "重试声音"
       ],
-      "url": "http://127.0.0.1:4396/",
+      "url": "http://127.0.0.1:4397/",
       "textLen": 286
      },
      "toggle": {
       "title": "声音暂时不可用",
       "ariaDisabled": "true"
      },
-     "operated": "http://127.0.0.1:4396/#space=%E4%B8%80%E8%B5%B7%E8%B5%B0%E8%BF%87",
-     "returned": "http://127.0.0.1:4396/",
+     "operated": "http://127.0.0.1:4397/#space=%E4%B8%80%E8%B5%B7%E8%B5%B0%E8%BF%87",
+     "returned": "http://127.0.0.1:4397/",
      "readableOk": true,
      "operableOk": true,
      "returnableOk": true,

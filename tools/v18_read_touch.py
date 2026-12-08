@@ -65,6 +65,28 @@ async def check_cold_return(page, base, suffix, shot):
     await expect(back).to_be_visible()
 
 
+async def check_retry(page, base, suffix, shot=None):
+    magazine = f"{base}/?v18=1&debug=1{suffix}#/magazine"
+    await page.goto(magazine)
+    await touch(page, page.get_by_role("button", name="重试 3D", exact=True))
+    await expect(page).to_have_url(f"{base}/?v18=1&debug=1&grade=lite#/study")
+    outcome = await page.wait_for_function("""() => {
+      const message = document.querySelector('#v18-fault-title');
+      if (message?.getClientRects().length && message.textContent.trim()) return 'failure message';
+      const page = document.querySelector('.realm-page[data-realm="study"][data-interface="OPEN_3D"]');
+      const canvas = page?.querySelector('canvas[data-v18-first-frame]');
+      return canvas?.getClientRects().length && !page.querySelector('.realm-reader') &&
+        Number(getComputedStyle(canvas).opacity) >= .99 ? '3D study' : false;
+    }""", timeout=20000)
+    result = await outcome.json_value()
+    if shot:
+        await page.screenshot(path=shot)
+    await page.go_back()
+    await expect(page).to_have_url(magazine)
+    await expect(page.locator("#v18-mag-title")).to_be_visible()
+    return result
+
+
 async def check_reader_controls(page, base, suffix):
     magazine = f"{base}/?v18=1&debug=1{suffix}#/magazine"
     await page.goto(magazine)
@@ -156,15 +178,19 @@ async def main(args):
                     page.set_default_timeout(6500)
                     row = {"engine": engine, "grade": "read" if suffix else "default", "viewport": [width, height]}
                     shot = args.shot if (engine, suffix, width, height) == ("chromium", "", 390, 844) else None
+                    retry_shot = args.retry_shot if (engine, suffix, width, height) == ("chromium", "&grade=read", 390, 844) else None
                     for name, check in (
                         ("coldReturn", check_cold_return(page, args.url, suffix, shot)),
+                        ("retry3d", check_retry(page, args.url, suffix, retry_shot)),
                         ("touch", check_navigation(page, args.url, suffix)),
                         ("reader", check_reader_controls(page, args.url, suffix)),
                         ("rotate", check_rotation(page, args.url, suffix, width, height)),
                     ):
                         try:
-                            await check
+                            outcome = await check
                             row[name] = "PASS"
+                            if outcome is not None:
+                                row[name + "Outcome"] = outcome
                         except Exception as error:
                             row[name] = str(error)[:350]
                     await context.close()
@@ -172,7 +198,7 @@ async def main(args):
                     print(json.dumps(row, ensure_ascii=False), flush=True)
             await browser.close()
     args.out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    return all(row[key] == "PASS" for row in result for key in ("coldReturn", "touch", "reader", "rotate"))
+    return all(row[key] == "PASS" for row in result for key in ("coldReturn", "retry3d", "touch", "reader", "rotate"))
 
 
 if __name__ == "__main__":
@@ -180,4 +206,5 @@ if __name__ == "__main__":
     parser.add_argument("--url", required=True, type=lambda url: url.rstrip("/"))
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--shot", type=Path, help="save one screenshot after the cold return renders the study")
+    parser.add_argument("--retry-shot", type=Path, help="save one screenshot of the cold retry outcome")
     raise SystemExit(0 if asyncio.run(main(parser.parse_args())) else 1)

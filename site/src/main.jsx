@@ -141,7 +141,10 @@ function RealmApp() {
     function fallback(intent, signal) {
       poster?.restore();
       setCanShowQuality(true);
-      if (intent?.screen === 'study' && !intent.reason) {
+      const study = intent?.screen === 'study';
+      const requested3d = study && intent.initial && new URLSearchParams(location.search).get('grade') === 'lite';
+      const reason = intent?.reason ?? (requested3d ? 'nowebgl' : null);
+      if (study && !reason) {
         firstPaperTab = false;
         parent.dataset.interface = 'READ_2D';
         flushSync(() => {
@@ -159,7 +162,7 @@ function RealmApp() {
       flushSync(() => {
         setSelected(magazine ? 'magazine' : intent?.screen ?? intent?.realm ?? 'study');
         setTier('read');
-        setFaultKind(intent?.reason && !magazine ? intent.reason : null);
+        setFaultKind(magazine ? null : reason);
       });
       return showReader(intent, signal);
     }
@@ -305,12 +308,22 @@ function RealmApp() {
     void chooseTier('lite'); // retry3d, or retry for a room that did not arrive: try the room again
   }
   const synthetic = () => ({ metaKey: false, ctrlKey: false, shiftKey: false, altKey: false, preventDefault() {}, nativeEvent: { isTrusted: true } });
+  function reloadStudy(grade) {
+    // A direct magazine link has no room to resume. Keep the magazine history entry.
+    const url = new URL(location.href);
+    url.hash = intentFor('study').route;
+    if (grade) url.searchParams.set('grade', grade);
+    if (location.href !== url.href) history.pushState(null, '', url);
+    location.reload();
+  }
   function closeReader() {
     if (history.state?.v18Origin) { history.back(); return; }
-    // A direct magazine link has no room to resume. Reload the study without replacing the magazine history entry.
-    const { route } = intentFor('study');
-    if (location.hash !== route) history.pushState(null, '', route);
-    location.reload();
+    reloadStudy();
+  }
+  async function retryReader3d() {
+    const host = await ready.current;
+    if (!host?.active) { reloadStudy('lite'); return; }
+    await host.changeTier('lite');
   }
   function dismissHint() {
     setHintOff(true);
@@ -342,12 +355,12 @@ function RealmApp() {
           : <views.Magazine titleRef={layerTitle} accent={css('--realm-accent')} ink={css('--realm-ink')} peopleHref={null}
               poster={{ wide: posterFor(document.documentElement.dataset.period, '1440w'), narrow: posterFor(document.documentElement.dataset.period, '780w') }}
               rooms={entryLabels} activeRoom={selected} onVisit={visit} onBack={closeReader}
-              onRetry3d={tier === 'read' ? () => void chooseTier('lite') : undefined} />}
+              onRetry3d={tier === 'read' ? retryReader3d : undefined} />}
       </> : <>
         {/* The read chunk did not arrive: keep the plain text layer so the page still reads, operates and returns. */}
         <h2 ref={layerTitle} id="realm-reader-title" tabIndex="-1">文字版</h2>
         <p><a href="./stories.html">阅读手记</a></p>
-        {tier === 'read' && <>{Quality && <Quality value={tier} onChange={chooseTier} />}<button type="button" onClick={() => chooseTier('lite')}>仍要看 3D</button></>}
+        {tier === 'read' && <>{Quality && <Quality value={tier} onChange={chooseTier} />}<button type="button" onClick={retryReader3d}>仍要看 3D</button></>}
         {tier !== 'read' && <a href="#/study" onClick={event => { event.preventDefault(); closeReader(); }}>返回房间</a>}
       </>}
     </section>}
