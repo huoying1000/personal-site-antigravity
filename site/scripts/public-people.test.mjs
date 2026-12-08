@@ -143,3 +143,23 @@ test('English rules leave the Han rule and its counts alone', () => {
   assert.equal(scanText(lex, '虚构夹具，里的事情，经过'), scanDetail(lex, '虚构夹具，里的事情，经过').legacy);
   assert.equal(buildLexicon([{ ...enPerson('ordinary short words only'), intro: '' }]).englishSize, 0);
 });
+
+// ---- Regression: the search index must not carry a person's span (time range), in the file or in its generator ----
+test('search-index.v1.json: person rows keep their contract and no doc text carries a person span', () => {
+  const here = new URL('../public/', import.meta.url);
+  const read = path => JSON.parse(readFileSync(new URL(path, here), 'utf8'));
+  const spans = new Set(read('people/index.json').people.map(p => p.span).filter(s => typeof s === 'string' && [...s].length >= 6));
+  const { docs } = read('packs/search-index.v1.json');
+  const persons = docs.filter(doc => doc.kind === 'person');
+  assert.equal(persons.length, read('people/index.json').people.length);
+  for (const doc of persons) {
+    assert.deepEqual(Object.keys(doc).sort(), ['focusKey', 'id', 'kind', 'route', 'text', 'title']);
+    assert.ok(doc.text.length > 0);
+  }
+  const carrying = docs.filter(doc => [...spans].some(span => doc.text.normalize('NFC').includes(span) || doc.title.normalize('NFC').includes(span)));
+  assert.equal(carrying.length, 0, `${carrying.length} search docs carry a person span`);
+  // the generator itself: the person row is built from label and top only
+  const generator = readFileSync(new URL('./pack-sync/outputs.mjs', import.meta.url), 'utf8');
+  const personLine = generator.split(/\r?\n/).find(line => line.includes("add('person'"));
+  assert.ok(personLine && !/\bspan\b/.test(personLine), 'pack-sync person row must not read span');
+});

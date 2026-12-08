@@ -88,7 +88,7 @@ function makeSearch(repo, entries, err, corpusFile) {
     const story = Object.keys(content.contextMap).sort().find(id => content.contextMap[id].includes(card.id));
     add('public', card.id, card.title, [card.body], story ? '#story=' + story : '#cover', story ? 'reader-article' : 'study-objects');
   }
-  for (const p of people) add('person', p.alias, p.alias, [p.label, p.top, p.span], '#/people/' + p.alias, 'dossier');
+  for (const p of people) add('person', p.alias, p.alias, [p.label, p.top], '#/people/' + p.alias, 'dossier');
   for (const entry of entries) {
     const kind = kinds[entry.key];
     if (!kind) continue;

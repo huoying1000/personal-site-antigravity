@@ -173,7 +173,7 @@ test('WebP widths, EXIF stripping, proof of cache, dominant color and LQIP', asy
   assert.ok((await sharp(source).metadata()).exif);
   f.content('volumes/vol-test/cover.jpg', source);
   const receipt = JSON.parse(f.run().stdout);
-  assert.equal(receipt.privacySegments, 553);
+  assert.equal(receipt.privacySegments, 398); // was 553 before the 155 person-span segments left the search index
   assert.ok(receipt.maxImage1600Bytes > 0);
   for (const width of [480, 960, 1600]) {
     const meta = await sharp(readFileSync(join(f.repo, 'site/public/packs/img/vol-test/cover-' + width + '.webp'))).metadata();
