@@ -1,12 +1,12 @@
 {
  "stage": "19.4b",
- "generatedAt": "2026-12-08T10:40:40+08:00",
+ "generatedAt": "2026-12-08T11:38:03+08:00",
  "rule": "FINAL 进主分支；PROCESS 留在作者电脑交付目录与候选分支，不删除、不改写历史",
  "summary": {
   "final": {
-   "count": 31,
-   "bytes": 3149768,
-   "setSha256": "cfaa89c073645d627d2c396ea5ac7a756f5fc94b9aa03789140222504f044cd6"
+   "count": 33,
+   "bytes": 3250140,
+   "setSha256": "ea8a0008f66fa0d125ef6c39f73e3deffc2f25df3b318bae0c1bdf2af1dba179"
   },
   "process": {
    "count": 0,
@@ -14,9 +14,9 @@
    "setSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   "finalScreenshots": {
-   "count": 15,
-   "bytes": 2916355,
-   "setSha256": "ed4ed17775c29d11a3ae30a69857ffa449f35809bca5f4b88c331da0e5c44da3"
+   "count": 16,
+   "bytes": 3014967,
+   "setSha256": "212ca4a078f83fa93701eb5bbcde6d1f8ac9fed748e018ecbfbdd6bffc958146"
   },
   "processScreenshots": {
    "count": 0,
@@ -49,7 +49,7 @@
    "class": "final",
    "why": "",
    "bytes": 4719,
-   "sha256": "28cb2876226c7e2618b29b9796fbf65aad5398725a0ea8936aac61f37097b4fb"
+   "sha256": "255d9c9686f4ca3f50a13e00fe4de18ab5589fe280ff29847139a95323bb0656"
   },
   {
    "path": "交付/V18_视觉验收/19.4b/metrics/disk-retest-19.4b.json",
@@ -98,7 +98,7 @@
    "class": "final",
    "why": "",
    "bytes": 35794,
-   "sha256": "23944c53e323f5b84ef60e2279b863b91a50a575a5d371c948704b05ed918168"
+   "sha256": "5facb3fe660806b5613cd5402be0f00cad0c393c138d300ffbf40560cb210fbf"
   },
   {
    "path": "交付/V18_视觉验收/19.4b/metrics/pack-sync-r2-readcopy.log",
@@ -241,11 +241,25 @@
    "sha256": "97033edfc058de0a6d03a60567b1ad99cf22f01c089cb35d921b10eb0a6d95a5"
   },
   {
+   "path": "交付/V18_视觉验收/19.4b/screenshots/read-mode/magazine-fixed-664.webp",
+   "class": "final",
+   "why": "",
+   "bytes": 98612,
+   "sha256": "f6c873e1fd75ad692c7f528678c42954f6192e06e6de3e2d528bfaf7f58e7803"
+  },
+  {
    "path": "交付/V18_视觉验收/19.4b/收据.md",
    "class": "final",
    "why": "",
    "bytes": 8111,
    "sha256": "423bf8851197b11f5f5918e8372c2027e5818a3d4f275b1e8ebc97b02e641ce4"
+  },
+  {
+   "path": "交付/V18_视觉验收/19.4b/真机缺陷修复回执.md",
+   "class": "final",
+   "why": "",
+   "bytes": 1760,
+   "sha256": "8e8841076b7bde17b290e98088d79b5a1f28a58d40e59ae5fda1574a5ed394c2"
   }
  ],
  "process": [],

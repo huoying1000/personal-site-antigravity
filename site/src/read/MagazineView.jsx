@@ -21,6 +21,9 @@ export default function MagazineView({
   peopleHref = null,
   peopleCount = null,
   titleRef,
+  rooms,
+  activeRoom,
+  onVisit,
   onBack,
   onRetry3d,
   route = '#/magazine',
@@ -74,6 +77,11 @@ export default function MagazineView({
   return (
     <div className="v18-magazine" ref={scroller} style={{ '--mag-accent': accent, '--mag-accent-ink': accentInk, '--mag-ink': ink }}>
       <p className="v18-mag-hint">{text.phoneHint}</p>
+      {rooms && <nav className="v18-room-nav" aria-label="选择空间">
+        {Object.entries(rooms).map(([id, label]) => <a key={id} href={'#/' + id} data-read-route={id}
+          aria-current={id === activeRoom ? 'page' : undefined} onClick={event => onVisit(id, event)}>{label}</a>)}
+        {onBack && <button type="button" className="v18-textbtn" onClick={onBack}>返回房间</button>}
+      </nav>}
       <article className="v18-spread" aria-labelledby="v18-mag-title">
         <div className="v18-page v18-page-left">
           <header className="v18-mast">
@@ -92,7 +100,7 @@ export default function MagazineView({
             {peopleHref && <a className="v18-people" href={peopleHref}><span>{text.people}</span>{peopleCount != null && <span className="v18-num">{peopleCount}</span>}</a>}
           </nav>
           <p className="v18-page-actions">
-            {onBack && <button type="button" className="v18-textbtn" onClick={onBack}>{text.back}</button>}
+            {!rooms && onBack && <button type="button" className="v18-textbtn" onClick={onBack}>{text.back}</button>}
             {onRetry3d && <button type="button" className="v18-textbtn" onClick={onRetry3d}>{text.retry3d}</button>}
           </p>
         </div>

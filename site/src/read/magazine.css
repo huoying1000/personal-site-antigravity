@@ -21,6 +21,10 @@
 .realm-page .v18-magazine h1:focus-visible, .realm-page .v18-fault h1:focus-visible { outline: none; }
 .v18-num { font-family: var(--mag-mono); font-variant-numeric: tabular-nums; letter-spacing: .02em; }
 .v18-mag-hint { display: none; }
+.v18-room-nav { display: flex; align-items: center; flex-wrap: wrap; column-gap: var(--mag-gutter); margin-bottom: calc(var(--u) * 2); }
+.v18-room-nav :is(a, button) { touch-action: manipulation; }
+.v18-room-nav a { align-items: center; min-width: 44px; min-height: 44px; }
+.v18-room-nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: .3em; }
 
 /* 对开：左页目录，右页主篇 + 静帧 */
 .v18-spread {
@@ -96,8 +100,12 @@
   .v18-magazine { --mag-margin: 40px; }
   .v18-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-/* 手机：单页，4 栏 20/16。顺序：刊头 → 排列切换 → 完整主图 → 主篇 → 小卡 → 目录 */
-@media (max-width: 760px) {
+/* Compact landscape still has room for a spread. Narrower windows and phone portrait use a single page. */
+@media (600px <= width <= 900px) and (orientation: landscape) {
+  .v18-magazine { --mag-margin: 20px; --mag-gutter: 16px; padding-top: calc(var(--u) * 2); }
+  .v18-magazine h1 { font-size: clamp(36px, 6vw, 48px); }
+}
+@media (width < 600px), (max-width: 760px) and (orientation: portrait) {
   .v18-magazine { --mag-margin: 20px; --mag-gutter: 16px; --mag-cols: 4; font-size: 16px; padding-top: 0; display: flex; flex-direction: column; }
   .v18-spread, .v18-page-left, .v18-page-right { display: contents; }
   .v18-spread::after { display: none; }

@@ -122,27 +122,32 @@ function RealmApp() {
     let stopPrefetch;
     let disposed = false;
     let firstPaperTab = false;
-    async function showReader(intent) {
+    async function showReader(intent, signal) {
       const loaded = await loadRead();
-      if (disposed) return;
+      if (disposed || signal?.aborted) return;
       parent.dataset.interface = 'READ_2D';
       flushSync(() => { if (loaded) setViews(loaded); setReader(true); });
       firstPaperTab = Boolean(intent?.initial && currentScreen() !== 'magazine');
-      // The magazine places its own focus (title, or the card the reader came back from) and restores its scroll;
-      // focusing the title here without preventScroll would scroll it back to the top.
-      if (!firstPaperTab && !(loaded && currentScreen() === 'magazine')) layerTitle.current?.focus({ preventScroll: currentScreen() !== 'magazine' });
+      // The magazine restores a cold article return itself. Room navigation may reuse the mounted view.
+      if (!intent?.initial) {
+        const previous = intent?.restore?.focusKey;
+        const links = parent.querySelectorAll('.v18-magazine [data-read-route]');
+        const entry = Array.from(links).find(link => link.dataset.readRoute === previous);
+        (entry || layerTitle.current)?.focus({ preventScroll: !entry });
+      }
     }
     // intent.reason (set by the host): nowebgl | contextlost | assets404 | manifest404. A room route shows that
     // reason's fault page; "read" navigates to #/magazine, so Back returns to the fault page.
-    function fallback(intent) {
+    function fallback(intent, signal) {
       poster?.restore();
       setCanShowQuality(true);
       const magazine = intent?.screen === 'magazine' || intent?.realm === 'global';
       flushSync(() => {
-        setSelected('magazine'); setTier('read');
+        setSelected(magazine ? 'magazine' : intent?.screen ?? intent?.realm ?? 'study');
+        setTier('read');
         setFaultKind(intent?.reason && !magazine ? intent.reason : null);
       });
-      return showReader(intent);
+      return showReader(intent, signal);
     }
     // §2.7: the catalog (pack:sync manifest) is requested once the host is up; a 404 lands on its own fault page.
     async function checkCatalog(host) {
@@ -297,7 +302,7 @@ function RealmApp() {
 
   return <main className="realm-page" data-interface="CLOSED" data-realm={current}>
     <section inert={modalReader || undefined} ref={stage} className="realm-stage" aria-label={realmLabels[current]}><canvas ref={canvas} aria-hidden="true" /><img className="realm-poster" data-v18-poster="" alt="" aria-hidden="true" fetchPriority="high" suppressHydrationWarning /></section>
-    <header inert={modalReader || undefined} className="realm-menu">
+    <header inert={modalReader || (reader && Boolean(views)) || undefined} className="realm-menu">
       <div className="realm-titles" data-leaving={titleHidden || undefined}>
         <h1>{titleFor(title)}</h1><span className="realm-colophon" lang="en">{title === 'study' ? realmCaptions.colophon : realmCaptions['realm.' + title]}</span>{title === 'study' && <p className="realm-subtitle">从六条线索、一些写下的片段和一个没想完的问题，随意走走。</p>}
       </div>
@@ -319,7 +324,7 @@ function RealmApp() {
           ? <views.Fault kind={faultKind} titleRef={layerTitle} onAction={faultAction} />
           : <views.Magazine titleRef={layerTitle} accent={css('--realm-accent')} ink={css('--realm-ink')} peopleHref={null}
               poster={{ wide: posterFor(document.documentElement.dataset.period, '1440w'), narrow: posterFor(document.documentElement.dataset.period, '780w') }}
-              onBack={tier !== 'read' || history.state?.v18Origin ? closeReader : undefined}
+              rooms={entryLabels} activeRoom={selected} onVisit={visit} onBack={closeReader}
               onRetry3d={tier === 'read' ? () => void chooseTier('lite') : undefined} />}
       </> : <>
         {/* The read chunk did not arrive: keep the plain text layer so the page still reads, operates and returns. */}
