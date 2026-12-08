@@ -115,7 +115,8 @@
   /* display:contents lifts the page children into this column; the 44 px min-height on links must not let them shrink below their text. */
   .v18-magazine > *, .v18-page-left > *, .v18-page-right > * { flex-shrink: 0; }
   .v18-mast { order: 1; }
-  .v18-modes { order: 2; position: sticky; top: 0; z-index: 1; background: var(--mag-paper); margin: var(--u) calc(var(--mag-margin) * -1) calc(var(--u) * 2); padding: 0 var(--mag-margin); }
+  .v18-modes { order: 2; position: sticky; top: 0; z-index: 1; background: var(--mag-paper); margin: var(--u) calc(var(--mag-margin) * -1) calc(var(--u) * 2);
+    padding: 0 var(--mag-margin) calc(var(--u) * .5); border-bottom: 1px solid rgba(42, 38, 32, .14); }
   .v18-slot { order: 3; }
   .v18-feature { order: 4; margin-top: calc(var(--u) * 3); }
   .v18-picks { order: 5; margin-top: calc(var(--u) * 3); grid-template-columns: minmax(0, 1fr); }
@@ -148,8 +149,11 @@
 .v18-fault-ephemera { flex: 0 0 auto; width: clamp(200px, 26vw, 400px); height: auto; order: 2; margin-left: auto;
   transform: rotate(-7deg); pointer-events: none; filter: drop-shadow(0 8px 14px rgba(42, 38, 32, .16)); }
 .v18-fault-actions { display: flex; gap: calc(var(--u) * 3); flex-wrap: wrap; margin: 0; }
+.v18-fault-actions .v18-textbtn { font-size: 19px; text-decoration-color: currentColor; text-decoration-thickness: 2px; }
 .v18-fault-pieces { list-style: none; margin: 0 0 calc(var(--u) * 3); padding: 0; border-top: 2px solid #2a2620; }
-.v18-fault-pieces a { display: flex; flex-direction: column; min-height: 48px; padding: var(--u) 0; color: inherit; text-decoration: none; border-bottom: 1px solid rgba(42, 38, 32, .2); }
+.v18-fault-pieces a { position: relative; display: flex; flex-direction: column; min-height: 48px; padding: var(--u) calc(var(--u) * 3) var(--u) 0; color: inherit; text-decoration: none; border-bottom: 1px solid rgba(42, 38, 32, .2); }
+.v18-fault-pieces a::after { content: ""; position: absolute; inset-inline-end: 3px; top: 50%; width: 6px; height: 6px;
+  border: solid var(--mag-mute); border-width: 1px 1px 0 0; transform: translateY(-50%) rotate(45deg); pointer-events: none; }
 .v18-fault-pieces span { font-size: 13px; line-height: calc(var(--u) * 3); color: #574f45; }
 .v18-fault-pieces a:hover { text-decoration: underline; text-underline-offset: 6px; }
 @media (max-width: 760px) {
