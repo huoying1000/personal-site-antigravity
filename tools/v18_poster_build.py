@@ -20,7 +20,8 @@ def encode(frame, limit):
     for quality in range(88, 19, -4):
         data = io.BytesIO()
         frame.save(data, "WEBP", quality=quality, method=6)
-        if data.tell() <= limit:
+        # 20.1b: lossy WebP overshoots bright edges, so a candidate must also stay below the 250 overexposure gate of check()
+        if data.tell() <= limit and max(hi for _, hi in Image.open(io.BytesIO(data.getvalue())).convert("RGB").getextrema()) < 250:
             return data.getvalue()
     raise ValueError(f"{frame.width}×{frame.height} cannot meet the {limit:,}-byte limit")
 

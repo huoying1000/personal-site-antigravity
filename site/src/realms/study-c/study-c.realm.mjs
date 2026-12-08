@@ -2,6 +2,8 @@ import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {FX, parseEffects, createSteam, createClock} from './effects.mjs';
+import {buildAtlas, lightsFromPeriod, createLightmapUniforms, attachLightmap, sunDirection, windowDrift} from './lightmap.mjs';
 
 // V18 20.1a · 境一书房「穿过书架」. Real 3D: the modelled room, desk, lamp and two Rijksmuseum prints,
 // lit by a low sun through the window grid. The foreground bookcase is drawn on layer 1 into a
@@ -63,6 +65,16 @@ export const studyCModule = {
     signal.throwIfAborted();
     const scene = new T.Scene();
     const root = gltf.scene;
+    // 20.1b lighting mode (?lm=). one (default) = one baked lightmap + the seven-period table; off = the fixed afternoon of 20.1a;
+    // rt = live lights from the table with a real shadow map (reference, used by the acceptance comparison).
+    const query = new URLSearchParams(globalThis.location?.search);
+    let beat = 0, disposed = false;
+    const mode = query.get('lm') ?? 'one';
+    const periodId = query.get('lp') ?? globalThis.document?.documentElement.dataset.period ?? 'afternoon';
+    const table = mode !== 'off' ? (setup.periods?.[periodId] ?? setup.periods?.afternoon) : null;
+    const baked = mode === 'one';
+    let atlas = null;
+    if (baked) { root.updateMatrixWorld(true); atlas = buildAtlas(root, {size: setup.lightmap.size, fg: [...setup.nodes.foreground, 'Lamp_Shade']}); }
     scene.add(root);
     const names = setup.nodes;
     const fgNodes = [];
@@ -91,11 +103,11 @@ export const studyCModule = {
     const envTarget = ledger.track('renderTarget', pmrem.fromScene(room, setup.environment.sigma));
     room.dispose?.(); pmrem.dispose();
     scene.environment = envTarget.texture;
-    scene.environmentIntensity = setup.environment.intensity;
+    scene.environmentIntensity = setup.environment.intensity * (table?.env ?? 1);
     signal.throwIfAborted();
 
     // Lights (all layers so the bookcase is lit identically on its own pass).
-    const L = setup.lights;
+    const L = table ? lightsFromPeriod(setup.lights, table) : setup.lights;
     const v3 = a => new T.Vector3(...a);
     const key = new T.DirectionalLight(L.sun.color, L.sun.intensity);
     key.position.copy(v3(L.sun.position)); key.target.position.copy(v3(L.sun.target));
@@ -109,6 +121,18 @@ export const studyCModule = {
       point(L.fill), point(L.lamp), point(L.shelf), point(L.floorBounce)];
     for (const l of lights) { l.layers.enableAll(); scene.add(l); }
     host.renderer.shadowMap.needsUpdate = true;
+    // Baked modes: no shadow map. The pipeline still wants a key light to toggle, so it gets a detached stand-in.
+    let shadowKey = key;
+    const lmUniforms = createLightmapUniforms();
+    if (baked) {
+      key.castShadow = false; shadowKey = new T.DirectionalLight();
+      lmUniforms.uSunDir.value.copy(sunDirection(L.sun.position, L.sun.target));
+      const tex = bytes.lightmap ? new T.Texture(await createImageBitmap(bytes.lightmap, {imageOrientation: 'flipY'})) : await new T.TextureLoader().loadAsync(base + setup.lightmap.one);
+      if (bytes.lightmap) { tex.flipY = false; tex.needsUpdate = true; }
+      signal.throwIfAborted();
+      ledger.track('texture', tex);
+      attachLightmap(atlas, tex, lmUniforms, setup.lightmap.ao);
+    }
 
     // Sunbeam dust along the window shaft.
     const dir = new T.Vector3().subVectors(key.target.position, key.position).normalize();
@@ -128,6 +152,25 @@ export const studyCModule = {
       const m = ledger.track('material', new T.PointsMaterial({map: dot, size: setup.dust.size, transparent: true,
         opacity: setup.dust.opacity, blending: T.AdditiveBlending, depthWrite: false}));
       const dust = new T.Points(g, m); dust.frustumCulled = false; scene.add(dust);
+    }
+
+    // Tea steam and wall clock (20.1b step 2). Not in the 20.1a fixed-afternoon mode (?lm=off).
+    // Still under reduced motion, a restricted tier (lite/read/save-data) or ?steam=still / ?clock=freeze.
+    const restricted = () => host.tier === 'lite' || host.tier === 'read' || !!navigator.connection?.saveData;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const fx = mode === 'off' ? {steam: 'off', clock: 'off', steamLive: false, clockLive: false} : parseEffects(globalThis.location?.search, {reduced, restricted: restricted()});
+    const steam = fx.steam !== 'off' ? createSteam(ledger) : null;
+    if (steam) scene.add(steam.points);
+    const clock = fx.clock !== 'off' ? createClock(ledger) : null;
+    if (clock) { scene.add(clock.mesh); clock.update(new Date(), fx.clockLive); }
+    const drifting = baked && !reduced && query.get('drift') !== '0';
+    // The host draws on demand: one heartbeat (200 ms with live steam, else 1 s) redraws what moves.
+    if (drifting || fx.steamLive || fx.clockLive) {
+      beat = setInterval(() => {
+        if (disposed || document.hidden || host.active?.id !== 'study' || restricted()) return;
+        const changed = clock && fx.clockLive ? clock.update(new Date(), true) : false;
+        if (fx.steamLive || drifting || changed) draw();
+      }, fx.steamLive ? 200 : 1000);
     }
 
     // Foreground defocus targets.
@@ -153,8 +196,9 @@ export const studyCModule = {
     const fgPlane = new T.Mesh(quad, composite);
     fgPlane.frustumCulled = false; fgPlane.renderOrder = 1e6; scene.add(fgPlane);
 
+    const gapAdd = +query.get('gapr') || 0; // acceptance preview only: opens the right bookcase gap onto the cup
     const camera = new T.PerspectiveCamera(34, 1, .05, 30);
-    let push = 0, direction = 1, disposed = false;
+    let push = 0, direction = 1;
     const target = new T.Vector3(), right = new T.Vector3(), clear = new T.Color();
     function poseFor(width, height) { return setup.poses[poseKey(width, height)] ?? setup.poses.narrow; }
     function renderForeground(w, h) {
@@ -194,9 +238,12 @@ export const studyCModule = {
       camera.lookAt(target);
       camera.updateProjectionMatrix();
       if (gapL) gapL.position.x = spec.gapShift[0];
-      if (gapR) gapR.position.x = spec.gapShift[1];
+      if (gapR) gapR.position.x = spec.gapShift[1] + gapAdd;
       renderForeground(width, height);
-      host.pipeline.render(scene, camera, key, width, height);
+      if (steam) { steam.uniforms.uTime.value = fx.steamLive && !restricted() ? performance.now() / 1000 : FX.steam.stillTime;
+        steam.uniforms.uPx.value = height * Math.min(globalThis.devicePixelRatio || 1, 2) * .5 * camera.projectionMatrix.elements[5]; }
+      if (baked && query.get('drift') !== '0') windowDrift(performance.now() / 1000, lmUniforms.uWinShift.value);
+      host.pipeline.render(scene, camera, shadowKey, width, height);
       return canvas;
     }
     function draw() { if (disposed) return; return host.monitor.measure(render); }
@@ -212,7 +259,7 @@ export const studyCModule = {
         });
       },
       stop() {},
-      dispose() { if (disposed) return; disposed = true; root.removeFromParent(); scene.clear(); ledger.drain(); },
+      dispose() { if (disposed) return; disposed = true; clearInterval(beat); root.removeFromParent(); scene.clear(); ledger.drain(); },
     };
   },
 };
