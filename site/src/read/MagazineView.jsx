@@ -3,6 +3,7 @@ import site from '../content-site.json';
 import copy from './read-copy.v1.json';
 import { MODES, PAPER, MAGAZINE_INK, arrange, featured, flatten, accentText, rememberScroll, recallScroll } from './read-model.mjs';
 import { ensureReadFonts } from './fonts.mjs';
+import { markMagazineOrigin, clearMagazineOrigin } from './magazine-origin.mjs';
 import './magazine.css';
 
 const base = import.meta.env?.BASE_URL ?? './';
@@ -39,6 +40,7 @@ export default function MagazineView({
 
   useLayoutEffect(() => {
     ensureReadFonts();
+    clearMagazineOrigin(); // the magazine is on screen again: the next piece decides afresh
     const y = recallScroll(storage(), route);
     if (scroller.current) scroller.current.scrollTop = y;
     // Back from a piece: the card that was opened takes focus again (§1.7); a fresh visit focuses the title.
@@ -54,6 +56,7 @@ export default function MagazineView({
       const link = event.target.closest?.('a[href^="#/content/"]');
       if (!link) return;
       rememberScroll(storage(), el.scrollTop, route);
+      markMagazineOrigin(storage());
       try { storage()?.setItem(FOCUS_KEY, decodeURIComponent(link.getAttribute('href').slice('#/content/'.length))); } catch {}
       frozenUntil = Date.now() + 2000;
     };

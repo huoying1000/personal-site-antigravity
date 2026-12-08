@@ -166,3 +166,8 @@
 .v18-inapp { position: fixed; left: 0; right: 0; top: 0; z-index: 8; display: flex; align-items: center; justify-content: space-between; gap: 16px;
   padding: calc(4px + env(safe-area-inset-top)) 20px 4px; background: #f7f1e3; color: #2a2620; border-bottom: 1px solid rgba(42, 38, 32, .22);
   font: 400 14px/1.5 "V18 Serif", "Songti SC", serif; }
+
+/* 未建成房间的占位页：沿用故障页的纸面，只多一行说明。 */
+.v18-placeholder .v18-kicker { margin-bottom: calc(var(--u) * 1); font-size: 18px; letter-spacing: .08em; color: #2a2620; }
+.v18-placeholder .v18-placeholder-line { margin: 0 0 calc(var(--u) * 4); max-width: 28em; font-size: 18px; line-height: calc(var(--u) * 4); color: var(--mag-mute); }
+.v18-placeholder .v18-fault-actions .v18-textbtn { min-width: 44px; min-height: 44px; }

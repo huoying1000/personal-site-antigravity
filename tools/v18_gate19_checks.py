@@ -857,12 +857,37 @@ def run_c8(url, out):
         for grade in ("", "&grade=read"):
             got = run_async(_c8_cases(url, engine, grade, 6500))
             rows.append({"engine": engine, "grade": "read" if grade else "default", **got})
+    # 20.1-pre: placeholder buttons (C12) and 返回内容索引 (C13) reach their real destinations, on the candidate itself
+    rows += run_async(_c8_20_1pre(url))
     # degraded page: WebGL refused, cold magazine still has a visible Back and Retry that end somewhere real
     rows += run_async(_c8_degraded(url))
-    problems = [f"{r['engine']}/{r['grade']}: {k}: {r[k]}" for r in rows for k in ("back", "retry") if not str(r.get(k, "")).startswith("PASS")]
+    problems = [f"{r['engine']}/{r['grade']}: {k}: {r[k]}" for r in rows for k in ("back", "retry", "placeholder", "contentBack") if k in r and not str(r.get(k, "")).startswith("PASS")]
     doc = {"check": "c8", "url": url, "rows": rows, "problems": problems, "verdict": "FAIL" if problems else "PASS"}
     write_report(out, "c8-return-endpoints.json", doc)
     return doc
+
+
+async def _c8_20_1pre(url):
+    from playwright.async_api import async_playwright
+    rows = []
+    async with async_playwright() as p:
+        for engine in ("webkit", "chromium"):
+            browser = await getattr(p, engine).launch()
+            for grade in ("", "&grade=read"):
+                row = {"engine": engine, "grade": "read" if grade else "default"}
+                for key, fn in (("placeholder", rt.check_placeholder_exits), ("contentBack", rt.check_content_back)):
+                    context = await rt.phone_context(p, browser, 390, 844)
+                    page = await context.new_page()
+                    page.set_default_timeout(6500)
+                    try:
+                        await fn(page, url, grade)
+                        row[key] = "PASS"
+                    except Exception as error:
+                        row[key] = "FAIL: " + str(error).splitlines()[0][:140]
+                    await context.close()
+                rows.append(row)
+            await browser.close()
+    return rows
 
 
 async def _c8_degraded(url):

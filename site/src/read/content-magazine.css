@@ -1,0 +1,22 @@
+/* 从杂志进入的内容页：沿用杂志层的纸面底色和三种字，不再是桌面木纹上的卡片。
+   只在 data-from-magazine 下生效；其他入口（书桌、问路、旧深链）保持原样。 */
+.content-page[data-from-magazine] {
+  --mag-display: "V18 Display", "V18 Display Fallback", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --mag-serif: "V18 Serif", "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+  --mag-mono: "V18 Mono", var(--mag-serif);
+  --mag-paper: #fbfaf6; --mag-ink: #2a2620; --mag-mute: #6f675c;
+  --gallery-sheet: var(--mag-paper); --gallery-under: #efeadf; --gallery-ink: var(--mag-ink); --gallery-note: var(--mag-mute);
+  --gallery-brass: #2f3e5c; --gallery-edge: rgba(42, 38, 32, .22); --rd-paper-surface: var(--mag-paper);
+  background: var(--mag-paper); background-blend-mode: normal; color: var(--mag-ink);
+  font: 400 17px/32px var(--mag-serif);
+}
+.content-page[data-from-magazine] .content-reading {
+  background: transparent; border: 0; box-shadow: none; color: var(--mag-ink);
+}
+.content-page[data-from-magazine] .content-reading h1 { font-family: var(--mag-display); font-weight: 400; letter-spacing: .02em; }
+.content-page[data-from-magazine] .content-reading :is(.content-lead, .content-body, .content-facts) { font-family: var(--mag-serif); }
+.content-page[data-from-magazine] .content-date { font-family: var(--mag-mono); }
+/* 夜间时段里旧规则会把顶栏按钮压成深色半透明底；杂志纸面上统一用浅纸底深墨字（C11 逐时段实测）。 */
+.content-page[data-from-magazine] .content-reading-top :is(button, .room-hours-trigger) {
+  background: #e8e1d5; color: var(--mag-ink); border-color: rgba(42, 38, 32, .28);
+}

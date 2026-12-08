@@ -37,3 +37,8 @@
 .realm-quality input:checked+span{border-color:var(--realm-accent)}
 .realm-quality input:focus-visible+span{outline:2px solid var(--realm-accent);outline-offset:3px}
 @media(max-width:760px){.realm-page:has(.realm-quality) .realm-stage{height:calc(100svh - 192px)}}
+.realm-quality label[data-blocked]{cursor:not-allowed;opacity:.45}
+.realm-quality label[data-blocked] input{cursor:not-allowed}
+.realm-quality label[data-blocked] span{text-decoration:line-through;text-decoration-thickness:1px}
+.realm-quality .realm-quality-note{flex-basis:100%;font-size:14px;line-height:1.5;color:var(--realm-ink);border:0;padding:0}
+.realm-quality[data-device-cap=read]{flex-wrap:wrap}
