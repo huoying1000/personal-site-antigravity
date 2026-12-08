@@ -18,6 +18,7 @@ const edges = {
   CONTEXT_LOST: ['READ_ONLY'], READ_ONLY: ['LOADING'],
 };
 
+const unbuiltRooms = ['conservatory', 'archive'];
 export class IllegalTransition extends Error {
   constructor(from, to) {
     super('Illegal realm transition: ' + from + ' → ' + to);
@@ -253,6 +254,12 @@ export class RealmHost {
     // Hidden pages can receive history changes. Stop rendering again at delivery.
     if (this.state === 'HIDDEN') this.transition('LIVE_IDLE');
     let route = routeIntent(this.state, this.tier, this.active?.id, intent);
+    // 20.1-pre C12: rooms that are not built yet open the placeholder page (the same one the paper tier shows) instead
+    // of the temporary scene. A live realm keeps rendering behind it like it does behind the magazine.
+    if (unbuiltRooms.includes(intent.screen)) {
+      if (route === 'resume') route = 'dom';
+      else if (route === 'local' || route === 'handoff') route = 'global';
+    }
     if (route === 'dom') {
       await this.#dom(intent, job.signal);
       job.check();

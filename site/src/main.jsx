@@ -131,7 +131,9 @@ function RealmApp() {
       const loaded = await loadRead();
       if (disposed || signal?.aborted) return;
       parent.dataset.interface = 'READ_2D';
-      flushSync(() => { if (loaded) setViews(loaded); setReader(true); });
+      // A room that is not built yet reaches this layer from a live 3D realm too: show its placeholder page.
+      const room = !intent?.reason && unbuiltRooms.includes(intent?.screen) ? intent.screen : null;
+      flushSync(() => { if (loaded) setViews(loaded); setPlaceholder(room); setReader(true); });
       firstPaperTab = Boolean(intent?.initial && currentScreen() !== 'magazine');
       // The magazine restores a cold article return itself. Room navigation may reuse the mounted view.
       if (!intent?.initial) {
