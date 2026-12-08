@@ -105,11 +105,12 @@ async def check_period(browser, url, period, out):
         await ctx.close()
 
 
-async def main():
+async def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--url", required=True)
     parser.add_argument("--out", type=Path, required=True, help="new evidence directory")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
+    args.out = rig.out_root(args.out)
     args.out.mkdir(parents=True, exist_ok=False)
     rig.env()
     from playwright.async_api import async_playwright

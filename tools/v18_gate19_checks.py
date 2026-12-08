@@ -893,6 +893,13 @@ async def _c8_degraded(url):
 
 SELFTESTS = {"c1": selftest_c1, "c2": selftest_c2, "c3": selftest_c3, "c4": selftest_c4, "c5": selftest_c5,
              "c6": selftest_c6, "c7": selftest_c7, "c8": selftest_c8, "c9": selftest_c9}
+CHECK_TIERS = {
+    "快检": ("c6", "c9", "c5"),
+    "中检": ("c1", "c8", "c2", "c3", "c11"),
+    "全检": ("c4", "c7"),
+}
+CHECKS = tuple(check for group in CHECK_TIERS.values() for check in group)
+TIER_HELP = "\n".join(f"{tier}  {', '.join(group).upper()}" for tier, group in CHECK_TIERS.items())
 BOUNDARY = {"c1": "loopback fixture pages, real WebKit + Chromium touch; not a historical build, not a real iPhone",
             "c2": "synthetic rows built from the real row schema; plus recorded real runs scored by `run c2`",
             "c3": "loopback fixture HUD (good/bad); the real app is covered by `run c3` and v18_hud_shots.py",
@@ -916,16 +923,34 @@ def judge_selftest(rows):
     return bad
 
 
+def run_quick(args):
+    files = list(dict.fromkeys([args.receipt, *args.files]))
+    placeholders, c6_exit = run_c6(files)
+    try:
+        receipt = check_receipt(args.receipt, args.dist, args.url)
+    except (OSError, UnicodeError) as error:
+        receipt = {"verdict": "FAIL", "problems": [str(error)]}
+    paths = run_c5(TOOLS, None)
+    for check, result in zip(CHECK_TIERS["快检"], (placeholders, receipt, paths)):
+        print(f"{check.upper()} {result['verdict']}")
+        for detail in result.get("problems", []) + result.get("hits", []):
+            print(" ", detail)
+    if receipt["verdict"] != "PASS" or paths["verdict"] != "PASS":
+        return 1
+    return c6_exit
+
+
 def main(argv=None):
     for stream in (sys.stdout, sys.stderr):
         stream.reconfigure(encoding="utf-8")  # the Windows console defaults to GBK (P-9)
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = argparse.ArgumentParser(description=__doc__, epilog=TIER_HELP,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="mode", required=True)
     st = sub.add_parser("selftest")
     st.add_argument("which", nargs="*", choices=list(SELFTESTS))
     st.add_argument("--out", type=Path)
-    rn = sub.add_parser("run")
-    rn.add_argument("check", choices=list(SELFTESTS))
+    rn = sub.add_parser("run", epilog=TIER_HELP, formatter_class=argparse.RawDescriptionHelpFormatter)
+    rn.add_argument("check", choices=CHECKS)
     rn.add_argument("files", nargs="*")
     rn.add_argument("--url")
     rn.add_argument("--out", type=Path)
@@ -939,7 +964,16 @@ def main(argv=None):
     rn.add_argument("--build", default="")
     rn.add_argument("--receipt", type=Path)
     rn.add_argument("--dist", type=Path)
+    quick = sub.add_parser("quick", help="快检 C6、C9、C5，只输出到控制台", description=TIER_HELP,
+                           formatter_class=argparse.RawDescriptionHelpFormatter)
+    quick.add_argument("files", nargs="*", type=Path, help="其他需扫描占位符的回执或 JSON")
+    quick.add_argument("--receipt", required=True, type=Path, help="含构建 SHA-256 的预览回执，也会扫描占位符")
+    quick.add_argument("--dist", required=True, type=Path, help="该预览所用的生产构建目录")
+    quick.add_argument("--url", required=True, help="该生产预览的地址")
     a = ap.parse_args(argv)
+
+    if a.mode == "quick":
+        return run_quick(a)
 
     if a.mode == "selftest":
         names = a.which or list(SELFTESTS)
@@ -995,6 +1029,10 @@ def main(argv=None):
             write_report(a.out, "c9-preview-receipt.json", doc)
         return 0 if doc["verdict"] == "PASS" else 1
     need("url", "out")
+    if c == "c11":
+        from v18_read_contrast import main as contrast_main
+
+        return run_async(contrast_main(["--url", a.url, "--out", str(a.out)]))
     doc = {"c1": run_c1, "c3": run_c3, "c4": run_c4, "c8": run_c8}[c](a.url.rstrip("/"), a.out)
     print(doc["verdict"], *doc.get("problems", []), sep="\n  ")
     return 0 if doc["verdict"] == "PASS" else 1
