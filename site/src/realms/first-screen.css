@@ -29,6 +29,20 @@ html:is([data-period=morning], [data-period=noon], [data-period=afternoon]) .rea
   inset: 0 44% 56% 0;
   background: radial-gradient(ellipse at 20% 55%, color-mix(in srgb, var(--realm-paper) 33%, transparent) 28%, transparent 82%);
 }
+/* 20.1a: the modelled study is lit as a bright afternoon whatever the clock; under the light ink of the
+   evening palettes the title needs its own warm shade (WCAG 4.5:1 on the measured wall). */
+html:is([data-period=dusk], [data-period=predawn], [data-period=night], [data-period=late_night]) .realm-page[data-realm=study] .realm-menu::before {
+  content: "";
+  position: absolute;
+  inset: 0 22% 34% 0;
+  background: radial-gradient(ellipse 85% 70% at 14% 36%, rgb(26 17 11 / .74) 34%, rgb(26 17 11 / .42) 62%, transparent 92%);
+}
+@media (orientation: portrait) {
+  html:is([data-period=dusk], [data-period=predawn], [data-period=night], [data-period=late_night]) .realm-page[data-realm=study] .realm-menu::before {
+    inset: 0 0 36% 0;
+    background: linear-gradient(180deg, rgb(26 17 11 / .76) 0%, rgb(26 17 11 / .68) 58%, transparent 100%);
+  }
+}
 .realm-titles {
   position: absolute;
   top: 14svh;
