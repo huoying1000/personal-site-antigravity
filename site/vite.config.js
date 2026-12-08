@@ -5,6 +5,7 @@ import { realmColors } from './src/theme/palette-runtime.mjs';
 import { realmScreen } from './src/realms/v18-routes.mjs';
 import { attachPoster, pickPoster } from './src/realms/host/poster.mjs';
 import { publicPeople, publicProjection } from './scripts/public-people/vite-plugin.mjs';
+import acceptedBaseline from './scripts/public-people/accepted-baseline.json' with { type: 'json' };
 
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
 const palettes = Object.fromEntries(periods.map(([, period]) =>
@@ -52,7 +53,7 @@ function startPageModules(template) {
 
 export default defineConfig({
   base: './',
-  plugins: [publicPeople(), publicProjection(), {
+  plugins: [publicPeople({ maxHits: acceptedBaseline.maxHits }), publicProjection(), {
     name: 'gallery-first-paint',
     transformIndexHtml: {
       order:'pre',

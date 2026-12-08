@@ -1,6 +1,6 @@
 // Usage: node scripts/public-people-english-fixture.mjs <fixture-root-outside-repo> [<out.json>]
 // Real `vite build` runs in an isolated synthetic fixture that loads the real publicPeople() hook. Synthetic text only.
-import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { pathToFileURL, fileURLToPath } from 'node:url';
@@ -30,8 +30,9 @@ writeFileSync(join(root, 'index.html'), '<!doctype html><title>fixture</title><p
 writeFileSync(join(root, 'public', 'people', '人物001.json'), JSON.stringify(person));
 writeFileSync(join(root, 'public', 'people', '人物002.json'), JSON.stringify(second));
 writeFileSync(join(root, 'public', 'people', 'index.json'), JSON.stringify({ schema: 's', count: 2, people: [{ alias: '人物001' }, { alias: '人物002' }] }));
-writeFileSync(join(root, 'vite.config.mjs'), `import { publicPeople } from ${JSON.stringify(plugin)};\nexport default { base: './', logLevel: 'warn', plugins: [publicPeople()] };\n`);
 
+const { maxHits } = JSON.parse(readFileSync(join(site, 'scripts', 'public-people', 'accepted-baseline.json'), 'utf8'));
+const thresholdPlant = Array.from({ length: maxHits }, () => LETTERS.slice(0, 12)).join(' 0 ');
 const w = WORDS.split(' ');
 const cases = [
   ['baseline: no planted fragment', null, 0],
@@ -51,9 +52,12 @@ const cases = [
   ['year-month with Han context stays blocked (full span range)', '2020-01 至 2021-02', 1],
   ['role="presentation" (author ruling)', '<div role="presentation"></div>', 0],
   ['longer word absent from the private text (no window, no hit)', 'resentationsx', 0],
+  ['production ceiling allows exactly the accepted count', thresholdPlant, 0, maxHits],
+  ['production ceiling rejects one extra hit', thresholdPlant + ' 0 ' + LETTERS.slice(0, 12), 1, maxHits],
 ];
 const results = [];
-for (const [name, plant, expect] of cases) {
+for (const [name, plant, expect, limit = 0] of cases) {
+  writeFileSync(join(root, 'vite.config.mjs'), `import { publicPeople } from ${JSON.stringify(plugin)};\nexport default { base: './', logLevel: 'warn', plugins: [publicPeople({ maxHits: ${limit} })] };\n`);
   const file = join(root, 'public', 'planted.txt');
   if (plant === null) rmSync(file, { force: true }); else writeFileSync(file, `前后 ${plant} 前后\n`);
   const run = spawnSync(process.execPath, [vite, 'build'], { cwd: root, encoding: 'utf8' });
