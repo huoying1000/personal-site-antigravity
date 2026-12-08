@@ -284,12 +284,17 @@ async def measure(args):
             await browser.close()
 
 
-RIG = ROOT / "交付/V18_视觉验收/19.4a"
+RIG = None  # set from --out in rig_main(); never a stage folder
 
 
 def rig_main(args):
     """19.4a rig: `g5` runs the checker self-proof; `rig` folds the fault-injection, stress and G5 results
     already on disk into the 19.4a calibration table (Chromium 30/30 is the verdict, WebKit stays a separate signal)."""
+    global RIG
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import v18_rig
+    RIG = v18_rig.out_root(args.out)  # C5: explicit destination; metrics/ and g5/ are read and written below it
     from v18_calibration import g5_fixtures
     g5 = g5_fixtures.self_proof(RIG / "g5")
     (RIG / "g5").mkdir(parents=True, exist_ok=True)
@@ -354,9 +359,9 @@ def main():
     if args.calibrate in ("g5", "rig"):
         return rig_main(args)
     result = asyncio.run(measure(args))
-    output = args.out or ROOT / "交付/V18_视觉验收" / ("19.1b" if args.calibrate=="g2" else args.stage) / ("g2.json" if args.calibrate=="g2" else "g1.json")
-    if not args.out and args.calibrate=="g3,g4":
-        output=ROOT/"交付/V18_视觉验收/19.2/g34.json"
+    if not args.out:
+        parser.error("--out is required: pass the result file explicitly (no stage folder is assumed)")
+    output = args.out
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     verdicts = {key: row["verdict"] for key, row in result.get("calibration", {}).items()}

@@ -137,7 +137,7 @@ class ConstitutionSchemaTests(unittest.TestCase):
 def fault_rows(**override):
     """Minimal rows for every fault key: triggered, evidence present, fallback held. override[key] edits that key."""
     base = dict(readableOk=True, operableOk=True, returnableOk=True, minTarget=44, triggerSeen=True)
-    evidence = {"no-webgl": dict(steps={"hostState": "READ_ONLY"}),
+    evidence = {"no-webgl": dict(steps={"hostState": "READ_ONLY", "webglBlocked": True}),
                 "context-lost": dict(steps={"hostState": "READ_ONLY", "trigger": "loseContext() called"}),
                 "glb-404": dict(steps={"hostState": "READ_ONLY"}, requests404=["desk.glb"]),
                 "texture-404": dict(steps={"hostState": "READ_ONLY"}, requests404=["plate-dusk-wide.webp"]),

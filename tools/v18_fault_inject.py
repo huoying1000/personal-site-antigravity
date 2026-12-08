@@ -5,7 +5,7 @@ the recorded trigger evidence agrees, AND the fallback assertions held. `trigger
 不适用 exists only where a stage lists the class in NOT_APPLICABLE_BY_STAGE: 19.4a excuses manifest-404 (no runtime
 consumer). Every other stage, 19.4b included, is strict: manifest-404 must be re-injected on the formal page, and an
 untriggered manifest row fails the stage. --stage is required so the 19.4a exception cannot leak into another stage.
-Usage: python tools/v18_fault_inject.py --stage 19.4a [--out DIR] [--url URL]
+Usage: python tools/v18_fault_inject.py --stage 19.4a --out DIR [--url URL]   (DIR/metrics + DIR/screenshots/fault-injection)
        python tools/v18_fault_inject.py --stage 19.4a --resummarize FILE...   re-judge raw rows on record; rows stay,
        the summary written at run time moves to `summaryAsRun`."""
 import argparse, asyncio, io, json, sys, time
@@ -38,9 +38,10 @@ CLASSES = {"no-webgl": ("no-webgl",), "context-lost": ("context-lost",), "glb-te
 def trigger_evidence(row):
     """What shows the fault really happened. Returns (triggered, evidence text)."""
     key, steps, denied = row["fault"], row.get("steps") or {}, row.get("requests404") or []
-    if key == "no-webgl":  # getContext('webgl*') returns null from the init script; the host can only answer by refusing 3D
-        hit = steps.get("hostState") in FALLBACK_STATES
-        return hit, f"getContext 拦截脚本已注入，宿主状态 {steps.get('hostState')}"
+    if key == "no-webgl":  # the page itself must report getContext('webgl*') -> null; a fallback page alone proves nothing
+        blocked = steps.get("webglBlocked") is True
+        hit = blocked and steps.get("hostState") in FALLBACK_STATES
+        return hit, f"页面内 getContext('webgl*') 为 null：{steps.get('webglBlocked')!r}，宿主状态 {steps.get('hostState')}"
     if key == "context-lost":
         hit = steps.get("trigger") == "loseContext() called"
         return hit, f"WEBGL_lose_context: {steps.get('trigger')}"
@@ -265,6 +266,8 @@ async def run_one(browser, key, vp, base, shots, formal=False):
     else:
         steps["trigger"] = "route/init applied before navigation"
     await page.wait_for_timeout(4500)
+    if key == "no-webgl":
+        steps["webglBlocked"] = await page.evaluate("() => { const c = document.createElement('canvas'); return !c.getContext('webgl2') && !c.getContext('webgl'); }")
     if formal:
         log["steps"] = steps
         async def save_formal(name):
@@ -319,11 +322,11 @@ async def main():
     ap.add_argument("--out", type=Path)
     ap.add_argument("--resummarize", nargs="+", type=Path, metavar="FILE")
     a = ap.parse_args()
-    OUT = EVIDENCE / a.stage
-    a.out = a.out or OUT / "metrics"
     if a.resummarize:
         resummarize(a.resummarize, a.stage)
         return
+    OUT = rig.out_root(a.out)  # C5: reports and screenshots both go below the explicit --out, never a stage folder
+    a.out = OUT / "metrics"
     rig.env()
     from playwright.async_api import async_playwright
     rows, t0 = [], time.time()

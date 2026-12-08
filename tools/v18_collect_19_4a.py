@@ -4,9 +4,10 @@ protected guard, build, routes, dist ledger. Blocks this stage does not touch (a
 19.3b and marked inheritedFrom; nothing is marked measured that was not. Usage: python tools/v18_collect_19_4a.py --commit SHA --dist-sha SHA"""
 import argparse, json, subprocess, sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 ROOT = Path(__file__).resolve().parents[1]
-RIG = ROOT / "交付/V18_视觉验收/19.4a"
+SEED = ROOT / "交付/V18_视觉验收/19.4a"  # read-only input; the output goes to --out
 
 
 def main():
@@ -19,17 +20,22 @@ def main():
     ap.add_argument("--realms-tests", default="24/0/0")
     ap.add_argument("--pack-tests", default="16/0/2")
     ap.add_argument("--tools-tests", default=None, help="passed/failed/skipped of tools/tests")
+    ap.add_argument("--out", type=Path, required=True, help="destination folder for metrics.json (explicit; never the sealed 19.4a folder)")
     ap.add_argument("--round", default="19.4a-01")
     ap.add_argument("--snapshot", default="V18_19.4a_gate-rig")
     ap.add_argument("--snapshot-sha", default=None, help="filled after the snapshot is saved (never inside its own snapshot)")
     ap.add_argument("--evidence-commit", default=None, help="evidence-only commit that closes the loop after the candidate")
     ap.add_argument("--times", default=None, help="JSON object of round -> {start, end} (UTC+8)")
     a = ap.parse_args()
-    target = RIG / "metrics.json"
-    doc = json.loads(target.read_text("utf-8")) if target.is_file() else {}
+    import v18_rig as rig  # noqa: E402
+    out = rig.out_root(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    target = out / "metrics.json"
+    seed = SEED / "metrics.json"  # read-only input
+    doc = json.loads(target.read_text("utf-8")) if target.is_file() else json.loads(seed.read_text("utf-8")) if seed.is_file() else {}
     inherited = json.loads((ROOT / "交付/V18_视觉验收/19.3b/metrics.json").read_text("utf-8"))
     ledger = json.loads(subprocess.run([sys.executable, str(ROOT / "tools/v18_disk_budget.py"), "--dist-ledger", "--json"], capture_output=True, text=True, encoding="utf-8", check=True).stdout)
-    summary = json.loads((RIG / "metrics/summary.json").read_text("utf-8"))
+    summary = json.loads((SEED / "metrics/summary.json").read_text("utf-8"))
     rt = lambda s: dict(zip(("passed", "failed", "skipped"), (int(x) for x in s.split("/"))))
     doc.update({
         "stage": "19.4a", "round": a.round, "baseCommit": "7656845", "candidateCommit": a.commit, "buildSHA256": a.dist_sha, "snapshot": a.snapshot,
