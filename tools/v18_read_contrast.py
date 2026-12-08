@@ -1,4 +1,4 @@
-"""Check six periods on a production preview, keeping evidence in an explicit new folder."""
+"""Check all seven periods on a production preview, keeping evidence in an explicit new folder (or none with --console-only)."""
 import argparse
 import asyncio
 import io
@@ -10,7 +10,7 @@ from PIL import Image
 import v18_rig as rig
 from v18_first_screen_matrix import worst
 
-PERIODS = ("morning", "noon", "afternoon", "dusk", "predawn", "night")
+PERIODS = ("late_night", "predawn", "morning", "noon", "afternoon", "dusk", "night")
 AA = 4.5
 TEXT = """el => {
   const items = [];
@@ -54,7 +54,7 @@ async def measure(page, scope, selector):
         await hide.evaluate("el => el.remove()")
 
 
-async def check_period(browser, url, period, out):
+async def check_period(browser, url, period, out=None):
     ctx = await browser.new_context(viewport={"width": 390, "height": 844},
                                     is_mobile=True, has_touch=True, service_workers="block")
     try:
@@ -65,7 +65,8 @@ async def check_period(browser, url, period, out):
         await page.evaluate("document.fonts.ready")
         await page.wait_for_function("(period) => document.documentElement.dataset.period === period", arg=period)
         await page.locator(".v18-slot img").evaluate("img => img.decode()")
-        await page.screenshot(path=out / f"magazine-{period}-390.png")
+        if out:
+            await page.screenshot(path=out / f"magazine-{period}-390.png")
         groups = {}
         for name, selector in (
             ("magazineTitle", ".v18-mast"),
@@ -93,7 +94,8 @@ async def check_period(browser, url, period, out):
         await page.goto(f"{url}?v18=1&grade=lite#/study")
         await page.locator('.v18-fault[data-kind="manifest404"]').wait_for()
         await page.evaluate("document.fonts.ready")
-        await page.screenshot(path=out / f"fault-{period}-390.png")
+        if out:
+            await page.screenshot(path=out / f"fault-{period}-390.png")
         for name, selector in (
             ("faultTitle", "#v18-fault-title"),
             ("faultLinks", ".v18-fault-pieces"),
@@ -108,10 +110,15 @@ async def check_period(browser, url, period, out):
 async def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--url", required=True)
-    parser.add_argument("--out", type=Path, required=True, help="new evidence directory")
+    parser.add_argument("--out", type=Path, help="new evidence directory")
+    parser.add_argument("--console-only", action="store_true",
+                        help="print results only: no screenshots, no JSON, nothing written")
     args = parser.parse_args(argv)
-    args.out = rig.out_root(args.out)
-    args.out.mkdir(parents=True, exist_ok=False)
+    if args.console_only == bool(args.out):
+        parser.error("pass exactly one of --out (evidence) or --console-only")
+    if args.out:
+        args.out = rig.out_root(args.out)
+        args.out.mkdir(parents=True, exist_ok=False)
     rig.env()
     from playwright.async_api import async_playwright
 
@@ -123,8 +130,13 @@ async def main(argv=None):
             rows.append(row)
             low = [name for name, group in row["groups"].items() if not group["pass"]]
             print(period, "FAIL " + ", ".join(low) if low else "PASS", flush=True)
+            for name in (row["groups"] if args.console_only else low):
+                group = row["groups"][name]
+                detail = "; ".join(f'{x["text"][:20]!r} {x["ratio"]}' for x in group["low"][:3]) or f'samples={group["samples"]} min={group["min"]}'
+                print(f"  {name}: {'PASS' if group['pass'] else 'FAIL'} min={group['min']} {detail if not group['pass'] else ''}", flush=True)
         await browser.close()
-    (args.out / "read-contrast.json").write_text(json.dumps(rows, ensure_ascii=False, indent=2), encoding="utf-8")
+    if args.out:
+        (args.out / "read-contrast.json").write_text(json.dumps(rows, ensure_ascii=False, indent=2), encoding="utf-8")
     return 0 if all(row["pass"] for row in rows) else 1
 
 

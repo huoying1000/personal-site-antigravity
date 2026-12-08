@@ -954,6 +954,7 @@ def main(argv=None):
     rn.add_argument("files", nargs="*")
     rn.add_argument("--url")
     rn.add_argument("--out", type=Path)
+    rn.add_argument("--console-only", action="store_true", help="c11 only: print results, write nothing")
     rn.add_argument("--stage")
     rn.add_argument("--record", type=Path)
     rn.add_argument("--scan", nargs="?", const=str(TOOLS), default=None)
@@ -1028,11 +1029,12 @@ def main(argv=None):
         if a.out:
             write_report(a.out, "c9-preview-receipt.json", doc)
         return 0 if doc["verdict"] == "PASS" else 1
-    need("url", "out")
     if c == "c11":
         from v18_read_contrast import main as contrast_main
 
-        return run_async(contrast_main(["--url", a.url, "--out", str(a.out)]))
+        need("url")
+        return run_async(contrast_main(["--url", a.url] + (["--console-only"] if a.console_only else ["--out", str(a.out)])))
+    need("url", "out")
     doc = {"c1": run_c1, "c3": run_c3, "c4": run_c4, "c8": run_c8}[c](a.url.rstrip("/"), a.out)
     print(doc["verdict"], *doc.get("problems", []), sep="\n  ")
     return 0 if doc["verdict"] == "PASS" else 1
