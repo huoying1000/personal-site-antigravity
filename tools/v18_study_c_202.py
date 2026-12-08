@@ -14,7 +14,7 @@ import numpy as np
 from PIL import Image
 
 READY = "() => window.__v18Debug?.realmHost?.().state === 'LIVE_IDLE'"
-STILL = {"lamp": ["Lamp_Brass", "Lamp_Shade", "Lamp_Bulb"], "magnifier": ["Desk_Magnifier"], "record": ["Desk_Vinyl", "Desk_Stand"],
+STILL = {"lamp": ["Lamp_Brass", "Lamp_Shade", "Lamp_Bulb"], "magnifier": ["Desk_Magnifier"], "record": ["Desk_Vinyl"],
          "postcard": ["Desk_Postcard"], "crane": ["Desk_Crane"]}
 CASES = [(1440, 900, 1), (390, 844, 2)]
 WECHAT = "Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/116.0 Mobile Safari/537.36 MicroMessenger/8.0.44.2502(0x28002C3B) WeChat/arm64 NetType/WIFI Language/zh_CN"

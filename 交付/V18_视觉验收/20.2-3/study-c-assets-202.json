@@ -1,0 +1,47 @@
+{
+ "schema": "v18/study-c-assets@1",
+ "stage": "20.2+20.3",
+ "parent": "20.1a/study-c-assets.json",
+ "note": "All new pieces are procedural geometry and procedural colour maps written by site/scripts/build-study-c.mjs (project-owned, no third-party source, no new licence). Existing licences (CC0 curated paper/linen, Rijksmuseum prints) unchanged.",
+ "rebuild": "cd site && node scripts/export-study-c.mjs && cd .. && python tools/v18_study_c_bake.py (lightmap-one.webp must be re-baked whenever geometry changes) && python tools/v18_study_c_posters.py --frames <dir> --sheet <file>",
+ "added": {
+  "nodes": {
+   "Desk_Magnifier": "brass ring + glass lens (BLEND alpha .14) + walnut handle",
+   "Desk_Vinyl": "record disc (circular-cap UV, Vinyl map) + sleeve + paper label band",
+   "Desk_Stand": "walnut rack for the record and block for the postcard",
+   "Desk_Postcard": "card box + front plane (Postcard map)",
+   "Desk_Crane": "paper crane, 17 two-sided triangles (CranePaper)"
+  },
+  "embeddedMaps": {
+   "vinyl": {
+    "px": "256x256",
+    "source": "vinylMap() in build-study-c.mjs"
+   },
+   "postcard": {
+    "px": "256x176",
+    "source": "postcardMap() in build-study-c.mjs"
+   }
+  },
+  "reused": [
+   "Brass",
+   "WalnutDark",
+   "Paper",
+   "Carmine (existing materials)"
+  ]
+ },
+ "bytes": {
+  "study-c.glb": {
+   "before": 224432,
+   "after": 273132,
+   "delta": 48700
+  },
+  "lightmap-one.webp": {
+   "before": 57298,
+   "after": 62672,
+   "delta": 5374
+  },
+  "stageStillLifeModelPlusTextures": 48700,
+  "budget": 800000,
+  "note": "embedded still-life maps are inside the glb delta; no KTX2 needed at this size (meshopt + embedded WebP, same toolchain as 20.1a)"
+ }
+}
