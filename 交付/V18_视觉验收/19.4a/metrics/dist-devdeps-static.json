@@ -1,0 +1,45 @@
+{
+ "build": "r3",
+ "distFiles": 1008,
+ "distTreeSha256": "6b776f2c56bdf4f04a7faadc9bd1ffe76b8db53528e2635811e032ab5611b249",
+ "devDependencies": [
+  "ajv",
+  "axe-core",
+  "fontkit",
+  "meshoptimizer",
+  "sharp",
+  "subset-font",
+  "vite"
+ ],
+ "hitsInDist": {
+  "ajv": [],
+  "axe-core": [],
+  "fontkit": [],
+  "meshoptimizer": [
+   "assets/GLTFLoader-BH4jeyTq.js",
+   "assets/home-scene-CbuvTmsC.js",
+   "assets/realm-model-HiUpizjw.js",
+   "assets/scene-model-mbnNj1Cz.js",
+   "third-party-notices.txt"
+  ],
+  "sharp": [],
+  "subset-font": [],
+  "vite": [
+   "assets/App-D0KMMQmb.js",
+   "assets/index-BAfyR2W2.js",
+   "assets/preload-helper-CRzLMJPS.js",
+   "assets/realm-host-rmE58XJT.js",
+   "assets/SpacesLayer-DTFzgAcQ.js",
+   "assets/tier-probe-C-fiQlBg.js",
+   "third-party-notices.txt"
+  ]
+ },
+ "explained": {
+  "meshoptimizer": "three GLTFLoader 自带 MeshoptDecoder 引用，19.3a 起已在第三方声明",
+  "vite": "__vite__mapDeps 运行时辅助代码"
+ },
+ "manifestLikeFiles": [
+  ".vite/manifest.json",
+  "packs/manifest.v1.json"
+ ]
+}

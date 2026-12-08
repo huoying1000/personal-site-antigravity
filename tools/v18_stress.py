@@ -67,6 +67,7 @@ async def main():
     ap.add_argument("--rounds", type=int, default=30)
     ap.add_argument("--dwell-min", type=float, default=15)
     ap.add_argument("--only", default="")
+    ap.add_argument("--dwell-with-only", action="store_true", help="also dwell after an --only re-run (e.g. the failed rounds' 15 min soak)")
     ap.add_argument("--tag", default="run1")
     ap.add_argument("--url", default=rig.URL)
     ap.add_argument("--out", type=Path, default=OUT)
@@ -146,7 +147,8 @@ async def main():
         # dwell
         dwell = []
         end = time.time() + a.dwell_min * 60
-        while time.time() < end and a.dwell_min > 0 and not only:
+        soak = a.dwell_min > 0 and (not only or a.dwell_with_only)
+        while time.time() < end and soak:
             await page.wait_for_timeout(30000)
             try:
                 s = await page.evaluate(SNAP)
@@ -154,7 +156,9 @@ async def main():
             except Exception as e:
                 dwell.append({"t": round(time.time() - t0), "error": str(e)[:120]})
         out["dwell"] = {"minutes": a.dwell_min, "samples": dwell,
-                        "ok": bool(dwell) and all("error" not in d and d["lost"] == 0 and d["loads"] == out["loadsAtStart"] for d in dwell) if a.dwell_min > 0 and not only else None}
+                        "ok": bool(dwell) and all("error" not in d and d["lost"] == 0 and d["loads"] == out["loadsAtStart"] for d in dwell) if soak else None,
+                        "states": sorted({d.get("state") for d in dwell if "state" in d}),
+                        "spanSec": (dwell[-1]["t"] - dwell[0]["t"]) if len(dwell) > 1 else 0}
         await browser.close()
     passed = sum(1 for r in out["rounds"] if r["pass"])
     out["summary"] = {"rounds": len(out["rounds"]), "passed": passed, "failedRounds": out["failed"], "interrupts": interrupts, "backgrounds": backgrounds,

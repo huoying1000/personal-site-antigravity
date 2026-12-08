@@ -69,6 +69,30 @@ def evaluate(stage, metrics, items, mode="stage"):
     return rows
 
 
+C_KEYS = ("disk.cDriveDeltaBytes", "disk.cTempHitBytes", "disk.envRedirectOk")
+# Fault classes a stage may report N/A (author ruling 2026-12-07). Any other stage, 19.4b included, gets none.
+FAULT_NA_ALLOWED = {"19.4a": {"manifest-404"}}
+
+
+def apply_c_ruling(rows, metrics):
+    """Per author ruling the three C-drive keys are judged by path evidence (disk.cDriveRuling) when they were not
+    measured: PASS only if every listed project file / cache path resolved and none is on C:."""
+    ruling = lookup(metrics, "disk.cDriveRuling")
+    if not isinstance(ruling, dict):
+        return rows
+    out = []
+    for clause, key, limit, actual, verdict in rows:
+        if key in C_KEYS and verdict == "FAIL（未测）":
+            items = ruling.get("items") or []
+            if ruling.get("projectOffCDrive") is True and items:
+                actual, verdict = f"路径核对 {len(items)} 项均不在 C 盘", "PASS（按裁定：项目文件和项目缓存不在 C 盘）"
+            else:
+                gaps = "、".join(ruling.get("onC") or []) or "、".join(ruling.get("missing") or []) or "无路径"
+                actual, verdict = f"路径核对未闭合：{gaps}", "FAIL（按裁定缺项）"
+        out.append((clause, key, limit, actual, verdict))
+    return out
+
+
 def render(stage, rows):
     lines = [f"## {stage}", "", "| 条款 | 指标 | 阈值 | 实测 | 结果 |", "|---|---|---|---|---|"]
     for clause, key, limit, value, result in rows:
@@ -112,7 +136,12 @@ def calibration_rows(stage, metrics):
         actual = entry.get("verdict") if isinstance(entry, dict) else None
         bad_required = phase == "19.0" and name in {"posterMs", "longTasks", "manifest"}
         passed = actual == "PASS" and (not bad_required or entry.get("badVerdict") == "FAIL")
-        rows.append(("卷二 §0.3", f"{key}.{name}", "PASS", actual, "PASS" if passed else "FAIL"))
+        if name == "faultInjection" and isinstance(entry, dict):
+            leaked = set(entry.get("notApplicable") or {}) - FAULT_NA_ALLOWED.get(phase, set())
+            if leaked:  # an N/A the stage does not allow (e.g. manifest-404 in 19.4b) cannot pass
+                passed, actual = False, f"{actual}（不允许的 N/A：{'、'.join(sorted(leaked))}）"
+        shown = f"{actual}（{entry['display']}）" if isinstance(entry, dict) and entry.get("display") else actual
+        rows.append(("卷二 §0.3", f"{key}.{name}", "PASS", shown, "PASS" if passed else "FAIL"))
     return rows
 
 
@@ -144,7 +173,7 @@ def dry_run_sources(items):
         for name in wanted:
             entry = table.get(name)
             verdict = entry.get("verdict") if isinstance(entry, dict) else None
-            note = "" if verdict else "（缺项）"
+            note = f"（{entry['display']}）" if isinstance(entry, dict) and entry.get("display") else ("" if verdict else "（缺项）")
             lines.append(f"| {gate} | {clause} | {stage} | calibration | {name} | {verdict or 'FAIL（未测）'}{note} |")
     missing = [g for g in ("g1", "g2", "g3", "g4", "g5", "stress", "faultInjection") if g not in keys]
     lines += ["", f"阈值表 `tools/v18_thresholds.json` 无 G1–G5 判定键（现有键族：{', '.join(sorted(keys))}）；G1–G5 数值以各段 `calibration` 表与 A1 §2.1–§2.7 为准，缺口键：{', '.join(missing)}。"
@@ -176,7 +205,7 @@ def main(argv=None):
                 metrics = json.loads(path.read_text("utf8"))
                 if metrics.get("stage") != stage:
                     raise ValueError(f"{path} 中的阶段号与请求不符")
-                rows = evaluate(stage, metrics, items)
+                rows = apply_c_ruling(evaluate(stage, metrics, items), metrics)
                 rows.extend(calibration_rows(stage, metrics))
             failed |= any(row[-1].startswith("FAIL") for row in rows)
             sections.append(render(stage, rows))

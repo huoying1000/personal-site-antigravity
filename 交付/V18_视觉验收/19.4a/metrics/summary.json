@@ -90,15 +90,32 @@
   }
  },
  "fault": {
-  "classesPassed": 5,
+  "stage": "19.4a",
+  "applicablePassed": 4,
+  "applicable": 4,
   "classesTotal": 5,
+  "classesPassed": 4,
+  "classStatus": {
+   "no-webgl": "PASS",
+   "context-lost": "PASS",
+   "glb-texture-404": "PASS",
+   "audio-404": "PASS",
+   "manifest-404": "N/A"
+  },
   "classes": {
    "no-webgl": true,
    "context-lost": true,
    "glb-texture-404": true,
    "audio-404": true,
-   "manifest-404": true
-  }
+   "manifest-404": false
+  },
+  "notApplicable": {
+   "manifest-404": "19.4a 无运行时消费者：manifest.v1.json 只是 pack:sync 构建产物，没有页面请求它；19.4b 正式页面必须重新注入，未触发不得通过"
+  },
+  "notTriggered": [],
+  "verdict": "PASS",
+  "rule": "PASS = triggerSeen is True（严格布尔）+ 触发证据一致 + 回退断言通过；未触发、缺键、非布尔都不计通过；N/A 只限 NOT_APPLICABLE_BY_STAGE 列出的阶段与类",
+  "display": "4/4 适用项通过，manifest-404 N/A"
  },
  "stress": {
   "chromium-run1": {
@@ -111,6 +128,11 @@
    "p95MedianOfWindows": 2.563264,
    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
    "dwellOk": true,
+   "dwellMinutes": 15,
+   "dwellSpanSec": 871,
+   "dwellStates": [
+    "LIVE_IDLE"
+   ],
    "failedDetail": []
   },
   "chromium-run2": {
@@ -123,6 +145,11 @@
    "p95MedianOfWindows": 2.509296,
    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
    "dwellOk": true,
+   "dwellMinutes": 15,
+   "dwellSpanSec": 871,
+   "dwellStates": [
+    "LIVE_IDLE"
+   ],
    "failedDetail": []
   },
   "webkit-run1": {
@@ -135,6 +162,11 @@
    "p95MedianOfWindows": 3.0,
    "renderer": "Apple GPU",
    "dwellOk": true,
+   "dwellMinutes": 15,
+   "dwellSpanSec": 870,
+   "dwellStates": [
+    "LIVE_IDLE"
+   ],
    "failedDetail": []
   },
   "webkit-run2": {
@@ -175,6 +207,11 @@
    "p95MedianOfWindows": 3.0,
    "renderer": "Apple GPU",
    "dwellOk": true,
+   "dwellMinutes": 15,
+   "dwellSpanSec": 870,
+   "dwellStates": [
+    "READ_ONLY"
+   ],
    "failedDetail": [
     {
      "round": 4,
@@ -323,6 +360,49 @@
    "p95MedianOfWindows": 2,
    "renderer": "Apple GPU",
    "dwellOk": null,
+   "dwellMinutes": null,
+   "dwellSpanSec": null,
+   "dwellStates": [],
+   "failedDetail": []
+  },
+  "webkit-rerun2-dwell": {
+   "rounds": 27,
+   "passed": 26,
+   "failedRounds": [
+    25
+   ],
+   "interrupts": 9,
+   "backgrounds": 4,
+   "elapsedSec": 1049,
+   "p95MedianOfWindows": 2,
+   "renderer": "Apple GPU",
+   "dwellOk": true,
+   "dwellMinutes": 15.0,
+   "dwellSpanSec": 871,
+   "dwellStates": [
+    "LIVE_IDLE"
+   ],
+   "failedDetail": [
+    {
+     "round": 25,
+     "failed": [],
+     "error": "Page.click: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator(\"button[data-focus-key=archive]\")\n    - locator resolved to <button type=\"submit\" data-focus-key=\"archive\">人物档案馆</button>\n  - attempting click action\n    - waiting for element to be visible, enabled and stable\n"
+    }
+   ]
+  },
+  "webkit-rerun3-r25": {
+   "rounds": 1,
+   "passed": 1,
+   "failedRounds": [],
+   "interrupts": 0,
+   "backgrounds": 0,
+   "elapsedSec": 7,
+   "p95MedianOfWindows": 0,
+   "renderer": "Apple GPU",
+   "dwellOk": null,
+   "dwellMinutes": null,
+   "dwellSpanSec": null,
+   "dwellStates": [],
    "failedDetail": []
   }
  },

@@ -29,5 +29,6 @@ export function mountHud(read, doc = document) {
   paint();
   doc.body.append(el);
   const timer = setInterval(paint, 500);
-  return () => { clearInterval(timer); el.remove(); };
+  let live = true;
+  return () => { if (!live) return; live = false; clearInterval(timer); el.remove(); };
 }

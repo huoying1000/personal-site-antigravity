@@ -439,16 +439,16 @@
 | INV-08 | build.chunkWarnings | = 0 | 0 | PASS |
 | INV-08 | build.base | = ./ | ./ | PASS |
 | §5.1 | disk.cDriveDeltaBytes | ≤ 50 MB | — | N/A |
-| §5.1 | disk.cDriveDeltaBytes | ≤ 50 MB | — | FAIL（未测） |
-| 卷一 18.1a | disk.cTempHitBytes | ≤ 1 MB | — | FAIL（未测） |
-| §5.1 | disk.envRedirectOk | = True | — | FAIL（未测） |
-| §5.3 | distLedger.total | ≤ 60 MB | 28085392 | N/A |
-| §5.3 | distLedger.total | ≤ 63.5 MB | 28085392 | PASS |
+| §5.1 | disk.cDriveDeltaBytes | ≤ 50 MB | 路径核对 14 项均不在 C 盘 | PASS（按裁定：项目文件和项目缓存不在 C 盘） |
+| 卷一 18.1a | disk.cTempHitBytes | ≤ 1 MB | 路径核对 14 项均不在 C 盘 | PASS（按裁定：项目文件和项目缓存不在 C 盘） |
+| §5.1 | disk.envRedirectOk | = True | 路径核对 14 项均不在 C 盘 | PASS（按裁定：项目文件和项目缓存不在 C 盘） |
+| §5.3 | distLedger.total | ≤ 60 MB | 28085841 | N/A |
+| §5.3 | distLedger.total | ≤ 63.5 MB | 28085841 | PASS |
 | §5.3 | distLedger.curated | ≤ 3.5 MB | 3156832 | PASS |
 | 卷一 | routes | = v17-regression-pass | v17-regression-pass | PASS |
 | INV-06 | cost | = ¥0 | ¥0 | PASS |
 | INV-06 | outbound | = 无 | 无 | PASS |
-| §5.3 | distLedger.v17 | ≤ 23 MB | 21317622 | PASS |
+| §5.3 | distLedger.v17 | ≤ 23 MB | 21318071 | PASS |
 | §5.3 | distLedger.packs | ≤ 17 MB | 48706 | PASS |
 | §5.3 | distLedger.fonts | ≤ 4.5 MB | 1874794 | PASS |
 | §5.3 | distLedger.v18 | ≤ 8 MB | 1119933 | PASS |
@@ -457,8 +457,8 @@
 | §5.3 | distLedger.magazine | ≤ 1.0 MB | 0 | PASS |
 | §5.3 | disk.projectedIncrementBytes | ≤ 1.5 GB | — | N/A |
 | §5.3 | disk.projectedIncrementNoNodeModulesBytes | ≤ 800 MB | — | N/A |
-| 卷一 18.1b | disk.incrementNoNodeModulesBytes | ≤ 1.2 GB | — | FAIL（未测） |
-| §5.3 | disk.gitPackDeltaBytes | ≤ 300 MB | — | FAIL（未测） |
+| 卷一 18.1b | disk.incrementNoNodeModulesBytes | ≤ 1.2 GB | 1066014024 | PASS |
+| §5.3 | disk.gitPackDeltaBytes | ≤ 300 MB | 342396928 | FAIL |
 | 卷一 | packSync.schemaCount | = 10 | 10 | PASS |
 | 卷一 | packSync.checkExit | = 0 | 0 | PASS |
 | 卷一 | packSync.checkMs | ≤ 3 s | 382 | PASS |
@@ -500,7 +500,7 @@
 | 卷一 18.4-r1b | ephemera.aigcTestsPassed | ≥ 6 | 6 | PASS |
 | 卷一 18.4-r1b | ephemera.curateTestsPassed | = 5 | 5 | PASS |
 | 卷二 §0.3 | calibration.g5 | PASS | PASS | PASS |
-| 卷二 §0.3 | calibration.faultInjection | PASS | PASS | PASS |
+| 卷二 §0.3 | calibration.faultInjection | PASS | PASS（4/4 适用项通过，manifest-404 N/A） | PASS |
 | 卷二 §0.3 | calibration.stress | PASS | PASS | PASS |
 
 ## 19.4b
@@ -513,8 +513,8 @@
 
 | 条款 | 指标 | 阈值 | 实测 | 结果 |
 |---|---|---|---|---|
-| §5.3 | disk.projectedIncrementBytes | ≤ 1.5 GB | -3586536339 | PASS |
-| §5.3 | disk.projectedIncrementNoNodeModulesBytes | ≤ 800 MB | -3620618995 | PASS |
+| §5.3 | disk.projectedIncrementBytes | ≤ 1.5 GB | 938228086 | PASS |
+| §5.3 | disk.projectedIncrementNoNodeModulesBytes | ≤ 800 MB | 793022356 | PASS |
 
 ## G1–G5 判定来源核对（dry run，只读）
 
@@ -531,7 +531,7 @@
 | G3/G4 | A1 §2.3-§2.4 | 19.2 | calibration | G3 | PASS |
 | G3/G4 | A1 §2.3-§2.4 | 19.2 | calibration | G4 | PASS |
 | G5 | A1 §2.6 | 19.4a | calibration | g5 | PASS |
-| 故障注入 | A1 §2.7 | 19.4a | calibration | faultInjection | PASS |
+| 故障注入 | A1 §2.7 | 19.4a | calibration | faultInjection | PASS（4/4 适用项通过，manifest-404 N/A） |
 | 压测 | A1 §2.7 | 19.4a | calibration | stress | PASS |
 
 阈值表 `tools/v18_thresholds.json` 无 G1–G5 判定键（现有键族：aigc, build, cost, curated, disk, distLedger, ephemera, outbound, packSync, protected160, routes, tests）；G1–G5 数值以各段 `calibration` 表与 A1 §2.1–§2.7 为准，缺口键：g1, g2, g3, g4, g5, stress, faultInjection。历史未测项原样显示为 FAIL（未测），不记成通过。

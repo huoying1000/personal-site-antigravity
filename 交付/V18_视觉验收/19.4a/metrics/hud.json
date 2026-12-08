@@ -1,5 +1,22 @@
 {
  "verdict": "PASS",
+ "checks": {
+  "plainNoModuleNoElement": true,
+  "debug1NoModuleNoElement": true,
+  "1440:moduleRequested": true,
+  "1440:style": true,
+  "1440:visible": true,
+  "1440:outOfA11yTree": true,
+  "1440:rafZeroWhenIdle": true,
+  "1440:normalExitDisposes": true,
+  "390:moduleRequested": true,
+  "390:style": true,
+  "390:visible": true,
+  "390:outOfA11yTree": true,
+  "390:rafZeroWhenIdle": true,
+  "390:normalExitDisposes": true,
+  "disposeWhileLoading": true
+ },
  "rows": [
   {
    "path": "?v18=1&grade=lite",
@@ -31,10 +48,10 @@
     1
    ],
    "hudModuleRequests": [
-    "debug-hud-DCViqmOs.js"
+    "debug-hud-Craiky-H.js"
    ],
    "hudElement": {
-    "text": "tier lite  host LIVE_IDLE  gen 1\nrealm study  palette qunqing\nledger geometry:4 material:5 abort:1 texture:2 pass:1\nstills 0  geo 3  tex 2  prog 2\nframe P95 -  rAF/s 1",
+    "text": "tier lite  host LIVE_IDLE  gen 1\nrealm study  palette qunqing\nledger geometry:4 material:5 abort:1 texture:2 pass:1\nstills 0  geo 3  tex 2  prog 2\nframe P95 -  rAF/s 0",
     "ariaHidden": "true",
     "position": "fixed",
     "fontSize": "11px",
@@ -48,9 +65,28 @@
      8,
      8
     ],
-    "inA11yTree": true
+    "visible": true
    },
-   "debugHook": "function"
+   "debugHook": "function",
+   "accessibility": {
+    "hudNode": {
+     "ignored": true,
+     "ignoredReasons": [
+      "ariaHiddenElement"
+     ],
+     "role": "none"
+    },
+    "unignoredNodesWithHudText": [],
+    "axNodes": 55,
+    "ariaSnapshotHasHudText": false,
+    "ariaSnapshotChars": 404
+   },
+   "idleText": "tier lite  host LIVE_IDLE  gen 1\nrealm study  palette qunqing\nledger geometry:4 material:5 abort:1 texture:2 pass:1\nstills 0  geo 3  tex 2  prog 2\nframe P95 -  rAF/s 0",
+   "normalExit": {
+    "liveHudTimersBefore": 1,
+    "liveHudTimersAfter": 0,
+    "elementAfter": false
+   }
   },
   {
    "path": "?v18=1&debug=hud&grade=lite",
@@ -60,10 +96,10 @@
     3
    ],
    "hudModuleRequests": [
-    "debug-hud-DCViqmOs.js"
+    "debug-hud-Craiky-H.js"
    ],
    "hudElement": {
-    "text": "tier lite  host LIVE_IDLE  gen 1\nrealm study  palette qunqing\nledger geometry:4 material:5 abort:1 texture:2 pass:1\nstills 0  geo 3  tex 2  prog 2\nframe P95 -  rAF/s 1",
+    "text": "tier lite  host LIVE_IDLE  gen 1\nrealm study  palette qunqing\nledger geometry:4 material:5 abort:1 texture:2 pass:1\nstills 0  geo 3  tex 2  prog 2\nframe P95 -  rAF/s 0",
     "ariaHidden": "true",
     "position": "fixed",
     "fontSize": "11px",
@@ -77,10 +113,35 @@
      8,
      8
     ],
-    "inA11yTree": true
+    "visible": true
    },
-   "debugHook": "function"
+   "debugHook": "function",
+   "accessibility": {
+    "hudNode": {
+     "ignored": true,
+     "ignoredReasons": [
+      "ariaHiddenElement"
+     ],
+     "role": "none"
+    },
+    "unignoredNodesWithHudText": [],
+    "axNodes": 56,
+    "ariaSnapshotHasHudText": false,
+    "ariaSnapshotChars": 404
+   },
+   "idleText": "tier lite  host LIVE_IDLE  gen 1\nrealm study  palette qunqing\nledger geometry:4 material:5 abort:1 texture:2 pass:1\nstills 0  geo 3  tex 2  prog 2\nframe P95 -  rAF/s 0",
+   "normalExit": {
+    "liveHudTimersBefore": 1,
+    "liveHudTimersAfter": 0,
+    "elementAfter": false
+   }
   }
  ],
- "note": "IBM Plex Mono is named first in the stack but no webfont is bundled (debug-only overlay, no new asset); the computed face falls back to the system monospace."
+ "disposeWhileLoading": {
+  "chunkHeld": true,
+  "elementAfter": false,
+  "hudTimersMade": 0,
+  "liveHudTimers": 0
+ },
+ "note": "IBM Plex Mono is named first in the stack but no webfont is bundled (debug-only overlay, no new asset); the computed face falls back to the system monospace. Accessibility is read from Chromium's AX tree via CDP and from Playwright's ARIA snapshot; the r2 field inA11yTree (a DOM self-check) is retired."
 }

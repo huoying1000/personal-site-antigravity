@@ -1,10 +1,10 @@
 {
  "stage": "19.4a",
- "round": "19.4a-01",
+ "round": "19.4a-r3",
  "baseCommit": "7656845",
- "candidateCommit": "pending",
- "buildSHA256": "345d41abb5a859e192a8e5b7649a38f09ed7a26bc8dcb92044f09e80e6201fb0",
- "snapshot": "V18_19.4a_gate-rig",
+ "candidateCommit": "c3befb520124aa3a2dfdcedc39fd465ecc7248f8",
+ "buildSHA256": "6b776f2c56bdf4f04a7faadc9bd1ffe76b8db53528e2635811e032ab5611b249",
+ "snapshot": "V18_19.4a-r3_gate-rig",
  "candidateOnly": true,
  "tier": "lite",
  "protected160": "160/160",
@@ -19,7 +19,7 @@
  "routes": "v17-regression-pass",
  "routeChecks": 14,
  "tests": {
-  "passed": 24,
+  "passed": 29,
   "failed": 0,
   "skipped": 0
  },
@@ -29,7 +29,7 @@
   "skipped": 2
  },
  "distLedger": {
-  "v17": 21317622,
+  "v17": 21318071,
   "packs": 48706,
   "fonts": 1874794,
   "v18": 1119933,
@@ -37,8 +37,8 @@
   "lightmaps": 0,
   "posters": 567505,
   "magazine": 0,
-  "total": 28085392,
-  "jsCssBytes": 1847245,
+  "total": 28085841,
+  "jsCssBytes": 1847694,
   "packsVideoBytes": 0,
   "maxPackVideoBytes": 0,
   "posterCount": 14,
@@ -49,9 +49,9 @@
  },
  "distAccounts": {
   "v17": {
-   "bytes": 21317622,
+   "bytes": 21318071,
    "limitBytes": 23000000,
-   "percent": 92.68531304347826
+   "percent": 92.6872652173913
   },
   "packs": {
    "bytes": 48706,
@@ -89,9 +89,9 @@
    "percent": 0.0
   },
   "total": {
-   "bytes": 28085392,
+   "bytes": 28085841,
    "limitBytes": 63500000,
-   "percent": 44.22896377952756
+   "percent": 44.22967086614173
   }
  },
  "firstScreenMatrix": {
@@ -534,13 +534,22 @@
   },
   "faultInjection": {
    "verdict": "PASS",
-   "classes": {
-    "no-webgl": true,
-    "context-lost": true,
-    "glb-texture-404": true,
-    "audio-404": true,
-    "manifest-404": true
+   "display": "4/4 适用项通过，manifest-404 N/A",
+   "applicablePassed": 4,
+   "applicable": 4,
+   "classesPassed": 4,
+   "classesTotal": 5,
+   "classStatus": {
+    "no-webgl": "PASS",
+    "context-lost": "PASS",
+    "glb-texture-404": "PASS",
+    "audio-404": "PASS",
+    "manifest-404": "N/A"
    },
+   "notApplicable": {
+    "manifest-404": "19.4a 无运行时消费者：manifest.v1.json 只是 pack:sync 构建产物，没有页面请求它；19.4b 正式页面必须重新注入，未触发不得通过"
+   },
+   "notTriggered": [],
    "source": "metrics/fault-injection.json"
   },
   "stress": {
@@ -609,7 +618,167 @@
     "elapsedSec": 1058,
     "p95MedianOfWindows": 3.0
    },
+   "webkitFailedRoundsRerun": [
+    {
+     "tag": "rerun2-dwell",
+     "rounds": 27,
+     "passed": 26,
+     "failedRounds": [
+      25
+     ],
+     "interrupts": 9,
+     "backgrounds": 4,
+     "elapsedSec": 1049,
+     "p95MedianOfWindows": 2,
+     "dwell": {
+      "ok": true,
+      "minutes": 15.0,
+      "spanSec": 871,
+      "states": [
+       "LIVE_IDLE"
+      ]
+     }
+    },
+    {
+     "tag": "rerun3-r25",
+     "rounds": 1,
+     "passed": 1,
+     "failedRounds": [],
+     "interrupts": 0,
+     "backgrounds": 0,
+     "elapsedSec": 7,
+     "p95MedianOfWindows": 0,
+     "dwell": {
+      "ok": null,
+      "minutes": 15,
+      "spanSec": 0,
+      "states": []
+     }
+    }
+   ],
    "source": "metrics/stress-*-run1.json (first) and run2.json (shipped build)"
   }
+ },
+ "disk": {
+  "b0Bytes": 4033513826,
+  "currentBytes": 5403712447,
+  "incrementBytes": 1370198621,
+  "incrementNoNodeModulesBytes": 1224992891,
+  "gitPackDeltaBytes": 342396928,
+  "cDriveDeltaBytes": null,
+  "cDriveFreeDeltaBytes": null,
+  "cTempHitBytes": null,
+  "envRedirectOk": null,
+  "basis": {
+   "b0Roots": "main checkout + website-archives + v18-sources (B0, 2026-12-06)",
+   "roots": [
+    "D:/CodexSiteHandoff/v17-immersion",
+    "D:/CodexSiteHandoff/website-archives",
+    "D:/CodexSiteHandoff/v18-sources"
+   ],
+   "linkedWorktrees": [
+    "D:/CodexSiteHandoff/website-cache/tmp/run_60155375a8bc/stop-hook-scratch"
+   ]
+  },
+  "cDriveRuling": {
+   "rule": "作者裁定（2026-12-07）：C 盘三项改为「项目文件和项目缓存不在 C 盘」，逐条以可核对路径作证",
+   "items": [
+    {
+     "item": "候选工作树（项目文件）",
+     "path": "D:\\CodexSiteHandoff\\website-cache\\tmp\\run_60155375a8bc\\stop-hook-scratch",
+     "onC": false
+    },
+    {
+     "item": "主仓库检出（只读）",
+     "path": "D:\\CodexSiteHandoff\\v17-immersion",
+     "onC": false
+    },
+    {
+     "item": "Git 对象库（共享）",
+     "path": "D:\\CodexSiteHandoff\\v17-immersion\\.git\\objects",
+     "onC": false
+    },
+    {
+     "item": "node_modules",
+     "path": "D:\\CodexSiteHandoff\\website-cache\\tmp\\run_60155375a8bc\\stop-hook-scratch\\site\\node_modules",
+     "onC": false
+    },
+    {
+     "item": "site/dist 构建产物",
+     "path": "D:\\CodexSiteHandoff\\website-cache\\tmp\\run_60155375a8bc\\stop-hook-scratch\\site\\dist",
+     "onC": false
+    },
+    {
+     "item": "版本快照",
+     "path": "D:\\CodexSiteHandoff\\website-cache\\tmp\\run_60155375a8bc\\stop-hook-scratch\\版本快照",
+     "onC": false
+    },
+    {
+     "item": "TEMP",
+     "path": "D:\\CodexSiteHandoff\\website-cache\\tmp\\run_60155375a8bc\\website-cache\\tmp",
+     "onC": false
+    },
+    {
+     "item": "TMP",
+     "path": "D:\\CodexSiteHandoff\\website-cache\\tmp\\run_60155375a8bc\\website-cache\\tmp",
+     "onC": false
+    },
+    {
+     "item": "npm 缓存（npm_config_cache）",
+     "path": "D:\\CodexSiteHandoff\\website-cache\\tmp\\run_60155375a8bc\\website-cache\\npm",
+     "onC": false
+    },
+    {
+     "item": "pip 缓存（PIP_CACHE_DIR）",
+     "path": "D:\\CodexSiteHandoff\\website-cache\\tmp\\run_60155375a8bc\\website-cache\\pip",
+     "onC": false
+    },
+    {
+     "item": "Playwright 浏览器（PLAYWRIGHT_BROWSERS_PATH）",
+     "path": "D:\\CodexSiteHandoff\\website-cache\\tmp\\run_60155375a8bc\\website-cache\\playwright",
+     "onC": false
+    },
+    {
+     "item": "Python 解释器环境（sys.prefix）",
+     "path": "D:\\CodexSiteHandoff\\website-cache\\tmp\\run_60155375a8bc\\website-cache\\venv-v18",
+     "onC": false
+    },
+    {
+     "item": "Playwright 浏览器（v18_rig.env 实际使用）",
+     "path": "D:\\CodexSiteHandoff\\website-cache\\playwright",
+     "onC": false
+    },
+    {
+     "item": "Playwright 临时目录（v18_rig.env 实际使用）",
+     "path": "D:\\CodexSiteHandoff\\website-cache\\tmp",
+     "onC": false
+    }
+   ],
+   "missing": [],
+   "onC": [],
+   "projectOffCDrive": true
+  },
+  "attribution": "metrics/disk-attribution.json"
+ },
+ "snapshotSHA256": "e5bcd61d90b31b1ad8edfa00acc0151ed6b66d6b83afb8f1a191b3c12311a4eb",
+ "evidenceCommit": "HEAD of claude/v18-19.4a after c3befb520124aa3a2dfdcedc39fd465ecc7248f8 (evidence only)",
+ "times": {
+  "r1": {
+   "start": "2026-12-07T20:53:10+08:00",
+   "end": "2026-12-07T23:01:00+08:00"
+  },
+  "r2": {
+   "start": "2026-12-07T23:05:34+08:00",
+   "end": "2026-12-07T23:19:30+08:00"
+  },
+  "r3": {
+   "start": "2026-12-07T23:32:36+08:00",
+   "end": "2026-12-08T00:08:58+08:00"
+  }
+ },
+ "toolsTests": {
+  "passed": 19,
+  "failed": 0,
+  "skipped": 0
  }
 }

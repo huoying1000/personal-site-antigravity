@@ -1,13 +1,20 @@
 """A1 §2.7 five fault classes against the production preview (real GPU Chromium). Every class must land on a DOM path
 that is readable, operable and returnable. Original-size shots: 交付/V18_视觉验收/19.4a/screenshots/fault-injection/.
-Usage: python tools/v18_fault_inject.py [--out DIR] [--url URL]   (re-run on the formal page in 19.4b)."""
+A row counts as PASS only when `triggerSeen is True` (a real boolean: a missing key, a string or any other value FAILs),
+the recorded trigger evidence agrees, AND the fallback assertions held. `triggerSeen is False` is 未触发, never PASS.
+不适用 exists only where a stage lists the class in NOT_APPLICABLE_BY_STAGE: 19.4a excuses manifest-404 (no runtime
+consumer). Every other stage, 19.4b included, is strict: manifest-404 must be re-injected on the formal page, and an
+untriggered manifest row fails the stage. --stage is required so the 19.4a exception cannot leak into another stage.
+Usage: python tools/v18_fault_inject.py --stage 19.4a [--out DIR] [--url URL]
+       python tools/v18_fault_inject.py --stage 19.4a --resummarize FILE...   re-judge raw rows on record; rows stay,
+       the summary written at run time moves to `summaryAsRun`."""
 import argparse, asyncio, io, json, sys, time
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import v18_rig as rig
 from PIL import Image
 
-OUT = rig.ROOT / "交付/V18_视觉验收/19.4a"
+EVIDENCE = rig.ROOT / "交付/V18_视觉验收"
 VIEWPORTS = [(1440, 900, 1, False), (390, 844, 3, True)]
 NO_WEBGL = "const o=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...a){return /webgl/i.test(t)?null:o.call(this,t,...a)}"
 # class -> (label, route patterns answered 404, init script)
@@ -19,6 +26,98 @@ FAULTS = {
     "audio-404": ("音频 404", ["**/*.mp3"], None),
     "manifest-404": ("pack:sync manifest.v1.json 404", ["**/manifest.v1.json"], None),
 }
+# Classes a stage rules out (author ruling 2026-12-07), reported N/A and kept out of the applicable total. Only 19.4a
+# has an entry; a stage missing here gets no exception at all (19.4b must trigger manifest-404 on the formal page).
+NOT_APPLICABLE_BY_STAGE = {"19.4a": {"manifest-404": "19.4a 无运行时消费者：manifest.v1.json 只是 pack:sync 构建产物，没有页面请求它；19.4b 正式页面必须重新注入，未触发不得通过"}}
+FALLBACK_STATES = ("READ_ONLY", "FAILED", "CONTEXT_LOST")
+# A1 §2.7 counts GLB and texture 404 as one class.
+CLASSES = {"no-webgl": ("no-webgl",), "context-lost": ("context-lost",), "glb-texture-404": ("glb-404", "texture-404"),
+           "audio-404": ("audio-404",), "manifest-404": ("manifest-404",)}
+
+
+def trigger_evidence(row):
+    """What shows the fault really happened. Returns (triggered, evidence text)."""
+    key, steps, denied = row["fault"], row.get("steps") or {}, row.get("requests404") or []
+    if key == "no-webgl":  # getContext('webgl*') returns null from the init script; the host can only answer by refusing 3D
+        hit = steps.get("hostState") in FALLBACK_STATES
+        return hit, f"getContext 拦截脚本已注入，宿主状态 {steps.get('hostState')}"
+    if key == "context-lost":
+        hit = steps.get("trigger") == "loseContext() called"
+        return hit, f"WEBGL_lose_context: {steps.get('trigger')}"
+    wanted = {"glb-404": ("desk.glb",), "texture-404": ("plate-", "book-"), "audio-404": (".mp3",),
+              "manifest-404": ("manifest.v1",)}[key]
+    names = [n for n in denied if any(w in n for w in wanted)]
+    return bool(names), ("404 实际命中 " + ", ".join(names)) if names else "路由已挂但运行时没有请求，404 未命中"
+
+
+def fallback_ok(row):
+    """The degraded page is readable, operable, returnable, with ≥44 px targets, and the fault-specific fallback shows."""
+    steps = row.get("steps") or {}
+    base = bool(row.get("readableOk") and row.get("operableOk") and row.get("returnableOk") and (row.get("minTarget") or 0) >= 44)
+    if row["fault"] == "audio-404":
+        sound = ((steps.get("legacyAudio") or {}).get("after") or {}).get("sound") or []
+        return base and any("重试" in t for t in sound)
+    return base and steps.get("hostState") in FALLBACK_STATES
+
+
+def judge_row(row):
+    """PASS needs triggerSeen is True (strict bool), matching evidence and the fallback assertions."""
+    if row.get("error"):
+        row.update(status="FAIL", triggered=None, triggerEvidence="运行出错：" + row["error"][:120])
+        return row
+    seen = row.get("triggerSeen", "<missing>")
+    hit, evidence = trigger_evidence(row)
+    if seen is not True and seen is not False:
+        row.update(triggered=None, triggerEvidence=f"triggerSeen 不是布尔值（{seen!r}）；" + evidence, status="FAIL")
+    elif seen is False:
+        row.update(triggered=False, triggerEvidence=evidence, status="未触发")
+    elif not hit:
+        row.update(triggered=None, triggerEvidence="triggerSeen 为 True 但证据不符；" + evidence, status="FAIL")
+    else:
+        row.update(triggered=True, triggerEvidence=evidence, status="PASS" if fallback_ok(row) else "FAIL")
+    return row
+
+
+def summarize(rows, stage):
+    not_applicable = NOT_APPLICABLE_BY_STAGE.get(stage, {})
+    for row in rows:
+        judge_row(row)
+    status = {}
+    for cls, members in CLASSES.items():
+        got = [r["status"] for r in rows if r["fault"] in members]
+        if not got or {r["fault"] for r in rows if r["fault"] in members} != set(members):
+            status[cls] = "未测"
+        elif "FAIL" in got:
+            status[cls] = "FAIL"
+        elif "未触发" in got:
+            status[cls] = "N/A" if cls in not_applicable and all(
+                r["status"] == "未触发" for r in rows if r["fault"] in members) else "未触发"
+        else:
+            status[cls] = "PASS"
+    applicable = [c for c in CLASSES if status[c] != "N/A"]
+    passed = sum(status[c] == "PASS" for c in applicable)
+    na = {c: not_applicable[c] for c in CLASSES if status[c] == "N/A"}
+    display = f"{passed}/{len(applicable)} 适用项通过" + "".join(f"，{c} N/A" for c in na)
+    others = [f"{c} {status[c]}" for c in applicable if status[c] != "PASS"]
+    if others:
+        display += "；未通过：" + "、".join(others)
+    return {"stage": stage, "applicablePassed": passed, "applicable": len(applicable), "classesTotal": len(CLASSES),
+            "classesPassed": passed, "classStatus": status, "classes": {c: status[c] == "PASS" for c in CLASSES},
+            "notApplicable": na, "notTriggered": [c for c in CLASSES if status[c] == "未触发"],
+            "verdict": "PASS" if applicable and all(status[c] == "PASS" for c in applicable) else "FAIL",
+            "rule": "PASS = triggerSeen is True（严格布尔）+ 触发证据一致 + 回退断言通过；未触发、缺键、非布尔都不计通过；N/A 只限 NOT_APPLICABLE_BY_STAGE 列出的阶段与类",
+            "display": display}
+
+
+def resummarize(paths, stage):
+    for path in paths:
+        doc = json.loads(path.read_text("utf8"))
+        doc.setdefault("summaryAsRun", doc.get("summary"))
+        doc["summary"] = summarize(doc["rows"], stage)
+        path.write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf8")
+        print(path.name, json.dumps(doc["summary"]["classStatus"], ensure_ascii=False), doc["summary"]["verdict"])
+
+
 STATE = "(() => { const d = window.__v18Debug?.realmHost?.(); return d ? d.state : null; })()"
 READ = r"""() => { const t = document.querySelector('.realm-page'); const h1 = document.querySelector('.realm-menu h1');
   const labels = [...document.querySelectorAll('.realm-menu nav button')].map(b => ({t: b.textContent.trim(), w: b.getBoundingClientRect().width, h: b.getBoundingClientRect().height}));
@@ -89,9 +188,8 @@ async def run_one(browser, key, vp, base, shots):
         legacy = await run_audio_legacy(browser, vp, base, shots, log)
         await ctx.close()
         log.update(steps={"legacyAudio": legacy}, readableOk=legacy["readableOk"], operableOk=legacy["operableOk"], returnableOk=legacy["returnableOk"],
-                   minTarget=legacy["minTarget"], triggerSeen=legacy["triggerSeen"], errors=len(log["pageErrors"]),
-                   pass_=bool(legacy["readableOk"] and legacy["operableOk"] and legacy["returnableOk"] and legacy["triggerSeen"]))
-        return log
+                   minTarget=legacy["minTarget"], triggerSeen=legacy["triggerSeen"] is True, errors=len(log["pageErrors"]))
+        return judge_row(log)
     await page.goto(f"{base}?v18=1&debug=1#/study", wait_until="load")
     steps = {}
     if key == "context-lost":
@@ -126,20 +224,27 @@ async def run_one(browser, key, vp, base, shots):
     ok_ret = steps["returned"]["hash"].endswith("/study") and steps["returned"]["h1Visible"] and len(steps["returned"]["entries"]) == 4
     min_target = min(min(e["w"], e["h"]) for e in r1["entries"]) if r1["entries"] else 0
     log.update(steps=steps, readableOk=ok_read, operableOk=ok_op, returnableOk=ok_ret, minTarget=min_target,
-               triggerSeen=(bool(log["requests404"]) if patterns else (steps["hostState"] in ("READ_ONLY", "FAILED", "CONTEXT_LOST") if key != "manifest-404" else None)),
-               pass_=bool(ok_read and ok_op and ok_ret and min_target >= 44), errors=len(log["pageErrors"]))
+               errors=len(log["pageErrors"]))
+    log["triggerSeen"] = trigger_evidence(log)[0] is True
     if key == "manifest-404":
         log["note"] = "no shipped page requests manifest.v1.json at runtime (pack:sync build output only); 404 routed, never hit. Re-run on the formal page in 19.4b."
         log["requestedAtRuntime"] = any("manifest.v1" in n for n in log["requested"])
     await ctx.close()
-    return log
+    return judge_row(log)
 
 
 async def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--stage", required=True, help="evidence stage, e.g. 19.4a; decides the only allowed N/A classes")
     ap.add_argument("--url", default=rig.URL)
-    ap.add_argument("--out", type=Path, default=OUT / "metrics")
+    ap.add_argument("--out", type=Path)
+    ap.add_argument("--resummarize", nargs="+", type=Path, metavar="FILE")
     a = ap.parse_args()
+    OUT = EVIDENCE / a.stage
+    a.out = a.out or OUT / "metrics"
+    if a.resummarize:
+        resummarize(a.resummarize, a.stage)
+        return
     rig.env()
     from playwright.async_api import async_playwright
     rows, t0 = [], time.time()
@@ -150,21 +255,16 @@ async def main():
                 try:
                     row = await run_one(browser, key, vp, a.url, OUT / "screenshots" / "fault-injection")
                 except Exception as e:
-                    row = {"fault": key, "viewport": list(vp[:3]), "pass_": False, "error": str(e)[:300]}
+                    row = judge_row({"fault": key, "viewport": list(vp[:3]), "error": str(e)[:300]})
                 rows.append(row)
-                print(key, vp[:3], "PASS" if row.get("pass_") else "FAIL", flush=True)
+                print(key, vp[:3], row["status"], row["triggerEvidence"], flush=True)
         await browser.close()
-    classes = {k: bool([r for r in rows if r["fault"] == k]) and all(r.get("pass_") for r in rows if r["fault"] == k) for k in FAULTS}
-    summary = {"classesPassed": sum(classes.values()), "classesTotal": 5, "classes": classes}
-    # A1 §2.7 lists five classes: GLB and texture 404 are one class ("GLB / 贴图 404").
-    summary["classes"] = {"no-webgl": classes["no-webgl"], "context-lost": classes["context-lost"],
-                          "glb-texture-404": classes["glb-404"] and classes["texture-404"], "audio-404": classes["audio-404"],
-                          "manifest-404": classes["manifest-404"]}
-    summary["classesPassed"] = sum(summary["classes"].values())
+    summary = summarize(rows, a.stage)
     a.out.mkdir(parents=True, exist_ok=True)
     (a.out / "fault-injection.json").write_text(json.dumps({"elapsedSec": round(time.time() - t0), "summary": summary, "rows": rows}, ensure_ascii=False, indent=1), encoding="utf8")
     print(json.dumps(summary, ensure_ascii=False))
-    sys.exit(0 if summary["classesPassed"] == 5 else 1)
+    sys.exit(0 if summary["verdict"] == "PASS" else 1)
 
 
-asyncio.run(main())
+if __name__ == "__main__":
+    asyncio.run(main())

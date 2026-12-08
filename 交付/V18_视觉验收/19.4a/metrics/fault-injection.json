@@ -1,15 +1,32 @@
 {
- "elapsedSec": 151,
+ "elapsedSec": 150,
  "summary": {
-  "classesPassed": 5,
+  "stage": "19.4a",
+  "applicablePassed": 4,
+  "applicable": 4,
   "classesTotal": 5,
+  "classesPassed": 4,
+  "classStatus": {
+   "no-webgl": "PASS",
+   "context-lost": "PASS",
+   "glb-texture-404": "PASS",
+   "audio-404": "PASS",
+   "manifest-404": "N/A"
+  },
   "classes": {
    "no-webgl": true,
    "context-lost": true,
    "glb-texture-404": true,
    "audio-404": true,
-   "manifest-404": true
-  }
+   "manifest-404": false
+  },
+  "notApplicable": {
+   "manifest-404": "19.4a 无运行时消费者：manifest.v1.json 只是 pack:sync 构建产物，没有页面请求它；19.4b 正式页面必须重新注入，未触发不得通过"
+  },
+  "notTriggered": [],
+  "verdict": "PASS",
+  "rule": "PASS = triggerSeen is True（严格布尔）+ 触发证据一致 + 回退断言通过；未触发、缺键、非布尔都不计通过；N/A 只限 NOT_APPLICABLE_BY_STAGE 列出的阶段与类",
+  "display": "4/4 适用项通过，manifest-404 N/A"
  },
  "rows": [
   {
@@ -125,9 +142,11 @@
    "operableOk": true,
    "returnableOk": true,
    "minTarget": 44,
+   "errors": 0,
    "triggerSeen": true,
-   "pass_": true,
-   "errors": 0
+   "triggered": true,
+   "triggerEvidence": "getContext 拦截脚本已注入，宿主状态 READ_ONLY",
+   "status": "PASS"
   },
   {
    "fault": "no-webgl",
@@ -242,9 +261,11 @@
    "operableOk": true,
    "returnableOk": true,
    "minTarget": 44,
+   "errors": 0,
    "triggerSeen": true,
-   "pass_": true,
-   "errors": 0
+   "triggered": true,
+   "triggerEvidence": "getContext 拦截脚本已注入，宿主状态 READ_ONLY",
+   "status": "PASS"
   },
   {
    "fault": "context-lost",
@@ -359,9 +380,11 @@
    "operableOk": true,
    "returnableOk": true,
    "minTarget": 44,
+   "errors": 0,
    "triggerSeen": true,
-   "pass_": true,
-   "errors": 0
+   "triggered": true,
+   "triggerEvidence": "WEBGL_lose_context: loseContext() called",
+   "status": "PASS"
   },
   {
    "fault": "context-lost",
@@ -476,9 +499,11 @@
    "operableOk": true,
    "returnableOk": true,
    "minTarget": 44,
+   "errors": 0,
    "triggerSeen": true,
-   "pass_": true,
-   "errors": 0
+   "triggered": true,
+   "triggerEvidence": "WEBGL_lose_context: loseContext() called",
+   "status": "PASS"
   },
   {
    "fault": "glb-404",
@@ -595,9 +620,11 @@
    "operableOk": true,
    "returnableOk": true,
    "minTarget": 44,
+   "errors": 0,
    "triggerSeen": true,
-   "pass_": true,
-   "errors": 0
+   "triggered": true,
+   "triggerEvidence": "404 实际命中 desk.glb",
+   "status": "PASS"
   },
   {
    "fault": "glb-404",
@@ -714,9 +741,11 @@
    "operableOk": true,
    "returnableOk": true,
    "minTarget": 44,
+   "errors": 0,
    "triggerSeen": true,
-   "pass_": true,
-   "errors": 0
+   "triggered": true,
+   "triggerEvidence": "404 实际命中 desk.glb",
+   "status": "PASS"
   },
   {
    "fault": "texture-404",
@@ -834,9 +863,11 @@
    "operableOk": true,
    "returnableOk": true,
    "minTarget": 44,
+   "errors": 0,
    "triggerSeen": true,
-   "pass_": true,
-   "errors": 0
+   "triggered": true,
+   "triggerEvidence": "404 实际命中 plate-night-wide.webp, book-night-wide.webp",
+   "status": "PASS"
   },
   {
    "fault": "texture-404",
@@ -954,9 +985,11 @@
    "operableOk": true,
    "returnableOk": true,
    "minTarget": 44,
+   "errors": 0,
    "triggerSeen": true,
-   "pass_": true,
-   "errors": 0
+   "triggered": true,
+   "triggerEvidence": "404 实际命中 plate-night-narrow.webp, book-night-narrow.webp",
+   "status": "PASS"
   },
   {
    "fault": "audio-404",
@@ -1037,7 +1070,9 @@
    "minTarget": 64,
    "triggerSeen": true,
    "errors": 0,
-   "pass_": true
+   "triggered": true,
+   "triggerEvidence": "404 实际命中 wood-desk-loop-D8hLEYQu.mp3",
+   "status": "PASS"
   },
   {
    "fault": "audio-404",
@@ -1118,7 +1153,9 @@
    "minTarget": 54,
    "triggerSeen": true,
    "errors": 0,
-   "pass_": true
+   "triggered": true,
+   "triggerEvidence": "404 实际命中 wood-desk-loop-D8hLEYQu.mp3",
+   "status": "PASS"
   },
   {
    "fault": "manifest-404",
@@ -1236,11 +1273,13 @@
    "operableOk": true,
    "returnableOk": true,
    "minTarget": 44,
-   "triggerSeen": false,
-   "pass_": true,
    "errors": 0,
+   "triggerSeen": false,
    "note": "no shipped page requests manifest.v1.json at runtime (pack:sync build output only); 404 routed, never hit. Re-run on the formal page in 19.4b.",
-   "requestedAtRuntime": false
+   "requestedAtRuntime": false,
+   "triggered": false,
+   "triggerEvidence": "路由已挂但运行时没有请求，404 未命中",
+   "status": "未触发"
   },
   {
    "fault": "manifest-404",
@@ -1358,11 +1397,13 @@
    "operableOk": true,
    "returnableOk": true,
    "minTarget": 44,
-   "triggerSeen": false,
-   "pass_": true,
    "errors": 0,
+   "triggerSeen": false,
    "note": "no shipped page requests manifest.v1.json at runtime (pack:sync build output only); 404 routed, never hit. Re-run on the formal page in 19.4b.",
-   "requestedAtRuntime": false
+   "requestedAtRuntime": false,
+   "triggered": false,
+   "triggerEvidence": "路由已挂但运行时没有请求，404 未命中",
+   "status": "未触发"
   }
  ]
 }

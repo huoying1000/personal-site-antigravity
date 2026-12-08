@@ -1,0 +1,97 @@
+# HEAD c3befb520124aa3a2dfdcedc39fd465ecc7248f8 2026-12-08 00:07:03
+
+> yao-chenghan-fragments@0.1.0 guard:protected
+> node scripts/protected-guard.mjs
+
+[protected-guard] 160/160 OK 183fd4f8a027
+
+> yao-chenghan-fragments@0.1.0 test:realms
+> node scripts/run-tests.mjs "src/realms/**/*.test.mjs" "src/theme/*.test.mjs"
+
+✔ rAF/s falls to 0 after more than 1 s without a draw, and restarts on the next draw (1.3907ms)
+✔ HUD mounted and then the host disposed: interval cleared and element removed (0.4411ms)
+✔ host disposed while the HUD chunk is still loading: never mounted, no timer, no element (0.1765ms)
+✔ host disposed during initialisation (before the HUD is requested): the chunk is not even loaded (0.0895ms)
+✔ a failed HUD import stays silent (0.1151ms)
+✔ HUD text lists tier, host, generation, ledger kinds, stills, renderer.info, P95, rAF/s and palette id (0.5954ms)
+✔ HUD stays alive without data and never receives pointer events or the accessibility tree (0.3366ms)
+✔ A1 normal graph is traversed by lifecycle, navigation, retry and failure scenarios (6.2155ms)
+ℹ A1_EDGES ["APPROACH>FREEZE","BOOT>POSTER","CONTEXT_LOST>READ_ONLY","FAILED>READ_ONLY","FETCH>FAILED","FETCH>MOUNT","FREEZE>RELEASE","HIDDEN>LIVE_IDLE","LIVE_ACTIVE>APPROACH","LIVE_ACTIVE>CONTEXT_LOST","LIVE_ACTIVE>HIDDEN","LIVE_ACTIVE>LIVE_IDLE","LIVE_IDLE>APPROACH","LIVE_IDLE>CONTEXT_LOST","LIVE_IDLE>HIDDEN","LIVE_IDLE>LIVE_ACTIVE","LOADING>FAILED","LOADING>LIVE_IDLE","MOUNT>FAILED","MOUNT>REVEAL","POSTER>SHELL","PROBE>LOADING","PROBE>READ_ONLY","READ_ONLY>LOADING","RELEASE>FETCH","REVEAL>LIVE_IDLE","SHELL>PROBE","[*]>BOOT"]
+✔ only the fifth synchronous request reaches bytes, mount, interface and focus (0.8058ms)
+✔ read-only routes and the live same-realm, global and foreign reader rows (0.4599ms)
+✔ IllegalTransition is logged and propagates to its caller (0.7433ms)
+✔ AbortError during mount drains partial allocations and handles the still (0.6643ms)
+✔ Superseded during mount drains partial allocations and handles the still (0.2832ms)
+✔ TimeoutError during mount drains partial allocations and handles the still (0.2147ms)
+✔ a stale mount returning after abort is disposed before another GPU job can draw (3.9898ms)
+✔ global arriving after RELEASE restores the previous realm and opens without requesting global bytes (0.586ms)
+✔ desktop and mobile deadlines count only visible time and unlock abandoned byte reads (0.7001ms)
+✔ timeout cancels even an unresolved operation; serial queue releases a rejected job (0.6254ms)
+✔ a slow GPU mount cannot hold DOM navigation hostage or overlap the next retry (0.5447ms)
+✔ owned resources drain once, in reverse order, continuing past a failing destructor (18.4388ms)
+✔ shared resources survive reacquisition before reveal; partial factory allocations drain (0.3389ms)
+✔ manual paper requested during a handoff waits for the new realm and restores that pose (1.0003ms)
+✔ ambient stops after 20s, caps at 30 fps, and never starts in lite or reduced motion (4.371ms)
+✔ overlapping media owners and full cover stop callbacks; tween pauses its clock while hidden (0.8998ms)
+✔ browser family ceilings, unsupported versions and mobile caps (0.4034ms)
+✔ frame monitor measures real work and drops a full second on both sides of visibility events (6.1339ms)
+✔ all V17 entry forms keep their address and map to the intended feature (2.3893ms)
+✔ canonical interface contracts resolve, including counterparts without a leading slash (0.3682ms)
+✔ six registered palettes provide five roles and AA text in both periods (2.6747ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 148.0517
+
+> yao-chenghan-fragments@0.1.0 test:packs
+> node scripts/run-tests.mjs "scripts/**/*.test.mjs"
+
+✔ ten approved schemas compile; default static configuration validates (806.0089ms)
+✔ minimal files for each of the eight content categories (925.8954ms)
+✔ missing spine, bad root name, and bad captions name the offending path (400.1554ms)
+✔ directory and id mismatch, duplicates and image filename case fail (412.5346ms)
+✔ unapproved answer fails before reference validation (410.3129ms)
+✔ changing the protected copy halts step one (341.6147ms)
+✔ lighttable rejects owner-original and permitted notices are idempotent (1405.9214ms)
+✔ story, person, pack and answer citations must resolve (442.8079ms)
+✔ WebP widths, EXIF stripping, proof of cache, dominant color and LQIP (2819.1328ms)
+✔ source width 1200 stays 1200; 800 fails step 5 (821.9195ms)
+✔ incompressible WebP supplies the final size and rejects quality 70 (2505.4412ms)
+✔ public-only documents and absent proof return exit 6 (759.6826ms)
+✔ videos and captions copy byte for byte; missing captions exit 2; each video and sum capped (1760.8708ms)
+✔ procedural-original resolves a real edition ID and rejects an unknown ID (1186.7445ms)
+﹣ all official faces, disjoint ranges, 3500 WenKai glyphs and OpenType features (0.4438ms) # 锁定源字体未下载，Gate 18 此项未测
+﹣ a warmed second write is byte-idempotent and new text makes check exit 7 (0.0802ms) # 锁定源字体未下载，Gate 18 此项未测
+{"sample":"missing","TMP":"D:\\CodexSiteHandoff\\website-cache\\tmp\\run_60155375a8bc\\website-cache\\tmp","TEMP":"D:\\CodexSiteHandoff\\website-cache\\tmp\\run_60155375a8bc\\website-cache\\tmp","TMPDIR":"D:\\CodexSiteHandoff\\website-cache\\tmp\\run_60155375a8bc\\website-cache\\tmp","actual":"D:\\CodexSiteHandoff\\website-cache\\tmp\\run_60155375a8bc\\website-cache\\tmp","writable":true}
+{"sample":"stale","TMP":"D:\\CodexSiteHandoff\\website-cache\\tmp\\run_60155375a8bc\\website-cache\\tmp","TEMP":"D:\\CodexSiteHandoff\\website-cache\\tmp\\run_60155375a8bc\\website-cache\\tmp","TMPDIR":"D:\\CodexSiteHandoff\\website-cache\\tmp\\run_60155375a8bc\\website-cache\\tmp","actual":"D:\\CodexSiteHandoff\\website-cache\\tmp\\run_60155375a8bc\\website-cache\\tmp","writable":true}
+{"key":"TMP","value":"","verdict":"FAIL","expected":true}
+{"key":"TMP","value":"C:/simulated","verdict":"FAIL","expected":true}
+{"key":"TMP","value":"E:/simulated","verdict":"FAIL","expected":true}
+{"key":"TMP","value":"D:relative","verdict":"FAIL","expected":true}
+{"key":"TEMP","value":"","verdict":"FAIL","expected":true}
+{"key":"TEMP","value":"C:/simulated","verdict":"FAIL","expected":true}
+{"key":"TEMP","value":"E:/simulated","verdict":"FAIL","expected":true}
+{"key":"TEMP","value":"D:relative","verdict":"FAIL","expected":true}
+{"key":"TMPDIR","value":"","verdict":"FAIL","expected":true}
+{"key":"TMPDIR","value":"C:/simulated","verdict":"FAIL","expected":true}
+{"key":"TMPDIR","value":"E:/simulated","verdict":"FAIL","expected":true}
+{"key":"TMPDIR","value":"D:relative","verdict":"FAIL","expected":true}
+{"key":"actual","value":"","verdict":"FAIL","expected":true}
+{"key":"actual","value":"C:/simulated","verdict":"FAIL","expected":true}
+{"key":"actual","value":"E:/simulated","verdict":"FAIL","expected":true}
+{"key":"actual","value":"D:relative","verdict":"FAIL","expected":true}
+✔ test children use a writable D drive temp root with missing or stale parent values (99.348ms)
+✔ each empty or non-D root is rejected before filesystem access (0.6668ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 2
+ℹ todo 0
+ℹ duration_ms 15213.3759
+[v18-protected-guard] 160/160 OK 183fd4f8a02752054a05751b9d30341c54aeac659314e0af830accceca3d76f0

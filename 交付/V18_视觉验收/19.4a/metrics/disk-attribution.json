@@ -1,0 +1,436 @@
+{
+ "thresholdBytes": 300000000,
+ "clause": "A1 §5.3 disk.gitPackDeltaBytes ≤ 300 MB（十进制）",
+ "b0GitPackBytes": 137413632,
+ "b0At": "2026-12-06T15:46:36+08:00",
+ "readings": [
+  {
+   "at": "2026-12-07 22:5x（候选提交 42916f2 之前，v18_disk_budget.py report）",
+   "gitPackDeltaBytes": 303836160,
+   "overBytes": 3836160
+  },
+  {
+   "at": "2026-12-07T23:16:09+08:00（候选 42916f2、278275d 之后）",
+   "gitPackDeltaBytes": 342047744,
+   "overBytes": 42047744
+  },
+  {
+   "at": "2026-12-08T00:07:37+08:00（r3 候选 c3befb5，同口径公式）",
+   "gitPackDeltaBytes": 342396928,
+   "overBytes": 42396928
+  }
+ ],
+ "source": "共享 Git 对象库（主仓库 .git，所有工作树共用）；不是构建产物，不是 C 盘",
+ "git": {
+  "measuredAt": "2026-12-07T23:16:09+08:00",
+  "source": "shared Git object store D:/CodexSiteHandoff/v17-immersion/.git/objects (git count-objects -v: size + size-pack)",
+  "countObjects": {
+   "count": "4618",
+   "size": "262816",
+   "in-pack": "4250",
+   "packs": "57",
+   "size-pack": "205408",
+   "prune-packable": "3365",
+   "garbage": "3",
+   "size-garbage": "0",
+   "alternate": "D:/CodexSiteHandoff/jobs/3dfcfccbb27c2782/candidate/.git/objects"
+  },
+  "looseBytes": 269123829,
+  "looseCount": 4618,
+  "looseAlreadyPackedBytes": 208560507,
+  "looseAlreadyPackedCount": 3365,
+  "looseUniqueBytes": 60563322,
+  "packDirBytes": 210417327,
+  "candidateObjects_7656845_to_278275d_looseBytes": 37974080,
+  "looseUniqueByPath": [
+   [
+    "交付/V18_视觉验收/19.4a",
+    37881899
+   ],
+   [
+    "交付/V18_接力/19.3b_对照",
+    6805323
+   ],
+   [
+    "交付/V18_视觉验收/19.3b-审美收尾",
+    6166531
+   ],
+   [
+    "交付/V18_视觉验收/19.3b-对比度返工3",
+    3154839
+   ],
+   [
+    "交付/V18_视觉验收/19.3b-W1",
+    1770079
+   ],
+   [
+    "site/public",
+    1401718
+   ],
+   [
+    "交付/V18_视觉验收/19.3b-对比度返工2",
+    752383
+   ],
+   [
+    "交付/V18_原型/卷二",
+    475783
+   ],
+   [
+    "交付/V18_总控与双AI自动化协作总宪法_A1.md",
+    471419
+   ],
+   [
+    "交付/V18_规划书/卷一_Phase18_内容管线与本地AIGC.md",
+    441618
+   ],
+   [
+    "交付/V18_视觉验收/19.3b-审美返工",
+    265856
+   ],
+   [
+    "(not reachable from refs: commits/trees of other worktrees, or dangling)",
+    212052
+   ],
+   [
+    "CONTINUE_HERE.json",
+    125984
+   ],
+   [
+    "交付/V18_接力/协调者交接_01.md",
+    111727
+   ],
+   [
+    "交付",
+    98715
+   ],
+   [
+    "交付/V18_进度看板.md",
+    95490
+   ],
+   [
+    "site/src",
+    79266
+   ],
+   [
+    "交付/V18_视觉验收/19.3b-审美返工-B4",
+    60941
+   ],
+   [
+    "(commit/tree objects)",
+    36416
+   ],
+   [
+    "交付/V18_接力",
+    21960
+   ],
+   [
+    "site/package-lock.json",
+    13545
+   ],
+   [
+    "交付/V18_视觉验收",
+    13204
+   ],
+   [
+    "tools/v18_calibration",
+    8166
+   ],
+   [
+    "tools/blender",
+    8154
+   ],
+   [
+    "tools/v18_perf_gate.py",
+    7242
+   ],
+   [
+    "交付/V18_修宪A2_Orca自动化协作.md",
+    6427
+   ],
+   [
+    "交付/V18_审美与决策备忘.md",
+    5069
+   ],
+   [
+    "交付/V18_接力/19.4a_01.md",
+    5015
+   ],
+   [
+    "交付/V18_接力/19.4a_Neon审查卡.md",
+    4996
+   ],
+   [
+    "tools/v18_first_screen_matrix.py",
+    4751
+   ],
+   [
+    "tools/v18_fault_inject.py",
+    4443
+   ],
+   [
+    "tools/v18_stress.py",
+    4336
+   ],
+   [
+    "tools/v18_gate_check.py",
+    4048
+   ],
+   [
+    "tools",
+    4015
+   ],
+   [
+    "交付/Orca协调者启动提示词_卷二试点.md",
+    3216
+   ],
+   [
+    "tools/v18_c4_focus.py",
+    3027
+   ],
+   [
+    "交付/V18_视觉验收/19.3b-探测对照",
+    2915
+   ],
+   [
+    "交付/V18_接力/Orca协调者启动提示词_卷二试点.md",
+    2507
+   ],
+   [
+    "site/index.html",
+    2503
+   ],
+   [
+    "tools/v18_rig_summary.py",
+    2500
+   ],
+   [
+    "交付/V18_视觉验收/19.4a-开工预检",
+    2288
+   ],
+   [
+    "tools/v18_hud_shots.py",
+    1933
+   ],
+   [
+    "tools/v18_b780_probe.py",
+    1718
+   ],
+   [
+    "site",
+    1713
+   ],
+   [
+    "交付/V18_接力/19.3b_08.md",
+    1626
+   ],
+   [
+    "交付/V18_接力/19.3b_07.md",
+    1565
+   ],
+   [
+    "交付/V18_接力/19.3b_09.md",
+    1538
+   ],
+   [
+    "tools/v18_collect_19_4a.py",
+    1492
+   ],
+   [
+    "交付/V18_接力/19.3b_11.md",
+    1482
+   ],
+   [
+    "交付/V18_接力/19.3b_10.md",
+    1357
+   ],
+   [
+    "tools/v18_rig.py",
+    1305
+   ],
+   [
+    "tools/v18_c3_scan.py",
+    1065
+   ],
+   [
+    "交付/V18_规划书",
+    1035
+   ],
+   [
+    "交付/V18_接力/19.3b_12.md",
+    920
+   ],
+   [
+    "tools/fonts",
+    915
+   ],
+   [
+    ".github/workflows",
+    593
+   ],
+   [
+    "site/package.json",
+    432
+   ],
+   [
+    "v17-release",
+    166
+   ],
+   [
+    ".github",
+    52
+   ],
+   [
+    "交付/V18_原型",
+    49
+   ]
+  ]
+ },
+ "breakdown": {
+  "looseAlreadyPackedBytes": 208560507,
+  "looseAlreadyPackedNote": "3,365 个松散对象在 pack 里已有副本（count-objects 的 prune-packable），被计入 size；git prune-packed 可去掉，属于共享库清理，交协调者",
+  "candidateCommitsLooseBytes": 37974080,
+  "candidateNote": "19.4a 两个本地提交新增对象（压缩后），绝大部分是 交付/V18_视觉验收/19.4a 证据：截图与原始 JSON"
+ },
+ "notGit": {
+  "siteDist": {
+   "tracked": false,
+   "bytes": 28085392,
+   "files": 1008,
+   "treeSha256": "345d41abb5a859e192a8e5b7649a38f09ed7a26bc8dcb92044f09e80e6201fb0",
+   "devDependenciesInDist": "无（metrics/dist-devdeps-static.json、metrics/dist-devdeps-runtime.json）"
+  },
+  "snapshot": {
+   "path": "版本快照/V18_19.4a_gate-rig.zip",
+   "bytes": 157628644,
+   "tracked": false,
+   "note": "计入 v18_disk_budget pendingCleanupBytes"
+  },
+  "cDrive": {
+   "status": "未测",
+   "existingReceipt": "website-cache/tmp/v18_env_session.json + v18_env_end.json，startedAt 2026-12-07T19:32:26+08:00，19:38:34 结束",
+   "why": "这次计量在 19.4a 开工（20:53:10）之前结束，不覆盖本阶段，不能归属；本阶段启动 v18_env.ps1 被权限分类器拒绝，没有基线"
+  },
+  "worktreeFolderScan": {
+   "status": "不可比",
+   "why": "v18_disk_budget 的 HANDOFF/CACHE 取 ROOT.parent，在关联工作树里指向 run_60155375a8bc，扫描范围与 B0（主目录）不同，得到负增量；已改为在关联工作树中报 None，门禁显示 FAIL（未测），不再显示 PASS"
+  }
+ },
+ "r3": {
+  "measuredAt": "2026-12-08T00:07:37+08:00",
+  "tool": "python tools/v18_disk_budget.py report --gate 19 --json",
+  "formula": "current = 主检出 + website-archives + v18-sources（与 B0 同口径）+ 这些目录之外的每个关联工作树；increment = current − B0，负值记 None（不判 PASS）；去 node_modules 版本两边同样扣除",
+  "basis": {
+   "b0Roots": "main checkout + website-archives + v18-sources (B0, 2026-12-06)",
+   "roots": [
+    "D:/CodexSiteHandoff/v17-immersion",
+    "D:/CodexSiteHandoff/website-archives",
+    "D:/CodexSiteHandoff/v18-sources"
+   ],
+   "linkedWorktrees": [
+    "D:/CodexSiteHandoff/website-cache/tmp/run_60155375a8bc/stop-hook-scratch"
+   ]
+  },
+  "b0Bytes": 4033513826,
+  "currentBytes": 5244733504,
+  "incrementBytes": 1211219678,
+  "incrementNoNodeModulesBytes": 1066013948,
+  "pendingCleanupBytes": 272960253,
+  "projectedIncrementBytes": 938259425,
+  "projectedIncrementNoNodeModulesBytes": 793053695,
+  "thresholds": {
+   "incrementNoNodeModulesBytes": 1200000000,
+   "gitPackDeltaBytes": 300000000,
+   "projectedIncrementBytes": 1500000000,
+   "projectedIncrementNoNodeModulesBytes": 800000000
+  },
+  "breaches": {
+   "gitPackDeltaBytes": {
+    "actual": 342396928,
+    "limit": 300000000
+   }
+  },
+  "cDriveRuling": {
+   "rule": "作者裁定（2026-12-07）：C 盘三项改为「项目文件和项目缓存不在 C 盘」，逐条以可核对路径作证",
+   "items": [
+    {
+     "item": "候选工作树（项目文件）",
+     "path": "D:\\CodexSiteHandoff\\website-cache\\tmp\\run_60155375a8bc\\stop-hook-scratch",
+     "onC": false
+    },
+    {
+     "item": "主仓库检出（只读）",
+     "path": "D:\\CodexSiteHandoff\\v17-immersion",
+     "onC": false
+    },
+    {
+     "item": "Git 对象库（共享）",
+     "path": "D:\\CodexSiteHandoff\\v17-immersion\\.git\\objects",
+     "onC": false
+    },
+    {
+     "item": "node_modules",
+     "path": "D:\\CodexSiteHandoff\\website-cache\\tmp\\run_60155375a8bc\\stop-hook-scratch\\site\\node_modules",
+     "onC": false
+    },
+    {
+     "item": "site/dist 构建产物",
+     "path": "D:\\CodexSiteHandoff\\website-cache\\tmp\\run_60155375a8bc\\stop-hook-scratch\\site\\dist",
+     "onC": false
+    },
+    {
+     "item": "版本快照",
+     "path": "D:\\CodexSiteHandoff\\website-cache\\tmp\\run_60155375a8bc\\stop-hook-scratch\\版本快照",
+     "onC": false
+    },
+    {
+     "item": "TEMP",
+     "path": "D:\\CodexSiteHandoff\\website-cache\\tmp\\run_60155375a8bc\\website-cache\\tmp",
+     "onC": false
+    },
+    {
+     "item": "TMP",
+     "path": "D:\\CodexSiteHandoff\\website-cache\\tmp\\run_60155375a8bc\\website-cache\\tmp",
+     "onC": false
+    },
+    {
+     "item": "npm 缓存（npm_config_cache）",
+     "path": "D:\\CodexSiteHandoff\\website-cache\\tmp\\run_60155375a8bc\\website-cache\\npm",
+     "onC": false
+    },
+    {
+     "item": "pip 缓存（PIP_CACHE_DIR）",
+     "path": "D:\\CodexSiteHandoff\\website-cache\\tmp\\run_60155375a8bc\\website-cache\\pip",
+     "onC": false
+    },
+    {
+     "item": "Playwright 浏览器（PLAYWRIGHT_BROWSERS_PATH）",
+     "path": "D:\\CodexSiteHandoff\\website-cache\\tmp\\run_60155375a8bc\\website-cache\\playwright",
+     "onC": false
+    },
+    {
+     "item": "Python 解释器环境（sys.prefix）",
+     "path": "D:\\CodexSiteHandoff\\website-cache\\tmp\\run_60155375a8bc\\website-cache\\venv-v18",
+     "onC": false
+    },
+    {
+     "item": "Playwright 浏览器（v18_rig.env 实际使用）",
+     "path": "D:\\CodexSiteHandoff\\website-cache\\playwright",
+     "onC": false
+    },
+    {
+     "item": "Playwright 临时目录（v18_rig.env 实际使用）",
+     "path": "D:\\CodexSiteHandoff\\website-cache\\tmp",
+     "onC": false
+    }
+   ],
+   "missing": [],
+   "onC": [],
+   "projectOffCDrive": true
+  },
+  "r2Superseded": "r2 在关联工作树里把文件夹增量记为 None；r3 改为同口径实测。r2 的记录保留在 readings 与 notGit.worktreeFolderScan",
+  "candidate": "c3befb520124aa3a2dfdcedc39fd465ecc7248f8",
+  "pendingCleanupNoNodeModulesBytes": 272960253,
+  "pendingCleanupBasis": "主检出与本工作树各自的 版本快照/V18_19.*.zip 与 回退预览/19.* 目录，各算一次",
+  "note": "预计去 node_modules 增量离 800 MB 线只有约 7 MB 余量；本工作树的新快照计入待清理，不影响预计值"
+ }
+}

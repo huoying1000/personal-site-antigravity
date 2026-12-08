@@ -40,7 +40,7 @@ G4 使用 Edge 的实际图形后端，390×844、电影档、CPU 6×。好样�
 
 ```powershell
 python tools/v18_perf_gate.py --calibrate g5      # 只验检查器本身；好样本 PASS、坏样本 FAIL
-python tools/v18_fault_inject.py                  # §2.7 五类故障，两尺寸实拍
+python tools/v18_fault_inject.py --stage 19.4a     # §2.7 五类故障，两尺寸实拍（19.4b 用 --stage 19.4b，无例外）
 python tools/v18_stress.py --engine chromium      # 30 轮 + 15 分钟停留，写 metrics/stress-chromium-run1.json
 python tools/v18_stress.py --engine webkit        # 单列回归信号
 python tools/v18_perf_gate.py --calibrate rig     # 把上述三项并入 19.4a/metrics.json 的 calibration
@@ -51,7 +51,7 @@ python tools/v18_c3_scan.py                       # C3 静态扫描，非 0 退�
 
 **G5（`tools/v18_calibration/g5_fixtures.py`）**：GLB 里每个静态网格必须有第二套 UV（`TEXCOORD_1`）；实时灯只许 1 盏方向光 + 1 盏聚光（聚光 penumbra ≥ 0.6，按 three.js 约定 `1 − inner/outer`），不得有点光；静态件不得投实时阴影。脚本生成一个好样本和两个坏样本（缺第二 UV；多灯加 penumbra 0.3），逐个子进程调用检查器并记录退出码。本卷没有正式烘焙境，所以只证检查器；正式判定从 Gate 20 起。
 
-**故障注入**：A1 §2.7 的五类——`getContext` 拦截的无 WebGL、`WEBGL_lose_context.loseContext()`、GLB 与贴图 404、音频 404、`manifest.v1.json` 404。每类在 1440×900 和 390×844（DPR 3）各跑一次，核对三件事：文字版/入口 DOM 可读（标题可见、四个入口、点按目标 ≥44 px）、点「花房」后哈希变为 `#/conservatory` 且焦点不落在 `body`、`history.back()` 回到 `#/study` 且入口仍在。每步原尺寸实拍。音频与 manifest 在书房页不被请求时，汇总里写「未请求」，不当成注入生效；19.4b 换正式页面后再跑一遍。
+**故障注入**：A1 §2.7 的五类——`getContext` 拦截的无 WebGL、`WEBGL_lose_context.loseContext()`、GLB 与贴图 404、音频 404、`manifest.v1.json` 404。每类在 1440×900 和 390×844（DPR 3）各跑一次，核对三件事：文字版/入口 DOM 可读（标题可见、四个入口、点按目标 ≥44 px）、点「花房」后哈希变为 `#/conservatory` 且焦点不落在 `body`、`history.back()` 回到 `#/study` 且入口仍在。每步原尺寸实拍。判定只认 `triggerSeen is True`（严格布尔：缺键、字符串、`False` 都不算），并要求触发证据一致、回退断言通过。触发证据：宿主进入 `READ_ONLY`（无 WebGL）、`loseContext()` 确实调用、路由 404 确实命中对应文件。未触发记「未触发」，不计通过。N/A 只限 `NOT_APPLICABLE_BY_STAGE` 列出的阶段与类：19.4a 只允许 `manifest-404`（运行时无消费者），汇总写「4/4 适用项通过，manifest-404 N/A」。**19.4b 及以后没有任何例外**：正式页面必须重新注入 manifest，未触发即 FAIL；`--stage` 为必填，`v18_gate_check.py` 遇到不允许的 N/A 一律判 FAIL。音频走旧首页的访客路径（展开设置 → 开启声音），回退还要求出现「重试声音」。已有原始数据可用 `python tools/v18_fault_inject.py --stage 19.4a --resummarize FILE...` 重判，原汇总保留在 `summaryAsRun`。
 
 **压测**：同一页面连走 30 轮 `study → conservatory → archive → study`，不重载。轮次里交替 `afternoon`（15:30）与 `night`（21:30）的灯光模式、竖屏与横屏，5 次前后台（`document.hidden` 事件模拟加真实第二标签页前置），10 次快速连点打断，结束后停留 15 分钟，每 30 秒取样。每轮断言：0 次 `webglcontextlost`、页面加载计数不变、1 个 WebGL 上下文、定格 canvas 静止时为 0、旧境账本 0、同境同档账本与 `renderer.info.memory` 回到首次基线、lite 绘制缓冲 ≤0.5 MP、帧工作 P95 ≤22 ms；rAF 间隔只记录。失败轮记轮次、状态与账本快照后继续。首次结果文件不覆盖；重跑只用 `--only 7,12 --tag rerun1`。Playwright WebKit 没有 iOS 的内存与 GPU 行为，只算回归信号；报告只写「应用侧零遗留与观测趋势」，不写「显存已测」。
 

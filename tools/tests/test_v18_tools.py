@@ -10,6 +10,8 @@ import unittest
 from tools import v18_board as board
 from tools import v18_doc_lint as doc
 from tools import v18_gate_check as gate
+from tools import v18_disk_budget as disk
+from tools import v18_fault_inject as fault
 
 
 class DocumentLintTests(unittest.TestCase):
@@ -130,6 +132,116 @@ class ConstitutionSchemaTests(unittest.TestCase):
                 value = json.loads(raw.decode("utf8"))
                 self.assertEqual(value["$schema"], "https://json-schema.org/draft/2020-12/schema")
                 self.assertEqual(value, approved[name])
+
+
+def fault_rows(**override):
+    """Minimal rows for every fault key: triggered, evidence present, fallback held. override[key] edits that key."""
+    base = dict(readableOk=True, operableOk=True, returnableOk=True, minTarget=44, triggerSeen=True)
+    evidence = {"no-webgl": dict(steps={"hostState": "READ_ONLY"}),
+                "context-lost": dict(steps={"hostState": "READ_ONLY", "trigger": "loseContext() called"}),
+                "glb-404": dict(steps={"hostState": "READ_ONLY"}, requests404=["desk.glb"]),
+                "texture-404": dict(steps={"hostState": "READ_ONLY"}, requests404=["plate-dusk-wide.webp"]),
+                "audio-404": dict(steps={"legacyAudio": {"after": {"sound": ["重试声音"]}}}, requests404=["loop.mp3"]),
+                "manifest-404": dict(steps={"hostState": "LIVE_IDLE"}, requests404=[], triggerSeen=False)}
+    rows = []
+    for key, extra in evidence.items():
+        row = {"fault": key, **base, **json.loads(json.dumps(extra))}
+        row.update(override.get(key, {}))
+        rows.append(row)
+    return rows
+
+
+class FaultJudgeTests(unittest.TestCase):
+    def test_19_4a_reads_4_of_4_with_manifest_na(self):
+        summary = fault.summarize(fault_rows(), "19.4a")
+        self.assertEqual((summary["verdict"], summary["applicablePassed"], summary["applicable"]), ("PASS", 4, 4))
+        self.assertEqual(summary["classStatus"]["manifest-404"], "N/A")
+        self.assertTrue(summary["display"].startswith("4/4 适用项通过，manifest-404 N/A"))
+
+    def test_trigger_seen_must_be_a_true_boolean(self):
+        for bad in ("true", 1, None, "<missing>"):
+            with self.subTest(triggerSeen=bad):
+                rows = fault_rows()
+                for row in rows:
+                    if row["fault"] == "audio-404":
+                        if bad == "<missing>":
+                            del row["triggerSeen"]
+                        else:
+                            row["triggerSeen"] = bad
+                summary = fault.summarize(rows, "19.4a")
+                self.assertEqual(summary["classStatus"]["audio-404"], "FAIL")
+                self.assertEqual(summary["verdict"], "FAIL")
+
+    def test_untriggered_or_unproven_or_fallback_broken_never_passes(self):
+        cases = {"未触发": {"audio-404": {"triggerSeen": False}},
+                 "FAIL": {"glb-404": {"requests404": []}}}  # triggerSeen True without evidence
+        for expected, override in cases.items():
+            with self.subTest(expected=expected):
+                status = fault.summarize(fault_rows(**override), "19.4a")
+                cls = "audio-404" if "audio-404" in override else "glb-texture-404"
+                self.assertEqual(status["classStatus"][cls], expected)
+                self.assertEqual(status["verdict"], "FAIL")
+        broken = fault.summarize(fault_rows(**{"context-lost": {"returnableOk": False}}), "19.4a")
+        self.assertEqual(broken["classStatus"]["context-lost"], "FAIL")
+
+    def test_manifest_exception_does_not_leak_into_19_4b(self):
+        summary = fault.summarize(fault_rows(), "19.4b")
+        self.assertEqual(summary["classStatus"]["manifest-404"], "未触发")
+        self.assertEqual(summary["verdict"], "FAIL")
+        triggered = fault_rows(**{"manifest-404": {"triggerSeen": True, "requests404": ["manifest.v1.json"],
+                                                   "steps": {"hostState": "READ_ONLY"}}})
+        self.assertEqual(fault.summarize(triggered, "19.4b")["verdict"], "PASS")
+
+    def test_gate_rejects_an_na_the_stage_does_not_allow(self):
+        entry = {"verdict": "PASS", "notApplicable": {"manifest-404": "x"}, "display": "4/4"}
+        rows = dict((r[1], r[-1]) for r in gate.calibration_rows("19.4a", {"calibration": {
+            "g5": {"verdict": "PASS"}, "stress": {"verdict": "PASS"}, "faultInjection": entry}}))
+        self.assertEqual(rows["calibration.faultInjection"], "PASS")
+        leaked = gate.calibration_rows("19.2", {"calibration": {"faultInjection": entry}})
+        self.assertEqual(leaked[0][-1], "FAIL")
+
+
+class DiskBasisTests(unittest.TestCase):
+    def test_linked_worktree_is_measured_on_the_b0_basis_plus_itself(self):
+        main, handoff = Path("D:/h/repo"), Path("D:/h")
+        tree = Path("D:/h/website-cache/tmp/run/wt")
+        base, extra = disk.measurement_roots(main, handoff, [main, tree, tree])
+        self.assertEqual(base, [main, handoff / "website-archives", handoff / "v18-sources"])
+        self.assertEqual(extra, [tree])
+        nested = main / "nested-wt"
+        self.assertEqual(disk.measurement_roots(main, handoff, [main, nested])[1], [], "inside main is not counted twice")
+
+    def test_negative_or_missing_increment_is_never_a_number_that_passes(self):
+        self.assertEqual(disk.judge_increment(100, 150), 50)
+        self.assertEqual(disk.judge_increment(100, 100), 0)
+        self.assertIsNone(disk.judge_increment(100, 99))
+        self.assertIsNone(disk.judge_increment(None, 99))
+        item = dict(key="disk.incrementNoNodeModulesBytes", op="le", value=1.2, unit="GB", clause="18.1b", fromStage="18.1a")
+        self.assertEqual(gate.evaluate("19.4a", {"disk": {"incrementNoNodeModulesBytes": disk.judge_increment(100, 1)}}, [item])[0][-1], "FAIL（未测）")
+
+    def test_pending_cleanup_counts_main_and_worktree_once(self):
+        with TemporaryDirectory(dir=os.environ.get("TEMP")) as directory:
+            main, tree = Path(directory, "main"), Path(directory, "wt")
+            for root, size in ((main, 3), (tree, 5)):
+                (root / "版本快照").mkdir(parents=True)
+                (root / "版本快照" / "V18_19.4a_x.zip").write_bytes(b"x" * size)
+                (root / "版本快照" / "V18_18.4_old.zip").write_bytes(b"x" * 100)
+            self.assertEqual(disk.pending_cleanup("19", roots=(main, tree)), (8, 8))
+            self.assertEqual(disk.pending_cleanup("19", roots=(main, main)), (3, 3))
+
+    def test_c_ruling_passes_only_when_every_path_resolves_off_c(self):
+        item = dict(key="disk.envRedirectOk", op="eq", value=True, clause="§5.1", fromStage="18.4")
+        def verdict(ruling):
+            metrics = {"disk": {"envRedirectOk": None, "cDriveRuling": ruling}}
+            return gate.apply_c_ruling(gate.evaluate("19.4a", metrics, [item]), metrics)[0][-1]
+        ok = {"projectOffCDrive": True, "items": [{"item": "TEMP", "path": "D:/t", "onC": False}], "missing": [], "onC": []}
+        self.assertTrue(verdict(ok).startswith("PASS"))
+        self.assertTrue(verdict({**ok, "projectOffCDrive": None, "missing": ["TEMP"]}).startswith("FAIL"))
+        self.assertTrue(verdict({**ok, "projectOffCDrive": False, "onC": ["TEMP"]}).startswith("FAIL"))
+        self.assertEqual(gate.apply_c_ruling(gate.evaluate("19.4a", {"disk": {}}, [item]), {"disk": {}})[0][-1], "FAIL（未测）")
+        evidence = disk.c_drive_evidence(env={"TEMP": "C:/Users/x/Temp"})
+        self.assertIs(evidence["projectOffCDrive"], False)
+        self.assertIn("TEMP", evidence["onC"])
 
 
 if __name__ == "__main__":

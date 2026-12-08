@@ -309,14 +309,23 @@ def rig_main(args):
     fault_file = "fault-injection.json" if (metrics / "fault-injection.json").is_file() else "fault-injection-run1.json"
     calibration = {
         "g5": {"verdict": g5["verdict"], "badVerdict": g5["badVerdict"], "samples": g5["samples"]},
-        "faultInjection": {"verdict": "PASS" if fault["summary"]["classesPassed"] == 5 else "FAIL",
-                           "classes": fault["summary"]["classes"], "source": "metrics/" + fault_file},
+        # Only the fault script's own judge counts (triggered + fallback held); a summary without it is not a pass.
+        "faultInjection": {"verdict": fault["summary"].get("verdict")
+                           if fault["summary"].get("stage") == "19.4a" and "applicable" in fault["summary"] else "FAIL",
+                           "display": fault["summary"].get("display", "旧汇总，未按 triggerSeen 严格重判"),
+                           "applicablePassed": fault["summary"].get("applicablePassed"), "applicable": fault["summary"].get("applicable"),
+                           "classesPassed": fault["summary"].get("classesPassed"), "classesTotal": fault["summary"].get("classesTotal"),
+                           "classStatus": fault["summary"].get("classStatus"), "notApplicable": fault["summary"].get("notApplicable"),
+                           "notTriggered": fault["summary"].get("notTriggered"), "source": "metrics/" + fault_file},
         "stress": {"verdict": "PASS" if chromium and chromium["summary"]["passed"] == 30 and chromium["summary"]["rounds"] == 30
                    and (chromium.get("dwell") or {}).get("ok") else "FAIL",
                    "chromium": chromium and chromium["summary"],
                    "chromiumFirstRun": first["chromium"] and first["chromium"]["summary"],
                    "webkitSignalOnly": final["webkit"] and final["webkit"]["summary"],
                    "webkitFirstRun": first["webkit"] and first["webkit"]["summary"],
+                   # failed rounds of the shipped-build first run, re-run with the full soak, then any round that failed there
+                   "webkitFailedRoundsRerun": [{"tag": tag, **d["summary"], "dwell": {k: (d.get("dwell") or {}).get(k) for k in ("ok", "minutes", "spanSec", "states")}}
+                                               for tag in ("rerun2-dwell", "rerun3-r25") for d in [stress("webkit", tag)] if d],
                    "source": "metrics/stress-*-run1.json (first) and run2.json (shipped build)"},
     }
     target = RIG / "metrics.json"

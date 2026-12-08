@@ -62,16 +62,23 @@ def matrix(name):
     return out
 
 
+def dwell_span(dwell):
+    samples = [x["t"] for x in dwell.get("samples", []) if "t" in x]
+    return samples[-1] - samples[0] if len(samples) > 1 else None
+
+
 def main():
     s = {"matrix": {n: matrix(f"first-screen-{n}.json") for n in ("base", "boundary", "extra", "webkit")}}
     fault = load("fault-injection.json")
     s["fault"] = fault and fault["summary"]
     s["stress"] = {}
-    for engine, tag in [(e, t) for e in ("chromium", "webkit") for t in ("run1", "run2", "rerun1")]:
+    for engine, tag in [(e, t) for e in ("chromium", "webkit") for t in ("run1", "run2", "rerun1", "rerun2-dwell", "rerun3-r25")]:
         d = load(f"stress-{engine}-{tag}.json")
         if not d:
             continue
         s["stress"][f"{engine}-{tag}"] = d and {**d["summary"], "renderer": d.get("renderer"), "dwellOk": (d.get("dwell") or {}).get("ok"),
+                                     "dwellMinutes": (d.get("dwell") or {}).get("minutes") if (d.get("dwell") or {}).get("ok") is not None else None,
+                                     "dwellSpanSec": dwell_span(d.get("dwell") or {}), "dwellStates": sorted({x.get("state") for x in (d.get("dwell") or {}).get("samples", []) if "state" in x}),
                                      "failedDetail": [{"round": r["round"], "failed": [k for k, v in r["checks"].items() if v is False], "error": r.get("error")} for r in d["rounds"] if not r["pass"]]}
     b = load("b780.json")
     s["b780"] = b and {"verdict": b["verdict"], "cause": b["cause"], "liteSpecific": b["liteSpecific"]}
@@ -85,10 +92,15 @@ def main():
         if m:
             lines.append(f"- 首屏矩阵 {name}：{m['runs']} 次取样，运行失败 {len(m['runFailures'])}，C1 <4.5 共 {len(m['c1Below4.5'])}，C2 问题 {len(m['c2'])}，C3 状态不符 {len(m['c3State'])}，axe critical/serious {len(m['axeSeriousCritical'])}（{m['axeRuns']} 次 3D 取样）")
     if s["fault"]:
-        lines.append(f"- 故障注入：{s['fault']['classesPassed']}/5 类通过 {json.dumps(s['fault']['classes'], ensure_ascii=False)}")
+        f = s["fault"]
+        lines.append(f"- 故障注入（{f.get('stage')}，triggerSeen 严格布尔）：{f.get('display', '旧汇总，未重判')}；逐类 {json.dumps(f.get('classStatus', f['classes']), ensure_ascii=False)}")
+        first = load("fault-injection-run1.json")
+        if first:
+            lines.append(f"- 故障注入首跑（上一构建，过程证据）：{first['summary'].get('display')}")
     for engine, d in s["stress"].items():
         if d:
-            lines.append(f"- 压测 {engine}：{d['passed']}/{d['rounds']} 轮，失败轮 {d['failedRounds']}，停留通过 {d['dwellOk']}，渲染器 {d['renderer']}")
+            soak = f"，驻留 {d['dwellMinutes']} 分钟（样本跨度 {d['dwellSpanSec']} s，状态 {d['dwellStates']}）通过 {d['dwellOk']}" if d.get("dwellMinutes") else f"，停留通过 {d['dwellOk']}"
+            lines.append(f"- 压测 {engine}：{d['passed']}/{d['rounds']} 轮，失败轮 {d['failedRounds']}{soak}，渲染器 {d['renderer']}")
     if s["b780"]:
         lines.append(f"- B 780 lite：{s['b780']['verdict']}（根因：{s['b780']['cause']}；lite 独有：{s['b780']['liteSpecific']}）")
     if s["c4"]:

@@ -175,6 +175,7 @@ function RealmApp() {
     return () => {
       disposed = true;
       stopPrefetch?.();
+      void hostReady.then(host => host?.dispose?.());
       window.removeEventListener('popstate', onPop);
       window.removeEventListener('keydown', onKey);
     };
