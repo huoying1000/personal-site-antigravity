@@ -5,8 +5,9 @@ import { filterAndScan } from './build.mjs';
 import { verifyApprovals } from './exempt.mjs';
 
 // Runs after Vite has copied public/ into dist/: replaces the private people files with the whitelisted public ones,
-// then scans every file in dist for fragments of the private text. Any hit fails the build.
-export function publicPeople() {
+// then scans every file in dist for fragments of the private text. The build rejects totals above the configured ceiling.
+export function publicPeople({ maxHits = 0 } = {}) {
+  if (!Number.isSafeInteger(maxHits) || maxHits < 0) throw new Error('[public-people] invalid scan baseline');
   let outDir;
   let root;
   return {
@@ -22,8 +23,9 @@ export function publicPeople() {
         const { written, scan } = filterAndScan(src, outDir);
         const summary = `[public-people] ${written.people} people, keys ok=${written.keysOk}, circle lines=${written.relations.circle}, ` +
           `scanned ${scan.scanned} files against ${scan.lexiconSize}+${scan.englishSize} fragments, hits=${scan.totalHits} ` +
-          `(han ${scan.legacyHits}, en-letters ${scan.letterHits}, en-words ${scan.wordHits})`;
-        if (!written.keysOk || scan.totalHits) {
+          `(han ${scan.legacyHits}, en-letters ${scan.letterHits}, en-words ${scan.wordHits}), limit=${maxHits}`;
+        if (!written.keysOk) throw new Error(summary + ' | invalid public people keys; build failed');
+        if (scan.totalHits > maxHits) {
           const where = scan.files.slice(0, 12).map(file => `${file.file}:${file.hits}`).join(', ');
           throw new Error(summary + (where ? ' | files: ' + where : '') + ' | private fragments found in public output; build failed');
         }

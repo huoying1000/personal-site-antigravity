@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import site from '../content-site.json';
 import copy from './read-copy.v1.json';
+import copyOverrides from './public-copy-overrides.v1.json';
 import { pieces } from './read-model.mjs';
 import { ensureReadFonts } from './fonts.mjs';
 import './magazine.css';
@@ -11,6 +12,7 @@ const base = import.meta.env?.BASE_URL ?? './';
 // onAction(id): 'read' | 'retry3d' | 'retry'。宿主决定 retry3d 走 READ_ONLY → LOADING。
 export default function FaultPage({ kind = 'nowebgl', onAction = () => {}, titleRef, autoFocus = true, sections = site.sections }) {
   const fault = copy.faults[kind] ?? copy.faults.nowebgl;
+  const faultLine = copyOverrides.faults?.[kind] ?? fault.line;
   const own = useRef(null);
   const ref = titleRef ?? own;
   useEffect(() => { ensureReadFonts(['F6-400', 'F1-400']); }, []);
@@ -20,7 +22,7 @@ export default function FaultPage({ kind = 'nowebgl', onAction = () => {}, title
     <section className="v18-fault" data-kind={kind} aria-labelledby="v18-fault-title" style={{ '--fault-paper': `url("${base}v18/curated/textures/paper-cotton-color-512.webp")` }}>
       <img className="v18-fault-ephemera" src={base + 'v18/curated/ephemera/stub-02-800.webp'} alt="" width="400" height="400" decoding="async" />
       <div className="v18-fault-sheet">
-        <h1 id="v18-fault-title" ref={ref} tabIndex={-1}>{fault.line}</h1>
+        <h1 id="v18-fault-title" ref={ref} tabIndex={-1}>{faultLine}</h1>
         {list.length > 0 && (
           <ol className="v18-fault-pieces">
             {list.map(card => <li key={card.piece_id}><a href={'#/content/' + card.piece_id}><span>{card.sectionName}</span>{card.title}</a></li>)}
@@ -41,7 +43,7 @@ export const audioUnavailable = { title: copy.audio.unavailable, 'aria-disabled'
 export function InAppHint({ onDismiss = () => {} }) {
   return (
     <div className="v18-inapp" role="note">
-      <span>{copy.inapp.line}</span>
+      <span>{copyOverrides.inapp ?? copy.inapp.line}</span>
       <button type="button" className="v18-textbtn" onClick={onDismiss}>{copy.inapp.action}</button>
     </div>
   );

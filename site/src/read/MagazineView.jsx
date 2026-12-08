@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import site from '../content-site.json';
 import copy from './read-copy.v1.json';
+import copyOverrides from './public-copy-overrides.v1.json';
 import { MODES, PAPER, MAGAZINE_INK, arrange, featured, flatten, accentText, rememberScroll, recallScroll } from './read-model.mjs';
 import { ensureReadFonts } from './fonts.mjs';
 import { markMagazineOrigin, clearMagazineOrigin } from './magazine-origin.mjs';
@@ -8,6 +9,7 @@ import './magazine.css';
 
 const base = import.meta.env?.BASE_URL ?? './';
 const text = copy.magazine;
+const pieceLine = item => copyOverrides.pieces[item.piece_id] ?? item.one_line;
 const pad = n => String(n).padStart(2, '0');
 const day = date => date.slice(5).replace('-', '.');
 const FOCUS_KEY = 'v18:magazine:focus:1';
@@ -71,7 +73,7 @@ export default function MagazineView({
       <a href={'#/content/' + item.piece_id}>
         <span className="v18-meta"><span className="v18-num">{mode === 'section' ? pad(i + 1) : day(item.date)}</span>{mode !== 'section' && <span>{item.sectionName}</span>}</span>
         <span className="v18-card-title">{item.title}</span>
-        <span className="v18-card-line">{item.one_line}</span>
+        <span className="v18-card-line">{pieceLine(item)}</span>
       </a>
     </li>
   );
@@ -110,7 +112,7 @@ export default function MagazineView({
           <a className="v18-feature" href={'#/content/' + lead.piece_id}>
             <span className="v18-meta"><span>{text.feature}</span><span>{lead.sectionName}</span><span className="v18-num">{lead.date.replaceAll('-', '.')}</span></span>
             <span className="v18-feature-title">{lead.title}</span>
-            <span className="v18-card-line">{lead.one_line}</span>
+            <span className="v18-card-line">{pieceLine(lead)}</span>
           </a>
           <picture className="v18-slot">
             <source media="(max-width: 760px)" srcSet={base + poster.narrow} />

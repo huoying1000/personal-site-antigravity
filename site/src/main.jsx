@@ -347,7 +347,7 @@ function RealmApp() {
     <section inert={modalReader || undefined} ref={stage} className="realm-stage" aria-label={realmLabels[current]}><canvas ref={canvas} aria-hidden="true" /><img className="realm-poster" data-v18-poster="" alt="" aria-hidden="true" fetchPriority="high" suppressHydrationWarning /></section>
     <header inert={modalReader || (reader && Boolean(views)) || undefined} className="realm-menu">
       <div className="realm-titles" data-leaving={titleHidden || undefined}>
-        <h1>{titleFor(title)}</h1><span className="realm-colophon" lang="en">{title === 'study' ? realmCaptions.colophon : realmCaptions['realm.' + title]}</span>{title === 'study' && <p className="realm-subtitle">从六条线索、一些写下的片段和一个没想完的问题，随意走走。</p>}
+        <h1>{titleFor(title)}</h1><span className="realm-colophon" lang="en">{title === 'study' ? realmCaptions.colophon : realmCaptions['realm.' + title]}</span>{title === 'study' && <p className="realm-subtitle">顺着六条线索、几段写下的片段和一个没想完的问题，随意走走。</p>}
       </div>
       <nav aria-label="选择空间" data-focus-key="study-objects">{Object.entries(entryLabels).map(([id, name]) =>
         <form key={id} action={'#/' + id} onSubmit={event => visit(id, event)}>
