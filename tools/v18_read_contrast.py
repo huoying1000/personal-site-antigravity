@@ -102,6 +102,39 @@ async def check_period(browser, url, period, out=None):
             ("faultButtons", ".v18-fault-actions"),
         ):
             groups[name] = await measure(page, ".v18-fault", selector)
+
+        # 20.1-pre: the unbuilt-room placeholder and the content page opened from the magazine (C13 skin).
+        await page.unroute("**/packs/manifest.v1.json")
+        await page.goto(f"{url}?v18=1&grade=read#/archive")
+        await page.locator(".v18-placeholder h1").wait_for()
+        await page.evaluate("document.fonts.ready")
+        await page.wait_for_function("(period) => document.documentElement.dataset.period === period", arg=period)
+        if out:
+            await page.screenshot(path=out / f"placeholder-{period}-390.png")
+        for name, selector in (
+            ("placeholderNote", ".v18-placeholder .v18-kicker"),
+            ("placeholderTitle", "#v18-room-title"),
+            ("placeholderLine", ".v18-placeholder-line"),
+            ("placeholderButtons", ".v18-placeholder .v18-fault-actions"),
+        ):
+            groups[name] = await measure(page, ".v18-placeholder", selector)
+        await page.goto(f"{url}?v18=1&grade=read#/magazine")
+        await page.locator("#v18-mag-title").wait_for()
+        await page.locator(".v18-card a").first.click()
+        await page.locator(".content-page[data-from-magazine] .content-reading h1").wait_for()
+        await page.evaluate("document.fonts.ready")
+        await page.wait_for_function("(period) => document.documentElement.dataset.period === period", arg=period)
+        # The page fades in and its title holds a focus ring: measure the settled paper, not the transition or the ring.
+        await page.evaluate("Promise.all(document.getAnimations().map(a => a.finished.catch(() => {})))")
+        await page.evaluate("document.activeElement?.blur()")
+        if out:
+            await page.screenshot(path=out / f"content-{period}-390.png")
+        for name, selector in (
+            ("contentTop", ".content-reading-top"),
+            ("contentTitle", ".content-reading h1"),
+            ("contentLead", ".content-lead"),
+        ):
+            groups[name] = await measure(page, ".content-page", selector)
         return {"period": period, "groups": groups, "pass": all(group["pass"] for group in groups.values())}
     finally:
         await ctx.close()

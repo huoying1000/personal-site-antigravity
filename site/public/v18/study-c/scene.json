@@ -1,0 +1,170 @@
+{
+ "schema": "v18/study-c-scene@1",
+ "units": "metre, +y up, camera looks toward -z; back wall z=-2.5, window in left wall x=-1.75",
+ "poses": {
+  "wide": {
+   "eye": [
+    0.04,
+    1.11,
+    -0.12
+   ],
+   "at": [
+    0.03,
+    1.05,
+    -2.3
+   ],
+   "fov": 37,
+   "gapShift": [
+    0,
+    0
+   ]
+  },
+  "narrow": {
+   "eye": [
+    0.15,
+    1.12,
+    -0.17
+   ],
+   "at": [
+    0.22,
+    1.06,
+    -2.3
+   ],
+   "fov": 56,
+   "gapShift": [
+    0.22,
+    0.09
+   ]
+  },
+  "narrow360": {
+   "eye": [
+    0.15,
+    1.12,
+    -0.17
+   ],
+   "at": [
+    0.22,
+    1.06,
+    -2.3
+   ],
+   "fov": 58,
+   "gapShift": [
+    0.22,
+    0.09
+   ]
+  }
+ },
+ "focus": {
+  "blurPx": 4,
+  "scale": 0.5,
+  "tint": [
+   1,
+   0.97,
+   0.94
+  ]
+ },
+ "environment": {
+  "intensity": 0.2,
+  "sigma": 0.04
+ },
+ "lights": {
+  "sun": {
+   "color": "#ffd29a",
+   "intensity": 9,
+   "position": [
+    -4.2,
+    2.5,
+    -0.95
+   ],
+   "target": [
+    0.15,
+    0.78,
+    -1.8
+   ],
+   "shadow": {
+    "extent": 2.6,
+    "near": 0.5,
+    "far": 12,
+    "bias": -0.0004,
+    "normalBias": 0.015
+   }
+  },
+  "hemisphere": {
+   "sky": "#f2dcc0",
+   "ground": "#6a4a32",
+   "intensity": 0.34
+  },
+  "fill": {
+   "color": "#ffcf9a",
+   "intensity": 0.65,
+   "position": [
+    0.2,
+    2.4,
+    0.1
+   ],
+   "distance": 6,
+   "decay": 2
+  },
+  "lamp": {
+   "color": "#ffb36b",
+   "intensity": 1.9,
+   "position": [
+    0.48,
+    1.235,
+    -2.04
+   ],
+   "distance": 2.4,
+   "decay": 2
+  },
+  "shelf": {
+   "color": "#ffcf9a",
+   "intensity": 0.7,
+   "position": [
+    0.03,
+    1.15,
+    -0.5
+   ],
+   "distance": 1.4,
+   "decay": 2
+  },
+  "floorBounce": {
+   "color": "#ffdcb0",
+   "intensity": 0.5,
+   "position": [
+    0.4,
+    0.35,
+    -1.2
+   ],
+   "distance": 2.6,
+   "decay": 2
+  }
+ },
+ "dust": {
+  "count": 360,
+  "size": 0.006,
+  "opacity": 0.55
+ },
+ "nodes": {
+  "foreground": [
+   "FG_Shelf",
+   "FG_Books",
+   "FG_GapL",
+   "FG_GapR"
+  ],
+  "emissive": [
+   "Lamp_Shade",
+   "Lamp_Bulb"
+  ],
+  "noShadowCast": [
+   "Room_Outside",
+   "Room_Rug",
+   "Lamp_Shade",
+   "Lamp_Bulb"
+  ]
+ },
+ "poseSelect": {
+  "wide": "canvas width >= height",
+  "narrow": "portrait, canvas width >= 375 css px (390, 393, 430 …)",
+  "narrow360": "portrait, canvas width < 375 css px (360, 320 …)"
+ }
+}

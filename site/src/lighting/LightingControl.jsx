@@ -58,13 +58,24 @@ export function GalleryHours({label = "书房时段", onChoose}) {
   </div>;
 }
 
-export function RealmQuality({value,onChange}) {
+// cap: the device ceiling from the tier probe. On a "read" device only the paper grade can run, so 电影 and 轻盈 are
+// disabled with the reason written out (and the same reason is the hover title), never a silent no-op.
+export const READ_ONLY_REASON = '这台设备只能看纸本，电影和轻盈无法使用';
+
+export function RealmQuality({value,onChange,cap=null}) {
   const name=useId();
-  return <fieldset className="realm-quality"><legend>画质</legend>
-    {Object.entries({cinema:'电影',light:'轻盈',read:'纸本'}).map(([id,title])=>
-      <label key={id}><input type="radio" name={name} value={id}
+  const noteId=useId();
+  const paperOnly=cap==='read';
+  return <fieldset className="realm-quality" data-device-cap={cap||undefined}><legend>画质</legend>
+    {Object.entries({cinema:'电影',light:'轻盈',read:'纸本'}).map(([id,title])=>{
+      const blocked=paperOnly && id!=='read';
+      return <label key={id} data-blocked={blocked||undefined} title={blocked?READ_ONLY_REASON:undefined}>
+        <input type="radio" name={name} value={id} disabled={blocked}
+        aria-describedby={blocked?noteId:undefined}
         checked={(value==='lite'?'light':value)===id} onChange={()=>onChange(id)}/>
-        <span>{title}</span></label>)}
+        <span>{title}</span></label>;
+    })}
+    {paperOnly && <span className="realm-quality-note" id={noteId} role="note">{READ_ONLY_REASON}</span>}
   </fieldset>;
 }
 
