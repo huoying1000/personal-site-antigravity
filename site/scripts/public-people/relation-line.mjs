@@ -1,6 +1,12 @@
-// relation_line drafting + self-check. Input is strictly { label, themes: string[] } (theme NAMES only).
+import { readFileSync } from 'node:fs';
+
+// relation_line drafting + self-check. Input is strictly { alias?, label, themes: string[] } (theme NAMES only).
 // The phrase bank below was drafted by the AI; the checks below are the self-check (<=20 chars, no forbidden word, no digit).
 export const MAX_LINE = 20;
+
+export const RELATION_LINE_OVERRIDES = JSON.parse(
+  readFileSync(new URL('./relation-line-overrides.json', import.meta.url), 'utf8'),
+);
 
 // Short forms of the three public labels. A label without an entry falls back to the label itself.
 const LABEL_SHORT = { '学习与协作': '并肩学习', '日常交流': '日常往来', '社群交流': '社群相识' };
@@ -30,7 +36,11 @@ export const FORBIDDEN = [
 
 const hash = text => [...text].reduce((h, ch) => (h * 31 + ch.codePointAt(0)) >>> 0, 7);
 
-export function draftRelationLine({ label, themes }) {
+export function draftRelationLine({ alias, label, themes }) {
+  if (alias && Object.hasOwn(RELATION_LINE_OVERRIDES, alias)) {
+    const curated = RELATION_LINE_OVERRIDES[alias];
+    if (!lineProblems(curated).length) return curated;
+  }
   const short = LABEL_SHORT[label] ?? label;
   const names = [...new Set(themes)].filter(name => name !== '其他' && name !== label).sort();
   const seed = hash(label + '|' + names.join('|'));
