@@ -1,8 +1,9 @@
 const normalize = text => String(text ?? '').normalize('NFKC').toLowerCase().replace(/[\s\p{P}\p{S}]/gu,'');
+// 'connections' had two public event rows; events derived from a person's events no longer ship (20.0), so the shortcut lists nothing.
 const topics = [
   {id:'work',title:'近况与作品',query:/^(最近|近况|近来|最近在(忙|做|折腾|琢磨)(什么|啥)?|这段时间(在)?(忙|做)(什么|啥)?)$/,ids:['C2-MAKE-02','C2-MAKE-03','C2-NOW-04']},
   {id:'learning',title:'学习方法',query:/^(学习|学习方法|怎么学|怎么学习|如何学习)$/,ids:['P103','P102','C2-THOUGHT-04']},
-  {id:'connections',title:'人物与事件',query:/^(人物|人物与事件|关系|公开事件)$/,ids:['event:人物052/2026-10-29/1','event:人物005/2026-06-22/18']},
+  {id:'connections',title:'人物与事件',query:/^(人物|人物与事件|关系|公开事件)$/,ids:[]},
 ];
 
 export const topicButtons = topics.map(({id,title})=>({id,title}));

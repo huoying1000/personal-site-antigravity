@@ -9,6 +9,7 @@ import { draftRelationLine, lineProblems } from './public-people/relation-line.m
 import { buildRelations, checkRelations } from './public-people/relations.mjs';
 import { buildLexicon, scanDist, scanText, scanDetail } from './public-people/scan.mjs';
 import { writePublicPeople } from './public-people/build.mjs';
+import { projectTies, tiesProblems } from './public-people/ties-projection.mjs';
 
 const person = (n, label, names, extra = {}) => ({
   alias: '人物' + String(n).padStart(3, '0'), display: '人物' + n, label, kind: '个人',
@@ -144,22 +145,47 @@ test('English rules leave the Han rule and its counts alone', () => {
   assert.equal(buildLexicon([{ ...enPerson('ordinary short words only'), intro: '' }]).englishSize, 0);
 });
 
-// ---- Regression: the search index must not carry a person's span (time range), in the file or in its generator ----
-test('search-index.v1.json: person rows keep their contract and no doc text carries a person span', () => {
+// ---- Regression: public data pipeline carries no person span/top/counts and nothing derived from a person's events ----
+test('search-index.v1.json: person rows are the container plus exactly the six public person fields', () => {
   const here = new URL('../public/', import.meta.url);
   const read = path => JSON.parse(readFileSync(new URL(path, here), 'utf8'));
-  const spans = new Set(read('people/index.json').people.map(p => p.span).filter(s => typeof s === 'string' && [...s].length >= 6));
+  const people = read('people/index.json').people;
+  const spans = new Set(people.map(p => p.span).filter(s => typeof s === 'string' && [...s].length >= 6));
   const { docs } = read('packs/search-index.v1.json');
   const persons = docs.filter(doc => doc.kind === 'person');
-  assert.equal(persons.length, read('people/index.json').people.length);
+  assert.equal(persons.length, people.length);
   for (const doc of persons) {
-    assert.deepEqual(Object.keys(doc).sort(), ['focusKey', 'id', 'kind', 'route', 'text', 'title']);
-    assert.ok(doc.text.length > 0);
+    assert.deepEqual(Object.keys(doc).sort(), ['focusKey', 'id', 'kind', 'person', 'route']);   // no title/text copies of person fields
+    assert.deepEqual(Object.keys(doc.person), PUBLIC_KEYS.slice().sort());
+    assert.ok(sameKeys(doc.person));
+    assert.ok(doc.person.themes.every(name => typeof name === 'string'));
+    assert.equal(lineProblems(doc.person.relation_line).length, 0);
   }
-  const carrying = docs.filter(doc => [...spans].some(span => doc.text.normalize('NFC').includes(span) || doc.title.normalize('NFC').includes(span)));
-  assert.equal(carrying.length, 0, `${carrying.length} search docs carry a person span`);
-  // the generator itself: the person row is built from label and top only
+  const text = JSON.stringify(docs.filter(doc => doc.kind !== 'person'));
+  assert.equal([...spans].filter(span => text.includes(span)).length, 0);
+  // the generator builds person rows from projectPerson only
   const generator = readFileSync(new URL('./pack-sync/outputs.mjs', import.meta.url), 'utf8');
-  const personLine = generator.split(/\r?\n/).find(line => line.includes("add('person'"));
-  assert.ok(personLine && !/\bspan\b/.test(personLine), 'pack-sync person row must not read span');
+  assert.ok(generator.includes('projectPerson(p)') && !/\.(span|top)\b/.test(generator.split(/\r?\n/).filter(line => line.includes("'person:'")).join('')));
+});
+
+test('ask/index.json carries no event rows and person rows stay alias/label only', () => {
+  const { rows } = JSON.parse(readFileSync(new URL('../public/ask/index.json', import.meta.url), 'utf8'));
+  assert.equal(rows.filter(row => row.kind === 'event').length, 0);
+  assert.ok(rows.every(row => !('alias' in row) && !('rank' in row)));
+  for (const row of rows.filter(row => row.kind === 'person')) assert.deepEqual(Object.keys(row), ['id', 'kind', 'title', 'tags']);
+});
+
+test('public-ties projection drops every event node and edge and keeps alias-derived person structure only', () => {
+  const graph = JSON.parse(readFileSync(new URL('../src/scene/a31-public-ties.json', import.meta.url), 'utf8'));
+  const out = projectTies(graph);
+  assert.ok(graph.nodes.some(node => node.kind === 'event'));   // the protected source is untouched
+  assert.deepEqual(tiesProblems(out), []);
+  assert.ok(out.nodes.every(node => node.kind !== 'event'));
+  assert.ok(out.edges.every(edge => !['person_event', 'event_story'].includes(edge.kind)));
+  assert.ok(out.edges.some(edge => edge.kind === 'public_exchange'));
+  assert.ok(out.nodes.filter(node => node.kind === 'person').every(node => Object.keys(node).join() === 'id,kind,label,href'));
+  // a sneaked-in event is reported
+  assert.ok(tiesProblems({ nodes: [{ id: 'event:x', kind: 'event' }], edges: [] }).includes('event-node'));
+  assert.ok(tiesProblems({ nodes: [], edges: [{ kind: 'event_story', from: 'a', to: 'b' }] }).includes('event-edge'));
+  assert.ok(tiesProblems({ nodes: [{ id: 'person:a', kind: 'person', label: 'a', href: '#', date: '2026-01-01' }], edges: [] }).length);
 });

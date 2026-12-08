@@ -30,3 +30,21 @@ export function publicPeople() {
 }
 
 export const defaultPeopleDir = fileURLToPath(new URL('../../public/people', import.meta.url));
+
+// Build projection of a non-people public input: the bundle imports a copy of the (protected, untouched) public-ties graph
+// without event nodes or event edges, and with person nodes cut down to alias-derived structure.
+import { projectTies, tiesProblems } from './ties-projection.mjs';
+
+export function publicProjection() {
+  return {
+    name: 'public-projection',
+    enforce: 'pre',
+    transform(code, id) {
+      if (!/[\\/]a31-public-ties\.json$/u.test(id.split('?')[0])) return null;
+      const projected = projectTies(JSON.parse(code));
+      const problems = tiesProblems(projected);
+      if (problems.length) throw new Error('[public-projection] ties projection failed: ' + problems.join(','));
+      return { code: JSON.stringify(projected), map: null };
+    },
+  };
+}
