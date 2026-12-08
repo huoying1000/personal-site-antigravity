@@ -22,9 +22,17 @@ MASK = "Object.defineProperty(navigator, 'webdriver', {get: () => false});"
 
 
 def img(png): return np.asarray(Image.open(io.BytesIO(png)).convert("RGB")).astype(np.int16)
-def changed(a, b, thr=10): return int((np.abs(a - b).max(-1) > thr).sum())
-def bbox(a, b, dpr, thr=10):
-    ys, xs = np.where(np.abs(a - b).max(-1) > thr)
+def grow(m, n):
+    out = m.copy()
+    for _ in range(n):
+        out = out | np.roll(out, 1, 0) | np.roll(out, -1, 0) | np.roll(out, 1, 1) | np.roll(out, -1, 1)
+    return out
+def mask(a, b, noise=None, thr=10):
+    m = np.abs(a - b).max(-1) > thr
+    return m & ~noise if noise is not None else m
+def changed(a, b, noise=None): return int(mask(a, b, noise).sum())
+def bbox(a, b, dpr, noise=None):
+    ys, xs = np.where(mask(a, b, noise))
     return [round(float(xs.min()) / dpr), round(float(ys.min()) / dpr), round(float(xs.max()) / dpr), round(float(ys.max()) / dpr)] if len(xs) else None
 
 
@@ -64,9 +72,12 @@ async def run(out, only):
         for (w, h, dpr) in CASES:
             key = f"{w}"
             ctx, page = await new_page(browser, w, h, dpr, errors=res["errors"])
-            await live(page, "&intro=0")
+            await live(page, "&intro=0&steam=still&clock=freeze&drift=0")  # a frozen frame: only the hidden node can change it
             base = await page.screenshot(); Image.open(io.BytesIO(base)).save(shots / f"base-{w}.png")
             b0 = img(base)
+            await page.wait_for_timeout(900)
+            noise = mask(b0, img(await page.screenshot()))  # what moves by itself (window drift, steam, clock) is not a still life
+            noise = grow(noise, 4)
             res["still"][key] = {}; res["bbox"][key] = {}
             for name, nodes in STILL.items():
                 await page.evaluate("n => { const s = window.__v18Debug.scene(); s.traverse(o => { if (n.includes(o.name) || n.includes(o.parent?.name)) o.visible = false; }); window.__v18Debug.activity('probe'); }", nodes)
@@ -74,7 +85,7 @@ async def run(out, only):
                 hid = img(await page.screenshot())
                 await page.evaluate("n => { const s = window.__v18Debug.scene(); s.traverse(o => { if (n.includes(o.name) || n.includes(o.parent?.name)) o.visible = true; }); window.__v18Debug.activity('probe'); }", nodes)
                 await page.wait_for_timeout(300)
-                res["still"][key][name] = changed(b0, hid); res["bbox"][key][name] = bbox(b0, hid, dpr)
+                res["still"][key][name] = changed(b0, hid, noise); res["bbox"][key][name] = bbox(b0, hid, dpr, noise)
             # B lamp
             lamp = '.study-hot-btn[data-hot=lamp]'
             r = await center(page, lamp); res["lamp"][key] = {"hotspot": [round(r[2]), round(r[3])]}
