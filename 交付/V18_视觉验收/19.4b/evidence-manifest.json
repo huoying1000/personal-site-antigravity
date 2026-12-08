@@ -1,17 +1,17 @@
 {
  "stage": "19.4b",
- "generatedAt": "2026-12-08T10:36:42+08:00",
+ "generatedAt": "2026-12-08T10:40:40+08:00",
  "rule": "FINAL 进主分支；PROCESS 留在作者电脑交付目录与候选分支，不删除、不改写历史",
  "summary": {
   "final": {
-   "count": 29,
-   "bytes": 3147830,
-   "setSha256": "56340340396abd8c456e8a7959efb552c306db78baa6150c3cdf4217f551cc63"
+   "count": 31,
+   "bytes": 3149768,
+   "setSha256": "cfaa89c073645d627d2c396ea5ac7a756f5fc94b9aa03789140222504f044cd6"
   },
   "process": {
-   "count": 46,
-   "bytes": 8149605,
-   "setSha256": "c54161f3e642e335d2b8b5c3238e1fb74ef1df9040fc09f5828afa2f33945cc3"
+   "count": 0,
+   "bytes": 0,
+   "setSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   "finalScreenshots": {
    "count": 15,
@@ -19,9 +19,9 @@
    "setSha256": "ed4ed17775c29d11a3ae30a69857ffa449f35809bca5f4b88c331da0e5c44da3"
   },
   "processScreenshots": {
-   "count": 29,
-   "bytes": 6333074,
-   "setSha256": "b6fa3c0f1a0bef9cd4320f930c65c30d563eb02f97408218617b6d22e70bfc22"
+   "count": 0,
+   "bytes": 0,
+   "setSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   "outsideRepoProcess": {
    "count": 0,
@@ -38,11 +38,25 @@
    "sha256": "9079b192e16a37ddd9beb731e0a7f5e31ca256697474652073e37b7b99e7cb26"
   },
   {
+   "path": "交付/V18_视觉验收/19.4b/metrics/archive-record.json",
+   "class": "final",
+   "why": "",
+   "bytes": 726,
+   "sha256": "1ad795dc790131cb2f6bad174ef0f5fb20831e688d59312bb6189278d173e709"
+  },
+  {
    "path": "交付/V18_视觉验收/19.4b/metrics/c4-focus.json",
    "class": "final",
    "why": "",
    "bytes": 4719,
    "sha256": "28cb2876226c7e2618b29b9796fbf65aad5398725a0ea8936aac61f37097b4fb"
+  },
+  {
+   "path": "交付/V18_视觉验收/19.4b/metrics/disk-retest-19.4b.json",
+   "class": "final",
+   "why": "",
+   "bytes": 516,
+   "sha256": "44d6ebd095fdc02dc2ffd5ed1e011b3020c94898a8907439d838a8f1e73edf17"
   },
   {
    "path": "交付/V18_视觉验收/19.4b/metrics/disk-start.txt",
@@ -230,333 +244,10 @@
    "path": "交付/V18_视觉验收/19.4b/收据.md",
    "class": "final",
    "why": "",
-   "bytes": 7415,
-   "sha256": "d516a95982d40e58c3437db7b9ed33058e33c90a29965585b670c32c60aae28e"
+   "bytes": 8111,
+   "sha256": "423bf8851197b11f5f5918e8372c2027e5818a3d4f275b1e8ebc97b02e641ce4"
   }
  ],
- "process": [
-  {
-   "path": "交付/V18_视觉验收/19.4b/metrics/build.log",
-   "class": "process",
-   "why": "规则：^metrics/build\\.log$",
-   "bytes": 6935,
-   "sha256": "7d2e719f5095a422d613e5e78e52ea642aae89f24c3e4c88c867fd78ac0c1ea9"
-  },
-  {
-   "path": "交付/V18_视觉验收/19.4b/metrics/guard-protected.log",
-   "class": "process",
-   "why": "规则：^metrics/(?:test-[a-z]+|tools-tests|guard-protected)\\.log$",
-   "bytes": 133,
-   "sha256": "2bba54db19c528ca3f5346dec8cbc2eaefe0d76c4299187e13892f6f84d116c8"
-  },
-  {
-   "path": "交付/V18_视觉验收/19.4b/metrics/pack-sync-attempt1-wrong-cache-root.log",
-   "class": "process",
-   "why": "规则：^metrics/pack-sync(?:-attempt1[^/]*)?\\.log$",
-   "bytes": 311,
-   "sha256": "69441d446c1c42f4f7c27656feeeb4f8035e45ed5295efd5bee112dbbca94492"
-  },
-  {
-   "path": "交付/V18_视觉验收/19.4b/metrics/pack-sync.log",
-   "class": "process",
-   "why": "规则：^metrics/pack-sync(?:-attempt1[^/]*)?\\.log$",
-   "bytes": 1102,
-   "sha256": "77cece2ce708075ee1b69a5f1a54c1cb68ba9c5694a82e4dce555a9873f915a7"
-  },
-  {
-   "path": "交付/V18_视觉验收/19.4b/metrics/test-packs.log",
-   "class": "process",
-   "why": "规则：^metrics/(?:test-[a-z]+|tools-tests|guard-protected)\\.log$",
-   "bytes": 3374,
-   "sha256": "762379e1f716e0124c97bfdb7aed6242396c36e1845950994239a322b86df826"
-  },
-  {
-   "path": "交付/V18_视觉验收/19.4b/metrics/test-realms.log",
-   "class": "process",
-   "why": "规则：^metrics/(?:test-[a-z]+|tools-tests|guard-protected)\\.log$",
-   "bytes": 4421,
-   "sha256": "4ee4a2aae354fbf37f16564a103fd03d0f730748ce6dbcb3375c60e6d5c32217"
-  },
-  {
-   "path": "交付/V18_视觉验收/19.4b/metrics/tools-tests.log",
-   "class": "process",
-   "why": "规则：^metrics/(?:test-[a-z]+|tools-tests|guard-protected)\\.log$",
-   "bytes": 3030,
-   "sha256": "d06e57b41111e3fadf95c68d77047cafd19688f587ab8dd080c21ad4e72ae65b"
-  },
-  {
-   "path": "交付/V18_视觉验收/19.4b/screenshots/fault-injection/context-lost/operated-1440.webp",
-   "class": "process",
-   "why": "规则：^screenshots/fault-injection/[^/]+/(?:operated|returned|retry)-",
-   "bytes": 236702,
-   "sha256": "ca9d3d7d96f237dd3d6e559e8534e5553500cfebc27766a7ab450a064bef195b"
-  },
-  {
-   "path": "交付/V18_视觉验收/19.4b/screenshots/fault-injection/context-lost/operated-390.webp",
-   "class": "process",
-   "why": "规则：^screenshots/fault-injection/[^/]+/(?:operated|returned|retry)-",
-   "bytes": 341522,
-   "sha256": "e5a5b9804ea384663239e99f097c8c9e93a993650c040bb7f5e83011eb09fd70"
-  },
-  {
-   "path": "交付/V18_视觉验收/19.4b/screenshots/fault-injection/context-lost/retry-1440.webp",
-   "class": "process",
-   "why": "规则：^screenshots/fault-injection/[^/]+/(?:operated|returned|retry)-",
-   "bytes": 441294,
-   "sha256": "3245de2860a07fcbd87dcda95a5dc36904895a7901991b9b422694bd7ee0e3a8"
-  },
-  {
-   "path": "交付/V18_视觉验收/19.4b/screenshots/fault-injection/context-lost/retry-390.webp",
-   "class": "process",
-   "why": "规则：^screenshots/fault-injection/[^/]+/(?:operated|returned|retry)-",
-   "bytes": 595408,
-   "sha256": "4a4c3a960209c0be6c0c6300ecaab4b9dce9ddb8d659d8dee8ffbd5f448376f5"
-  },
-  {
-   "path": "交付/V18_视觉验收/19.4b/screenshots/fault-injection/context-lost/returned-1440.webp",
-   "class": "process",
-   "why": "规则：^screenshots/fault-injection/[^/]+/(?:operated|returned|retry)-",
-   "bytes": 58956,
-   "sha256": "ceecef7df4af6ad3282224f386a487f875fd1e40fb4a39c04d6c6e9f52088edc"
-  },
-  {
-   "path": "交付/V18_视觉验收/19.4b/screenshots/fault-injection/context-lost/returned-390.webp",
-   "class": "process",
-   "why": "规则：^screenshots/fault-injection/[^/]+/(?:operated|returned|retry)-",
-   "bytes": 121548,
-   "sha256": "dc265a2caa1213e4607713945c9c6c1560cae402159b2d739c1f3594b987ec99"
-  },
-  {
-   "path": "交付/V18_视觉验收/19.4b/screenshots/fault-injection/glb-404/operated-1440.webp",
-   "class": "process",
-   "why": "规则：^screenshots/fault-injection/[^/]+/(?:operated|returned|retry)-",
-   "bytes": 236702,
-   "sha256": "ca9d3d7d96f237dd3d6e559e8534e5553500cfebc27766a7ab450a064bef195b"
-  },
-  {
-   "path": "交付/V18_视觉验收/19.4b/screenshots/fault-injection/glb-404/operated-390.webp",
-   "class": "process",
-   "why": "规则：^screenshots/fault-injection/[^/]+/(?:operated|returned|retry)-",
-   "bytes": 341522,
-   "sha256": "e5a5b9804ea384663239e99f097c8c9e93a993650c040bb7f5e83011eb09fd70"
-  },
-  {
-   "path": "交付/V18_视觉验收/19.4b/screenshots/fault-injection/glb-404/retry-1440.webp",
-   "class": "process",
-   "why": "规则：^screenshots/fault-injection/[^/]+/(?:operated|returned|retry)-",
-   "bytes": 60896,
-   "sha256": "d2f7c223e5037280c9528474659f8c91932b5d59bbf45e8cf79a56fa0ca45581"
-  },
-  {
-   "path": "交付/V18_视觉验收/19.4b/screenshots/fault-injection/glb-404/retry-390.webp",
-   "class": "process",
-   "why": "规则：^screenshots/fault-injection/[^/]+/(?:operated|returned|retry)-",
-   "bytes": 126106,
-   "sha256": "71ad2e7895a57030c293052e4ba11c2ff45840fe0dd116bdc6311aa98f5371dd"
-  },
-  {
-   "path": "交付/V18_视觉验收/19.4b/screenshots/fault-injection/glb-404/returned-1440.webp",
-   "class": "process",
-   "why": "规则：^screenshots/fault-injection/[^/]+/(?:operated|returned|retry)-",
-   "bytes": 60896,
-   "sha256": "d2f7c223e5037280c9528474659f8c91932b5d59bbf45e8cf79a56fa0ca45581"
-  },
-  {
-   "path": "交付/V18_视觉验收/19.4b/screenshots/fault-injection/glb-404/returned-390.webp",
-   "class": "process",
-   "why": "规则：^screenshots/fault-injection/[^/]+/(?:operated|returned|retry)-",
-   "bytes": 126106,
-   "sha256": "71ad2e7895a57030c293052e4ba11c2ff45840fe0dd116bdc6311aa98f5371dd"
-  },
-  {
-   "path": "交付/V18_视觉验收/19.4b/screenshots/fault-injection/manifest-404/operated-1440.webp",
-   "class": "process",
-   "why": "规则：^screenshots/fault-injection/[^/]+/(?:operated|returned|retry)-",
-   "bytes": 489570,
-   "sha256": "4893c93d2ac65598c646dbbd096e12ba45599fce1ddb9a1f1a83d4cc68c0c8ff"
-  },
-  {
-   "path": "交付/V18_视觉验收/19.4b/screenshots/fault-injection/manifest-404/operated-390.webp",
-   "class": "process",
-   "why": "规则：^screenshots/fault-injection/[^/]+/(?:operated|returned|retry)-",
-   "bytes": 607826,
-   "sha256": "5d2c1639bb673d39cf86e550c8abc3edd41c5ecc05d81e9fb25ce11eec71fe41"
-  },
-  {
-   "path": "交付/V18_视觉验收/19.4b/screenshots/fault-injection/manifest-404/retry-1440.webp",
-   "class": "process",
-   "why": "规则：^screenshots/fault-injection/[^/]+/(?:operated|returned|retry)-",
-   "bytes": 69502,
-   "sha256": "654a9acf7e1564f7b1f5d8e1e08053047adc38215fa2204451cded3b1524b22c"
-  },
-  {
-   "path": "交付/V18_视觉验收/19.4b/screenshots/fault-injection/manifest-404/retry-390.webp",
-   "class": "process",
-   "why": "规则：^screenshots/fault-injection/[^/]+/(?:operated|returned|retry)-",
-   "bytes": 156166,
-   "sha256": "d3a976b1ed1a5601cbf5f3c2a96a4bed46c603d47ea5f13c0b527f66428ba58c"
-  },
-  {
-   "path": "交付/V18_视觉验收/19.4b/screenshots/fault-injection/manifest-404/returned-1440.webp",
-   "class": "process",
-   "why": "规则：^screenshots/fault-injection/[^/]+/(?:operated|returned|retry)-",
-   "bytes": 69502,
-   "sha256": "654a9acf7e1564f7b1f5d8e1e08053047adc38215fa2204451cded3b1524b22c"
-  },
-  {
-   "path": "交付/V18_视觉验收/19.4b/screenshots/fault-injection/manifest-404/returned-390.webp",
-   "class": "process",
-   "why": "规则：^screenshots/fault-injection/[^/]+/(?:operated|returned|retry)-",
-   "bytes": 156166,
-   "sha256": "d3a976b1ed1a5601cbf5f3c2a96a4bed46c603d47ea5f13c0b527f66428ba58c"
-  },
-  {
-   "path": "交付/V18_视觉验收/19.4b/screenshots/fault-injection/no-webgl/operated-1440.webp",
-   "class": "process",
-   "why": "规则：^screenshots/fault-injection/[^/]+/(?:operated|returned|retry)-",
-   "bytes": 236702,
-   "sha256": "ca9d3d7d96f237dd3d6e559e8534e5553500cfebc27766a7ab450a064bef195b"
-  },
-  {
-   "path": "交付/V18_视觉验收/19.4b/screenshots/fault-injection/no-webgl/operated-390.webp",
-   "class": "process",
-   "why": "规则：^screenshots/fault-injection/[^/]+/(?:operated|returned|retry)-",
-   "bytes": 341522,
-   "sha256": "e5a5b9804ea384663239e99f097c8c9e93a993650c040bb7f5e83011eb09fd70"
-  },
-  {
-   "path": "交付/V18_视觉验收/19.4b/screenshots/fault-injection/no-webgl/returned-1440.webp",
-   "class": "process",
-   "why": "规则：^screenshots/fault-injection/[^/]+/(?:operated|returned|retry)-",
-   "bytes": 65918,
-   "sha256": "5a0fddfcb29869d59eaae4e833f443055b4de00d67648743d1b745adbfaf146c"
-  },
-  {
-   "path": "交付/V18_视觉验收/19.4b/screenshots/fault-injection/no-webgl/returned-390.webp",
-   "class": "process",
-   "why": "规则：^screenshots/fault-injection/[^/]+/(?:operated|returned|retry)-",
-   "bytes": 131954,
-   "sha256": "fafa09c96ec5cc6840a8e2d8e15612091dd01dea2a2cd9fcac2bfca4a73180e0"
-  },
-  {
-   "path": "交付/V18_视觉验收/19.4b/screenshots/fault-injection/texture-404/operated-1440.webp",
-   "class": "process",
-   "why": "规则：^screenshots/fault-injection/[^/]+/(?:operated|returned|retry)-",
-   "bytes": 236702,
-   "sha256": "ca9d3d7d96f237dd3d6e559e8534e5553500cfebc27766a7ab450a064bef195b"
-  },
-  {
-   "path": "交付/V18_视觉验收/19.4b/screenshots/fault-injection/texture-404/operated-390.webp",
-   "class": "process",
-   "why": "规则：^screenshots/fault-injection/[^/]+/(?:operated|returned|retry)-",
-   "bytes": 341522,
-   "sha256": "e5a5b9804ea384663239e99f097c8c9e93a993650c040bb7f5e83011eb09fd70"
-  },
-  {
-   "path": "交付/V18_视觉验收/19.4b/screenshots/fault-injection/texture-404/retry-1440.webp",
-   "class": "process",
-   "why": "规则：^screenshots/fault-injection/[^/]+/(?:operated|returned|retry)-",
-   "bytes": 60896,
-   "sha256": "d2f7c223e5037280c9528474659f8c91932b5d59bbf45e8cf79a56fa0ca45581"
-  },
-  {
-   "path": "交付/V18_视觉验收/19.4b/screenshots/fault-injection/texture-404/retry-390.webp",
-   "class": "process",
-   "why": "规则：^screenshots/fault-injection/[^/]+/(?:operated|returned|retry)-",
-   "bytes": 126106,
-   "sha256": "71ad2e7895a57030c293052e4ba11c2ff45840fe0dd116bdc6311aa98f5371dd"
-  },
-  {
-   "path": "交付/V18_视觉验收/19.4b/screenshots/fault-injection/texture-404/returned-1440.webp",
-   "class": "process",
-   "why": "规则：^screenshots/fault-injection/[^/]+/(?:operated|returned|retry)-",
-   "bytes": 60896,
-   "sha256": "d2f7c223e5037280c9528474659f8c91932b5d59bbf45e8cf79a56fa0ca45581"
-  },
-  {
-   "path": "交付/V18_视觉验收/19.4b/screenshots/fault-injection/texture-404/returned-390.webp",
-   "class": "process",
-   "why": "规则：^screenshots/fault-injection/[^/]+/(?:operated|returned|retry)-",
-   "bytes": 126106,
-   "sha256": "71ad2e7895a57030c293052e4ba11c2ff45840fe0dd116bdc6311aa98f5371dd"
-  },
-  {
-   "path": "交付/V18_视觉验收/19.4b/screenshots/read-mode/magazine-390-scrolled.png",
-   "class": "process",
-   "why": "规则：^screenshots/read-mode/magazine-390-scrolled\\.png$",
-   "bytes": 308360,
-   "sha256": "3772dfbf0fd5aa222b8f7839fc91fa469a3208c16384357cf1d495f468ebb997"
-  },
-  {
-   "path": "交付/V18_视觉验收/19.4b/截图/fault-ctx-360.png",
-   "class": "process",
-   "why": "规则：^截图/",
-   "bytes": 132998,
-   "sha256": "83f3c2b7367308bf291687d3f3aaaface9858d1abfc5b1da9894af04b18a356d"
-  },
-  {
-   "path": "交付/V18_视觉验收/19.4b/截图/fault-manifest-390.png",
-   "class": "process",
-   "why": "规则：^截图/",
-   "bytes": 178539,
-   "sha256": "df2464cc2547bb9b8828708a47b0257ccb4dce6e4280683062ccb8cb272ad9aa"
-  },
-  {
-   "path": "交付/V18_视觉验收/19.4b/截图/fault-nowebgl-1440.png",
-   "class": "process",
-   "why": "规则：^截图/",
-   "bytes": 317376,
-   "sha256": "5971aeb8b0d52d3e9ad53ab4d9dc93f976e4d6beb569d5aef86b343b9a3b3750"
-  },
-  {
-   "path": "交付/V18_视觉验收/19.4b/截图/inapp-360.png",
-   "class": "process",
-   "why": "规则：^截图/",
-   "bytes": 99102,
-   "sha256": "127d01168c13a6bd921a3a1e13f4612169a3797297f75dc094f917b4ac9a09bd"
-  },
-  {
-   "path": "交付/V18_视觉验收/19.4b/截图/mag-1440.png",
-   "class": "process",
-   "why": "规则：^截图/",
-   "bytes": 336466,
-   "sha256": "5e1f6afee48192989aad5abe82e09a70ec5782e9008fb8a579bf5ed7030cbd49"
-  },
-  {
-   "path": "交付/V18_视觉验收/19.4b/截图/mag-360.png",
-   "class": "process",
-   "why": "规则：^截图/",
-   "bytes": 96816,
-   "sha256": "8aef7e152f743857443e8a4a8cde26548a80f23b9dbde3af7431b08dc9620981"
-  },
-  {
-   "path": "交付/V18_视觉验收/19.4b/截图/mag-390.png",
-   "class": "process",
-   "why": "规则：^截图/",
-   "bytes": 111911,
-   "sha256": "9f3279abb80d5e4cee8d1a1fb7a5a48244ebb3991576cf215d5026e5ecca9e78"
-  },
-  {
-   "path": "交付/V18_视觉验收/19.4b/截图/scatter-1440.png",
-   "class": "process",
-   "why": "规则：^截图/",
-   "bytes": 241822,
-   "sha256": "73b584bb4b6ff1dad5622f0d62610f3a0b2288e5816c3211146617cb757537b1"
-  },
-  {
-   "path": "交付/V18_视觉验收/19.4b/截图/sec-1440.png",
-   "class": "process",
-   "why": "规则：^截图/",
-   "bytes": 199995,
-   "sha256": "8349080a4f5593ed91667332a8f8b52f419ec8e19ec1c82a617b6969e496d822"
-  },
-  {
-   "path": "交付/V18_视觉验收/19.4b/截图/time-390.png",
-   "class": "process",
-   "why": "规则：^截图/",
-   "bytes": 82200,
-   "sha256": "bc05a8385919c12a03ed624b900828ae83a7efb3acd358ffe253fdcf312b2892"
-  }
- ],
+ "process": [],
  "outsideRepoProcess": []
 }
