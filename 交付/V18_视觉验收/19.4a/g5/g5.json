@@ -1,0 +1,52 @@
+{
+ "verdict": "PASS",
+ "badVerdict": "FAIL",
+ "samples": [
+  {
+   "sample": "good.glb",
+   "expected": "PASS",
+   "actual": "PASS",
+   "exitCode": 0,
+   "failures": [],
+   "lights": {
+    "directional": 1,
+    "spot": 1,
+    "point": 0
+   },
+   "ok": true
+  },
+  {
+   "sample": "bad-no-second-uv.glb",
+   "expected": "FAIL",
+   "actual": "FAIL",
+   "exitCode": 1,
+   "failures": [
+    "R1 static 'floor' has no second UV (TEXCOORD_1)"
+   ],
+   "lights": {
+    "directional": 1,
+    "spot": 1,
+    "point": 0
+   },
+   "ok": true
+  },
+  {
+   "sample": "bad-too-many-lights.glb",
+   "expected": "FAIL",
+   "actual": "FAIL",
+   "exitCode": 1,
+   "failures": [
+    "R2 1 realtime point light(s); only 1 directional + 1 spot allowed",
+    "R2 2 directional lights > 1",
+    "R2 spot penumbra 0.30 < 0.6"
+   ],
+   "lights": {
+    "directional": 2,
+    "spot": 1,
+    "point": 1
+   },
+   "ok": true
+  }
+ ],
+ "scope": "checker self-proof only; formal baked realms are judged from Gate 20"
+}

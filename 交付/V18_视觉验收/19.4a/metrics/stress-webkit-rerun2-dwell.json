@@ -1,0 +1,3055 @@
+{
+ "engine": "webkit",
+ "tag": "rerun2-dwell",
+ "rounds": [
+  {
+   "round": 4,
+   "mode": "night",
+   "orientation": "landscape",
+   "snapshot": {
+    "state": "LIVE_IDLE",
+    "realm": "study",
+    "generation": 4,
+    "tier": "lite",
+    "ledger": {
+     "geometry": 4,
+     "material": 5,
+     "abort": 1,
+     "texture": 2,
+     "pass": 1
+    },
+    "shared": {},
+    "windows": [],
+    "released": [
+     {
+      "realm": "study",
+      "counts": {},
+      "cover": true,
+      "time": 1986
+     },
+     {
+      "realm": "conservatory",
+      "counts": {},
+      "cover": true,
+      "time": 3368
+     },
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 4712
+     }
+    ],
+    "memory": {
+     "geometries": 3,
+     "textures": 3
+    },
+    "programs": 2,
+    "stills": 0,
+    "contexts": 1,
+    "lost": 0,
+    "loads": 2,
+    "buffer": [
+     844,
+     390
+    ],
+    "hidden": false,
+    "reloadMarker": "reload",
+    "dpr": 2,
+    "w": 844,
+    "h": 390
+   },
+   "raf": {
+    "median": 16,
+    "p95": 31,
+    "max": 31
+   },
+   "checks": {
+    "noContextLost": true,
+    "noReload": true,
+    "oneContext": true,
+    "oneStillMax": true,
+    "oldRealmLedgerZero": true,
+    "stillsZeroAtRest": true,
+    "bufferLe0.5MP": true,
+    "sameRealmSameTierBaseline": true,
+    "p95Le22ms": null,
+    "endsAtStudy": true
+   },
+   "pass": true
+  },
+  {
+   "round": 5,
+   "mode": "afternoon",
+   "orientation": "portrait",
+   "snapshot": {
+    "state": "LIVE_IDLE",
+    "realm": "study",
+    "generation": 7,
+    "tier": "lite",
+    "ledger": {
+     "geometry": 4,
+     "material": 5,
+     "abort": 1,
+     "texture": 2,
+     "pass": 1
+    },
+    "shared": {},
+    "windows": [
+     4
+    ],
+    "released": [
+     {
+      "realm": "study",
+      "counts": {},
+      "cover": true,
+      "time": 7066
+     },
+     {
+      "realm": "conservatory",
+      "counts": {},
+      "cover": true,
+      "time": 8399
+     },
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 9716
+     }
+    ],
+    "memory": {
+     "geometries": 3,
+     "textures": 3
+    },
+    "programs": 2,
+    "stills": 0,
+    "contexts": 1,
+    "lost": 0,
+    "loads": 2,
+    "buffer": [
+     390,
+     652
+    ],
+    "hidden": false,
+    "reloadMarker": "reload",
+    "dpr": 2,
+    "w": 390,
+    "h": 844
+   },
+   "raf": {
+    "median": 16,
+    "p95": 31,
+    "max": 31
+   },
+   "checks": {
+    "noContextLost": true,
+    "noReload": true,
+    "oneContext": true,
+    "oneStillMax": true,
+    "oldRealmLedgerZero": true,
+    "stillsZeroAtRest": true,
+    "bufferLe0.5MP": true,
+    "sameRealmSameTierBaseline": true,
+    "p95Le22ms": true,
+    "endsAtStudy": true
+   },
+   "pass": true
+  },
+  {
+   "round": 6,
+   "mode": "night",
+   "orientation": "landscape",
+   "interrupt": true,
+   "snapshot": {
+    "state": "LIVE_IDLE",
+    "realm": "study",
+    "generation": 11,
+    "tier": "lite",
+    "ledger": {
+     "geometry": 4,
+     "material": 5,
+     "abort": 1,
+     "texture": 2,
+     "pass": 1
+    },
+    "shared": {},
+    "windows": [
+     4,
+     2
+    ],
+    "released": [
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 9716
+     },
+     {
+      "realm": "study",
+      "counts": {},
+      "cover": true,
+      "time": 12298
+     },
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 13629
+     }
+    ],
+    "memory": {
+     "geometries": 3,
+     "textures": 3
+    },
+    "programs": 2,
+    "stills": 0,
+    "contexts": 1,
+    "lost": 0,
+    "loads": 2,
+    "buffer": [
+     844,
+     390
+    ],
+    "hidden": false,
+    "reloadMarker": "reload",
+    "dpr": 2,
+    "w": 844,
+    "h": 390
+   },
+   "raf": {
+    "median": 16,
+    "p95": 30,
+    "max": 31
+   },
+   "checks": {
+    "noContextLost": true,
+    "noReload": true,
+    "oneContext": true,
+    "oneStillMax": true,
+    "oldRealmLedgerZero": true,
+    "stillsZeroAtRest": true,
+    "bufferLe0.5MP": true,
+    "sameRealmSameTierBaseline": true,
+    "p95Le22ms": true,
+    "endsAtStudy": true
+   },
+   "pass": true
+  },
+  {
+   "round": 7,
+   "mode": "afternoon",
+   "orientation": "portrait",
+   "snapshot": {
+    "state": "LIVE_IDLE",
+    "realm": "study",
+    "generation": 14,
+    "tier": "lite",
+    "ledger": {
+     "geometry": 4,
+     "material": 5,
+     "abort": 1,
+     "texture": 2,
+     "pass": 1
+    },
+    "shared": {},
+    "windows": [
+     4,
+     2
+    ],
+    "released": [
+     {
+      "realm": "study",
+      "counts": {},
+      "cover": true,
+      "time": 15989
+     },
+     {
+      "realm": "conservatory",
+      "counts": {},
+      "cover": true,
+      "time": 17316
+     },
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 18654
+     }
+    ],
+    "memory": {
+     "geometries": 3,
+     "textures": 3
+    },
+    "programs": 2,
+    "stills": 0,
+    "contexts": 1,
+    "lost": 0,
+    "loads": 2,
+    "buffer": [
+     390,
+     652
+    ],
+    "hidden": false,
+    "reloadMarker": "reload",
+    "dpr": 2,
+    "w": 390,
+    "h": 844
+   },
+   "raf": {
+    "median": 16,
+    "p95": 31,
+    "max": 32
+   },
+   "checks": {
+    "noContextLost": true,
+    "noReload": true,
+    "oneContext": true,
+    "oneStillMax": true,
+    "oldRealmLedgerZero": true,
+    "stillsZeroAtRest": true,
+    "bufferLe0.5MP": true,
+    "sameRealmSameTierBaseline": true,
+    "p95Le22ms": true,
+    "endsAtStudy": true
+   },
+   "pass": true
+  },
+  {
+   "round": 8,
+   "mode": "night",
+   "orientation": "landscape",
+   "background": true,
+   "snapshot": {
+    "state": "LIVE_IDLE",
+    "realm": "study",
+    "generation": 17,
+    "tier": "lite",
+    "ledger": {
+     "geometry": 4,
+     "material": 5,
+     "abort": 1,
+     "texture": 2,
+     "pass": 1
+    },
+    "shared": {},
+    "windows": [
+     4,
+     2,
+     2
+    ],
+    "released": [
+     {
+      "realm": "study",
+      "counts": {},
+      "cover": true,
+      "time": 20995
+     },
+     {
+      "realm": "conservatory",
+      "counts": {},
+      "cover": true,
+      "time": 22360
+     },
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 25807
+     }
+    ],
+    "memory": {
+     "geometries": 3,
+     "textures": 3
+    },
+    "programs": 2,
+    "stills": 0,
+    "contexts": 1,
+    "lost": 0,
+    "loads": 2,
+    "buffer": [
+     844,
+     390
+    ],
+    "hidden": false,
+    "reloadMarker": "reload",
+    "dpr": 2,
+    "w": 844,
+    "h": 390
+   },
+   "raf": {
+    "median": 17,
+    "p95": 30,
+    "max": 31
+   },
+   "checks": {
+    "noContextLost": true,
+    "noReload": true,
+    "oneContext": true,
+    "oneStillMax": true,
+    "oldRealmLedgerZero": true,
+    "stillsZeroAtRest": true,
+    "bufferLe0.5MP": true,
+    "sameRealmSameTierBaseline": true,
+    "p95Le22ms": true,
+    "endsAtStudy": true
+   },
+   "pass": true
+  },
+  {
+   "round": 9,
+   "mode": "afternoon",
+   "orientation": "portrait",
+   "interrupt": true,
+   "snapshot": {
+    "state": "LIVE_IDLE",
+    "realm": "study",
+    "generation": 21,
+    "tier": "lite",
+    "ledger": {
+     "geometry": 4,
+     "material": 5,
+     "abort": 1,
+     "texture": 2,
+     "pass": 1
+    },
+    "shared": {},
+    "windows": [
+     4,
+     2,
+     2,
+     3
+    ],
+    "released": [
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 25807
+     },
+     {
+      "realm": "study",
+      "counts": {},
+      "cover": true,
+      "time": 28447
+     },
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 29784
+     }
+    ],
+    "memory": {
+     "geometries": 3,
+     "textures": 3
+    },
+    "programs": 2,
+    "stills": 0,
+    "contexts": 1,
+    "lost": 0,
+    "loads": 2,
+    "buffer": [
+     390,
+     652
+    ],
+    "hidden": false,
+    "reloadMarker": "reload",
+    "dpr": 2,
+    "w": 390,
+    "h": 844
+   },
+   "raf": {
+    "median": 16,
+    "p95": 31,
+    "max": 31
+   },
+   "checks": {
+    "noContextLost": true,
+    "noReload": true,
+    "oneContext": true,
+    "oneStillMax": true,
+    "oldRealmLedgerZero": true,
+    "stillsZeroAtRest": true,
+    "bufferLe0.5MP": true,
+    "sameRealmSameTierBaseline": true,
+    "p95Le22ms": true,
+    "endsAtStudy": true
+   },
+   "pass": true
+  },
+  {
+   "round": 10,
+   "mode": "night",
+   "orientation": "landscape",
+   "snapshot": {
+    "state": "LIVE_IDLE",
+    "realm": "study",
+    "generation": 24,
+    "tier": "lite",
+    "ledger": {
+     "geometry": 4,
+     "material": 5,
+     "abort": 1,
+     "texture": 2,
+     "pass": 1
+    },
+    "shared": {},
+    "windows": [
+     4,
+     2,
+     2,
+     3,
+     2
+    ],
+    "released": [
+     {
+      "realm": "study",
+      "counts": {},
+      "cover": true,
+      "time": 32113
+     },
+     {
+      "realm": "conservatory",
+      "counts": {},
+      "cover": true,
+      "time": 33438
+     },
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 34788
+     }
+    ],
+    "memory": {
+     "geometries": 3,
+     "textures": 3
+    },
+    "programs": 2,
+    "stills": 0,
+    "contexts": 1,
+    "lost": 0,
+    "loads": 2,
+    "buffer": [
+     844,
+     390
+    ],
+    "hidden": false,
+    "reloadMarker": "reload",
+    "dpr": 2,
+    "w": 844,
+    "h": 390
+   },
+   "raf": {
+    "median": 16,
+    "p95": 31,
+    "max": 46
+   },
+   "checks": {
+    "noContextLost": true,
+    "noReload": true,
+    "oneContext": true,
+    "oneStillMax": true,
+    "oldRealmLedgerZero": true,
+    "stillsZeroAtRest": true,
+    "bufferLe0.5MP": true,
+    "sameRealmSameTierBaseline": true,
+    "p95Le22ms": true,
+    "endsAtStudy": true
+   },
+   "pass": true
+  },
+  {
+   "round": 11,
+   "mode": "afternoon",
+   "orientation": "portrait",
+   "snapshot": {
+    "state": "LIVE_IDLE",
+    "realm": "study",
+    "generation": 27,
+    "tier": "lite",
+    "ledger": {
+     "geometry": 4,
+     "material": 5,
+     "abort": 1,
+     "texture": 2,
+     "pass": 1
+    },
+    "shared": {},
+    "windows": [
+     4,
+     2,
+     2,
+     3,
+     2
+    ],
+    "released": [
+     {
+      "realm": "study",
+      "counts": {},
+      "cover": true,
+      "time": 37199
+     },
+     {
+      "realm": "conservatory",
+      "counts": {},
+      "cover": true,
+      "time": 38547
+     },
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 39876
+     }
+    ],
+    "memory": {
+     "geometries": 3,
+     "textures": 3
+    },
+    "programs": 2,
+    "stills": 0,
+    "contexts": 1,
+    "lost": 0,
+    "loads": 2,
+    "buffer": [
+     390,
+     652
+    ],
+    "hidden": false,
+    "reloadMarker": "reload",
+    "dpr": 2,
+    "w": 390,
+    "h": 844
+   },
+   "raf": {
+    "median": 17,
+    "p95": 30,
+    "max": 31
+   },
+   "checks": {
+    "noContextLost": true,
+    "noReload": true,
+    "oneContext": true,
+    "oneStillMax": true,
+    "oldRealmLedgerZero": true,
+    "stillsZeroAtRest": true,
+    "bufferLe0.5MP": true,
+    "sameRealmSameTierBaseline": true,
+    "p95Le22ms": true,
+    "endsAtStudy": true
+   },
+   "pass": true
+  },
+  {
+   "round": 12,
+   "mode": "night",
+   "orientation": "landscape",
+   "interrupt": true,
+   "snapshot": {
+    "state": "LIVE_IDLE",
+    "realm": "study",
+    "generation": 31,
+    "tier": "lite",
+    "ledger": {
+     "geometry": 4,
+     "material": 5,
+     "abort": 1,
+     "texture": 2,
+     "pass": 1
+    },
+    "shared": {},
+    "windows": [
+     4,
+     2,
+     2,
+     3,
+     2,
+     2
+    ],
+    "released": [
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 39876
+     },
+     {
+      "realm": "study",
+      "counts": {},
+      "cover": true,
+      "time": 42470
+     },
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 43807
+     }
+    ],
+    "memory": {
+     "geometries": 3,
+     "textures": 3
+    },
+    "programs": 2,
+    "stills": 0,
+    "contexts": 1,
+    "lost": 0,
+    "loads": 2,
+    "buffer": [
+     844,
+     390
+    ],
+    "hidden": false,
+    "reloadMarker": "reload",
+    "dpr": 2,
+    "w": 844,
+    "h": 390
+   },
+   "raf": {
+    "median": 16,
+    "p95": 32,
+    "max": 32
+   },
+   "checks": {
+    "noContextLost": true,
+    "noReload": true,
+    "oneContext": true,
+    "oneStillMax": true,
+    "oldRealmLedgerZero": true,
+    "stillsZeroAtRest": true,
+    "bufferLe0.5MP": true,
+    "sameRealmSameTierBaseline": true,
+    "p95Le22ms": true,
+    "endsAtStudy": true
+   },
+   "pass": true
+  },
+  {
+   "round": 13,
+   "mode": "afternoon",
+   "orientation": "portrait",
+   "snapshot": {
+    "state": "LIVE_IDLE",
+    "realm": "study",
+    "generation": 34,
+    "tier": "lite",
+    "ledger": {
+     "geometry": 4,
+     "material": 5,
+     "abort": 1,
+     "texture": 2,
+     "pass": 1
+    },
+    "shared": {},
+    "windows": [
+     4,
+     2,
+     2,
+     3,
+     2,
+     2,
+     2
+    ],
+    "released": [
+     {
+      "realm": "study",
+      "counts": {},
+      "cover": true,
+      "time": 46166
+     },
+     {
+      "realm": "conservatory",
+      "counts": {},
+      "cover": true,
+      "time": 47528
+     },
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 48873
+     }
+    ],
+    "memory": {
+     "geometries": 3,
+     "textures": 3
+    },
+    "programs": 2,
+    "stills": 0,
+    "contexts": 1,
+    "lost": 0,
+    "loads": 2,
+    "buffer": [
+     390,
+     652
+    ],
+    "hidden": false,
+    "reloadMarker": "reload",
+    "dpr": 2,
+    "w": 390,
+    "h": 844
+   },
+   "raf": {
+    "median": 16,
+    "p95": 31,
+    "max": 31
+   },
+   "checks": {
+    "noContextLost": true,
+    "noReload": true,
+    "oneContext": true,
+    "oneStillMax": true,
+    "oldRealmLedgerZero": true,
+    "stillsZeroAtRest": true,
+    "bufferLe0.5MP": true,
+    "sameRealmSameTierBaseline": true,
+    "p95Le22ms": true,
+    "endsAtStudy": true
+   },
+   "pass": true
+  },
+  {
+   "round": 14,
+   "mode": "night",
+   "orientation": "landscape",
+   "background": true,
+   "snapshot": {
+    "state": "LIVE_IDLE",
+    "realm": "study",
+    "generation": 37,
+    "tier": "lite",
+    "ledger": {
+     "geometry": 4,
+     "material": 5,
+     "abort": 1,
+     "texture": 2,
+     "pass": 1
+    },
+    "shared": {},
+    "windows": [
+     4,
+     2,
+     2,
+     3,
+     2,
+     2,
+     2,
+     2
+    ],
+    "released": [
+     {
+      "realm": "study",
+      "counts": {},
+      "cover": true,
+      "time": 51183
+     },
+     {
+      "realm": "conservatory",
+      "counts": {},
+      "cover": true,
+      "time": 52553
+     },
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 55968
+     }
+    ],
+    "memory": {
+     "geometries": 3,
+     "textures": 3
+    },
+    "programs": 2,
+    "stills": 0,
+    "contexts": 1,
+    "lost": 0,
+    "loads": 2,
+    "buffer": [
+     844,
+     390
+    ],
+    "hidden": false,
+    "reloadMarker": "reload",
+    "dpr": 2,
+    "w": 844,
+    "h": 390
+   },
+   "raf": {
+    "median": 17,
+    "p95": 31,
+    "max": 32
+   },
+   "checks": {
+    "noContextLost": true,
+    "noReload": true,
+    "oneContext": true,
+    "oneStillMax": true,
+    "oldRealmLedgerZero": true,
+    "stillsZeroAtRest": true,
+    "bufferLe0.5MP": true,
+    "sameRealmSameTierBaseline": true,
+    "p95Le22ms": true,
+    "endsAtStudy": true
+   },
+   "pass": true
+  },
+  {
+   "round": 15,
+   "mode": "afternoon",
+   "orientation": "portrait",
+   "interrupt": true,
+   "snapshot": {
+    "state": "LIVE_IDLE",
+    "realm": "study",
+    "generation": 41,
+    "tier": "lite",
+    "ledger": {
+     "geometry": 4,
+     "material": 5,
+     "abort": 1,
+     "texture": 2,
+     "pass": 1
+    },
+    "shared": {},
+    "windows": [
+     4,
+     2,
+     2,
+     3,
+     2,
+     2,
+     2,
+     2
+    ],
+    "released": [
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 55968
+     },
+     {
+      "realm": "study",
+      "counts": {},
+      "cover": true,
+      "time": 58604
+     },
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 59958
+     }
+    ],
+    "memory": {
+     "geometries": 3,
+     "textures": 3
+    },
+    "programs": 2,
+    "stills": 0,
+    "contexts": 1,
+    "lost": 0,
+    "loads": 2,
+    "buffer": [
+     390,
+     652
+    ],
+    "hidden": false,
+    "reloadMarker": "reload",
+    "dpr": 2,
+    "w": 390,
+    "h": 844
+   },
+   "raf": {
+    "median": 17,
+    "p95": 31,
+    "max": 31
+   },
+   "checks": {
+    "noContextLost": true,
+    "noReload": true,
+    "oneContext": true,
+    "oneStillMax": true,
+    "oldRealmLedgerZero": true,
+    "stillsZeroAtRest": true,
+    "bufferLe0.5MP": true,
+    "sameRealmSameTierBaseline": true,
+    "p95Le22ms": true,
+    "endsAtStudy": true
+   },
+   "pass": true
+  },
+  {
+   "round": 16,
+   "mode": "night",
+   "orientation": "landscape",
+   "snapshot": {
+    "state": "LIVE_IDLE",
+    "realm": "study",
+    "generation": 44,
+    "tier": "lite",
+    "ledger": {
+     "geometry": 4,
+     "material": 5,
+     "abort": 1,
+     "texture": 2,
+     "pass": 1
+    },
+    "shared": {},
+    "windows": [
+     4,
+     2,
+     2,
+     3,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "released": [
+     {
+      "realm": "study",
+      "counts": {},
+      "cover": true,
+      "time": 62292
+     },
+     {
+      "realm": "conservatory",
+      "counts": {},
+      "cover": true,
+      "time": 63606
+     },
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 64930
+     }
+    ],
+    "memory": {
+     "geometries": 3,
+     "textures": 3
+    },
+    "programs": 2,
+    "stills": 0,
+    "contexts": 1,
+    "lost": 0,
+    "loads": 2,
+    "buffer": [
+     844,
+     390
+    ],
+    "hidden": false,
+    "reloadMarker": "reload",
+    "dpr": 2,
+    "w": 844,
+    "h": 390
+   },
+   "raf": {
+    "median": 17,
+    "p95": 33,
+    "max": 35
+   },
+   "checks": {
+    "noContextLost": true,
+    "noReload": true,
+    "oneContext": true,
+    "oneStillMax": true,
+    "oldRealmLedgerZero": true,
+    "stillsZeroAtRest": true,
+    "bufferLe0.5MP": true,
+    "sameRealmSameTierBaseline": true,
+    "p95Le22ms": true,
+    "endsAtStudy": true
+   },
+   "pass": true
+  },
+  {
+   "round": 17,
+   "mode": "afternoon",
+   "orientation": "portrait",
+   "snapshot": {
+    "state": "LIVE_IDLE",
+    "realm": "study",
+    "generation": 47,
+    "tier": "lite",
+    "ledger": {
+     "geometry": 4,
+     "material": 5,
+     "abort": 1,
+     "texture": 2,
+     "pass": 1
+    },
+    "shared": {},
+    "windows": [
+     4,
+     2,
+     2,
+     3,
+     2,
+     2,
+     2,
+     2,
+     2,
+     3
+    ],
+    "released": [
+     {
+      "realm": "study",
+      "counts": {},
+      "cover": true,
+      "time": 67341
+     },
+     {
+      "realm": "conservatory",
+      "counts": {},
+      "cover": true,
+      "time": 68654
+     },
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 69972
+     }
+    ],
+    "memory": {
+     "geometries": 3,
+     "textures": 3
+    },
+    "programs": 2,
+    "stills": 0,
+    "contexts": 1,
+    "lost": 0,
+    "loads": 2,
+    "buffer": [
+     390,
+     652
+    ],
+    "hidden": false,
+    "reloadMarker": "reload",
+    "dpr": 2,
+    "w": 390,
+    "h": 844
+   },
+   "raf": {
+    "median": 16,
+    "p95": 31,
+    "max": 31
+   },
+   "checks": {
+    "noContextLost": true,
+    "noReload": true,
+    "oneContext": true,
+    "oneStillMax": true,
+    "oldRealmLedgerZero": true,
+    "stillsZeroAtRest": true,
+    "bufferLe0.5MP": true,
+    "sameRealmSameTierBaseline": true,
+    "p95Le22ms": true,
+    "endsAtStudy": true
+   },
+   "pass": true
+  },
+  {
+   "round": 18,
+   "mode": "night",
+   "orientation": "landscape",
+   "interrupt": true,
+   "snapshot": {
+    "state": "LIVE_IDLE",
+    "realm": "study",
+    "generation": 51,
+    "tier": "lite",
+    "ledger": {
+     "geometry": 4,
+     "material": 5,
+     "abort": 1,
+     "texture": 2,
+     "pass": 1
+    },
+    "shared": {},
+    "windows": [
+     4,
+     2,
+     2,
+     3,
+     2,
+     2,
+     2,
+     2,
+     2,
+     3,
+     2
+    ],
+    "released": [
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 69972
+     },
+     {
+      "realm": "study",
+      "counts": {},
+      "cover": true,
+      "time": 72529
+     },
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 73910
+     }
+    ],
+    "memory": {
+     "geometries": 3,
+     "textures": 3
+    },
+    "programs": 2,
+    "stills": 0,
+    "contexts": 1,
+    "lost": 0,
+    "loads": 2,
+    "buffer": [
+     844,
+     390
+    ],
+    "hidden": false,
+    "reloadMarker": "reload",
+    "dpr": 2,
+    "w": 844,
+    "h": 390
+   },
+   "raf": {
+    "median": 17,
+    "p95": 31,
+    "max": 31
+   },
+   "checks": {
+    "noContextLost": true,
+    "noReload": true,
+    "oneContext": true,
+    "oneStillMax": true,
+    "oldRealmLedgerZero": true,
+    "stillsZeroAtRest": true,
+    "bufferLe0.5MP": true,
+    "sameRealmSameTierBaseline": true,
+    "p95Le22ms": true,
+    "endsAtStudy": true
+   },
+   "pass": true
+  },
+  {
+   "round": 19,
+   "mode": "afternoon",
+   "orientation": "portrait",
+   "snapshot": {
+    "state": "LIVE_IDLE",
+    "realm": "study",
+    "generation": 54,
+    "tier": "lite",
+    "ledger": {
+     "geometry": 4,
+     "material": 5,
+     "abort": 1,
+     "texture": 2,
+     "pass": 1
+    },
+    "shared": {},
+    "windows": [
+     4,
+     2,
+     2,
+     3,
+     2,
+     2,
+     2,
+     2,
+     2,
+     3,
+     2
+    ],
+    "released": [
+     {
+      "realm": "study",
+      "counts": {},
+      "cover": true,
+      "time": 76340
+     },
+     {
+      "realm": "conservatory",
+      "counts": {},
+      "cover": true,
+      "time": 77664
+     },
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 78995
+     }
+    ],
+    "memory": {
+     "geometries": 3,
+     "textures": 3
+    },
+    "programs": 2,
+    "stills": 0,
+    "contexts": 1,
+    "lost": 0,
+    "loads": 2,
+    "buffer": [
+     390,
+     652
+    ],
+    "hidden": false,
+    "reloadMarker": "reload",
+    "dpr": 2,
+    "w": 390,
+    "h": 844
+   },
+   "raf": {
+    "median": 17,
+    "p95": 32,
+    "max": 32
+   },
+   "checks": {
+    "noContextLost": true,
+    "noReload": true,
+    "oneContext": true,
+    "oneStillMax": true,
+    "oldRealmLedgerZero": true,
+    "stillsZeroAtRest": true,
+    "bufferLe0.5MP": true,
+    "sameRealmSameTierBaseline": true,
+    "p95Le22ms": true,
+    "endsAtStudy": true
+   },
+   "pass": true
+  },
+  {
+   "round": 20,
+   "mode": "night",
+   "orientation": "landscape",
+   "background": true,
+   "snapshot": {
+    "state": "LIVE_IDLE",
+    "realm": "study",
+    "generation": 57,
+    "tier": "lite",
+    "ledger": {
+     "geometry": 4,
+     "material": 5,
+     "abort": 1,
+     "texture": 2,
+     "pass": 1
+    },
+    "shared": {},
+    "windows": [
+     4,
+     2,
+     2,
+     3,
+     2,
+     2,
+     2,
+     2,
+     2,
+     3,
+     2,
+     2
+    ],
+    "released": [
+     {
+      "realm": "study",
+      "counts": {},
+      "cover": true,
+      "time": 81353
+     },
+     {
+      "realm": "conservatory",
+      "counts": {},
+      "cover": true,
+      "time": 82693
+     },
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 86159
+     }
+    ],
+    "memory": {
+     "geometries": 3,
+     "textures": 3
+    },
+    "programs": 2,
+    "stills": 0,
+    "contexts": 1,
+    "lost": 0,
+    "loads": 2,
+    "buffer": [
+     844,
+     390
+    ],
+    "hidden": false,
+    "reloadMarker": "reload",
+    "dpr": 2,
+    "w": 844,
+    "h": 390
+   },
+   "raf": {
+    "median": 16,
+    "p95": 31,
+    "max": 32
+   },
+   "checks": {
+    "noContextLost": true,
+    "noReload": true,
+    "oneContext": true,
+    "oneStillMax": true,
+    "oldRealmLedgerZero": true,
+    "stillsZeroAtRest": true,
+    "bufferLe0.5MP": true,
+    "sameRealmSameTierBaseline": true,
+    "p95Le22ms": true,
+    "endsAtStudy": true
+   },
+   "pass": true
+  },
+  {
+   "round": 21,
+   "mode": "afternoon",
+   "orientation": "portrait",
+   "interrupt": true,
+   "snapshot": {
+    "state": "LIVE_IDLE",
+    "realm": "study",
+    "generation": 61,
+    "tier": "lite",
+    "ledger": {
+     "geometry": 4,
+     "material": 5,
+     "abort": 1,
+     "texture": 2,
+     "pass": 1
+    },
+    "shared": {},
+    "windows": [
+     4,
+     2,
+     2,
+     3,
+     2,
+     2,
+     2,
+     2,
+     2,
+     3,
+     2,
+     2,
+     3
+    ],
+    "released": [
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 86159
+     },
+     {
+      "realm": "study",
+      "counts": {},
+      "cover": true,
+      "time": 88814
+     },
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 90160
+     }
+    ],
+    "memory": {
+     "geometries": 3,
+     "textures": 3
+    },
+    "programs": 2,
+    "stills": 0,
+    "contexts": 1,
+    "lost": 0,
+    "loads": 2,
+    "buffer": [
+     390,
+     652
+    ],
+    "hidden": false,
+    "reloadMarker": "reload",
+    "dpr": 2,
+    "w": 390,
+    "h": 844
+   },
+   "raf": {
+    "median": 16,
+    "p95": 31,
+    "max": 31
+   },
+   "checks": {
+    "noContextLost": true,
+    "noReload": true,
+    "oneContext": true,
+    "oneStillMax": true,
+    "oldRealmLedgerZero": true,
+    "stillsZeroAtRest": true,
+    "bufferLe0.5MP": true,
+    "sameRealmSameTierBaseline": true,
+    "p95Le22ms": true,
+    "endsAtStudy": true
+   },
+   "pass": true
+  },
+  {
+   "round": 22,
+   "mode": "night",
+   "orientation": "landscape",
+   "snapshot": {
+    "state": "LIVE_IDLE",
+    "realm": "study",
+    "generation": 64,
+    "tier": "lite",
+    "ledger": {
+     "geometry": 4,
+     "material": 5,
+     "abort": 1,
+     "texture": 2,
+     "pass": 1
+    },
+    "shared": {},
+    "windows": [
+     4,
+     2,
+     2,
+     3,
+     2,
+     2,
+     2,
+     2,
+     2,
+     3,
+     2,
+     2,
+     3,
+     2
+    ],
+    "released": [
+     {
+      "realm": "study",
+      "counts": {},
+      "cover": true,
+      "time": 92481
+     },
+     {
+      "realm": "conservatory",
+      "counts": {},
+      "cover": true,
+      "time": 93820
+     },
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 95125
+     }
+    ],
+    "memory": {
+     "geometries": 3,
+     "textures": 3
+    },
+    "programs": 2,
+    "stills": 0,
+    "contexts": 1,
+    "lost": 0,
+    "loads": 2,
+    "buffer": [
+     844,
+     390
+    ],
+    "hidden": false,
+    "reloadMarker": "reload",
+    "dpr": 2,
+    "w": 844,
+    "h": 390
+   },
+   "raf": {
+    "median": 16,
+    "p95": 31,
+    "max": 32
+   },
+   "checks": {
+    "noContextLost": true,
+    "noReload": true,
+    "oneContext": true,
+    "oneStillMax": true,
+    "oldRealmLedgerZero": true,
+    "stillsZeroAtRest": true,
+    "bufferLe0.5MP": true,
+    "sameRealmSameTierBaseline": true,
+    "p95Le22ms": true,
+    "endsAtStudy": true
+   },
+   "pass": true
+  },
+  {
+   "round": 23,
+   "mode": "afternoon",
+   "orientation": "portrait",
+   "snapshot": {
+    "state": "LIVE_IDLE",
+    "realm": "study",
+    "generation": 67,
+    "tier": "lite",
+    "ledger": {
+     "geometry": 4,
+     "material": 5,
+     "abort": 1,
+     "texture": 2,
+     "pass": 1
+    },
+    "shared": {},
+    "windows": [
+     4,
+     2,
+     2,
+     3,
+     2,
+     2,
+     2,
+     2,
+     2,
+     3,
+     2,
+     2,
+     3,
+     2
+    ],
+    "released": [
+     {
+      "realm": "study",
+      "counts": {},
+      "cover": true,
+      "time": 97550
+     },
+     {
+      "realm": "conservatory",
+      "counts": {},
+      "cover": true,
+      "time": 98868
+     },
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 100186
+     }
+    ],
+    "memory": {
+     "geometries": 3,
+     "textures": 3
+    },
+    "programs": 2,
+    "stills": 0,
+    "contexts": 1,
+    "lost": 0,
+    "loads": 2,
+    "buffer": [
+     390,
+     652
+    ],
+    "hidden": false,
+    "reloadMarker": "reload",
+    "dpr": 2,
+    "w": 390,
+    "h": 844
+   },
+   "raf": {
+    "median": 16,
+    "p95": 31,
+    "max": 32
+   },
+   "checks": {
+    "noContextLost": true,
+    "noReload": true,
+    "oneContext": true,
+    "oneStillMax": true,
+    "oldRealmLedgerZero": true,
+    "stillsZeroAtRest": true,
+    "bufferLe0.5MP": true,
+    "sameRealmSameTierBaseline": true,
+    "p95Le22ms": true,
+    "endsAtStudy": true
+   },
+   "pass": true
+  },
+  {
+   "round": 24,
+   "mode": "night",
+   "orientation": "landscape",
+   "interrupt": true,
+   "snapshot": {
+    "state": "LIVE_IDLE",
+    "realm": "study",
+    "generation": 71,
+    "tier": "lite",
+    "ledger": {
+     "geometry": 4,
+     "material": 5,
+     "abort": 1,
+     "texture": 2,
+     "pass": 1
+    },
+    "shared": {},
+    "windows": [
+     4,
+     2,
+     2,
+     3,
+     2,
+     2,
+     2,
+     2,
+     2,
+     3,
+     2,
+     2,
+     3,
+     2,
+     2
+    ],
+    "released": [
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 100186
+     },
+     {
+      "realm": "study",
+      "counts": {},
+      "cover": true,
+      "time": 102749
+     },
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 104091
+     }
+    ],
+    "memory": {
+     "geometries": 3,
+     "textures": 3
+    },
+    "programs": 2,
+    "stills": 0,
+    "contexts": 1,
+    "lost": 0,
+    "loads": 2,
+    "buffer": [
+     844,
+     390
+    ],
+    "hidden": false,
+    "reloadMarker": "reload",
+    "dpr": 2,
+    "w": 844,
+    "h": 390
+   },
+   "raf": {
+    "median": 16,
+    "p95": 31,
+    "max": 31
+   },
+   "checks": {
+    "noContextLost": true,
+    "noReload": true,
+    "oneContext": true,
+    "oneStillMax": true,
+    "oldRealmLedgerZero": true,
+    "stillsZeroAtRest": true,
+    "bufferLe0.5MP": true,
+    "sameRealmSameTierBaseline": true,
+    "p95Le22ms": true,
+    "endsAtStudy": true
+   },
+   "pass": true
+  },
+  {
+   "round": 25,
+   "mode": "afternoon",
+   "orientation": "portrait",
+   "error": "Page.click: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator(\"button[data-focus-key=archive]\")\n    - locator resolved to <button type=\"submit\" data-focus-key=\"archive\">人物档案馆</button>\n  - attempting click action\n    - waiting for element to be visible, enabled and stable\n",
+   "snapshot": {
+    "state": "LIVE_IDLE",
+    "realm": "conservatory",
+    "generation": 72,
+    "tier": "lite",
+    "ledger": {
+     "geometry": 119,
+     "material": 12,
+     "texture": 2,
+     "pass": 1
+    },
+    "shared": {},
+    "windows": [
+     4,
+     2,
+     2,
+     3,
+     2,
+     2,
+     2,
+     2,
+     2,
+     3,
+     2,
+     2,
+     3,
+     2,
+     2,
+     3
+    ],
+    "released": [
+     {
+      "realm": "study",
+      "counts": {},
+      "cover": true,
+      "time": 102749
+     },
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 104091
+     },
+     {
+      "realm": "study",
+      "counts": {},
+      "cover": true,
+      "time": 106466
+     }
+    ],
+    "memory": {
+     "geometries": 112,
+     "textures": 3
+    },
+    "programs": 3,
+    "stills": 0,
+    "contexts": 1,
+    "lost": 0,
+    "loads": 2,
+    "buffer": [
+     390,
+     652
+    ],
+    "hidden": false,
+    "reloadMarker": "reload",
+    "dpr": 2,
+    "w": 390,
+    "h": 844
+   },
+   "checks": {},
+   "pass": false
+  },
+  {
+   "round": 26,
+   "mode": "night",
+   "orientation": "landscape",
+   "background": true,
+   "snapshot": {
+    "state": "LIVE_IDLE",
+    "realm": "study",
+    "generation": 75,
+    "tier": "lite",
+    "ledger": {
+     "geometry": 4,
+     "material": 5,
+     "abort": 1,
+     "texture": 2,
+     "pass": 1
+    },
+    "shared": {},
+    "windows": [
+     4,
+     2,
+     2,
+     3,
+     2,
+     2,
+     2,
+     2,
+     2,
+     3,
+     2,
+     2,
+     3,
+     2,
+     2,
+     3
+    ],
+    "released": [
+     {
+      "realm": "study",
+      "counts": {},
+      "cover": true,
+      "time": 106466
+     },
+     {
+      "realm": "conservatory",
+      "counts": {},
+      "cover": true,
+      "time": 124594
+     },
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 128038
+     }
+    ],
+    "memory": {
+     "geometries": 3,
+     "textures": 3
+    },
+    "programs": 2,
+    "stills": 0,
+    "contexts": 1,
+    "lost": 0,
+    "loads": 2,
+    "buffer": [
+     844,
+     390
+    ],
+    "hidden": false,
+    "reloadMarker": "reload",
+    "dpr": 2,
+    "w": 844,
+    "h": 390
+   },
+   "raf": {
+    "median": 16,
+    "p95": 31,
+    "max": 31
+   },
+   "checks": {
+    "noContextLost": true,
+    "noReload": true,
+    "oneContext": true,
+    "oneStillMax": true,
+    "oldRealmLedgerZero": true,
+    "stillsZeroAtRest": true,
+    "bufferLe0.5MP": true,
+    "sameRealmSameTierBaseline": true,
+    "p95Le22ms": true,
+    "endsAtStudy": true
+   },
+   "pass": true
+  },
+  {
+   "round": 27,
+   "mode": "afternoon",
+   "orientation": "portrait",
+   "interrupt": true,
+   "snapshot": {
+    "state": "LIVE_IDLE",
+    "realm": "study",
+    "generation": 79,
+    "tier": "lite",
+    "ledger": {
+     "geometry": 4,
+     "material": 5,
+     "abort": 1,
+     "texture": 2,
+     "pass": 1
+    },
+    "shared": {},
+    "windows": [
+     4,
+     2,
+     2,
+     3,
+     2,
+     2,
+     2,
+     2,
+     2,
+     3,
+     2,
+     2,
+     3,
+     2,
+     2,
+     3,
+     2
+    ],
+    "released": [
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 128038
+     },
+     {
+      "realm": "study",
+      "counts": {},
+      "cover": true,
+      "time": 130728
+     },
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 132088
+     }
+    ],
+    "memory": {
+     "geometries": 3,
+     "textures": 3
+    },
+    "programs": 2,
+    "stills": 0,
+    "contexts": 1,
+    "lost": 0,
+    "loads": 2,
+    "buffer": [
+     390,
+     652
+    ],
+    "hidden": false,
+    "reloadMarker": "reload",
+    "dpr": 2,
+    "w": 390,
+    "h": 844
+   },
+   "raf": {
+    "median": 17,
+    "p95": 30,
+    "max": 31
+   },
+   "checks": {
+    "noContextLost": true,
+    "noReload": true,
+    "oneContext": true,
+    "oneStillMax": true,
+    "oldRealmLedgerZero": true,
+    "stillsZeroAtRest": true,
+    "bufferLe0.5MP": true,
+    "sameRealmSameTierBaseline": true,
+    "p95Le22ms": true,
+    "endsAtStudy": true
+   },
+   "pass": true
+  },
+  {
+   "round": 28,
+   "mode": "night",
+   "orientation": "landscape",
+   "snapshot": {
+    "state": "LIVE_IDLE",
+    "realm": "study",
+    "generation": 82,
+    "tier": "lite",
+    "ledger": {
+     "geometry": 4,
+     "material": 5,
+     "abort": 1,
+     "texture": 2,
+     "pass": 1
+    },
+    "shared": {},
+    "windows": [
+     4,
+     2,
+     2,
+     3,
+     2,
+     2,
+     2,
+     2,
+     2,
+     3,
+     2,
+     2,
+     3,
+     2,
+     2,
+     3,
+     2
+    ],
+    "released": [
+     {
+      "realm": "study",
+      "counts": {},
+      "cover": true,
+      "time": 134426
+     },
+     {
+      "realm": "conservatory",
+      "counts": {},
+      "cover": true,
+      "time": 135779
+     },
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 137107
+     }
+    ],
+    "memory": {
+     "geometries": 3,
+     "textures": 3
+    },
+    "programs": 2,
+    "stills": 0,
+    "contexts": 1,
+    "lost": 0,
+    "loads": 2,
+    "buffer": [
+     844,
+     390
+    ],
+    "hidden": false,
+    "reloadMarker": "reload",
+    "dpr": 2,
+    "w": 844,
+    "h": 390
+   },
+   "raf": {
+    "median": 18,
+    "p95": 31,
+    "max": 32
+   },
+   "checks": {
+    "noContextLost": true,
+    "noReload": true,
+    "oneContext": true,
+    "oneStillMax": true,
+    "oldRealmLedgerZero": true,
+    "stillsZeroAtRest": true,
+    "bufferLe0.5MP": true,
+    "sameRealmSameTierBaseline": true,
+    "p95Le22ms": true,
+    "endsAtStudy": true
+   },
+   "pass": true
+  },
+  {
+   "round": 29,
+   "mode": "afternoon",
+   "orientation": "portrait",
+   "snapshot": {
+    "state": "LIVE_IDLE",
+    "realm": "study",
+    "generation": 85,
+    "tier": "lite",
+    "ledger": {
+     "geometry": 4,
+     "material": 5,
+     "abort": 1,
+     "texture": 2,
+     "pass": 1
+    },
+    "shared": {},
+    "windows": [
+     4,
+     2,
+     2,
+     3,
+     2,
+     2,
+     2,
+     2,
+     2,
+     3,
+     2,
+     2,
+     3,
+     2,
+     2,
+     3,
+     2,
+     2
+    ],
+    "released": [
+     {
+      "realm": "study",
+      "counts": {},
+      "cover": true,
+      "time": 139496
+     },
+     {
+      "realm": "conservatory",
+      "counts": {},
+      "cover": true,
+      "time": 140848
+     },
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 142194
+     }
+    ],
+    "memory": {
+     "geometries": 3,
+     "textures": 3
+    },
+    "programs": 2,
+    "stills": 0,
+    "contexts": 1,
+    "lost": 0,
+    "loads": 2,
+    "buffer": [
+     390,
+     652
+    ],
+    "hidden": false,
+    "reloadMarker": "reload",
+    "dpr": 2,
+    "w": 390,
+    "h": 844
+   },
+   "raf": {
+    "median": 17,
+    "p95": 31,
+    "max": 31
+   },
+   "checks": {
+    "noContextLost": true,
+    "noReload": true,
+    "oneContext": true,
+    "oneStillMax": true,
+    "oldRealmLedgerZero": true,
+    "stillsZeroAtRest": true,
+    "bufferLe0.5MP": true,
+    "sameRealmSameTierBaseline": true,
+    "p95Le22ms": true,
+    "endsAtStudy": true
+   },
+   "pass": true
+  },
+  {
+   "round": 30,
+   "mode": "night",
+   "orientation": "landscape",
+   "interrupt": true,
+   "snapshot": {
+    "state": "LIVE_IDLE",
+    "realm": "study",
+    "generation": 89,
+    "tier": "lite",
+    "ledger": {
+     "geometry": 4,
+     "material": 5,
+     "abort": 1,
+     "texture": 2,
+     "pass": 1
+    },
+    "shared": {},
+    "windows": [
+     4,
+     2,
+     2,
+     3,
+     2,
+     2,
+     2,
+     2,
+     2,
+     3,
+     2,
+     2,
+     3,
+     2,
+     2,
+     3,
+     2,
+     2,
+     3
+    ],
+    "released": [
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 142194
+     },
+     {
+      "realm": "study",
+      "counts": {},
+      "cover": true,
+      "time": 144803
+     },
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 146187
+     }
+    ],
+    "memory": {
+     "geometries": 3,
+     "textures": 3
+    },
+    "programs": 2,
+    "stills": 0,
+    "contexts": 1,
+    "lost": 0,
+    "loads": 2,
+    "buffer": [
+     844,
+     390
+    ],
+    "hidden": false,
+    "reloadMarker": "reload",
+    "dpr": 2,
+    "w": 844,
+    "h": 390
+   },
+   "raf": {
+    "median": 17,
+    "p95": 31,
+    "max": 34
+   },
+   "checks": {
+    "noContextLost": true,
+    "noReload": true,
+    "oneContext": true,
+    "oneStillMax": true,
+    "oldRealmLedgerZero": true,
+    "stillsZeroAtRest": true,
+    "bufferLe0.5MP": true,
+    "sameRealmSameTierBaseline": true,
+    "p95Le22ms": true,
+    "endsAtStudy": true
+   },
+   "pass": true
+  }
+ ],
+ "failed": [
+  25
+ ],
+ "baseline": {
+  "study": {
+   "state": "LIVE_IDLE",
+   "realm": "study",
+   "generation": 1,
+   "tier": "lite",
+   "ledger": {
+    "geometry": 4,
+    "material": 5,
+    "abort": 1,
+    "texture": 2,
+    "pass": 1
+   },
+   "shared": {},
+   "windows": [],
+   "released": [],
+   "memory": {
+    "geometries": 3,
+    "textures": 2
+   },
+   "programs": 2,
+   "stills": 0,
+   "contexts": 1,
+   "lost": 0,
+   "loads": 2,
+   "buffer": [
+    390,
+    652
+   ],
+   "hidden": false,
+   "reloadMarker": "reload",
+   "dpr": 2,
+   "w": 390,
+   "h": 844
+  },
+  "study:landscape": {
+   "state": "LIVE_IDLE",
+   "realm": "study",
+   "generation": 4,
+   "tier": "lite",
+   "ledger": {
+    "geometry": 4,
+    "material": 5,
+    "abort": 1,
+    "texture": 2,
+    "pass": 1
+   },
+   "shared": {},
+   "windows": [],
+   "released": [
+    {
+     "realm": "study",
+     "counts": {},
+     "cover": true,
+     "time": 1986
+    },
+    {
+     "realm": "conservatory",
+     "counts": {},
+     "cover": true,
+     "time": 3368
+    },
+    {
+     "realm": "archive",
+     "counts": {},
+     "cover": true,
+     "time": 4712
+    }
+   ],
+   "memory": {
+    "geometries": 3,
+    "textures": 3
+   },
+   "programs": 2,
+   "stills": 0,
+   "contexts": 1,
+   "lost": 0,
+   "loads": 2,
+   "buffer": [
+    844,
+    390
+   ],
+   "hidden": false,
+   "reloadMarker": "reload",
+   "dpr": 2,
+   "w": 844,
+   "h": 390
+  },
+  "study:portrait": {
+   "state": "LIVE_IDLE",
+   "realm": "study",
+   "generation": 7,
+   "tier": "lite",
+   "ledger": {
+    "geometry": 4,
+    "material": 5,
+    "abort": 1,
+    "texture": 2,
+    "pass": 1
+   },
+   "shared": {},
+   "windows": [
+    4
+   ],
+   "released": [
+    {
+     "realm": "study",
+     "counts": {},
+     "cover": true,
+     "time": 7066
+    },
+    {
+     "realm": "conservatory",
+     "counts": {},
+     "cover": true,
+     "time": 8399
+    },
+    {
+     "realm": "archive",
+     "counts": {},
+     "cover": true,
+     "time": 9716
+    }
+   ],
+   "memory": {
+    "geometries": 3,
+    "textures": 3
+   },
+   "programs": 2,
+   "stills": 0,
+   "contexts": 1,
+   "lost": 0,
+   "loads": 2,
+   "buffer": [
+    390,
+    652
+   ],
+   "hidden": false,
+   "reloadMarker": "reload",
+   "dpr": 2,
+   "w": 390,
+   "h": 844
+  }
+ },
+ "evidenceBoundary": "application-side zero leftovers + observed trends; not a video-memory measurement",
+ "loadsAtStart": 2,
+ "renderer": "Apple GPU",
+ "dwell": {
+  "minutes": 15.0,
+  "samples": [
+   {
+    "t": 178,
+    "state": "LIVE_IDLE",
+    "lost": 0,
+    "loads": 2,
+    "ledger": {
+     "geometry": 4,
+     "material": 5,
+     "abort": 1,
+     "texture": 2,
+     "pass": 1
+    },
+    "memory": {
+     "geometries": 3,
+     "textures": 3
+    },
+    "stills": 0
+   },
+   {
+    "t": 208,
+    "state": "LIVE_IDLE",
+    "lost": 0,
+    "loads": 2,
+    "ledger": {
+     "geometry": 4,
+     "material": 5,
+     "abort": 1,
+     "texture": 2,
+     "pass": 1
+    },
+    "memory": {
+     "geometries": 3,
+     "textures": 3
+    },
+    "stills": 0
+   },
+   {
+    "t": 238,
+    "state": "LIVE_IDLE",
+    "lost": 0,
+    "loads": 2,
+    "ledger": {
+     "geometry": 4,
+     "material": 5,
+     "abort": 1,
+     "texture": 2,
+     "pass": 1
+    },
+    "memory": {
+     "geometries": 3,
+     "textures": 3
+    },
+    "stills": 0
+   },
+   {
+    "t": 268,
+    "state": "LIVE_IDLE",
+    "lost": 0,
+    "loads": 2,
+    "ledger": {
+     "geometry": 4,
+     "material": 5,
+     "abort": 1,
+     "texture": 2,
+     "pass": 1
+    },
+    "memory": {
+     "geometries": 3,
+     "textures": 3
+    },
+    "stills": 0
+   },
+   {
+    "t": 298,
+    "state": "LIVE_IDLE",
+    "lost": 0,
+    "loads": 2,
+    "ledger": {
+     "geometry": 4,
+     "material": 5,
+     "abort": 1,
+     "texture": 2,
+     "pass": 1
+    },
+    "memory": {
+     "geometries": 3,
+     "textures": 3
+    },
+    "stills": 0
+   },
+   {
+    "t": 328,
+    "state": "LIVE_IDLE",
+    "lost": 0,
+    "loads": 2,
+    "ledger": {
+     "geometry": 4,
+     "material": 5,
+     "abort": 1,
+     "texture": 2,
+     "pass": 1
+    },
+    "memory": {
+     "geometries": 3,
+     "textures": 3
+    },
+    "stills": 0
+   },
+   {
+    "t": 358,
+    "state": "LIVE_IDLE",
+    "lost": 0,
+    "loads": 2,
+    "ledger": {
+     "geometry": 4,
+     "material": 5,
+     "abort": 1,
+     "texture": 2,
+     "pass": 1
+    },
+    "memory": {
+     "geometries": 3,
+     "textures": 3
+    },
+    "stills": 0
+   },
+   {
+    "t": 388,
+    "state": "LIVE_IDLE",
+    "lost": 0,
+    "loads": 2,
+    "ledger": {
+     "geometry": 4,
+     "material": 5,
+     "abort": 1,
+     "texture": 2,
+     "pass": 1
+    },
+    "memory": {
+     "geometries": 3,
+     "textures": 3
+    },
+    "stills": 0
+   },
+   {
+    "t": 418,
+    "state": "LIVE_IDLE",
+    "lost": 0,
+    "loads": 2,
+    "ledger": {
+     "geometry": 4,
+     "material": 5,
+     "abort": 1,
+     "texture": 2,
+     "pass": 1
+    },
+    "memory": {
+     "geometries": 3,
+     "textures": 3
+    },
+    "stills": 0
+   },
+   {
+    "t": 449,
+    "state": "LIVE_IDLE",
+    "lost": 0,
+    "loads": 2,
+    "ledger": {
+     "geometry": 4,
+     "material": 5,
+     "abort": 1,
+     "texture": 2,
+     "pass": 1
+    },
+    "memory": {
+     "geometries": 3,
+     "textures": 3
+    },
+    "stills": 0
+   },
+   {
+    "t": 479,
+    "state": "LIVE_IDLE",
+    "lost": 0,
+    "loads": 2,
+    "ledger": {
+     "geometry": 4,
+     "material": 5,
+     "abort": 1,
+     "texture": 2,
+     "pass": 1
+    },
+    "memory": {
+     "geometries": 3,
+     "textures": 3
+    },
+    "stills": 0
+   },
+   {
+    "t": 509,
+    "state": "LIVE_IDLE",
+    "lost": 0,
+    "loads": 2,
+    "ledger": {
+     "geometry": 4,
+     "material": 5,
+     "abort": 1,
+     "texture": 2,
+     "pass": 1
+    },
+    "memory": {
+     "geometries": 3,
+     "textures": 3
+    },
+    "stills": 0
+   },
+   {
+    "t": 539,
+    "state": "LIVE_IDLE",
+    "lost": 0,
+    "loads": 2,
+    "ledger": {
+     "geometry": 4,
+     "material": 5,
+     "abort": 1,
+     "texture": 2,
+     "pass": 1
+    },
+    "memory": {
+     "geometries": 3,
+     "textures": 3
+    },
+    "stills": 0
+   },
+   {
+    "t": 569,
+    "state": "LIVE_IDLE",
+    "lost": 0,
+    "loads": 2,
+    "ledger": {
+     "geometry": 4,
+     "material": 5,
+     "abort": 1,
+     "texture": 2,
+     "pass": 1
+    },
+    "memory": {
+     "geometries": 3,
+     "textures": 3
+    },
+    "stills": 0
+   },
+   {
+    "t": 599,
+    "state": "LIVE_IDLE",
+    "lost": 0,
+    "loads": 2,
+    "ledger": {
+     "geometry": 4,
+     "material": 5,
+     "abort": 1,
+     "texture": 2,
+     "pass": 1
+    },
+    "memory": {
+     "geometries": 3,
+     "textures": 3
+    },
+    "stills": 0
+   },
+   {
+    "t": 629,
+    "state": "LIVE_IDLE",
+    "lost": 0,
+    "loads": 2,
+    "ledger": {
+     "geometry": 4,
+     "material": 5,
+     "abort": 1,
+     "texture": 2,
+     "pass": 1
+    },
+    "memory": {
+     "geometries": 3,
+     "textures": 3
+    },
+    "stills": 0
+   },
+   {
+    "t": 659,
+    "state": "LIVE_IDLE",
+    "lost": 0,
+    "loads": 2,
+    "ledger": {
+     "geometry": 4,
+     "material": 5,
+     "abort": 1,
+     "texture": 2,
+     "pass": 1
+    },
+    "memory": {
+     "geometries": 3,
+     "textures": 3
+    },
+    "stills": 0
+   },
+   {
+    "t": 689,
+    "state": "LIVE_IDLE",
+    "lost": 0,
+    "loads": 2,
+    "ledger": {
+     "geometry": 4,
+     "material": 5,
+     "abort": 1,
+     "texture": 2,
+     "pass": 1
+    },
+    "memory": {
+     "geometries": 3,
+     "textures": 3
+    },
+    "stills": 0
+   },
+   {
+    "t": 719,
+    "state": "LIVE_IDLE",
+    "lost": 0,
+    "loads": 2,
+    "ledger": {
+     "geometry": 4,
+     "material": 5,
+     "abort": 1,
+     "texture": 2,
+     "pass": 1
+    },
+    "memory": {
+     "geometries": 3,
+     "textures": 3
+    },
+    "stills": 0
+   },
+   {
+    "t": 749,
+    "state": "LIVE_IDLE",
+    "lost": 0,
+    "loads": 2,
+    "ledger": {
+     "geometry": 4,
+     "material": 5,
+     "abort": 1,
+     "texture": 2,
+     "pass": 1
+    },
+    "memory": {
+     "geometries": 3,
+     "textures": 3
+    },
+    "stills": 0
+   },
+   {
+    "t": 779,
+    "state": "LIVE_IDLE",
+    "lost": 0,
+    "loads": 2,
+    "ledger": {
+     "geometry": 4,
+     "material": 5,
+     "abort": 1,
+     "texture": 2,
+     "pass": 1
+    },
+    "memory": {
+     "geometries": 3,
+     "textures": 3
+    },
+    "stills": 0
+   },
+   {
+    "t": 809,
+    "state": "LIVE_IDLE",
+    "lost": 0,
+    "loads": 2,
+    "ledger": {
+     "geometry": 4,
+     "material": 5,
+     "abort": 1,
+     "texture": 2,
+     "pass": 1
+    },
+    "memory": {
+     "geometries": 3,
+     "textures": 3
+    },
+    "stills": 0
+   },
+   {
+    "t": 839,
+    "state": "LIVE_IDLE",
+    "lost": 0,
+    "loads": 2,
+    "ledger": {
+     "geometry": 4,
+     "material": 5,
+     "abort": 1,
+     "texture": 2,
+     "pass": 1
+    },
+    "memory": {
+     "geometries": 3,
+     "textures": 3
+    },
+    "stills": 0
+   },
+   {
+    "t": 869,
+    "state": "LIVE_IDLE",
+    "lost": 0,
+    "loads": 2,
+    "ledger": {
+     "geometry": 4,
+     "material": 5,
+     "abort": 1,
+     "texture": 2,
+     "pass": 1
+    },
+    "memory": {
+     "geometries": 3,
+     "textures": 3
+    },
+    "stills": 0
+   },
+   {
+    "t": 899,
+    "state": "LIVE_IDLE",
+    "lost": 0,
+    "loads": 2,
+    "ledger": {
+     "geometry": 4,
+     "material": 5,
+     "abort": 1,
+     "texture": 2,
+     "pass": 1
+    },
+    "memory": {
+     "geometries": 3,
+     "textures": 3
+    },
+    "stills": 0
+   },
+   {
+    "t": 929,
+    "state": "LIVE_IDLE",
+    "lost": 0,
+    "loads": 2,
+    "ledger": {
+     "geometry": 4,
+     "material": 5,
+     "abort": 1,
+     "texture": 2,
+     "pass": 1
+    },
+    "memory": {
+     "geometries": 3,
+     "textures": 3
+    },
+    "stills": 0
+   },
+   {
+    "t": 959,
+    "state": "LIVE_IDLE",
+    "lost": 0,
+    "loads": 2,
+    "ledger": {
+     "geometry": 4,
+     "material": 5,
+     "abort": 1,
+     "texture": 2,
+     "pass": 1
+    },
+    "memory": {
+     "geometries": 3,
+     "textures": 3
+    },
+    "stills": 0
+   },
+   {
+    "t": 989,
+    "state": "LIVE_IDLE",
+    "lost": 0,
+    "loads": 2,
+    "ledger": {
+     "geometry": 4,
+     "material": 5,
+     "abort": 1,
+     "texture": 2,
+     "pass": 1
+    },
+    "memory": {
+     "geometries": 3,
+     "textures": 3
+    },
+    "stills": 0
+   },
+   {
+    "t": 1019,
+    "state": "LIVE_IDLE",
+    "lost": 0,
+    "loads": 2,
+    "ledger": {
+     "geometry": 4,
+     "material": 5,
+     "abort": 1,
+     "texture": 2,
+     "pass": 1
+    },
+    "memory": {
+     "geometries": 3,
+     "textures": 3
+    },
+    "stills": 0
+   },
+   {
+    "t": 1049,
+    "state": "LIVE_IDLE",
+    "lost": 0,
+    "loads": 2,
+    "ledger": {
+     "geometry": 4,
+     "material": 5,
+     "abort": 1,
+     "texture": 2,
+     "pass": 1
+    },
+    "memory": {
+     "geometries": 3,
+     "textures": 3
+    },
+    "stills": 0
+   }
+  ],
+  "ok": true,
+  "states": [
+   "LIVE_IDLE"
+  ],
+  "spanSec": 871
+ },
+ "summary": {
+  "rounds": 27,
+  "passed": 26,
+  "failedRounds": [
+   25
+  ],
+  "interrupts": 9,
+  "backgrounds": 4,
+  "elapsedSec": 1049,
+  "p95MedianOfWindows": 2
+ }
+}

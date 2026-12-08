@@ -11,7 +11,22 @@ import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-HANDOFF = ROOT.parent
+
+
+def git_dirs(root=ROOT):
+    """(git dir, common dir) of a checkout; they differ only in a linked worktree."""
+    out = subprocess.check_output(["git", "rev-parse", "--git-dir", "--git-common-dir"], cwd=root, text=True).split()
+    return Path(root, out[0]).resolve(), Path(root, out[1]).resolve()
+
+
+def main_checkout(root=ROOT):
+    """The checkout B0 was taken in. From a linked worktree that is the common dir's parent, not ROOT."""
+    git_dir, common = git_dirs(root)
+    return root if git_dir == common else common.parent
+
+
+MAIN = main_checkout()
+HANDOFF = MAIN.parent
 CACHE = HANDOFF / "website-cache" / "tmp"
 CHECKPOINT = ROOT / "CONTINUE_HERE.json"
 DIST_LIMITS = dict(v17=23_000_000, packs=17_000_000, fonts=4_500_000, v18=8_000_000,
@@ -43,12 +58,34 @@ def iter_files(root):
                     yield path, details.st_size
 
 
+def worktrees(root=ROOT):
+    out = subprocess.check_output(["git", "worktree", "list", "--porcelain"], cwd=root, text=True, encoding="utf-8")
+    return [Path(line[9:]).resolve() for line in out.splitlines() if line.startswith("worktree ")]
+
+
+def measurement_roots(main, handoff, trees):
+    """Same basis as B0 (main checkout + website-archives + v18-sources beside it), plus each linked worktree that
+    lives outside those folders: disk the project added since B0. Nothing is counted twice."""
+    base = [main, handoff / "website-archives", handoff / "v18-sources"]
+    inside = lambda path: any(path == b or b in path.parents for b in base)
+    extra = [t for t in dict.fromkeys(trees) if not inside(t)]
+    return base, extra
+
+
+def judge_increment(b0_bytes, current_bytes):
+    """Increment vs B0, or None when it is negative: on one basis the project cannot shrink below B0 without a
+    cleanup on record, so a negative value means the two numbers were not measured alike. Never read as PASS."""
+    if b0_bytes is None or current_bytes is None:
+        return None
+    delta = current_bytes - b0_bytes
+    return delta if delta >= 0 else None
+
+
 def current():
-    archive = HANDOFF / "website-archives"
-    sources = HANDOFF / "v18-sources"
+    base, extra = measurement_roots(MAIN, HANDOFF, worktrees())
     total = 0
     node = 0
-    for folder in (ROOT, archive, sources):
+    for folder in (*base, *extra):
         if not folder.exists():
             continue
         for file, size in iter_files(folder):
@@ -62,27 +99,73 @@ def current():
 
 
 
-def pending_cleanup(gate):
-    """Count this volume's temporary stage artifacts without altering them."""
+def linked_worktree():
+    git_dir, common = git_dirs()
+    return git_dir != common
+
+
+C_RULING = "作者裁定（2026-12-07）：C 盘三项改为「项目文件和项目缓存不在 C 盘」，逐条以可核对路径作证"
+
+
+def c_drive_evidence(env=os.environ, root=ROOT):
+    """Each project file / project cache location this run actually used, and whether it is on C:. An entry that
+    cannot be resolved is a missing item (None), never assumed off C."""
+    def where(label, value):
+        path = str(Path(value).resolve()) if value else None
+        return {"item": label, "path": path, "onC": None if path is None else path[:2].upper() == "C:"}
+    git_dir, common = git_dirs(root)
+    node_modules = root / "site" / "node_modules"
+    items = [
+        where("候选工作树（项目文件）", root),
+        where("主仓库检出（只读）", main_checkout(root)),
+        where("Git 对象库（共享）", common / "objects"),
+        where("node_modules", node_modules.resolve() if node_modules.exists() else None),
+        where("site/dist 构建产物", root / "site" / "dist" if (root / "site" / "dist").exists() else None),
+        where("版本快照", root / "版本快照" if (root / "版本快照").exists() else None),
+        where("TEMP", env.get("TEMP")), where("TMP", env.get("TMP")),
+        where("npm 缓存（npm_config_cache）", env.get("npm_config_cache")),
+        where("pip 缓存（PIP_CACHE_DIR）", env.get("PIP_CACHE_DIR")),
+        where("Playwright 浏览器（PLAYWRIGHT_BROWSERS_PATH）", env.get("PLAYWRIGHT_BROWSERS_PATH")),
+        where("Python 解释器环境（sys.prefix）", __import__("sys").prefix),
+    ]
+    try:  # the measurement rig overrides the browser path and temp dir for every Playwright run
+        import v18_rig
+        saved = dict(os.environ)
+        v18_rig.env()
+        items += [where("Playwright 浏览器（v18_rig.env 实际使用）", os.environ.get("PLAYWRIGHT_BROWSERS_PATH")),
+                  where("Playwright 临时目录（v18_rig.env 实际使用）", os.environ.get("TEMP"))]
+        os.environ.clear(); os.environ.update(saved)
+    except ImportError:
+        items.append(where("Playwright 浏览器（v18_rig.env）", None))
+    missing = [i["item"] for i in items if i["onC"] is None]
+    on_c = [i["item"] for i in items if i["onC"]]
+    return {"rule": C_RULING, "items": items, "missing": missing, "onC": on_c,
+            "projectOffCDrive": False if on_c else (None if missing else True)}
+
+
+def pending_cleanup(gate, roots=None):
+    """Count this volume's temporary stage artifacts without altering them. Same basis as current(): the main
+    checkout and, from a linked worktree, the worktree too (each counted once)."""
     stage = rf"{gate}\.\d+[a-z]?(?:-r\d+[a-z]?)?"
     files = []
-    snapshots = ROOT / "版本快照"
-    previews = ROOT / "回退预览"
-    for folder, pattern in (
-        (snapshots, rf"V18_{stage}_.+\.zip"),
-        (previews, stage),
-    ):
-        if not folder.is_dir() or folder.is_symlink() or folder.is_junction():
-            continue
-        for entry in folder.iterdir():
-            if not re.fullmatch(pattern, entry.name) or entry.is_symlink() or entry.is_junction():
+    for root in dict.fromkeys(roots or (MAIN, ROOT)):
+        snapshots = root / "版本快照"
+        previews = root / "回退预览"
+        for folder, pattern in (
+            (snapshots, rf"V18_{stage}_.+\.zip"),
+            (previews, stage),
+        ):
+            if not folder.is_dir() or folder.is_symlink() or folder.is_junction():
                 continue
-            if entry.is_file() and folder == snapshots:
-                files.append((entry, entry.stat().st_size))
-            elif entry.is_dir() and folder == previews:
-                files.extend(iter_files(entry))
-    total = sum(size for _, size in files)
-    non_node = sum(size for path, size in files if "node_modules" not in path.relative_to(ROOT).parts)
+            for entry in folder.iterdir():
+                if not re.fullmatch(pattern, entry.name) or entry.is_symlink() or entry.is_junction():
+                    continue
+                if entry.is_file() and folder == snapshots:
+                    files.append((root, entry, entry.stat().st_size))
+                elif entry.is_dir() and folder == previews:
+                    files.extend((root, path, size) for path, size in iter_files(entry))
+    total = sum(size for _, _, size in files)
+    non_node = sum(size for root, path, size in files if "node_modules" not in path.relative_to(root).parts)
     return total, non_node
 
 
@@ -204,20 +287,31 @@ def main():
         if b0["b0Bytes"] is None:
             parser.error("B0 is not initialized.")
         size, node, git = current()
-        increment = size - b0["b0Bytes"]
+        base, extra = measurement_roots(MAIN, HANDOFF, worktrees())
+        increment = judge_increment(b0["b0Bytes"], size)
+        no_node = judge_increment(b0["b0Bytes"] - b0["b0NodeModulesBytes"], size - node)
         disk = dict(b0Bytes=b0["b0Bytes"], currentBytes=size, incrementBytes=increment,
-                    incrementNoNodeModulesBytes=increment - (node - b0["b0NodeModulesBytes"]),
-                    gitPackDeltaBytes=git - b0["b0GitPackBytes"], **c_measurements())
+                    incrementNoNodeModulesBytes=no_node,
+                    gitPackDeltaBytes=git - b0["b0GitPackBytes"], **c_measurements(),
+                    basis={"b0Roots": "main checkout + website-archives + v18-sources (B0, 2026-12-06)",
+                           "roots": [p.as_posix() for p in base], "linkedWorktrees": [p.as_posix() for p in extra]})
+        if linked_worktree():
+            # The C-drive receipt belongs to whichever session last ran v18_env.ps1, not to this worktree's stage.
+            # Per author ruling the three C keys are replaced by path evidence (c_drive_evidence), never by that receipt.
+            for key in ("cDriveDeltaBytes", "cDriveFreeDeltaBytes", "cTempHitBytes", "envRedirectOk"):
+                disk[key] = None
+            disk["cDriveRuling"] = c_drive_evidence()
         result["disk"] = disk
         issues.update({key: {"actual": disk[key], "limit": limit}
-                       for key, limit in DISK_LIMITS.items() if disk[key] > limit})
+                       for key, limit in DISK_LIMITS.items() if disk[key] is not None and disk[key] > limit})
         if args.gate:
             cleanup, cleanup_no_node = pending_cleanup(args.gate)
             disk.update(pendingCleanupBytes=cleanup, pendingCleanupNoNodeModulesBytes=cleanup_no_node,
-                        projectedIncrementBytes=disk["incrementBytes"] - cleanup,
-                        projectedIncrementNoNodeModulesBytes=disk["incrementNoNodeModulesBytes"] - cleanup_no_node)
+                        projectedIncrementBytes=None if disk["incrementBytes"] is None else disk["incrementBytes"] - cleanup,
+                        projectedIncrementNoNodeModulesBytes=None if disk["incrementNoNodeModulesBytes"] is None
+                        else disk["incrementNoNodeModulesBytes"] - cleanup_no_node)
             issues.update({key: {"actual": disk[key], "limit": limit}
-                           for key, limit in GATE_LIMITS.items() if disk[key] > limit})
+                           for key, limit in GATE_LIMITS.items() if disk[key] is not None and disk[key] > limit})
         for key, limit in (("cDriveDeltaBytes", 50_000_000), ("cTempHitBytes", 1_000_000)):
             if disk[key] is not None and disk[key] > limit:
                 issues[key] = {"actual": disk[key], "limit": limit}

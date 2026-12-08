@@ -1,0 +1,428 @@
+{
+ "matrix": {
+  "base": {
+   "runs": 238,
+   "runFailures": [],
+   "c1Below4.5": [],
+   "c1Min": {
+    "1024 3d": 9.226,
+    "1024 poster": 5.326,
+    "1440 3d": 4.609,
+    "1440 poster": 4.606,
+    "360 3d": 9.823,
+    "360 poster": 5.991,
+    "375 3d": 9.823,
+    "375 poster": 5.97,
+    "390 3d": 9.823,
+    "390 poster": 5.97,
+    "393 3d": 9.823,
+    "393 poster": 5.97,
+    "414 3d": 9.823,
+    "414 poster": 5.97,
+    "430 3d": 9.823,
+    "430 poster": 5.918,
+    "768 3d": 9.379,
+    "768 poster": 5.667,
+    "780 3d": 9.379,
+    "780 poster": 5.667,
+    "820 3d": 9.379,
+    "820 poster": 5.576
+   },
+   "c2": [],
+   "c3State": [],
+   "axeSeriousCritical": [],
+   "axeModerateMinor": {},
+   "axeRuns": 119
+  },
+  "boundary": {
+   "runs": 42,
+   "runFailures": [],
+   "c1Below4.5": [],
+   "c1Min": {
+    "1023 3d": 9.226,
+    "1023 poster": 5.326,
+    "760 3d": 9.226,
+    "760 poster": 5.978,
+    "761 3d": 9.379,
+    "761 poster": 5.667
+   },
+   "c2": [],
+   "c3State": [],
+   "axeSeriousCritical": [],
+   "axeModerateMinor": {},
+   "axeRuns": 21
+  },
+  "extra": {
+   "runs": 24,
+   "runFailures": [],
+   "c1Below4.5": [],
+   "c1Min": {
+    "360 3d": 9.379,
+    "360 poster": 5.757,
+    "768 3d": 9.379,
+    "768 poster": 5.875,
+    "820 3d": 9.379,
+    "820 poster": 5.949,
+    "844 3d": 9.294,
+    "844 poster": 4.666
+   },
+   "c2": [],
+   "c3State": [],
+   "axeSeriousCritical": [],
+   "axeModerateMinor": {},
+   "axeRuns": 12
+  },
+  "webkit": {
+   "runs": 12,
+   "runFailures": [],
+   "c1Below4.5": [],
+   "c1Min": {
+    "390 3d": 9.823,
+    "390 poster": 6.032,
+    "780 3d": 9.379,
+    "780 poster": 5.667
+   },
+   "c2": [],
+   "c3State": [],
+   "axeSeriousCritical": [],
+   "axeModerateMinor": {},
+   "axeRuns": 6
+  }
+ },
+ "fault": {
+  "stage": "19.4a",
+  "applicablePassed": 4,
+  "applicable": 4,
+  "classesTotal": 5,
+  "classesPassed": 4,
+  "classStatus": {
+   "no-webgl": "PASS",
+   "context-lost": "PASS",
+   "glb-texture-404": "PASS",
+   "audio-404": "PASS",
+   "manifest-404": "N/A"
+  },
+  "classes": {
+   "no-webgl": true,
+   "context-lost": true,
+   "glb-texture-404": true,
+   "audio-404": true,
+   "manifest-404": false
+  },
+  "notApplicable": {
+   "manifest-404": "19.4a 无运行时消费者：manifest.v1.json 只是 pack:sync 构建产物，没有页面请求它；19.4b 正式页面必须重新注入，未触发不得通过"
+  },
+  "notTriggered": [],
+  "verdict": "PASS",
+  "rule": "PASS = triggerSeen is True（严格布尔）+ 触发证据一致 + 回退断言通过；未触发、缺键、非布尔都不计通过；N/A 只限 NOT_APPLICABLE_BY_STAGE 列出的阶段与类",
+  "display": "4/4 适用项通过，manifest-404 N/A"
+ },
+ "stress": {
+  "chromium-run1": {
+   "rounds": 30,
+   "passed": 30,
+   "failedRounds": [],
+   "interrupts": 10,
+   "backgrounds": 5,
+   "elapsedSec": 1013,
+   "p95MedianOfWindows": 2.563264,
+   "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "dwellOk": true,
+   "dwellMinutes": 15,
+   "dwellSpanSec": 871,
+   "dwellStates": [
+    "LIVE_IDLE"
+   ],
+   "failedDetail": []
+  },
+  "chromium-run2": {
+   "rounds": 30,
+   "passed": 30,
+   "failedRounds": [],
+   "interrupts": 10,
+   "backgrounds": 5,
+   "elapsedSec": 1013,
+   "p95MedianOfWindows": 2.509296,
+   "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "dwellOk": true,
+   "dwellMinutes": 15,
+   "dwellSpanSec": 871,
+   "dwellStates": [
+    "LIVE_IDLE"
+   ],
+   "failedDetail": []
+  },
+  "webkit-run1": {
+   "rounds": 30,
+   "passed": 30,
+   "failedRounds": [],
+   "interrupts": 10,
+   "backgrounds": 5,
+   "elapsedSec": 1058,
+   "p95MedianOfWindows": 3.0,
+   "renderer": "Apple GPU",
+   "dwellOk": true,
+   "dwellMinutes": 15,
+   "dwellSpanSec": 870,
+   "dwellStates": [
+    "LIVE_IDLE"
+   ],
+   "failedDetail": []
+  },
+  "webkit-run2": {
+   "rounds": 30,
+   "passed": 3,
+   "failedRounds": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+   ],
+   "interrupts": 1,
+   "backgrounds": 1,
+   "elapsedSec": 2558,
+   "p95MedianOfWindows": 3.0,
+   "renderer": "Apple GPU",
+   "dwellOk": true,
+   "dwellMinutes": 15,
+   "dwellSpanSec": 870,
+   "dwellStates": [
+    "READ_ONLY"
+   ],
+   "failedDetail": [
+    {
+     "round": 4,
+     "failed": [],
+     "error": "Page.wait_for_function: Timeout 30000ms exceeded."
+    },
+    {
+     "round": 5,
+     "failed": [],
+     "error": "Page.wait_for_function: Timeout 30000ms exceeded."
+    },
+    {
+     "round": 6,
+     "failed": [],
+     "error": "Page.wait_for_function: Timeout 30000ms exceeded."
+    },
+    {
+     "round": 7,
+     "failed": [],
+     "error": "Page.wait_for_function: Timeout 30000ms exceeded."
+    },
+    {
+     "round": 8,
+     "failed": [],
+     "error": "Page.wait_for_function: Timeout 30000ms exceeded."
+    },
+    {
+     "round": 9,
+     "failed": [],
+     "error": "Page.wait_for_function: Timeout 30000ms exceeded."
+    },
+    {
+     "round": 10,
+     "failed": [],
+     "error": "Page.wait_for_function: Timeout 30000ms exceeded."
+    },
+    {
+     "round": 11,
+     "failed": [],
+     "error": "Page.wait_for_function: Timeout 30000ms exceeded."
+    },
+    {
+     "round": 12,
+     "failed": [],
+     "error": "Page.wait_for_function: Timeout 30000ms exceeded."
+    },
+    {
+     "round": 13,
+     "failed": [],
+     "error": "Page.wait_for_function: Timeout 30000ms exceeded."
+    },
+    {
+     "round": 14,
+     "failed": [],
+     "error": "Page.wait_for_function: Timeout 30000ms exceeded."
+    },
+    {
+     "round": 15,
+     "failed": [],
+     "error": "Page.wait_for_function: Timeout 30000ms exceeded."
+    },
+    {
+     "round": 16,
+     "failed": [],
+     "error": "Page.wait_for_function: Timeout 30000ms exceeded."
+    },
+    {
+     "round": 17,
+     "failed": [],
+     "error": "Page.wait_for_function: Timeout 30000ms exceeded."
+    },
+    {
+     "round": 18,
+     "failed": [],
+     "error": "Page.wait_for_function: Timeout 30000ms exceeded."
+    },
+    {
+     "round": 19,
+     "failed": [],
+     "error": "Page.wait_for_function: Timeout 30000ms exceeded."
+    },
+    {
+     "round": 20,
+     "failed": [],
+     "error": "Page.wait_for_function: Timeout 30000ms exceeded."
+    },
+    {
+     "round": 21,
+     "failed": [],
+     "error": "Page.wait_for_function: Timeout 30000ms exceeded."
+    },
+    {
+     "round": 22,
+     "failed": [],
+     "error": "Page.wait_for_function: Timeout 30000ms exceeded."
+    },
+    {
+     "round": 23,
+     "failed": [],
+     "error": "Page.wait_for_function: Timeout 30000ms exceeded."
+    },
+    {
+     "round": 24,
+     "failed": [],
+     "error": "Page.wait_for_function: Timeout 30000ms exceeded."
+    },
+    {
+     "round": 25,
+     "failed": [],
+     "error": "Page.wait_for_function: Timeout 30000ms exceeded."
+    },
+    {
+     "round": 26,
+     "failed": [],
+     "error": "Page.wait_for_function: Timeout 30000ms exceeded."
+    },
+    {
+     "round": 27,
+     "failed": [],
+     "error": "Page.wait_for_function: Timeout 30000ms exceeded."
+    },
+    {
+     "round": 28,
+     "failed": [],
+     "error": "Page.wait_for_function: Timeout 30000ms exceeded."
+    },
+    {
+     "round": 29,
+     "failed": [],
+     "error": "Page.wait_for_function: Timeout 30000ms exceeded."
+    },
+    {
+     "round": 30,
+     "failed": [],
+     "error": "Page.wait_for_function: Timeout 30000ms exceeded."
+    }
+   ]
+  },
+  "webkit-rerun1": {
+   "rounds": 27,
+   "passed": 27,
+   "failedRounds": [],
+   "interrupts": 9,
+   "backgrounds": 4,
+   "elapsedSec": 137,
+   "p95MedianOfWindows": 2,
+   "renderer": "Apple GPU",
+   "dwellOk": null,
+   "dwellMinutes": null,
+   "dwellSpanSec": null,
+   "dwellStates": [],
+   "failedDetail": []
+  },
+  "webkit-rerun2-dwell": {
+   "rounds": 27,
+   "passed": 26,
+   "failedRounds": [
+    25
+   ],
+   "interrupts": 9,
+   "backgrounds": 4,
+   "elapsedSec": 1049,
+   "p95MedianOfWindows": 2,
+   "renderer": "Apple GPU",
+   "dwellOk": true,
+   "dwellMinutes": 15.0,
+   "dwellSpanSec": 871,
+   "dwellStates": [
+    "LIVE_IDLE"
+   ],
+   "failedDetail": [
+    {
+     "round": 25,
+     "failed": [],
+     "error": "Page.click: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator(\"button[data-focus-key=archive]\")\n    - locator resolved to <button type=\"submit\" data-focus-key=\"archive\">人物档案馆</button>\n  - attempting click action\n    - waiting for element to be visible, enabled and stable\n"
+    }
+   ]
+  },
+  "webkit-rerun3-r25": {
+   "rounds": 1,
+   "passed": 1,
+   "failedRounds": [],
+   "interrupts": 0,
+   "backgrounds": 0,
+   "elapsedSec": 7,
+   "p95MedianOfWindows": 0,
+   "renderer": "Apple GPU",
+   "dwellOk": null,
+   "dwellMinutes": null,
+   "dwellSpanSec": null,
+   "dwellStates": [],
+   "failedDetail": []
+  }
+ },
+ "b780": {
+  "verdict": "PASS",
+  "cause": "floor MeshStandardMaterial slab behind the opaque plate; visible only outside the photographed frame (frame narrower than viewport)",
+  "liteSpecific": false
+ },
+ "c4": {
+  "rows": 8,
+  "passed": 8,
+  "failed": []
+ },
+ "c3Scan": {
+  "total": 0,
+  "scope": [
+   {
+    "file": "site/src/realms/first-screen.css",
+    "lines": 150
+   }
+  ]
+ }
+}

@@ -4,7 +4,8 @@ import { routeIntent, Superseded, untilAborted, withTimeout } from './intents.mj
 
 import {probeTier, grades, quality, capGrade, frameMonitor, stored} from './tier-probe.mjs';
 import {createScheduler} from './scheduler.mjs';
-import {createPalette,clockNow} from '../../theme/palette-runtime.mjs';
+import {createPalette,clockNow,paletteId} from '../../theme/palette-runtime.mjs';
+import {attachHud, createDrawRate} from './debug-hud-loader.mjs';
 import {createCover,captureStill} from './freeze-cover.mjs';
 import {preparePasses} from './tier-passes.mjs';
 
@@ -65,7 +66,7 @@ export class RealmHost {
     this.sharedLedger = new SharedLedger();
     this.tier = null;
     this.timeoutMs = (ports.mobile ?? globalThis.matchMedia?.('(pointer: coarse)').matches) ? 10000 : 8000;
-    if (new URLSearchParams(globalThis.location?.search).get('debug') === '1' && globalThis.window) {
+    if (new URLSearchParams(globalThis.location?.search).get('debug') !== null && globalThis.window) {
       window.__v18Debug ??= {};
       window.__v18Debug.realmHost = () => this.diagnostics();
     }
@@ -393,14 +394,20 @@ export async function mountBrowserHost({stage,canvas,onTier,markGPU,openInterfac
         if(index>=0 && index<3)void host.changeTier(grades[index+1],false);});
       canvas.addEventListener('webglcontextlost',lost);
       scheduler=host.scheduler=createScheduler({canvas,reduced:reducedMotion,onIdle:()=>host.settled(),
-        draw:()=>{if(host.state==='LIVE_IDLE')host.active?.draw();},
+        draw:()=>{
+          drawRate?.tick();
+          if(host.state==='LIVE_IDLE')host.active?.draw();},
         clock:()=>{if(host.state==='LIVE_IDLE' && host.active) {
           host.period=clockNow();palette.begin(host.active.id,true);
         }}});
     }
     host.monitor.reset();host.pipeline.apply(next);scheduler.setTier(next);onTier(next);return true;
   }
-  const debug=new URLSearchParams(location.search).get('debug')==='1';
+  const debugParam=new URLSearchParams(location.search).get('debug');
+  const debug=debugParam!==null;
+  const drawRate=debug?createDrawRate():null;
+  // Host lifetime: debug attachments (the HUD) end here; dispose() is idempotent and also runs on a final pagehide.
+  const lifetime=new AbortController();
   const historyLog=[];
   async function read(url,signal,method) {
     const response=await fetch(url,{signal});
@@ -461,6 +468,18 @@ export async function mountBrowserHost({stage,canvas,onTier,markGPU,openInterfac
       memory:{...renderer?.info.memory}, programs:renderer?.info.programs.length,
       render:{...renderer?.info.render},stills:stage.querySelectorAll('.realm-freeze canvas').length,
       time:performance.now()});
+    window.__v18Debug.scene=()=>host.active?.scene??null;
+    window.__v18Debug.hud=()=>{
+      const windows=host.monitor?.windows;
+      return {tier:host.tier,state:host.state,generation:host.diagnostics().generation,realm:host.active?.id??null,
+        palette:paletteId(host.active?.id??'study',document.documentElement.dataset.period),
+        ledger:host.active?.id?host.diagnostics().ledger:{},stills:stage.querySelectorAll('.realm-freeze canvas').length,
+        info:renderer?{geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,programs:renderer.info.programs?.length}:null,
+        p95:windows?.length?windows[windows.length-1]:null,rafPerSecond:drawRate.perSecond()};
+    };
+    if(debugParam==='hud')host.hud=attachHud(()=>import('./debug-hud.mjs'),window.__v18Debug.hud,lifetime.signal);
   }
+  host.dispose=()=>lifetime.abort();
+  window.addEventListener('pagehide',event=>{if(!event.persisted)host.dispose();},{signal:lifetime.signal});
   return host;
 }

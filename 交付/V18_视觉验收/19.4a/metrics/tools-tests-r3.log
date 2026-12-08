@@ -1,0 +1,27 @@
+# HEAD c3befb520124aa3a2dfdcedc39fd465ecc7248f8
+test_deterministic_and_check_detects_stale_board (tools.tests.test_v18_tools.BoardTests.test_deterministic_and_check_detects_stale_board) ... ok
+test_exported_schemas_match_approved_constitution (tools.tests.test_v18_tools.ConstitutionSchemaTests.test_exported_schemas_match_approved_constitution) ... ok
+test_c_ruling_passes_only_when_every_path_resolves_off_c (tools.tests.test_v18_tools.DiskBasisTests.test_c_ruling_passes_only_when_every_path_resolves_off_c) ... ok
+test_linked_worktree_is_measured_on_the_b0_basis_plus_itself (tools.tests.test_v18_tools.DiskBasisTests.test_linked_worktree_is_measured_on_the_b0_basis_plus_itself) ... ok
+test_negative_or_missing_increment_is_never_a_number_that_passes (tools.tests.test_v18_tools.DiskBasisTests.test_negative_or_missing_increment_is_never_a_number_that_passes) ... ok
+test_pending_cleanup_counts_main_and_worktree_once (tools.tests.test_v18_tools.DiskBasisTests.test_pending_cleanup_counts_main_and_worktree_once) ... ok
+test_existing_path_and_inline_override (tools.tests.test_v18_tools.DocumentLintTests.test_existing_path_and_inline_override) ... ok
+test_known_and_unknown_clauses (tools.tests.test_v18_tools.DocumentLintTests.test_known_and_unknown_clauses) ... ok
+test_measurements_bound_to_mentioned_sections (tools.tests.test_v18_tools.DocumentLintTests.test_measurements_bound_to_mentioned_sections) ... ok
+test_placeholder_ignores_inline_only (tools.tests.test_v18_tools.DocumentLintTests.test_placeholder_ignores_inline_only) ... ok
+test_threshold_owns_its_unit_and_clause (tools.tests.test_v18_tools.DocumentLintTests.test_threshold_owns_its_unit_and_clause) ... ok
+test_19_4a_reads_4_of_4_with_manifest_na (tools.tests.test_v18_tools.FaultJudgeTests.test_19_4a_reads_4_of_4_with_manifest_na) ... ok
+test_gate_rejects_an_na_the_stage_does_not_allow (tools.tests.test_v18_tools.FaultJudgeTests.test_gate_rejects_an_na_the_stage_does_not_allow) ... ok
+test_manifest_exception_does_not_leak_into_19_4b (tools.tests.test_v18_tools.FaultJudgeTests.test_manifest_exception_does_not_leak_into_19_4b) ... ok
+test_trigger_seen_must_be_a_true_boolean (tools.tests.test_v18_tools.FaultJudgeTests.test_trigger_seen_must_be_a_true_boolean) ... ok
+test_untriggered_or_unproven_or_fallback_broken_never_passes (tools.tests.test_v18_tools.FaultJudgeTests.test_untriggered_or_unproven_or_fallback_broken_never_passes) ... ok
+test_c_drive_threshold_checks_absolute_change (tools.tests.test_v18_tools.GateTests.test_c_drive_threshold_checks_absolute_change) ... ok
+test_every_operator_with_pass_and_fail (tools.tests.test_v18_tools.GateTests.test_every_operator_with_pass_and_fail) ... ok
+test_stage_order_missing_measurements_and_units (tools.tests.test_v18_tools.GateTests.test_stage_order_missing_measurements_and_units) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.180s
+
+OK
+看板逐字节一致。
+看板与断点不一致，请重新生成。

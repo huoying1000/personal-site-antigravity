@@ -20,6 +20,11 @@ async function projectDesk({gltf,ledger,bytes,signal,host,backdrop}) {
   const bookFilm=ledger.track('material',film.clone());
   const plate=gltf.scene.getObjectByName('plate');
   plate.material=film; plate.castShadow=false;
+  // 19.4a B: the lit `floor` slab lies behind the opaque plate and is never seen inside the photographed frame.
+  // Wherever the frame does not cover the viewport (portrait tablets, 1024 wide, short landscape) it surfaced as
+  // hard-edged coloured wedges. Hidden, the cyclorama wall below carries the paper tone there. Same in every tier.
+  const floor=gltf.scene.getObjectByName('floor');
+  if(floor)floor.visible=false;
   gltf.scene.getObjectByName('book').material=bookFilm;
   const lifetime=ledger.track('abort',new AbortController());
   const textures=new Map();

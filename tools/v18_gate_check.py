@@ -69,6 +69,30 @@ def evaluate(stage, metrics, items, mode="stage"):
     return rows
 
 
+C_KEYS = ("disk.cDriveDeltaBytes", "disk.cTempHitBytes", "disk.envRedirectOk")
+# Fault classes a stage may report N/A (author ruling 2026-12-07). Any other stage, 19.4b included, gets none.
+FAULT_NA_ALLOWED = {"19.4a": {"manifest-404"}}
+
+
+def apply_c_ruling(rows, metrics):
+    """Per author ruling the three C-drive keys are judged by path evidence (disk.cDriveRuling) when they were not
+    measured: PASS only if every listed project file / cache path resolved and none is on C:."""
+    ruling = lookup(metrics, "disk.cDriveRuling")
+    if not isinstance(ruling, dict):
+        return rows
+    out = []
+    for clause, key, limit, actual, verdict in rows:
+        if key in C_KEYS and verdict == "FAIL（未测）":
+            items = ruling.get("items") or []
+            if ruling.get("projectOffCDrive") is True and items:
+                actual, verdict = f"路径核对 {len(items)} 项均不在 C 盘", "PASS（按裁定：项目文件和项目缓存不在 C 盘）"
+            else:
+                gaps = "、".join(ruling.get("onC") or []) or "、".join(ruling.get("missing") or []) or "无路径"
+                actual, verdict = f"路径核对未闭合：{gaps}", "FAIL（按裁定缺项）"
+        out.append((clause, key, limit, actual, verdict))
+    return out
+
+
 def render(stage, rows):
     lines = [f"## {stage}", "", "| 条款 | 指标 | 阈值 | 实测 | 结果 |", "|---|---|---|---|---|"]
     for clause, key, limit, value, result in rows:
@@ -103,13 +127,58 @@ def calibration_rows(stage, metrics):
     required = {"fcpMs", "posterMs", "domEntryMs", "firstFrameMs", "cls", "longTasks", "manifest"}
     if phase == "19.0" and not required <= table.keys():
         return [("卷二 §0.3", key, "完整", sorted(required - table.keys()), "FAIL（缺项）")]
+    if phase == "19.4a":
+        rig = {"g5", "faultInjection", "stress"}
+        if not rig <= table.keys():
+            return [("卷二 §19.4a", key, "完整", sorted(rig - table.keys()), "FAIL（缺项）")]
     rows = []
     for name, entry in table.items():
         actual = entry.get("verdict") if isinstance(entry, dict) else None
         bad_required = phase == "19.0" and name in {"posterMs", "longTasks", "manifest"}
         passed = actual == "PASS" and (not bad_required or entry.get("badVerdict") == "FAIL")
-        rows.append(("卷二 §0.3", f"{key}.{name}", "PASS", actual, "PASS" if passed else "FAIL"))
+        if name == "faultInjection" and isinstance(entry, dict):
+            leaked = set(entry.get("notApplicable") or {}) - FAULT_NA_ALLOWED.get(phase, set())
+            if leaked:  # an N/A the stage does not allow (e.g. manifest-404 in 19.4b) cannot pass
+                passed, actual = False, f"{actual}（不允许的 N/A：{'、'.join(sorted(leaked))}）"
+        shown = f"{actual}（{entry['display']}）" if isinstance(entry, dict) and entry.get("display") else actual
+        rows.append(("卷二 §0.3", f"{key}.{name}", "PASS", shown, "PASS" if passed else "FAIL"))
     return rows
+
+
+G_SOURCES = (
+    ("G1", "A1 §2.1", "19.0", ("fcpMs", "posterMs", "domEntryMs", "firstFrameMs", "cls", "longTasks", "manifest")),
+    ("G2", "A1 §2.2", "19.1b", ()),
+    ("G3/G4", "A1 §2.3-§2.4", "19.2", ()),
+    ("G5", "A1 §2.6", "19.4a", ("g5",)),
+    ("故障注入", "A1 §2.7", "19.4a", ("faultInjection",)),
+    ("压测", "A1 §2.7", "19.4a", ("stress",)),
+)
+
+
+def dry_run_sources(items):
+    """Read each Phase 19 stage's calibration table and say where every G1-G5 judgement comes from."""
+    lines = ["## G1–G5 判定来源核对（dry run，只读）", "",
+             "| 判定 | 条款 | 证据阶段 | 校准表 | 项 | 结果 |", "|---|---|---|---|---|---|"]
+    keys = {item["key"].split(".")[0] for item in items}
+    for gate, clause, stage, names in G_SOURCES:
+        path = EVIDENCE / stage / "metrics.json"
+        if not path.is_file():
+            lines.append(f"| {gate} | {clause} | {stage} | 无 metrics.json | — | FAIL（未测） |")
+            continue
+        table = json.loads(path.read_text("utf8")).get("calibration")
+        if not isinstance(table, dict) or not table:
+            lines.append(f"| {gate} | {clause} | {stage} | 无 calibration | — | FAIL（未测） |")
+            continue
+        wanted = names or tuple(table)
+        for name in wanted:
+            entry = table.get(name)
+            verdict = entry.get("verdict") if isinstance(entry, dict) else None
+            note = f"（{entry['display']}）" if isinstance(entry, dict) and entry.get("display") else ("" if verdict else "（缺项）")
+            lines.append(f"| {gate} | {clause} | {stage} | calibration | {name} | {verdict or 'FAIL（未测）'}{note} |")
+    missing = [g for g in ("g1", "g2", "g3", "g4", "g5", "stress", "faultInjection") if g not in keys]
+    lines += ["", f"阈值表 `tools/v18_thresholds.json` 无 G1–G5 判定键（现有键族：{', '.join(sorted(keys))}）；G1–G5 数值以各段 `calibration` 表与 A1 §2.1–§2.7 为准，缺口键：{', '.join(missing)}。"
+              "历史未测项原样显示为 FAIL（未测），不记成通过。", ""]
+    return "\n".join(lines)
 
 
 def main(argv=None):
@@ -117,6 +186,7 @@ def main(argv=None):
     choice = parser.add_mutually_exclusive_group(required=True)
     choice.add_argument("--stage")
     choice.add_argument("--gate", choices=[str(n) for n in range(18, 28)])
+    parser.add_argument("--dry-run", action="store_true", help="只读：不写 Gate 机测文件，并附 G1–G5 判定来源核对")
     args = parser.parse_args(argv)
     try:
         items = json.loads(THRESHOLDS.read_text("utf8"))["items"]
@@ -135,7 +205,7 @@ def main(argv=None):
                 metrics = json.loads(path.read_text("utf8"))
                 if metrics.get("stage") != stage:
                     raise ValueError(f"{path} 中的阶段号与请求不符")
-                rows = evaluate(stage, metrics, items)
+                rows = apply_c_ruling(evaluate(stage, metrics, items), metrics)
                 rows.extend(calibration_rows(stage, metrics))
             failed |= any(row[-1].startswith("FAIL") for row in rows)
             sections.append(render(stage, rows))
@@ -150,9 +220,11 @@ def main(argv=None):
             rows = evaluate(max(stages, key=order), budget, gate_items, mode="gate")
             failed |= any(row[-1].startswith("FAIL") for row in rows)
             sections.append(render("Gate " + args.gate + " 预计磁盘增量", rows))
+        if args.dry_run:
+            sections.append(dry_run_sources(items))
         result = "# 机测核对\n\n" + "\n".join(sections)
         print(result, end="")
-        if args.gate:
+        if args.gate and not args.dry_run:
             path = EVIDENCE / f"Gate{args.gate}" / f"Gate{args.gate}_machine.md"
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(result, encoding="utf8", newline="\n")

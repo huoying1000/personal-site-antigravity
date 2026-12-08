@@ -1,0 +1,191 @@
+{
+ "engine": "webkit",
+ "tag": "rerun3-r25",
+ "rounds": [
+  {
+   "round": 25,
+   "mode": "afternoon",
+   "orientation": "portrait",
+   "snapshot": {
+    "state": "LIVE_IDLE",
+    "realm": "study",
+    "generation": 4,
+    "tier": "lite",
+    "ledger": {
+     "geometry": 4,
+     "material": 5,
+     "abort": 1,
+     "texture": 2,
+     "pass": 1
+    },
+    "shared": {},
+    "windows": [],
+    "released": [
+     {
+      "realm": "study",
+      "counts": {},
+      "cover": true,
+      "time": 1983
+     },
+     {
+      "realm": "conservatory",
+      "counts": {},
+      "cover": true,
+      "time": 3332
+     },
+     {
+      "realm": "archive",
+      "counts": {},
+      "cover": true,
+      "time": 4697
+     }
+    ],
+    "memory": {
+     "geometries": 3,
+     "textures": 3
+    },
+    "programs": 2,
+    "stills": 0,
+    "contexts": 1,
+    "lost": 0,
+    "loads": 2,
+    "buffer": [
+     390,
+     652
+    ],
+    "hidden": false,
+    "reloadMarker": "reload",
+    "dpr": 2,
+    "w": 390,
+    "h": 844
+   },
+   "raf": {
+    "median": 16,
+    "p95": 31,
+    "max": 31
+   },
+   "checks": {
+    "noContextLost": true,
+    "noReload": true,
+    "oneContext": true,
+    "oneStillMax": true,
+    "oldRealmLedgerZero": true,
+    "stillsZeroAtRest": true,
+    "bufferLe0.5MP": true,
+    "sameRealmSameTierBaseline": true,
+    "p95Le22ms": null,
+    "endsAtStudy": true
+   },
+   "pass": true
+  }
+ ],
+ "failed": [],
+ "baseline": {
+  "study": {
+   "state": "LIVE_IDLE",
+   "realm": "study",
+   "generation": 1,
+   "tier": "lite",
+   "ledger": {
+    "geometry": 4,
+    "material": 5,
+    "abort": 1,
+    "texture": 2,
+    "pass": 1
+   },
+   "shared": {},
+   "windows": [],
+   "released": [],
+   "memory": {
+    "geometries": 3,
+    "textures": 2
+   },
+   "programs": 2,
+   "stills": 0,
+   "contexts": 1,
+   "lost": 0,
+   "loads": 2,
+   "buffer": [
+    390,
+    652
+   ],
+   "hidden": false,
+   "reloadMarker": "reload",
+   "dpr": 2,
+   "w": 390,
+   "h": 844
+  },
+  "study:portrait": {
+   "state": "LIVE_IDLE",
+   "realm": "study",
+   "generation": 4,
+   "tier": "lite",
+   "ledger": {
+    "geometry": 4,
+    "material": 5,
+    "abort": 1,
+    "texture": 2,
+    "pass": 1
+   },
+   "shared": {},
+   "windows": [],
+   "released": [
+    {
+     "realm": "study",
+     "counts": {},
+     "cover": true,
+     "time": 1983
+    },
+    {
+     "realm": "conservatory",
+     "counts": {},
+     "cover": true,
+     "time": 3332
+    },
+    {
+     "realm": "archive",
+     "counts": {},
+     "cover": true,
+     "time": 4697
+    }
+   ],
+   "memory": {
+    "geometries": 3,
+    "textures": 3
+   },
+   "programs": 2,
+   "stills": 0,
+   "contexts": 1,
+   "lost": 0,
+   "loads": 2,
+   "buffer": [
+    390,
+    652
+   ],
+   "hidden": false,
+   "reloadMarker": "reload",
+   "dpr": 2,
+   "w": 390,
+   "h": 844
+  }
+ },
+ "evidenceBoundary": "application-side zero leftovers + observed trends; not a video-memory measurement",
+ "loadsAtStart": 2,
+ "renderer": "Apple GPU",
+ "dwell": {
+  "minutes": 15,
+  "samples": [],
+  "ok": null,
+  "states": [],
+  "spanSec": 0
+ },
+ "summary": {
+  "rounds": 1,
+  "passed": 1,
+  "failedRounds": [],
+  "interrupts": 0,
+  "backgrounds": 0,
+  "elapsedSec": 7,
+  "p95MedianOfWindows": 0
+ }
+}
