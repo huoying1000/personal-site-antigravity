@@ -1,12 +1,12 @@
 {
  "stage": "19.4b",
- "generatedAt": "2026-12-08T11:38:03+08:00",
+ "generatedAt": "2026-12-08T11:52:15+08:00",
  "rule": "FINAL 进主分支；PROCESS 留在作者电脑交付目录与候选分支，不删除、不改写历史",
  "summary": {
   "final": {
-   "count": 33,
-   "bytes": 3250140,
-   "setSha256": "ea8a0008f66fa0d125ef6c39f73e3deffc2f25df3b318bae0c1bdf2af1dba179"
+   "count": 35,
+   "bytes": 3376913,
+   "setSha256": "a43debc9a0cb51ddb5a2b4a30a2216cda64875371d1b01608fde41be6a2d980c"
   },
   "process": {
    "count": 0,
@@ -14,9 +14,9 @@
    "setSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   "finalScreenshots": {
-   "count": 16,
-   "bytes": 3014967,
-   "setSha256": "212ca4a078f83fa93701eb5bbcde6d1f8ac9fed748e018ecbfbdd6bffc958146"
+   "count": 17,
+   "bytes": 3139771,
+   "setSha256": "f049ea797fab8ab7b949ef4ebed8d29d185fd2e8de21bccb61e49a1fc51f3b62"
   },
   "processScreenshots": {
    "count": 0,
@@ -49,7 +49,7 @@
    "class": "final",
    "why": "",
    "bytes": 4719,
-   "sha256": "255d9c9686f4ca3f50a13e00fe4de18ab5589fe280ff29847139a95323bb0656"
+   "sha256": "598323a996fbca2b9e689bceae50480e40b227ddb9c3d8b82dc023e5b5eae8e3"
   },
   {
    "path": "交付/V18_视觉验收/19.4b/metrics/disk-retest-19.4b.json",
@@ -97,8 +97,8 @@
    "path": "交付/V18_视觉验收/19.4b/metrics/fault-injection.json",
    "class": "final",
    "why": "",
-   "bytes": 35794,
-   "sha256": "5facb3fe660806b5613cd5402be0f00cad0c393c138d300ffbf40560cb210fbf"
+   "bytes": 35716,
+   "sha256": "233b619a883f7fdb45c0d6f6a5fd23c009b9edc10fda8c3b3769b4b0e9fa0de7"
   },
   {
    "path": "交付/V18_视觉验收/19.4b/metrics/pack-sync-r2-readcopy.log",
@@ -246,6 +246,20 @@
    "why": "",
    "bytes": 98612,
    "sha256": "f6c873e1fd75ad692c7f528678c42954f6192e06e6de3e2d528bfaf7f58e7803"
+  },
+  {
+   "path": "交付/V18_视觉验收/19.4b/screenshots/read-mode/study-cold-return-390.webp",
+   "class": "final",
+   "why": "",
+   "bytes": 124804,
+   "sha256": "8bffb2f84e34ecf4f6964896e0eaa5e84523dd0c10db028f9bebfb5689637ac6"
+  },
+  {
+   "path": "交付/V18_视觉验收/19.4b/冷启动返回房间回执.md",
+   "class": "final",
+   "why": "",
+   "bytes": 2047,
+   "sha256": "e5479dee2ff26793ad141c092f5dfdede8ab0160d31fd769ba294b946245a03c"
   },
   {
    "path": "交付/V18_视觉验收/19.4b/收据.md",

@@ -141,6 +141,20 @@ function RealmApp() {
     function fallback(intent, signal) {
       poster?.restore();
       setCanShowQuality(true);
+      if (intent?.screen === 'study' && !intent.reason) {
+        firstPaperTab = false;
+        parent.dataset.interface = 'READ_2D';
+        flushSync(() => {
+          setCurrent('study'); setTitle('study'); setTitleHidden(false);
+          setSelected('study'); setTier('read'); setFaultKind(null); setReader(false);
+        });
+        if (!intent.initial) {
+          const key = intent.restore?.focusKey ?? 'study';
+          const buttons = parent.querySelectorAll('.realm-menu button[data-focus-key]');
+          Array.from(buttons).find(button => button.dataset.focusKey === key)?.focus({ preventScroll: true });
+        }
+        return;
+      }
       const magazine = intent?.screen === 'magazine' || intent?.realm === 'global';
       flushSync(() => {
         setSelected(magazine ? 'magazine' : intent?.screen ?? intent?.realm ?? 'study');
@@ -292,8 +306,11 @@ function RealmApp() {
   }
   const synthetic = () => ({ metaKey: false, ctrlKey: false, shiftKey: false, altKey: false, preventDefault() {}, nativeEvent: { isTrusted: true } });
   function closeReader() {
-    if (history.state?.v18Origin) history.back();
-    else visit('study', synthetic());
+    if (history.state?.v18Origin) { history.back(); return; }
+    // A direct magazine link has no room to resume. Reload the study without replacing the magazine history entry.
+    const { route } = intentFor('study');
+    if (location.hash !== route) history.pushState(null, '', route);
+    location.reload();
   }
   function dismissHint() {
     setHintOff(true);

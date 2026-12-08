@@ -24,6 +24,82 @@ async def touch(page, locator):
     await locator.tap()
 
 
+async def expect_study(page):
+    await expect(page.locator('.realm-page[data-realm="study"] .realm-menu h1')).to_be_visible()
+    await page.wait_for_function("""() => {
+      const stage = document.querySelector('.realm-page[data-realm="study"] .realm-stage');
+      if (!stage || document.querySelector('.realm-reader') ||
+          !['READ_2D', 'OPEN_3D'].includes(stage.parentElement.dataset.interface)) return false;
+      const box = stage.getBoundingClientRect();
+      const exposed = [.25, .65, .85].some(y => stage.contains(
+        document.elementFromPoint(box.left + box.width / 2, box.top + box.height * y)));
+      const image = stage.querySelector('canvas[data-v18-first-frame], .realm-poster[data-decoded]');
+      return exposed && image && Number(getComputedStyle(image).opacity) >= .99;
+    }""")
+
+
+async def check_cold_return(page, base, suffix, shot):
+    magazine = f"{base}/?v18=1&debug=1{suffix}#/magazine"
+    await page.goto(magazine)
+    back = page.get_by_role("button", name="返回房间", exact=True)
+    await expect(back).to_be_visible()
+    assert await page.evaluate("() => !history.state?.v18Origin")
+    await touch(page, back)
+    await expect(page).to_have_url(f"{base}/?v18=1&debug=1{suffix}#/study")
+    try:
+        await expect_study(page)
+    except Exception as error:
+        state = await page.evaluate("""() => ({
+          hash: location.hash, host: window.__v18Debug?.realmHost?.()?.state,
+          tier: window.__v18Debug?.realmHost?.()?.tier, realm: window.__v18Debug?.realmHost?.()?.realm,
+          interface: document.querySelector('.realm-page')?.dataset.interface,
+          magazine: Boolean(document.querySelector('.v18-magazine')),
+          navigation: performance.getEntriesByType('navigation')[0]?.type
+        })""")
+        raise AssertionError(f"Study did not render after Back: {state}") from error
+    if shot:
+        await page.screenshot(path=shot)
+    await page.go_back()
+    await expect(page).to_have_url(magazine)
+    await expect(page.locator("#v18-mag-title")).to_be_visible()
+    await expect(back).to_be_visible()
+
+
+async def check_reader_controls(page, base, suffix):
+    magazine = f"{base}/?v18=1&debug=1{suffix}#/magazine"
+    await page.goto(magazine)
+    toc = page.locator('.v18-toc a[href^="#mag-"]')
+    await expect(toc.first).to_be_visible()
+    for link in await toc.all():
+        target = await link.get_attribute("href")
+        await touch(page, link)
+        await page.wait_for_function("""target => {
+          const scroller = document.querySelector('.v18-magazine');
+          const group = document.querySelector(target);
+          const rect = group.getBoundingClientRect();
+          return scroller.scrollTop > 0 && Math.abs(rect.top - scroller.getBoundingClientRect().top) <= 24;
+        }""", arg=target)
+    for label, mode in (("按时间", "time"), ("散页", "scatter"), ("按栏目", "section")):
+        control = page.get_by_role("button", name=label, exact=True)
+        await touch(page, control)
+        await expect(control).to_have_attribute("aria-pressed", "true")
+        await expect(page.locator(".v18-body")).to_have_attribute("data-mode", mode)
+        await expect(page.locator(".v18-body .v18-card").first).to_be_visible()
+    for article in (page.locator(".v18-feature"), page.locator(".v18-picks a").first, page.locator(".v18-cards a").nth(6)):
+        await article.scroll_into_view_if_needed()
+        target = await article.get_attribute("href")
+        scroll = await page.locator(".v18-magazine").evaluate("e => e.scrollTop")
+        await touch(page, article)
+        await expect(page).to_have_url(magazine.replace("#/magazine", target))
+        await expect(page.locator(".content-reading .content-body p").first).to_be_visible()
+        await page.go_back()
+        await expect(page).to_have_url(magazine)
+        await expect(page.locator("#v18-mag-title")).to_be_visible()
+        await page.wait_for_function("y => Math.abs(document.querySelector('.v18-magazine').scrollTop - y) <= 30", arg=scroll)
+        if scroll > 0:
+            await expect(page.locator('.v18-magazine a:focus')).to_have_attribute("href", target)
+
+
 async def check_navigation(page, base, suffix):
     for room in ROOMS:
         origin = "study" if room == "magazine" else "magazine"
@@ -38,7 +114,10 @@ async def check_navigation(page, base, suffix):
             link = page.locator(f'.realm-menu button[data-focus-key="{room}"]')
         await touch(page, link)
         await expect(page).to_have_url(f"{base}/?v18=1&debug=1{suffix}#/{room}")
-        if room == "magazine" or await page.locator(".v18-magazine").count():
+        if room == "study":
+            await expect_study(page)
+            await page.go_back()
+        elif room == "magazine" or await page.locator(".v18-magazine").count():
             await expect(page.locator(f'.v18-magazine [data-read-route="{room}"]')).to_have_attribute("aria-current", "page")
             await expect(page.locator("#v18-mag-title")).to_be_focused()
             await touch(page, page.get_by_role("button", name="返回房间", exact=True))
@@ -48,12 +127,7 @@ async def check_navigation(page, base, suffix):
         await expect(page).to_have_url(f"{base}/?v18=1&debug=1{suffix}#/{origin}")
         await expect(link).to_be_focused()
 
-    await page.goto(f"{base}/?v18=1&debug=1{suffix}#/magazine")
-    await touch(page, page.get_by_role("button", name="返回房间", exact=True))
-    await expect(page).to_have_url(f"{base}/?v18=1&debug=1{suffix}#/study")
-
-
-async def check_rotation(page, base, suffix, width, height, shot):
+async def check_rotation(page, base, suffix, width, height):
     await page.goto(f"{base}/?v18=1&debug=1{suffix}#/magazine")
     spread = page.locator(".v18-spread")
     for w, h, layout in ((width, height, "contents"), (height, width, "grid"), (width, height, "contents")):
@@ -66,8 +140,6 @@ async def check_rotation(page, base, suffix, width, height, shot):
             left = await page.locator(".v18-page-left").bounding_box()
             right = await page.locator(".v18-page-right").bounding_box()
             assert left and right and left["x"] + left["width"] <= right["x"], "spread columns must be side by side"
-            if shot:
-                await page.screenshot(path=shot)
 
 
 async def main(args):
@@ -83,10 +155,12 @@ async def main(args):
                     page = await context.new_page()
                     page.set_default_timeout(6500)
                     row = {"engine": engine, "grade": "read" if suffix else "default", "viewport": [width, height]}
-                    shot = args.shot if (engine, suffix, width, height) == ("webkit", "&grade=read", 390, 664) else None
+                    shot = args.shot if (engine, suffix, width, height) == ("chromium", "", 390, 844) else None
                     for name, check in (
+                        ("coldReturn", check_cold_return(page, args.url, suffix, shot)),
                         ("touch", check_navigation(page, args.url, suffix)),
-                        ("rotate", check_rotation(page, args.url, suffix, width, height, shot)),
+                        ("reader", check_reader_controls(page, args.url, suffix)),
+                        ("rotate", check_rotation(page, args.url, suffix, width, height)),
                     ):
                         try:
                             await check
@@ -98,12 +172,12 @@ async def main(args):
                     print(json.dumps(row, ensure_ascii=False), flush=True)
             await browser.close()
     args.out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    return all(row["touch"] == row["rotate"] == "PASS" for row in result)
+    return all(row[key] == "PASS" for row in result for key in ("coldReturn", "touch", "reader", "rotate"))
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--url", required=True, type=lambda url: url.rstrip("/"))
     parser.add_argument("--out", required=True, type=Path)
-    parser.add_argument("--shot", type=Path)
+    parser.add_argument("--shot", type=Path, help="save one screenshot after the cold return renders the study")
     raise SystemExit(0 if asyncio.run(main(parser.parse_args())) else 1)
