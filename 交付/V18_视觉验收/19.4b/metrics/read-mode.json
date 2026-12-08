@@ -1,0 +1,246 @@
+{
+ "verdict": "PASS",
+ "checks": {
+  "1440:noOverflowX": true,
+  "1440:touchTargets>=44": true,
+  "1440:contrastAA": true,
+  "1440:titleFocused": true,
+  "1440:fonts<=3": true,
+  "1440:noPageErrors": true,
+  "390:noOverflowX": true,
+  "390:touchTargets>=44": true,
+  "390:contrastAA": true,
+  "390:titleFocused": true,
+  "390:fonts<=3": true,
+  "390:noPageErrors": true,
+  "390:scrollAndFocusReturn": true,
+  "360:noOverflowX": true,
+  "360:touchTargets>=44": true,
+  "360:contrastAA": true,
+  "360:titleFocused": true,
+  "360:fonts<=3": true,
+  "360:noPageErrors": true,
+  "grade=read:0 WebGL contexts": true
+ },
+ "gradeRead": {
+  "webglContexts": 0,
+  "canvases": 1
+ },
+ "rows": [
+  {
+   "view": "1440",
+   "page": {
+    "low": [],
+    "images": [],
+    "small": [],
+    "texts": 143,
+    "controls": 48,
+    "overflowX": false,
+    "h1": "随意走走",
+    "focus": "v18-mag-title",
+    "canvases": 1,
+    "navigation": {
+     "boxes": [
+      {
+       "text": "书房",
+       "inside": true,
+       "hit": true
+      },
+      {
+       "text": "花房",
+       "inside": true,
+       "hit": true
+      },
+      {
+       "text": "人物档案馆",
+       "inside": true,
+       "hit": true
+      },
+      {
+       "text": "杂志",
+       "inside": true,
+       "hit": true
+      },
+      {
+       "text": "返回房间",
+       "inside": true,
+       "hit": true
+      }
+     ],
+     "navBottom": 100,
+     "titleTop": 156,
+     "overflow": 0
+    }
+   },
+   "faces": [
+    {
+     "family": "Noto Serif SC",
+     "custom": true,
+     "glyphs": 3909
+    },
+    {
+     "family": "V18 Mono",
+     "custom": true,
+     "glyphs": 204
+    },
+    {
+     "family": "V18 Display",
+     "custom": true,
+     "glyphs": 47
+    }
+   ],
+   "pageErrors": [],
+   "modes": [
+    "按栏目",
+    "按时间",
+    "散页"
+   ]
+  },
+  {
+   "view": "390",
+   "page": {
+    "low": [],
+    "images": [],
+    "small": [],
+    "texts": 144,
+    "controls": 48,
+    "overflowX": false,
+    "h1": "随意走走",
+    "focus": "v18-mag-title",
+    "canvases": 1,
+    "navigation": {
+     "boxes": [
+      {
+       "text": "书房",
+       "inside": true,
+       "hit": true
+      },
+      {
+       "text": "花房",
+       "inside": true,
+       "hit": true
+      },
+      {
+       "text": "人物档案馆",
+       "inside": true,
+       "hit": true
+      },
+      {
+       "text": "杂志",
+       "inside": true,
+       "hit": true
+      },
+      {
+       "text": "返回房间",
+       "inside": true,
+       "hit": true
+      }
+     ],
+     "navBottom": 109,
+     "titleTop": 165,
+     "overflow": 0
+    }
+   },
+   "faces": [
+    {
+     "family": "Noto Serif SC",
+     "custom": true,
+     "glyphs": 3919
+    },
+    {
+     "family": "V18 Mono",
+     "custom": true,
+     "glyphs": 204
+    },
+    {
+     "family": "V18 Display",
+     "custom": true,
+     "glyphs": 47
+    }
+   ],
+   "pageErrors": [],
+   "modes": [
+    "按栏目",
+    "按时间",
+    "散页"
+   ],
+   "returnToMagazine": {
+    "opened": "10.13此刻第一次小组 PPT",
+    "href": "#/content/C2-NOW-04",
+    "scrollBefore": 571,
+    "top": 571,
+    "focusHref": "#/content/C2-NOW-04",
+    "hash": "#/magazine"
+   }
+  },
+  {
+   "view": "360",
+   "page": {
+    "low": [],
+    "images": [],
+    "small": [],
+    "texts": 144,
+    "controls": 48,
+    "overflowX": false,
+    "h1": "随意走走",
+    "focus": "v18-mag-title",
+    "canvases": 1,
+    "navigation": {
+     "boxes": [
+      {
+       "text": "书房",
+       "inside": true,
+       "hit": true
+      },
+      {
+       "text": "花房",
+       "inside": true,
+       "hit": true
+      },
+      {
+       "text": "人物档案馆",
+       "inside": true,
+       "hit": true
+      },
+      {
+       "text": "杂志",
+       "inside": true,
+       "hit": true
+      },
+      {
+       "text": "返回房间",
+       "inside": true,
+       "hit": true
+      }
+     ],
+     "navBottom": 153,
+     "titleTop": 209,
+     "overflow": 0
+    }
+   },
+   "faces": [
+    {
+     "family": "Noto Serif SC",
+     "custom": true,
+     "glyphs": 3911
+    },
+    {
+     "family": "V18 Mono",
+     "custom": true,
+     "glyphs": 204
+    },
+    {
+     "family": "V18 Display",
+     "custom": true,
+     "glyphs": 47
+    }
+   ],
+   "pageErrors": [],
+   "modes": [
+    "按栏目",
+    "按时间",
+    "散页"
+   ]
+  }
+ ]
+}

@@ -64,6 +64,23 @@ html:is([data-period=dusk], [data-period=predawn]) .realm-colophon {
 .realm-reader { position: fixed; inset: 0; z-index: 5; background: var(--realm-paper); color: var(--realm-ink); padding: clamp(24px, 8vw, 100px); font-family: "V18 Reader Serif", "V18 Serif", "Songti SC", "Noto Serif CJK SC", SimSun, serif; }
 .realm-reader[data-read=true] { position: static; }
 .realm-reader a { color: inherit; display: inline-flex; align-items: center; min-height: 44px; }
+/* Protect the labels over the study still without moving the entries. */
+.realm-page[data-realm=study][data-interface=READ_2D]:not(:has(> .realm-reader)) .realm-menu nav form {
+  position: relative;
+  isolation: isolate;
+}
+.realm-page[data-realm=study][data-interface=READ_2D]:not(:has(> .realm-reader)) .realm-menu nav form::before {
+  content: "";
+  position: absolute;
+  inset: 7px -3px;
+  z-index: -1;
+  border-radius: 3px;
+  pointer-events: none;
+  background: #f7f1e3;
+}
+.realm-page[data-realm=study][data-interface=READ_2D]:not(:has(> .realm-reader)) .realm-menu nav button {
+  color: #2a2620;
+}
 @media (max-width: 760px) {
   .realm-page { --realm-inset: 7vw; }
   html:is([data-period=morning], [data-period=noon], [data-period=afternoon]) .realm-menu::before {

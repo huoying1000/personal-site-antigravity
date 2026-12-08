@@ -1,0 +1,1573 @@
+{
+ "elapsedSec": 189,
+ "summary": {
+  "stage": "19.4b",
+  "applicablePassed": 5,
+  "applicable": 5,
+  "classesTotal": 5,
+  "classesPassed": 5,
+  "classStatus": {
+   "no-webgl": "PASS",
+   "context-lost": "PASS",
+   "glb-texture-404": "PASS",
+   "audio-404": "PASS",
+   "manifest-404": "PASS"
+  },
+  "classes": {
+   "no-webgl": true,
+   "context-lost": true,
+   "glb-texture-404": true,
+   "audio-404": true,
+   "manifest-404": true
+  },
+  "notApplicable": {},
+  "notTriggered": [],
+  "verdict": "PASS",
+  "rule": "PASS = triggerSeen is True（严格布尔）+ 触发证据一致 + 回退断言通过；未触发、缺键、非布尔都不计通过；N/A 只限 NOT_APPLICABLE_BY_STAGE 列出的阶段与类",
+  "display": "5/5 适用项通过"
+ },
+ "rows": [
+  {
+   "fault": "no-webgl",
+   "label": "WebGL 不可用（拦截 getContext）",
+   "viewport": [
+    1440,
+    900,
+    1
+   ],
+   "requests404": [],
+   "pageErrors": [],
+   "requested": [
+    "desk.glb",
+    "plate-noon-wide.webp",
+    "book-noon-wide.webp",
+    "manifest.v1.json"
+   ],
+   "steps": {
+    "trigger": "route/init applied before navigation",
+    "hostState": "READ_ONLY",
+    "fault": {
+     "kind": "nowebgl",
+     "h1": "这台设备暂时看不了立体的房间，内容都在，换成纸本来读。",
+     "h1Visible": true,
+     "focus": "v18-fault-title",
+     "targets": [
+      {
+       "t": "开始阅读",
+       "w": 80,
+       "h": 44
+      }
+     ],
+     "overflowX": false,
+     "magazine": false,
+     "magTitleVisible": false,
+     "magFocus": false,
+     "hash": "#/study",
+     "textLen": 110,
+     "realmPage": true,
+     "tier": "true"
+    },
+    "operated": {
+     "kind": null,
+     "h1": null,
+     "h1Visible": false,
+     "focus": "v18-mag-title",
+     "targets": [],
+     "overflowX": false,
+     "magazine": true,
+     "magTitleVisible": true,
+     "magFocus": true,
+     "hash": "#/magazine",
+     "textLen": 2566,
+     "realmPage": true,
+     "tier": "true"
+    },
+    "returned": {
+     "kind": "nowebgl",
+     "h1": "这台设备暂时看不了立体的房间，内容都在，换成纸本来读。",
+     "h1Visible": true,
+     "focus": "v18-fault-title",
+     "targets": [
+      {
+       "t": "开始阅读",
+       "w": 80,
+       "h": 44
+      }
+     ],
+     "overflowX": false,
+     "magazine": false,
+     "magTitleVisible": false,
+     "magFocus": false,
+     "hash": "#/study",
+     "textLen": 110,
+     "realmPage": true,
+     "tier": "true"
+    }
+   },
+   "readableOk": true,
+   "operableOk": true,
+   "returnableOk": true,
+   "minTarget": 44,
+   "errors": 0,
+   "formalPage": true,
+   "triggerSeen": true,
+   "triggered": true,
+   "triggerEvidence": "getContext 拦截脚本已注入，宿主状态 READ_ONLY",
+   "status": "PASS"
+  },
+  {
+   "fault": "no-webgl",
+   "label": "WebGL 不可用（拦截 getContext）",
+   "viewport": [
+    390,
+    844,
+    3
+   ],
+   "requests404": [],
+   "pageErrors": [],
+   "requested": [
+    "desk.glb",
+    "plate-noon-narrow.webp",
+    "book-noon-narrow.webp",
+    "manifest.v1.json"
+   ],
+   "steps": {
+    "trigger": "route/init applied before navigation",
+    "hostState": "READ_ONLY",
+    "fault": {
+     "kind": "nowebgl",
+     "h1": "这台设备暂时看不了立体的房间，内容都在，换成纸本来读。",
+     "h1Visible": true,
+     "focus": "v18-fault-title",
+     "targets": [
+      {
+       "t": "开始阅读",
+       "w": 80,
+       "h": 44
+      }
+     ],
+     "overflowX": false,
+     "magazine": false,
+     "magTitleVisible": false,
+     "magFocus": false,
+     "hash": "#/study",
+     "textLen": 110,
+     "realmPage": true,
+     "tier": "true"
+    },
+    "operated": {
+     "kind": null,
+     "h1": null,
+     "h1Visible": false,
+     "focus": "v18-mag-title",
+     "targets": [],
+     "overflowX": false,
+     "magazine": true,
+     "magTitleVisible": true,
+     "magFocus": true,
+     "hash": "#/magazine",
+     "textLen": 2583,
+     "realmPage": true,
+     "tier": "true"
+    },
+    "returned": {
+     "kind": "nowebgl",
+     "h1": "这台设备暂时看不了立体的房间，内容都在，换成纸本来读。",
+     "h1Visible": true,
+     "focus": "v18-fault-title",
+     "targets": [
+      {
+       "t": "开始阅读",
+       "w": 80,
+       "h": 44
+      }
+     ],
+     "overflowX": false,
+     "magazine": false,
+     "magTitleVisible": false,
+     "magFocus": false,
+     "hash": "#/study",
+     "textLen": 110,
+     "realmPage": true,
+     "tier": "true"
+    }
+   },
+   "readableOk": true,
+   "operableOk": true,
+   "returnableOk": true,
+   "minTarget": 44,
+   "errors": 0,
+   "formalPage": true,
+   "triggerSeen": true,
+   "triggered": true,
+   "triggerEvidence": "getContext 拦截脚本已注入，宿主状态 READ_ONLY",
+   "status": "PASS"
+  },
+  {
+   "fault": "context-lost",
+   "label": "WEBGL_lose_context.loseContext()",
+   "viewport": [
+    1440,
+    900,
+    1
+   ],
+   "requests404": [],
+   "pageErrors": [],
+   "requested": [
+    "desk.glb",
+    "plate-noon-wide.webp",
+    "book-noon-wide.webp",
+    "manifest.v1.json",
+    "desk.glb",
+    "plate-noon-wide.webp",
+    "book-noon-wide.webp"
+   ],
+   "steps": {
+    "trigger": "loseContext() called",
+    "hostState": "READ_ONLY",
+    "fault": {
+     "kind": "contextlost",
+     "h1": "画面刚刚停了一下，你看到的内容都还在。",
+     "h1Visible": true,
+     "focus": "v18-fault-title",
+     "targets": [
+      {
+       "t": "重试 3D",
+       "w": 72.078125,
+       "h": 44
+      },
+      {
+       "t": "继续阅读",
+       "w": 80,
+       "h": 44
+      }
+     ],
+     "overflowX": false,
+     "magazine": false,
+     "magTitleVisible": false,
+     "magFocus": false,
+     "hash": "#/study",
+     "textLen": 108,
+     "realmPage": true,
+     "tier": "true"
+    },
+    "operated": {
+     "kind": null,
+     "h1": null,
+     "h1Visible": false,
+     "focus": "v18-mag-title",
+     "targets": [],
+     "overflowX": false,
+     "magazine": true,
+     "magTitleVisible": true,
+     "magFocus": true,
+     "hash": "#/magazine",
+     "textLen": 2566,
+     "realmPage": true,
+     "tier": "true"
+    },
+    "returned": {
+     "kind": "contextlost",
+     "h1": "画面刚刚停了一下，你看到的内容都还在。",
+     "h1Visible": true,
+     "focus": "v18-fault-title",
+     "targets": [
+      {
+       "t": "重试 3D",
+       "w": 72.078125,
+       "h": 44
+      },
+      {
+       "t": "继续阅读",
+       "w": 80,
+       "h": 44
+      }
+     ],
+     "overflowX": false,
+     "magazine": false,
+     "magTitleVisible": false,
+     "magFocus": false,
+     "hash": "#/study",
+     "textLen": 108,
+     "realmPage": true,
+     "tier": "true"
+    },
+    "retry": {
+     "action": "retry3d",
+     "hostState": "LIVE_IDLE",
+     "page": {
+      "kind": null,
+      "h1": null,
+      "h1Visible": false,
+      "focus": "BODY",
+      "targets": [],
+      "overflowX": false,
+      "magazine": false,
+      "magTitleVisible": false,
+      "magFocus": false,
+      "hash": "#/study",
+      "textLen": 88,
+      "realmPage": true,
+      "tier": null
+     }
+    }
+   },
+   "readableOk": true,
+   "operableOk": true,
+   "returnableOk": true,
+   "minTarget": 44,
+   "errors": 0,
+   "formalPage": true,
+   "triggerSeen": true,
+   "triggered": true,
+   "triggerEvidence": "WEBGL_lose_context: loseContext() called",
+   "status": "PASS"
+  },
+  {
+   "fault": "context-lost",
+   "label": "WEBGL_lose_context.loseContext()",
+   "viewport": [
+    390,
+    844,
+    3
+   ],
+   "requests404": [],
+   "pageErrors": [],
+   "requested": [
+    "desk.glb",
+    "plate-noon-narrow.webp",
+    "book-noon-narrow.webp",
+    "manifest.v1.json",
+    "desk.glb",
+    "plate-noon-narrow.webp",
+    "book-noon-narrow.webp"
+   ],
+   "steps": {
+    "trigger": "loseContext() called",
+    "hostState": "READ_ONLY",
+    "fault": {
+     "kind": "contextlost",
+     "h1": "画面刚刚停了一下，你看到的内容都还在。",
+     "h1Visible": true,
+     "focus": "v18-fault-title",
+     "targets": [
+      {
+       "t": "重试 3D",
+       "w": 72.078125,
+       "h": 44
+      },
+      {
+       "t": "继续阅读",
+       "w": 80,
+       "h": 44
+      }
+     ],
+     "overflowX": false,
+     "magazine": false,
+     "magTitleVisible": false,
+     "magFocus": false,
+     "hash": "#/study",
+     "textLen": 108,
+     "realmPage": true,
+     "tier": "true"
+    },
+    "operated": {
+     "kind": null,
+     "h1": null,
+     "h1Visible": false,
+     "focus": "v18-mag-title",
+     "targets": [],
+     "overflowX": false,
+     "magazine": true,
+     "magTitleVisible": true,
+     "magFocus": true,
+     "hash": "#/magazine",
+     "textLen": 2583,
+     "realmPage": true,
+     "tier": "true"
+    },
+    "returned": {
+     "kind": "contextlost",
+     "h1": "画面刚刚停了一下，你看到的内容都还在。",
+     "h1Visible": true,
+     "focus": "v18-fault-title",
+     "targets": [
+      {
+       "t": "重试 3D",
+       "w": 72.078125,
+       "h": 44
+      },
+      {
+       "t": "继续阅读",
+       "w": 80,
+       "h": 44
+      }
+     ],
+     "overflowX": false,
+     "magazine": false,
+     "magTitleVisible": false,
+     "magFocus": false,
+     "hash": "#/study",
+     "textLen": 108,
+     "realmPage": true,
+     "tier": "true"
+    },
+    "retry": {
+     "action": "retry3d",
+     "hostState": "LIVE_IDLE",
+     "page": {
+      "kind": null,
+      "h1": null,
+      "h1Visible": false,
+      "focus": "BODY",
+      "targets": [],
+      "overflowX": false,
+      "magazine": false,
+      "magTitleVisible": false,
+      "magFocus": false,
+      "hash": "#/study",
+      "textLen": 88,
+      "realmPage": true,
+      "tier": null
+     }
+    }
+   },
+   "readableOk": true,
+   "operableOk": true,
+   "returnableOk": true,
+   "minTarget": 44,
+   "errors": 0,
+   "formalPage": true,
+   "triggerSeen": true,
+   "triggered": true,
+   "triggerEvidence": "WEBGL_lose_context: loseContext() called",
+   "status": "PASS"
+  },
+  {
+   "fault": "glb-404",
+   "label": "GLB 404",
+   "viewport": [
+    1440,
+    900,
+    1
+   ],
+   "requests404": [
+    "desk.glb",
+    "desk.glb"
+   ],
+   "pageErrors": [],
+   "requested": [
+    "desk.glb",
+    "plate-noon-wide.webp",
+    "book-noon-wide.webp",
+    "manifest.v1.json",
+    "desk.glb",
+    "plate-noon-wide.webp",
+    "book-noon-wide.webp"
+   ],
+   "steps": {
+    "trigger": "route/init applied before navigation",
+    "hostState": "READ_ONLY",
+    "fault": {
+     "kind": "assets404",
+     "h1": "这个房间的东西没有送到，先看纸本版吧。",
+     "h1Visible": true,
+     "focus": "v18-fault-title",
+     "targets": [
+      {
+       "t": "继续阅读",
+       "w": 80,
+       "h": 44
+      },
+      {
+       "t": "再试一次",
+       "w": 80,
+       "h": 44
+      }
+     ],
+     "overflowX": false,
+     "magazine": false,
+     "magTitleVisible": false,
+     "magFocus": false,
+     "hash": "#/study",
+     "textLen": 107,
+     "realmPage": true,
+     "tier": "true"
+    },
+    "operated": {
+     "kind": null,
+     "h1": null,
+     "h1Visible": false,
+     "focus": "v18-mag-title",
+     "targets": [],
+     "overflowX": false,
+     "magazine": true,
+     "magTitleVisible": true,
+     "magFocus": true,
+     "hash": "#/magazine",
+     "textLen": 2566,
+     "realmPage": true,
+     "tier": "true"
+    },
+    "returned": {
+     "kind": "assets404",
+     "h1": "这个房间的东西没有送到，先看纸本版吧。",
+     "h1Visible": true,
+     "focus": "v18-fault-title",
+     "targets": [
+      {
+       "t": "继续阅读",
+       "w": 80,
+       "h": 44
+      },
+      {
+       "t": "再试一次",
+       "w": 80,
+       "h": 44
+      }
+     ],
+     "overflowX": false,
+     "magazine": false,
+     "magTitleVisible": false,
+     "magFocus": false,
+     "hash": "#/study",
+     "textLen": 107,
+     "realmPage": true,
+     "tier": "true"
+    },
+    "retry": {
+     "action": "retry",
+     "hostState": "READ_ONLY",
+     "page": {
+      "kind": "assets404",
+      "h1": "这个房间的东西没有送到，先看纸本版吧。",
+      "h1Visible": true,
+      "focus": "v18-fault-title",
+      "targets": [
+       {
+        "t": "继续阅读",
+        "w": 80,
+        "h": 44
+       },
+       {
+        "t": "再试一次",
+        "w": 80,
+        "h": 44
+       }
+      ],
+      "overflowX": false,
+      "magazine": false,
+      "magTitleVisible": false,
+      "magFocus": false,
+      "hash": "#/study",
+      "textLen": 107,
+      "realmPage": true,
+      "tier": "true"
+     }
+    }
+   },
+   "readableOk": true,
+   "operableOk": true,
+   "returnableOk": true,
+   "minTarget": 44,
+   "errors": 0,
+   "formalPage": true,
+   "triggerSeen": true,
+   "triggered": true,
+   "triggerEvidence": "404 实际命中 desk.glb, desk.glb",
+   "status": "PASS"
+  },
+  {
+   "fault": "glb-404",
+   "label": "GLB 404",
+   "viewport": [
+    390,
+    844,
+    3
+   ],
+   "requests404": [
+    "desk.glb",
+    "desk.glb"
+   ],
+   "pageErrors": [],
+   "requested": [
+    "desk.glb",
+    "plate-noon-narrow.webp",
+    "book-noon-narrow.webp",
+    "manifest.v1.json",
+    "desk.glb",
+    "plate-noon-narrow.webp",
+    "book-noon-narrow.webp"
+   ],
+   "steps": {
+    "trigger": "route/init applied before navigation",
+    "hostState": "READ_ONLY",
+    "fault": {
+     "kind": "assets404",
+     "h1": "这个房间的东西没有送到，先看纸本版吧。",
+     "h1Visible": true,
+     "focus": "v18-fault-title",
+     "targets": [
+      {
+       "t": "继续阅读",
+       "w": 80,
+       "h": 44
+      },
+      {
+       "t": "再试一次",
+       "w": 80,
+       "h": 44
+      }
+     ],
+     "overflowX": false,
+     "magazine": false,
+     "magTitleVisible": false,
+     "magFocus": false,
+     "hash": "#/study",
+     "textLen": 107,
+     "realmPage": true,
+     "tier": "true"
+    },
+    "operated": {
+     "kind": null,
+     "h1": null,
+     "h1Visible": false,
+     "focus": "v18-mag-title",
+     "targets": [],
+     "overflowX": false,
+     "magazine": true,
+     "magTitleVisible": true,
+     "magFocus": true,
+     "hash": "#/magazine",
+     "textLen": 2583,
+     "realmPage": true,
+     "tier": "true"
+    },
+    "returned": {
+     "kind": "assets404",
+     "h1": "这个房间的东西没有送到，先看纸本版吧。",
+     "h1Visible": true,
+     "focus": "v18-fault-title",
+     "targets": [
+      {
+       "t": "继续阅读",
+       "w": 80,
+       "h": 44
+      },
+      {
+       "t": "再试一次",
+       "w": 80,
+       "h": 44
+      }
+     ],
+     "overflowX": false,
+     "magazine": false,
+     "magTitleVisible": false,
+     "magFocus": false,
+     "hash": "#/study",
+     "textLen": 107,
+     "realmPage": true,
+     "tier": "true"
+    },
+    "retry": {
+     "action": "retry",
+     "hostState": "READ_ONLY",
+     "page": {
+      "kind": "assets404",
+      "h1": "这个房间的东西没有送到，先看纸本版吧。",
+      "h1Visible": true,
+      "focus": "v18-fault-title",
+      "targets": [
+       {
+        "t": "继续阅读",
+        "w": 80,
+        "h": 44
+       },
+       {
+        "t": "再试一次",
+        "w": 80,
+        "h": 44
+       }
+      ],
+      "overflowX": false,
+      "magazine": false,
+      "magTitleVisible": false,
+      "magFocus": false,
+      "hash": "#/study",
+      "textLen": 107,
+      "realmPage": true,
+      "tier": "true"
+     }
+    }
+   },
+   "readableOk": true,
+   "operableOk": true,
+   "returnableOk": true,
+   "minTarget": 44,
+   "errors": 0,
+   "formalPage": true,
+   "triggerSeen": true,
+   "triggered": true,
+   "triggerEvidence": "404 实际命中 desk.glb, desk.glb",
+   "status": "PASS"
+  },
+  {
+   "fault": "texture-404",
+   "label": "贴图 404",
+   "viewport": [
+    1440,
+    900,
+    1
+   ],
+   "requests404": [
+    "plate-noon-wide.webp",
+    "book-noon-wide.webp",
+    "plate-noon-wide.webp",
+    "book-noon-wide.webp"
+   ],
+   "pageErrors": [],
+   "requested": [
+    "desk.glb",
+    "plate-noon-wide.webp",
+    "book-noon-wide.webp",
+    "manifest.v1.json",
+    "desk.glb",
+    "plate-noon-wide.webp",
+    "book-noon-wide.webp"
+   ],
+   "steps": {
+    "trigger": "route/init applied before navigation",
+    "hostState": "READ_ONLY",
+    "fault": {
+     "kind": "assets404",
+     "h1": "这个房间的东西没有送到，先看纸本版吧。",
+     "h1Visible": true,
+     "focus": "v18-fault-title",
+     "targets": [
+      {
+       "t": "继续阅读",
+       "w": 80,
+       "h": 44
+      },
+      {
+       "t": "再试一次",
+       "w": 80,
+       "h": 44
+      }
+     ],
+     "overflowX": false,
+     "magazine": false,
+     "magTitleVisible": false,
+     "magFocus": false,
+     "hash": "#/study",
+     "textLen": 107,
+     "realmPage": true,
+     "tier": "true"
+    },
+    "operated": {
+     "kind": null,
+     "h1": null,
+     "h1Visible": false,
+     "focus": "v18-mag-title",
+     "targets": [],
+     "overflowX": false,
+     "magazine": true,
+     "magTitleVisible": true,
+     "magFocus": true,
+     "hash": "#/magazine",
+     "textLen": 2566,
+     "realmPage": true,
+     "tier": "true"
+    },
+    "returned": {
+     "kind": "assets404",
+     "h1": "这个房间的东西没有送到，先看纸本版吧。",
+     "h1Visible": true,
+     "focus": "v18-fault-title",
+     "targets": [
+      {
+       "t": "继续阅读",
+       "w": 80,
+       "h": 44
+      },
+      {
+       "t": "再试一次",
+       "w": 80,
+       "h": 44
+      }
+     ],
+     "overflowX": false,
+     "magazine": false,
+     "magTitleVisible": false,
+     "magFocus": false,
+     "hash": "#/study",
+     "textLen": 107,
+     "realmPage": true,
+     "tier": "true"
+    },
+    "retry": {
+     "action": "retry",
+     "hostState": "READ_ONLY",
+     "page": {
+      "kind": "assets404",
+      "h1": "这个房间的东西没有送到，先看纸本版吧。",
+      "h1Visible": true,
+      "focus": "v18-fault-title",
+      "targets": [
+       {
+        "t": "继续阅读",
+        "w": 80,
+        "h": 44
+       },
+       {
+        "t": "再试一次",
+        "w": 80,
+        "h": 44
+       }
+      ],
+      "overflowX": false,
+      "magazine": false,
+      "magTitleVisible": false,
+      "magFocus": false,
+      "hash": "#/study",
+      "textLen": 107,
+      "realmPage": true,
+      "tier": "true"
+     }
+    }
+   },
+   "readableOk": true,
+   "operableOk": true,
+   "returnableOk": true,
+   "minTarget": 44,
+   "errors": 0,
+   "formalPage": true,
+   "triggerSeen": true,
+   "triggered": true,
+   "triggerEvidence": "404 实际命中 plate-noon-wide.webp, book-noon-wide.webp, plate-noon-wide.webp, book-noon-wide.webp",
+   "status": "PASS"
+  },
+  {
+   "fault": "texture-404",
+   "label": "贴图 404",
+   "viewport": [
+    390,
+    844,
+    3
+   ],
+   "requests404": [
+    "plate-noon-narrow.webp",
+    "book-noon-narrow.webp",
+    "plate-noon-narrow.webp",
+    "book-noon-narrow.webp"
+   ],
+   "pageErrors": [],
+   "requested": [
+    "desk.glb",
+    "plate-noon-narrow.webp",
+    "book-noon-narrow.webp",
+    "manifest.v1.json",
+    "desk.glb",
+    "plate-noon-narrow.webp",
+    "book-noon-narrow.webp"
+   ],
+   "steps": {
+    "trigger": "route/init applied before navigation",
+    "hostState": "READ_ONLY",
+    "fault": {
+     "kind": "assets404",
+     "h1": "这个房间的东西没有送到，先看纸本版吧。",
+     "h1Visible": true,
+     "focus": "v18-fault-title",
+     "targets": [
+      {
+       "t": "继续阅读",
+       "w": 80,
+       "h": 44
+      },
+      {
+       "t": "再试一次",
+       "w": 80,
+       "h": 44
+      }
+     ],
+     "overflowX": false,
+     "magazine": false,
+     "magTitleVisible": false,
+     "magFocus": false,
+     "hash": "#/study",
+     "textLen": 107,
+     "realmPage": true,
+     "tier": "true"
+    },
+    "operated": {
+     "kind": null,
+     "h1": null,
+     "h1Visible": false,
+     "focus": "v18-mag-title",
+     "targets": [],
+     "overflowX": false,
+     "magazine": true,
+     "magTitleVisible": true,
+     "magFocus": true,
+     "hash": "#/magazine",
+     "textLen": 2583,
+     "realmPage": true,
+     "tier": "true"
+    },
+    "returned": {
+     "kind": "assets404",
+     "h1": "这个房间的东西没有送到，先看纸本版吧。",
+     "h1Visible": true,
+     "focus": "v18-fault-title",
+     "targets": [
+      {
+       "t": "继续阅读",
+       "w": 80,
+       "h": 44
+      },
+      {
+       "t": "再试一次",
+       "w": 80,
+       "h": 44
+      }
+     ],
+     "overflowX": false,
+     "magazine": false,
+     "magTitleVisible": false,
+     "magFocus": false,
+     "hash": "#/study",
+     "textLen": 107,
+     "realmPage": true,
+     "tier": "true"
+    },
+    "retry": {
+     "action": "retry",
+     "hostState": "READ_ONLY",
+     "page": {
+      "kind": "assets404",
+      "h1": "这个房间的东西没有送到，先看纸本版吧。",
+      "h1Visible": true,
+      "focus": "v18-fault-title",
+      "targets": [
+       {
+        "t": "继续阅读",
+        "w": 80,
+        "h": 44
+       },
+       {
+        "t": "再试一次",
+        "w": 80,
+        "h": 44
+       }
+      ],
+      "overflowX": false,
+      "magazine": false,
+      "magTitleVisible": false,
+      "magFocus": false,
+      "hash": "#/study",
+      "textLen": 107,
+      "realmPage": true,
+      "tier": "true"
+     }
+    }
+   },
+   "readableOk": true,
+   "operableOk": true,
+   "returnableOk": true,
+   "minTarget": 44,
+   "errors": 0,
+   "formalPage": true,
+   "triggerSeen": true,
+   "triggered": true,
+   "triggerEvidence": "404 实际命中 plate-noon-narrow.webp, book-noon-narrow.webp, plate-noon-narrow.webp, book-noon-narrow.webp",
+   "status": "PASS"
+  },
+  {
+   "fault": "audio-404",
+   "label": "音频 404",
+   "viewport": [
+    1440,
+    900,
+    1
+   ],
+   "requests404": [
+    "wood-desk-loop-D8hLEYQu.mp3"
+   ],
+   "pageErrors": [],
+   "requested": [],
+   "steps": {
+    "legacyAudio": {
+     "before": {
+      "entries": [
+       {
+        "t": "story",
+        "w": 404.03125,
+        "h": 64
+       },
+       {
+        "t": "people",
+        "w": 404.03125,
+        "h": 64
+       },
+       {
+        "t": "work",
+        "w": 404.046875,
+        "h": 64
+       }
+      ],
+      "sound": [
+       "开启声音"
+      ],
+      "url": "http://127.0.0.1:4398/",
+      "textLen": 114
+     },
+     "after": {
+      "entries": [
+       {
+        "t": "story",
+        "w": 404.03125,
+        "h": 64
+       },
+       {
+        "t": "people",
+        "w": 404.03125,
+        "h": 64
+       },
+       {
+        "t": "work",
+        "w": 404.046875,
+        "h": 64
+       }
+      ],
+      "sound": [
+       "声音",
+       "重试声音"
+      ],
+      "url": "http://127.0.0.1:4398/",
+      "textLen": 286
+     },
+     "toggle": {
+      "title": "声音暂时不可用",
+      "ariaDisabled": "true"
+     },
+     "operated": "http://127.0.0.1:4398/#space=%E4%B8%80%E8%B5%B7%E8%B5%B0%E8%BF%87",
+     "returned": "http://127.0.0.1:4398/",
+     "readableOk": true,
+     "operableOk": true,
+     "returnableOk": true,
+     "minTarget": 64,
+     "triggerSeen": true
+    }
+   },
+   "readableOk": true,
+   "operableOk": true,
+   "returnableOk": true,
+   "minTarget": 64,
+   "triggerSeen": true,
+   "errors": 0,
+   "formalPage": true,
+   "triggered": true,
+   "triggerEvidence": "404 实际命中 wood-desk-loop-D8hLEYQu.mp3",
+   "status": "PASS"
+  },
+  {
+   "fault": "audio-404",
+   "label": "音频 404",
+   "viewport": [
+    390,
+    844,
+    3
+   ],
+   "requests404": [
+    "wood-desk-loop-D8hLEYQu.mp3"
+   ],
+   "pageErrors": [],
+   "requested": [],
+   "steps": {
+    "legacyAudio": {
+     "before": {
+      "entries": [
+       {
+        "t": "story",
+        "w": 362,
+        "h": 54
+       },
+       {
+        "t": "people",
+        "w": 362,
+        "h": 54
+       },
+       {
+        "t": "work",
+        "w": 362,
+        "h": 54
+       }
+      ],
+      "sound": [
+       "开启声音"
+      ],
+      "url": "http://127.0.0.1:4398/",
+      "textLen": 114
+     },
+     "after": {
+      "entries": [
+       {
+        "t": "story",
+        "w": 362,
+        "h": 54
+       },
+       {
+        "t": "people",
+        "w": 362,
+        "h": 54
+       },
+       {
+        "t": "work",
+        "w": 362,
+        "h": 54
+       }
+      ],
+      "sound": [
+       "声音",
+       "重试声音"
+      ],
+      "url": "http://127.0.0.1:4398/",
+      "textLen": 286
+     },
+     "toggle": {
+      "title": "声音暂时不可用",
+      "ariaDisabled": "true"
+     },
+     "operated": "http://127.0.0.1:4398/#space=%E4%B8%80%E8%B5%B7%E8%B5%B0%E8%BF%87",
+     "returned": "http://127.0.0.1:4398/",
+     "readableOk": true,
+     "operableOk": true,
+     "returnableOk": true,
+     "minTarget": 54,
+     "triggerSeen": true
+    }
+   },
+   "readableOk": true,
+   "operableOk": true,
+   "returnableOk": true,
+   "minTarget": 54,
+   "triggerSeen": true,
+   "errors": 0,
+   "formalPage": true,
+   "triggered": true,
+   "triggerEvidence": "404 实际命中 wood-desk-loop-D8hLEYQu.mp3",
+   "status": "PASS"
+  },
+  {
+   "fault": "manifest-404",
+   "label": "pack:sync manifest.v1.json 404",
+   "viewport": [
+    1440,
+    900,
+    1
+   ],
+   "requests404": [
+    "manifest.v1.json",
+    "manifest.v1.json",
+    "manifest.v1.json"
+   ],
+   "pageErrors": [],
+   "requested": [
+    "desk.glb",
+    "plate-noon-wide.webp",
+    "book-noon-wide.webp",
+    "manifest.v1.json",
+    "desk.glb",
+    "plate-noon-wide.webp",
+    "book-noon-wide.webp",
+    "manifest.v1.json",
+    "manifest.v1.json"
+   ],
+   "steps": {
+    "trigger": "route/init applied before navigation",
+    "hostState": "READ_ONLY",
+    "fault": {
+     "kind": "manifest404",
+     "h1": "目录没有加载出来，先从这几篇读起。",
+     "h1Visible": true,
+     "focus": "v18-fault-title",
+     "targets": [
+      {
+       "t": "此刻开学一个月，数学课从坐满",
+       "w": 578,
+       "h": 73
+      },
+      {
+       "t": "思想喜欢实验，也害怕达不到薪",
+       "w": 578,
+       "h": 73
+      },
+      {
+       "t": "旅行与城市8 月 23 日：",
+       "w": 578,
+       "h": 73
+      },
+      {
+       "t": "再试一次",
+       "w": 80,
+       "h": 44
+      }
+     ],
+     "overflowX": false,
+     "magazine": false,
+     "magTitleVisible": false,
+     "magFocus": false,
+     "hash": "#/study",
+     "textLen": 161,
+     "realmPage": true,
+     "tier": "true"
+    },
+    "operated": {
+     "kind": null,
+     "h1": null,
+     "h1Visible": false,
+     "focus": "H1",
+     "targets": [],
+     "overflowX": false,
+     "magazine": false,
+     "magTitleVisible": false,
+     "magFocus": false,
+     "hash": "#/content/C2-NOW-02",
+     "textLen": 639,
+     "realmPage": true,
+     "tier": null
+    },
+    "returned": {
+     "kind": "manifest404",
+     "h1": "目录没有加载出来，先从这几篇读起。",
+     "h1Visible": true,
+     "focus": "v18-fault-title",
+     "targets": [
+      {
+       "t": "此刻开学一个月，数学课从坐满",
+       "w": 578,
+       "h": 73
+      },
+      {
+       "t": "思想喜欢实验，也害怕达不到薪",
+       "w": 578,
+       "h": 73
+      },
+      {
+       "t": "旅行与城市8 月 23 日：",
+       "w": 578,
+       "h": 73
+      },
+      {
+       "t": "再试一次",
+       "w": 80,
+       "h": 44
+      }
+     ],
+     "overflowX": false,
+     "magazine": false,
+     "magTitleVisible": false,
+     "magFocus": false,
+     "hash": "#/study",
+     "textLen": 161,
+     "realmPage": true,
+     "tier": "true"
+    },
+    "returnedLater": {
+     "kind": "manifest404",
+     "h1": "目录没有加载出来，先从这几篇读起。",
+     "h1Visible": true,
+     "focus": "v18-fault-title",
+     "targets": [
+      {
+       "t": "此刻开学一个月，数学课从坐满",
+       "w": 578,
+       "h": 73
+      },
+      {
+       "t": "思想喜欢实验，也害怕达不到薪",
+       "w": 578,
+       "h": 73
+      },
+      {
+       "t": "旅行与城市8 月 23 日：",
+       "w": 578,
+       "h": 73
+      },
+      {
+       "t": "再试一次",
+       "w": 80,
+       "h": 44
+      }
+     ],
+     "overflowX": false,
+     "magazine": false,
+     "magTitleVisible": false,
+     "magFocus": false,
+     "hash": "#/study",
+     "textLen": 161,
+     "realmPage": true,
+     "tier": "true"
+    },
+    "retry": {
+     "action": "retry",
+     "hostState": "READ_ONLY",
+     "page": {
+      "kind": "manifest404",
+      "h1": "目录没有加载出来，先从这几篇读起。",
+      "h1Visible": true,
+      "focus": "BUTTON",
+      "targets": [
+       {
+        "t": "此刻开学一个月，数学课从坐满",
+        "w": 578,
+        "h": 73
+       },
+       {
+        "t": "思想喜欢实验，也害怕达不到薪",
+        "w": 578,
+        "h": 73
+       },
+       {
+        "t": "旅行与城市8 月 23 日：",
+        "w": 578,
+        "h": 73
+       },
+       {
+        "t": "再试一次",
+        "w": 80,
+        "h": 44
+       }
+      ],
+      "overflowX": false,
+      "magazine": false,
+      "magTitleVisible": false,
+      "magFocus": false,
+      "hash": "#/study",
+      "textLen": 161,
+      "realmPage": true,
+      "tier": "true"
+     }
+    }
+   },
+   "readableOk": true,
+   "operableOk": true,
+   "returnableOk": true,
+   "minTarget": 44,
+   "errors": 0,
+   "formalPage": true,
+   "triggerSeen": true,
+   "requestedAtRuntime": true,
+   "note": "19.4b formal page: main.jsx requests packs/manifest.v1.json after the host mounts; the 404 is answered by this run and the page lands on faults.manifest404.",
+   "triggered": true,
+   "triggerEvidence": "404 实际命中 manifest.v1.json, manifest.v1.json, manifest.v1.json",
+   "status": "PASS"
+  },
+  {
+   "fault": "manifest-404",
+   "label": "pack:sync manifest.v1.json 404",
+   "viewport": [
+    390,
+    844,
+    3
+   ],
+   "requests404": [
+    "manifest.v1.json",
+    "manifest.v1.json",
+    "manifest.v1.json"
+   ],
+   "pageErrors": [],
+   "requested": [
+    "desk.glb",
+    "plate-noon-narrow.webp",
+    "book-noon-narrow.webp",
+    "manifest.v1.json",
+    "desk.glb",
+    "plate-noon-narrow.webp",
+    "book-noon-narrow.webp",
+    "manifest.v1.json",
+    "manifest.v1.json"
+   ],
+   "steps": {
+    "trigger": "route/init applied before navigation",
+    "hostState": "READ_ONLY",
+    "fault": {
+     "kind": "manifest404",
+     "h1": "目录没有加载出来，先从这几篇读起。",
+     "h1Visible": true,
+     "focus": "v18-fault-title",
+     "targets": [
+      {
+       "t": "此刻开学一个月，数学课从坐满",
+       "w": 350,
+       "h": 73
+      },
+      {
+       "t": "思想喜欢实验，也害怕达不到薪",
+       "w": 350,
+       "h": 73
+      },
+      {
+       "t": "旅行与城市8 月 23 日：",
+       "w": 350,
+       "h": 73
+      },
+      {
+       "t": "再试一次",
+       "w": 80,
+       "h": 44
+      }
+     ],
+     "overflowX": false,
+     "magazine": false,
+     "magTitleVisible": false,
+     "magFocus": false,
+     "hash": "#/study",
+     "textLen": 161,
+     "realmPage": true,
+     "tier": "true"
+    },
+    "operated": {
+     "kind": null,
+     "h1": null,
+     "h1Visible": false,
+     "focus": "H1",
+     "targets": [],
+     "overflowX": false,
+     "magazine": false,
+     "magTitleVisible": false,
+     "magFocus": false,
+     "hash": "#/content/C2-NOW-02",
+     "textLen": 614,
+     "realmPage": true,
+     "tier": null
+    },
+    "returned": {
+     "kind": "manifest404",
+     "h1": "目录没有加载出来，先从这几篇读起。",
+     "h1Visible": true,
+     "focus": "v18-fault-title",
+     "targets": [
+      {
+       "t": "此刻开学一个月，数学课从坐满",
+       "w": 350,
+       "h": 73
+      },
+      {
+       "t": "思想喜欢实验，也害怕达不到薪",
+       "w": 350,
+       "h": 73
+      },
+      {
+       "t": "旅行与城市8 月 23 日：",
+       "w": 350,
+       "h": 73
+      },
+      {
+       "t": "再试一次",
+       "w": 80,
+       "h": 44
+      }
+     ],
+     "overflowX": false,
+     "magazine": false,
+     "magTitleVisible": false,
+     "magFocus": false,
+     "hash": "#/study",
+     "textLen": 161,
+     "realmPage": true,
+     "tier": "true"
+    },
+    "returnedLater": {
+     "kind": "manifest404",
+     "h1": "目录没有加载出来，先从这几篇读起。",
+     "h1Visible": true,
+     "focus": "v18-fault-title",
+     "targets": [
+      {
+       "t": "此刻开学一个月，数学课从坐满",
+       "w": 350,
+       "h": 73
+      },
+      {
+       "t": "思想喜欢实验，也害怕达不到薪",
+       "w": 350,
+       "h": 73
+      },
+      {
+       "t": "旅行与城市8 月 23 日：",
+       "w": 350,
+       "h": 73
+      },
+      {
+       "t": "再试一次",
+       "w": 80,
+       "h": 44
+      }
+     ],
+     "overflowX": false,
+     "magazine": false,
+     "magTitleVisible": false,
+     "magFocus": false,
+     "hash": "#/study",
+     "textLen": 161,
+     "realmPage": true,
+     "tier": "true"
+    },
+    "retry": {
+     "action": "retry",
+     "hostState": "READ_ONLY",
+     "page": {
+      "kind": "manifest404",
+      "h1": "目录没有加载出来，先从这几篇读起。",
+      "h1Visible": true,
+      "focus": "BUTTON",
+      "targets": [
+       {
+        "t": "此刻开学一个月，数学课从坐满",
+        "w": 350,
+        "h": 73
+       },
+       {
+        "t": "思想喜欢实验，也害怕达不到薪",
+        "w": 350,
+        "h": 73
+       },
+       {
+        "t": "旅行与城市8 月 23 日：",
+        "w": 350,
+        "h": 73
+       },
+       {
+        "t": "再试一次",
+        "w": 80,
+        "h": 44
+       }
+      ],
+      "overflowX": false,
+      "magazine": false,
+      "magTitleVisible": false,
+      "magFocus": false,
+      "hash": "#/study",
+      "textLen": 161,
+      "realmPage": true,
+      "tier": "true"
+     }
+    }
+   },
+   "readableOk": true,
+   "operableOk": true,
+   "returnableOk": true,
+   "minTarget": 44,
+   "errors": 0,
+   "formalPage": true,
+   "triggerSeen": true,
+   "requestedAtRuntime": true,
+   "note": "19.4b formal page: main.jsx requests packs/manifest.v1.json after the host mounts; the 404 is answered by this run and the page lands on faults.manifest404.",
+   "triggered": true,
+   "triggerEvidence": "404 实际命中 manifest.v1.json, manifest.v1.json, manifest.v1.json",
+   "status": "PASS"
+  }
+ ]
+}

@@ -11,6 +11,21 @@ const v18 = new URLSearchParams(location.search).get('v18') === '1';
 const currentScreen = () => realmScreen(location.hash, location.search);
 const base = import.meta.env.BASE_URL;
 
+// The read layer (magazine, fault pages) is its own chunk: the first screen never pays for it.
+let readChunk;
+function loadRead() {
+  readChunk ??= Promise.all([import('./read/MagazineView.jsx'), import('./read/FaultPage.jsx')])
+    .then(([magazine, fault]) => ({ Magazine: magazine.default, Fault: fault.default, InAppHint: fault.InAppHint }))
+    .catch(() => { readChunk = undefined; return null; });
+  return readChunk;
+}
+const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const posterFor = (period, size) => `v18/poster/study-${period || 'afternoon'}-${size}.webp`;
+// §2.9 in-app browsers: the reader is told once per session that the full room opens in a browser.
+const inAppBrowser = /MicroMessenger|QQ\/|Weibo|DingTalk|AlipayClient|FBAN|FBAV|Instagram|Line\//i.test(navigator.userAgent);
+const hintKey = 'v18:inapp-hint-dismissed';
+const catalogUrl = import.meta.env.BASE_URL + 'packs/manifest.v1.json';
+
 function markGPU(pending) {
   try {
     if (pending) sessionStorage.setItem('v18:gpu-init-pending', '1');
@@ -92,6 +107,10 @@ function RealmApp() {
   const [title, setTitle] = useState('study');
   const [titleHidden, setTitleHidden] = useState(false);
   const [canShowQuality, setCanShowQuality] = useState(false);
+  const [views, setViews] = useState(null);
+  const [faultKind, setFaultKind] = useState(null);
+  const [hintOff, setHintOff] = useState(() => { try { return sessionStorage.getItem(hintKey) === '1'; } catch { return false; } });
+  const fault = useRef({ retry: null });
   const stage = useRef(null), canvas = useRef(null), ready = useRef(null), layerTitle = useRef(null);
   const direction = useRef(null), positions = useRef(new Map());
   const chooseTier = async grade => (await ready.current)?.changeTier(grade);
@@ -103,18 +122,68 @@ function RealmApp() {
     let stopPrefetch;
     let disposed = false;
     let firstPaperTab = false;
-    function showReader(intent) {
+    async function showReader(intent, signal) {
+      const loaded = await loadRead();
+      if (disposed || signal?.aborted) return;
       parent.dataset.interface = 'READ_2D';
-      flushSync(() => setReader(true));
+      flushSync(() => { if (loaded) setViews(loaded); setReader(true); });
       firstPaperTab = Boolean(intent?.initial && currentScreen() !== 'magazine');
-      if (!firstPaperTab) layerTitle.current?.focus({ preventScroll: currentScreen() !== 'magazine' });
+      // The magazine restores a cold article return itself. Room navigation may reuse the mounted view.
+      if (!intent?.initial) {
+        const previous = intent?.restore?.focusKey;
+        const links = parent.querySelectorAll('.v18-magazine [data-read-route]');
+        const entry = Array.from(links).find(link => link.dataset.readRoute === previous);
+        (entry || layerTitle.current)?.focus({ preventScroll: !entry });
+      }
     }
-    function fallback(intent) {
+    // intent.reason (set by the host): nowebgl | contextlost | assets404 | manifest404. A room route shows that
+    // reason's fault page; "read" navigates to #/magazine, so Back returns to the fault page.
+    function fallback(intent, signal) {
       poster?.restore();
       setCanShowQuality(true);
-      flushSync(() => { setSelected('magazine'); setTier('read'); });
-      showReader(intent);
+      const study = intent?.screen === 'study';
+      const requested3d = study && intent.initial && new URLSearchParams(location.search).get('grade') === 'lite';
+      const reason = intent?.reason ?? (requested3d ? 'nowebgl' : null);
+      if (study && !reason) {
+        firstPaperTab = false;
+        parent.dataset.interface = 'READ_2D';
+        flushSync(() => {
+          setCurrent('study'); setTitle('study'); setTitleHidden(false);
+          setSelected('study'); setTier('read'); setFaultKind(null); setReader(false);
+        });
+        if (!intent.initial) {
+          const key = intent.restore?.focusKey ?? 'study';
+          const buttons = parent.querySelectorAll('.realm-menu button[data-focus-key]');
+          Array.from(buttons).find(button => button.dataset.focusKey === key)?.focus({ preventScroll: true });
+        }
+        return;
+      }
+      const magazine = intent?.screen === 'magazine' || intent?.realm === 'global';
+      flushSync(() => {
+        setSelected(magazine ? 'magazine' : intent?.screen ?? intent?.realm ?? 'study');
+        setTier('read');
+        setFaultKind(magazine ? null : reason);
+      });
+      return showReader(intent, signal);
     }
+    // §2.7: the catalog (pack:sync manifest) is requested once the host is up; a 404 lands on its own fault page.
+    async function checkCatalog(host) {
+      try {
+        const response = await fetch(catalogUrl);
+        if (!response.ok) throw new Error('catalog ' + response.status);
+        if ((await response.json())?.schema !== 'v18/pack-manifest@1') throw new Error('catalog schema');
+        return true;
+      } catch {
+        if (!disposed) await host.fault('manifest404');
+        return false;
+      }
+    }
+    fault.current.retry = async () => { // "再试一次" on the catalog page
+      const response = await fetch(catalogUrl, { cache: 'no-cache' }).catch(() => null);
+      if (!response?.ok) return false;
+      await (await ready.current)?.changeTier('lite');
+      return true;
+    };
     const hostReady = mountHost({
       onTier: setTier, stage: stage.current, canvas: canvas.current,
       openDomRoute: fallback, openGlobalLayer: showReader, closeGlobalLayer: () => setReader(false),
@@ -142,10 +211,10 @@ function RealmApp() {
           resolve();
         }));
       },
-    }).catch(() => { if (!disposed) fallback({ initial: true }); return null; });
+    }).catch(() => { if (!disposed) void fallback({ initial: true, reason: 'assets404' }); return null; });
     ready.current = hostReady;
     hostReady.then(host => {
-      if (host && !disposed) stopPrefetch = watchPrefetch(host, direction);
+      if (host && !disposed) { stopPrefetch = watchPrefetch(host, direction); void checkCatalog(host); }
     });
     async function sync(initial = false) {
       const resolved = resolveV18Route(location.hash, location.search);
@@ -155,7 +224,7 @@ function RealmApp() {
       parent.dataset.interface = 'OPENING';
       await host.request({ ...resolved, via: resolved.screen, initial, restore: history.state?.v18Position });
     }
-    const onPop = () => void sync().catch(() => fallback());
+    const onPop = () => void sync().catch(() => void fallback());
     const onKey = event => {
       delete parent.dataset.programmatic;
       if (firstPaperTab && event.key === 'Tab') {
@@ -171,7 +240,7 @@ function RealmApp() {
     };
     window.addEventListener('popstate', onPop);
     window.addEventListener('keydown', onKey);
-    void sync(true).catch(() => fallback({ initial: true }));
+    void sync(true).catch(() => void fallback({ initial: true }));
     return () => {
       disposed = true;
       stopPrefetch?.();
@@ -233,9 +302,37 @@ function RealmApp() {
     });
   }
 
+  function faultAction(id) {
+    if (id === 'read') { visit('magazine', synthetic()); return; }
+    if (id === 'retry' && faultKind === 'manifest404') { void fault.current.retry(); return; }
+    void chooseTier('lite'); // retry3d, or retry for a room that did not arrive: try the room again
+  }
+  const synthetic = () => ({ metaKey: false, ctrlKey: false, shiftKey: false, altKey: false, preventDefault() {}, nativeEvent: { isTrusted: true } });
+  function reloadStudy(grade) {
+    // A direct magazine link has no room to resume. Keep the magazine history entry.
+    const url = new URL(location.href);
+    url.hash = intentFor('study').route;
+    if (grade) url.searchParams.set('grade', grade);
+    if (location.href !== url.href) history.pushState(null, '', url);
+    location.reload();
+  }
+  function closeReader() {
+    if (history.state?.v18Origin) { history.back(); return; }
+    reloadStudy();
+  }
+  async function retryReader3d() {
+    const host = await ready.current;
+    if (!host?.active) { reloadStudy('lite'); return; }
+    await host.changeTier('lite');
+  }
+  function dismissHint() {
+    setHintOff(true);
+    try { sessionStorage.setItem(hintKey, '1'); } catch { /* Storage is optional. */ }
+  }
+
   return <main className="realm-page" data-interface="CLOSED" data-realm={current}>
     <section inert={modalReader || undefined} ref={stage} className="realm-stage" aria-label={realmLabels[current]}><canvas ref={canvas} aria-hidden="true" /><img className="realm-poster" data-v18-poster="" alt="" aria-hidden="true" fetchPriority="high" suppressHydrationWarning /></section>
-    <header inert={modalReader || undefined} className="realm-menu">
+    <header inert={modalReader || (reader && Boolean(views)) || undefined} className="realm-menu">
       <div className="realm-titles" data-leaving={titleHidden || undefined}>
         <h1>{titleFor(title)}</h1><span className="realm-colophon" lang="en">{title === 'study' ? realmCaptions.colophon : realmCaptions['realm.' + title]}</span>{title === 'study' && <p className="realm-subtitle">从六条线索、一些写下的片段和一个没想完的问题，随意走走。</p>}
       </div>
@@ -249,21 +346,32 @@ function RealmApp() {
         </form>)}</nav>
     </header>
     {Quality && tier && !reader && <aside className="realm-options"><Quality value={tier} onChange={chooseTier} /></aside>}
-    {reader && <section className="realm-reader" data-read={tier === 'read' || undefined} aria-labelledby="realm-reader-title">
-      <h2 ref={layerTitle} id="realm-reader-title" tabIndex="-1">文字版</h2>
-      <p><a href="./stories.html">阅读手记</a></p>
-      {tier === 'read' && <><p>在浏览器中打开可看到完整的立体空间</p>
-        {Quality && <Quality value={tier} onChange={chooseTier} />}
-        <button type="button" onClick={() => chooseTier('lite')}>仍要看 3D</button></>}
-      {tier !== 'read' && <a href="#/study" onClick={event => {
-        event.preventDefault();
-        if (history.state?.v18Origin) history.back();
-        else visit('study', event);
-      }}>返回房间</a>}
+    {reader && <section className="realm-reader" data-read={tier === 'read' || undefined} data-fault={faultKind || undefined}
+      aria-labelledby={faultKind ? 'v18-fault-title' : views ? 'v18-mag-title' : 'realm-reader-title'}>
+      {views ? <>
+        {tier === 'read' && inAppBrowser && !hintOff && <views.InAppHint onDismiss={dismissHint} />}
+        {faultKind
+          ? <views.Fault kind={faultKind} titleRef={layerTitle} onAction={faultAction} />
+          : <views.Magazine titleRef={layerTitle} accent={css('--realm-accent')} ink={css('--realm-ink')} peopleHref={null}
+              poster={{ wide: posterFor(document.documentElement.dataset.period, '1440w'), narrow: posterFor(document.documentElement.dataset.period, '780w') }}
+              rooms={entryLabels} activeRoom={selected} onVisit={visit} onBack={closeReader}
+              onRetry3d={tier === 'read' ? retryReader3d : undefined} />}
+      </> : <>
+        {/* The read chunk did not arrive: keep the plain text layer so the page still reads, operates and returns. */}
+        <h2 ref={layerTitle} id="realm-reader-title" tabIndex="-1">文字版</h2>
+        <p><a href="./stories.html">阅读手记</a></p>
+        {tier === 'read' && <>{Quality && <Quality value={tier} onChange={chooseTier} />}<button type="button" onClick={retryReader3d}>仍要看 3D</button></>}
+        {tier !== 'read' && <a href="#/study" onClick={event => { event.preventDefault(); closeReader(); }}>返回房间</a>}
+      </>}
     </section>}
   </main>;
 }
 
 if (v18) history.scrollRestoration = 'manual';
 if (v18 && currentScreen()) hydrateRoot(document.getElementById('realm-root'), <RealmApp />);
-else import('./App.jsx').then(({ default: App }) => createRoot(document.getElementById('root')).render(<App />));
+// Entered a legacy-owned route (e.g. a piece from the fault page) inside the v18 flag? Back to a room route reloads
+// into the room layer; otherwise that document never mounts it and the reader would come back to a bare legacy page.
+else {
+  if (v18) addEventListener('popstate', () => { if (currentScreen()) location.reload(); });
+  import('./App.jsx').then(({ default: App }) => createRoot(document.getElementById('root')).render(<App />));
+}

@@ -1,0 +1,309 @@
+{
+ "stage": "19.4b",
+ "generatedAt": "2026-12-08T12:38:20+08:00",
+ "rule": "FINAL 进主分支；PROCESS 留在作者电脑交付目录与候选分支，不删除、不改写历史",
+ "summary": {
+  "final": {
+   "count": 39,
+   "bytes": 3544873,
+   "setSha256": "fc516450f11ca451bb31e88f3fbffaab895f23cb68c7c5bb46966df6db2face8"
+  },
+  "process": {
+   "count": 0,
+   "bytes": 0,
+   "setSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "finalScreenshots": {
+   "count": 19,
+   "bytes": 3138443,
+   "setSha256": "e28c44a8a34cccb0b28b22e5988e8b46bfd9c0ccbfdaeb1033a9ce3b4157aa42"
+  },
+  "processScreenshots": {
+   "count": 0,
+   "bytes": 0,
+   "setSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "outsideRepoProcess": {
+   "count": 0,
+   "bytes": 0,
+   "setSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+ },
+ "final": [
+  {
+   "path": "交付/V18_视觉验收/19.4b/iphone-checklist.md",
+   "class": "final",
+   "why": "",
+   "bytes": 1157,
+   "sha256": "9079b192e16a37ddd9beb731e0a7f5e31ca256697474652073e37b7b99e7cb26"
+  },
+  {
+   "path": "交付/V18_视觉验收/19.4b/metrics/archive-record.json",
+   "class": "final",
+   "why": "",
+   "bytes": 726,
+   "sha256": "1ad795dc790131cb2f6bad174ef0f5fb20831e688d59312bb6189278d173e709"
+  },
+  {
+   "path": "交付/V18_视觉验收/19.4b/metrics/c4-focus.json",
+   "class": "final",
+   "why": "",
+   "bytes": 4719,
+   "sha256": "d3714470b9e6b420823e9bac3abfe6bf5494dabf7fbe7bc1a3cf589913e726a1"
+  },
+  {
+   "path": "交付/V18_视觉验收/19.4b/metrics/disk-retest-19.4b.json",
+   "class": "final",
+   "why": "",
+   "bytes": 516,
+   "sha256": "44d6ebd095fdc02dc2ffd5ed1e011b3020c94898a8907439d838a8f1e73edf17"
+  },
+  {
+   "path": "交付/V18_视觉验收/19.4b/metrics/disk-start.txt",
+   "class": "final",
+   "why": "",
+   "bytes": 4047,
+   "sha256": "c72431bde3b74ea53e1812e51a6b72dc1f64fa25eb31b4e6ed3a6b7b818d28c1"
+  },
+  {
+   "path": "交付/V18_视觉验收/19.4b/metrics/dist-devdeps-static.json",
+   "class": "final",
+   "why": "",
+   "bytes": 867,
+   "sha256": "417101da5ccc6b033feb33c84be54e6bf21ba400fee34ef69c40b4eb8e3926da"
+  },
+  {
+   "path": "交付/V18_视觉验收/19.4b/metrics/dist-top10.md",
+   "class": "final",
+   "why": "",
+   "bytes": 769,
+   "sha256": "14c8766c7f9266ed3d08f0526903c14773dc2fb2e27055a6d57d5f7391c633e9"
+  },
+  {
+   "path": "交付/V18_视觉验收/19.4b/metrics/edge-routes/audit_report.json",
+   "class": "final",
+   "why": "",
+   "bytes": 6746,
+   "sha256": "ea2ae72fa02eedfdadd65da0018117fea24dc3da1a7932266c1bc58ea36d647a"
+  },
+  {
+   "path": "交付/V18_视觉验收/19.4b/metrics/edge-routes/audit_summary.md",
+   "class": "final",
+   "why": "",
+   "bytes": 4386,
+   "sha256": "0437d46a1139ec8323ee508b7759971d5016d9ca40e2be46c638172b6d20582d"
+  },
+  {
+   "path": "交付/V18_视觉验收/19.4b/metrics/fault-injection.json",
+   "class": "final",
+   "why": "",
+   "bytes": 35638,
+   "sha256": "74947e7a74fb9b136efc145d6f9bf886c8930ffa91f15e3167b0b47d725dfb02"
+  },
+  {
+   "path": "交付/V18_视觉验收/19.4b/metrics/pack-sync-r2-readcopy.log",
+   "class": "final",
+   "why": "",
+   "bytes": 1101,
+   "sha256": "2ef52691dcb454c1ded1930257951d6833175cd5030dc2b339313417d428df15"
+  },
+  {
+   "path": "交付/V18_视觉验收/19.4b/metrics/read-mode.json",
+   "class": "final",
+   "why": "",
+   "bytes": 4557,
+   "sha256": "f1186305025e5a9003d7b5fe0c159257dea3c355b8a11bf70c5fd1455052333e"
+  },
+  {
+   "path": "交付/V18_视觉验收/19.4b/metrics/realnet.json",
+   "class": "final",
+   "why": "",
+   "bytes": 3305,
+   "sha256": "b064faa2168104d7918001a5bfa81ee8bc5a58faf07d133d2e977555b731378d"
+  },
+  {
+   "path": "交付/V18_视觉验收/19.4b/read-mode-sheet.webp",
+   "class": "final",
+   "why": "",
+   "bytes": 320500,
+   "sha256": "3a8d57c86cb74ff31e65585c8b12cc955379a4da635da0209b6b1750e9f5009f"
+  },
+  {
+   "path": "交付/V18_视觉验收/19.4b/realnet-checklist.md",
+   "class": "final",
+   "why": "",
+   "bytes": 1625,
+   "sha256": "b73a69f1e228a81d3135a46a3c660ddecb4dcdefb0616c6a8405ec2408108a13"
+  },
+  {
+   "path": "交付/V18_视觉验收/19.4b/screenshots/fault-injection/audio-404/legacy-fault-1440.webp",
+   "class": "final",
+   "why": "",
+   "bytes": 444120,
+   "sha256": "9fa2663cfd9f695f80faa2fd0dcc15bae8aa7745d0eaba9939d5b5c52fd657c8"
+  },
+  {
+   "path": "交付/V18_视觉验收/19.4b/screenshots/fault-injection/audio-404/legacy-fault-390.webp",
+   "class": "final",
+   "why": "",
+   "bytes": 242030,
+   "sha256": "5e4a968a37108e25bc1bf29df0380ddbabb9e26754bd65237d59a4944f7b3951"
+  },
+  {
+   "path": "交付/V18_视觉验收/19.4b/screenshots/fault-injection/context-lost/fault-1440.webp",
+   "class": "final",
+   "why": "",
+   "bytes": 58956,
+   "sha256": "ceecef7df4af6ad3282224f386a487f875fd1e40fb4a39c04d6c6e9f52088edc"
+  },
+  {
+   "path": "交付/V18_视觉验收/19.4b/screenshots/fault-injection/context-lost/fault-390.webp",
+   "class": "final",
+   "why": "",
+   "bytes": 121548,
+   "sha256": "dc265a2caa1213e4607713945c9c6c1560cae402159b2d739c1f3594b987ec99"
+  },
+  {
+   "path": "交付/V18_视觉验收/19.4b/screenshots/fault-injection/glb-404/fault-1440.webp",
+   "class": "final",
+   "why": "",
+   "bytes": 60896,
+   "sha256": "d2f7c223e5037280c9528474659f8c91932b5d59bbf45e8cf79a56fa0ca45581"
+  },
+  {
+   "path": "交付/V18_视觉验收/19.4b/screenshots/fault-injection/glb-404/fault-390.webp",
+   "class": "final",
+   "why": "",
+   "bytes": 126106,
+   "sha256": "71ad2e7895a57030c293052e4ba11c2ff45840fe0dd116bdc6311aa98f5371dd"
+  },
+  {
+   "path": "交付/V18_视觉验收/19.4b/screenshots/fault-injection/manifest-404/fault-1440.webp",
+   "class": "final",
+   "why": "",
+   "bytes": 69502,
+   "sha256": "654a9acf7e1564f7b1f5d8e1e08053047adc38215fa2204451cded3b1524b22c"
+  },
+  {
+   "path": "交付/V18_视觉验收/19.4b/screenshots/fault-injection/manifest-404/fault-390.webp",
+   "class": "final",
+   "why": "",
+   "bytes": 156166,
+   "sha256": "d3a976b1ed1a5601cbf5f3c2a96a4bed46c603d47ea5f13c0b527f66428ba58c"
+  },
+  {
+   "path": "交付/V18_视觉验收/19.4b/screenshots/fault-injection/no-webgl/fault-1440.webp",
+   "class": "final",
+   "why": "",
+   "bytes": 65918,
+   "sha256": "5a0fddfcb29869d59eaae4e833f443055b4de00d67648743d1b745adbfaf146c"
+  },
+  {
+   "path": "交付/V18_视觉验收/19.4b/screenshots/fault-injection/no-webgl/fault-390.webp",
+   "class": "final",
+   "why": "",
+   "bytes": 131954,
+   "sha256": "fafa09c96ec5cc6840a8e2d8e15612091dd01dea2a2cd9fcac2bfca4a73180e0"
+  },
+  {
+   "path": "交付/V18_视觉验收/19.4b/screenshots/fault-injection/texture-404/fault-1440.webp",
+   "class": "final",
+   "why": "",
+   "bytes": 60896,
+   "sha256": "d2f7c223e5037280c9528474659f8c91932b5d59bbf45e8cf79a56fa0ca45581"
+  },
+  {
+   "path": "交付/V18_视觉验收/19.4b/screenshots/fault-injection/texture-404/fault-390.webp",
+   "class": "final",
+   "why": "",
+   "bytes": 126106,
+   "sha256": "71ad2e7895a57030c293052e4ba11c2ff45840fe0dd116bdc6311aa98f5371dd"
+  },
+  {
+   "path": "交付/V18_视觉验收/19.4b/screenshots/read-mode/magazine-1440.png",
+   "class": "final",
+   "why": "",
+   "bytes": 310184,
+   "sha256": "f6239a1e454bc720f48deecb3559490a5ce6ab8baf6c90a50bf7df09c4e2bae9"
+  },
+  {
+   "path": "交付/V18_视觉验收/19.4b/screenshots/read-mode/magazine-360.png",
+   "class": "final",
+   "why": "",
+   "bytes": 328073,
+   "sha256": "e362d363930923725483cf7159a8d8783c0dcdc30d366201ff2fd4114e196940"
+  },
+  {
+   "path": "交付/V18_视觉验收/19.4b/screenshots/read-mode/magazine-390.png",
+   "class": "final",
+   "why": "",
+   "bytes": 421572,
+   "sha256": "b1674bf1a7555561e829b951b0a24c9581f922473a048d731ca75347facec48d"
+  },
+  {
+   "path": "交付/V18_视觉验收/19.4b/screenshots/read-mode/magazine-fixed-664.webp",
+   "class": "final",
+   "why": "",
+   "bytes": 99548,
+   "sha256": "3a26e503fb5b533f9997698233a5b1d26b1a07228f02cbb75d9c9ea55fee295c"
+  },
+  {
+   "path": "交付/V18_视觉验收/19.4b/screenshots/read-mode/retry-3d-unavailable-390.webp",
+   "class": "final",
+   "why": "",
+   "bytes": 65400,
+   "sha256": "7745cfdcda395b7042c4ee0c855cf076ba9c9226f8c0d892013a0a89c530dc03"
+  },
+  {
+   "path": "交付/V18_视觉验收/19.4b/screenshots/read-mode/study-cold-return-1440.webp",
+   "class": "final",
+   "why": "",
+   "bytes": 98642,
+   "sha256": "9a380f62e591fe56161f7308e30434bf4b57fab5068597e231eb70086d10f764"
+  },
+  {
+   "path": "交付/V18_视觉验收/19.4b/screenshots/read-mode/study-cold-return-390.webp",
+   "class": "final",
+   "why": "",
+   "bytes": 150826,
+   "sha256": "e61bad1ce42e64e7a5dcdd9da92a6edb19492ea103a547a20787c252f38333ab"
+  },
+  {
+   "path": "交付/V18_视觉验收/19.4b/冷启动返回房间回执.md",
+   "class": "final",
+   "why": "",
+   "bytes": 2047,
+   "sha256": "e5479dee2ff26793ad141c092f5dfdede8ab0160d31fd769ba294b946245a03c"
+  },
+  {
+   "path": "交付/V18_视觉验收/19.4b/冷启动重试3D回执.md",
+   "class": "final",
+   "why": "",
+   "bytes": 1840,
+   "sha256": "334ab96c9614c4f18f213bb8cb2e1bd9f05cf62e544551b2fd5ce74db823d835"
+  },
+  {
+   "path": "交付/V18_视觉验收/19.4b/收据.md",
+   "class": "final",
+   "why": "",
+   "bytes": 8111,
+   "sha256": "423bf8851197b11f5f5918e8372c2027e5818a3d4f275b1e8ebc97b02e641ce4"
+  },
+  {
+   "path": "交付/V18_视觉验收/19.4b/样式收尾回执.md",
+   "class": "final",
+   "why": "",
+   "bytes": 2013,
+   "sha256": "67f0c5d404f57fea4cf6e20ed840ed6121979b4370dab79f202b36f60f3b4ff4"
+  },
+  {
+   "path": "交付/V18_视觉验收/19.4b/真机缺陷修复回执.md",
+   "class": "final",
+   "why": "",
+   "bytes": 1760,
+   "sha256": "8e8841076b7bde17b290e98088d79b5a1f28a58d40e59ae5fda1574a5ed394c2"
+  }
+ ],
+ "process": [],
+ "outsideRepoProcess": []
+}

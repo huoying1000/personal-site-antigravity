@@ -22,6 +22,16 @@ RULES = {
         # The r3 fault run rewrote this folder at 23:41; older files are the early audio attempts' leftovers.
         "staleBefore": {"screenshots/fault-injection": "2026-12-07T23:40:00"},
     },
+    "19.4b": {
+        # Final: summary tables, fault-injection result, one real shot per breakpoint / fault class and size, the sheet and the receipt.
+        # Process (kept on the author's machine, not committed): operate/return/retry shots, the scrolled phone shot, step logs,
+        # the cloud-made 截图/ set (previews, not evidence of this build) and every earlier rerun.
+        "process": [
+            r"^截图/", r"^screenshots/fault-injection/[^/]+/(?:operated|returned|retry)-", r"^screenshots/read-mode/magazine-390-scrolled\.png$",
+            r"^metrics/pack-sync(?:-attempt1[^/]*)?\.log$", r"^metrics/build\.log$", r"^metrics/(?:test-[a-z]+|tools-tests|guard-protected)\.log$",
+            r"^收据-r\d\.md$", r"^evidence-manifest\.(?:json|md)$",
+        ],
+    },
 }
 
 

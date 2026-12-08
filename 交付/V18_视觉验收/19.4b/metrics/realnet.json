@@ -1,0 +1,150 @@
+{
+ "verdict": "PASS",
+ "checks": {
+  "1:imageBudget<=1.0MB@1440": true,
+  "1:imageBudget<=1.0MB@390": true,
+  "8:noOverflowX nowebgl@390": true,
+  "9:touch>=44 nowebgl@390": true,
+  "10:contrastAA nowebgl@390": true,
+  "8:noOverflowX nowebgl@360": true,
+  "9:touch>=44 nowebgl@360": true,
+  "10:contrastAA nowebgl@360": true,
+  "8:noOverflowX contextlost@390": true,
+  "9:touch>=44 contextlost@390": true,
+  "10:contrastAA contextlost@390": true,
+  "8:noOverflowX contextlost@360": true,
+  "9:touch>=44 contextlost@360": true,
+  "10:contrastAA contextlost@360": true,
+  "8:noOverflowX assets404@390": true,
+  "9:touch>=44 assets404@390": true,
+  "10:contrastAA assets404@390": true,
+  "8:noOverflowX assets404@360": true,
+  "9:touch>=44 assets404@360": true,
+  "10:contrastAA assets404@360": true,
+  "8:noOverflowX manifest404@390": true,
+  "9:touch>=44 manifest404@390": true,
+  "10:contrastAA manifest404@390": true,
+  "8:noOverflowX manifest404@360": true,
+  "9:touch>=44 manifest404@360": true,
+  "10:contrastAA manifest404@360": true,
+  "11:textBeforeImage": true
+ },
+ "imageBudget": [
+  {
+   "width": 1440,
+   "imageBytes": 57008,
+   "files": [
+    [
+     "study-morning-1440w.webp",
+     57008
+    ],
+    [
+     "glixwRuUfM4AAAAASUVORK5CYII=",
+     0
+    ],
+    [
+     "png;base64,iVBORw0KGgoAAAANSUhEUgAAAEIAAAAhCAAAAABIXyLAAAAAOElEQVRIx2NgGAWjYBSMglEwEICREYRgFBZBqDCSLA2MGPUIVQETE9iNUAqLR5gIeoQKRgwXjwAAGn4AtaFeYLEAAAAASUVORK5CYII=",
+     0
+    ]
+   ]
+  },
+  {
+   "width": 390,
+   "imageBytes": 47502,
+   "files": [
+    [
+     "study-morning-780w.webp",
+     47502
+    ]
+   ]
+  }
+ ],
+ "faultPages": [
+  {
+   "width": 390,
+   "kind": "nowebgl",
+   "low": [],
+   "small": [],
+   "images": [],
+   "controls": 1,
+   "overflowX": 0,
+   "paper": "rgb(247, 241, 227)"
+  },
+  {
+   "width": 360,
+   "kind": "nowebgl",
+   "low": [],
+   "small": [],
+   "images": [],
+   "controls": 1,
+   "overflowX": 0,
+   "paper": "rgb(247, 241, 227)"
+  },
+  {
+   "width": 390,
+   "kind": "contextlost",
+   "low": [],
+   "small": [],
+   "images": [],
+   "controls": 2,
+   "overflowX": 0,
+   "paper": "rgb(247, 241, 227)"
+  },
+  {
+   "width": 360,
+   "kind": "contextlost",
+   "low": [],
+   "small": [],
+   "images": [],
+   "controls": 2,
+   "overflowX": 0,
+   "paper": "rgb(247, 241, 227)"
+  },
+  {
+   "width": 390,
+   "kind": "assets404",
+   "low": [],
+   "small": [],
+   "images": [],
+   "controls": 2,
+   "overflowX": 0,
+   "paper": "rgb(247, 241, 227)"
+  },
+  {
+   "width": 360,
+   "kind": "assets404",
+   "low": [],
+   "small": [],
+   "images": [],
+   "controls": 2,
+   "overflowX": 0,
+   "paper": "rgb(247, 241, 227)"
+  },
+  {
+   "width": 390,
+   "kind": "manifest404",
+   "low": [],
+   "small": [],
+   "images": [],
+   "controls": 4,
+   "overflowX": 0,
+   "paper": "rgb(247, 241, 227)"
+  },
+  {
+   "width": 360,
+   "kind": "manifest404",
+   "low": [],
+   "small": [],
+   "images": [],
+   "controls": 4,
+   "overflowX": 0,
+   "paper": "rgb(247, 241, 227)"
+  }
+ ],
+ "fast3g": {
+  "firstText": 0.9,
+  "magazine": 5.4,
+  "firstImage": 5.4
+ },
+ "note": "Items 2-7 are in read-mode.json and fault-injection.json. Fast 3G = CDP emulateNetworkConditions 200 KB/s, 563 ms."
+}

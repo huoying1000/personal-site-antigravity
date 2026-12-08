@@ -56,7 +56,11 @@ def fallback_ok(row):
     base = bool(row.get("readableOk") and row.get("operableOk") and row.get("returnableOk") and (row.get("minTarget") or 0) >= 44)
     if row["fault"] == "audio-404":
         sound = ((steps.get("legacyAudio") or {}).get("after") or {}).get("sound") or []
-        return base and any("重试" in t for t in sound)
+        ok = base and any("重试" in t for t in sound)
+        if row.get("formalPage"):  # 19.4b: no page for a sound that cannot load, the switch itself says so (read-copy audio.unavailable)
+            toggle = (steps.get("legacyAudio") or {}).get("toggle") or {}
+            ok = ok and toggle.get("title") == COPY["audio"]["unavailable"] and toggle.get("ariaDisabled") == "true"
+        return ok
     return base and steps.get("hostState") in FALLBACK_STATES
 
 
@@ -126,6 +130,66 @@ READ = r"""() => { const t = document.querySelector('.realm-page'); const h1 = d
     reader: !!document.querySelector('.realm-reader'), active: document.activeElement?.outerHTML.slice(0, 90)}; }"""
 
 
+# 19.4b: the formal read layer. Each fault lands on its own page (read-copy.v1.json faults.<kind>), reachable by
+# keyboard/pointer, with a way on (operate) and a way back (Back returns to the route it was entered from).
+COPY = json.loads((rig.ROOT / "site/src/read/read-copy.v1.json").read_text("utf8"))
+FORMAL_KIND = {"no-webgl": "nowebgl", "context-lost": "contextlost", "glb-404": "assets404", "texture-404": "assets404", "manifest-404": "manifest404"}
+FAULT_PROBE = r"""() => { const f = document.querySelector('.v18-fault'); const h = f?.querySelector('h1'); const vis = e => !!e && e.getBoundingClientRect().width > 0 && getComputedStyle(e).visibility !== 'hidden';
+  const targets = [...(f?.querySelectorAll('button, a') ?? [])].map(e => ({t: e.textContent.trim().slice(0, 14), w: e.getBoundingClientRect().width, h: e.getBoundingClientRect().height}));
+  const mt = document.querySelector('#v18-mag-title');
+  return {kind: f?.dataset.kind ?? null, h1: h?.textContent.trim() ?? null, h1Visible: vis(h), focus: document.activeElement?.id || document.activeElement?.tagName, targets,
+    overflowX: document.documentElement.scrollWidth > innerWidth, magazine: !!document.querySelector('.v18-magazine'), magTitleVisible: vis(mt), magFocus: document.activeElement === mt,
+    hash: location.hash, textLen: document.body.innerText.length, realmPage: !!document.querySelector('.realm-page'), tier: document.querySelector('.realm-reader')?.dataset.read ?? null}; }"""
+
+
+async def run_formal(page, key, w, log, save):
+    """Trigger-independent part of the 19.4b check: readable -> operate -> back, on the formal pages."""
+    want = FORMAL_KIND[key]
+    steps = log["steps"]
+    steps["hostState"] = await page.evaluate(STATE)
+    steps["fault"] = f1 = await page.evaluate(FAULT_PROBE)
+    line = COPY["faults"][want]["line"]
+    read_ok = bool(f1["kind"] == want and f1["h1"] == line and f1["h1Visible"] and f1["focus"] == "v18-fault-title" and not f1["overflowX"] and f1["targets"])
+    await save("fault")
+    actions = dict(COPY["faults"][want]["actions"])  # id -> label
+    if want == "manifest404":  # no read action: the page offers the pieces themselves
+        await page.locator(".v18-fault-pieces a").first.click(timeout=5000)
+        await page.wait_for_timeout(3500)
+        steps["operated"] = op = await page.evaluate(FAULT_PROBE)
+        ok_op = op["hash"].startswith("#/content/") and op["textLen"] > 40
+    else:
+        await page.get_by_role("button", name=actions["read"], exact=True).click(timeout=5000)
+        await page.wait_for_timeout(2500)
+        steps["operated"] = op = await page.evaluate(FAULT_PROBE)
+        ok_op = bool(op["magazine"] and op["magTitleVisible"] and op["magFocus"] and op["hash"].endswith("/magazine") and op["textLen"] > 40)
+    await save("operated")
+    await page.go_back()
+    await page.wait_for_timeout(3500)
+    steps["returned"] = rt = await page.evaluate(FAULT_PROBE)
+    if want == "manifest404":  # Back from a piece lands on the room route again; the catalog check runs again and the page returns
+        try:
+            await page.wait_for_selector(".v18-fault", timeout=12000)
+        except Exception:
+            pass
+        steps["returnedLater"] = await page.evaluate(FAULT_PROBE)
+    await save("returned")
+    if want == "manifest404":
+        later = steps["returnedLater"]
+        ok_ret = bool(rt["hash"].endswith("/study") and rt["textLen"] > 40 and later["kind"] == want and later["h1Visible"])
+    else:
+        ok_ret = bool(rt["hash"].endswith("/study") and rt["kind"] == want and rt["h1Visible"] and rt["focus"] == "v18-fault-title")
+    # "Retry" is part of the pages' promise: record what it does while the fault is still injected (3D returns after a
+    # context loss; a 404 that persists lands on the same page again). Evidence only, it does not change the verdict.
+    retry_id = next((i for i in actions if i in ("retry3d", "retry")), None)
+    if retry_id:
+        await page.get_by_role("button", name=actions[retry_id], exact=True).click(timeout=5000)
+        await page.wait_for_timeout(5000)
+        steps["retry"] = {"action": retry_id, "hostState": await page.evaluate(STATE), "page": await page.evaluate(FAULT_PROBE)}
+        await save("retry")
+    min_target = min((min(t["w"], t["h"]) for t in f1["targets"]), default=0)
+    return read_ok, ok_op, ok_ret, min_target
+
+
 async def run_audio_legacy(browser, vp, base, shots, log):
     """The realm page never requests audio (first visit is silent). The sound switch lives on the legacy home, so the
     audio fault is triggered there: switch sound on while every *.mp3 answers 404, then read / operate / return."""
@@ -151,6 +215,7 @@ async def run_audio_legacy(browser, vp, base, shots, log):
     await page.locator("[data-audio-toggle]").first.click(timeout=5000)
     await page.wait_for_timeout(3000)
     after = await page.evaluate(probe)
+    toggle = await page.evaluate("() => { const t = document.querySelector('[data-audio-toggle]'); return {title: t?.getAttribute('title'), ariaDisabled: t?.getAttribute('aria-disabled')}; }")
     folder = shots / "audio-404"
     folder.mkdir(parents=True, exist_ok=True)
     Image.open(io.BytesIO(await page.screenshot(type="png"))).save(folder / f"legacy-fault-{w}.webp", "WEBP", lossless=True)
@@ -162,13 +227,13 @@ async def run_audio_legacy(browser, vp, base, shots, log):
     returned = await page.evaluate(probe)
     await ctx.close()
     ok_read = len(after["entries"]) >= 3 and after["textLen"] > 40
-    return {"before": before, "after": after, "operated": operated["url"], "returned": returned["url"],
+    return {"before": before, "after": after, "toggle": toggle, "operated": operated["url"], "returned": returned["url"],
             "readableOk": ok_read, "operableOk": operated["url"] != start or operated["textLen"] != after["textLen"],
             "returnableOk": returned["url"] == start and len(returned["entries"]) >= 3,
             "minTarget": min(min(e["w"], e["h"]) for e in after["entries"]) if after["entries"] else 0, "triggerSeen": bool(log["requests404"])}
 
 
-async def run_one(browser, key, vp, base, shots):
+async def run_one(browser, key, vp, base, shots, formal=False):
     w, h, dpr, mobile = vp
     label, patterns, init = FAULTS[key]
     ctx = await browser.new_context(viewport={"width": w, "height": h}, device_scale_factor=dpr, is_mobile=mobile, has_touch=mobile, service_workers="block")
@@ -188,7 +253,7 @@ async def run_one(browser, key, vp, base, shots):
         legacy = await run_audio_legacy(browser, vp, base, shots, log)
         await ctx.close()
         log.update(steps={"legacyAudio": legacy}, readableOk=legacy["readableOk"], operableOk=legacy["operableOk"], returnableOk=legacy["returnableOk"],
-                   minTarget=legacy["minTarget"], triggerSeen=legacy["triggerSeen"] is True, errors=len(log["pageErrors"]))
+                   minTarget=legacy["minTarget"], triggerSeen=legacy["triggerSeen"] is True, errors=len(log["pageErrors"]), formalPage=formal)
         return judge_row(log)
     await page.goto(f"{base}?v18=1&debug=1#/study", wait_until="load")
     steps = {}
@@ -200,6 +265,20 @@ async def run_one(browser, key, vp, base, shots):
     else:
         steps["trigger"] = "route/init applied before navigation"
     await page.wait_for_timeout(4500)
+    if formal:
+        log["steps"] = steps
+        async def save_formal(name):
+            folder = shots / key
+            folder.mkdir(parents=True, exist_ok=True)
+            Image.open(io.BytesIO(await page.screenshot(type="png"))).save(folder / f"{name}-{w}.webp", "WEBP", lossless=True)
+        ok_read, ok_op, ok_ret, min_target = await run_formal(page, key, w, log, save_formal)
+        log.update(readableOk=ok_read, operableOk=ok_op, returnableOk=ok_ret, minTarget=min_target, errors=len(log["pageErrors"]), formalPage=True)
+        log["triggerSeen"] = trigger_evidence(log)[0] is True
+        if key == "manifest-404":
+            log["requestedAtRuntime"] = any("manifest.v1" in n for n in log["requested"])
+            log["note"] = "19.4b formal page: main.jsx requests packs/manifest.v1.json after the host mounts; the 404 is answered by this run and the page lands on faults.manifest404."
+        await ctx.close()
+        return judge_row(log)
     steps["hostState"] = await page.evaluate(STATE)
     steps["readable"] = await page.evaluate(READ)
     shot = lambda name: Image.open(io.BytesIO(asyncio.get_event_loop().run_until_complete(page.screenshot(type="png")))) if False else None
@@ -253,7 +332,7 @@ async def main():
         for key in FAULTS:
             for vp in VIEWPORTS:
                 try:
-                    row = await run_one(browser, key, vp, a.url, OUT / "screenshots" / "fault-injection")
+                    row = await run_one(browser, key, vp, a.url, OUT / "screenshots" / "fault-injection", formal=a.stage != "19.4a")
                 except Exception as e:
                     row = judge_row({"fault": key, "viewport": list(vp[:3]), "error": str(e)[:300]})
                 rows.append(row)

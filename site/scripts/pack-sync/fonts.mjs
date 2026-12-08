@@ -58,6 +58,11 @@ export function fontDemand(repo, entries, mode = 0) {
   const data = key => entries.filter(entry => entry.key === key).map(entry => entry.data);
   const captions = data('captions')[0] ?? {};
   const realmTitles = Object.values(json(join(repo, 'site/src/theme/realm-labels.json')));
+  // 19.4b read layer: its copy (fault lines, magazine labels) lives in JSON, which the literal scan above never sees,
+  // and its column names head the magazine in V18 Display. A repo without the read layer simply has none of it.
+  const optional = path => (existsSync(join(repo, path)) ? json(join(repo, path)) : null);
+  const readCopy = strings(optional('site/src/read/read-copy.v1.json'));
+  const sectionNames = (optional('site/src/content-site.json')?.sections ?? []).map(section => section.name);
   const titledContent = [...content.stories, ...pieces, ...legacy.cards.filter(card => card.kind === 'story'),
     ...entries.map(entry => entry.data)];
   const level1 = points([readFileSync(join(directory, 'tygf-level1-3500.txt'), 'utf8')]);
@@ -65,8 +70,8 @@ export function fontDemand(repo, entries, mode = 0) {
 
   const values = {
     body: [content, pieces, legacy, profiles, ...entries.map(entry => entry.data)].flatMap(strings),
-    interface: [...ui, ...realmTitles],
-    titles: [...realmTitles, '杂志', ...titledContent.map(item => item.title)],
+    interface: [...ui, ...realmTitles, ...readCopy],
+    titles: [...realmTitles, '杂志', ...readCopy, ...sectionNames, ...titledContent.map(item => item.title)],
     peopleIndex: people.flatMap(person => [person.label, person.top, person.span]),
     artifacts: data('artifact').flatMap(item => [item.role, item.note]),
     clippings: data('ephemera').flatMap(item => [item.kind, item.medium, item.credit]),
