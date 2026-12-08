@@ -26,6 +26,7 @@ import './style.css';
 import './redesign-theme.css';
 import './reader/reader-desk.css';
 import './gallery-secondary.css';
+import { fromMagazine, backToMagazine } from './read/magazine-origin.mjs';
 
 const {
   AnimatePresence, LayoutGroup, MotionConfig, animate, motion,
@@ -988,7 +989,7 @@ export default function App() {
           else writeMapEntry({ kind: 'person', alias: item.id, fromAsk: true });
         }} />}
       <GlobalSearch open={searchOpen} onClose={closeSearch} onOpenContent={openContent} onOpenPerson={openPerson} onOpenSpace={openSpaces} />
-      {contentRoute && <RoutePanel panel={contentPanel} label="内容试写" onClose={closeContent}>{ContentLayer => <ContentLayer onOpenSearch={openSearch} onClose={closeContent} fromDesk={cover} returnToAsk={ask?.contentId === contentPiece ? closeContent : undefined} pieceId={contentPiece} onOpenPiece={openContent} onIndex={() => { const depth = history.state?.contentIndexDepth; if (depth > 0) history.go(-depth); else { history.replaceState({ content: true }, '', '#/content'); setContentPiece(null); } }} />}</RoutePanel>}
+      {contentRoute && <RoutePanel panel={contentPanel} label="内容试写" onClose={closeContent}>{ContentLayer => <ContentLayer onOpenSearch={openSearch} onClose={closeContent} fromDesk={cover} returnToAsk={ask?.contentId === contentPiece ? closeContent : undefined} pieceId={contentPiece} onOpenPiece={openContent} onIndex={() => { if (fromMagazine()) { backToMagazine(); return; } const depth = history.state?.contentIndexDepth; if (depth > 0) history.go(-depth); else { history.replaceState({ content: true }, '', '#/content'); setContentPiece(null); } }} />}</RoutePanel>}
       {bookState && !reading && !spaceRoute && !contentRoute && !searchOpen && (
         <BookScenePreview state={bookState} onOpen={sound => book.read(undefined, sound)} onSettle={book.settle} onShowText={book.showText}
           onBack={book.back} onRestore={restoreBookOrigin} reducedMotion={lessMotion}>

@@ -16,6 +16,7 @@ import v18_rig as rig
 
 
 ROOMS = ("study", "conservatory", "archive", "magazine")
+UNBUILT = {"conservatory": "玻璃花房", "archive": "人物档案馆"}  # 20.1-pre C12: these show a placeholder page, never the magazine
 SIZES = ((390, 844), (390, 664), (375, 667))
 
 
@@ -173,6 +174,12 @@ async def check_navigation(page, base, suffix):
         if room == "study":
             await expect_study(page)
             await page.go_back()
+        elif room in UNBUILT and await page.locator(".v18-placeholder").count():
+            await expect(page.locator("#v18-room-title")).to_have_text(UNBUILT[room])
+            await expect(page.locator("#v18-room-title")).to_be_focused()
+            await expect(page.locator(".v18-placeholder")).to_contain_text("还在布置")
+            await expect(page.locator(".v18-magazine")).to_have_count(0)
+            await page.go_back()
         elif room == "magazine" or await page.locator(".v18-magazine").count():
             await expect(page.locator(f'.v18-magazine [data-read-route="{room}"]')).to_have_attribute("aria-current", "page")
             await expect(page.locator("#v18-mag-title")).to_be_focused()
@@ -182,6 +189,42 @@ async def check_navigation(page, base, suffix):
             await page.go_back()
         await expect(page).to_have_url(f"{base}/?v18=1&debug=1{suffix}#/{origin}")
         await expect(link).to_be_focused()
+
+async def check_placeholder_exits(page, base, suffix):
+    """20.1-pre C12: both unbuilt rooms reach their placeholder, and its two buttons really arrive (real touch)."""
+    for room, name in UNBUILT.items():
+        await page.goto(f"{base}/?v18=1&debug=1{suffix}#/study")
+        await page.wait_for_function("""() => ['OPEN_3D','READ_2D'].includes(document.querySelector('.realm-page')?.dataset.interface)""")
+        await touch(page, page.locator(f'.realm-menu button[data-focus-key="{room}"]'))
+        await expect(page.locator("#v18-room-title")).to_have_text(name)
+        await expect(page.locator(".v18-placeholder [data-placeholder-action]")).to_have_text(["回书房", "去杂志"])
+        await touch(page, page.locator('[data-placeholder-action="magazine"]'))
+        await expect(page).to_have_url(f"{base}/?v18=1&debug=1{suffix}#/magazine")
+        await expect(page.locator(".v18-magazine")).to_be_visible()
+        await expect(page.locator(".v18-placeholder")).to_have_count(0)
+        await page.go_back()
+        await expect(page.locator("#v18-room-title")).to_have_text(name)
+        await touch(page, page.locator('[data-placeholder-action="study"]'))
+        await expect(page).to_have_url(f"{base}/?v18=1&debug=1{suffix}#/study")
+        await expect_study(page)
+
+
+async def check_content_back(page, base, suffix):
+    """20.1-pre C13: a piece opened from the magazine wears the magazine paper, and 返回内容索引 returns to the magazine."""
+    await page.goto(f"{base}/?v18=1&debug=1{suffix}#/magazine")
+    await page.locator("#v18-mag-title").wait_for()
+    link = page.locator(".v18-card a").nth(8)  # below the fold: the real return must restore place and focus
+    href = await link.get_attribute("href")
+    await touch(page, link)
+    await page.locator(".content-page[data-from-magazine] .content-reading h1").wait_for()
+    got = await page.evaluate("""() => { const s = n => getComputedStyle(document.querySelector(n));
+      return [s('.content-page').backgroundColor, s('.content-reading h1').fontFamily.split(',')[0].replace(/"/g, ''), s('.content-body p').fontFamily.split(',')[0].replace(/"/g, '')]; }""")
+    assert got == ["rgb(251, 250, 246)", "V18 Display", "V18 Serif"], f"content page is not on the magazine paper: {got}"
+    await touch(page, page.get_by_role("button", name="返回内容索引").first)
+    await expect(page).to_have_url(f"{base}/?v18=1&debug=1{suffix}#/magazine")
+    await expect(page.locator(".v18-magazine")).to_be_visible()
+    await expect(page.locator(f'.v18-magazine a[href="{href}"]').first).to_be_focused()  # the magazine refocuses the first link to that piece
+
 
 async def check_rotation(page, base, suffix, width, height):
     await page.goto(f"{base}/?v18=1&debug=1{suffix}#/magazine")

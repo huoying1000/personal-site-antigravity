@@ -1,0 +1,17 @@
+{
+  "check": "20.0-followup-span-fix",
+  "base": "86e1372",
+  "candidateDistDigest": "30c2647bce6ad3c51ea1909155d2152eff1b828ac60d4226051abd2164d372bf",
+  "candidateDistFiles": 1014,
+  "fingerprintVsV18_20.0-A": { "changed": ["packs/search-index.v1.json"], "addedUntrackedByOldSnapshotList": [".vite/manifest.json"], "removed": [], "hashedAssetNamesChanged": 0 },
+  "searchIndex": { "personRows": 155, "rowKeysBefore": ["focusKey","id","kind","route","text","title"], "rowKeysAfter": ["focusKey","id","kind","route","text","title"], "textBefore": "label · top · span", "textAfter": "label · top", "docsBefore": 202, "docsAfter": 202, "gzipBytesBefore": 11749, "gzipBytesAfter": 11412, "rowsCarryingSpanBefore": 155, "rowsCarryingSpanAfter": 0, "packSyncPrivacySegmentsBefore": 553, "packSyncPrivacySegmentsAfter": 398 },
+  "wholeSiteScanBefore": { "han": 372, "enLetters": 1, "enWords": 0, "total": 373, "exit": 1, "perFile": { "ask/index.json": 98, "assets/a34-lookup-BNLtbQLH.js": 2, "assets/App-D7hgh8Gp.js": 1, "assets/content-site-kXAs93o9.js": 32, "assets/ContentLayer-CaoI8Qog.js": 109, "assets/first-visit-DUxqhvMP.js": 18, "assets/SpacesLayer-xZ72Dlbt.js": 2, "packs/search-index.v1.json": 109, "stories.html": 2 } },
+  "wholeSiteScanAfter": { "han": 337, "enLetters": 1, "enWords": 0, "total": 338, "buildExit": 1, "scannerExit": 1, "perFile": { "ask/index.json": 98, "assets/a34-lookup-BNLtbQLH.js": 2, "assets/App-D7hgh8Gp.js": 1, "assets/content-site-kXAs93o9.js": 32, "assets/ContentLayer-CaoI8Qog.js": 109, "assets/first-visit-DUxqhvMP.js": 18, "assets/SpacesLayer-xZ72Dlbt.js": 2, "packs/search-index.v1.json": 74, "stories.html": 2 } },
+  "removed": { "searchIndexSpans": 35, "otherFilesChanged": 0, "newHits": 0 },
+  "remainingSpanHits": { "files": 5, "count": 17, "shape": "9999-99 (single month string only)", "note": "date-string collisions with dates in public stories; no person row carries a span any more" },
+  "askIndexEventRows": { "rows": 2, "windowsWithoutProtectedSameText": 51, "runs": 2, "status": "pending author ruling; only the V15 package holds the same text" },
+  "unclassifiedBefore": { "firstVisitWindow": { "output": "assets/first-visit-DUxqhvMP.js", "source": "site/src/first-visit.js:22", "privateField": "events[].what (1 person)", "generic": "no; author's own work blurb existing since V15 baseline 432aeeb", "status": "pending: whether the person event quotes that blurb is unverified" }, "appEnglish": { "output": "assets/App-D7hgh8Gp.js", "source": "site/src/GlobalSearch.jsx:122 role=presentation (WAI-ARIA value)", "privateField": "events[].before (1 person)", "generic": "yes, standard ARIA/English word, exactly 12 letters", "status": "C generic" } },
+  "inv01": "160/160 both guards",
+  "englishFixtureBuilds": "10/10 pass (english-fixture-builds-r2.json)",
+  "unitTests": { "tests": 28, "pass": 26, "fail": 0, "skipped": 2 }
+}

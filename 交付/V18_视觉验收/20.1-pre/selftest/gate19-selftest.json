@@ -1,0 +1,533 @@
+{
+ "c1": {
+  "boundary": "loopback fixture pages, real WebKit + Chromium touch; not a historical build, not a real iPhone",
+  "rows": [
+   {
+    "case": "tap hits target, route and focus right (good)",
+    "expect": "PASS",
+    "got": {
+     "webkit": "PASS",
+     "chromium": "PASS"
+    },
+    "ok": true
+   },
+   {
+    "case": "target obscured by an overlay (bad)",
+    "expect": "FAIL",
+    "got": {
+     "webkit": "FAIL: The link is obscured at its touch target",
+     "chromium": "FAIL: The link is obscured at its touch target"
+    },
+    "ok": true
+   },
+   {
+    "case": "tap leaves the route unchanged (bad)",
+    "expect": "FAIL",
+    "got": {
+     "webkit": "FAIL: Page URL expected to be 'http://127.0.0.1:49308/?v18=1&debug=1#/study'",
+     "chromium": "FAIL: Page URL expected to be 'http://127.0.0.1:49308/?v18=1&debug=1#/study'"
+    },
+    "ok": true
+   },
+   {
+    "case": "rotation flips contents -> grid (good)",
+    "expect": "PASS",
+    "got": {
+     "webkit": "PASS",
+     "chromium": "PASS"
+    },
+    "ok": true
+   },
+   {
+    "case": "rotation leaves the phone layout (bad)",
+    "expect": "FAIL",
+    "got": {
+     "webkit": "FAIL: Locator expected to have CSS 'grid'",
+     "chromium": "FAIL: Locator expected to have CSS 'grid'"
+    },
+    "ok": true
+   }
+  ],
+  "uncaught": [],
+  "verdict": "PASS"
+ },
+ "c2": {
+  "boundary": "synthetic rows built from the real row schema; plus recorded real runs scored by `run c2`",
+  "rows": [
+   {
+    "case": "all six triggered, fallback held",
+    "expect": "PASS",
+    "got": "PASS",
+    "problems": []
+   },
+   {
+    "case": "manifest-404 not triggered (19.4b)",
+    "expect": "FAIL",
+    "got": "FAIL",
+    "problems": [
+     "('manifest-404', (1440, 900, 1)): 未触发 (路由已挂但运行时没有请求，404 未命中)",
+     "('manifest-404', (390, 844, 3)): 未触发 (路由已挂但运行时没有请求，404 未命中)"
+    ]
+   },
+   {
+    "case": "fallback page present but trigger never seen",
+    "expect": "FAIL",
+    "got": "FAIL",
+    "problems": [
+     "('glb-404', (1440, 900, 1)): FAIL (triggerSeen 为 True 但证据不符；路由已挂但运行时没有请求，404 未命中)",
+     "('glb-404', (390, 844, 3)): FAIL (triggerSeen 为 True 但证据不符；路由已挂但运行时没有请求，404 未命中)"
+    ]
+   },
+   {
+    "case": "no-webgl: fallback shown, injection unproven",
+    "expect": "FAIL",
+    "got": "FAIL",
+    "problems": [
+     "('no-webgl', (1440, 900, 1)): FAIL (triggerSeen 为 True 但证据不符；页面内 getContext('webgl*') 为 null：None，宿主状态 READ_ONLY)",
+     "('no-webgl', (390, 844, 3)): FAIL (triggerSeen 为 True 但证据不符；页面内 getContext('webgl*') 为 null：None，宿主状态 READ_ONLY)"
+    ]
+   },
+   {
+    "case": "triggerSeen is the string 'true'",
+    "expect": "FAIL",
+    "got": "FAIL",
+    "problems": [
+     "('audio-404', (1440, 900, 1)): FAIL (triggerSeen 不是布尔值（'true'）；404 实际命中 loop.mp3)",
+     "('audio-404', (390, 844, 3)): FAIL (triggerSeen 不是布尔值（'true'）；404 实际命中 loop.mp3)"
+    ]
+   },
+   {
+    "case": "stored status PASS but evidence empty",
+    "expect": "FAIL",
+    "got": "FAIL"
+   },
+   {
+    "case": "19.4a manifest-404 N/A (listed)",
+    "expect": "PASS",
+    "got": "PASS"
+   },
+   {
+    "case": "same record judged as 19.5 (not listed)",
+    "expect": "FAIL",
+    "got": "FAIL"
+   },
+   {
+    "case": "one viewport missing",
+    "expect": "FAIL",
+    "got": "FAIL"
+   }
+  ],
+  "uncaught": [],
+  "verdict": "PASS"
+ },
+ "c3": {
+  "boundary": "loopback fixture HUD (good/bad); the real app is covered by `run c3` and v18_hud_shots.py",
+  "rows": [
+   {
+    "case": "fixture HUD: idles to 0 and disposes",
+    "expect": "PASS",
+    "got": "PASS",
+    "problems": []
+   },
+   {
+    "case": "fixture HUD: spins and leaks (bad)",
+    "expect": "FAIL",
+    "got": "FAIL",
+    "problems": [
+     "hud: rAF/s did not read 0 after >1 s idle ('rAF/s 60')",
+     "hud: HUD not cleaned on dispose (timers 1->1, element True)"
+    ]
+   }
+  ],
+  "uncaught": [],
+  "verdict": "PASS"
+ },
+ "c4": {
+  "boundary": "loopback fixture simulating a first-load tap miss in real WebKit; not a real flaky Safari sample",
+  "rows": [
+   {
+    "case": "unit: pass first time",
+    "expect": [
+     "PASS",
+     [],
+     []
+    ],
+    "got": [
+     "PASS",
+     [],
+     []
+    ],
+    "firstRoundKept": true
+   },
+   {
+    "case": "unit: fails first, passes rerun (flaky, kept apart)",
+    "expect": [
+     "PASS",
+     [
+      "a"
+     ],
+     []
+    ],
+    "got": [
+     "PASS",
+     [
+      "a"
+     ],
+     []
+    ],
+    "firstRoundKept": true
+   },
+   {
+    "case": "unit: fails first and rerun (hard)",
+    "expect": [
+     "FAIL",
+     [],
+     [
+      "a"
+     ]
+    ],
+    "got": [
+     "FAIL",
+     [],
+     [
+      "a"
+     ]
+    ],
+    "firstRoundKept": true
+   },
+   {
+    "case": "unit: failed but never rerun",
+    "expect": [
+     "FAIL",
+     [],
+     [
+      "a"
+     ]
+    ],
+    "got": [
+     "FAIL",
+     [],
+     [
+      "a"
+     ]
+    ],
+    "firstRoundKept": true
+   },
+   {
+    "case": "live WebKit fixture: first-load miss then ok",
+    "expect": "flaky",
+    "got": "flaky",
+    "firstRound": {
+     "webkit/default/390x844": "The link is obscured at its touch target"
+    },
+    "rerun": {
+     "webkit/default/390x844": null
+    }
+   },
+   {
+    "case": "live WebKit fixture: obscured on every load",
+    "expect": "hard",
+    "got": "hard",
+    "firstRound": {
+     "webkit/default/390x844": "The link is obscured at its touch target"
+    },
+    "rerun": {
+     "webkit/default/390x844": "The link is obscured at its touch target"
+    }
+   },
+   {
+    "case": "live WebKit fixture: always fine",
+    "expect": "clean",
+    "got": "clean",
+    "firstRound": {
+     "webkit/default/390x844": null
+    },
+    "rerun": {}
+   }
+  ],
+  "uncaught": [],
+  "verdict": "PASS"
+ },
+ "c5": {
+  "boundary": "scripts at b0a69ec vs now (static) + real path refusal; live write test via `run c5 --live`",
+  "rows": [
+   {
+    "case": "scripts as of b0a69ec (bad)",
+    "expect": "hits",
+    "got": "hits",
+    "hitCount": 9,
+    "files": [
+     "v18_b780_probe.py",
+     "v18_c4_focus.py",
+     "v18_collect_19_4a.py",
+     "v18_fault_inject.py",
+     "v18_first_screen_matrix.py",
+     "v18_hud_shots.py",
+     "v18_perf_gate.py",
+     "v18_stress.py"
+    ]
+   },
+   {
+    "case": "scripts now (good)",
+    "expect": "clean",
+    "got": "clean",
+    "hits": []
+   },
+   {
+    "case": "out_root refuses sealed 19.4b folder",
+    "expect": "SystemExit",
+    "got": "SystemExit"
+   },
+   {
+    "case": "out_root refuses sealed 19.4a folder",
+    "expect": "SystemExit",
+    "got": "SystemExit"
+   },
+   {
+    "case": "out_root refuses no --out",
+    "expect": "SystemExit",
+    "got": "SystemExit"
+   },
+   {
+    "case": "out_root accepts a fresh folder",
+    "expect": "accepted",
+    "got": "accepted"
+   }
+  ],
+  "uncaught": [],
+  "verdict": "PASS"
+ },
+ "c6": {
+  "boundary": "text/JSON fixtures",
+  "rows": [
+   {
+    "case": "〔COMMIT〕 in prose",
+    "expect": "hit",
+    "got": "hit"
+   },
+   {
+    "case": "table pending cell",
+    "expect": "hit",
+    "got": "hit"
+   },
+   {
+    "case": "assign pending",
+    "expect": "hit",
+    "got": "hit"
+   },
+   {
+    "case": "json commit slot",
+    "expect": "hit",
+    "got": "hit"
+   },
+   {
+    "case": "json value pending",
+    "expect": "hit",
+    "got": "hit"
+   },
+   {
+    "case": "json array pending",
+    "expect": "hit",
+    "got": "hit"
+   },
+   {
+    "case": "json key pending",
+    "expect": "clean",
+    "got": "clean"
+   },
+   {
+    "case": "json camel field",
+    "expect": "clean",
+    "got": "clean"
+   },
+   {
+    "case": "dotted field",
+    "expect": "clean",
+    "got": "clean"
+   },
+   {
+    "case": "key colon",
+    "expect": "clean",
+    "got": "clean"
+   },
+   {
+    "case": "prose",
+    "expect": "clean",
+    "got": "clean"
+   },
+   {
+    "case": "chinese prose with field",
+    "expect": "clean",
+    "got": "clean"
+   },
+   {
+    "case": "exit code on hit",
+    "expect": 1,
+    "got": 1
+   },
+   {
+    "case": "locator line:col",
+    "expect": [
+     2,
+     8
+    ],
+    "got": [
+     2,
+     8
+    ]
+   },
+   {
+    "case": "exit code clean",
+    "expect": 0,
+    "got": 0
+   },
+   {
+    "case": "exit code unreadable",
+    "expect": 2,
+    "got": 2
+   }
+  ],
+  "uncaught": [],
+  "verdict": "PASS"
+ },
+ "c7": {
+  "boundary": "generated page re-parsed and printed to PDF in Chromium (page count)",
+  "rows": [
+   {
+    "case": "generated page verifies and is blank",
+    "expect": [],
+    "got": []
+   },
+   {
+    "case": "pre-ticked result",
+    "expect": "problems",
+    "got": "problems"
+   },
+   {
+    "case": "a result written in",
+    "expect": "problems",
+    "got": "problems"
+   },
+   {
+    "case": "placeholder commit",
+    "expect": "problems",
+    "got": "problems"
+   },
+   {
+    "case": "item dropped",
+    "expect": "problems",
+    "got": "problems"
+   },
+   {
+    "case": "source with a filled result is refused",
+    "expect": "ValueError",
+    "got": "ValueError"
+   },
+   {
+    "case": "prints on exactly one page",
+    "expect": 1,
+    "got": 1
+   }
+  ],
+  "uncaught": [],
+  "verdict": "PASS"
+ },
+ "c8": {
+  "boundary": "loopback fixture site mimicking the real selectors; not the historical 0808028 build",
+  "rows": [
+   {
+    "case": "Back + Retry reach a real endpoint (good, fixture)",
+    "expect": {
+     "back": "PASS",
+     "retry": "PASS"
+    },
+    "got": {
+     "back": "PASS",
+     "retry": "PASS: failure message"
+    },
+    "ok": true
+   },
+   {
+    "case": "Back changes only the hash (bad, the old defect shape)",
+    "expect": {
+     "back": "FAIL",
+     "retry": "PASS"
+    },
+    "got": {
+     "back": "FAIL: Study did not render after Back: {'hash': '#/study', 'host': None, 'tier': None, 'realm': None, 'interface': N",
+     "retry": "PASS: failure message"
+    },
+    "ok": true
+   },
+   {
+    "case": "Retry changes only the hash, silent (bad)",
+    "expect": {
+     "back": "PASS",
+     "retry": "FAIL"
+    },
+    "got": {
+     "back": "PASS",
+     "retry": "FAIL: Page URL expected to be 'http://127.0.0.1:49695/?v18=1&debug=1&grade=lite#/study'"
+    },
+    "ok": true
+   }
+  ],
+  "uncaught": [],
+  "verdict": "PASS"
+ },
+ "c9": {
+  "boundary": "temporary dist folders and loopback servers",
+  "rows": [
+   {
+    "case": "hash matches dist and served",
+    "expect": "PASS",
+    "got": "PASS",
+    "problems": []
+   },
+   {
+    "case": "missing hash",
+    "expect": "FAIL",
+    "got": "FAIL",
+    "problems": [
+     "receipt carries no build hash (no '构建 SHA-256 …' value)"
+    ]
+   },
+   {
+    "case": "placeholder 〔COMMIT〕",
+    "expect": "FAIL",
+    "got": "FAIL",
+    "problems": [
+     "receipt still holds placeholders: [(1, 15, 'commit-placeholder', '〔COMMIT〕')]",
+     "build hash is not a 64-hex value: '〔COMMIT〕'"
+    ]
+   },
+   {
+    "case": "placeholder pending",
+    "expect": "FAIL",
+    "got": "FAIL",
+    "problems": [
+     "receipt still holds placeholders: [(1, 12, 'pending-value', 'pending')]",
+     "build hash is not a 64-hex value: 'pending'"
+    ]
+   },
+   {
+    "case": "hash != dist",
+    "expect": "FAIL",
+    "got": "FAIL",
+    "problems": [
+     "receipt hash != hash of the dist it points at"
+    ]
+   },
+   {
+    "case": "preview still serves old build",
+    "expect": "FAIL",
+    "got": "FAIL",
+    "problems": [
+     "preview serves a different file than dist: assets/app.js (bytes differ)"
+    ]
+   }
+  ],
+  "uncaught": [],
+  "verdict": "PASS"
+ }
+}

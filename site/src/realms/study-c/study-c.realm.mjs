@@ -1,0 +1,218 @@
+import * as T from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+// V18 20.1a · 境一书房「穿过书架」. Real 3D: the modelled room, desk, lamp and two Rijksmuseum prints,
+// lit by a low sun through the window grid. The foreground bookcase is drawn on layer 1 into a
+// reduced target, blurred, and composited as the nearest plane of the same frame (cheap defocus that
+// keeps one renderer, one pipeline and real canvas depth).
+const FG = 1;
+const base = import.meta.env?.BASE_URL ?? './';
+export const studyCModel = base + 'v18/study-c/study-c.glb';
+export const studyCScene = base + 'v18/study-c/scene.json';
+
+// Invert x of cubic-bezier(.32,0,.18,1) to obtain the camera's eased travel (as the V17 realms).
+function approachEase(x) {
+  let lo = 0, hi = 1;
+  for (let i = 0; i < 13; i++) {
+    const t = (lo + hi) / 2, u = 1 - t;
+    if (3 * u * u * t * .32 + 3 * u * t * t * .18 + t ** 3 < x) lo = t; else hi = t;
+  }
+  const t = (lo + hi) / 2;
+  return t * t * (3 - 2 * t);
+}
+
+const quadVertex = `varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }`;
+// 9-tap Gaussian on premultiplied colour, so the defocused silhouette fades into the room behind it.
+const blurFragment = `uniform sampler2D map; uniform vec2 step; varying vec2 vUv;
+  void main(){
+    vec4 c = texture2D(map,vUv)*.2270270270;
+    c += (texture2D(map,vUv+step*1.3846153846)+texture2D(map,vUv-step*1.3846153846))*.3162162162;
+    c += (texture2D(map,vUv+step*3.2307692308)+texture2D(map,vUv-step*3.2307692308))*.0702702703;
+    gl_FragColor=c;
+  }`;
+
+export function narrowFor(width, height) { return width < height; }
+// Pose key for a canvas box: landscape → wide; portrait → narrow (390 class) or narrow360 (< 375 css px).
+// Falls back to narrow when a scene.json predates narrow360.
+export function poseKey(width, height) { return width >= height ? 'wide' : width < 375 ? 'narrow360' : 'narrow'; }
+
+export const studyCModule = {
+  async mount(bytes, pose, signal, {ledger, host}) {
+    const setup = bytes.setup;
+    const manager = new T.LoadingManager();
+    // Phones take the 600 px prints; the modelled frames are < 300 css px wide there.
+    // Their cotton/linen relief is under a pixel at that size, so both normal maps share the 6.6 KB laid-paper
+    // normal already in the set (keeps the phone first screen inside 0.85 MB).
+    if (bytes.narrow) manager.setURLModifier(url => url.replace(/-1200\.webp$/, '-600.webp')
+      .replace(/(paper-cotton|linen)-normal-512\.webp$/, 'paper-laid-normal-512.webp'));
+    // GLTFLoader resolves with a missing texture left null; an untextured study is not a frame we show.
+    // Fail the mount instead so the host lands on the readable fault page (assets404).
+    const missing = [];
+    manager.onError = url => missing.push(url);
+    const loader = new GLTFLoader(manager).setMeshoptDecoder(MeshoptDecoder);
+    let gltf;
+    try { gltf = await loader.parseAsync(bytes.model, bytes.resourcePath); }
+    catch (error) { manager.onError = () => {}; throw error; }
+    if (missing.length) {
+      gltf.scene.traverse(node => { if (!node.isMesh) return; node.geometry.dispose();
+        for (const m of [].concat(node.material)) { for (const v of Object.values(m)) if (v?.isTexture) v.dispose(); m.dispose(); } });
+      throw Error('Realm asset unavailable: ' + missing.map(u => u.split('/').pop()).join(', '));
+    }
+    signal.throwIfAborted();
+    const scene = new T.Scene();
+    const root = gltf.scene;
+    scene.add(root);
+    const names = setup.nodes;
+    const fgNodes = [];
+    root.traverse(node => {
+      if (!node.isMesh) return;
+      ledger.track('geometry', node.geometry);
+      for (const mat of [].concat(node.material)) {
+        ledger.track('material', mat);
+        for (const value of Object.values(mat)) if (value?.isTexture) {
+          value.anisotropy = Math.min(8, host.renderer.capabilities.getMaxAnisotropy());
+          ledger.track('texture', value);
+        }
+      }
+      const group = node.parent?.name && node.parent !== root ? node.parent.name : node.name;
+      const fg = names.foreground.some(n => node.name.startsWith(n) || group.startsWith(n));
+      node.castShadow = !fg && !names.noShadowCast.some(n => node.name.startsWith(n) || group.startsWith(n));
+      node.receiveShadow = true;
+      if (fg) { node.layers.set(FG); node.castShadow = false; }
+    });
+    for (const name of names.foreground) { const n = root.getObjectByName(name); if (n) fgNodes.push(n); }
+    const gapL = root.getObjectByName('FG_GapL'), gapR = root.getObjectByName('FG_GapR');
+
+    // Environment: a dim neutral room so metal and paper pick up soft reflections.
+    const pmrem = new T.PMREMGenerator(host.renderer);
+    const room = new RoomEnvironment();
+    const envTarget = ledger.track('renderTarget', pmrem.fromScene(room, setup.environment.sigma));
+    room.dispose?.(); pmrem.dispose();
+    scene.environment = envTarget.texture;
+    scene.environmentIntensity = setup.environment.intensity;
+    signal.throwIfAborted();
+
+    // Lights (all layers so the bookcase is lit identically on its own pass).
+    const L = setup.lights;
+    const v3 = a => new T.Vector3(...a);
+    const key = new T.DirectionalLight(L.sun.color, L.sun.intensity);
+    key.position.copy(v3(L.sun.position)); key.target.position.copy(v3(L.sun.target));
+    const sc = key.shadow.camera, e = L.sun.shadow.extent;
+    Object.assign(sc, {left: -e, right: e, top: e, bottom: -e, near: L.sun.shadow.near, far: L.sun.shadow.far});
+    key.shadow.bias = L.sun.shadow.bias; key.shadow.normalBias = L.sun.shadow.normalBias;
+    key.castShadow = true; key.shadow.mapSize.set(1024, 1024);
+    ledger.track('pass', key.shadow);
+    const point = d => { const p = new T.PointLight(d.color, d.intensity, d.distance, d.decay); p.position.copy(v3(d.position)); return p; };
+    const lights = [key, key.target, new T.HemisphereLight(L.hemisphere.sky, L.hemisphere.ground, L.hemisphere.intensity),
+      point(L.fill), point(L.lamp), point(L.shelf), point(L.floorBounce)];
+    for (const l of lights) { l.layers.enableAll(); scene.add(l); }
+    host.renderer.shadowMap.needsUpdate = true;
+
+    // Sunbeam dust along the window shaft.
+    const dir = new T.Vector3().subVectors(key.target.position, key.position).normalize();
+    {
+      const r = (s => () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; })(99), pts = [];
+      for (let i = 0; i < setup.dust.count; i++) {
+        const p = new T.Vector3(-1.75, .95 + 1.6 * r(), -2.2 + 1.3 * r()).addScaledVector(dir, .3 + r() * 2.2);
+        pts.push(p.x, p.y, p.z);
+      }
+      const g = ledger.track('geometry', new T.BufferGeometry());
+      g.setAttribute('position', new T.Float32BufferAttribute(pts, 3));
+      const c = document.createElement('canvas'); c.width = c.height = 32;
+      const ctx = c.getContext('2d'), grd = ctx.createRadialGradient(16, 16, 0, 16, 16, 16);
+      grd.addColorStop(0, 'rgba(255,240,210,1)'); grd.addColorStop(1, 'rgba(255,240,210,0)');
+      ctx.fillStyle = grd; ctx.fillRect(0, 0, 32, 32);
+      const dot = ledger.track('texture', new T.CanvasTexture(c)); dot.colorSpace = T.SRGBColorSpace;
+      const m = ledger.track('material', new T.PointsMaterial({map: dot, size: setup.dust.size, transparent: true,
+        opacity: setup.dust.opacity, blending: T.AdditiveBlending, depthWrite: false}));
+      const dust = new T.Points(g, m); dust.frustumCulled = false; scene.add(dust);
+    }
+
+    // Foreground defocus targets.
+    const targetOpts = {type: T.HalfFloatType, depthBuffer: true};
+    const fgTarget = ledger.track('renderTarget', new T.WebGLRenderTarget(1, 1, targetOpts));
+    const blurA = ledger.track('renderTarget', new T.WebGLRenderTarget(1, 1, {type: T.HalfFloatType, depthBuffer: false}));
+    const blurB = ledger.track('renderTarget', new T.WebGLRenderTarget(1, 1, {type: T.HalfFloatType, depthBuffer: false}));
+    const quad = ledger.track('geometry', new T.PlaneGeometry(2, 2));
+    const blur = ledger.track('material', new T.ShaderMaterial({uniforms: {map: {value: null}, step: {value: new T.Vector2()}},
+      vertexShader: quadVertex, fragmentShader: blurFragment, depthTest: false, depthWrite: false}));
+    const blurScene = new T.Scene(), blurMesh = new T.Mesh(quad, blur), ortho = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+    blurMesh.frustumCulled = false; blurScene.add(blurMesh);
+    const tint = new T.Vector3(...setup.focus.tint);
+    const composite = ledger.track('material', new T.ShaderMaterial({uniforms: {map: {value: blurA.texture}, tint: {value: tint}},
+      vertexShader: quadVertex,
+      fragmentShader: `uniform sampler2D map; uniform vec3 tint; varying vec2 vUv;
+        void main(){ vec4 c=texture2D(map,vUv); gl_FragColor=vec4(c.rgb*tint,c.a);
+          #include <tonemapping_fragment>
+          #include <colorspace_fragment>
+        }`,
+      transparent: true, depthTest: false, depthWrite: false, premultipliedAlpha: true,
+      blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneMinusSrcAlphaFactor}));
+    const fgPlane = new T.Mesh(quad, composite);
+    fgPlane.frustumCulled = false; fgPlane.renderOrder = 1e6; scene.add(fgPlane);
+
+    const camera = new T.PerspectiveCamera(34, 1, .05, 30);
+    let push = 0, direction = 1, disposed = false;
+    const target = new T.Vector3(), right = new T.Vector3(), clear = new T.Color();
+    function poseFor(width, height) { return setup.poses[poseKey(width, height)] ?? setup.poses.narrow; }
+    function renderForeground(w, h) {
+      const r = host.renderer, dpr = Math.min(globalThis.devicePixelRatio || 1, 2), scale = setup.focus.scale * dpr;
+      const fw = Math.max(1, Math.round(w * scale)), fh = Math.max(1, Math.round(h * scale));
+      if (fgTarget.width !== fw || fgTarget.height !== fh) { fgTarget.setSize(fw, fh); blurA.setSize(fw, fh); blurB.setSize(fw, fh); }
+      const prevTarget = r.getRenderTarget(), prevAlpha = r.getClearAlpha(); r.getClearColor(clear);
+      const bg = scene.background; scene.background = null; fgPlane.visible = false;
+      camera.layers.set(FG);
+      r.setRenderTarget(fgTarget); r.setClearColor(0x000000, 0); r.clear(); r.render(scene, camera);
+      camera.layers.set(0);
+      // Blur radius follows the frame height so the defocus reads the same at 360 and 1440.
+      const px = setup.focus.blurPx * (Math.max(h, w * .62) / 900) * scale;
+      blurMesh.material.uniforms.map.value = fgTarget.texture; blur.uniforms.step.value.set(px / fw, 0);
+      r.setRenderTarget(blurA); r.render(blurScene, ortho);
+      blur.uniforms.map.value = blurA.texture; blur.uniforms.step.value.set(0, px / fh);
+      r.setRenderTarget(blurB); r.render(blurScene, ortho);
+      blur.uniforms.map.value = blurB.texture; blur.uniforms.step.value.set(px * .6 / fw, 0);
+      r.setRenderTarget(blurA); r.render(blurScene, ortho);
+      blur.uniforms.map.value = blurA.texture; blur.uniforms.step.value.set(0, px * .6 / fh);
+      r.setRenderTarget(blurB); r.render(blurScene, ortho);
+      composite.uniforms.map.value = blurB.texture;
+      r.setRenderTarget(prevTarget); r.setClearColor(clear, prevAlpha);
+      scene.background = bg; fgPlane.visible = true;
+    }
+    function render() {
+      const {canvas} = host;
+      const width = Math.max(1, canvas.clientWidth), height = Math.max(1, canvas.clientHeight);
+      const spec = poseFor(width, height);
+      camera.fov = spec.fov; camera.aspect = width / height;
+      camera.position.fromArray(spec.eye);
+      target.fromArray(spec.at);
+      camera.position.lerp(target, push * .083);
+      right.subVectors(target, camera.position).cross(camera.up).normalize()
+        .multiplyScalar(direction * push * .045 * target.distanceTo(camera.position));
+      target.add(right);
+      camera.lookAt(target);
+      camera.updateProjectionMatrix();
+      if (gapL) gapL.position.x = spec.gapShift[0];
+      if (gapR) gapR.position.x = spec.gapShift[1];
+      renderForeground(width, height);
+      host.pipeline.render(scene, camera, key, width, height);
+      return canvas;
+    }
+    function draw() { if (disposed) return; return host.monitor.measure(render); }
+    return {id: 'study', root, camera, scene, draw, focusKey: 'study', fgNodes,
+      goto() { push = 0; draw(); },
+      async approach(via, job) {
+        direction = via === 'archive' ? 1 : -1;
+        const duration = host.motionMs(), initial = push;
+        await host.scheduler.animate(duration, job, t => {
+          push = duration ? initial + (1 - initial) * approachEase(t) : 0;
+          host.palette.advance(t * .55);
+          draw();
+        });
+      },
+      stop() {},
+      dispose() { if (disposed) return; disposed = true; root.removeFromParent(); scene.clear(); ledger.drain(); },
+    };
+  },
+};

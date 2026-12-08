@@ -18,6 +18,7 @@ const edges = {
   CONTEXT_LOST: ['READ_ONLY'], READ_ONLY: ['LOADING'],
 };
 
+const unbuiltRooms = ['conservatory', 'archive'];
 export class IllegalTransition extends Error {
   constructor(from, to) {
     super('Illegal realm transition: ' + from + ' → ' + to);
@@ -253,6 +254,12 @@ export class RealmHost {
     // Hidden pages can receive history changes. Stop rendering again at delivery.
     if (this.state === 'HIDDEN') this.transition('LIVE_IDLE');
     let route = routeIntent(this.state, this.tier, this.active?.id, intent);
+    // 20.1-pre C12: rooms that are not built yet open the placeholder page (the same one the paper tier shows) instead
+    // of the temporary scene. A live realm keeps rendering behind it like it does behind the magazine.
+    if (unbuiltRooms.includes(intent.screen)) {
+      if (route === 'resume') route = 'dom';
+      else if (route === 'local' || route === 'handoff') route = 'global';
+    }
     if (route === 'dom') {
       await this.#dom(intent, job.signal);
       job.check();
@@ -440,6 +447,10 @@ export async function mountBrowserHost({stage,canvas,onTier,markGPU,openInterfac
   }});
   const ports={canvas,renderer,applyTier,ensureGraphics,palette,period:clockNow(),cover,captureStill,reducedMotion,
     realmModules:{study:{async mount(...args) {
+      if (args[0].studyC) {
+        const {studyCModule} = await import('../study-c/study-c.realm.mjs');
+        return studyCModule.mount(...args);
+      }
       const {deskModule} = await import('../temp/v17-desk.realm.mjs');
       return deskModule.mount(...args);
     }},conservatory:room('conservatory'),archive:room('archive')},
@@ -448,7 +459,12 @@ export async function mountBrowserHost({stage,canvas,onTier,markGPU,openInterfac
         const {roomUrl} = await import('../temp/v17-room.realm.mjs');
         return {model:await read(roomUrl,signal,'arrayBuffer')};
       }
-      const {studyFit,studyImages,studyModel,studyViews} = await import('../temp/study-assets.mjs');
+      const {studyFit,studyImages,studyModel,studyViews,studyC,studyCModel,studyCScene,studyCBase} = await import('../temp/study-assets.mjs');
+      if (studyC()) {
+        const [model,setup]=await Promise.all([read(studyCModel,signal,'arrayBuffer'), read(studyCScene,signal,'json')]);
+        return {studyC:true,model,setup,resourcePath:new URL(studyCBase,location.href).href,
+          narrow:canvas.clientWidth<canvas.clientHeight};
+      }
       const period=clockNow();
       const plate=period.mix>=.5?period.second:period.first;
       const fit=studyFit(canvas);

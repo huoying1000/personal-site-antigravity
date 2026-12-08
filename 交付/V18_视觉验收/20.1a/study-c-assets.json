@@ -1,0 +1,49 @@
+{
+  "schema": "v18/study-c-assets@1",
+  "stage": "20.1a",
+  "direction": "C 穿过书架",
+  "source": {
+    "modelling": "site/scripts/build-study-c.mjs (node, three r187 geometry → hand-written GLB; deterministic, ~1 s)",
+    "rebuild": "cd site && node scripts/export-study-c.mjs   (build-study-c.mjs --raw -> tools/blender/pack_v17_geometry.mjs meshopt pack -> GLTFLoader+MeshoptDecoder verify; build-study-c.mjs --maps <dir> still writes the colour maps)",
+    "runtime": "site/src/realms/study-c/study-c.realm.mjs",
+    "cameraAndLights": "site/public/v18/study-c/scene.json (poses, lights, focus, dust, node roles; read at mount)",
+    "capture": "site/scripts/capture-study-c.mjs <url> <outDir> 1440x900@1 390x844@3 360x780@3  (HIDE_UI=1 | HIDE_UI=text)",
+    "report": "site/scripts/study-c-report.mjs <evidenceDir>",
+    "fallbackFlag": "?study=v17 mounts the V17 photographed desk; default is study-c"
+  },
+  "shipped": {
+    "site/public/v18/study-c/study-c.glb": {"bytes": 224432, "triangles": 4018, "meshes": 21, "materials": 21, "compression": "EXT_meshopt_compression (meshoptimizer 0.22.0, tools/blender/pack_v17_geometry.mjs, round trip asserted); uncompressed source 349048 B",
+      "embeddedMaps": {"floor": 31412, "spines": 22348, "walnut": 10934, "plaster": 4568, "cover": 2104, "outside": 954},
+      "extensions": ["EXT_texture_webp (required)", "EXT_meshopt_compression (required)", "KHR_materials_unlit", "KHR_materials_emissive_strength"]},
+    "site/public/v18/study-c/scene.json": {"bytes": 2048}
+  },
+  "reusedCuratedByUri": {
+    "note": "relative ../curated/… URIs, no duplicated bytes; phone (canvas narrower than tall) swaps prints to -600 and cotton/linen normals to paper-laid-normal-512",
+    "prints": [
+      {"id": "print-rijks-rpp1953185", "file": "v18/curated/prints/print-rijks-rpp1953185-1200.webp", "license": "CC0-1.0 / PDM · Rijksmuseum RP-P-1953-185", "registry": "交付/V18_素材候选/prints.lock.json", "use": "PrintA, back wall, unaltered (D-4)"},
+      {"id": "print-rijks-rpp19133589", "file": "v18/curated/prints/print-rijks-rpp19133589-1200.webp", "license": "CC0-1.0 / PDM · Rijksmuseum RP-P-1913-3589", "registry": "交付/V18_素材候选/prints.lock.json", "use": "PrintB, back wall, unaltered (D-4)"}
+    ],
+    "textures": ["paper-cotton-color/normal-512 (ambientCG Paper001)", "paper-laid-color/normal-512 (Paper002)", "kraft-color-512 (Paper004)", "linen-color/normal-512 (Poly Haven rough_linen)"],
+    "textureRegistry": "交付/V18_素材候选/textures.md"
+  },
+  "newProceduralMaps": "walnut, floor planks, plaster, spine atlas (16×64 px columns, col 15 = page edges), magazine cover (no text), garden beyond window — all generated in build-study-c.mjs, no third-party source",
+  "world": {
+    "units": "metre, +y up, camera looks −z",
+    "room": {"backWallZ": -2.5, "leftWallX": -1.75, "rightWallX": 1.75, "ceilingY": 3.2, "window": {"wall": "left", "z": [-2.2, -0.9], "y": [0.95, 2.55], "grid": "2 transoms + 1 mullion"}},
+    "desk": {"center": [0, 0.76, -1.9], "size": [1.9, 0.05, 0.86], "parts": "top, apron, 2 drawers + brass pulls, 4 tapered legs"},
+    "prints": {"PrintA": {"center": [-0.46, 1.66, -2.4865], "printWidth": 0.56}, "PrintB": {"center": [0.34, 1.6, -2.4865], "printWidth": 0.33}},
+    "lamp": {"base": [0.48, 0.785, -2.04], "shadeCenterY": 1.285, "bulb": [0.48, 1.235, -2.04]},
+    "magazine": {"center": [0.03, 0.789, -1.7], "rotY": -0.26, "size": [0.27, 0.35]},
+    "bookcase": {"z": -0.82, "width": 2.6, "depth": 0.27, "boardsY": [0.4, 0.86, 1.48, 1.98], "gapX": [-0.2, 0.24], "layer": 1,
+      "movableNodes": {"FG_GapL": "books left of gap on row 0.86, slid by pose.gapShift[0]", "FG_GapR": "books right of gap incl. the leaning book, slid by pose.gapShift[1]"}}
+  },
+  "poses": {
+    "wide": {"eye": [0.04, 1.11, -0.12], "at": [0.03, 1.05, -2.3], "fov": 37, "gapShift": [0, 0]},
+    "narrow": {"eye": [0.15, 1.12, -0.17], "at": [0.22, 1.06, -2.3], "fov": 56, "gapShift": [0.22, 0.09],
+      "note": "portrait with canvas width >= 375 css px; desk, magazine and lamp sit in the gap between the blurred bookcase groups. narrow360 (fov 58, same eye/at/gap) is used below 375 css px; selection is poseKey() in study-c.realm.mjs (20.1a Sonnet)."},
+    "narrow360": {"eye": [0.15, 1.12, -0.17], "at": [0.22, 1.06, -2.3], "fov": 58, "gapShift": [0.22, 0.09]}
+  },
+  "lights": "scene.json → sun (key, DirectionalLight 9, shadow extent ±2.6, mapSize from tier), hemisphere 0.34, fill 0.65, lamp 1.9 (no shadow), shelf 0.7, floorBounce 0.5, RoomEnvironment PMREM ×0.2. All lights on all layers.",
+  "foregroundDefocus": "layer 1 → half-res HalfFloat target × dpr → 2× separable 9-tap Gaussian (blurPx 4 at 900 px height) → premultiplied full-screen quad drawn last in the same pipeline pass",
+  "approachToFirstFrame": "unchanged host contract: assetBytes.read fetches glb+scene.json; Poster study-<period>-*.webp stays until the first frame"
+}

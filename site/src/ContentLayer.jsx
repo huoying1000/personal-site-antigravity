@@ -7,6 +7,9 @@ import pieces from './content-pieces.json';
 import SlotImage from './SlotImage';
 import FirstVisitCard from './FirstVisitCard.jsx';
 import { firstWork, nextWork } from './first-visit.js';
+import { fromMagazine } from './read/magazine-origin.mjs';
+import { ensureReadFonts } from './read/fonts.mjs';
+import './read/content-magazine.css';
 
 const SECTIONS = data.sections;
 const PIECES = Object.fromEntries(pieces.map(p => [p.piece_id, p]));
@@ -18,6 +21,8 @@ const readMinutes = (p) => {
 };
 
 export default function ContentLayer({ onClose, pieceId, onOpenPiece, onIndex, fromDesk, returnToAsk, onOpenSearch }) {
+  const magazine = useMemo(() => fromMagazine(), []);
+  useEffect(() => { if (magazine) ensureReadFonts(); }, [magazine]);
   const [section, setSection] = useState(0);
   const [query, setQuery] = useState('');
   const [order, setOrder] = useState('theme');
@@ -124,7 +129,7 @@ export default function ContentLayer({ onClose, pieceId, onOpenPiece, onIndex, f
     const prev = at > 0 ? ALL[at - 1] : null;
     const next = at >= 0 && at < ALL.length - 1 ? ALL[at + 1] : null;
     return (
-      <main className="content-page content-page--reading">
+      <main className="content-page content-page--reading" data-from-magazine={magazine || undefined}>
         <div className="content-progress" role="progressbar" aria-label="正文阅读进度" aria-valuenow={Math.round(progress * 100)}><i style={{ width: `${progress * 100}%` }} /></div>
         <article className="content-reading">
           <div className="content-reading-top">
