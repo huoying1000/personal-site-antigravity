@@ -10,6 +10,7 @@ import { buildRelations, checkRelations } from './public-people/relations.mjs';
 import { buildLexicon, scanDist, scanText, scanDetail } from './public-people/scan.mjs';
 import { writePublicPeople } from './public-people/build.mjs';
 import { projectTies, tiesProblems } from './public-people/ties-projection.mjs';
+import { AUTHOR_APPROVED, verifyApprovals } from './public-people/exempt.mjs';
 
 const person = (n, label, names, extra = {}) => ({
   alias: '人物' + String(n).padStart(3, '0'), display: '人物' + n, label, kind: '个人',
@@ -188,4 +189,53 @@ test('public-ties projection drops every event node and edge and keeps alias-der
   assert.ok(tiesProblems({ nodes: [{ id: 'event:x', kind: 'event' }], edges: [] }).includes('event-node'));
   assert.ok(tiesProblems({ nodes: [], edges: [{ kind: 'event_story', from: 'a', to: 'b' }] }).includes('event-edge'));
   assert.ok(tiesProblems({ nodes: [{ id: 'person:a', kind: 'person', label: 'a', href: '#', date: '2026-01-01' }], edges: [] }).length);
+});
+
+// ---- Author rulings of 2026-12-08: exact sentences, year-month strings and "presentation" (see public-people/exempt.mjs) ----
+const SENTENCE = AUTHOR_APPROVED.find(rule => rule.id === 'C2-INTEREST-02').text;
+const withSentence = text => buildLexicon([{ ...enPerson(''), events: [{ what: '前置的另一段私人文字不在放行范围内' + text + '后置的另一段私人文字也不在放行范围内' }] }]);
+
+test('an approved author sentence is let through only at its anchored position', () => {
+  const lex = withSentence(SENTENCE);
+  const at = (text, approve = true) => scanDetail(lex, text, approve);
+  assert.ok(at('x').total === 0);
+  assert.equal(at(`{"id":"C2-INTEREST-02","summary":"${SENTENCE}"}`).total, 0);               // anchored: let through
+  assert.ok(at(`{"id":"C2-INTEREST-02","summary":"${SENTENCE}"}`).approved > 0);
+  assert.ok(at(`{"id":"C2-INTEREST-03","summary":"${SENTENCE}"}`).total > 0);                // other story's id: blocked
+  assert.ok(at(`${SENTENCE}`).total > 0);                                                       // no anchor: blocked
+  assert.ok(at(`{"id":"event:x","summary":"${SENTENCE}"}`).total > 0);                         // person-event context: blocked
+  assert.ok(at(`C2-INTEREST-02 ${'。'.repeat(1)}${'x'.repeat(700)} ${SENTENCE}`).total > 0);  // anchor too far before
+  assert.ok(at(`{"id":"C2-INTEREST-02","summary":"${SENTENCE}"}`, false).total > 0);          // people/ outputs never approve
+  // one changed character inside the sentence is not the approved sentence
+  assert.ok(at(`{"id":"C2-INTEREST-02","summary":"${SENTENCE.replace('电脑', '手机')}"}`).total > 0);
+  // windows outside the sentence at the approved position still count
+  const around = at(`{"id":"C2-INTEREST-02","summary":"前置的另一段私人文字不在放行范围内${SENTENCE}后置的另一段私人文字也不在放行范围内"}`);
+  assert.ok(around.total > 0 && around.approved > 0);
+  // approvals never leave the lexicon: the same windows are still found without the ruling
+  assert.ok(lex.grams.size > 0 && scanDetail(lex, SENTENCE).total > 0);
+});
+
+test('every approval cites author content that really contains it; a wrong literal is reported', () => {
+  const site = new URL('..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1').replace(/\/$/, '');
+  assert.deepEqual(verifyApprovals(site, path => readFileSync(path, 'utf8')), []);
+  assert.deepEqual(verifyApprovals(site, path => readFileSync(path, 'utf8').replaceAll('购物车', '购物篮')), ['C2-INTEREST-02']);
+  assert.equal(AUTHOR_APPROVED.length, 7);
+});
+
+test('year-month strings and "presentation" are the only non-sentence exclusions, with exact boundaries', () => {
+  const lex = buildLexicon([
+    { ...enPerson(''), span: '2026-10' }, { ...enPerson(''), span: '2026-10 — 2026-12' }, { ...enPerson(''), span: '2026年10月' },
+    { ...enPerson(''), span: '2026-13' }, { ...enPerson(''), span: '12026-10' }, { ...enPerson(''), span: '2026-10-29' },
+  ]);
+  assert.ok(!lex.spans.has('2026-10'));                          // plain YYYY-MM: excluded
+  for (const kept of ['2026-10 — 2026-12', '2026年10月', '2026-13', '12026-10', '2026-10-29']) assert.ok(lex.spans.has(kept), kept);
+  assert.equal(scanDetail(lex, '发布于 2026-10 的页面').legacy, 0);
+  assert.ok(scanDetail(lex, '时间 2026年10月 之间').legacy > 0);      // Han context stays
+  const en = buildLexicon([enPerson('a presentation b'), enPerson('presentations'), enPerson('presentationslides'), enPerson('present')]);
+  assert.ok(!en.letters.has('presentation'));
+  assert.ok(en.letters.has('resentations') && en.letters.has('esentationsl'));
+  assert.equal(scanDetail(en, 'role="presentation"').letters, 0);
+  assert.ok(scanDetail(en, 'resentations').letters > 0);
+  assert.ok(scanDetail(en, 'presentationslides').letters > 0);
+  assert.equal(scanDetail(en, 'present').letters, 0);          // under 12 letters never hits anyway
 });

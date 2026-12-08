@@ -2,6 +2,7 @@
 // lives only in memory, and is never printed or written. Reports carry counts and file paths only.
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, extname, relative, sep } from 'node:path';
+import { DATE_MONTH, EXEMPT_LETTER_GRAMS, approvedRanges } from './exempt.mjs';
 
 export const WINDOW = 6;            // minimum fragment length, in characters
 export const EN_LETTERS = 12;       // English rule A: this many consecutive letters
@@ -85,10 +86,10 @@ export function buildLexicon(people) {
   for (const person of people) {
     for (const text of lexiconFields(person)) {
       for (const w of windows(stream(text))) grams.add(w);
-      for (const w of letterWindows(text)) letters.add(w);
+      for (const w of letterWindows(text)) if (!EXEMPT_LETTER_GRAMS.has(w)) letters.add(w);
       for (const w of wordWindows(text)) words.add(w);
     }
-    if (typeof person.span === 'string' && [...person.span].length >= WINDOW) spans.add(person.span.normalize('NFC'));
+    if (typeof person.span === 'string' && [...person.span].length >= WINDOW && !DATE_MONTH.test(person.span)) spans.add(person.span.normalize('NFC'));
   }
   return { grams, spans, letters, words, size: grams.size + spans.size, englishSize: letters.size + words.size };
 }
@@ -114,23 +115,36 @@ export function decodeText(raw, ext) {
   return text;
 }
 
-function scanLegacy(lexicon, text) {
+function scanLegacy(lexicon, text, approve) {
+  const nfc = text.normalize('NFC');
+  const ranges = approve ? approvedRanges(nfc) : [];
+  const chars = [];
+  const offs = [];
+  let at = 0;
+  for (const ch of nfc) { if (KEEP.test(ch)) { chars.push(ch); offs.push(at); } at += ch.length; }
   let hits = 0;
-  const chars = stream(text);
-  for (const w of windows(chars)) if (lexicon.grams.has(w)) hits++;
-  const normalised = text.normalize('NFC');
-  for (const span of lexicon.spans) if (normalised.includes(span)) hits++;
-  return hits;
+  let approved = 0;
+  for (let i = 0; i + WINDOW <= chars.length; i++) {
+    const w = chars.slice(i, i + WINDOW).join('');
+    if (hanCount(w) < MIN_HAN || !lexicon.grams.has(w)) continue;
+    const first = offs[i];
+    const last = offs[i + WINDOW - 1];
+    // an author-approved sentence silences only the windows lying wholly inside it
+    if (ranges.some(([from, to]) => first >= from && last < to)) approved++; else hits++;
+  }
+  for (const span of lexicon.spans) if (nfc.includes(span)) hits++;
+  return { hits, approved };
 }
 
 // legacy = Han 6-character windows plus whole spans (rule unchanged); letters = rule A; words = rule B.
-export function scanDetail(lexicon, text) {
-  const legacy = scanLegacy(lexicon, text);
+// approve = false for people/ outputs: an author-approved sentence never excuses anything there.
+export function scanDetail(lexicon, text, approve = true) {
+  const { hits: legacy, approved } = scanLegacy(lexicon, text, approve);
   let letters = 0;
   let words = 0;
   for (const w of letterWindows(text)) if (lexicon.letters?.has(w)) letters++;
   for (const w of wordWindows(text)) if (lexicon.words?.has(w)) words++;
-  return { legacy, letters, words, total: legacy + letters + words };
+  return { legacy, letters, words, approved, total: legacy + letters + words };
 }
 
 export function scanText(lexicon, text) { return scanDetail(lexicon, text).total; }
@@ -146,19 +160,21 @@ function* walkFiles(dir) {
 export function scanDist(lexicon, dist) {
   const files = [];
   const sum = { legacy: 0, letters: 0, words: 0 };
+  let approvedWindows = 0;
   let scanned = 0;
   let skipped = 0;
   for (const path of walkFiles(dist)) {
     const ext = extname(path).toLowerCase();
     if (!TEXT_EXT.has(ext)) { skipped++; continue; }
     scanned++;
-    const d = scanDetail(lexicon, decodeText(readFileSync(path, 'utf8'), ext));
-    sum.legacy += d.legacy; sum.letters += d.letters; sum.words += d.words;
-    if (d.total) files.push({ file: relative(dist, path).replaceAll(sep, '/'), hits: d.total, legacy: d.legacy, letters: d.letters, words: d.words });
+    const rel = relative(dist, path).replaceAll(sep, '/');
+    const d = scanDetail(lexicon, decodeText(readFileSync(path, 'utf8'), ext), !rel.startsWith('people/'));
+    sum.legacy += d.legacy; sum.letters += d.letters; sum.words += d.words; approvedWindows += d.approved;
+    if (d.total) files.push({ file: rel, hits: d.total, legacy: d.legacy, letters: d.letters, words: d.words });
   }
   return {
     scanned, skippedBinary: skipped, lexiconSize: lexicon.size, englishSize: lexicon.englishSize ?? 0, window: WINDOW,
-    englishLetters: EN_LETTERS, englishWords: EN_WORDS, files,
+    englishLetters: EN_LETTERS, englishWords: EN_WORDS, files, approvedWindows,
     legacyHits: sum.legacy, letterHits: sum.letters, wordHits: sum.words, totalHits: sum.legacy + sum.letters + sum.words,
   };
 }

@@ -1,6 +1,8 @@
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
+import { readFileSync } from 'node:fs';
 import { filterAndScan } from './build.mjs';
+import { verifyApprovals } from './exempt.mjs';
 
 // Runs after Vite has copied public/ into dist/: replaces the private people files with the whitelisted public ones,
 // then scans every file in dist for fragments of the private text. Any hit fails the build.
@@ -14,6 +16,8 @@ export function publicPeople() {
     closeBundle: {
       order: 'post',
       handler() {
+        const unverified = verifyApprovals(siteRoot, path => readFileSync(path, 'utf8'));
+        if (unverified.length) throw new Error('[public-people] author-approved sentence not found in its cited author content: ' + unverified.join(', '));
         const src = resolve(root, 'public/people');
         const { written, scan } = filterAndScan(src, outDir);
         const summary = `[public-people] ${written.people} people, keys ok=${written.keysOk}, circle lines=${written.relations.circle}, ` +
@@ -28,6 +32,9 @@ export function publicPeople() {
     },
   };
 }
+
+// The author content the approvals cite lives in this repo's site/, whichever project root Vite runs in (the test fixtures too).
+const siteRoot = fileURLToPath(new URL('../../', import.meta.url)).replace(/[\/]$/u, '');
 
 export const defaultPeopleDir = fileURLToPath(new URL('../../public/people', import.meta.url));
 
