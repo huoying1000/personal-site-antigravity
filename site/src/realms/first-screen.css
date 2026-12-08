@@ -40,12 +40,12 @@ html:is([data-period=dusk], [data-period=predawn], [data-period=night], [data-pe
 @media (orientation: portrait) {
   html:is([data-period=dusk], [data-period=predawn], [data-period=night], [data-period=late_night]) .realm-page[data-realm=study] .realm-menu::before {
     inset: 0 0 56% 0;
-    background: linear-gradient(180deg, rgb(26 17 11 / .70) 0%, rgb(26 17 11 / .66) 66%, transparent 100%);
+    background: linear-gradient(180deg, rgb(26 17 11 / .75) 0%, rgb(26 17 11 / .71) 66%, transparent 100%);
   }
 }
 /* 20.1a: once the lit 3D frame is up (the room is a fixed bright afternoon in every period) the dark-ink periods get a
    paper-toned wash behind the title block, the counterpart of the dark scrim above; it fades in with the Poster seam. */
-html:is([data-period=morning], [data-period=noon], [data-period=afternoon]) .realm-page[data-realm=study] .realm-stage:has(> canvas[data-v18-first-frame] + .realm-poster[data-revealed]) + .realm-menu::after {
+html:is([data-period=morning], [data-period=noon], [data-period=afternoon]) .realm-page[data-realm=study] .realm-menu::after {
   content: "";
   position: absolute;
   inset: 0 22% 34% 0;
@@ -127,21 +127,21 @@ html:is([data-period=dusk], [data-period=predawn]) .realm-colophon {
 /* Entry treatment (20.1a: every width — at 1440 the entries sit on the blurred foreground books, worst-5 % 1.2–3.5:1 without the tags), data attributes only (no per-width offsets, no label selectors).
    Warm paper tags (#f7f1e3) carry the entries over the real 3D frame and the light-period subtitle on wide screens. */
 @media (min-width: 0px) {
-  .realm-page[data-realm=study] .realm-stage:has(> canvas[data-v18-first-frame] + .realm-poster[data-revealed]) + .realm-menu nav {
+  .realm-page[data-realm=study] .realm-menu nav {
     --entry-paper: #f7f1e3;
     --entry-ink: #2a2620;
   }
-  .realm-page[data-realm=study] .realm-stage:has(> canvas[data-v18-first-frame] + .realm-poster[data-revealed]) + .realm-menu nav button {
+  .realm-page[data-realm=study] .realm-menu nav button {
     color: var(--entry-ink, inherit);
     @media (prefers-reduced-motion: no-preference) {
       transition: color 0s 160ms;
     }
   }
-  .realm-page[data-realm=study] .realm-stage:has(> canvas[data-v18-first-frame] + .realm-poster[data-revealed]) + .realm-menu nav form {
+  .realm-page[data-realm=study] .realm-menu nav form {
     position: relative;
     z-index: 0;
   }
-  .realm-page[data-realm=study] .realm-stage:has(> canvas[data-v18-first-frame] + .realm-poster[data-revealed]) + .realm-menu nav form::before {
+  .realm-page[data-realm=study] .realm-menu nav form::before {
     content: "";
     position: absolute;
     inset: 7px -3px;
@@ -177,7 +177,7 @@ html:is([data-period=dusk], [data-period=predawn]) .realm-colophon {
 }
 /* After the seam, the real 3D frame can sit behind the subtitle (wide-ish phones, tablets, short screens). */
 @media (min-width: 600px) and (max-width: 1279px), (max-height: 700px) {
-  .realm-page[data-realm=study] .realm-stage:has(> canvas[data-v18-first-frame] + .realm-poster[data-revealed]) + .realm-menu .realm-subtitle {
+  .realm-page[data-realm=study] .realm-menu .realm-subtitle {
     position: relative;
     isolation: isolate;
     color: rgb(42 38 32 / 91%);

@@ -134,6 +134,10 @@ READ = r"""() => { const t = document.querySelector('.realm-page'); const h1 = d
 # 19.4b: the formal read layer. Each fault lands on its own page (read-copy.v1.json faults.<kind>), reachable by
 # keyboard/pointer, with a way on (operate) and a way back (Back returns to the route it was entered from).
 COPY = json.loads((rig.ROOT / "site/src/read/read-copy.v1.json").read_text("utf8"))
+# 20.1b: since 20.5-text the fault pages show the public-copy overrides, so the expected h1 comes from there when present
+_OV = rig.ROOT / "site/src/read/public-copy-overrides.v1.json"
+for _k, _v in (json.loads(_OV.read_text("utf8")).get("faults", {}) if _OV.is_file() else {}).items():
+    COPY["faults"][_k]["line"] = _v
 FORMAL_KIND = {"no-webgl": "nowebgl", "context-lost": "contextlost", "glb-404": "assets404", "texture-404": "assets404", "manifest-404": "manifest404"}
 FAULT_PROBE = r"""() => { const f = document.querySelector('.v18-fault'); const h = f?.querySelector('h1'); const vis = e => !!e && e.getBoundingClientRect().width > 0 && getComputedStyle(e).visibility !== 'hidden';
   const targets = [...(f?.querySelectorAll('button, a') ?? [])].map(e => ({t: e.textContent.trim().slice(0, 14), w: e.getBoundingClientRect().width, h: e.getBoundingClientRect().height}));

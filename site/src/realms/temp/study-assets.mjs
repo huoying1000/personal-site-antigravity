@@ -12,4 +12,5 @@ export function studyImages(period, fit) {
 export const studyC = () => new URLSearchParams(location.search).get('study') !== 'v17';
 export const studyCModel = base + 'v18/study-c/study-c.glb';
 export const studyCScene = base + 'v18/study-c/scene.json';
+export const studyCLightmap = base + 'v18/study-c/lightmap-one.webp';
 export const studyCBase = base + 'v18/study-c/';

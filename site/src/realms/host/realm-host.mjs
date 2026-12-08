@@ -459,10 +459,10 @@ export async function mountBrowserHost({stage,canvas,onTier,markGPU,openInterfac
         const {roomUrl} = await import('../temp/v17-room.realm.mjs');
         return {model:await read(roomUrl,signal,'arrayBuffer')};
       }
-      const {studyFit,studyImages,studyModel,studyViews,studyC,studyCModel,studyCScene,studyCBase} = await import('../temp/study-assets.mjs');
+      const {studyFit,studyImages,studyModel,studyViews,studyC,studyCModel,studyCScene,studyCBase,studyCLightmap} = await import('../temp/study-assets.mjs');
       if (studyC()) {
-        const [model,setup]=await Promise.all([read(studyCModel,signal,'arrayBuffer'), read(studyCScene,signal,'json')]);
-        return {studyC:true,model,setup,resourcePath:new URL(studyCBase,location.href).href,
+        const [model,setup,lightmap]=await Promise.all([read(studyCModel,signal,'arrayBuffer'), read(studyCScene,signal,'json'), read(studyCLightmap,signal,'blob')]);
+        return {studyC:true,model,setup,lightmap,resourcePath:new URL(studyCBase,location.href).href,
           narrow:canvas.clientWidth<canvas.clientHeight};
       }
       const period=clockNow();
