@@ -173,7 +173,7 @@ test('WebP widths, EXIF stripping, proof of cache, dominant color and LQIP', asy
   assert.ok((await sharp(source).metadata()).exif);
   f.content('volumes/vol-test/cover.jpg', source);
   const receipt = JSON.parse(f.run().stdout);
-  assert.equal(receipt.privacySegments, 553);
+  assert.equal(receipt.privacySegments, 88); // 553 before person rows left the corpus check (span, then label/top): person rows no longer carry free text
   assert.ok(receipt.maxImage1600Bytes > 0);
   for (const width of [480, 960, 1600]) {
     const meta = await sharp(readFileSync(join(f.repo, 'site/public/packs/img/vol-test/cover-' + width + '.webp'))).metadata();
@@ -232,7 +232,7 @@ test('public-only documents and absent proof return exit 6', () => {
   const docs = JSON.parse(readFileSync(join(f.repo, 'site/public/packs/search-index.v1.json'), 'utf8')).docs;
   const allowed = new Set(JSON.parse(readFileSync(join(f.repo, 'site/src/public-content.json'), 'utf8')).cards.map(card => card.id));
   assert.ok(docs.filter(d => d.kind === 'story').every(doc => allowed.has(doc.id.split(':')[1])));
-  assert.ok(docs.every(d => !d.id.startsWith('pc-') && !d.text.includes(postcard.items[0].body)));
+  assert.ok(docs.every(d => !d.id.startsWith('pc-') && !(d.text ?? '').includes(postcard.items[0].body)));
   const corpus = gunzipSync(readFileSync(join(root, 'tools/v17-public-corpus.txt.gz'))).toString('utf8').trimEnd().split('\n');
   const first = docs.find(d => d.kind === 'story').id.split(':')[1];
   const source = JSON.parse(readFileSync(join(f.repo, 'site/src/content.json'), 'utf8')).stories.find(s => s.id === first);

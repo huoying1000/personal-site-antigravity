@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { gzipSync, gunzipSync } from 'node:zlib';
 import { SPACES } from '../../src/space-routes.js';
 import { deriveImage, imagePath, widths } from './images.mjs';
+import { projectPerson } from '../public-people/whitelist.mjs';
 
 const sha = data => createHash('sha256').update(data).digest('hex');
 const readJson = file => JSON.parse(readFileSync(file, 'utf8'));
@@ -53,7 +54,8 @@ function makeSearch(repo, entries, err, corpusFile) {
   const content = readJson(join(repo, 'site/src/content.json'));
   const pieces = readJson(join(repo, 'site/src/content-pieces.json'));
   const publicContent = readJson(join(repo, 'site/src/public-content.json'));
-  const { people } = readJson(join(repo, 'site/public/people/index.json'));
+  const peopleDir = join(repo, 'site/public/people');
+  const people = readdirSync(peopleDir).filter(name => /^人物\d+\.json$/u.test(name)).sort().map(name => readJson(join(peopleDir, name)));
   const lines = gunzipSync(readFileSync(corpusFile), { maxOutputLength: 16_000_000 }).toString('utf8').split('\n');
   const header = lines.shift();
   lines.pop();
@@ -88,7 +90,11 @@ function makeSearch(repo, entries, err, corpusFile) {
     const story = Object.keys(content.contextMap).sort().find(id => content.contextMap[id].includes(card.id));
     add('public', card.id, card.title, [card.body], story ? '#story=' + story : '#cover', story ? 'reader-article' : 'study-objects');
   }
-  for (const p of people) add('person', p.alias, p.alias, [p.label, p.top, p.span], '#/people/' + p.alias, 'dossier');
+  // Person rows carry exactly the six public person fields (whitelist.mjs) inside `person`; id/kind/route/focusKey are the container.
+  // No title/text copy of a person field, no top, no span, no counts.
+  for (const p of people) {
+    docs.push({ id: 'person:' + p.alias, kind: 'person', route: '#/people/' + p.alias, focusKey: 'dossier', person: projectPerson(p) });
+  }
   for (const entry of entries) {
     const kind = kinds[entry.key];
     if (!kind) continue;
@@ -107,7 +113,7 @@ function makeSearch(repo, entries, err, corpusFile) {
     d => ['piece', 'public'].includes(d.kind), d => d.kind === 'story']) {
     if (zipped <= 250_000) break;
     for (const limit of [120, 80, 40]) {
-      for (const doc of docs.filter(group)) {
+      for (const doc of docs.filter(group).filter(item => typeof item.text === 'string')) {
         const text = prefix(doc.text, limit);
         if (text !== doc.text) truncated.add(doc.id);
         doc.text = text;

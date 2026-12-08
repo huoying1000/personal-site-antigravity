@@ -1,0 +1,114 @@
+{
+  "check": "public-people-evidence",
+  "keys": {
+    "required": [
+      "alias",
+      "display",
+      "label",
+      "kind",
+      "themes",
+      "relation_line"
+    ],
+    "personFiles": 155,
+    "allExact": true,
+    "indexRows": 155,
+    "indexAllExact": true,
+    "indexTopLevel": [
+      "schema",
+      "count",
+      "people"
+    ],
+    "themesAllStringArrays": true
+  },
+  "relationLine": {
+    "total": 155,
+    "compliant": 155,
+    "maxChars": 20,
+    "distinct": 114
+  },
+  "lexicon": {
+    "fragments": 150559,
+    "window": 6,
+    "source": "derived at build time from events.title/before/what/outcome, intro, span"
+  },
+  "scanPeopleArtifacts": {
+    "files": 157,
+    "hits": 0
+  },
+  "counterExample": {
+    "plantedFragmentChars": 8,
+    "hits": 3,
+    "files": [
+      "people/人物001.json"
+    ],
+    "verdict": "FAIL as required"
+  },
+  "scanWholeDist": {
+    "files": 677,
+    "totalHits": 372,
+    "filesWithHits": [
+      {
+        "file": "ask/index.json",
+        "hits": 98
+      },
+      {
+        "file": "assets/a34-lookup-BNLtbQLH.js",
+        "hits": 2
+      },
+      {
+        "file": "assets/content-site-kXAs93o9.js",
+        "hits": 32
+      },
+      {
+        "file": "assets/ContentLayer-CaoI8Qog.js",
+        "hits": 109
+      },
+      {
+        "file": "assets/first-visit-DUxqhvMP.js",
+        "hits": 18
+      },
+      {
+        "file": "assets/SpacesLayer-xZ72Dlbt.js",
+        "hits": 2
+      },
+      {
+        "file": "packs/search-index.v1.json",
+        "hits": 109
+      },
+      {
+        "file": "stories.html",
+        "hits": 2
+      }
+    ]
+  },
+  "relations": {
+    "people": 155,
+    "public_exchange": 155,
+    "circle": 1056,
+    "rings": [
+      {
+        "kind": "个人",
+        "label": "学习与协作",
+        "count": 77
+      },
+      {
+        "kind": "个人",
+        "label": "日常交流",
+        "count": 50
+      },
+      {
+        "kind": "个人",
+        "label": "社群交流",
+        "count": 25
+      },
+      {
+        "kind": "群聊",
+        "label": "社群交流",
+        "count": 3
+      }
+    ],
+    "selfCheckProblems": 0,
+    "authorEdges": 155,
+    "peopleWithNoCircle": 29
+  }
+}
