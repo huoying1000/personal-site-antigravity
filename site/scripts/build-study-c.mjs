@@ -2,7 +2,9 @@
 // Builds public/v18/study-c/study-c.glb from code so the scene is reproducible without Blender.
 // Procedural colour maps are embedded (EXT_texture_webp); curated CC0 maps and the two Rijksmuseum
 // prints are referenced by relative URI so their bytes are not duplicated in dist.
-// Usage: node scripts/build-study-c.mjs [--maps <dir>]   (--maps also writes each colour map as a .webp)
+// Usage: node scripts/build-study-c.mjs [--maps <dir>] [--raw <file.glb>]
+//   --maps  also writes each colour map as a .webp
+//   --raw   writes the uncompressed GLB there instead of public/ (input of scripts/export-study-c.mjs, which meshopt-packs it)
 import {writeFile, mkdir} from 'node:fs/promises';
 import * as T from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
@@ -11,6 +13,8 @@ import sharp from 'sharp';
 const out = new URL('../public/v18/study-c/', import.meta.url);
 const mapsArg = process.argv.indexOf('--maps');
 const mapsDir = mapsArg > 0 ? process.argv[mapsArg + 1] : null;
+const rawArg = process.argv.indexOf('--raw');
+const rawFile = rawArg > 0 ? process.argv[rawArg + 1] : null;
 
 // ---------- deterministic noise ----------
 function rnd(s) { return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
@@ -404,7 +408,7 @@ const total = 12 + 8 + js.length + 8 + bin.length + binPad.length; header.writeU
 const ch = (len, type) => { const b = Buffer.alloc(8); b.writeUInt32LE(len, 0); b.writeUInt32LE(type, 4); return b; };
 await mkdir(out, {recursive: true});
 const glb = Buffer.concat([header, ch(js.length, 0x4E4F534A), js, ch(bin.length + binPad.length, 0x004E4942), bin, binPad]);
-await writeFile(new URL('study-c.glb', out), glb);
+if (rawFile) await writeFile(rawFile, glb); else await writeFile(new URL('study-c.glb', out), glb);
 if (mapsDir) { await mkdir(mapsDir, {recursive: true}); for (const [n, b] of mapFiles) await writeFile(`${mapsDir}/${n}.webp`, b); }
 console.log(JSON.stringify({glbBytes: glb.length, triangles, meshes: json.meshes.length, materials: json.materials.length,
   embeddedMaps: Object.fromEntries(mapFiles.map(([n, b]) => [n, b.length])), externalMaps: json.images.filter(i => i.uri).map(i => i.uri)}, null, 1));

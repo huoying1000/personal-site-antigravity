@@ -4,7 +4,7 @@
   "direction": "C 穿过书架",
   "source": {
     "modelling": "site/scripts/build-study-c.mjs (node, three r187 geometry → hand-written GLB; deterministic, ~1 s)",
-    "rebuild": "cd site && node scripts/build-study-c.mjs --maps D:/CodexSiteHandoff/evidence/v18-20.1a/maps",
+    "rebuild": "cd site && node scripts/export-study-c.mjs   (build-study-c.mjs --raw -> tools/blender/pack_v17_geometry.mjs meshopt pack -> GLTFLoader+MeshoptDecoder verify; build-study-c.mjs --maps <dir> still writes the colour maps)",
     "runtime": "site/src/realms/study-c/study-c.realm.mjs",
     "cameraAndLights": "site/public/v18/study-c/scene.json (poses, lights, focus, dust, node roles; read at mount)",
     "capture": "site/scripts/capture-study-c.mjs <url> <outDir> 1440x900@1 390x844@3 360x780@3  (HIDE_UI=1 | HIDE_UI=text)",
@@ -12,9 +12,9 @@
     "fallbackFlag": "?study=v17 mounts the V17 photographed desk; default is study-c"
   },
   "shipped": {
-    "site/public/v18/study-c/study-c.glb": {"bytes": 349048, "triangles": 4030, "meshes": 19, "materials": 21, "compression": "none (meshopt left to export pipeline)",
+    "site/public/v18/study-c/study-c.glb": {"bytes": 224432, "triangles": 4018, "meshes": 21, "materials": 21, "compression": "EXT_meshopt_compression (meshoptimizer 0.22.0, tools/blender/pack_v17_geometry.mjs, round trip asserted); uncompressed source 349048 B",
       "embeddedMaps": {"floor": 31412, "spines": 22348, "walnut": 10934, "plaster": 4568, "cover": 2104, "outside": 954},
-      "extensions": ["EXT_texture_webp (required)", "KHR_materials_unlit", "KHR_materials_emissive_strength"]},
+      "extensions": ["EXT_texture_webp (required)", "EXT_meshopt_compression (required)", "KHR_materials_unlit", "KHR_materials_emissive_strength"]},
     "site/public/v18/study-c/scene.json": {"bytes": 2048}
   },
   "reusedCuratedByUri": {
@@ -39,8 +39,9 @@
   },
   "poses": {
     "wide": {"eye": [0.04, 1.11, -0.12], "at": [0.03, 1.05, -2.3], "fov": 37, "gapShift": [0, 0]},
-    "narrow": {"eye": [0.05, 1.12, -0.17], "at": [0.06, 1.08, -2.3], "fov": 52, "gapShift": [0.1, -0.07],
-      "note": "used whenever canvas width < height; verified at 390×844 and 360×780 (canvas ≈ 77% of the viewport height). Formal portrait poses/switching are Sonnet's."}
+    "narrow": {"eye": [0.15, 1.12, -0.17], "at": [0.22, 1.06, -2.3], "fov": 56, "gapShift": [0.22, 0.09],
+      "note": "portrait with canvas width >= 375 css px; desk, magazine and lamp sit in the gap between the blurred bookcase groups. narrow360 (fov 58, same eye/at/gap) is used below 375 css px; selection is poseKey() in study-c.realm.mjs (20.1a Sonnet)."},
+    "narrow360": {"eye": [0.15, 1.12, -0.17], "at": [0.22, 1.06, -2.3], "fov": 58, "gapShift": [0.22, 0.09]}
   },
   "lights": "scene.json → sun (key, DirectionalLight 9, shadow extent ±2.6, mapSize from tier), hemisphere 0.34, fill 0.65, lamp 1.9 (no shadow), shelf 0.7, floorBounce 0.5, RoomEnvironment PMREM ×0.2. All lights on all layers.",
   "foregroundDefocus": "layer 1 → half-res HalfFloat target × dpr → 2× separable 9-tap Gaussian (blurPx 4 at 900 px height) → premultiplied full-screen quad drawn last in the same pipeline pass",

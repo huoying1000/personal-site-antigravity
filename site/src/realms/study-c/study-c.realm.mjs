@@ -1,5 +1,6 @@
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 
 // V18 20.1a · 境一书房「穿过书架」. Real 3D: the modelled room, desk, lamp and two Rijksmuseum prints,
@@ -33,6 +34,9 @@ const blurFragment = `uniform sampler2D map; uniform vec2 step; varying vec2 vUv
   }`;
 
 export function narrowFor(width, height) { return width < height; }
+// Pose key for a canvas box: landscape → wide; portrait → narrow (390 class) or narrow360 (< 375 css px).
+// Falls back to narrow when a scene.json predates narrow360.
+export function poseKey(width, height) { return width >= height ? 'wide' : width < 375 ? 'narrow360' : 'narrow'; }
 
 export const studyCModule = {
   async mount(bytes, pose, signal, {ledger, host}) {
@@ -47,7 +51,7 @@ export const studyCModule = {
     // Fail the mount instead so the host lands on the readable fault page (assets404).
     const missing = [];
     manager.onError = url => missing.push(url);
-    const loader = new GLTFLoader(manager);
+    const loader = new GLTFLoader(manager).setMeshoptDecoder(MeshoptDecoder);
     let gltf;
     try { gltf = await loader.parseAsync(bytes.model, bytes.resourcePath); }
     catch (error) { manager.onError = () => {}; throw error; }
@@ -152,7 +156,7 @@ export const studyCModule = {
     const camera = new T.PerspectiveCamera(34, 1, .05, 30);
     let push = 0, direction = 1, disposed = false;
     const target = new T.Vector3(), right = new T.Vector3(), clear = new T.Color();
-    function poseFor(aspect) { return setup.poses[aspect < 1 ? 'narrow' : 'wide']; }
+    function poseFor(width, height) { return setup.poses[poseKey(width, height)] ?? setup.poses.narrow; }
     function renderForeground(w, h) {
       const r = host.renderer, dpr = Math.min(globalThis.devicePixelRatio || 1, 2), scale = setup.focus.scale * dpr;
       const fw = Math.max(1, Math.round(w * scale)), fh = Math.max(1, Math.round(h * scale));
@@ -179,7 +183,7 @@ export const studyCModule = {
     function render() {
       const {canvas} = host;
       const width = Math.max(1, canvas.clientWidth), height = Math.max(1, canvas.clientHeight);
-      const spec = poseFor(width / height);
+      const spec = poseFor(width, height);
       camera.fov = spec.fov; camera.aspect = width / height;
       camera.position.fromArray(spec.eye);
       target.fromArray(spec.at);

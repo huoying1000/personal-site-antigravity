@@ -39,8 +39,23 @@ html:is([data-period=dusk], [data-period=predawn], [data-period=night], [data-pe
 }
 @media (orientation: portrait) {
   html:is([data-period=dusk], [data-period=predawn], [data-period=night], [data-period=late_night]) .realm-page[data-realm=study] .realm-menu::before {
-    inset: 0 0 36% 0;
-    background: linear-gradient(180deg, rgb(26 17 11 / .76) 0%, rgb(26 17 11 / .68) 58%, transparent 100%);
+    inset: 0 0 56% 0;
+    background: linear-gradient(180deg, rgb(26 17 11 / .70) 0%, rgb(26 17 11 / .66) 66%, transparent 100%);
+  }
+}
+/* 20.1a: once the lit 3D frame is up (the room is a fixed bright afternoon in every period) the dark-ink periods get a
+   paper-toned wash behind the title block, the counterpart of the dark scrim above; it fades in with the Poster seam. */
+html:is([data-period=morning], [data-period=noon], [data-period=afternoon]) .realm-page[data-realm=study] .realm-stage:has(> canvas[data-v18-first-frame] + .realm-poster[data-revealed]) + .realm-menu::after {
+  content: "";
+  position: absolute;
+  inset: 0 22% 34% 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 85% 70% at 14% 36%, rgb(247 241 227 / .88) 34%, rgb(247 241 227 / .52) 62%, transparent 92%);
+  @media (prefers-reduced-motion: no-preference) { animation: realm-entry-paper-in 160ms linear both; }
+  @media (orientation: portrait) {
+    inset: 0 0 56% 0;
+    background: linear-gradient(180deg, rgb(247 241 227 / .78) 0%, rgb(247 241 227 / .72) 66%, transparent 100%);
   }
 }
 .realm-titles {
@@ -109,9 +124,9 @@ html:is([data-period=dusk], [data-period=predawn]) .realm-colophon {
   .realm-menu button { font-size: clamp(14px, 3.7vw, 16px); }
   .realm-titles[data-leaving=true] { transition-duration: 330ms; }
 }
-/* Entry treatment, width ranges + data attributes only (no per-width offsets, no label selectors).
+/* Entry treatment (20.1a: every width — at 1440 the entries sit on the blurred foreground books, worst-5 % 1.2–3.5:1 without the tags), data attributes only (no per-width offsets, no label selectors).
    Warm paper tags (#f7f1e3) carry the entries over the real 3D frame and the light-period subtitle on wide screens. */
-@media (max-width: 1023px) {
+@media (min-width: 0px) {
   .realm-page[data-realm=study] .realm-stage:has(> canvas[data-v18-first-frame] + .realm-poster[data-revealed]) + .realm-menu nav {
     --entry-paper: #f7f1e3;
     --entry-ink: #2a2620;
