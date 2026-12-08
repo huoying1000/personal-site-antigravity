@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { projectPerson, projectIndex, sameKeys, PUBLIC_KEYS } from './public-people/whitelist.mjs';
 import { draftRelationLine, lineProblems } from './public-people/relation-line.mjs';
 import { buildRelations, checkRelations } from './public-people/relations.mjs';
-import { buildLexicon, scanDist, scanText } from './public-people/scan.mjs';
+import { buildLexicon, scanDist, scanText, scanDetail } from './public-people/scan.mjs';
 import { writePublicPeople } from './public-people/build.mjs';
 
 const person = (n, label, names, extra = {}) => ({
@@ -92,4 +92,54 @@ test('scan fails on a planted fragment and passes on a clean tree; report carrie
 
 test('projectIndex rejects an index row without a person file', () => {
   assert.throws(() => projectIndex({ schema: 's', people: [{ alias: '人物999' }] }, []));
+});
+
+// ---- English rules A (12 consecutive letters) and B (12 consecutive words): synthetic text only ----
+const enPerson = text => ({ alias: '人物001', display: 'x', label: '日常交流', kind: '个人', intro: '', span: '', themes: [], events: [{ title: '', before: '', what: text, outcome: '' }] });
+const WORDS12 = 'tango uniform lima echo victor sierra oscar romeo hotel delta quebec whiskey';
+const LETTERS14 = 'qzvxjkwplmnrtb';
+
+test('rule A: 12 consecutive letters hit, 11 do not, case/width/zero-width/entity/escape variants still hit', () => {
+  const lex = buildLexicon([enPerson('备注 ' + LETTERS14 + ' 结束')]);
+  const d = text => scanDetail(lex, text);
+  assert.equal(d('x ' + LETTERS14.slice(0, 12) + ' y').letters, 1);
+  assert.equal(d('x ' + LETTERS14.slice(0, 11) + ' y').letters, 0);
+  assert.equal(d(LETTERS14).letters, 3);                                  // 14 letters hold three 12-letter windows
+  assert.equal(d(LETTERS14.toUpperCase()).letters, 3);                    // case
+  assert.equal(d([...LETTERS14].map(c => String.fromCharCode(c.charCodeAt(0) + 0xFEE0)).join('')).letters, 3); // full-width
+  assert.equal(d(LETTERS14.slice(0, 6) + '​' + LETTERS14.slice(6, 12)).letters, 1);                      // zero-width inside
+  assert.equal(d('<p>' + LETTERS14.slice(0, 5) + '&shy;' + LETTERS14.slice(5, 12) + '</p>').letters, 0);       // named entity not on the list: not decoded
+  assert.equal(d(LETTERS14.slice(0, 12).replace('q', 'q́')).letters, 1);                                // combining mark
+  // separators are not letters: spaces, digits, punctuation, Han and tags all break the run
+  for (const sep of [' ', '-', '1', '_', '/', '中', '<b>']) assert.equal(d(LETTERS14.slice(0, 7) + sep + LETTERS14.slice(7, 14)).letters, 0, JSON.stringify(sep));
+  assert.equal(d('&#113;&#122;vxjkwplmnrt').letters, 0);                    // raw text, not an html file
+});
+
+test('rule B: 12 consecutive words hit, 11 do not; separators and field joins do not count as continuous', () => {
+  const lex = buildLexicon([enPerson('前文 ' + WORDS12 + ' 后文')]);
+  const d = text => scanDetail(lex, text);
+  const w = WORDS12.split(' ');
+  assert.equal(d('a ' + WORDS12 + ' b').words, 1);
+  assert.equal(d(w.slice(0, 11).join(' ')).words, 0);
+  assert.equal(d(w.slice(1).join(' ')).words, 0);
+  assert.equal(d(WORDS12.toUpperCase()).words, 1);                         // case
+  assert.equal(d(w.join(',  ')).words, 1);                                // spacing and ordinary punctuation
+  assert.equal(d(w.join('\n')).words, 1);                                  // real newline
+  assert.equal(d(w.join('\n')).words, 1);                                 // literal \n in code
+  assert.equal(d(w.join(' ')).words, 1);                              // no-break space
+  assert.equal(d(w.join('&nbsp;')).words, 1);
+  for (const sep of ['中', '3', '<br>', '_', '/', '|']) assert.equal(d(w.slice(0, 6).join(' ') + sep + w.slice(6).join(' ')).words, 0, JSON.stringify(sep));
+  // two private fields are never joined
+  const split = buildLexicon([{ ...enPerson(''), events: [{ what: w.slice(0, 6).join(' ') }, { what: w.slice(6).join(' ') }] }]);
+  assert.equal(scanDetail(split, WORDS12).words, 0);
+});
+
+test('English rules leave the Han rule and its counts alone', () => {
+  const source = person(1, '学习与协作', ['甲类']);
+  const lex = buildLexicon([source]);
+  const text = source.events[0].what.slice(2, 12);
+  const d = scanDetail(lex, '前言' + text + '后记');
+  assert.ok(d.legacy > 0 && d.letters === 0 && d.words === 0 && d.total === d.legacy);
+  assert.equal(scanText(lex, '虚构夹具，里的事情，经过'), scanDetail(lex, '虚构夹具，里的事情，经过').legacy);
+  assert.equal(buildLexicon([{ ...enPerson('ordinary short words only'), intro: '' }]).englishSize, 0);
 });

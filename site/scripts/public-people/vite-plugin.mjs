@@ -17,7 +17,8 @@ export function publicPeople() {
         const src = resolve(root, 'public/people');
         const { written, scan } = filterAndScan(src, outDir);
         const summary = `[public-people] ${written.people} people, keys ok=${written.keysOk}, circle lines=${written.relations.circle}, ` +
-          `scanned ${scan.scanned} files against ${scan.lexiconSize} fragments, hits=${scan.totalHits}`;
+          `scanned ${scan.scanned} files against ${scan.lexiconSize}+${scan.englishSize} fragments, hits=${scan.totalHits} ` +
+          `(han ${scan.legacyHits}, en-letters ${scan.letterHits}, en-words ${scan.wordHits})`;
         if (!written.keysOk || scan.totalHits) {
           const where = scan.files.slice(0, 12).map(file => `${file.file}:${file.hits}`).join(', ');
           throw new Error(summary + (where ? ' | files: ' + where : '') + ' | private fragments found in public output; build failed');

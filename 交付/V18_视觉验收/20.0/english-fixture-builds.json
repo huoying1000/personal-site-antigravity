@@ -1,0 +1,77 @@
+{
+  "check": "english-fixture-build",
+  "root": "D:/ isolated fixture (synthetic)",
+  "results": [
+    {
+      "case": "baseline: no planted fragment",
+      "expectExit": 0,
+      "exit": 0,
+      "pass": true,
+      "summary": "[public-people] 1 people, keys ok=true, circle lines=0, scanned 4 files against 16+5 fragments, hits=0 (han 0, en-letters 0, en-words 0)"
+    },
+    {
+      "case": "plant 12 letters (rule A)",
+      "expectExit": 1,
+      "exit": 1,
+      "pass": true,
+      "summary": "[public-people] 1 people, keys ok=true, circle lines=0, scanned 5 files against 16+5 fragments, hits=1 (han 0, en-letters 1, en-words 0)"
+    },
+    {
+      "case": "removed again",
+      "expectExit": 0,
+      "exit": 0,
+      "pass": true,
+      "summary": "[public-people] 1 people, keys ok=true, circle lines=0, scanned 4 files against 16+5 fragments, hits=0 (han 0, en-letters 0, en-words 0)"
+    },
+    {
+      "case": "plant 11 letters (boundary)",
+      "expectExit": 0,
+      "exit": 0,
+      "pass": true,
+      "summary": "[public-people] 1 people, keys ok=true, circle lines=0, scanned 5 files against 16+5 fragments, hits=0 (han 0, en-letters 0, en-words 0)"
+    },
+    {
+      "case": "plant 12 words (rule B)",
+      "expectExit": 1,
+      "exit": 1,
+      "pass": true,
+      "summary": "[public-people] 1 people, keys ok=true, circle lines=0, scanned 5 files against 16+5 fragments, hits=1 (han 0, en-letters 0, en-words 1)"
+    },
+    {
+      "case": "removed again",
+      "expectExit": 0,
+      "exit": 0,
+      "pass": true,
+      "summary": "[public-people] 1 people, keys ok=true, circle lines=0, scanned 4 files against 16+5 fragments, hits=0 (han 0, en-letters 0, en-words 0)"
+    },
+    {
+      "case": "plant 11 words (boundary)",
+      "expectExit": 0,
+      "exit": 0,
+      "pass": true,
+      "summary": "[public-people] 1 people, keys ok=true, circle lines=0, scanned 5 files against 16+5 fragments, hits=0 (han 0, en-letters 0, en-words 0)"
+    },
+    {
+      "case": "plant Han 6-char fragment (old rule)",
+      "expectExit": 1,
+      "exit": 1,
+      "pass": true,
+      "summary": "[public-people] 1 people, keys ok=true, circle lines=0, scanned 5 files against 16+5 fragments, hits=1 (han 1, en-letters 0, en-words 0)"
+    },
+    {
+      "case": "removed again",
+      "expectExit": 0,
+      "exit": 0,
+      "pass": true,
+      "summary": "[public-people] 1 people, keys ok=true, circle lines=0, scanned 4 files against 16+5 fragments, hits=0 (han 0, en-letters 0, en-words 0)"
+    },
+    {
+      "case": "plant digits only and single Han (kept as before)",
+      "expectExit": 0,
+      "exit": 0,
+      "pass": true,
+      "summary": "[public-people] 1 people, keys ok=true, circle lines=0, scanned 5 files against 16+5 fragments, hits=0 (han 0, en-letters 0, en-words 0)"
+    }
+  ],
+  "allPass": true
+}

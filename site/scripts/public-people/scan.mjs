@@ -4,6 +4,8 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, extname, relative, sep } from 'node:path';
 
 export const WINDOW = 6;            // minimum fragment length, in characters
+export const EN_LETTERS = 12;       // English rule A: this many consecutive letters
+export const EN_WORDS = 12;         // English rule B: this many consecutive words
 const MIN_HAN = 2;                  // a window must hold this many Han characters to count (keeps minified code out)
 const TEXT_EXT = new Set(['.html', '.js', '.mjs', '.css', '.json', '.txt', '.svg', '.xml', '.map', '.md', '.webmanifest']);
 const HAN = /\p{Script=Han}/u;
@@ -26,6 +28,49 @@ function* windows(chars) {
   }
 }
 
+// English rules A and B (the 6-character Han rule above is untouched).
+// Normalisation: NFKC (full-width and compatibility forms fold to ASCII), zero-width characters and soft hyphens removed
+// (they cannot split a word), NFD with combining marks dropped (accents cannot hide a letter), lower-case, literal \n \r \t
+// escapes read as whitespace, and the HTML entities &nbsp; &amp; &quot; &apos; &lt; &gt; read as what they mean.
+// Letters are a-z after that. A letter run ends at the first non-letter (digit, "_", "/", "<", Han, any other character).
+//   Rule A: every 12-letter window inside a letter run of at least 12 letters. Case never matters.
+// Words are maximal letter runs. Two words are consecutive only when the gap between them holds nothing but whitespace and
+// the punctuation . , ; : ! ? ' " ( ) - or typographic quotes and dashes. A Han character, digit, tag or any other symbol
+// breaks the sequence, and fields are never joined to each other.
+//   Rule B: every window of 12 consecutive words, compared as lower-case words joined by single spaces.
+// Both are counted once per window occurrence, like the Han windows. Not covered: text deliberately split by markup,
+// string concatenation in code, or character substitution beyond NFKC.
+const INVISIBLE = /[­​-‏⁠﻿]/g;
+const NAMED = { nbsp: ' ', amp: '&', quot: '"', apos: "'", lt: '<', gt: '>' };
+const GAP = /^[\s.,;:!?'"()\-‘’“”–—]*$/u;
+
+export function englishText(text) {
+  return text.normalize('NFKC').replace(INVISIBLE, '')
+    .replace(/&(nbsp|amp|quot|apos|lt|gt);/gi, (_, name) => NAMED[name.toLowerCase()])
+    .replace(/\\[nrt]/g, ' ').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+}
+
+function* letterWindows(text) {
+  for (const run of englishText(text).matchAll(/[a-z]{12,}/g)) {
+    for (let i = 0; i + EN_LETTERS <= run[0].length; i++) yield run[0].slice(i, i + EN_LETTERS);
+  }
+}
+
+function* wordWindows(text) {
+  const norm = englishText(text);
+  let current = [];
+  let end = 0;
+  const flush = function* () {
+    for (let i = 0; i + EN_WORDS <= current.length; i++) yield current.slice(i, i + EN_WORDS).join(' ');
+  };
+  for (const m of norm.matchAll(/[a-z]+/g)) {
+    if (current.length && !GAP.test(norm.slice(end, m.index))) { yield* flush(); current = []; }
+    current.push(m[0]);
+    end = m.index + m[0].length;
+  }
+  yield* flush();
+}
+
 export function lexiconFields(person) {
   const texts = [person.intro, person.span];
   for (const event of person.events ?? []) for (const key of FIELDS) texts.push(event[key]);
@@ -35,11 +80,17 @@ export function lexiconFields(person) {
 export function buildLexicon(people) {
   const grams = new Set();
   const spans = new Set();
+  const letters = new Set();
+  const words = new Set();
   for (const person of people) {
-    for (const text of lexiconFields(person)) for (const w of windows(stream(text))) grams.add(w);
+    for (const text of lexiconFields(person)) {
+      for (const w of windows(stream(text))) grams.add(w);
+      for (const w of letterWindows(text)) letters.add(w);
+      for (const w of wordWindows(text)) words.add(w);
+    }
     if (typeof person.span === 'string' && [...person.span].length >= WINDOW) spans.add(person.span.normalize('NFC'));
   }
-  return { grams, spans, size: grams.size + spans.size };
+  return { grams, spans, letters, words, size: grams.size + spans.size, englishSize: letters.size + words.size };
 }
 
 const ESC = /\\(?:u\{([0-9a-fA-F]+)\}|u([0-9a-fA-F]{4})|x([0-9a-fA-F]{2}))/g;
@@ -63,7 +114,7 @@ export function decodeText(raw, ext) {
   return text;
 }
 
-export function scanText(lexicon, text) {
+function scanLegacy(lexicon, text) {
   let hits = 0;
   const chars = stream(text);
   for (const w of windows(chars)) if (lexicon.grams.has(w)) hits++;
@@ -71,6 +122,18 @@ export function scanText(lexicon, text) {
   for (const span of lexicon.spans) if (normalised.includes(span)) hits++;
   return hits;
 }
+
+// legacy = Han 6-character windows plus whole spans (rule unchanged); letters = rule A; words = rule B.
+export function scanDetail(lexicon, text) {
+  const legacy = scanLegacy(lexicon, text);
+  let letters = 0;
+  let words = 0;
+  for (const w of letterWindows(text)) if (lexicon.letters?.has(w)) letters++;
+  for (const w of wordWindows(text)) if (lexicon.words?.has(w)) words++;
+  return { legacy, letters, words, total: legacy + letters + words };
+}
+
+export function scanText(lexicon, text) { return scanDetail(lexicon, text).total; }
 
 function* walkFiles(dir) {
   for (const name of readdirSync(dir)) {
@@ -82,16 +145,22 @@ function* walkFiles(dir) {
 
 export function scanDist(lexicon, dist) {
   const files = [];
+  const sum = { legacy: 0, letters: 0, words: 0 };
   let scanned = 0;
   let skipped = 0;
   for (const path of walkFiles(dist)) {
     const ext = extname(path).toLowerCase();
     if (!TEXT_EXT.has(ext)) { skipped++; continue; }
     scanned++;
-    const hits = scanText(lexicon, decodeText(readFileSync(path, 'utf8'), ext));
-    if (hits) files.push({ file: relative(dist, path).replaceAll(sep, '/'), hits });
+    const d = scanDetail(lexicon, decodeText(readFileSync(path, 'utf8'), ext));
+    sum.legacy += d.legacy; sum.letters += d.letters; sum.words += d.words;
+    if (d.total) files.push({ file: relative(dist, path).replaceAll(sep, '/'), hits: d.total, legacy: d.legacy, letters: d.letters, words: d.words });
   }
-  return { scanned, skippedBinary: skipped, lexiconSize: lexicon.size, window: WINDOW, files, totalHits: files.reduce((n, f) => n + f.hits, 0) };
+  return {
+    scanned, skippedBinary: skipped, lexiconSize: lexicon.size, englishSize: lexicon.englishSize ?? 0, window: WINDOW,
+    englishLetters: EN_LETTERS, englishWords: EN_WORDS, files,
+    legacyHits: sum.legacy, letterHits: sum.letters, wordHits: sum.words, totalHits: sum.legacy + sum.letters + sum.words,
+  };
 }
 
 export function loadPrivatePeople(peopleDir) {
