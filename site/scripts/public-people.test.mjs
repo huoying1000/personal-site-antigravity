@@ -1,0 +1,95 @@
+// Synthetic fixtures only: no private text appears in this file.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { projectPerson, projectIndex, sameKeys, PUBLIC_KEYS } from './public-people/whitelist.mjs';
+import { draftRelationLine, lineProblems } from './public-people/relation-line.mjs';
+import { buildRelations, checkRelations } from './public-people/relations.mjs';
+import { buildLexicon, scanDist, scanText } from './public-people/scan.mjs';
+import { writePublicPeople } from './public-people/build.mjs';
+
+const person = (n, label, names, extra = {}) => ({
+  alias: '人物' + String(n).padStart(3, '0'), display: '人物' + n, label, kind: '个人',
+  intro: '这是一段只属于测试夹具的虚构简介内容', total: 9, span: '2020-01 至 2021-02', levels: { S: 1, A: 2, B: 3, C: 3 },
+  themes: names.map((name, i) => ({ name, n: 9 - i })), major_count: 2,
+  events: [{ date: '2020-01-02', rank: 1, level: 'S', major: true, title: '虚构夹具事件标题甲乙丙丁', before: '虚构夹具之前发生的情况说明文字',
+    what: '虚构夹具里的事情经过说明文字内容', outcome: '虚构夹具的结果说明文字内容', themes: names.slice(0, 1) }],
+  ...extra,
+});
+
+test('whitelist keeps exactly the six keys and only theme names', () => {
+  const out = projectPerson(person(1, '学习与协作', ['学业与课程', '课程项目', '其他']));
+  assert.deepEqual(Object.keys(out), PUBLIC_KEYS);
+  assert.ok(sameKeys(out));
+  assert.ok(out.themes.every(name => typeof name === 'string'));
+  for (const gone of ['intro', 'total', 'span', 'levels', 'major_count', 'events']) assert.ok(!(gone in out));
+});
+
+test('theme order cannot leak counts', () => {
+  const a = projectPerson(person(1, '日常交流', ['乙', '甲', '丙']));
+  const b = projectPerson({ ...person(1, '日常交流', ['丙', '乙', '甲']) });
+  assert.deepEqual(a.themes, b.themes);
+});
+
+test('relation_line self-check: length, forbidden words, digits', () => {
+  assert.deepEqual(lineProblems('并肩学习，常聊到课程项目'), []);
+  assert.ok(lineProblems('一二三四五六七八九十一二三四五六七八九十一').includes('too-long'));
+  assert.ok(lineProblems('聊过3次').includes('digit'));
+  assert.ok(lineProblems('他们吵架了').some(p => p.startsWith('forbidden')));
+  for (const names of [['社团与学生组织', '网友与社群'], ['AI 与工具'], ['其他'], []]) {
+    for (const label of ['学习与协作', '日常交流', '社群交流']) {
+      const line = draftRelationLine({ label, themes: names });
+      assert.deepEqual(lineProblems(line), [], line);
+    }
+  }
+});
+
+test('relation graph: author line for all, circle only for same label with two shared themes', () => {
+  const people = [
+    projectPerson(person(1, '学习与协作', ['甲类', '乙类', '丙类'])),
+    projectPerson(person(2, '学习与协作', ['甲类', '乙类'])),
+    projectPerson(person(3, '学习与协作', ['甲类', '丁类'])),
+    projectPerson(person(4, '日常交流', ['甲类', '乙类'])),
+  ];
+  const graph = buildRelations(people);
+  assert.equal(graph.edges.filter(edge => edge.kind === 'public_exchange').length, 4);
+  const circles = graph.edges.filter(edge => edge.kind === 'circle');
+  assert.deepEqual(circles.map(edge => edge.id), ['circle:person:人物001>person:人物002']);
+  assert.deepEqual(checkRelations(graph, people).problems, []);
+  const broken = { ...graph, edges: graph.edges.filter(edge => edge.to !== 'person:人物003') };
+  assert.ok(checkRelations(broken, people).problems.length);
+});
+
+test('scan fails on a planted fragment and passes on a clean tree; report carries counts only', () => {
+  const source = person(1, '学习与协作', ['甲类', '乙类']);
+  const root = mkdtempSync(join(tmpdir(), 'pp-'));
+  try {
+    const src = join(root, 'src');
+    mkdirSync(src);
+    writeFileSync(join(src, '人物001.json'), JSON.stringify(source));
+    writeFileSync(join(src, 'index.json'), JSON.stringify({ schema: 's', count: 1, people: [{ alias: source.alias }] }));
+    const dist = join(root, 'dist');
+    mkdirSync(dist);
+    writePublicPeople(src, dist);
+    const lexicon = buildLexicon([source]);
+    assert.equal(scanDist(lexicon, dist).totalHits, 0);
+    writeFileSync(join(dist, 'planted.html'), '<p>前言' + source.events[0].what.slice(2, 12) + '后记</p>');
+    const dirty = scanDist(lexicon, dist);
+    assert.ok(dirty.totalHits > 0);
+    assert.deepEqual(dirty.files.map(file => file.file), ['planted.html']);
+    assert.ok(!JSON.stringify(dirty).includes(source.events[0].what.slice(2, 8)));
+    // escaped and punctuated copies are caught too
+    assert.ok(scanText(lexicon, '\u865a\u6784\u5939\u5177，里的事情，经过') > 0);
+    for (const key of ['intro', 'total', 'span', 'levels', 'major_count', 'events']) {
+      assert.ok(!(key in JSON.parse(readFileSync(join(dist, 'people', '人物001.json'), 'utf8'))));
+    }
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('projectIndex rejects an index row without a person file', () => {
+  assert.throws(() => projectIndex({ schema: 's', people: [{ alias: '人物999' }] }, []));
+});

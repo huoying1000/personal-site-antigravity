@@ -1,0 +1,31 @@
+import { fileURLToPath } from 'node:url';
+import { resolve } from 'node:path';
+import { filterAndScan } from './build.mjs';
+
+// Runs after Vite has copied public/ into dist/: replaces the private people files with the whitelisted public ones,
+// then scans every file in dist for fragments of the private text. Any hit fails the build.
+export function publicPeople() {
+  let outDir;
+  let root;
+  return {
+    name: 'public-people-filter',
+    apply: 'build',
+    configResolved(config) { root = config.root; outDir = resolve(config.root, config.build.outDir); },
+    closeBundle: {
+      order: 'post',
+      handler() {
+        const src = resolve(root, 'public/people');
+        const { written, scan } = filterAndScan(src, outDir);
+        const summary = `[public-people] ${written.people} people, keys ok=${written.keysOk}, circle lines=${written.relations.circle}, ` +
+          `scanned ${scan.scanned} files against ${scan.lexiconSize} fragments, hits=${scan.totalHits}`;
+        if (!written.keysOk || scan.totalHits) {
+          const where = scan.files.slice(0, 12).map(file => `${file.file}:${file.hits}`).join(', ');
+          throw new Error(summary + (where ? ' | files: ' + where : '') + ' | private fragments found in public output; build failed');
+        }
+        console.log(summary);
+      },
+    },
+  };
+}
+
+export const defaultPeopleDir = fileURLToPath(new URL('../../public/people', import.meta.url));
