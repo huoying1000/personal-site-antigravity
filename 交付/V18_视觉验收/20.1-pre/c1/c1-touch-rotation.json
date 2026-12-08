@@ -1,0 +1,177 @@
+{
+ "check": "c1",
+ "url": "http://127.0.0.1:4291",
+ "rows": [
+  {
+   "engine": "webkit",
+   "grade": "default",
+   "viewport": [
+    390,
+    844
+   ],
+   "coldReturn": "PASS",
+   "retry3d": "PASS",
+   "retry3dOutcome": "failure message",
+   "touch": "PASS",
+   "reader": "PASS",
+   "rotate": "PASS"
+  },
+  {
+   "engine": "webkit",
+   "grade": "default",
+   "viewport": [
+    390,
+    664
+   ],
+   "coldReturn": "PASS",
+   "retry3d": "PASS",
+   "retry3dOutcome": "failure message",
+   "touch": "PASS",
+   "reader": "PASS",
+   "rotate": "PASS"
+  },
+  {
+   "engine": "webkit",
+   "grade": "default",
+   "viewport": [
+    375,
+    667
+   ],
+   "coldReturn": "PASS",
+   "retry3d": "PASS",
+   "retry3dOutcome": "failure message",
+   "touch": "PASS",
+   "reader": "PASS",
+   "rotate": "PASS"
+  },
+  {
+   "engine": "webkit",
+   "grade": "read",
+   "viewport": [
+    390,
+    844
+   ],
+   "coldReturn": "PASS",
+   "retry3d": "PASS",
+   "retry3dOutcome": "failure message",
+   "touch": "PASS",
+   "reader": "PASS",
+   "rotate": "PASS"
+  },
+  {
+   "engine": "webkit",
+   "grade": "read",
+   "viewport": [
+    390,
+    664
+   ],
+   "coldReturn": "PASS",
+   "retry3d": "PASS",
+   "retry3dOutcome": "failure message",
+   "touch": "PASS",
+   "reader": "PASS",
+   "rotate": "PASS"
+  },
+  {
+   "engine": "webkit",
+   "grade": "read",
+   "viewport": [
+    375,
+    667
+   ],
+   "coldReturn": "PASS",
+   "retry3d": "PASS",
+   "retry3dOutcome": "failure message",
+   "touch": "PASS",
+   "reader": "PASS",
+   "rotate": "PASS"
+  },
+  {
+   "engine": "chromium",
+   "grade": "default",
+   "viewport": [
+    390,
+    844
+   ],
+   "coldReturn": "PASS",
+   "retry3d": "PASS",
+   "retry3dOutcome": "failure message",
+   "touch": "PASS",
+   "reader": "PASS",
+   "rotate": "PASS"
+  },
+  {
+   "engine": "chromium",
+   "grade": "default",
+   "viewport": [
+    390,
+    664
+   ],
+   "coldReturn": "PASS",
+   "retry3d": "PASS",
+   "retry3dOutcome": "failure message",
+   "touch": "PASS",
+   "reader": "PASS",
+   "rotate": "PASS"
+  },
+  {
+   "engine": "chromium",
+   "grade": "default",
+   "viewport": [
+    375,
+    667
+   ],
+   "coldReturn": "PASS",
+   "retry3d": "PASS",
+   "retry3dOutcome": "failure message",
+   "touch": "PASS",
+   "reader": "PASS",
+   "rotate": "PASS"
+  },
+  {
+   "engine": "chromium",
+   "grade": "read",
+   "viewport": [
+    390,
+    844
+   ],
+   "coldReturn": "PASS",
+   "retry3d": "PASS",
+   "retry3dOutcome": "failure message",
+   "touch": "PASS",
+   "reader": "PASS",
+   "rotate": "PASS"
+  },
+  {
+   "engine": "chromium",
+   "grade": "read",
+   "viewport": [
+    390,
+    664
+   ],
+   "coldReturn": "PASS",
+   "retry3d": "PASS",
+   "retry3dOutcome": "failure message",
+   "touch": "PASS",
+   "reader": "PASS",
+   "rotate": "PASS"
+  },
+  {
+   "engine": "chromium",
+   "grade": "read",
+   "viewport": [
+    375,
+    667
+   ],
+   "coldReturn": "PASS",
+   "retry3d": "PASS",
+   "retry3dOutcome": "failure message",
+   "touch": "PASS",
+   "reader": "PASS",
+   "rotate": "PASS"
+  }
+ ],
+ "problems": [],
+ "verdict": "PASS",
+ "covers": "real touch tap on four room entries (hit, route, focus, Back) + three iPhone viewports rotated w/h"
+}

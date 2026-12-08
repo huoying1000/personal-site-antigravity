@@ -14,8 +14,8 @@ const base = import.meta.env.BASE_URL;
 // The read layer (magazine, fault pages) is its own chunk: the first screen never pays for it.
 let readChunk;
 function loadRead() {
-  readChunk ??= Promise.all([import('./read/MagazineView.jsx'), import('./read/FaultPage.jsx')])
-    .then(([magazine, fault]) => ({ Magazine: magazine.default, Fault: fault.default, InAppHint: fault.InAppHint }))
+  readChunk ??= Promise.all([import('./read/MagazineView.jsx'), import('./read/FaultPage.jsx'), import('./read/RoomPlaceholder.jsx')])
+    .then(([magazine, fault, placeholder]) => ({ Magazine: magazine.default, Fault: fault.default, InAppHint: fault.InAppHint, Placeholder: placeholder.default }))
     .catch(() => { readChunk = undefined; return null; });
   return readChunk;
 }
@@ -86,6 +86,8 @@ function watchPrefetch(host, direction) {
   return () => clearTimeout(timer);
 }
 
+// Rooms that have no built scene yet. Their paper-layer entry is a placeholder page, never the magazine.
+const unbuiltRooms = ['conservatory', 'archive'];
 const entryLabels = {study: '书房', conservatory: '花房', archive: '人物档案馆', magazine: '杂志'};
 
 function titleFor(id) {
@@ -109,12 +111,15 @@ function RealmApp() {
   const [canShowQuality, setCanShowQuality] = useState(false);
   const [views, setViews] = useState(null);
   const [faultKind, setFaultKind] = useState(null);
+  const [placeholder, setPlaceholder] = useState(null);
+  const [cap, setCap] = useState(null);
   const [hintOff, setHintOff] = useState(() => { try { return sessionStorage.getItem(hintKey) === '1'; } catch { return false; } });
   const fault = useRef({ retry: null });
   const stage = useRef(null), canvas = useRef(null), ready = useRef(null), layerTitle = useRef(null);
   const direction = useRef(null), positions = useRef(new Map());
   const chooseTier = async grade => (await ready.current)?.changeTier(grade);
   const modalReader = reader && tier !== 'read';
+  const showPlaceholder = Boolean(placeholder && views?.Placeholder && !faultKind && placeholder === selected);
 
   useEffect(() => {
     const parent = stage.current.parentElement;
@@ -126,7 +131,9 @@ function RealmApp() {
       const loaded = await loadRead();
       if (disposed || signal?.aborted) return;
       parent.dataset.interface = 'READ_2D';
-      flushSync(() => { if (loaded) setViews(loaded); setReader(true); });
+      // A room that is not built yet reaches this layer from a live 3D realm too: show its placeholder page.
+      const room = !intent?.reason && unbuiltRooms.includes(intent?.screen) ? intent.screen : null;
+      flushSync(() => { if (loaded) setViews(loaded); setPlaceholder(room); setReader(true); });
       firstPaperTab = Boolean(intent?.initial && currentScreen() !== 'magazine');
       // The magazine restores a cold article return itself. Room navigation may reuse the mounted view.
       if (!intent?.initial) {
@@ -149,7 +156,7 @@ function RealmApp() {
         parent.dataset.interface = 'READ_2D';
         flushSync(() => {
           setCurrent('study'); setTitle('study'); setTitleHidden(false);
-          setSelected('study'); setTier('read'); setFaultKind(null); setReader(false);
+          setSelected('study'); setTier('read'); setFaultKind(null); setPlaceholder(null); setReader(false);
         });
         if (!intent.initial) {
           const key = intent.restore?.focusKey ?? 'study';
@@ -159,10 +166,12 @@ function RealmApp() {
         return;
       }
       const magazine = intent?.screen === 'magazine' || intent?.realm === 'global';
+      const room = !magazine && !reason && unbuiltRooms.includes(intent?.screen) ? intent.screen : null;
       flushSync(() => {
         setSelected(magazine ? 'magazine' : intent?.screen ?? intent?.realm ?? 'study');
         setTier('read');
         setFaultKind(magazine ? null : reason);
+        setPlaceholder(room);
       });
       return showReader(intent, signal);
     }
@@ -253,8 +262,11 @@ function RealmApp() {
   useEffect(() => {
     if (!canShowQuality || Quality) return;
     let disposed = false;
-    const load = () => import('./lighting/LightingControl.jsx').then(module => {
-      if (!disposed) setQuality(() => module.RealmQuality);
+    // The device ceiling comes from the same function the host's tier probe uses, so the picker and the host agree.
+    const load = () => Promise.all([import('./lighting/LightingControl.jsx'), import('./realms/host/tier-probe.mjs')]).then(([module, probe]) => {
+      if (disposed) return;
+      setCap(probe.deviceCap(navigator.userAgent, navigator.maxTouchPoints));
+      setQuality(() => module.RealmQuality);
     }).catch(() => {});
     const idle = window.requestIdleCallback ? requestIdleCallback(load,{timeout:1000}) : setTimeout(load,0);
     return () => { disposed = true; (window.cancelIdleCallback ?? clearTimeout)(idle); };
@@ -345,12 +357,15 @@ function RealmApp() {
             onBlur={() => { direction.current = null; }}>{name}</button>
         </form>)}</nav>
     </header>
-    {Quality && tier && !reader && <aside className="realm-options"><Quality value={tier} onChange={chooseTier} /></aside>}
+    {Quality && tier && !reader && <aside className="realm-options"><Quality value={tier} cap={cap} onChange={chooseTier} /></aside>}
     {reader && <section className="realm-reader" data-read={tier === 'read' || undefined} data-fault={faultKind || undefined}
-      aria-labelledby={faultKind ? 'v18-fault-title' : views ? 'v18-mag-title' : 'realm-reader-title'}>
+      aria-labelledby={showPlaceholder ? 'v18-room-title' : faultKind ? 'v18-fault-title' : views ? 'v18-mag-title' : 'realm-reader-title'}>
       {views ? <>
         {tier === 'read' && inAppBrowser && !hintOff && <views.InAppHint onDismiss={dismissHint} />}
-        {faultKind
+        {showPlaceholder
+          ? <views.Placeholder name={realmLabels[placeholder]} titleRef={layerTitle}
+              onStudy={() => visit('study', synthetic())} onMagazine={() => visit('magazine', synthetic())} />
+          : faultKind
           ? <views.Fault kind={faultKind} titleRef={layerTitle} onAction={faultAction} />
           : <views.Magazine titleRef={layerTitle} accent={css('--realm-accent')} peopleHref={null}
               poster={{ wide: posterFor(document.documentElement.dataset.period, '1440w'), narrow: posterFor(document.documentElement.dataset.period, '780w') }}
@@ -360,7 +375,7 @@ function RealmApp() {
         {/* The read chunk did not arrive: keep the plain text layer so the page still reads, operates and returns. */}
         <h2 ref={layerTitle} id="realm-reader-title" tabIndex="-1">文字版</h2>
         <p><a href="./stories.html">阅读手记</a></p>
-        {tier === 'read' && <>{Quality && <Quality value={tier} onChange={chooseTier} />}<button type="button" onClick={retryReader3d}>仍要看 3D</button></>}
+        {tier === 'read' && <>{Quality && <Quality value={tier} cap={cap} onChange={chooseTier} />}<button type="button" onClick={retryReader3d}>仍要看 3D</button></>}
         {tier !== 'read' && <a href="#/study" onClick={event => { event.preventDefault(); closeReader(); }}>返回房间</a>}
       </>}
     </section>}

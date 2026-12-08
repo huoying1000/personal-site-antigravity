@@ -1,0 +1,62 @@
+{
+ "check": "c8",
+ "url": "http://127.0.0.1:4291",
+ "rows": [
+  {
+   "engine": "webkit",
+   "grade": "default",
+   "back": "PASS",
+   "retry": "PASS: failure message"
+  },
+  {
+   "engine": "webkit",
+   "grade": "read",
+   "back": "PASS",
+   "retry": "PASS: failure message"
+  },
+  {
+   "engine": "chromium",
+   "grade": "default",
+   "back": "PASS",
+   "retry": "PASS: failure message"
+  },
+  {
+   "engine": "chromium",
+   "grade": "read",
+   "back": "PASS",
+   "retry": "PASS: failure message"
+  },
+  {
+   "engine": "webkit",
+   "grade": "default",
+   "placeholder": "PASS",
+   "contentBack": "PASS"
+  },
+  {
+   "engine": "webkit",
+   "grade": "read",
+   "placeholder": "PASS",
+   "contentBack": "PASS"
+  },
+  {
+   "engine": "chromium",
+   "grade": "default",
+   "placeholder": "PASS",
+   "contentBack": "PASS"
+  },
+  {
+   "engine": "chromium",
+   "grade": "read",
+   "placeholder": "PASS",
+   "contentBack": "PASS"
+  },
+  {
+   "engine": "chromium",
+   "grade": "no-webgl",
+   "back": "PASS",
+   "retry": "PASS: failure message"
+  }
+ ],
+ "problems": [],
+ "verdict": "PASS"
+}
