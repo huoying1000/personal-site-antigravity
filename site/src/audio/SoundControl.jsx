@@ -1,7 +1,10 @@
 import { useId, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { siteAudio } from './site-audio.js';
+import readCopy from '../read/read-copy.v1.json';
 import './sound-control.css';
 
+// A sound that cannot load never opens a page: the switch only says so (read-copy audio.unavailable).
+const audioUnavailable = { title: readCopy.audio.unavailable, 'aria-disabled': 'true' };
 const descriptions = {
   idle: '等你开启声音',
   loading: '正在准备',
@@ -50,7 +53,7 @@ export default function SoundControl() {
       close();
     }}>
     <button ref={trigger} type="button" className="sound-trigger" aria-expanded={open}
-      aria-controls={open ? panel : undefined} onClick={togglePanel} data-audio-toggle>
+      aria-controls={open ? panel : undefined} onClick={togglePanel} data-audio-toggle {...(retry ? audioUnavailable : {})}>
       {state.access === 'idle' ? '开启声音' : state.muted ? '声音已静音' : '声音'}
     </button>
     {open && <div className="sound-panel" ref={panelElement} id={panel} role="group" aria-label="声音设置">

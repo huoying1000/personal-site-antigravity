@@ -2,7 +2,8 @@
 .v18-magazine, .v18-fault {
   --mag-display: "V18 Display", "V18 Display Fallback", "PingFang SC", "Microsoft YaHei", sans-serif;
   --mag-serif: "V18 Serif", "Songti SC", "Noto Serif CJK SC", SimSun, serif;
-  --mag-mono: "V18 Mono", ui-monospace, Menlo, Consolas, monospace;
+  /* The mono slice carries letters and digits only; its dots and slashes borrow the page serif, never a fourth system face. */
+  --mag-mono: "V18 Mono", var(--mag-serif);
   --mag-margin: 64px; --mag-gutter: 24px; --mag-cols: 12;
   --u: 8px; --mag-paper: #fbfaf6; --mag-mute: #6f675c; --fault-paper-color: #f7f1e3;
   box-sizing: border-box;
@@ -16,6 +17,8 @@
   -webkit-text-size-adjust: 100%;
 }
 .v18-magazine a { color: inherit; text-decoration: none; }
+/* The page title takes focus when the page opens (§1.7); the site-wide ring would box the masthead, so only the title drops it. */
+.realm-page .v18-magazine h1:focus-visible, .realm-page .v18-fault h1:focus-visible { outline: none; }
 .v18-num { font-family: var(--mag-mono); font-variant-numeric: tabular-nums; letter-spacing: .02em; }
 .v18-mag-hint { display: none; }
 
@@ -101,6 +104,8 @@
   .v18-mag-hint { order: 0; display: block; margin: 0 calc(var(--mag-margin) * -1) calc(var(--u) * 3);
     padding: var(--u) var(--mag-margin); background: var(--fault-paper-color); font-size: 13px; line-height: calc(var(--u) * 3);
     border-bottom: 1px solid color-mix(in srgb, var(--mag-ink) 14%, transparent); color: var(--mag-ink); }
+  /* display:contents lifts the page children into this column; the 44 px min-height on links must not let them shrink below their text. */
+  .v18-magazine > *, .v18-page-left > *, .v18-page-right > * { flex-shrink: 0; }
   .v18-mast { order: 1; }
   .v18-modes { order: 2; position: sticky; top: 0; z-index: 1; background: var(--mag-paper); margin: var(--u) calc(var(--mag-margin) * -1) calc(var(--u) * 2); padding: 0 var(--mag-margin); }
   .v18-slot { order: 3; }

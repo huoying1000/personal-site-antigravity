@@ -54,6 +54,8 @@ export class RealmHost {
   #ports;
   #global = false;
   #background = false;
+  /** Why the page fell back to DOM: 'nowebgl' | 'contextlost' | 'assets404'. null = a reader's own choice (read grade). */
+  faultReason = null;
 
   constructor(ports) {
     this.#ports = ports;
@@ -94,6 +96,10 @@ export class RealmHost {
   }
   // Exceptional exits roll back to the last resource ownership boundary. They
   // are recorded separately and are never legal lifecycle transitions for callers.
+  /** Every DOM route carries the failure reason (when there is one) so the page can pick the right fault copy. */
+  #dom(intent, signal) {
+    return this.#ports.openDomRoute(this.faultReason ? { ...intent, reason: this.faultReason } : intent, signal);
+  }
   #recover(to, reason) {
     if (this.state !== to) {
       this.#record(to, reason);
@@ -134,9 +140,11 @@ export class RealmHost {
       this.#ports.cover.clear();
       this.#ports.applyTier(next);
       this.tier=next;
-      await this.#ports.openDomRoute({ ...this.#lastIntent, initial: false });
+      this.faultReason=null; // the reader chose the read grade
+      await this.#dom({ ...this.#lastIntent, initial: false });
     } else if(this.state==='READ_ONLY'){
       if(!this.#ports.applyTier(next)){this.#ports.applyTier('read');return;}
+      this.faultReason=null;
       this.selectTier(next);
       await this.request(this.#lastIntent??{realm:'study',iface:'I-01',pose:'study.overview',focusKey:'study'});
     } else {
@@ -169,6 +177,7 @@ export class RealmHost {
     else this.#recover('CONTEXT_LOST','context-lost');
     this.#controller?.abort();
     this.#releaseActive();
+    this.faultReason='contextlost';
     return this.#readOnly(intent);
   }
   #readOnly(intent) {
@@ -179,7 +188,17 @@ export class RealmHost {
     this.transition('READ_ONLY');
     this.tier='read';
     this.#ports.applyTier?.('read');
-    return this.#ports.openDomRoute(intent);
+    return this.#dom(intent);
+  }
+  /** A page-level failure the host cannot see itself (the catalog 404): same exit as a failed request, no stored preference. */
+  async fault(reason) {
+    const home = this.#lastIntent ?? { realm: 'study', iface: 'I-01', pose: 'study.overview', focusKey: 'study' };
+    this.faultReason = reason;
+    if (this.state === 'READ_ONLY') return this.#dom(home);
+    this.#controller?.abort();
+    this.#recover('FAILED', reason);
+    this.#releaseActive();
+    return this.#readOnly(home);
   }
   async request(intent) {
     const gen = ++this.#generation;
@@ -195,7 +214,7 @@ export class RealmHost {
       await withTimeout(() => {
         if (this.state === 'READ_ONLY' || this.tier === 'read') {
           if(intent.realm!=='global')this.#lastIntent=intent;
-          return this.#ports.openDomRoute(intent, signal);
+          return this.#dom(intent, signal);
         }
         return this.#queue.run(async () => {
           check();
@@ -221,6 +240,7 @@ export class RealmHost {
       if (edges[this.state].includes('FAILED')) this.transition('FAILED');
       else this.#recover('FAILED', error.name);
       this.#releaseActive();
+      this.faultReason='assets404';
       await this.#readOnly(intent);
     } finally {
       if (this.#controller === controller) {this.#controller=null; await this.#applyPending();}
@@ -234,7 +254,7 @@ export class RealmHost {
     if (this.state === 'HIDDEN') this.transition('LIVE_IDLE');
     let route = routeIntent(this.state, this.tier, this.active?.id, intent);
     if (route === 'dom') {
-      await this.#ports.openDomRoute(intent, job.signal);
+      await this.#dom(intent, job.signal);
       job.check();
       return;
     }
@@ -248,7 +268,7 @@ export class RealmHost {
       const restore = this.#lastIntent && (intent.realm === 'global' ||
         (intent.iface === 'I-02' && this.#lastIntent.realm !== 'study'));
       if (!restore && intent.realm === 'global') {
-        await this.#ports.openDomRoute(intent, job.signal);
+        await this.#dom(intent, job.signal);
         job.check();
         return;
       }
@@ -446,11 +466,14 @@ export async function mountBrowserHost({stage,canvas,onTier,markGPU,openInterfac
   const host=getRealmHost(ports);
   host.motionMs=()=>reducedMotion()?0:matchMedia('(max-width: 650px), (pointer: coarse)').matches?550:650;
   host.transition('POSTER'); host.transition('SHELL'); host.transition('PROBE');
-  host.probe=await probeTier(openContext);
+  let noWebGL=false;
+  host.probe=await probeTier(()=>{const context=openContext();if(!context)noWebGL=true;return context;});
+  if(noWebGL)host.faultReason='nowebgl';
   const initial=host.probe.grade;
   host.selectTier(initial);
   if(initial!=='read') await ensureGraphics(initial);
   if(!applyTier(initial)){
+    host.faultReason??='nowebgl';
     host.transition('FAILED');host.transition('READ_ONLY');host.tier='read';applyTier('read');
   }
   palette.begin('study',true);

@@ -9,6 +9,7 @@ const base = import.meta.env?.BASE_URL ?? './';
 const text = copy.magazine;
 const pad = n => String(n).padStart(2, '0');
 const day = date => date.slice(5).replace('-', '.');
+const FOCUS_KEY = 'v18:magazine:focus:1';
 const storage = () => { try { return sessionStorage; } catch { return null; } };
 
 // #/magazine。白底 + 当前境的一个 accent。宿主传入 accent / ink（取自 --realm-accent / --realm-ink）和当时段海报。
@@ -38,13 +39,26 @@ export default function MagazineView({
     ensureReadFonts();
     const y = recallScroll(storage(), route);
     if (scroller.current) scroller.current.scrollTop = y;
-    if (!y) title.current?.focus({ preventScroll: true });
+    // Back from a piece: the card that was opened takes focus again (§1.7); a fresh visit focuses the title.
+    const opened = y && storage()?.getItem(FOCUS_KEY);
+    const back = opened && [...scroller.current.querySelectorAll('a[href^="#/content/"]')].find(a => a.getAttribute('href') === '#/content/' + opened);
+    (back || title.current)?.focus({ preventScroll: true });
   }, []);
   useEffect(() => {
     const el = scroller.current;
-    const save = () => rememberScroll(storage(), el.scrollTop, route);
+    let frozenUntil = 0;
+    // Opening a piece hides this page; the scroll events of that teardown must not overwrite the reader's place.
+    const leave = event => {
+      const link = event.target.closest?.('a[href^="#/content/"]');
+      if (!link) return;
+      rememberScroll(storage(), el.scrollTop, route);
+      try { storage()?.setItem(FOCUS_KEY, decodeURIComponent(link.getAttribute('href').slice('#/content/'.length))); } catch {}
+      frozenUntil = Date.now() + 2000;
+    };
+    const save = () => { if (Date.now() > frozenUntil && el.clientHeight > 0) rememberScroll(storage(), el.scrollTop, route); };
     el.addEventListener('scroll', save, { passive: true });
-    return () => el.removeEventListener('scroll', save);
+    el.addEventListener('click', leave, true);
+    return () => { el.removeEventListener('scroll', save); el.removeEventListener('click', leave, true); };
   }, [route]);
 
   const card = (item, i) => (
