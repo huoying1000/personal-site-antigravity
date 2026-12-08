@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import v18_rig as rig
 from PIL import Image
 
-OUT = rig.ROOT / "交付/V18_视觉验收/19.4a"
+OUT = None  # set from --out in main(); never a stage folder
 AXE = rig.ROOT / "site/node_modules/axe-core/axe.min.js"
 ORDER = ["late_night", "predawn", "morning", "noon", "afternoon", "dusk", "night"]
 PHONES = [(360, 844), (375, 844), (390, 844), (393, 844), (414, 844), (430, 844)]
@@ -143,8 +143,11 @@ async def main():
     ap.add_argument("--periods", default=",".join(ORDER))
     ap.add_argument("--widths", default="")
     ap.add_argument("--no-shots", action="store_true")
-    ap.add_argument("--out", type=Path, default=OUT / "metrics")
+    ap.add_argument("--out", type=Path, required=True, help="destination folder (metrics/ and screenshots/ below it)")
     a = ap.parse_args()
+    global OUT
+    OUT = rig.out_root(a.out)
+    a.out = OUT / "metrics"
     rig.env()
     periods = a.periods.split(",")
     jobs = []

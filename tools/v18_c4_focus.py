@@ -1,13 +1,13 @@
 """C4: poster->3D hand-off timing (160 ms poster exit, 240 ms 3D entry, mutually exclusive, text fixed; reduced motion cuts)
 and keyboard path: Tab reaches the entry, Enter opens it, Back restores focus. Keyframes saved at original size.
-Usage: python tools/v18_c4_focus.py [--out DIR]"""
+Usage: python tools/v18_c4_focus.py --out DIR"""
 import argparse, asyncio, io, json, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import v18_rig as rig
 from PIL import Image
 
-OUT = rig.ROOT / "交付/V18_视觉验收/19.4a"
+OUT = None  # set from --out in main(); never a stage folder
 CASES = [(1440, 900, 1), (390, 844, 3)]
 PERIODS = ["dusk", "afternoon"]
 SAMPLER = """() => new Promise(done => { const rows = []; const t0 = performance.now(); const poster = document.querySelector('.realm-poster');
@@ -93,8 +93,10 @@ async def case(browser, period, w, h, dpr, reduced, shots):
 
 async def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", type=Path, default=OUT / "metrics")
+    ap.add_argument("--out", type=Path, required=True, help="destination folder (c4-focus.json in metrics/, shots in screenshots/)")
     a = ap.parse_args()
+    global OUT
+    OUT = a.out = rig.out_root(a.out)
     rig.env()
     from playwright.async_api import async_playwright
     rows = []
@@ -110,8 +112,8 @@ async def main():
                     rows.append(row)
                     print(period, w, "reduced" if reduced else "normal", "PASS" if row["pass"] else "FAIL", {k: row.get(k) for k in ("posterGoneMs", "canvasFullMs", "overlapFrames", "afterBack", "error")}, flush=True)
         await browser.close()
-    a.out.mkdir(parents=True, exist_ok=True)
-    (a.out / "c4-focus.json").write_text(json.dumps({"rows": rows}, ensure_ascii=False, indent=1), encoding="utf8")
+    (a.out / "metrics").mkdir(parents=True, exist_ok=True)
+    (a.out / "metrics/c4-focus.json").write_text(json.dumps({"rows": rows}, ensure_ascii=False, indent=1), encoding="utf8")
     sys.exit(0 if all(r["pass"] for r in rows) else 1)
 
 

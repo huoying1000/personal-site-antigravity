@@ -6,13 +6,13 @@ unignored node carries HUD text) and Playwright's ARIA snapshot of <body>. Also 
 once the page has been idle for more than 1 s, and host.dispose() (fired by a final pagehide) removes the element and
 clears its 500 ms timer, including when the HUD chunk is still loading.
 Writes metrics/hud.json and screenshots/hud/."""
-import asyncio, io, json, sys
+import argparse, asyncio, io, json, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import v18_rig as rig
 from PIL import Image
 
-OUT = rig.ROOT / "交付/V18_视觉验收/19.4a"
+OUT = None  # set from --out in main(); never a stage folder
 STYLE = """() => { const h = document.querySelector('[data-v18-hud]'); if (!h) return null; const cs = getComputedStyle(h); const r = h.getBoundingClientRect();
   return {text: h.textContent, ariaHidden: h.getAttribute('aria-hidden'), position: cs.position, fontSize: cs.fontSize, fontFamily: cs.fontFamily, tabular: cs.fontVariantNumeric,
     pointerEvents: cs.pointerEvents, bg: cs.backgroundColor, color: cs.color, rect: [r.right, r.top, innerWidth - r.right],
@@ -101,6 +101,11 @@ async def dispose_while_loading(browser):
 
 
 async def main():
+    global OUT
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", type=Path, required=True, help="destination folder (metrics/ and screenshots/hud/ go below it)")
+    OUT = rig.out_root(ap.parse_args().out)
+    (OUT / "metrics").mkdir(parents=True, exist_ok=True)
     rig.env()
     from playwright.async_api import async_playwright
     rows = []

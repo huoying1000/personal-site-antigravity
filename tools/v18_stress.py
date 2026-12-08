@@ -11,7 +11,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import v18_rig as rig
 
-OUT = rig.ROOT / "交付/V18_视觉验收/19.4a/metrics"
+OUT = None  # set from --out in main(); never a stage folder
 ROUTE = ["conservatory", "archive", "study"]
 INIT = """(() => {
   const n = +(sessionStorage.getItem('__loads') || 0) + 1; sessionStorage.setItem('__loads', n); window.__loads = n;
@@ -70,8 +70,9 @@ async def main():
     ap.add_argument("--dwell-with-only", action="store_true", help="also dwell after an --only re-run (e.g. the failed rounds' 15 min soak)")
     ap.add_argument("--tag", default="run1")
     ap.add_argument("--url", default=rig.URL)
-    ap.add_argument("--out", type=Path, default=OUT)
+    ap.add_argument("--out", type=Path, required=True, help="metrics folder to write into")
     a = ap.parse_args()
+    a.out = rig.out_root(a.out)
     rig.env()
     only = {int(x) for x in a.only.split(",") if x}
     from playwright.async_api import async_playwright

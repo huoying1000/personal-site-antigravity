@@ -1,14 +1,14 @@
 """19.4a B: 780x844 same-condition comparison of lite and light (the comparison tier), with the `floor` mesh attribution.
 `before` is the old render re-created by making the floor visible again (debug scene accessor); `after` is the shipped build.
 Writes metrics/b780.json and original-size shots under screenshots/b780/."""
-import asyncio, io, json, sys
+import argparse, asyncio, io, json, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import v18_rig as rig
 import numpy as np
 from PIL import Image
 
-OUT = rig.ROOT / "交付/V18_视觉验收/19.4a"
+OUT = None  # set from --out in main(); never a stage folder
 
 
 async def render(browser, period, grade, floor_visible):
@@ -26,6 +26,10 @@ async def render(browser, period, grade, floor_visible):
 
 
 async def main():
+    global OUT
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", type=Path, required=True)
+    OUT = rig.out_root(ap.parse_args().out)
     rig.env()
     from playwright.async_api import async_playwright
     rows = []

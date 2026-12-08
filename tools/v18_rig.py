@@ -13,6 +13,27 @@ PERIOD_LABEL = {"late_night": "深夜", "predawn": "黎明前", "morning": "清�
                 "afternoon": "午后", "dusk": "黄昏", "night": "夜晚"}
 
 
+EVIDENCE = ROOT / "交付/V18_视觉验收"
+SEALED_MARKERS = ("evidence-manifest.json", "收据.md")
+
+
+def out_root(arg):
+    """C5: the destination of a capture run, always passed explicitly. Refuses a missing value and any path inside an
+    already sealed stage folder (one holding evidence-manifest.json or 收据.md), so a rerun cannot overwrite history.
+    Reports and screenshots both hang off the returned root (metrics/, screenshots/)."""
+    if not arg:
+        raise SystemExit("--out is required: pass the destination folder explicitly (no stage folder is assumed)")
+    root = Path(arg).resolve()
+    try:
+        stage = EVIDENCE.resolve() / root.relative_to(EVIDENCE.resolve()).parts[0]
+    except (ValueError, IndexError):
+        return root
+    sealed = [m for m in SEALED_MARKERS if (stage / m).is_file()]
+    if sealed:
+        raise SystemExit(f"--out {root} is inside the sealed stage folder {stage.name} ({', '.join(sealed)} present); pick a new destination")
+    return root
+
+
 def env():
     os.environ["PLAYWRIGHT_BROWSERS_PATH"] = "D:/CodexSiteHandoff/website-cache/playwright"
     for key in ("TMP", "TEMP", "TMPDIR"):
