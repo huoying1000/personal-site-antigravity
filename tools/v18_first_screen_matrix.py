@@ -187,4 +187,5 @@ async def main():
     (a.out / f"first-screen-{a.set}.json").write_text(json.dumps({"build": "site/dist", "elapsedSec": round(time.time() - t0), "rows": rows}, ensure_ascii=False, indent=1), encoding="utf8")
 
 
-asyncio.run(main())
+if __name__ == "__main__":
+    asyncio.run(main())
