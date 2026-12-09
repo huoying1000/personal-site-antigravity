@@ -112,7 +112,7 @@ function Cover({ onEnter, coverRef }) {
       <span className="cover-pool"></span><span className="cover-ring"></span><span className="cover-ring"></span>
       <figure className="cover-print"><img src={coverPrint + '600.webp'} srcSet={coverPrint + '600.webp 600w, ' + coverPrint + '1200.webp 1200w'}
         sizes="(max-width: 760px) 56vw, 30vw" width="1200" height="1009" alt="" decoding="async" loading="lazy" /></figure>
-      <span className="cover-shade"></span><span className="cover-cone"></span><span className="cover-lamp"></span>
+      <span className="cover-shade"></span>
       <ul className="cover-frags">{coverFragments.map(([section, title], index) =>
         <li key={index} className={'f' + (index + 1)}><b>{section}</b>{title}</li>)}</ul>
     </div>
@@ -124,7 +124,7 @@ function Cover({ onEnter, coverRef }) {
       <nav className="cover-doors" aria-label="选择空间">{coverDoors.map(([id, label]) => entry(id, label))}</nav>
     </div>
     {entry('magazine', '快速阅读', { className: 'cover-quick' })}
-    <p className="cover-hint" aria-hidden="true">移动光标，灯跟着走</p>
+    <p className="cover-hint" aria-hidden="true">移动光标，光跟着走</p>
     <p className="cover-credit">星图 · <span lang="en">Johannes van Loon, 1660/1708 · Rijksmuseum</span></p>
   </section>;
 }
@@ -385,22 +385,19 @@ function RealmApp() {
   }
 
   useEffect(() => {
-    // The lamp follows the pointer (or a finger dragging on the cover); one rAF loop only while it is still moving.
+    // The warm light follows the pointer (or a finger dragging on the cover); one rAF loop only while it is still moving.
     const el = coverEl.current;
     if (!covered || !el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const frags = Array.from(el.querySelectorAll('.cover-frags li'));
     let x = null, y = null, tx, ty, raf = 0;
-    const print = el.querySelector('.cover-print'), lamp = el.querySelector('.cover-lamp');
+    const print = el.querySelector('.cover-print');
     const home = () => { const r = print.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; };
     const set = (name, value) => el.style.setProperty(name, value);
     function step() {
       raf = 0;
       x += (tx - x) * .14; y += (ty - y) * .14;
       set('--lx', x.toFixed(1) + 'px'); set('--ly', y.toFixed(1) + 'px');
-      // The beam runs from the shade to the light; the sheet tips toward it and its shadow falls away from it.
-      const l = lamp.getBoundingClientRect(), bx = l.x + l.width / 2, by = l.bottom;
-      set('--cone-rot', (-Math.atan2(x - bx, y - by) * 180 / Math.PI).toFixed(2) + 'deg');
-      set('--cone-len', Math.hypot(x - bx, y - by).toFixed(1) + 'px');
+      // The sheet tips toward the light and its shadow falls away from it.
       const p = print.getBoundingClientRect(), clamp = v => Math.max(-1, Math.min(1, v));
       const dx = clamp((x - p.x - p.width / 2) / p.width), dy = clamp((y - p.y - p.height / 2) / p.height);
       set('--ry', (dx * 7).toFixed(2) + 'deg'); set('--rx', (5 - dy * 6).toFixed(2) + 'deg');
