@@ -18,7 +18,21 @@ function applyRealmBoot() {
   if (new URLSearchParams(location.search).get('v18') !== '1' || !realmScreen(location.hash, location.search)) return;
   root.dataset.v18Realm = '';
   for (const [role, color] of Object.entries(palettes[root.dataset.period])) root.style.setProperty('--realm-' + role, color);
-  const poster = pickPoster(posterManifest, root.dataset.period, matchMedia('(max-width: 760px)').matches);
+  // First-screen sprint: a fresh visit to the study route opens on the cover. Deep links, Back/Forward, ?cover=0 and a
+  // tier override (?grade=…, also what the room's own "仍要看 3D" reload sets) open the room itself.
+  const state = history.state;
+  const query = new URLSearchParams(location.search);
+  if (realmScreen(location.hash, location.search) === 'study' && !state?.v18Position && !state?.v18Origin &&
+      query.get('cover') !== '0' && !query.has('grade')) {
+    root.dataset.v18Cover = '';
+    const art = document.createElement('link');
+    const print = './v18/curated/prints/print-rijks-rppao29112-';
+    art.rel = 'preload'; art.as = 'image'; art.fetchPriority = 'high';
+    art.setAttribute('imagesrcset', print + '600.webp 600w, ' + print + '1200.webp 1200w');
+    art.setAttribute('imagesizes', '(max-width: 760px) 72vw, 40vw');
+    document.head.append(art);
+  }
+  const poster = !root.hasAttribute('data-v18-cover') && pickPoster(posterManifest, root.dataset.period, matchMedia('(max-width: 760px)').matches);
   if (poster) {
     const link = document.createElement('link');
     link.rel = 'preload'; link.as = 'image'; link.href = poster.src;
@@ -65,7 +79,7 @@ export default defineConfig({
           `const palettes=${JSON.stringify(palettes)};const bootFonts=${JSON.stringify(bootFonts)};`,
           `const posterManifest=${JSON.stringify(posterManifest)};`, pickPoster, attachPoster, realmScreen, applyRealmBoot,
           `initGalleryClock();applyRealmBoot();if(document.documentElement.hasAttribute('data-v18-realm'))window.attachRealmPoster=()=>attachPoster(document.querySelector('[data-v18-poster]'),posterManifest);`].join('\n');
-        const poster = 'if(window.attachRealmPoster) window.v18Poster=window.attachRealmPoster();';
+        const poster = "if(window.attachRealmPoster && !document.documentElement.hasAttribute('data-v18-cover')) window.v18Poster=window.attachRealmPoster();";
         return html.replace('<!-- gallery-clock -->', `<script>{${code}}</script>`)
           .replace('<!-- realm-critical-css -->', () => `<style>${serifFace}\n${read('./src/realms/first-screen.css')}</style>`)
           .replace('<!-- realm-poster -->', () => `<script>{${poster}}</script>`);

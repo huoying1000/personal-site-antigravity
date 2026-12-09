@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>概念 B · 三扇纸门</title>
+<link rel="stylesheet" href="../../../../site/public/fonts/F6-400.css">
+<link rel="stylesheet" href="../../../../site/public/fonts/F1-400.css">
+<link rel="stylesheet" href="../../../../site/public/fonts/F4-400i.css">
+<link rel="stylesheet" href="../../../../site/public/fonts/F5-400.css">
+<style>
+:root{--ultra:#1f2d6e;--ultra2:#2a3d8f;--xiang:#e8c46a;--paper:#f3ead6;--ink:#1b1612;--rouge:#b5392c}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:var(--ultra);color:var(--paper);font-family:"V18 Serif",serif;overflow:hidden}
+.stage{position:relative;height:100svh;overflow:hidden;perspective:1200px;
+  background:radial-gradient(80% 60% at 50% 110%, #34489e 0%, var(--ultra) 60%, #141d4a 100%)}
+.tex{position:absolute;inset:0;background:url(../../../../site/public/v18/curated/textures/paper-cotton-color-1024.webp) center/600px;mix-blend-mode:multiply;opacity:.55;pointer-events:none}
+/* paper layer = a sheet with three arched windows cut out */
+.layer{position:absolute;left:-5%;right:-5%;bottom:0;height:100%;}
+.wall{position:absolute;inset:0;
+  -webkit-mask: radial-gradient(circle at 50% 50%, #000 0 0) ;
+}
+.doors{position:absolute;left:0;right:0;bottom:0;height:60svh;display:flex;justify-content:center;align-items:flex-end;gap:3.2vw;padding:0 7vw;z-index:3}
+.door{position:relative;flex:1;box-shadow:0 0 0 10px rgb(243 234 214/.06),0 0 0 22px rgb(243 234 214/.035),0 40px 80px -20px rgb(0 0 0/.6);max-width:25vw;height:100%;display:block;text-decoration:none;color:inherit;border-radius:50vw 50vw 0 0;overflow:hidden;
+  box-shadow:inset 0 0 0 1px rgb(255 255 255/.06), inset 18px 24px 40px rgb(0 0 0/.45), 0 -2px 0 rgb(255 240 210/.25)}
+.door:nth-child(2){height:118%;max-width:29vw}
+.door .room{position:absolute;inset:0;background-size:cover;background-position:center}
+.door .room::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(0 0 0/.0) 40%, rgb(12 10 30/.72) 100%)}
+.door .lab{position:absolute;left:0;right:0;bottom:4.5svh;text-align:center;z-index:2}
+.door .lab b{display:block;font:400 clamp(22px,2.2vw,34px)/1.1 "V18 Display",sans-serif;color:#fff7e6;letter-spacing:.04em}
+.door .lab i{display:block;margin-top:8px;font:italic 400 15px "V18 Fraunces",serif;color:var(--xiang)}
+.door .n{position:absolute;top:24%;left:50%;transform:translateX(-50%);font:12px "V18 Mono",monospace;color:#fff7e6;letter-spacing:.2em;z-index:2;opacity:.8}
+/* three stacked paper frames around doors for depth */
+.frame{position:absolute;inset:auto 0 0 0;height:100svh;pointer-events:none;z-index:4}
+.frame svg{width:100%;height:100%}
+.d1 .room{background-image:url(../../../../site/public/v18/poster/study-dusk-1440w.webp);background-position:62% 50%}
+.d2 .room{background-image:url(../../../../site/public/v18/curated/prints/print-cma-1955144-1200.webp);background-position:50% 30%}
+.d3 .room{background-image:url(../../../../site/public/v18/curated/prints/print-rijks-rppob50830-1200.webp);background-position:50% 50%;background-color:#efe7d4}
+.glow{position:absolute;left:50%;bottom:-10svh;width:90vw;height:50svh;transform:translateX(-50%);background:radial-gradient(closest-side, rgb(255 200 110/.35), transparent);z-index:2;pointer-events:none}
+header{position:absolute;z-index:6;left:0;right:0;top:5svh;text-align:center}
+header .sig{font:12px "V18 Mono",monospace;letter-spacing:.28em;color:var(--xiang)}
+header h1{margin:1.4svh 0 0;font:400 clamp(56px,8vw,128px)/1 "V18 Display",sans-serif;letter-spacing:.06em;color:#fff7e6;text-shadow:0 2px 0 rgb(0 0 0/.25)}
+header p{margin:1.6svh auto 0;max-width:34em;font:400 clamp(15px,1.15vw,18px)/1.7 "V18 Serif",serif;color:#e9e1f6}
+.quick{position:absolute;z-index:9;right:3.5vw;top:3svh;min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:999px;background:var(--xiang);color:var(--ink);font:15px "V18 Serif",serif;text-decoration:none}
+@media (max-width:600px){
+  header{top:8svh;padding:0 16px}
+  header h1{font-size:19vw}
+  .doors{height:60svh;gap:10px;padding:0 16px;align-items:flex-end}
+  .door{max-width:none}
+  .door:nth-child(2){height:114%;max-width:none;flex:1.25}
+  .door .lab b{font-size:18px}
+  .door .lab i{display:none}
+  .door .n{top:18%}
+  .quick{right:16px;top:2svh;font-size:14px}
+}
+</style></head><body>
+<main class="stage">
+  <div class="glow"></div>
+  <a class="quick" href="#">快速阅读 →</a>
+  <header><div class="sig">姚承瀚 · A NOTEBOOK IN THREE ROOMS</div><h1>随意走走</h1><p>顺着六条线索、几段写下的片段和一个没想完的问题，随意走走。</p></header>
+  <nav class="doors" aria-label="选择空间">
+    <a class="door d1" href="#"><span class="room"></span><span class="n">01</span><span class="lab"><b>书房</b><i>the study</i></span></a>
+    <a class="door d2" href="#"><span class="room"></span><span class="n">02</span><span class="lab"><b>花房</b><i>the conservatory</i></span></a>
+    <a class="door d3" href="#"><span class="room"></span><span class="n">03</span><span class="lab"><b>人物档案馆</b><i>the archive</i></span></a>
+  </nav>
+  <div class="tex"></div>
+</main>
+</body></html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>概念 C · 灯下星图</title>
+<link rel="stylesheet" href="../../../../site/public/fonts/F6-400.css">
+<link rel="stylesheet" href="../../../../site/public/fonts/F1-400.css">
+<link rel="stylesheet" href="../../../../site/public/fonts/F4-400i.css">
+<link rel="stylesheet" href="../../../../site/public/fonts/F5-400.css">
+<style>
+:root{--night:#10161c;--dai:#1c2a33;--warm:#ffd99a;--paper:#f4ead4;--rouge:#e06a50;--muted:#a9b4b8}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:var(--night);color:var(--paper);font-family:"V18 Serif",serif;overflow:hidden}
+.stage{position:relative;height:100svh;overflow:hidden;
+  background:radial-gradient(60% 75% at 62% 52%, #3a3226 0%, #1d2228 42%, var(--night) 75%)}
+.linen{position:absolute;inset:0;background:url(../../../../site/public/v18/curated/textures/linen-color-1024.webp) center/700px;mix-blend-mode:multiply;opacity:.6}
+/* lamp light pool */
+.pool{position:absolute;left:62%;top:52%;width:min(78vw,1100px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(closest-side, rgb(255 210 140/.55), rgb(255 190 110/.20) 50%, transparent);z-index:1}
+.print{position:absolute;left:62%;top:52%;width:min(42vw,74svh);transform:translate(-50%,-50%) rotate(-1.5deg);z-index:2;
+  background:#efe6d2;padding:10px;box-shadow:0 40px 60px -20px rgb(0 0 0/.8),0 0 0 1px rgb(0 0 0/.2)}
+.print img{display:block;width:100%}
+.print figcaption{position:absolute;right:0;bottom:-26px;font:11px "V18 Mono",monospace;color:var(--muted);letter-spacing:.08em}
+/* orbit of fragments */
+.orbit{position:absolute;left:62%;top:52%;z-index:3;width:0;height:0}
+.frag{position:absolute;white-space:nowrap;font:400 15px/1.4 "V18 Serif",serif;color:var(--paper);display:flex;gap:8px;align-items:center;padding:6px 12px;border-radius:999px;background:rgb(16 22 28/.72);backdrop-filter:blur(4px);border:1px solid rgb(255 217 154/.22)}
+.frag i{font:11px "V18 Mono",monospace;color:var(--warm);font-style:normal}
+.f1{transform:translate(-36vw,-30svh)}.f2{transform:translate(8vw,-41svh)}.f3{transform:translate(14vw,-30svh)}
+.f4{transform:translate(19vw,24svh)}.f5{transform:translate(-30vw,33svh)}.f6{transform:translate(-4vw,40svh)}
+.ring{position:absolute;left:62%;top:52%;width:min(66vw,96svh);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:1px dashed rgb(255 217 154/.22);z-index:2}
+.ring.r2{width:min(86vw,124svh);border-style:solid;border-color:rgb(255 217 154/.10)}
+.left{position:absolute;z-index:5;left:5vw;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;max-width:32vw}
+.sig{font:12px "V18 Mono",monospace;letter-spacing:.24em;color:var(--warm)}
+h1{margin:2svh 0 0;font:400 clamp(64px,8.6vw,140px)/.95 "V18 Display",sans-serif;color:#fff8ea;letter-spacing:.02em}
+.col{margin-top:1.6svh;font:italic 400 clamp(18px,1.6vw,24px) "V18 Fraunces",serif;color:var(--rouge)}
+.lede{margin:3svh 0 0;font:400 clamp(16px,1.2vw,19px)/1.8 "V18 Serif",serif;color:#e3ddd0}
+nav{margin-top:4svh;display:flex;gap:10px;flex-wrap:wrap}
+nav a{min-height:48px;display:inline-flex;align-items:center;padding:0 20px;border-radius:999px;border:1px solid rgb(255 217 154/.45);color:var(--paper);text-decoration:none;font:16px "V18 Serif",serif}
+nav a:first-child{background:var(--warm);color:#1b140c;border-color:var(--warm)}
+.quick{position:absolute;z-index:9;right:3.5vw;top:3svh;min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:999px;border:1px solid rgb(244 234 212/.5);color:var(--paper);font:15px "V18 Serif",serif;text-decoration:none}
+.hint{position:absolute;z-index:5;right:3.5vw;bottom:3svh;font:12px "V18 Mono",monospace;color:var(--muted);letter-spacing:.12em}
+@media (max-width:600px){
+  .pool,.print,.orbit,.ring{left:50%;top:34svh}
+  .print{width:62vw}
+  .pool{width:130vw}
+  .ring{width:96vw}.ring.r2{width:128vw}
+  .f1{transform:translate(-46vw,-22svh)}.f2{transform:translate(-30vw,-16svh)}.f3{display:none}
+  .f4{transform:translate(4vw,17svh)}.f5,.f6{display:none}
+  .frag{font-size:13px}
+  .left{left:16px;right:16px;top:auto;bottom:4svh;max-width:none;justify-content:flex-end}
+  h1{font-size:17vw}
+  .col{display:none}
+  .lede{font-size:15px;margin-top:1.6svh}
+  nav{margin-top:2.4svh;gap:8px}
+  nav a{padding:0 16px;font-size:15px}
+  .quick{right:16px;top:2svh;font-size:14px}
+  .hint{display:none}
+}
+</style></head><body>
+<main class="stage">
+  <div class="linen"></div><div class="pool"></div>
+  <div class="ring"></div><div class="ring r2"></div>
+  <figure class="print"><img src="../../../../site/public/v18/curated/prints/print-rijks-rppao29112-1200.webp" alt=""><figcaption>Rijksmuseum · 天球层图</figcaption></figure>
+  <div class="orbit">
+    <span class="frag f1"><i>此刻</i>选宿舍：把 10–13 号排成三个志愿</span>
+    <span class="frag f2"><i>旅行</i>8 月 23 日：坐高铁去香港</span>
+    <span class="frag f3"><i>思想</i>喜欢实验，也害怕达不到薪资预期</span>
+    <span class="frag f4"><i>动手</i>图书馆占座检测</span>
+    <span class="frag f5"><i>兴趣</i>两卷本《Calculus》</span>
+    <span class="frag f6"><i>思想</i>全英文上课：先背专业词</span>
+  </div>
+  <a class="quick" href="#">快速阅读 →</a>
+  <div class="left"><span class="sig">姚承瀚 · 手记</span><h1>随意<br>走走</h1><span class="col">A Notebook in Three Rooms</span>
+    <p class="lede">顺着六条线索、几段写下的片段和一个没想完的问题，随意走走。</p>
+    <nav aria-label="选择空间"><a href="#">书房</a><a href="#">花房</a><a href="#">人物档案馆</a></nav></div>
+  <span class="hint">移动光标 · 灯跟着走</span>
+</main>
+</body></html>
