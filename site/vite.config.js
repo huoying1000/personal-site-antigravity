@@ -29,7 +29,7 @@ function applyRealmBoot() {
     const print = './v18/curated/prints/print-rijks-rppao29112-';
     art.rel = 'preload'; art.as = 'image'; art.fetchPriority = 'high';
     art.setAttribute('imagesrcset', print + '600.webp 600w, ' + print + '1200.webp 1200w');
-    art.setAttribute('imagesizes', '(max-width: 760px) 72vw, 40vw');
+    art.setAttribute('imagesizes', '(max-width: 760px) 56vw, 30vw');
     document.head.append(art);
   }
   const poster = !root.hasAttribute('data-v18-cover') && pickPoster(posterManifest, root.dataset.period, matchMedia('(max-width: 760px)').matches);
