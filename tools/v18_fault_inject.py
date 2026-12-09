@@ -260,7 +260,7 @@ async def run_one(browser, key, vp, base, shots, formal=False):
         log.update(steps={"legacyAudio": legacy}, readableOk=legacy["readableOk"], operableOk=legacy["operableOk"], returnableOk=legacy["returnableOk"],
                    minTarget=legacy["minTarget"], triggerSeen=legacy["triggerSeen"] is True, errors=len(log["pageErrors"]), formalPage=formal)
         return judge_row(log)
-    await page.goto(f"{base}?v18=1&debug=1#/study", wait_until="load")
+    await page.goto(f"{base}?v18=1&debug=1&cover=0#/study", wait_until="load")  # 3D-study faults sit behind the cover; the cover itself: v18_cover_check.py
     steps = {}
     if key == "context-lost":
         await page.wait_for_selector("canvas[data-v18-first-frame]", timeout=20000)
