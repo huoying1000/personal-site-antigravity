@@ -98,9 +98,14 @@ def main():
     i = J(ev / "interact/study-c-interact.json")
     add("点按尺寸 / 路由焦点 / 转向 / 静音", f"{'通过' if all(v['pass'] for v in i['A_targets'].values()) else '失败'} / {'通过' if all(v['pass'] for v in i['B_route'].values()) else '失败'} / {'通过' if all(v['pass'] for v in i['C_rotate'].values()) else '失败'} / AudioContext {i['D_audio']['audioContexts'] or '未创建'}，播放中 {i['D_audio']['audios']}",
         "全部", all(v["pass"] for v in i["A_targets"].values()) and all(v["pass"] for v in i["B_route"].values()) and all(v["pass"] for v in i["C_rotate"].values()) and not i["D_audio"]["audios"])
-    net = J(ev / "net/study-c-net.json")["profiles"]
-    for key, label, gate in (("DESKTOP-FAST4G", "首屏子包 桌面 1440", 1_150_000), ("FAST4G-390", "首屏子包 手机 390", 850_000)):
-        p = net[key]; wire = p["wireBytes"][0]; add(label + "（传输）", f"{MB(wire)} · {p['requests']} 请求；Poster {p['posterMs']['median']} ms，3D 实帧 {p['firstFrameMs']['median']} ms", f"≤ {gate:,} B", wire <= gate)
+    cc = ev / "cover/cover-check.json"
+    if cc.is_file():  # first-screen C: the cover is pure DOM; the 3D study loads after entering, so the first-screen gates are the cover's
+        cv = J(cc); n = cv["net"]
+        for key, label, gate in (("DESKTOP-FAST4G", "首屏（封面）传输 桌面 1440", 1_150_000), ("FAST4G-390", "首屏（封面）传输 手机 390", 850_000)):
+            p = n[key]; wire = p["wireBytes"][0]
+            add(label, f"{MB(wire)} · {p['requests']} 请求；标题 {p['titleMs']['median']} ms；不请求 3D {not p['threeDRequests']}", f"≤ {gate:,} B 且 ≤ 3,000 ms", wire <= gate and p["titleMs"]["max"] <= 3000)
+        add("首屏 C 地板脚本 v18_cover_check（net/contrast/touch/fallback/quiet）", " / ".join(f"{k} {'通过' if v else '失败'}" for k, v in cv["summary"].items()), "全部通过", all(cv["summary"].values()))
+    add("进房后追加的 3D 包（磁盘字节：GLB + 光照贴图 + scene.json；旧 net 脚本只会测封面之后，不再用）", f"{KB(glb)} + {KB(lm)} + {KB((pub / 'v18/study-c/scene.json').stat().st_size)}", "记录（20.1b 同口径：GLB 224.4 + lightmap 57.3）", None)
     md = "| 项 | 实测 | 门槛 | 结论 |\n|---|---|---|---|\n" + "\n".join(f"| {x[0]} | {x[1]}{('<br>' + x[4]) if x[4] else ''} | {x[2]} | {x[3]} |" for x in rows)
     a.out.mkdir(parents=True, exist_ok=True)
     (a.out / "总表.md").write_text(md + "\n", encoding="utf8")
