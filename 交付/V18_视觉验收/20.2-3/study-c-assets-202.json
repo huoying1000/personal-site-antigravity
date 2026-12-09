@@ -1,0 +1,43 @@
+{
+ "schema": "v18/study-c-assets@1",
+ "stage": "20.2+20.3",
+ "parent": "20.1a/study-c-assets.json",
+ "note": "All new pieces are procedural geometry and procedural colour maps written by site/scripts/build-study-c.mjs (project-owned, no third-party source, no new licence). Existing licences (CC0 curated paper/linen, Rijksmuseum prints) unchanged.",
+ "rebuild": "cd site && node scripts/export-study-c.mjs && cd .. && python tools/v18_study_c_bake.py (lightmap-one.webp must be re-baked whenever geometry changes) && python tools/v18_study_c_posters.py --frames <dir> --sheet <file>",
+ "added": {
+  "nodes": {
+   "Desk_Magnifier": "brass ring + walnut handle (no glass pane: the first-screen transfer gate left no room for one more primitive)",
+   "Desk_Vinyl": "record disc + sleeve + label band + walnut rack",
+   "Desk_Postcard": "card + picture plane + walnut block",
+   "Desk_Crane": "paper crane, 17 two-sided triangles"
+  },
+  "embeddedMaps": {
+   "still": {
+    "px": "256x256 atlas",
+    "contents": "postcard 192x132, record 124x124, eight 16 px flat swatches",
+    "source": "stillMap() in build-study-c.mjs"
+   }
+  },
+  "reused": [],
+  "material": "one 'Still' atlas material (double sided) for all new parts; constant UV per vertex samples a swatch"
+ },
+ "bytes": {
+  "study-c.glb": {
+   "before": 224432,
+   "after": 247504,
+   "delta": 23072
+  },
+  "lightmap-one.webp": {
+   "before": 57298,
+   "after": 57392,
+   "delta": 94,
+   "note": "re-baked for the new atlas layout, webp q82"
+  },
+  "scene.json": {
+   "after": 2988,
+   "note": "compacted (no indent)"
+  },
+  "stageStillLifeModelPlusTextures": 23072,
+  "budget": 800000
+ }
+}

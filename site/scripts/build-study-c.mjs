@@ -89,6 +89,59 @@ function plasterMap() { // warm lime plaster, tileable
   }
   return img;
 }
+function postcardMap(w = 192, h = 132) { // 20.2 postcard: a harbour at dusk, airmail border, one stamp; no text
+  const img = image(w, h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const t = y / h, sea = t > .58, n = fbm(x / 24, y / 10, 41, 8, 8, 3);
+    const sky = [244 - 70 * t, 196 - 70 * t, 150 - 20 * t], water = [74 + 40 * (n - .5), 108 + 30 * (n - .5), 128 + 30 * (n - .5)];
+    img.set(x, y, (sea ? water : sky).map(v => Math.max(0, Math.min(255, v * (.96 + .04 * hash(x, y, 8))))));
+  }
+  img.rect(w * .58, h * .30, w * .1, h * .1, [255, 236, 190], .95);       // low sun
+  img.rect(w * .12, h * .50, w * .30, h * .13, [60, 52, 60], .9);          // jetty
+  img.rect(w * .20, h * .36, 3, h * .17, [60, 52, 60], .9); img.rect(w * .20, h * .36, w * .08, 3, [60, 52, 60], .9); // mast
+  for (let i = 0; i < 9; i++) img.rect(w * (.55 + .02 * i), h * (.62 + .035 * (i % 3)), w * .08, 2, [255, 226, 180], .4);
+  for (let x = 0; x < w; x += 12) { img.rect(x, 0, 6, 5, hex('#b3342c')); img.rect(x + 6, 0, 6, 5, hex('#2e4d7a')); img.rect(x, h - 5, 6, 5, hex('#b3342c')); img.rect(x + 6, h - 5, 6, 5, hex('#2e4d7a')); }
+  for (let y = 0; y < h; y += 12) { img.rect(0, y, 5, 6, hex('#b3342c')); img.rect(0, y + 6, 5, 6, hex('#2e4d7a')); img.rect(w - 5, y, 5, 6, hex('#b3342c')); img.rect(w - 5, y + 6, 5, 6, hex('#2e4d7a')); }
+  img.rect(w * .78, h * .10, w * .14, h * .2, [240, 232, 214]); img.rect(w * .78 + 3, h * .10 + 3, w * .14 - 6, h * .2 - 6, hex('#b3342c'), .8);
+  return img;
+}
+function vinylMap(size = 124) { // 20.2 record: cap UV is the unit circle; grooves, run-out, red label, spindle hole
+  const img = image(size, size), c = (size - 1) / 2;
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+    const r = Math.hypot(x - c, y - c) / c; let v = 18 + 7 * Math.sin(r * 130) * (r > .36 ? 1 : 0) + 6 * hash(x, y, 2);
+    let col = [v, v, v + 1];
+    if (r > .33 && r < .36) col = [38, 38, 40];
+    if (r <= .33) col = [170 + 10 * hash(x, y, 4), 52, 44];
+    if (r <= .32 && r > .26) col = [214, 188, 128];
+    if (r < .04) col = [20, 18, 16];
+    img.set(x, y, col);
+  }
+  return img;
+}
+// One 256 x 256 atlas carries every 20.2 still-life surface so the whole set is one material (fewer primitives, smaller glTF JSON):
+// postcard picture, record, and 16 px flat swatches (a constant UV per vertex samples the swatch centre).
+const STILL = {postcard: [0, 0, 192, 132], vinyl: [0, 132, 124, 124], swatch: ['#b8893c', '#5a4034', '#3d5a73', '#f3ead8', '#b8412f', '#e8dcc4', '#2f2a26', '#8a7a64']};
+function stillMap() {
+  const img = image(256, 256);
+  img.rect(0, 0, 256, 256, [200, 192, 180]);
+  for (const [name, mk] of [['postcard', postcardMap], ['vinyl', vinylMap]]) {
+    const [x0, y0, w, h] = STILL[name], src = mk(w, h);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) img.set(x0 + x, y0 + y, src.get(x, y));
+  }
+  STILL.swatch.forEach((c, i) => img.rect(192 + (i % 4) * 16, 136 + (i >> 2) * 16, 16, 16, hex(c)));
+  return img;
+}
+// uv helpers: image rect (top-left origin) -> glTF-builder uv (v up; the writer flips v)
+function uvRect(g, [x0, y0, w, h]) {
+  const uv = g.attributes.uv;
+  for (let i = 0; i < uv.count; i++) uv.setXY(i, (x0 + uv.getX(i) * w) / 256, 1 - (y0 + (1 - uv.getY(i)) * h) / 256);
+  return g;
+}
+function uvSwatch(g, index) {
+  const uv = g.attributes.uv, u = (192 + (index % 4) * 16 + 8) / 256, v = 1 - (136 + (index >> 2) * 16 + 8) / 256;
+  for (let i = 0; i < uv.count; i++) uv.setXY(i, u, v);
+  return g;
+}
 const spineCols = ['#7a1d20', '#8f2a26', '#3a2a20', '#5a3a28', '#2e3a30', '#cdbd9a', '#6b1a1d', '#4a3426', '#a8322c', '#1f2b3a', '#b89a62', '#24312a', '#5b1416', '#2b2520', '#3b4a3a'];
 function spineAtlas() { // 16 × 64 px columns; top 3/4 spine, bottom 1/4 cover swatch; column 15 = page edges
   const img = image(1024, 512), r = rnd(29), cw = 64, sh = 384;
@@ -165,6 +218,7 @@ mat('Spines', {color: '#ffffff', map: 'spines', roughness: .7});
 mat('FgSpines', {color: '#c9b8a8', map: 'spines', roughness: .75});
 mat('Ceramic', {color: '#ece4d4', roughness: .35});
 mat('Carmine', {color: '#7d1f22', roughness: .75});
+mat('Still', {color: '#ffffff', map: 'still', roughness: .62, double: true, clamp: true});
 mat('Graphite', {color: '#2f4a3a', roughness: .5});
 
 tex('walnut', {img: walnutMap});
@@ -173,6 +227,7 @@ tex('plaster', {img: plasterMap});
 tex('spines', {img: spineAtlas});
 tex('cover', {img: coverMap});
 tex('outside', {img: outsideMap});
+tex('still', {img: stillMap});
 tex('cotton', {uri: '../curated/textures/paper-cotton-color-512.webp'});
 tex('cottonN', {uri: '../curated/textures/paper-cotton-normal-512.webp', linear: true});
 tex('laid', {uri: '../curated/textures/paper-laid-color-512.webp'});
@@ -281,6 +336,52 @@ for (let i = 0; i < 2; i++) box('Desk_Small', .075, .002, .1, 'Paper', -.24 + i 
   const g = new T.CylinderGeometry(.038, .033, .095, 32, 1, false); add('Desk_Small', g, 'Ceramic', M4(.86, top + .0475, dz + .06));
   const b = new T.CylinderGeometry(.0385, .0385, .018, 32, 1, true); add('Desk_Small', b, 'Carmine', M4(.86, top + .07, dz + .06));
 }
+// 20.2 still life (all procedural, no new sources): magnifier, record on a rack, postcard on a block, paper crane.
+// Every part is the single 'Still' atlas material; swatch indices: 0 brass, 1 walnut, 2 sleeve, 3 paper, 4 crane red.
+const stillAdd = (group, g, m, how) => add(group, Array.isArray(how) ? uvRect(g, how) : uvSwatch(g, how), 'Still', m);
+const stillBox = (group, w, h, d, x, y, z, ry, rx, sw) => stillAdd(group, new T.BoxGeometry(w, h, d), M4(x, y, z, rx, ry, 0), sw);
+{ // magnifier: brass ring (no glass pane: the open ring shows the desk through it) + walnut handle lying on the desk
+  const cx = -.12, cz = -2.04, tilt = .26, yaw = .55, R = .043;
+  const ring = new T.TorusGeometry(R, .0045, 5, 26); ring.rotateX(-Math.PI / 2 + tilt);
+  stillAdd('Desk_Magnifier', ring, M4(cx, top + R * Math.sin(tilt) + .006, cz, 0, yaw, 0), 0);
+  const handle = new T.CylinderGeometry(.0065, .0085, .115, 8); handle.rotateZ(Math.PI / 2); handle.translate(R + .062, 0, 0);
+  stillAdd('Desk_Magnifier', handle, M4(cx, top + .0085, cz, 0, yaw, 0), 1);
+  const collar = new T.CylinderGeometry(.0072, .0072, .012, 8); collar.rotateZ(Math.PI / 2); collar.translate(R + .009, 0, 0);
+  stillAdd('Desk_Magnifier', collar, M4(cx, top + .0085, cz, 0, yaw, 0), 0);
+}
+{ // record: a small disc in front of its sleeve, both leaning on a walnut rack
+  const x = -.2, z = -2.2, lean = .22, S = .15;
+  stillBox('Desk_Vinyl', .21, .012, .07, x, top + .006, z, 0, 0, 1);
+  stillBox('Desk_Vinyl', .21, .15, .008, x, top + .012 + .075 * Math.cos(lean), z - .043 - .075 * Math.sin(lean) * .6, 0, -lean, 1);
+  stillBox('Desk_Vinyl', .21, .012, .008, x, top + .018, z + .028, 0, 0, 1);
+  const L = M4(x - .015, top + .012 + .081 * Math.cos(lean), z - .017 - .081 * Math.sin(lean) * .6, -lean, 0, 0);
+  stillAdd('Desk_Vinyl', new T.BoxGeometry(S, S, .003), L.clone(), 2);
+  stillAdd('Desk_Vinyl', new T.BoxGeometry(.085, .034, .0035), L.clone().multiply(M4(0, .03, 0)), 3);
+  const disc = new T.CylinderGeometry(.074, .074, .0016, 36); disc.rotateX(Math.PI / 2);
+  stillAdd('Desk_Vinyl', disc, L.clone().multiply(M4(.062, -.004, .0042)), STILL.vinyl);
+}
+{ // postcard standing in a small walnut block
+  const x = .2, z = -2.14, lean = .17;
+  stillBox('Desk_Postcard', .062, .012, .026, x, top + .006, z, .12, 0, 1);
+  const P = M4(x, top + .012 + .05 * Math.cos(lean), z - .004 - .05 * Math.sin(lean), -lean, .12, 0);
+  stillAdd('Desk_Postcard', new T.BoxGeometry(.148, .1, .002), P.clone(), 3);
+  stillAdd('Desk_Postcard', new T.PlaneGeometry(.144, .096), P.clone().multiply(M4(0, 0, .00115)), STILL.postcard);
+  stillBox('Desk_Postcard', .062, .007, .007, x, top + .0155, z + .012, .12, 0, 1);
+}
+{ // paper crane: 8 body faces, two raised wings, neck and head, tail (folded paper, two-sided)
+  const v = (a, b, c) => [a, b, c], tris = [];
+  const F = [.03, .012, 0], B = [-.03, .012, 0], U = [0, .028, 0], D = [0, .003, 0], Lf = [0, .012, .017], Rt = [0, .012, -.017];
+  for (const S of [Lf, Rt]) { tris.push(v(F, U, S), v(F, S, D), v(B, S, U), v(B, D, S)); }
+  for (const s of [-1, 1]) tris.push(v([-.012, .026, 0], [.014, .026, 0], [-.004, .054, s * .056]));
+  tris.push(v([.022, .013, -.004], [.022, .013, .004], [.05, .043, 0]), v([.05, .043, 0], [.05, .039, 0], [.064, .041, 0]));
+  tris.push(v([-.026, .013, -.004], [-.026, .013, .004], [-.058, .036, 0]));
+  const pos = [], uvs = [];
+  for (const t of tris) for (const p of t) { pos.push(...p); uvs.push(0, 0); }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uvs, 2));
+  g.computeVertexNormals();
+  stillAdd('Desk_Crane', g, M4(.3, top, dz + .15, 0, -.55, 0, [1.2, 1.2, 1.2]), 4);
+}
+
 // Lamp: brass base and stem, pleated linen shade, warm bulb
 const lampX = .48, lampZ = dz - .14;
 add('Lamp_Brass', new T.CylinderGeometry(.085, .095, .022, 48), 'Brass', M4(lampX, top + .011, lampZ));
@@ -373,6 +474,7 @@ async function materialFor(name) {
   if (m.map) def.pbrMetallicRoughness.baseColorTexture = {index: await textureFor(m.map, m.clamp)};
   if (m.normal) def.normalTexture = {index: await textureFor(m.normal), scale: 1};
   if (m.emissive) { def.emissiveFactor = linHex(m.emissive).slice(0, 3); def.extensions = {KHR_materials_emissive_strength: {emissiveStrength: m.emissiveStrength}}; }
+  if (m.alpha != null) { def.pbrMetallicRoughness.baseColorFactor[3] = m.alpha; def.alphaMode = 'BLEND'; }
   if (m.double) def.doubleSided = true;
   if (m.unlit) def.extensions = {...def.extensions, KHR_materials_unlit: {}};
   json.materials.push(def); matIndex.set(name, json.materials.length - 1); return json.materials.length - 1;

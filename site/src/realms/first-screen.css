@@ -89,6 +89,16 @@ html:is([data-period=dusk], [data-period=predawn]) .realm-colophon {
 .realm-page :focus-visible { outline: 2px solid var(--realm-accent); outline-offset: 3px; }
 .realm-page[data-programmatic=true] .realm-menu button:focus-visible { outline: none; }
 .realm-options { padding: 12px clamp(18px, 5vw, 80px); }
+/* 20.2 desk hotspots (lamp switch, magazine): DOM buttons over the canvas, placed by the realm from the projected objects. */
+.study-hot { position: absolute; inset: 0 0 auto; z-index: 1; height: var(--realm-scene-height); pointer-events: none; }
+.realm-page:not([data-interface=OPEN_3D]) .study-hot { visibility: hidden; }
+.study-hot-btn { position: absolute; padding: 0; border: 0; border-radius: 6px; background: transparent; cursor: pointer; pointer-events: auto; -webkit-tap-highlight-color: transparent; }
+.study-hot-btn:hover { outline: 1px solid color-mix(in srgb, var(--realm-accent) 55%, transparent); outline-offset: 2px; }
+/* 20.3 quick read: a quiet underlined link in the corner, on the same paper tag as the entries, >= 44 x 44. */
+.realm-menu .realm-quick { position: absolute; right: var(--realm-inset); bottom: max(2.4svh, 12px); z-index: 0; margin: 0; pointer-events: auto; isolation: isolate; }
+.realm-menu .realm-quick::before { content: ""; position: absolute; inset: 7px -8px; z-index: -1; border-radius: 3px; background: #f7f1e3; pointer-events: none; }
+.realm-menu .realm-quick button { min-width: 44px; min-height: 44px; padding: 0 2px; color: #2a2620; font-size: clamp(14px, 1.1vw, 16px); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; border-bottom: 0; }
+.realm-page:has(> .realm-reader) .realm-quick { display: none; }
 @font-face { font-family: "V18 Reader Serif"; src: url("/fonts/F1-400/F1-400-reader.woff2") format("woff2"); font-display: swap; }
 .realm-reader { position: fixed; inset: 0; z-index: 5; background: var(--realm-paper); color: var(--realm-ink); padding: clamp(24px, 8vw, 100px); font-family: "V18 Reader Serif", "V18 Serif", "Songti SC", "Noto Serif CJK SC", SimSun, serif; }
 .realm-reader[data-read=true] { position: static; }

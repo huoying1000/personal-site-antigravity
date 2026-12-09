@@ -153,11 +153,13 @@ function RealmApp() {
   const [placeholder, setPlaceholder] = useState(null);
   const [cap, setCap] = useState(null);
   const [covered, setCovered] = useState(coverActive);
+  const [mounted, setMounted] = useState(false); // the corner link is not in the static markup: add it after hydration
+  useEffect(() => setMounted(true), []);
   const coverEl = useRef(null), coverStart = useRef(null);
   const [hintOff, setHintOff] = useState(() => { try { return sessionStorage.getItem(hintKey) === '1'; } catch { return false; } });
   const fault = useRef({ retry: null });
   const stage = useRef(null), canvas = useRef(null), ready = useRef(null), layerTitle = useRef(null);
-  const direction = useRef(null), positions = useRef(new Map());
+  const direction = useRef(null), positions = useRef(new Map()), visitRef = useRef(null);
   const chooseTier = async grade => (await ready.current)?.changeTier(grade);
   const modalReader = reader && tier !== 'read';
   const showPlaceholder = Boolean(placeholder && views?.Placeholder && !faultKind && placeholder === selected);
@@ -191,6 +193,14 @@ function RealmApp() {
       const study = intent?.screen === 'study';
       const requested3d = study && intent.initial && new URLSearchParams(location.search).get('grade') === 'lite';
       const reason = intent?.reason ?? (requested3d ? 'nowebgl' : null);
+      // §2.9 + 20.3: inside an in-app browser the 3D room is not available (or was limited): open the magazine at once
+      // instead of waiting on a loading page. history.replaceState keeps Back from trapping on a route that just forwarded.
+      if (study && intent.initial && inAppBrowser) {
+        const target = '#/magazine';
+        history.replaceState(history.state, '', location.pathname + location.search + target);
+        parent.dataset.wechat = 'magazine';
+        return fallback({ ...intent, screen: 'magazine', realm: 'global', route: target, reason: null }, signal);
+      }
       if (study && !reason) {
         firstPaperTab = false;
         parent.dataset.interface = 'READ_2D';
@@ -306,8 +316,10 @@ function RealmApp() {
         event.preventDefault(); parent.dataset.interface = 'CLOSING'; history.back();
       }
     };
+    const onHot = event => visitRef.current(event.detail.id, synthetic(), event.detail.key);
     window.addEventListener('popstate', onPop);
     window.addEventListener('keydown', onKey);
+    window.addEventListener('v18:visit', onHot);
     void sync(true).catch(() => void fallback({ initial: true }));
     return () => {
       disposed = true;
@@ -315,6 +327,7 @@ function RealmApp() {
       void hostReady.then(host => host?.dispose?.());
       window.removeEventListener('popstate', onPop);
       window.removeEventListener('keydown', onKey);
+      window.removeEventListener('v18:visit', onHot);
     };
   }, []);
 
@@ -414,7 +427,7 @@ function RealmApp() {
     return () => { cancelAnimationFrame(raf); el.removeEventListener('pointermove', move); el.removeEventListener('pointerdown', down); el.removeEventListener('pointerleave', leave); };
   }, [covered]);
 
-  function visit(id, event) {
+  function visit(id, event, key = id) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     const parent = stage.current.parentElement;
@@ -423,7 +436,7 @@ function RealmApp() {
     const fromId = currentScreen();
     const from = {
       route: location.hash, realm: current, iface: realmIds[current],
-      focusKey: id, scrollY, pose: current + '.overview',
+      focusKey: key, scrollY, pose: current + '.overview',
     };
     positions.current.set(fromId, from);
     history.replaceState({ ...history.state, v18Position: from }, '');
@@ -438,6 +451,8 @@ function RealmApp() {
       if (id === 'magazine') layerTitle.current?.focus();
     });
   }
+
+  visitRef.current = visit;
 
   function faultAction(id) {
     if (id === 'read') { visit('magazine', synthetic()); return; }
@@ -482,6 +497,10 @@ function RealmApp() {
             onPointerLeave={event => { if (document.activeElement !== event.currentTarget) direction.current = null; }}
             onBlur={() => { direction.current = null; }}>{id === 'magazine' ? '快速阅读' : name}</button>
         </form>)}</nav>
+      {mounted && <form className="realm-quick" action="#/magazine" onSubmit={event => visit('magazine', event, 'quick-read')}>
+                <input type="hidden" name="v18" value="1" />
+                <button type="submit" data-focus-key="quick-read">快速阅读</button>
+              </form>}
     </header>
     {Quality && tier && !reader && <aside className="realm-options"><Quality value={tier} cap={cap} onChange={chooseTier} /></aside>}
     {reader && <section className="realm-reader" data-read={tier === 'read' || undefined} data-fault={faultKind || undefined}
