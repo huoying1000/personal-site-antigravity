@@ -50,7 +50,7 @@ async def new_page(browser, w, h, dpr, period="dusk", reduced=False, ua=None, ma
 
 
 async def live(page, query="", hash_="#/study"):
-    await page.goto(f"{rig.URL}?v18=1&debug=1{query}{hash_}", wait_until="load")
+    await page.goto(f"{rig.URL}?v18=1&debug=1&cover=0{query}{hash_}", wait_until="load")
     await page.wait_for_function(READY, timeout=40000)
     await page.wait_for_timeout(1200)
 
@@ -80,11 +80,13 @@ async def run(out, only):
             noise = grow(noise, 4)
             res["still"][key] = {}; res["bbox"][key] = {}
             for name, nodes in STILL.items():
-                await page.evaluate("n => { const s = window.__v18Debug.scene(); s.traverse(o => { if (n.includes(o.name) || n.includes(o.parent?.name)) o.visible = false; }); window.__v18Debug.activity('probe'); }", nodes)
-                await page.wait_for_timeout(500)
-                hid = img(await page.screenshot())
-                await page.evaluate("n => { const s = window.__v18Debug.scene(); s.traverse(o => { if (n.includes(o.name) || n.includes(o.parent?.name)) o.visible = true; }); window.__v18Debug.activity('probe'); }", nodes)
-                await page.wait_for_timeout(300)
+                for attempt in range(3):  # the redraw is requested, not synchronous: give it more time before calling an object invisible
+                    await page.evaluate("n => { const s = window.__v18Debug.scene(); s.traverse(o => { if (n.includes(o.name) || n.includes(o.parent?.name)) o.visible = false; }); window.__v18Debug.activity('probe'); }", nodes)
+                    await page.wait_for_timeout(500 + 700 * attempt)
+                    hid = img(await page.screenshot())
+                    await page.evaluate("n => { const s = window.__v18Debug.scene(); s.traverse(o => { if (n.includes(o.name) || n.includes(o.parent?.name)) o.visible = true; }); window.__v18Debug.activity('probe'); }", nodes)
+                    await page.wait_for_timeout(400)
+                    if changed(b0, hid, noise) >= 150: break
                 res["still"][key][name] = changed(b0, hid, noise); res["bbox"][key][name] = bbox(b0, hid, dpr, noise)
             # B lamp
             lamp = '.study-hot-btn[data-hot=lamp]'
@@ -162,18 +164,24 @@ async def run(out, only):
             if (s === 'done' || s === 'skipped' || t > 6000) done({rows, t0, t1: t}); else requestAnimationFrame(f); }; requestAnimationFrame(f); })"""
         ctx, page = await new_page(browser, 1440, 900, 1, mask=True, errors=res["errors"])
         await page.goto(f"{rig.URL}?v18=1&debug=1#/study", wait_until="load")
+        res["intro"]["coverFirst"] = await page.evaluate("document.documentElement.hasAttribute('data-v18-cover')")
+        await page.click("[data-cover-entry=study]")  # first-screen C: the push-in belongs to leaving the cover for the room
         r = await page.evaluate(probe)
         states = []
         for _, s in r["rows"]:
             if not states or states[-1] != s: states.append(s)
         res["intro"]["natural"] = {"states": states, "ms": round(r["t1"] - r["t0"]) if r["t0"] else None}
-        await page.reload(wait_until="load"); await page.wait_for_function(READY, timeout=40000); await page.wait_for_timeout(500)
+        await page.goto(f"{rig.URL}?v18=1&debug=1&cover=0#/study", wait_until="load"); await page.wait_for_function(READY, timeout=40000); await page.wait_for_timeout(500)
         res["intro"]["secondVisit"] = await page.evaluate("document.querySelector('.realm-page').dataset.intro || ''")
         await ctx.close()
         for name, act in (("skipKey", "key"), ("skipPointer", "pointer")):
             ctx, page = await new_page(browser, 1440, 900, 1, mask=True, errors=res["errors"])
             await page.goto(f"{rig.URL}?v18=1&debug=1#/study", wait_until="load")
-            await page.wait_for_function("document.querySelector('.realm-page').dataset.intro === 'running'", timeout=20000)
+            await page.click("[data-cover-entry=study]")
+            try:
+                await page.wait_for_function("document.querySelector('.realm-page').dataset.intro === 'running'", timeout=20000)
+            except Exception:
+                print("DIAG", name, await page.evaluate("[document.documentElement.hasAttribute('data-v18-cover'), document.querySelector('.realm-page').dataset.intro, window.__v18Debug?.realmHost?.().state, localStorage.getItem('v18:intro:1'), location.href]")); raise
             t0 = asyncio.get_event_loop().time()
             if act == "key": await page.keyboard.press("Shift")
             else: await page.mouse.click(700, 450)

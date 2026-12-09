@@ -285,10 +285,18 @@ export const studyCModule = {
         const on = () => endIntro('skipped');
         window.addEventListener(type, on, {capture: true, passive: true}); cancels.push(() => window.removeEventListener(type, on, {capture: true}));
       }
-      const watch = new MutationObserver(() => { if (poster?.hasAttribute('data-revealed')) { watch.disconnect(); playIntro(); } });
+      // First-screen C opens on a cover: the push-in belongs to leaving it. Wait for the cover to go, then for the Poster seam.
+      const covered = () => document.documentElement.hasAttribute('data-v18-cover');
+      let late = 0;
+      const tryPlay = force => {
+        if (introState !== 'armed' || covered()) return;
+        if (force || poster?.hasAttribute('data-revealed')) { watch.disconnect(); playIntro(); }
+      };
+      const watch = new MutationObserver(() => { if (covered()) return; tryPlay(false); if (!late && introState === 'armed') late = setTimeout(() => tryPlay(true), 900); });
       if (poster) watch.observe(poster, {attributes: true, attributeFilter: ['data-revealed']});
-      const fallback = setTimeout(() => { watch.disconnect(); playIntro(); }, 2500);
-      cancels.push(() => { watch.disconnect(); clearTimeout(fallback); });
+      watch.observe(document.documentElement, {attributes: true, attributeFilter: ['data-v18-cover']});
+      const fallback = setTimeout(() => tryPlay(true), 2500);
+      cancels.push(() => { watch.disconnect(); clearTimeout(fallback); clearTimeout(late); });
     }
 
     const gapAdd = +query.get('gapr') || 0; // acceptance preview only: opens the right bookcase gap onto the cup
