@@ -111,7 +111,8 @@ function Cover({ onEnter, coverRef }) {
     <div className="cover-room" aria-hidden="true">
       <span className="cover-pool"></span><span className="cover-ring"></span><span className="cover-ring"></span>
       <figure className="cover-print"><img src={coverPrint + '600.webp'} srcSet={coverPrint + '600.webp 600w, ' + coverPrint + '1200.webp 1200w'}
-        sizes="(max-width: 760px) 72vw, 40vw" width="1200" height="1009" alt="" decoding="async" loading="lazy" /></figure>
+        sizes="(max-width: 760px) 56vw, 30vw" width="1200" height="1009" alt="" decoding="async" loading="lazy" /></figure>
+      <span className="cover-shade"></span><span className="cover-cone"></span><span className="cover-lamp"></span>
       <ul className="cover-frags">{coverFragments.map(([section, title], index) =>
         <li key={index} className={'f' + (index + 1)}><b>{section}</b>{title}</li>)}</ul>
     </div>
@@ -376,11 +377,21 @@ function RealmApp() {
     if (!covered || !el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const frags = Array.from(el.querySelectorAll('.cover-frags li'));
     let x = null, y = null, tx, ty, raf = 0;
-    const home = () => { const r = el.querySelector('.cover-print').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; };
+    const print = el.querySelector('.cover-print'), lamp = el.querySelector('.cover-lamp');
+    const home = () => { const r = print.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; };
+    const set = (name, value) => el.style.setProperty(name, value);
     function step() {
       raf = 0;
       x += (tx - x) * .14; y += (ty - y) * .14;
-      el.style.setProperty('--lx', x.toFixed(1) + 'px'); el.style.setProperty('--ly', y.toFixed(1) + 'px');
+      set('--lx', x.toFixed(1) + 'px'); set('--ly', y.toFixed(1) + 'px');
+      // The beam runs from the shade to the light; the sheet tips toward it and its shadow falls away from it.
+      const l = lamp.getBoundingClientRect(), bx = l.x + l.width / 2, by = l.bottom;
+      set('--cone-rot', (-Math.atan2(x - bx, y - by) * 180 / Math.PI).toFixed(2) + 'deg');
+      set('--cone-len', Math.hypot(x - bx, y - by).toFixed(1) + 'px');
+      const p = print.getBoundingClientRect(), clamp = v => Math.max(-1, Math.min(1, v));
+      const dx = clamp((x - p.x - p.width / 2) / p.width), dy = clamp((y - p.y - p.height / 2) / p.height);
+      set('--ry', (dx * 7).toFixed(2) + 'deg'); set('--rx', (5 - dy * 6).toFixed(2) + 'deg');
+      set('--sx', (-dx * 30).toFixed(1) + 'px'); set('--sy', (30 - dy * 26).toFixed(1) + 'px');
       const reach = Math.max(innerWidth, innerHeight) * .34;
       for (const li of frags) {
         const b = li.getBoundingClientRect();
@@ -395,10 +406,12 @@ function RealmApp() {
       if (!raf) raf = requestAnimationFrame(step);
     }
     const move = event => { if (event.pointerType === 'mouse' || event.buttons) aim(event.clientX, event.clientY); };
+    const down = event => { if (event.pointerType !== 'mouse' && !event.target.closest('button')) aim(event.clientX, event.clientY); };
     const leave = () => { if (x !== null) aim(...home()); };
     el.addEventListener('pointermove', move);
+    el.addEventListener('pointerdown', down);
     el.addEventListener('pointerleave', leave);
-    return () => { cancelAnimationFrame(raf); el.removeEventListener('pointermove', move); el.removeEventListener('pointerleave', leave); };
+    return () => { cancelAnimationFrame(raf); el.removeEventListener('pointermove', move); el.removeEventListener('pointerdown', down); el.removeEventListener('pointerleave', leave); };
   }, [covered]);
 
   function visit(id, event) {
