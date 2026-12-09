@@ -91,6 +91,44 @@ function watchPrefetch(host, direction) {
 const unbuiltRooms = ['conservatory', 'archive'];
 const entryLabels = {study: '书房', conservatory: '花房', archive: '人物档案馆', magazine: '杂志'};
 
+// V18 first-screen sprint: the lamp-over-the-star-chart cover. Pure DOM; the static copy in index.html must match.
+const coverFragments = [
+  ['此刻', '开学一个月，数学课从坐满到空一半'],
+  ['旅行与城市', '8 月 23 日：坐高铁去香港'],
+  ['思想', '喜欢实验，也害怕达不到薪资预期'],
+  ['动手', '用 Codex 管一个电影社项目'],
+  ['兴趣', '买 iPad 之前，先把它放进整个学习流程'],
+  ['旅行与城市', '贵阳：七月的生日短途'],
+];
+const coverDoors = [['study', '进书房'], ['conservatory', '花房'], ['archive', '人物档案馆']];
+const coverPrint = 'v18/curated/prints/print-rijks-rppao29112-';
+const coverActive = () => document.documentElement.hasAttribute('data-v18-cover');
+
+function Cover({ onEnter, coverRef }) {
+  const entry = (id, label, extra) => <form key={id} action={'#/' + id} onSubmit={event => onEnter(id, event)} {...extra}>
+    <input type="hidden" name="v18" value="1" /><button type="submit" data-cover-entry={id}>{label}</button></form>;
+  return <section ref={coverRef} className="realm-cover" aria-labelledby="cover-title">
+    <div className="cover-room" aria-hidden="true">
+      <span className="cover-pool"></span><span className="cover-ring"></span><span className="cover-ring"></span>
+      <figure className="cover-print"><img src={coverPrint + '600.webp'} srcSet={coverPrint + '600.webp 600w, ' + coverPrint + '1200.webp 1200w'}
+        sizes="(max-width: 760px) 56vw, 30vw" width="1200" height="1009" alt="" decoding="async" loading="lazy" /></figure>
+      <span className="cover-shade"></span><span className="cover-cone"></span><span className="cover-lamp"></span>
+      <ul className="cover-frags">{coverFragments.map(([section, title], index) =>
+        <li key={index} className={'f' + (index + 1)}><b>{section}</b>{title}</li>)}</ul>
+    </div>
+    <div className="cover-copy">
+      <span className="cover-sig">姚承瀚 · 手记</span>
+      <h1 id="cover-title"><span>随意</span><span>走走</span></h1>
+      <span className="cover-colophon" lang="en">{realmCaptions.colophon}</span>
+      <p className="cover-lede">顺着六条线索、几段写下的片段和一个没想完的问题，随意走走。</p>
+      <nav className="cover-doors" aria-label="选择空间">{coverDoors.map(([id, label]) => entry(id, label))}</nav>
+    </div>
+    {entry('magazine', '快速阅读', { className: 'cover-quick' })}
+    <p className="cover-hint" aria-hidden="true">移动光标，灯跟着走</p>
+    <p className="cover-credit">星图 · <span lang="en">Johannes van Loon, 1660/1708 · Rijksmuseum</span></p>
+  </section>;
+}
+
 function titleFor(id) {
   return id === 'study' ? '随意走走' : realmLabels[id];
 }
@@ -114,6 +152,10 @@ function RealmApp() {
   const [faultKind, setFaultKind] = useState(null);
   const [placeholder, setPlaceholder] = useState(null);
   const [cap, setCap] = useState(null);
+  const [covered, setCovered] = useState(coverActive);
+  const [mounted, setMounted] = useState(false); // the corner link is not in the static markup: add it after hydration
+  useEffect(() => setMounted(true), []);
+  const coverEl = useRef(null), coverStart = useRef(null);
   const [hintOff, setHintOff] = useState(() => { try { return sessionStorage.getItem(hintKey) === '1'; } catch { return false; } });
   const fault = useRef({ retry: null });
   const stage = useRef(null), canvas = useRef(null), ready = useRef(null), layerTitle = useRef(null);
@@ -124,7 +166,6 @@ function RealmApp() {
 
   useEffect(() => {
     const parent = stage.current.parentElement;
-    const poster = window.v18Poster;
     let stopPrefetch;
     let disposed = false;
     let firstPaperTab = false;
@@ -147,7 +188,7 @@ function RealmApp() {
     // intent.reason (set by the host): nowebgl | contextlost | assets404 | manifest404. A room route shows that
     // reason's fault page; "read" navigates to #/magazine, so Back returns to the fault page.
     function fallback(intent, signal) {
-      poster?.restore();
+      window.v18Poster?.restore();
       setCanShowQuality(true);
       const study = intent?.screen === 'study';
       const requested3d = study && intent.initial && new URLSearchParams(location.search).get('grade') === 'lite';
@@ -202,7 +243,7 @@ function RealmApp() {
       await (await ready.current)?.changeTier('lite');
       return true;
     };
-    const hostReady = mountHost({
+    const startHost = () => mountHost({
       onTier: setTier, stage: stage.current, canvas: canvas.current,
       openDomRoute: fallback, openGlobalLayer: showReader, closeGlobalLayer: () => setReader(false),
       onIntent(intent) { setSelected(intent.realm === 'global' ? 'magazine' : intent.realm); },
@@ -210,7 +251,7 @@ function RealmApp() {
       onMount(id) { setTitle(id); setTitleHidden(false); },
       openInterface(intent, signal) {
         const frame = stage.current.querySelector('canvas');
-        if (!signal.aborted && frame.isConnected) poster?.reveal(frame);
+        if (!signal.aborted && frame.isConnected) window.v18Poster?.reveal(frame);
         setCanShowQuality(true);
         parent.dataset.interface = 'OPEN_3D';
         setCurrent(intent.realm);
@@ -230,6 +271,10 @@ function RealmApp() {
         }));
       },
     }).catch(() => { if (!disposed) void fallback({ initial: true, reason: 'assets404' }); return null; });
+    // Cover: nothing of the 3D study (host, three, GLB, Poster) is requested until the visitor walks in.
+    const hostReady = coverActive()
+      ? new Promise(resolve => { coverStart.current = () => { coverStart.current = null; resolve(startHost()); }; })
+      : startHost();
     ready.current = hostReady;
     hostReady.then(host => {
       if (host && !disposed) { stopPrefetch = watchPrefetch(host, direction); void checkCatalog(host); }
@@ -240,9 +285,24 @@ function RealmApp() {
       const host = await hostReady;
       if (!host || disposed) return;
       parent.dataset.interface = 'OPENING';
-      await host.request({ ...resolved, via: resolved.screen, initial, restore: history.state?.v18Position });
+      const restore = history.state?.v18Position;
+      await host.request({ ...resolved, via: resolved.screen, initial, restore });
+      // Back can land while the first load of the room is still finishing (e.g. a cover entry that left during it):
+      // that request then resolves without its own focus step, so return focus to the entry the reader left from.
+      if (initial || !restore?.focusKey) return;
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      const active = document.activeElement;
+      if (!disposed && location.hash === resolved.route && !parent.querySelector('.realm-reader') &&
+          (!active || active === document.body || !active.isConnected)) {
+        const buttons = parent.querySelectorAll('.realm-menu button[data-focus-key]');
+        Array.from(buttons).find(button => button.dataset.focusKey === restore.focusKey)?.focus({ preventScroll: true });
+      }
     }
-    const onPop = () => void sync().catch(() => void fallback());
+    const onPop = () => {
+      // A hash change while the cover is up (typed URL, history): leave the cover for that route.
+      if (coverStart.current) { if (currentScreen() !== 'study') leaveCover(); return; }
+      void sync().catch(() => void fallback());
+    };
     const onKey = event => {
       delete parent.dataset.programmatic;
       if (firstPaperTab && event.key === 'Tab') {
@@ -301,6 +361,72 @@ function RealmApp() {
     return () => (window.cancelIdleCallback ?? clearTimeout)(idle);
   }, [canShowQuality, title]);
 
+  function leaveCover() {
+    if (!coverStart.current) return;
+    document.documentElement.removeAttribute('data-v18-cover');
+    window.v18Poster ??= window.attachRealmPoster?.();
+    flushSync(() => setCovered(false));
+    coverStart.current();
+  }
+  function enterFromCover(id, event) {
+    event.preventDefault();
+    const el = coverEl.current;
+    if (!el || el.dataset.leaving !== undefined) return;
+    const go = () => {
+      const programmatic = !event.nativeEvent?.isTrusted;
+      leaveCover();
+      const target = stage.current.parentElement.querySelector(`.realm-menu button[data-focus-key="${id}"]`);
+      if (id === 'study') target?.focus({ preventScroll: true });
+      else visit(id, { ...synthetic(), nativeEvent: { isTrusted: !programmatic } });
+    };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { go(); return; }
+    el.dataset.leaving = '';
+    setTimeout(go, 560);
+  }
+
+  useEffect(() => {
+    // The lamp follows the pointer (or a finger dragging on the cover); one rAF loop only while it is still moving.
+    const el = coverEl.current;
+    if (!covered || !el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const frags = Array.from(el.querySelectorAll('.cover-frags li'));
+    let x = null, y = null, tx, ty, raf = 0;
+    const print = el.querySelector('.cover-print'), lamp = el.querySelector('.cover-lamp');
+    const home = () => { const r = print.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; };
+    const set = (name, value) => el.style.setProperty(name, value);
+    function step() {
+      raf = 0;
+      x += (tx - x) * .14; y += (ty - y) * .14;
+      set('--lx', x.toFixed(1) + 'px'); set('--ly', y.toFixed(1) + 'px');
+      // The beam runs from the shade to the light; the sheet tips toward it and its shadow falls away from it.
+      const l = lamp.getBoundingClientRect(), bx = l.x + l.width / 2, by = l.bottom;
+      set('--cone-rot', (-Math.atan2(x - bx, y - by) * 180 / Math.PI).toFixed(2) + 'deg');
+      set('--cone-len', Math.hypot(x - bx, y - by).toFixed(1) + 'px');
+      const p = print.getBoundingClientRect(), clamp = v => Math.max(-1, Math.min(1, v));
+      const dx = clamp((x - p.x - p.width / 2) / p.width), dy = clamp((y - p.y - p.height / 2) / p.height);
+      set('--ry', (dx * 7).toFixed(2) + 'deg'); set('--rx', (5 - dy * 6).toFixed(2) + 'deg');
+      set('--sx', (-dx * 30).toFixed(1) + 'px'); set('--sy', (30 - dy * 26).toFixed(1) + 'px');
+      const reach = Math.max(innerWidth, innerHeight) * .34;
+      for (const li of frags) {
+        const b = li.getBoundingClientRect();
+        const d = Math.hypot(b.x + b.width / 2 - x, b.y + b.height / 2 - y);
+        li.style.setProperty('--lit', Math.max(0, Math.min(1, 1.3 - d / reach)).toFixed(2));
+      }
+      if (Math.abs(tx - x) + Math.abs(ty - y) > .5) raf = requestAnimationFrame(step);
+    }
+    function aim(px, py) {
+      if (x === null) [x, y] = home();
+      tx = px; ty = py;
+      if (!raf) raf = requestAnimationFrame(step);
+    }
+    const move = event => { if (event.pointerType === 'mouse' || event.buttons) aim(event.clientX, event.clientY); };
+    const down = event => { if (event.pointerType !== 'mouse' && !event.target.closest('button')) aim(event.clientX, event.clientY); };
+    const leave = () => { if (x !== null) aim(...home()); };
+    el.addEventListener('pointermove', move);
+    el.addEventListener('pointerdown', down);
+    el.addEventListener('pointerleave', leave);
+    return () => { cancelAnimationFrame(raf); el.removeEventListener('pointermove', move); el.removeEventListener('pointerdown', down); el.removeEventListener('pointerleave', leave); };
+  }, [covered]);
+
   function visit(id, event, key = id) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
@@ -357,6 +483,7 @@ function RealmApp() {
   }
 
   return <main className="realm-page" data-interface="CLOSED" data-realm={current}>
+    <Cover onEnter={enterFromCover} coverRef={coverEl} />
     <section inert={modalReader || undefined} ref={stage} className="realm-stage" aria-label={realmLabels[current]}><canvas ref={canvas} aria-hidden="true" /><img className="realm-poster" data-v18-poster="" alt="" aria-hidden="true" fetchPriority="high" suppressHydrationWarning /></section>
     <header inert={modalReader || (reader && Boolean(views)) || undefined} className="realm-menu">
       <div className="realm-titles" data-leaving={titleHidden || undefined}>
@@ -368,12 +495,12 @@ function RealmApp() {
           <button type="submit" data-focus-key={id} aria-current={id === selected ? 'page' : undefined}
             onFocus={() => { direction.current = id; }} onPointerEnter={() => { direction.current = id; }}
             onPointerLeave={event => { if (document.activeElement !== event.currentTarget) direction.current = null; }}
-            onBlur={() => { direction.current = null; }}>{name}</button>
+            onBlur={() => { direction.current = null; }}>{id === 'magazine' ? '快速阅读' : name}</button>
         </form>)}</nav>
-      <form className="realm-quick" action="#/magazine" onSubmit={event => visit('magazine', event, 'quick-read')}>
-        <input type="hidden" name="v18" value="1" />
-        <button type="submit" data-focus-key="quick-read">快速阅读</button>
-      </form>
+      {mounted && <form className="realm-quick" action="#/magazine" onSubmit={event => visit('magazine', event, 'quick-read')}>
+                <input type="hidden" name="v18" value="1" />
+                <button type="submit" data-focus-key="quick-read">快速阅读</button>
+              </form>}
     </header>
     {Quality && tier && !reader && <aside className="realm-options"><Quality value={tier} cap={cap} onChange={chooseTier} /></aside>}
     {reader && <section className="realm-reader" data-read={tier === 'read' || undefined} data-fault={faultKind || undefined}

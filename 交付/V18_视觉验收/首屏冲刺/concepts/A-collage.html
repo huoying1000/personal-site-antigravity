@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>概念 A · 巨字拼贴</title>
+<link rel="stylesheet" href="../../../../site/public/fonts/F6-400.css">
+<link rel="stylesheet" href="../../../../site/public/fonts/F1-400.css">
+<link rel="stylesheet" href="../../../../site/public/fonts/F4-400i.css">
+<link rel="stylesheet" href="../../../../site/public/fonts/F5-400.css">
+<style>
+:root{--P:../../../../site/public/;--paper:#efe6d2;--ink:#231a12;--ultra:#25368a;--rouge:#b23a2e;--muted:#5b4a3a}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:var(--paper);color:var(--ink);font-family:"V18 Serif",serif;overflow:hidden}
+.stage{position:relative;height:100svh;overflow:hidden;
+  background:
+   radial-gradient(120% 90% at 78% 18%, rgb(255 236 196 / .85), transparent 55%),
+   radial-gradient(90% 70% at 0% 100%, rgb(70 44 20 / .28), transparent 60%),
+   url(../../../../site/public/v18/curated/textures/paper-cotton-color-1024.webp) center/520px;
+}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg, transparent 40%, rgb(255 230 180 / .18) 52%, transparent 64%);mix-blend-mode:soft-light}
+/* giant title, bleeding off the page */
+.mega{position:absolute;left:-1.2vw;bottom:-6.5vw;margin:0;font:400 31vw/0.8 "V18 Display",sans-serif;letter-spacing:-.04em;color:var(--ink);white-space:nowrap;z-index:2}
+.mega span{display:inline-block}
+.mega .b{color:var(--ultra)}
+/* print, hung as object */
+.print{position:absolute;z-index:3;right:7vw;top:7vh;width:27vw;transform:rotate(2.2deg);
+  background:#f7f1e3;padding:1.1vw 1.1vw 2.6vw;box-shadow:0 1px 0 rgb(0 0 0/.08),0 30px 40px -18px rgb(45 25 8/.55),0 4px 10px rgb(45 25 8/.18)}
+.print img{display:block;width:100%}
+.print figcaption{position:absolute;left:1.1vw;bottom:.7vw;font:11px/1.2 "V18 Mono",monospace;color:#6b5a48;letter-spacing:.04em}
+.tape{position:absolute;width:7vw;height:1.8vw;background:rgb(236 222 190/.72);top:-.8vw;left:38%;transform:rotate(-4deg);box-shadow:0 1px 2px rgb(0 0 0/.12)}
+.eph{position:absolute;z-index:4;filter:drop-shadow(0 12px 10px rgb(40 22 6/.35))}
+.e1{width:9vw;left:58vw;top:44vh;transform:rotate(-9deg)}
+.e2{width:15vw;left:47vw;top:12vh;transform:rotate(6deg)}
+.e3{width:12vw;right:3vw;top:62vh;transform:rotate(-3deg)}
+/* masthead */
+.top{position:absolute;z-index:5;left:4.5vw;top:4.5vh;right:22vw;display:flex;justify-content:space-between;align-items:baseline}
+.sig{font:13px/1.4 "V18 Mono",monospace;color:var(--muted);letter-spacing:.12em}
+.col{position:absolute;left:13vw;top:0;font:italic 400 clamp(18px,1.7vw,26px)/1.2 "V18 Fraunces",serif;color:var(--rouge)}
+.lede{position:absolute;z-index:5;left:4.5vw;top:17vh;max-width:30vw}
+.lede p{margin:0;font:400 clamp(16px,1.3vw,20px)/1.75 "V18 Serif",serif;color:var(--ink)}
+.lede .no{font:12px "V18 Mono",monospace;color:var(--rouge);letter-spacing:.16em;margin-bottom:14px;display:block}
+nav{position:absolute;z-index:6;left:4.5vw;top:40vh;display:flex;flex-direction:column;gap:2px}
+nav a{display:flex;gap:14px;align-items:baseline;min-height:48px;padding:6px 0;color:var(--ink);text-decoration:none;font:400 clamp(20px,1.8vw,28px)/1.2 "V18 Serif",serif;border-bottom:1px solid rgb(35 26 18/.18);width:19vw}
+nav a i{font:12px "V18 Mono",monospace;color:var(--rouge);font-style:normal}
+.quick{position:fixed;z-index:9;right:4.5vw;top:3.4vh;min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 18px;border-radius:999px;background:var(--ink);color:#f7f1e3;font:15px "V18 Serif",serif;text-decoration:none}
+@media (max-width:600px){
+  .mega{font-size:50vw;left:-3vw;bottom:auto;top:47svh;line-height:.82;white-space:normal;width:120vw}
+  .print{width:56vw;right:-4vw;top:22svh}
+  .e2{width:34vw;left:-4vw;top:34svh}
+  .e1{width:20vw;left:auto;right:6vw;top:42svh}
+  .e3{display:none}
+  .top{top:2.4svh;left:16px;right:16px}
+  .col{display:none}
+  .lede{left:16px;top:9svh;max-width:none;right:16px}
+  .lede p{max-width:16em}
+  .lede p{font-size:15px;line-height:1.7}
+  nav{left:16px;right:16px;top:auto;bottom:3svh;flex-direction:row;flex-wrap:wrap;gap:0 18px}
+  nav a{width:auto;font-size:18px;border:0}
+  .quick{right:16px;top:2svh;font-size:14px}
+}
+</style></head><body>
+<main class="stage">
+  <div class="top"><span class="sig">姚承瀚 · 手记</span><span class="col">A Notebook in Three Rooms</span></div>
+  <div class="lede"><span class="no">VOL. 18 — 2026</span><p>顺着六条线索、几段写下的片段和一个没想完的问题，随意走走。</p></div>
+  <nav aria-label="选择空间"><a href="#"><i>01</i>书房</a><a href="#"><i>02</i>花房</a><a href="#"><i>03</i>人物档案馆</a></nav>
+  <figure class="print"><span class="tape"></span><img src="../../../../site/public/v18/curated/prints/print-cma-1955144-1200.webp" alt=""><figcaption>CMA 1955.144 · 百合</figcaption></figure>
+  <img class="eph e2" src="../../../../site/public/v18/curated/ephemera/postmark-02-800.webp" alt="">
+  <img class="eph e1" src="../../../../site/public/v18/curated/ephemera/exlibris-05-800.webp" alt="">
+  <img class="eph e3" src="../../../../site/public/v18/curated/ephemera/stub-02-800.webp" alt="">
+  <h1 class="mega"><span>随意</span><span class="b">走走</span></h1>
+  <a class="quick" href="#">快速阅读 →</a>
+</main>
+</body></html>
