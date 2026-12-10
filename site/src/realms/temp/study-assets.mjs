@@ -10,6 +10,8 @@ export function studyImages(period, fit) {
 
 // 20.1a: the modelled study (direction C). `?study=v17` keeps the photographed V17 desk for comparison.
 export const studyC = () => new URLSearchParams(location.search).get('study') !== 'v17';
+// Trial: `?study=blender` loads the Blender-made main view (local branch only).
+export const studyBlender = () => new URLSearchParams(location.search).get('study') === 'blender';
 export const studyCModel = base + 'v18/study-c/study-c.glb';
 export const studyCScene = base + 'v18/study-c/scene.json';
 export const studyCLightmap = base + 'v18/study-c/lightmap-one.webp';

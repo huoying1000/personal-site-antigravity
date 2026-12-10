@@ -447,6 +447,10 @@ export async function mountBrowserHost({stage,canvas,onTier,markGPU,openInterfac
   }});
   const ports={canvas,renderer,applyTier,ensureGraphics,palette,period:clockNow(),cover,captureStill,reducedMotion,
     realmModules:{study:{async mount(...args) {
+      if (args[0].studyBlender) {
+        const {studyBlenderModule} = await import('../study-blender/study-blender.realm.mjs');
+        return studyBlenderModule.mount(...args);
+      }
       if (args[0].studyC) {
         const {studyCModule} = await import('../study-c/study-c.realm.mjs');
         return studyCModule.mount(...args);
@@ -459,7 +463,15 @@ export async function mountBrowserHost({stage,canvas,onTier,markGPU,openInterfac
         const {roomUrl} = await import('../temp/v17-room.realm.mjs');
         return {model:await read(roomUrl,signal,'arrayBuffer')};
       }
-      const {studyFit,studyImages,studyModel,studyViews,studyC,studyCModel,studyCScene,studyCBase,studyCLightmap} = await import('../temp/study-assets.mjs');
+      const {studyFit,studyImages,studyModel,studyViews,studyC,studyBlender,studyCModel,studyCScene,studyCBase,studyCLightmap} = await import('../temp/study-assets.mjs');
+      if (studyBlender()) {
+        const b=import.meta.env.BASE_URL+'v18/study-blender/', narrow=canvas.clientWidth<canvas.clientHeight;
+        const q=new URLSearchParams(location.search), clock=clockNow();
+        const period=q.get('lp')??(clock.mix>=.5?clock.second:clock.first);
+        const [model,setup,lightmap]=await Promise.all([read(b+(narrow?'study-mobile.glb':'study-desktop.glb'),signal,'arrayBuffer'),
+          read(b+'scene.json',signal,'json'), read(b+'lm-'+period+'.webp',signal,'blob')]);
+        return {studyBlender:true,model,setup,lightmap,period,narrow,resourcePath:new URL(b,location.href).href};
+      }
       if (studyC()) {
         const [model,setup,lightmap]=await Promise.all([read(studyCModel,signal,'arrayBuffer'), read(studyCScene,signal,'json'), read(studyCLightmap,signal,'blob')]);
         return {studyC:true,model,setup,lightmap,resourcePath:new URL(studyCBase,location.href).href,
