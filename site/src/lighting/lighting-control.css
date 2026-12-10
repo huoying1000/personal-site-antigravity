@@ -42,3 +42,13 @@
 .realm-quality label[data-blocked] span{text-decoration:line-through;text-decoration-thickness:1px}
 .realm-quality .realm-quality-note{flex-basis:100%;font-size:14px;line-height:1.5;color:var(--realm-ink);border:0;padding:0}
 .realm-quality[data-device-cap=read]{flex-wrap:wrap}
+/* r09 trial (?study=blender only): on phones the canvas takes the whole viewport, and quality + quick read sit in one
+   compact paper strip on the bottom edge (over the floor, clear of the lamp and desk). */
+@media(max-width:760px){
+  html[data-study-blender] .realm-page:has(.realm-quality) .realm-stage{height:100svh}
+  html[data-study-blender] .realm-page > .realm-options{position:fixed;left:0;right:0;bottom:0;z-index:3;padding:0 0 0 10px;height:44px;display:flex;align-items:center;pointer-events:none}
+  html[data-study-blender] .realm-options .realm-quality{pointer-events:auto;gap:2px;padding:0 6px;height:36px;border-radius:3px;background:rgb(247 241 227 / .9);color:#2a2620;font-size:14px}
+  html[data-study-blender] .realm-options .realm-quality legend{margin-right:4px;line-height:36px}
+  html[data-study-blender] .realm-options .realm-quality label{min-height:44px;margin:-4px 0}
+  html[data-study-blender] .realm-menu .realm-quick{bottom:0;right:10px}
+}

@@ -24,6 +24,8 @@ export const studyBlenderModule = {
     ledger.track('texture', tex);
     const period = bytes.period, q = new URLSearchParams(location.search);
     const scene = new T.Scene();
+    // r09: lets the phone layout give the canvas the whole viewport (first-screen.css) only for this trial view.
+    document.documentElement.dataset.studyBlender = '';
     const root = gltf.scene;
     scene.add(root);
     let glCam = null;
@@ -58,12 +60,29 @@ export const studyBlenderModule = {
             // AgX (applied in the output pass) pulls a bright emissive toward white, so the lit shade is a deep orange glow at
             // moderate strength, aimed at Blender's rendered shade (sRGB ≈ 226/134/76 at night), times the baked glow pattern.
             mat.color.setRGB(0, 0, 0);
-            mat.emissive.setRGB(1, .2, .03); mat.emissiveIntensity = (q.get('shk') ?? 2.4) * Math.min(1, lamp / 1.9);
+            // r09: stronger than r08 (2.4; AgX compresses, so the nominal factor is 12 with a pleat curve), and two tones keyed on the baked glow: the bright middle of each pleat
+            // reads warm white, the dimmer pleat edges and rim stay warm orange. Dusk is held near night so the shade beats the wall.
+            mat.emissive.setRGB(1, 1, 1); mat.emissiveIntensity = +(q.get('shk') ?? 12) * Math.min(1, .35 + lamp / 1.9);
+            mat.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>',
+              `#ifdef USE_EMISSIVEMAP
+                float shG = texture2D(emissiveMap, vEmissiveMapUv).r;
+                totalEmissiveRadiance *= pow(shG, 2.) * mix(vec3(1., .2, .02), vec3(1., .66, .36), smoothstep(.6, 1., shG));
+              #endif`); };
+            mat.customProgramCacheKey = () => 'shade-r09';
           }
         } else {
           mat.lightMap = tex; mat.lightMapIntensity = LM_SCALE * (q.get("lmk") ?? setup.periods[period].lm ?? 1);
           // Room shell: Blender culls the walls' outer faces (back wall runs past the window corner); glTF exports them double-sided.
           if (/^(painted_plaster_wall|wood_cabinet_worn_long|Wainscot)/.test(mat.name)) mat.side = T.FrontSide;
+          // r09: at night only the pool under the lamp should stay lit; the plaster takes a per-period factor (scene.json `wall`).
+          if (/^painted_plaster_wall/.test(mat.name)) mat.lightMapIntensity *= +(q.get('wall') ?? setup.periods[period].wall ?? 1);
+          // r09: soften the wainscot's dark blotches: compress its light-map contrast (x^0.85) and trim it to ~0.9.
+          if (/^(wood_cabinet_worn_long|Wainscot)/.test(mat.name) || /^Wainscot/.test(node.name)) {
+            mat.lightMapIntensity *= .9 * (+(q.get('wsk') ?? 1)) * Math.sqrt(+(q.get('wall') ?? setup.periods[period].wall ?? 1));
+            mat.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('vec3 lightMapIrradiance = lightMapTexel.rgb * lightMapIntensity;',
+              'vec3 lightMapIrradiance = pow(max(lightMapTexel.rgb, vec3(1e-5)) * 8., vec3(.85)) / 8. * lightMapIntensity;'); };
+            mat.customProgramCacheKey = () => 'wainscot-r09';
+          }
           mat.envMapIntensity = /^Brass/.test(mat.name) ? setup.periods[period].env * 1.5 : 0;
           // glTF carries a pale flattened brass; use a deeper, saturated brass so the baked light reads gold rather than cream.
           if (/^BrassDark/.test(mat.name)) { mat.color.setRGB(.2, .08, .015); mat.metalness = .3; mat.roughness = .45; mat.lightMapIntensity *= .8; }
@@ -106,7 +125,7 @@ export const studyBlenderModule = {
       goto() { draw(); },
       async approach(via, job) { const d = host.motionMs(); await host.scheduler.animate(d, job, t => { host.palette.advance(t * .55); draw(); }); },
       stop() {},
-      dispose() { if (disposed) return; disposed = true; root.removeFromParent(); scene.clear(); ledger.drain(); },
+      dispose() { if (disposed) return; disposed = true; delete document.documentElement.dataset.studyBlender; root.removeFromParent(); scene.clear(); ledger.drain(); },
     };
   },
 };
