@@ -3,17 +3,18 @@ import { SPACES } from '../space-routes.js';
 // Shared with the inline bootstrap. Keep this function self-contained.
 export function realmScreen(hash, search) {
   if (new URLSearchParams(search).get('ask') === '1') return null;
-  if (!hash || hash === '#cover' || /^#\/?(?:study(?:\/now)?)?$/.test(hash)) return 'study';
+  if (/^#\/?(?:study\/)?now$/.test(hash)) return 'now';
+  if (!hash || hash === '#cover' || /^#\/?(?:study)?$/.test(hash)) return 'study';
   if (/^#\/?conservatory$/.test(hash)) return 'conservatory';
   if (/^#\/?(?:archive(?:\/wall)?|people)$/.test(hash)) return 'archive';
   if (/^#\/?magazine$/.test(hash)) return 'magazine';
   return null;
 }
 
-export const realmIds = { study: 'I-01', conservatory: 'I-08', archive: 'I-04', magazine: 'I-11' };
+export const realmIds = { study: 'I-01', now: 'I-01', conservatory: 'I-08', archive: 'I-04', magazine: 'I-11' };
 
 const contracts = [
-  ['I-01', 'study', 'study-objects', [/^$|^#(?:cover|\/?study(?:\/now)?|\/?)$/, /^#\/\?.*$/]],
+  ['I-01', 'study', 'study-objects', [/^$|^#(?:cover|\/?(?:study(?:\/now)?|now)|\/?)$/, /^#\/\?.*$/]],
   ['I-02', 'study', 'reader-article', [/^#story=(?<id>P\d{3})(?:&.*)?$/]],
   ['I-03', 'study', 'shelf-list', [/^#\/?shelf(?:\/(?:(?:bay\/(?<space>[^/?#]+))|(?<id>[^/?#]+)))?$/, /^#\/?spaces$/, /^#space=(?<space>[^&#]+)(?:&.*)?$/]],
   ['I-04', 'archive', 'wall-list', [/^#\/?(?:archive(?:\/wall)?|people)$/]],
@@ -45,8 +46,9 @@ export function resolveV18Route(hash, search = '') {
     const target = number ? '人物' + number : alias ? decode(alias) : bay?.id ?? (id ? decode(id) : null);
     const screen = realmScreen(hash, search);
     const via = ask && contract.id === 'I-01' ? 'ask' : screen ?? contract.domEntry;
+    const realm = screen === 'now' ? 'global' : contract.realm;
     const pose = contract.realm + '.overview';
-    return { realm: contract.realm, iface: contract.id, focusKey: screen ?? contract.domEntry,
+    return { realm, iface: contract.id, focusKey: screen ?? contract.domEntry,
       route: hash, pose, via, screen, target,
       mode: /^#\/?fragments$/.test(hash) ? 'scattered' : undefined };
   }

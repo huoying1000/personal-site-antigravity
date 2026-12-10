@@ -1,0 +1,275 @@
+/* 20.4 /now 活字日历。复用 magazine.css 三种字与纸墨基准；不新增字体族。 */
+.v18-now {
+  --now-rule: color-mix(in srgb, var(--mag-ink) 16%, transparent);
+  --now-rule-strong: color-mix(in srgb, var(--mag-ink) 78%, transparent);
+  --now-mute: #574f45;
+  overflow-x: hidden;
+}
+
+.v18-now-sheet {
+  display: grid;
+  grid-template-columns: repeat(var(--mag-cols), minmax(0, 1fr));
+  column-gap: var(--mag-gutter);
+  align-items: start;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding-top: calc(var(--u) * 2);
+}
+
+/* 左栏：撕页活字日签 */
+.v18-now-dateblock {
+  grid-column: 1 / span 4;
+  border-top: 3px solid var(--now-rule-strong);
+  border-bottom: 1px solid var(--now-rule);
+  padding: calc(var(--u) * 2.5) 0 calc(var(--u) * 3.5);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 2.5);
+}
+
+.v18-now-perforation {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 calc(var(--u) * 2);
+  margin-top: calc(var(--u) * -1);
+}
+.v18-now-perforation span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--mag-ink) 35%, transparent);
+  background: color-mix(in srgb, var(--mag-ink) 6%, var(--mag-paper));
+}
+
+.v18-now-cal-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: calc(var(--u) * 2);
+  padding-bottom: calc(var(--u) * 2.5);
+  border-bottom: 1px dashed color-mix(in srgb, var(--mag-ink) 26%, transparent);
+}
+
+.v18-now-daywrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.v18-now-ym {
+  font-size: 14px;
+  line-height: calc(var(--u) * 2.5);
+  color: var(--now-mute);
+  letter-spacing: .08em;
+}
+
+.v18-now-day {
+  font-size: clamp(72px, 7.6vw, 112px);
+  line-height: .88;
+  font-weight: 500;
+  color: var(--mag-ink);
+  letter-spacing: -.04em;
+}
+
+.v18-now-daymeta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: calc(var(--u) * 1);
+  text-align: right;
+}
+
+.v18-now-stamp {
+  display: inline-block;
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: .16em;
+  padding: 3px 8px 3px 10px;
+  border: 1.5px solid var(--mag-accent-ink);
+  color: var(--mag-accent-ink);
+}
+
+.v18-now-weekday {
+  font-size: 14px;
+  line-height: calc(var(--u) * 2.5);
+  color: var(--now-mute);
+  letter-spacing: .06em;
+}
+
+.v18-now h1 {
+  margin: calc(var(--u) * .5) 0 0;
+  font: 400 clamp(44px, 4.4vw, 64px)/1.05 var(--mag-display);
+  letter-spacing: .06em;
+}
+
+.v18-now-intro {
+  margin: 0;
+  font-size: 15px;
+  line-height: calc(var(--u) * 3.5);
+  color: var(--now-mute);
+}
+
+.v18-now-count {
+  margin: 0;
+  font-size: 13px;
+  line-height: calc(var(--u) * 3);
+  color: var(--now-mute);
+  letter-spacing: .04em;
+}
+
+.v18-now-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: calc(var(--u) * 2.5);
+  padding-top: calc(var(--u) * 1);
+}
+
+.v18-now-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  font-size: 15px;
+  color: var(--mag-accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 1.5px;
+}
+
+/* 右栏：活字近况账页 */
+.v18-now-ledger {
+  grid-column: 6 / span 7;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 3);
+}
+
+.v18-now-lead {
+  border-top: 2px solid var(--mag-accent-ink);
+  border-bottom: 1px solid var(--now-rule);
+  padding: calc(var(--u) * 2.5) 0 calc(var(--u) * 3);
+}
+
+.v18-now-lead a {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: calc(var(--u) * 1.25);
+  min-height: 44px;
+}
+
+.v18-now-lead-title {
+  font: 400 clamp(26px, 2.8vw, 38px)/1.28 var(--mag-display);
+  letter-spacing: .02em;
+  color: var(--mag-ink);
+  text-wrap: pretty;
+}
+
+.v18-now-lead a:hover .v18-now-lead-title,
+.v18-now-item a:hover .v18-now-item-title {
+  text-decoration: underline;
+  text-decoration-color: var(--mag-accent-ink);
+  text-underline-offset: 6px;
+}
+
+.v18-now-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: calc(var(--u) * 1.5);
+  font-size: 13px;
+  line-height: calc(var(--u) * 3);
+  color: var(--now-mute);
+}
+
+.v18-now-badge {
+  color: var(--mag-accent-ink);
+  letter-spacing: .08em;
+}
+
+.v18-now-line {
+  font-size: 16px;
+  line-height: calc(var(--u) * 3.5);
+  color: var(--now-mute);
+}
+
+.v18-now-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.v18-now-item {
+  border-bottom: 1px solid var(--now-rule);
+}
+
+.v18-now-item a {
+  display: grid;
+  grid-template-columns: 3.5ch minmax(0, 1fr);
+  column-gap: calc(var(--u) * 2);
+  align-items: baseline;
+  min-height: 48px;
+  padding: calc(var(--u) * 2.25) 0;
+}
+
+.v18-now-index {
+  font-size: 14px;
+  line-height: calc(var(--u) * 3.5);
+  color: var(--mag-accent-ink);
+}
+
+.v18-now-body {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * .75);
+  min-width: 0;
+}
+
+.v18-now-item-title {
+  font-size: 19px;
+  line-height: calc(var(--u) * 3.5);
+  color: var(--mag-ink);
+  text-wrap: pretty;
+}
+
+@media (max-width: 960px) {
+  .v18-now-sheet {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--u) * 4);
+  }
+  .v18-now-dateblock,
+  .v18-now-ledger {
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .v18-now {
+    --mag-margin: 20px;
+    --mag-gutter: 16px;
+    padding: calc(var(--u) * 3) var(--mag-margin) calc(var(--u) * 8);
+  }
+  .v18-now-day {
+    font-size: 68px;
+  }
+  .v18-now h1 {
+    font-size: 40px;
+  }
+  .v18-now-lead-title {
+    font-size: 26px;
+  }
+  .v18-now-item a {
+    grid-template-columns: 2.8ch minmax(0, 1fr);
+    column-gap: calc(var(--u) * 1.5);
+    padding: calc(var(--u) * 2) 0;
+  }
+  .v18-now-item-title {
+    font-size: 18px;
+  }
+  .v18-now-line {
+    font-size: 15px;
+  }
+}
