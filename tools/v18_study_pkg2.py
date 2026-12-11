@@ -49,6 +49,11 @@ async def focused(page):
     return await page.evaluate("document.activeElement?.dataset?.focusKey || document.activeElement?.dataset?.hot || document.activeElement?.tagName")
 
 
+FLOOR = """() => [...document.querySelectorAll('a, button, [role=button], input, select, summary')].filter(e => {
+            const s = getComputedStyle(e), b = e.getBoundingClientRect(); return b.width > 0 && b.height > 0 && s.visibility !== 'hidden' && s.display !== 'none'; })
+          .map(e => { const b = e.getBoundingClientRect(); return {el: e.tagName.toLowerCase() + (e.dataset.hot ? '[hot=' + e.dataset.hot + ']' : e.dataset.coverEntry ? '[cover]' : '') + '.' + (e.className || '').toString().split(' ')[0],
+            text: (e.getAttribute('aria-label') || e.textContent || '').trim().slice(0, 14), w: Math.round(b.width * 10) / 10, h: Math.round(b.height * 10) / 10, kind: e.type || '', label: e.closest('label') ? (e.closest('label').textContent || '').trim().slice(0, 6) + ' ' + Math.round(e.closest('label').getBoundingClientRect().width) + 'x' + Math.round(e.closest('label').getBoundingClientRect().height) : ''}; })"""
+
 STATES = """() => new Promise(done => { const page = document.querySelector('.realm-page'); const rows = []; let t0 = null;
   const f = t => { const s = page.dataset.intro || ''; if (s === 'running' && t0 === null) t0 = t; rows.push([Math.round(t), s]);
     if (s === 'done' || s === 'skipped' || t > 12000) done({rows, t0, t1: t}); else requestAnimationFrame(f); }; requestAnimationFrame(f); })"""
@@ -56,7 +61,7 @@ STATES = """() => new Promise(done => { const page = document.querySelector('.re
 
 async def run(out):
     from playwright.async_api import async_playwright
-    res = {"intro": {}, "lamp": {}, "stills": {}, "floor": {}, "errors": [], "renderer": None}
+    res = {"intro": {}, "lamp": {}, "stills": {}, "floor": {}, "floorByRoute": {}, "errors": [], "renderer": None}
     shots = out / "shots"; shots.mkdir(parents=True, exist_ok=True)
     async with async_playwright() as pw:
         browser = await rig.launch(pw)
@@ -182,12 +187,21 @@ async def run(out):
         # ---------- D. floor ----------
         ctx, page = await new_page(browser, "dusk", errors=res["errors"])
         await live(page, "&intro=0" + FREEZE)
-        res["floor"] = await page.evaluate("""() => [...document.querySelectorAll('a, button, [role=button], input, select, summary')].filter(e => {
-            const s = getComputedStyle(e), b = e.getBoundingClientRect(); return b.width > 0 && b.height > 0 && s.visibility !== 'hidden' && s.display !== 'none'; })
-          .map(e => { const b = e.getBoundingClientRect(); return {el: e.tagName.toLowerCase() + (e.dataset.hot ? '[hot=' + e.dataset.hot + ']' : e.dataset.coverEntry ? '[cover]' : '') + '.' + (e.className || '').toString().split(' ')[0],
-            text: (e.getAttribute('aria-label') || e.textContent || '').trim().slice(0, 14), w: Math.round(b.width * 10) / 10, h: Math.round(b.height * 10) / 10}; })""")
+        res["floor"] = await page.evaluate(FLOOR)
         Image.open(io.BytesIO(await page.screenshot())).save(shots / "floor-1440.png")
         await ctx.close()
+        # the same measurement during the push-in (skip button present) and on the routes this package touches
+        ctx, page = await new_page(browser, "dusk", errors=res["errors"])
+        await page.goto(f"{rig.URL}?v18=1&debug=1&cover=0&intro=1{FREEZE}#/study", wait_until="load")
+        await page.wait_for_function("() => document.querySelector('.realm-page')?.dataset.intro === 'running'", timeout=40000)
+        res["floorByRoute"] = {"study-intro": await page.evaluate(FLOOR)}
+        await ctx.close()
+        for route in ("#/now", "#/magazine"):
+            ctx, page = await new_page(browser, "dusk", errors=res["errors"])
+            await page.goto(f"{rig.URL}?v18=1&debug=1&cover=0{route}", wait_until="load")
+            await page.wait_for_selector(".v18-magazine", timeout=20000); await page.wait_for_timeout(800)
+            res["floorByRoute"][route] = await page.evaluate(FLOOR)
+            await ctx.close()
         await browser.close()
     return res
 
@@ -214,8 +228,14 @@ def judge(res):
         hot = k.split("/")[0]
         add(f"静物 {k}：打开路由并返回原位置焦点", v["hash"].startswith({"magazine": "#/magazine", "calendar": "#/now"}.get(hot, "#/content/")) and v["backHash"].startswith("#/study") and v["activeIsHotspot"] == hot,
             f"{v['hash']} → back {v['backHash']}，焦点 {v['focus']}")
+    EXEMPT = lambda f: f["el"].startswith("input") and f["w"] == 36 and f["h"] == 41   # the three desktop controls the author exempted
     small = [f for f in res["floor"] if min(f["w"], f["h"]) < 44]
-    add("地板：首屏可点元素逐个量尺寸（报告低于 44 的）", True, json.dumps(small, ensure_ascii=False))
+    others = [f for f in small if not EXEMPT(f)]
+    add("地板：书房首屏所有点按目标 ≥44 px，仅 3 个 36×41 控件（作者豁免，仅电脑端）", len(small) == 3 and not others,
+        "低于 44 的：" + json.dumps(small, ensure_ascii=False))
+    for route, items in res["floorByRoute"].items():
+        low = [f for f in items if min(f["w"], f["h"]) < 44 and not EXEMPT(f)]
+        add(f"地板：{route} 全部点按目标 ≥44 px（共 {len(items)} 个）", not low, json.dumps(low, ensure_ascii=False))
     add("控制台无 error/warning", not res["errors"], json.dumps(res["errors"][:5], ensure_ascii=False))
     return rows
 
