@@ -5,7 +5,7 @@ import realmLabels from './theme/realm-labels.json';
 import realmCaptions from '../content-packs/captions.en.json';
 import { realmIds, realmScreen, resolveV18Route } from './realms/v18-routes.mjs';
 import adjacentRoom from './scene/assets/room-c2.glb?url';
-import {studyC, studyCModel, studyCScene, studyFit, studyImages, studyModel, studyViews} from './realms/temp/study-assets.mjs';
+import {blenderModel, blenderScene, blenderLightmap, studyBlender, studyC, studyCModel, studyCScene, studyFit, studyImages, studyModel, studyPhone, studyViews} from './realms/temp/study-assets.mjs';
 
 const v18 = new URLSearchParams(location.search).get('v18') === '1';
 const currentScreen = () => realmScreen(location.hash, location.search);
@@ -48,7 +48,7 @@ async function mountHost(ports) {
   const hostModule = import('./realms/host/realm-host.mjs');
   if (preloadStudy(ports.canvas)) {
     void import('./realms/host/browser-graphics.mjs').catch(() => {});
-    void (studyC() ? import('./realms/study-c/study-c.realm.mjs') : import('./realms/temp/v17-desk.realm.mjs')).catch(() => {});
+    void (studyBlender() ? import('./realms/study-blender/study-blender.realm.mjs') : studyC() ? import('./realms/study-c/study-c.realm.mjs') : import('./realms/temp/v17-desk.realm.mjs')).catch(() => {});
   }
   const { mountBrowserHost } = await hostModule;
   return mountBrowserHost({ ...ports, markGPU });
@@ -58,10 +58,11 @@ function preloadStudy(canvas) {
   const connection = navigator.connection;
   const grade = new URLSearchParams(location.search).get('grade');
   if (currentScreen() !== 'study' || grade === 'read' || connection?.saveData ||
-      connection?.effectiveType !== '4g') return;
+      connection?.effectiveType !== '4g' || (studyBlender() && studyPhone())) return;
   try { if (!grade && localStorage.getItem('v18:tier:1') === 'read') return; } catch { /* Storage is optional. */ }
   const period = document.documentElement.dataset.period;
-  const urls = studyC() ? [studyCModel, studyCScene] : [studyModel, studyViews, ...studyImages(period, studyFit(canvas))];
+  const urls = studyBlender() ? [blenderModel, blenderScene, blenderLightmap(new URLSearchParams(location.search).get('lp') ?? period)] :
+    studyC() ? [studyCModel, studyCScene] : [studyModel, studyViews, ...studyImages(period, studyFit(canvas))];
   for (const url of urls) {
     const link = document.createElement('link');
     link.rel = 'preload'; link.as = 'fetch'; link.crossOrigin = 'anonymous';

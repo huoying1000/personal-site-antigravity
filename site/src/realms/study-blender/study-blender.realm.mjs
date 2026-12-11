@@ -2,14 +2,17 @@ import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {KTX2Loader} from 'three/addons/loaders/KTX2Loader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+import {FX, parseEffects, createSteam, createClock, createCalendar} from './effects.mjs';
+import {HOTSPOTS, projectRect, sameRect} from './hotspots.mjs';
 
-// Trial (not merged): the Blender-made study main view, desktop only (phones are sent to the magazine by the host).
+// The Blender-made study main view (desktop default; phones are sent to the magazine by the host).
 // Geometry and textures come from one GLB exported by Blender (table, plaster, wainscot and frame maps are KTX2/Basis);
 // lighting is a baked diffuse light map per period (TEXCOORD_1, 4096², OIDN-denoised), stored sRGB-encoded as L / range
 // in a WebP, so lightMapIntensity = range · π (three's Lambert divides by π). No contrast or saturation is baked in:
 // the look comes from the tone curve below, sampled from Blender's own AgX "Medium High Contrast" view (OCIO, 4.5.17).
 const base = import.meta.env?.BASE_URL ?? './';
 export const blenderBase = base + 'v18/study-blender/';
+const FRAME_LIFT = .03; // the star-chart frame rises 3 cm, clear of the lamp shade
 const NO_LM = /^potted_plant_01_(leaves|pebbles|stem)/;
 // Blender scene exposure (+0.35 EV) and its AgX + Medium High Contrast grey response, re-expressed on three's AgX log axis
 // (log2 range −12.47…+4.03), as the per-channel curve between the AgX inset and outset matrices (r10/agxlut.py).
@@ -36,6 +39,28 @@ vec3 CustomToneMapping( vec3 color ) {
   color = pow(max(vec3(0.), color), vec3(2.2));
   return clamp(LINEAR_REC2020_TO_LINEAR_SRGB * color, 0., 1.);
 }`);
+}
+
+// Window light breathes: the sun patches of a baked light map are modulated a few percent along a slow travelling wave, as if
+// cloud and leaves passed the window. Only texels that are bright in the map (sun / lamp pool) move; shade and unlit texels do not.
+// It is a brightness drift, not a moving edge: baked shadows cannot slide. Amplitude is per period (0 at night); uniform shared by all room materials.
+const shimmerUniform = {value: new T.Vector2(0, 0)};
+function withShimmer(mat) {
+  if (mat.userData.shimmer) return;
+  mat.userData.shimmer = true;
+  const previous = mat.onBeforeCompile;
+  mat.onBeforeCompile = (shader, renderer) => {
+    previous?.(shader, renderer);
+    shader.uniforms.uShimmer = shimmerUniform;
+    shader.fragmentShader = shader.fragmentShader.replace('void main() {', 'uniform vec2 uShimmer;
+void main() {')
+      .replace('#include <lights_fragment_maps>', T.ShaderChunk.lights_fragment_maps.replace(
+        'vec3 lightMapIrradiance = lightMapTexel.rgb * lightMapIntensity;',
+        `float shLum = dot(lightMapTexel.rgb, vec3(.2126, .7152, .0722));
+        float shWave = .6 * sin(uShimmer.y + vLightMapUv.x * 21. + vLightMapUv.y * 13.) + .4 * sin(uShimmer.y * .61 - vLightMapUv.x * 9. + vLightMapUv.y * 27.);
+        vec3 lightMapIrradiance = lightMapTexel.rgb * lightMapIntensity * (1. + uShimmer.x * shWave * smoothstep(.12, .45, shLum));`));
+  };
+  mat.customProgramCacheKey = () => (mat.userData.progKey ?? '') + 'shimmer-r11';
 }
 
 // A soft warm halo under the shade (additive sprite), so the lit lamp reads as a light source without a bloom pass.
@@ -68,11 +93,15 @@ export const studyBlenderModule = {
     document.documentElement.dataset.studyBlender = '';
     const root = gltf.scene;
     scene.add(root);
-    let glCam = null, shade = null, ktxCount = 0;
+    let glCam = null, shade = null, ktxCount = 0, wall = null;
+    const frame = root.getObjectByName('hanging_picture_frame_02');
+    if (frame) frame.position.y += FRAME_LIFT;
+    root.updateMatrixWorld(true);
     const brass = [];
     root.traverse(node => {
       if (node.isCamera && !glCam) glCam = node;
       if (!node.isMesh) return;
+      if (node.name === 'WallBack') wall = node;
       if (q.get('hide') && new RegExp(q.get('hide')).test(node.name)) node.visible = false;
       ledger.track('geometry', node.geometry);
       for (const mat of [].concat(node.material)) {
@@ -91,6 +120,8 @@ export const studyBlenderModule = {
           mat.emissive = new T.Color(1, .82, .6); mat.emissiveIntensity = +(q.get('win') ?? P.win ?? 1.6);
         } else if (/^Lamp(Shade|Bulb)/.test(node.name)) {
           const bulb = /Bulb/.test(node.name), lamp = P.lamp;
+          // r11: the blue channel of the lit shade comes down 12 % at full lamp (night), proportionally less when the lamp is dimmer.
+          const shadeBlue = 1 - .12 * Math.min(1, lamp / 1.9);
           if (!bulb) shade = node;
           mat.lightMap = lamp > 0 && !bulb ? null : tex; mat.lightMapIntensity = LM;
           mat.emissive = bulb ? new T.Color(1, .75, .45) : new T.Color(1, .26, .04);
@@ -103,9 +134,9 @@ export const studyBlenderModule = {
             mat.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>',
               `#ifdef USE_EMISSIVEMAP
                 float shG = texture2D(emissiveMap, vEmissiveMapUv).r;
-                totalEmissiveRadiance *= pow(shG, 2.) * mix(vec3(1., .22, .03), vec3(1., .68, .40), smoothstep(.55, 1., shG));
+                totalEmissiveRadiance *= pow(shG, 2.) * mix(vec3(1., .22, .03), vec3(1., .68, .40), smoothstep(.55, 1., shG)) * vec3(1., 1., ${shadeBlue.toFixed(3)});
               #endif`); };
-            mat.customProgramCacheKey = () => 'shade-r10';
+            mat.customProgramCacheKey = () => 'shade-r11-' + shadeBlue.toFixed(3);
           }
         } else if (/^Brass/.test(mat.name)) {
           // Real metal: no diffuse, so no light map; it reflects the study itself (captured below from the lamp base).
@@ -115,6 +146,7 @@ export const studyBlenderModule = {
           brass.push({node, mat});
         } else {
           mat.lightMap = tex; mat.lightMapIntensity = LM; mat.envMapIntensity = 0;
+          if (P.shimmer) withShimmer(mat);
           // Room shell: Blender culls the walls' outer faces; glTF exports them double-sided.
           if (/^(painted_plaster_wall|wood_cabinet_worn_long|Wainscot)/.test(mat.name)) mat.side = T.FrontSide;
         }
@@ -156,9 +188,47 @@ export const studyBlenderModule = {
       root.traverse(o => { if (o.isMesh && /wooden_table_02|painted_plaster|Wainscot|frame/i.test(o.name + [].concat(o.material)[0].name)) { const m = [].concat(o.material)[0]; console.log('LMDEBUG2', o.name, m.name, 'map', m.map?.isCompressedTexture, m.map?.colorSpace, m.map?.format, 'nm', m.normalMap?.colorSpace, m.color.getHexString(), 'rough', m.roughness, 'metal', m.metalness); } });
       console.log('LMDEBUG meshes', n, 'uv1', u, 'faces', Math.round(faces), 'ktx2 textures', ktxCount, 'lm', tex.image?.width, 'period', period, 'LM', LM, 'lmr', P.lmr);
     }
+    // ---- props and small motion: wall calendar and clock (lit by the wall's own light-map texels), tea steam, window light ----
+    const restricted = () => host.tier === 'lite' || host.tier === 'read' || !!navigator.connection?.saveData;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const fx = parseEffects(globalThis.location?.search, {reduced, restricted: restricted()});
+    const steam = fx.steam !== 'off' ? createSteam(ledger) : null;
+    if (steam) { steam.uniforms.uOpacity.value *= Math.min(1, .45 + P.env * 1.3); scene.add(steam.points); }
+    const clock = fx.clock !== 'off' && wall ? createClock(ledger, wall, tex, LM) : null;
+    if (clock) { scene.add(clock.mesh); clock.update(new Date(), fx.clockLive); }
+    const calendar = wall ? createCalendar(ledger, wall, tex, LM, new Date()) : null;
+    if (calendar) { calendar.mesh.layers.enableAll(); scene.add(calendar.mesh); }
+    const shimmerLive = !!P.shimmer && !reduced && q.get('drift') !== '0';
+    shimmerUniform.value.set(P.shimmer ?? 0, 0);
+    let beat = 0;
     const camera = new T.PerspectiveCamera(30, 1, .03, 30);
     const shadowKey = new T.DirectionalLight();
     let disposed = false;
+    // Hotspots: real buttons over the canvas (keyboard + pointer), one per object, grown to 44 css px.
+    const page = host.canvas.closest('.realm-page') ?? host.canvas.parentElement;
+    const hot = document.createElement('div'); hot.className = 'study-hot';
+    const worldBoxes = new Map();
+    for (const spec of HOTSPOTS) {
+      const box = new T.Box3();
+      for (const name of spec.nodes) { const n = scene.getObjectByName(name); if (n) box.expandByObject(n); }
+      if (box.isEmpty()) continue;
+      worldBoxes.set(spec.id, box);
+      const button = document.createElement('button');
+      button.type = 'button'; button.className = 'study-hot-btn'; button.dataset.hot = spec.id; button.dataset.focusKey = 'hot-' + spec.id;
+      button.setAttribute('aria-label', spec.label);
+      button.addEventListener('click', () => window.dispatchEvent(new CustomEvent('v18:visit', {detail: {id: spec.route, key: 'hot-' + spec.id}})));
+      hot.append(button);
+    }
+    page.append(hot);
+    const hotRects = new Map();
+    function placeHotspots(width, height) {
+      for (const button of hot.children) {
+        const rect = projectRect(worldBoxes.get(button.dataset.hot), camera, width, height);
+        if (sameRect(rect, hotRects.get(button))) continue;
+        hotRects.set(button, rect);
+        Object.assign(button.style, {left: rect.left + 'px', top: rect.top + 'px', width: rect.width + 'px', height: rect.height + 'px'});
+      }
+    }
     const prevToneMapping = renderer.toneMapping;
     const baseFov = glCam ? glCam.fov : 30, baseAspect = glCam ? glCam.aspect || 1.6 : 1.6;
     function render() {
@@ -171,16 +241,28 @@ export const studyBlenderModule = {
       const hTan = Math.tan(T.MathUtils.degToRad(baseFov) / 2) * baseAspect;
       camera.fov = T.MathUtils.radToDeg(2 * Math.atan(hTan / aspect));
       camera.aspect = aspect; camera.updateProjectionMatrix();
+      if (steam) { steam.uniforms.uTime.value = fx.steamLive && !restricted() ? performance.now() / 1000 : FX.steam.stillTime;
+        steam.uniforms.uPx.value = height * Math.min(globalThis.devicePixelRatio || 1, 2) * .5 * camera.projectionMatrix.elements[5]; }
+      shimmerUniform.value.y = shimmerLive && !restricted() ? performance.now() / 1000 * .5 : 0;
       host.pipeline.render(scene, camera, shadowKey, width, height);
+      placeHotspots(width, height);
       return canvas;
     }
     function draw() { if (disposed) return; return host.monitor.measure(render); }
+    // The host draws on demand: one heartbeat redraws what moves (200 ms with live steam, else 500 ms with the window light, else 1 s for the clock).
+    if (shimmerLive || fx.steamLive || fx.clockLive) {
+      beat = setInterval(() => {
+        if (disposed || document.hidden || host.active?.id !== 'study' || restricted()) return;
+        const changed = clock && fx.clockLive ? clock.update(new Date(), true) : false;
+        if (fx.steamLive || shimmerLive || changed) draw();
+      }, fx.steamLive ? 200 : shimmerLive ? 500 : 1000);
+    }
     return {id: 'study', root, camera, scene, draw, focusKey: 'study', fgNodes: [],
       goto() { draw(); },
       async approach(via, job) { const d = host.motionMs(); await host.scheduler.animate(d, job, t => { host.palette.advance(t * .55); draw(); }); },
       stop() {},
       dispose() {
-        if (disposed) return; disposed = true;
+        if (disposed) return; disposed = true; clearInterval(beat); hot.remove(); shimmerUniform.value.set(0, 0);
         if (host.renderer) host.renderer.toneMapping = prevToneMapping === T.CustomToneMapping ? T.AgXToneMapping : prevToneMapping;
         delete document.documentElement.dataset.studyBlender; root.removeFromParent(); scene.clear(); ledger.drain();
       },
