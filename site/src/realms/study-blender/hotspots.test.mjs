@@ -13,11 +13,12 @@ const nodeNames = new Set(JSON.parse(glb.subarray(20, 20 + glb.readUInt32LE(12))
 test('hotspot table: unique ids, every route is a room or an existing content piece, every id has an aria-label in scene.json', () => {
   assert.equal(new Set(HOTSPOTS.map(h => h.id)).size, HOTSPOTS.length);
   for (const h of HOTSPOTS) {
+    if (h.toggle) { assert.equal(h.route, undefined); continue; }
     assert.ok(['magazine', 'now'].includes(h.route) || (h.route.startsWith('content/') && pieces.includes(h.route.slice(8))), h.id + ' route ' + h.route);
     assert.ok(scene.text.labels[h.id]?.length > 3, h.id + ' label');
   }
   assert.deepEqual(HOTSPOTS.filter(h => h.route === 'magazine' || h.route === 'now').map(h => h.id), ['magazine', 'calendar']);
-  assert.ok(HOTSPOTS.filter(h => h.route.startsWith('content/')).length >= 3, 'at least three still lifes lead into content');
+  assert.ok(HOTSPOTS.filter(h => h.route?.startsWith('content/')).length >= 3, 'at least three still lifes lead into content');
 });
 
 test('every hotspot node exists in the GLB (the calendar is added by the realm)', () => {

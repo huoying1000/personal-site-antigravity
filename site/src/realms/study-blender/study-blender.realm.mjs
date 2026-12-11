@@ -4,6 +4,7 @@ import {KTX2Loader} from 'three/addons/loaders/KTX2Loader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {FX, parseEffects, createSteam, createClock, createCalendar} from './effects.mjs';
 import {HOTSPOTS, projectPoints, sameRect, worldPoints} from './hotspots.mjs';
+import {LAMP, lampLevel, INTRO, introOffset, introEligible, lampDefaultOn, lampRef, poolWeights, POOL} from './interact.mjs';
 
 // The Blender-made study main view (desktop default; phones are sent to the magazine by the host).
 // Geometry and textures come from one GLB exported by Blender (table, plaster, wainscot and frame maps are KTX2/Basis);
@@ -45,21 +46,34 @@ vec3 CustomToneMapping( vec3 color ) {
 // cloud and leaves passed the window. Only texels that are bright in the map (sun / lamp pool) move; shade and unlit texels do not.
 // It is a brightness drift, not a moving edge: baked shadows cannot slide. Amplitude is per period (0 at night); uniform shared by all room materials.
 const shimmerUniform = {value: new T.Vector2(0, 0)};
-function withShimmer(mat) {
-  if (mat.userData.shimmer) return;
-  mat.userData.shimmer = true;
+// Lamp pool: the lamp's reach over a baked room. uPool = (cut, add, radius, core); uLampPos = shade centre. A lamp that is lit in its
+// period has its pool in the light map, so switching it off cuts the map near the shade (cut). A lamp that is dark in its period
+// (morning, noon) gets a warm pool added (add). Both use the same falloff and are weighted per frame by the switch level.
+const lampPoolUniform = {value: new T.Vector4(0, 0, POOL.radius, POOL.core)};
+const lampPosUniform = {value: new T.Vector3(0, 0, 0)};
+function withRoomLight(mat) {
+  if (mat.userData.roomLight) return;
+  mat.userData.roomLight = true;
   const previous = mat.onBeforeCompile;
   mat.onBeforeCompile = (shader, renderer) => {
     previous?.(shader, renderer);
     shader.uniforms.uShimmer = shimmerUniform;
-    shader.fragmentShader = shader.fragmentShader.replace('void main() {', 'uniform vec2 uShimmer;\nvoid main() {')
+    shader.uniforms.uPool = lampPoolUniform;
+    shader.uniforms.uLampPos = lampPosUniform;
+    shader.vertexShader = shader.vertexShader.replace('void main() {', 'varying vec3 vRoomWP;\nvoid main() {')
+      .replace('#include <project_vertex>', '#include <project_vertex>\n  vRoomWP = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+    shader.fragmentShader = shader.fragmentShader.replace('void main() {', 'uniform vec2 uShimmer;\nuniform vec4 uPool;\nuniform vec3 uLampPos;\nvarying vec3 vRoomWP;\nvoid main() {')
       .replace('#include <lights_fragment_maps>', T.ShaderChunk.lights_fragment_maps.replace(
         'vec3 lightMapIrradiance = lightMapTexel.rgb * lightMapIntensity;',
         `float shLum = dot(lightMapTexel.rgb, vec3(.2126, .7152, .0722));
         float shWave = .6 * sin(uShimmer.y + vLightMapUv.x * 21. + vLightMapUv.y * 13.) + .4 * sin(uShimmer.y * .61 - vLightMapUv.x * 9. + vLightMapUv.y * 27.);
-        vec3 lightMapIrradiance = lightMapTexel.rgb * lightMapIntensity * (1. + uShimmer.x * shWave * smoothstep(.12, .45, shLum));`));
+        vec3 lightMapIrradiance = lightMapTexel.rgb * lightMapIntensity * (1. + uShimmer.x * shWave * smoothstep(.12, .45, shLum));
+        float poolD = distance(vRoomWP, uLampPos);
+        float poolX = max(0., 1. - poolD / uPool.z);
+        float poolF = poolX * poolX / (1. + (poolD / uPool.w) * (poolD / uPool.w));
+        lightMapIrradiance = lightMapIrradiance * (1. - uPool.x * poolF) + vec3(1., .62, .30) * (uPool.y * poolF);`));
   };
-  mat.customProgramCacheKey = () => (mat.userData.progKey ?? '') + 'shimmer-r11';
+  mat.customProgramCacheKey = () => (mat.userData.progKey ?? '') + 'room-r12';
 }
 
 // A soft warm halo under the shade (additive sprite), so the lit lamp reads as a light source without a bloom pass.
@@ -72,6 +86,8 @@ function glowSprite(ledger) {
   const mat = ledger.track('material', new T.SpriteMaterial({map, color: new T.Color(1, .55, .25), blending: T.AdditiveBlending, depthWrite: false, transparent: true}));
   return new T.Sprite(mat);
 }
+
+let introSpent = false; // the push-in plays at most once per page life
 
 export const studyBlenderModule = {
   async mount(bytes, pose, signal, {ledger, host}) {
@@ -93,6 +109,7 @@ export const studyBlenderModule = {
     const root = gltf.scene;
     scene.add(root);
     let glCam = null, shade = null, ktxCount = 0, wall = null;
+    const lampShade = [], lampBulb = [];
     const frame = root.getObjectByName('hanging_picture_frame_02');
     if (frame) frame.position.y += FRAME_LIFT;
     root.updateMatrixWorld(true);
@@ -118,25 +135,25 @@ export const studyBlenderModule = {
           mat.lightMap = null; mat.map = null; mat.color.setRGB(0, 0, 0); mat.metalness = 0; mat.roughness = 1;
           mat.emissive = new T.Color(1, .82, .6); mat.emissiveIntensity = +(q.get('win') ?? P.win ?? 1.6);
         } else if (/^Lamp(Shade|Bulb)/.test(node.name)) {
-          const bulb = /Bulb/.test(node.name), lamp = P.lamp;
-          // r11: the blue channel of the lit shade comes down 12 % at full lamp (night), proportionally less when the lamp is dimmer.
-          const shadeBlue = 1 - .12 * Math.min(1, lamp / 1.9);
+          // Both the lit and the dark shade stay in one material: diffuse (baked) fades out as the switch level rises while the
+          // shade's own glow (night bake, 1024²) fades in, so the lamp can be switched either way in any period.
+          const bulb = /Bulb/.test(node.name), ref = lampRef(P);
           if (!bulb) shade = node;
-          mat.lightMap = lamp > 0 && !bulb ? null : tex; mat.lightMapIntensity = LM;
-          mat.emissive = bulb ? new T.Color(1, .75, .45) : new T.Color(1, .26, .04);
-          mat.emissiveIntensity = lamp * (bulb ? 3 : 2.2);
-          if (!bulb && lamp > 0) {
-            // Lit shade: transmitted light is not in a diffuse bake, so Blender bakes the shade's own glow (night, combined,
-            // 1024²) into its emissive map. Pleat centres read warm white, pleat edges and rim warm orange.
-            mat.color.setRGB(0, 0, 0); mat.emissive.setRGB(1, 1, 1);
-            mat.emissiveIntensity = +(q.get('shk') ?? setup.shade ?? 6) * Math.min(1, .4 + lamp / 1.9);
+          mat.lightMap = tex; mat.lightMapIntensity = LM;
+          mat.userData.base = {color: mat.color.clone()};
+          if (bulb) mat.emissive = new T.Color(1, .75, .45);
+          else {
+            mat.emissive = new T.Color(1, 1, 1);
+            // r11: the blue channel of the lit shade comes down 12 % at full lamp (night), proportionally less when the lamp is dimmer.
+            const shadeBlue = 1 - .12 * Math.min(1, ref / 1.9);
             mat.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>',
               `#ifdef USE_EMISSIVEMAP
                 float shG = texture2D(emissiveMap, vEmissiveMapUv).r;
                 totalEmissiveRadiance *= pow(shG, 2.) * mix(vec3(1., .22, .03), vec3(1., .68, .40), smoothstep(.55, 1., shG)) * vec3(1., 1., ${shadeBlue.toFixed(3)});
               #endif`); };
-            mat.customProgramCacheKey = () => 'shade-r11-' + shadeBlue.toFixed(3);
+            mat.customProgramCacheKey = () => 'shade-r12-' + shadeBlue.toFixed(3);
           }
+          (bulb ? lampBulb : lampShade).push(mat);
         } else if (/^Brass/.test(mat.name)) {
           // Real metal: no diffuse, so no light map; it reflects the study itself (captured below from the lamp base).
           const dark = /^BrassDark/.test(mat.name);
@@ -145,7 +162,7 @@ export const studyBlenderModule = {
           brass.push({node, mat});
         } else {
           mat.lightMap = tex; mat.lightMapIntensity = LM; mat.envMapIntensity = 0;
-          if (P.shimmer) withShimmer(mat);
+          withRoomLight(mat);
           // Room shell: Blender culls the walls' outer faces; glTF exports them double-sided.
           if (/^(painted_plaster_wall|wood_cabinet_worn_long|Wainscot)/.test(mat.name)) mat.side = T.FrontSide;
         }
@@ -154,12 +171,14 @@ export const studyBlenderModule = {
       }
     });
     let glow = null;
-    if (shade && P.lamp > 0) {
+    if (shade) {
       const box = new T.Box3().setFromObject(shade), c = box.getCenter(new T.Vector3()), s = box.getSize(new T.Vector3());
       glow = glowSprite(ledger);
       glow.position.set(c.x, box.min.y + s.y * .15, c.z);
       glow.scale.setScalar(Math.max(s.x, s.z) * 2.4);
-      glow.material.opacity = +(q.get('glow') ?? setup.glow ?? .22) * Math.min(1, P.lamp / 1.9);
+      glow.userData.base = +(q.get('glow') ?? setup.glow ?? .22) * Math.min(1, lampRef(P) / 1.9);
+      glow.material.opacity = 0;
+      lampPosUniform.value.set(c.x, c.y, c.z);
       glow.renderOrder = 2;
       scene.add(glow);
     }
@@ -203,8 +222,41 @@ export const studyBlenderModule = {
     const camera = new T.PerspectiveCamera(30, 1, .03, 30);
     const shadowKey = new T.DirectionalLight();
     let disposed = false;
-    // Hotspots: real buttons over the canvas (keyboard + pointer), one per object, grown to 44 css px.
+    // ---- lamp switch (not saved: every visit starts from the period's own lamp) ----
+    const lampDefault = lampDefaultOn(P);
+    let lampOn = lampDefault, lampRaf = 0, lampLevelNow = lampDefault ? 1 : 0, back = 0, rise = 0, introRaf = 0, introState = 'off';
+    function setLamp(level) {
+      lampLevelNow = level;
+      const lit = Math.min(1, Math.max(0, level)), ref = lampRef(P);
+      const shadeK = +(q.get('shk') ?? setup.shade ?? 6) * Math.min(1, .4 + ref / 1.9);
+      for (const m of lampShade) { m.color.copy(m.userData.base.color).multiplyScalar(1 - lit); m.emissiveIntensity = shadeK * level; }
+      for (const m of lampBulb) m.emissiveIntensity = ref * 3 * level;
+      if (glow) glow.material.opacity = glow.userData.base * level;
+      const w = poolWeights(P, level);
+      lampPoolUniform.value.x = w.cut; lampPoolUniform.value.y = w.add;
+    }
+    setLamp(lampLevelNow);
     const page = host.canvas.closest('.realm-page') ?? host.canvas.parentElement;
+    page.dataset.lamp = lampOn ? 'on' : 'off';
+    function toggleLamp() {
+      lampOn = !lampOn;
+      cancelAnimationFrame(lampRaf);
+      for (const b of hot.querySelectorAll('[data-hot=lamp]')) b.setAttribute('aria-pressed', String(lampOn));
+      page.dataset.lamp = lampOn ? 'on' : 'off';
+      const from = lampLevelNow, to = lampOn ? 1 : 0, t0 = performance.now(), ms = lampOn ? LAMP.onMs : LAMP.offMs;
+      if (reduced) { setLamp(to); draw(); return; }
+      const step = now => {
+        if (disposed) return;
+        const t = Math.min(1, (now - t0) / ms);
+        // the eased 0..1 of the study-c curve, mapped between where the lamp was and where it goes (overshoot only when lighting)
+        const k = lampLevel(to === 1, t);
+        setLamp(to === 1 ? from + (1 - from) * Math.min(k, 1) + (k > 1 ? k - 1 : 0) : from * k);
+        draw();
+        if (t < 1) lampRaf = requestAnimationFrame(step); else setLamp(to), draw();
+      };
+      lampRaf = requestAnimationFrame(step);
+    }
+    // Hotspots: real buttons over the canvas (keyboard + pointer), one per object, grown to 44 css px.
     const hot = document.createElement('div'); hot.className = 'study-hot';
     const hotPoints = new Map();
     for (const spec of HOTSPOTS) {
@@ -212,15 +264,74 @@ export const studyBlenderModule = {
       if (!points.length) continue;
       hotPoints.set(spec.id, points);
       const button = document.createElement('button');
-      button.type = 'button'; button.className = 'study-hot-btn'; button.dataset.hot = spec.id; button.dataset.focusKey = 'hot-' + spec.id;
+      button.type = 'button'; button.className = 'study-hot-btn'; button.dataset.hot = spec.id;
       button.setAttribute('aria-label', setup.text.labels[spec.id]);
-      button.addEventListener('click', () => window.dispatchEvent(new CustomEvent('v18:visit', {detail: {id: spec.route, key: 'hot-' + spec.id}})));
+      if (spec.toggle) button.setAttribute('aria-pressed', String(lampOn));
+      else button.dataset.focusKey = 'hot-' + spec.id;
+      button.addEventListener('click', () => {
+        if (spec.toggle) toggleLamp();
+        else window.dispatchEvent(new CustomEvent('v18:visit', {detail: {id: spec.route, key: 'hot-' + spec.id}}));
+      });
       hot.append(button);
     }
     page.append(hot);
+    // ---- first visit: push-in from far to the desk, with a skip button; revisits and reduced motion never get it ----
+    const intro = introEligible({search: globalThis.location?.search, reduced, restricted: restricted(), webdriver: !!navigator.webdriver,
+      seen: (() => { try { return !!localStorage.getItem(INTRO.key); } catch { return false; } })(), inSite: !!history.state?.v18Origin, spent: introSpent});
+    const poster = page.querySelector('[data-v18-poster]');
+    const cancels = [];
+    let skipBtn = null;
+    function endIntro(state) {
+      if (introState !== 'armed' && introState !== 'running') return;
+      introState = state; page.dataset.intro = state;
+      cancelAnimationFrame(introRaf); back = 0; rise = 0;
+      for (const c of cancels.splice(0)) c();
+      // Fade the button out instead of pulling it from the DOM inside the very pointerdown that ended the intro, so its click still lands.
+      const gone = skipBtn; skipBtn = null;
+      if (gone) { gone.classList.add('is-leaving'); gone.tabIndex = -1; setTimeout(() => gone.remove(), 240); }
+      if (!disposed) draw();
+    }
+    function playIntro() {
+      if (introState !== 'armed') return;
+      introState = 'running'; page.dataset.intro = 'running';
+      introSpent = true;
+      try { localStorage.setItem(INTRO.key, '1'); } catch { /* Storage is optional. */ }
+      const t0 = performance.now();
+      const step = now => {
+        if (disposed || introState !== 'running') return;
+        const t = (now - t0) / INTRO.ms;
+        ({back, rise} = introOffset(t)); draw();
+        if (t < 1) introRaf = requestAnimationFrame(step); else endIntro('done');
+      };
+      introRaf = requestAnimationFrame(step);
+    }
+    if (intro) {
+      introState = 'armed'; page.dataset.intro = 'armed'; ({back, rise} = introOffset(0));
+      skipBtn = document.createElement('button');
+      skipBtn.type = 'button'; skipBtn.className = 'study-skip'; skipBtn.textContent = setup.text.skip ?? '跳过';
+      skipBtn.setAttribute('aria-label', setup.text.skipLabel ?? '跳过入场镜头，直接到书桌');
+      skipBtn.addEventListener('click', () => endIntro('skipped'));
+      hot.append(skipBtn); // inside the scene-height overlay, so it sits in the first screen, not at the bottom of a tall page
+      for (const type of ['pointerdown', 'keydown', 'wheel', 'touchstart']) {
+        const on = () => endIntro('skipped');
+        window.addEventListener(type, on, {capture: true, passive: true}); cancels.push(() => window.removeEventListener(type, on, {capture: true}));
+      }
+      // First-screen C opens on a cover: the push-in belongs to leaving it. Wait for the cover to go, then for the Poster seam.
+      const covered = () => document.documentElement.hasAttribute('data-v18-cover');
+      let late = 0;
+      const tryPlay = force => {
+        if (introState !== 'armed' || covered()) return;
+        if (force || poster?.hasAttribute('data-revealed')) { watch.disconnect(); playIntro(); }
+      };
+      const watch = new MutationObserver(() => { if (covered()) return; tryPlay(false); if (!late && introState === 'armed') late = setTimeout(() => tryPlay(true), 900); });
+      if (poster) watch.observe(poster, {attributes: true, attributeFilter: ['data-revealed']});
+      watch.observe(document.documentElement, {attributes: true, attributeFilter: ['data-v18-cover']});
+      const fallback = setTimeout(() => tryPlay(true), INTRO.skipWaitMs);
+      cancels.push(() => { watch.disconnect(); clearTimeout(fallback); clearTimeout(late); });
+    }
     const hotRects = new Map();
     function placeHotspots(width, height) {
-      for (const button of hot.children) {
+      for (const button of hot.querySelectorAll("[data-hot]")) {
         const rect = projectPoints(hotPoints.get(button.dataset.hot), camera, width, height);
         if (sameRect(rect, hotRects.get(button))) continue;
         hotRects.set(button, rect);
@@ -235,6 +346,7 @@ export const studyBlenderModule = {
       const aspect = width / height;
       host.renderer.toneMapping = T.CustomToneMapping;
       if (glCam) { glCam.updateMatrixWorld(true); camera.position.setFromMatrixPosition(glCam.matrixWorld); camera.quaternion.setFromRotationMatrix(glCam.matrixWorld); }
+      if (back || rise) { camera.translateZ(back); camera.position.y += rise; } // first-visit push-in: behind and above, gliding to the pose
       // Keep Blender's horizontal coverage on wide screens.
       const hTan = Math.tan(T.MathUtils.degToRad(baseFov) / 2) * baseAspect;
       camera.fov = T.MathUtils.radToDeg(2 * Math.atan(hTan / aspect));
@@ -257,10 +369,12 @@ export const studyBlenderModule = {
     }
     return {id: 'study', root, camera, scene, draw, focusKey: 'study', fgNodes: [],
       goto() { draw(); },
-      async approach(via, job) { const d = host.motionMs(); await host.scheduler.animate(d, job, t => { host.palette.advance(t * .55); draw(); }); },
+      async approach(via, job) { endIntro('skipped'); const d = host.motionMs(); await host.scheduler.animate(d, job, t => { host.palette.advance(t * .55); draw(); }); },
       stop() {},
       dispose() {
-        if (disposed) return; disposed = true; clearInterval(beat); hot.remove(); shimmerUniform.value.set(0, 0);
+        if (disposed) return; disposed = true; clearInterval(beat); cancelAnimationFrame(lampRaf); cancelAnimationFrame(introRaf);
+        for (const c of cancels.splice(0)) c(); skipBtn?.remove(); delete page.dataset.intro; delete page.dataset.lamp;
+        lampPoolUniform.value.set(0, 0, POOL.radius, POOL.core); hot.remove(); shimmerUniform.value.set(0, 0);
         if (host.renderer) host.renderer.toneMapping = prevToneMapping === T.CustomToneMapping ? T.AgXToneMapping : prevToneMapping;
         delete document.documentElement.dataset.studyBlender; root.removeFromParent(); scene.clear(); ledger.drain();
       },

@@ -273,3 +273,11 @@
     font-size: 15px;
   }
 }
+
+/* Still in progress: labelled public lines from the same pieces, below today's ledger. */
+.v18-now-more { margin-top: calc(var(--u) * 6); padding-top: calc(var(--u) * 3); border-top: 1px solid color-mix(in srgb, var(--mag-ink) 22%, transparent); }
+.v18-now-more h2 { margin: 0 0 calc(var(--u) * 1); font-size: 22px; letter-spacing: .08em; color: var(--mag-ink); }
+.v18-now-more-intro { margin: 0 0 calc(var(--u) * 2); font-size: 16px; color: color-mix(in srgb, var(--mag-ink) 78%, var(--mag-paper)); }
+.v18-now-more-list .v18-now-item a { grid-template-columns: 4.6ch minmax(0, 1fr); align-items: baseline; }
+.v18-now-tag { color: var(--mag-accent-ink); font-weight: 600; letter-spacing: .12em; }
+.v18-now-more-list .v18-now-line { font-size: 17px; }

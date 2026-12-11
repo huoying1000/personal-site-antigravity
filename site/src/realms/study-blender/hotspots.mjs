@@ -45,6 +45,7 @@ export function projectPoints(points, camera, width, height, min = MIN_TARGET) {
 export const sameRect = (a, b) => !!a && !!b && ['left', 'top', 'width', 'height'].every(k => Math.abs(a[k] - b[k]) < .5);
 
 export const HOTSPOTS = [
+  {id: 'lamp', nodes: ['LampBase', 'LampStem', 'LampShade', 'LampBulb'], toggle: true}, // switch, no route
   {id: 'magazine', nodes: ['BookCover', 'PageL', 'PageR'], route: 'magazine'},
   {id: 'calendar', nodes: ['Calendar'], route: 'now'},
   {id: 'magnifier', nodes: ['magnifying_glass_01'], route: 'content/C2-THOUGHT-01'},

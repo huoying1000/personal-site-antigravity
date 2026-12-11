@@ -9,6 +9,7 @@ import './now-calendar.css';
 
 const FOCUS_KEY = 'v18:now:focus:1';
 const nowCopy = copyOverrides.now;
+const more = nowCopy.more;
 const storage = () => { try { return sessionStorage; } catch { return null; } };
 const pad = n => String(n).padStart(2, '0');
 const pieceLine = item => copyOverrides.pieces[item.piece_id] ?? item.one_line;
@@ -165,6 +166,23 @@ export default function NowCalendarView({
               </li>
             ))}
           </ol>
+
+          {more?.items?.length > 0 && (
+            <section className="v18-now-more" aria-labelledby="v18-now-more-title">
+              <h2 id="v18-now-more-title">{more.heading}</h2>
+              <p className="v18-now-more-intro">{more.intro}</p>
+              <ol className="v18-now-list v18-now-more-list" aria-label={more.label}>
+                {more.items.map(item => (
+                  <li key={item.piece} className="v18-now-item">
+                    <a href={'#/content/' + item.piece}>
+                      <span className="v18-now-index v18-now-tag">{item.label}</span>
+                      <span className="v18-now-body"><span className="v18-now-line">{item.text}</span></span>
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          )}
         </section>
       </article>
     </div>
