@@ -1,4 +1,6 @@
 import { defineConfig } from 'vite';
+import { minifySync } from 'rolldown/utils';
+import { introPermitted, claimIntro, bootIntro } from './src/realms/intro-boot.mjs';
 import { readFileSync } from 'node:fs';
 import { periods, galleryTime, galleryBackground, initGalleryClock } from './src/lighting/gallery-periods.js';
 import { realmColors } from './src/theme/palette-runtime.mjs';
@@ -22,7 +24,9 @@ function applyRealmBoot() {
   // tier override (?grade=…, also what the room's own "仍要看 3D" reload sets) open the room itself.
   const state = history.state;
   const query = new URLSearchParams(location.search);
-  if (realmScreen(location.hash, location.search) === 'study' && !state?.v18Position && !state?.v18Origin &&
+  const intro = claimIntro();
+  if (intro) root.dataset.v18Intro = '';
+  if (!intro && realmScreen(location.hash, location.search) === 'study' && !state?.v18Position && !state?.v18Origin &&
       query.get('cover') !== '0' && !query.has('grade')) {
     root.dataset.v18Cover = '';
     const art = document.createElement('link');
@@ -74,13 +78,18 @@ export default defineConfig({
       handler(html) {
         const serif = faces['F1-400'].firstScreen;
         const serifFace = `@font-face{font-family:"V18 Serif";font-weight:400;font-display:swap;src:url("./fonts/${serif.path}") format("woff2");unicode-range:${serif.ranges.join(',')}}`;
-        const posterManifest = JSON.parse(read('./public/v18/poster/posters.v1.json'));
+        const manifest = JSON.parse(read('./public/v18/poster/posters.v1.json'));
+        // This boot payload only reads poster URLs. Omit dimensions and size metadata.
+        const posterManifest = { fallback: manifest.fallback, study: Object.fromEntries(Object.entries(manifest.study)
+          .map(([period,sizes]) => [period,Object.fromEntries(Object.entries(sizes).map(([size,{src}]) => [size,{src}]))])) };
         const code = [`const periods=${JSON.stringify(periods)};`, galleryTime, galleryBackground, initGalleryClock,
           `const palettes=${JSON.stringify(palettes)};const bootFonts=${JSON.stringify(bootFonts)};`,
-          `const posterManifest=${JSON.stringify(posterManifest)};`, pickPoster, attachPoster, realmScreen, applyRealmBoot,
-          `initGalleryClock();applyRealmBoot();if(document.documentElement.hasAttribute('data-v18-realm'))window.attachRealmPoster=()=>attachPoster(document.querySelector('[data-v18-poster]'),posterManifest);`].join('\n');
-        const poster = "if(window.attachRealmPoster && !document.documentElement.hasAttribute('data-v18-cover')) window.v18Poster=window.attachRealmPoster();";
-        return html.replace('<!-- gallery-clock -->', `<script>{${code}}</script>`)
+          `const posterManifest=${JSON.stringify(posterManifest)};`, pickPoster, attachPoster, realmScreen, introPermitted, claimIntro, bootIntro, applyRealmBoot,
+          `initGalleryClock();applyRealmBoot();if(document.documentElement.hasAttribute('data-v18-realm'))window.attachRealmPoster=()=>attachPoster(document.querySelector('[data-v18-poster]'),posterManifest);if(new URLSearchParams(location.search).get('intro')==='1')window.bootStudyIntro=bootIntro;`].join('\n');
+        const poster = "window.bootStudyIntro?.(); if(window.attachRealmPoster && !document.documentElement.hasAttribute('data-v18-cover')) window.v18Poster=window.attachRealmPoster();";
+        const packed = minifySync('realm-boot.js', '{' + code + '}', { sourceType:'script' });
+        if (packed.errors.length) throw Error(packed.errors.map(error => error.message).join('; '));
+        return html.replace('<!-- gallery-clock -->', () => '<script>' + packed.code.replace(/<\/script/gi,'<\\/script') + '</script>')
           .replace('<!-- realm-critical-css -->', () => `<style>${serifFace}\n${read('./src/realms/first-screen.css')}</style>`)
           .replace('<!-- realm-poster -->', () => `<script>{${poster}}</script>`);
       }
