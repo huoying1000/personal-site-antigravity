@@ -21,8 +21,8 @@ NO_WEBGL = "const o=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.pro
 FAULTS = {
     "no-webgl": ("WebGL 不可用（拦截 getContext）", [], NO_WEBGL),
     "context-lost": ("WEBGL_lose_context.loseContext()", [], None),
-    "glb-404": ("GLB 404", ["**/v18/study/desk.glb", "**/v18/study-c/study-c.glb"], None),
-    "texture-404": ("贴图 404", ["**/v18/study/book-*.webp", "**/v17/plates/plate-*.webp", "**/v18/curated/prints/*.webp", "**/v18/curated/textures/*.webp"], None),
+    "glb-404": ("GLB 404", ["**/v18/study/desk.glb", "**/v18/study-c/study-c.glb", "**/v18/study-blender/study-desktop.glb"], None),
+    "texture-404": ("贴图 404", ["**/v18/study/book-*.webp", "**/v17/plates/plate-*.webp", "**/v18/curated/prints/*.webp", "**/v18/curated/textures/*.webp", "**/v18/study-blender/lm-*.webp"], None),
     "audio-404": ("音频 404", ["**/*.mp3"], None),
     "manifest-404": ("pack:sync manifest.v1.json 404", ["**/manifest.v1.json"], None),
 }
@@ -45,7 +45,7 @@ def trigger_evidence(row):
     if key == "context-lost":
         hit = steps.get("trigger") == "loseContext() called"
         return hit, f"WEBGL_lose_context: {steps.get('trigger')}"
-    wanted = {"glb-404": ("desk.glb", "study-c.glb"), "texture-404": ("plate-", "book-", "print-rijks-", "-color-512", "-normal-512"), "audio-404": (".mp3",),
+    wanted = {"glb-404": ("desk.glb", "study-c.glb", "study-desktop.glb"), "texture-404": ("plate-", "book-", "print-rijks-", "-color-512", "-normal-512", "lm-"), "audio-404": (".mp3",),
               "manifest-404": ("manifest.v1",)}[key]
     names = [n for n in denied if any(w in n for w in wanted)]
     return bool(names), ("404 实际命中 " + ", ".join(names)) if names else "路由已挂但运行时没有请求，404 未命中"
@@ -245,7 +245,7 @@ async def run_one(browser, key, vp, base, shots, formal=False):
     page = await ctx.new_page()
     log = {"fault": key, "label": label, "viewport": [w, h, dpr], "requests404": [], "pageErrors": [], "requested": []}
     page.on("pageerror", lambda e: log["pageErrors"].append(str(e)[:200]))
-    page.on("request", lambda r: log["requested"].append(r.url.split("/")[-1]) if any(s in r.url for s in (".mp3", "manifest.v1", "desk.glb", "study-c.glb", "book-", "plate-", "print-rijks-")) else None)
+    page.on("request", lambda r: log["requested"].append(r.url.split("/")[-1]) if any(s in r.url for s in (".mp3", "manifest.v1", "desk.glb", "study-c.glb", "study-desktop.glb", "book-", "plate-", "print-rijks-", "lm-")) else None)
 
     async def deny(route):
         log["requests404"].append(route.request.url.split("/")[-1])

@@ -58,8 +58,10 @@ function preloadStudy(canvas) {
   const connection = navigator.connection;
   const grade = new URLSearchParams(location.search).get('grade');
   if (currentScreen() !== 'study' || grade === 'read' || connection?.saveData ||
-      connection?.effectiveType !== '4g' || (studyBlender() && studyPhone())) return;
+      connection?.effectiveType !== '4g' || inAppBrowser || (studyBlender() && studyPhone())) return;
   try { if (!grade && localStorage.getItem('v18:tier:1') === 'read') return; } catch { /* Storage is optional. */ }
+  // No WebGL, no 17 MB room: a throwaway context answers before anything is preloaded.
+  try { const probe = document.createElement('canvas'); if (!(probe.getContext('webgl2') || probe.getContext('webgl'))) return; } catch { return; }
   const period = document.documentElement.dataset.period;
   const urls = studyBlender() ? [blenderModel, blenderScene, blenderLightmap(new URLSearchParams(location.search).get('lp') ?? period)] :
     studyC() ? [studyCModel, studyCScene] : [studyModel, studyViews, ...studyImages(period, studyFit(canvas))];
@@ -534,7 +536,7 @@ function RealmApp() {
               rooms={readerRooms} activeRoom={selected} onVisit={visit} onBack={closeReader}
               onRetry3d={tier === 'read' ? retryReader3d : undefined} />
           : <views.Magazine titleRef={layerTitle} accent={css('--realm-accent')} peopleHref={null}
-              poster={{ wide: posterFor(document.documentElement.dataset.period, '1440w'), narrow: posterFor(document.documentElement.dataset.period, '780w') }}
+              poster={{ wide: posterFor(document.documentElement.dataset.period, '1440w'), narrow: posterFor(document.documentElement.dataset.period, '1440w') }}
               rooms={readerRooms} activeRoom={selected} onVisit={visit} onBack={closeReader}
               onRetry3d={tier === 'read' ? retryReader3d : undefined} />}
       </> : <>

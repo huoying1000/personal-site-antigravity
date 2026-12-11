@@ -179,7 +179,9 @@ async def fallback(browser, out):
                 end = await page.evaluate(ENDPOINT)
                 if w == 390:
                     Image.open(io.BytesIO(await page.screenshot())).convert("RGB").save(out / f"{name}-{w}-{entry}.webp", quality=85)
-                reached = (end["magazine"] if entry == "magazine" else end["host"] in ("LIVE_IDLE", "READ_ONLY") and end["visibleEntries"] >= 4)
+                # Blender study (desktop only): a phone-width window, touch device or the WeChat browser asking for the study reads the magazine instead.
+                magazine_for_study = entry == "study" and (w < 600 or name == "wechat") and end["magazine"]
+                reached = (end["magazine"] if entry == "magazine" else magazine_for_study or (end["host"] in ("LIVE_IDLE", "READ_ONLY") and end["visibleEntries"] >= 4))
                 ok = cover["on"] and cover["text"] > 40 and not end["cover"] and end["text"] > 40 and reached and not errors
                 rows.append({"case": name, "w": w, "entry": entry, "cover": cover, "end": end, "errors": errors, "pass": ok})
                 print(name, w, entry, ok, end, errors, flush=True)

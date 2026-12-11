@@ -3,7 +3,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {KTX2Loader} from 'three/addons/loaders/KTX2Loader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {FX, parseEffects, createSteam, createClock, createCalendar} from './effects.mjs';
-import {HOTSPOTS, projectRect, sameRect} from './hotspots.mjs';
+import {HOTSPOTS, projectPoints, sameRect, worldPoints} from './hotspots.mjs';
 
 // The Blender-made study main view (desktop default; phones are sent to the magazine by the host).
 // Geometry and textures come from one GLB exported by Blender (table, plaster, wainscot and frame maps are KTX2/Basis);
@@ -52,8 +52,7 @@ function withShimmer(mat) {
   mat.onBeforeCompile = (shader, renderer) => {
     previous?.(shader, renderer);
     shader.uniforms.uShimmer = shimmerUniform;
-    shader.fragmentShader = shader.fragmentShader.replace('void main() {', 'uniform vec2 uShimmer;
-void main() {')
+    shader.fragmentShader = shader.fragmentShader.replace('void main() {', 'uniform vec2 uShimmer;\nvoid main() {')
       .replace('#include <lights_fragment_maps>', T.ShaderChunk.lights_fragment_maps.replace(
         'vec3 lightMapIrradiance = lightMapTexel.rgb * lightMapIntensity;',
         `float shLum = dot(lightMapTexel.rgb, vec3(.2126, .7152, .0722));
@@ -196,10 +195,10 @@ export const studyBlenderModule = {
     if (steam) { steam.uniforms.uOpacity.value *= Math.min(1, .45 + P.env * 1.3); scene.add(steam.points); }
     const clock = fx.clock !== 'off' && wall ? createClock(ledger, wall, tex, LM) : null;
     if (clock) { scene.add(clock.mesh); clock.update(new Date(), fx.clockLive); }
-    const calendar = wall ? createCalendar(ledger, wall, tex, LM, new Date()) : null;
+    const calendar = wall ? createCalendar(ledger, wall, tex, LM, setup.text, new Date()) : null;
     if (calendar) { calendar.mesh.layers.enableAll(); scene.add(calendar.mesh); }
     const shimmerLive = !!P.shimmer && !reduced && q.get('drift') !== '0';
-    shimmerUniform.value.set(P.shimmer ?? 0, 0);
+    shimmerUniform.value.set(shimmerLive ? P.shimmer : 0, 0);
     let beat = 0;
     const camera = new T.PerspectiveCamera(30, 1, .03, 30);
     const shadowKey = new T.DirectionalLight();
@@ -207,15 +206,14 @@ export const studyBlenderModule = {
     // Hotspots: real buttons over the canvas (keyboard + pointer), one per object, grown to 44 css px.
     const page = host.canvas.closest('.realm-page') ?? host.canvas.parentElement;
     const hot = document.createElement('div'); hot.className = 'study-hot';
-    const worldBoxes = new Map();
+    const hotPoints = new Map();
     for (const spec of HOTSPOTS) {
-      const box = new T.Box3();
-      for (const name of spec.nodes) { const n = scene.getObjectByName(name); if (n) box.expandByObject(n); }
-      if (box.isEmpty()) continue;
-      worldBoxes.set(spec.id, box);
+      const points = worldPoints(spec.nodes, scene);
+      if (!points.length) continue;
+      hotPoints.set(spec.id, points);
       const button = document.createElement('button');
       button.type = 'button'; button.className = 'study-hot-btn'; button.dataset.hot = spec.id; button.dataset.focusKey = 'hot-' + spec.id;
-      button.setAttribute('aria-label', spec.label);
+      button.setAttribute('aria-label', setup.text.labels[spec.id]);
       button.addEventListener('click', () => window.dispatchEvent(new CustomEvent('v18:visit', {detail: {id: spec.route, key: 'hot-' + spec.id}})));
       hot.append(button);
     }
@@ -223,7 +221,7 @@ export const studyBlenderModule = {
     const hotRects = new Map();
     function placeHotspots(width, height) {
       for (const button of hot.children) {
-        const rect = projectRect(worldBoxes.get(button.dataset.hot), camera, width, height);
+        const rect = projectPoints(hotPoints.get(button.dataset.hot), camera, width, height);
         if (sameRect(rect, hotRects.get(button))) continue;
         hotRects.set(button, rect);
         Object.assign(button.style, {left: rect.left + 'px', top: rect.top + 'px', width: rect.width + 'px', height: rect.height + 'px'});

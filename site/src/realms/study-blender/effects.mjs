@@ -1,6 +1,6 @@
 import * as T from 'three';
 
-// V18 study (Blender) · 茶汽 + 挂钟 + 日历. Copied from the 20.1b effects, now with the cup, clock and calendar placed in the Blender room. Two small, quiet effects on the same renderer: no new 3D model, no new asset.
+// V18 study (Blender): tea steam, wall clock, wall calendar. Steam and clock are the 20.1b effects, placed in the Blender room.
 //  - Tea steam: 12 soft additive points rising from the Ceramic cup in Desk_Small (rim centre below), one shader, no texture.
 //  - Wall clock: one plane carrying a 256 px canvas face; hands follow the machine's local time at 1 fps.
 // Both follow the realm heartbeat (same guard as the window drift: visible tab, study is the active realm) and stand still under
@@ -8,7 +8,7 @@ import * as T from 'three';
 // ?clock=live|freeze|off. `still` / `freeze` are the reproducible states used for the Poster frames.
 export const FX = {
   cup: [.44, .858, -.62],
-  steam: {count: 12, life: 9, size: .075, opacity: .7, stillTime: 3.7},
+  steam: {count: 12, life: 9, size: .075, opacity: .5, stillTime: 3.7},
   clock: {center: [.80, 1.64, -1.088], radius: .09, px: 256},
   calendar: {center: [-.80, 1.40, -1.094], width: .17, height: .24, px: [256, 352]},
 };
@@ -53,7 +53,7 @@ export function paintClock(ctx, size, date, live) {
 const steamVertex = `attribute float aSeed; uniform float uTime, uLife, uSize, uPx; varying float vA;
 void main(){
   float t = fract(aSeed + uTime / uLife);
-  vec3 p = position + vec3(sin(aSeed * 40. + t * 5.) * .012 * t, t * .2, cos(aSeed * 31. + t * 4.) * .01 * t);
+  vec3 p = position + vec3(sin(aSeed * 40. + t * 5.) * .012 * t - t * t * .09, t * .17, cos(aSeed * 31. + t * 4.) * .01 * t + t * t * .05);
   vec4 mv = modelViewMatrix * vec4(p, 1.);
   vA = smoothstep(0., .14, t) * (1. - smoothstep(.4, 1., t));
   gl_PointSize = uSize * (.55 + t * 1.5) * uPx / -mv.z;
@@ -63,7 +63,7 @@ const steamFragment = `uniform float uOpacity; varying float vA;
 void main(){
   float d = length(gl_PointCoord - .5) * 2.;
   float a = smoothstep(1., 0., d); a *= a * vA * uOpacity;
-  gl_FragColor = vec4(vec3(1., .96, .9) * a, a);
+  gl_FragColor = vec4(vec3(1., .88, .74) * a, a);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }`;
@@ -124,33 +124,32 @@ export function createClock(ledger, wall, lightMap, intensity) {
   return {mesh: p.mesh, update};
 }
 
-const WEEK = ['日', '一', '二', '三', '四', '五', '六'];
-const MONTH = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二'];
-export const calendarText = date => ({year: String(date.getFullYear()), month: MONTH[date.getMonth()] + '月', day: String(date.getDate()), week: '星期' + WEEK[date.getDay()]});
+// Calendar words come from scene.json (text.*): month / weekday names, the month and weekday affixes, footer.
+export const calendarText = (date, t) => ({year: String(date.getFullYear()), month: t.month[date.getMonth()] + t.suffixMonth, day: String(date.getDate()), week: t.prefixWeek + t.week[date.getDay()], footer: t.footer});
 
-// A tear-off wall calendar: ink-red header, the day in large print, the weekday below, "此刻" as its footer. Soft drop shadow in the margin.
-export function paintCalendar(ctx, w, h, date) {
-  const {year, month, day, week} = calendarText(date), m = 14, cw = w - 2 * m, ch = h - 2 * m - 6;
+// A tear-off wall calendar: ink-red header, the day in large print, the weekday below, a footer line. Soft drop shadow in the margin.
+export function paintCalendar(ctx, w, h, date, t) {
+  const {year, month, day, week, footer} = calendarText(date, t), m = 14, cw = w - 2 * m, ch = h - 2 * m - 6;
   const serif = '"Songti SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun",serif';
   ctx.clearRect(0, 0, w, h);
   const g = ctx.createLinearGradient(0, m + 4, 0, h); g.addColorStop(0, 'rgba(0,0,0,.34)'); g.addColorStop(1, 'rgba(0,0,0,0)');
   ctx.fillStyle = g; ctx.fillRect(m - 2, m + 5, cw + 6, ch + 6);
-  ctx.fillStyle = '#efe5cf'; ctx.fillRect(m, m, cw, ch);
-  ctx.fillStyle = '#8f2f27'; ctx.fillRect(m, m, cw, ch * .25);
+  ctx.fillStyle = '#d6cbb0'; ctx.fillRect(m, m, cw, ch);
+  ctx.fillStyle = '#7a2a24'; ctx.fillRect(m, m, cw, ch * .25);
   ctx.fillStyle = '#f4ead4'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.font = `700 ${Math.round(cw * .15)}px ${serif}`; ctx.fillText(month, w / 2, m + ch * .11);
   ctx.font = `400 ${Math.round(cw * .075)}px ${serif}`; ctx.fillText(year, w / 2, m + ch * .21);
   ctx.fillStyle = '#2b241d'; ctx.font = `700 ${Math.round(cw * (day.length > 1 ? .52 : .62))}px ${serif}`; ctx.fillText(day, w / 2, m + ch * .56);
   ctx.font = `600 ${Math.round(cw * .11)}px ${serif}`; ctx.fillText(week, w / 2, m + ch * .83);
   ctx.strokeStyle = 'rgba(43,36,29,.4)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(m + cw * .2, m + ch * .9); ctx.lineTo(m + cw * .8, m + ch * .9); ctx.stroke();
-  ctx.fillStyle = '#6d4a2a'; ctx.font = `400 ${Math.round(cw * .075)}px ${serif}`; ctx.fillText('此刻', w / 2, m + ch * .955);
+  ctx.fillStyle = '#6d4a2a'; ctx.font = `400 ${Math.round(cw * .075)}px ${serif}`; ctx.fillText(footer, w / 2, m + ch * .955);
   ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.beginPath(); ctx.arc(w / 2, m + 7, 3.5, 0, 7); ctx.fill(); // hanging hole
 }
 
-export function createCalendar(ledger, wall, lightMap, intensity, date = new Date()) {
+export function createCalendar(ledger, wall, lightMap, intensity, text, date = new Date()) {
   const {center, width, height, px} = FX.calendar;
   const p = propPlane(ledger, wall, lightMap, intensity, width * (px[0] / (px[0] - 28)), height * (px[1] / (px[1] - 34)), center, px);
   p.mesh.name = 'Calendar';
-  paintCalendar(p.ctx, px[0], px[1], date); p.map.needsUpdate = true;
+  paintCalendar(p.ctx, px[0], px[1], date, text); p.map.needsUpdate = true;
   return {mesh: p.mesh};
 }

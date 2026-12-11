@@ -19,7 +19,7 @@ const storage = () => { try { return sessionStorage; } catch { return null; } };
 export default function MagazineView({
   sections = site.sections,
   accent = '#2f3e5c',
-  poster = { wide: 'v18/poster/study-afternoon-1440w.webp', narrow: 'v18/poster/study-afternoon-780w.webp' },
+  poster = { wide: 'v18/poster/study-afternoon-1440w.webp', narrow: 'v18/poster/study-afternoon-1440w.webp' },
   peopleHref = null,
   peopleCount = null,
   titleRef,
@@ -115,7 +115,7 @@ export default function MagazineView({
             <span className="v18-card-line">{pieceLine(lead)}</span>
           </a>
           <picture className="v18-slot">
-            <source media="(max-width: 760px)" srcSet={base + poster.narrow} />
+            {poster.narrow !== poster.wide && <source media="(max-width: 760px)" srcSet={base + poster.narrow} />}
             <img src={base + poster.wide} alt="" width="1440" height="900" loading="lazy" decoding="async" />
           </picture>
           <ol className="v18-picks">

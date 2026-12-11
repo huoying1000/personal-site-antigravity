@@ -79,7 +79,8 @@ html:is([data-period=morning], [data-period=noon], [data-period=afternoon]) .rea
   letter-spacing: .08em;
 }
 html:is([data-period=dusk], [data-period=predawn]) .realm-colophon {
-  color: color-mix(in srgb, var(--realm-accent) 48%, var(--realm-ink));
+  /* Blender study: the real dusk wall is brighter behind the colophon than the old fixed-afternoon study (measured 4.10 at 48 %). */
+  color: color-mix(in srgb, var(--realm-accent) 22%, var(--realm-ink));
 }
 .realm-subtitle { margin: 2.2svh 0 0; font-size: clamp(13px, 1.26vw, 19px); line-height: 1.75; opacity: .91; }
 .realm-menu nav { position: absolute; left: var(--realm-inset); bottom: 42svh; display: flex; gap: clamp(12px, 2.1vw, 32px); align-items: center; pointer-events: auto; }
