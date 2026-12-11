@@ -85,7 +85,7 @@ export default defineConfig({
         const code = [`const periods=${JSON.stringify(periods)};`, galleryTime, galleryBackground, initGalleryClock,
           `const palettes=${JSON.stringify(palettes)};const bootFonts=${JSON.stringify(bootFonts)};`,
           `const posterManifest=${JSON.stringify(posterManifest)};`, pickPoster, attachPoster, realmScreen, introPermitted, claimIntro, bootIntro, applyRealmBoot,
-          `initGalleryClock();applyRealmBoot();if(document.documentElement.hasAttribute('data-v18-realm'))window.attachRealmPoster=()=>attachPoster(document.querySelector('[data-v18-poster]'),posterManifest);if(new URLSearchParams(location.search).get('intro')==='1')window.bootStudyIntro=bootIntro;`].join('\n');
+          `initGalleryClock();applyRealmBoot();if(document.documentElement.hasAttribute('data-v18-realm'))window.attachRealmPoster=()=>attachPoster(document.querySelector('[data-v18-poster]'),posterManifest);if(new URLSearchParams(location.search).get('aiintro')==='1')window.bootStudyIntro=bootIntro;`].join('\n');
         const poster = "window.bootStudyIntro?.(); if(window.attachRealmPoster && !document.documentElement.hasAttribute('data-v18-cover')) window.v18Poster=window.attachRealmPoster();";
         const packed = minifySync('realm-boot.js', '{' + code + '}', { sourceType:'script' });
         if (packed.errors.length) throw Error(packed.errors.map(error => error.message).join('; '));

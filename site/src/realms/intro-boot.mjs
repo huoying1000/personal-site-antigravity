@@ -1,7 +1,7 @@
 // These functions are serialized into the existing first-paint script by Vite.
 export function introPermitted(w = window) {
   const q = new URLSearchParams(w.location.search), n = w.navigator;
-  return q.get('v18') === '1' && q.get('intro') === '1' && q.get('ask') !== '1' &&
+  return q.get('v18') === '1' && q.get('aiintro') === '1' && q.get('ask') !== '1' &&
     q.get('grade') !== 'read' && /^(?:#\/?(?:study)?)?$/.test(w.location.hash) &&
     !w.document.hidden && n.onLine !== false && !/Mobile|Android|MicroMessenger/i.test(n.userAgent) &&
     !n.connection?.saveData && !/^(?:slow-2g|2g|3g)$/.test(n.connection?.effectiveType ?? '') &&
@@ -22,7 +22,7 @@ export function claimIntro(w = window) {
 
 export function bootIntro() {
   if (!introPermitted()) {
-    if (location.hash === '#/magazine' && new URLSearchParams(location.search).get('intro') === '1') {
+    if (location.hash === '#/magazine' && new URLSearchParams(location.search).get('aiintro') === '1') {
       try { sessionStorage.setItem('v18:intro:magazine', '1'); } catch {}
     }
     return;
@@ -44,4 +44,12 @@ export function bootIntro() {
     clearTimeout(t);
     connectIntro(introPermitted, curtain?.isConnected ? end : 0);
   }).catch(() => {}).finally(clear);
+}
+
+// Keep the existing camera policy, but do not auto-run it in video-only mode.
+export function cameraIntroSearch(search = '') {
+  const q = new URLSearchParams(search);
+  if (q.get('aiintro') !== '1' || q.get('intro') === '1') return search;
+  q.set('intro', '0');
+  return q.toString();
 }
