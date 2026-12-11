@@ -1,3 +1,4 @@
+import {cameraIntroSearch} from '../intro-boot.mjs';
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
@@ -254,7 +255,7 @@ export const studyCModule = {
       }
     }
     // First visit only: the camera comes in from behind the bookcase gap toward the magazine; any input ends it at once.
-    const intro = introEligible({search: globalThis.location?.search, reduced, restricted: restricted(), webdriver: !!navigator.webdriver,
+    const intro = introEligible({search: cameraIntroSearch(globalThis.location?.search), reduced, restricted: restricted(), webdriver: !!navigator.webdriver,
       seen: (() => { try { return !!localStorage.getItem(INTRO.key); } catch { return false; } })(), inSite: !!history.state?.v18Origin, spent: introSpent});
     const poster = page.querySelector('[data-v18-poster]');
     const cancels = [];

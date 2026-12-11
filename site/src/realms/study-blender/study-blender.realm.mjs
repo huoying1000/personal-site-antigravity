@@ -1,3 +1,4 @@
+import {cameraIntroSearch} from '../intro-boot.mjs';
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {KTX2Loader} from 'three/addons/loaders/KTX2Loader.js';
@@ -276,7 +277,7 @@ export const studyBlenderModule = {
     }
     page.append(hot);
     // ---- first visit: push-in from far to the desk, with a skip button; revisits and reduced motion never get it ----
-    const intro = introEligible({search: globalThis.location?.search, reduced, restricted: restricted(), webdriver: !!navigator.webdriver,
+    const intro = introEligible({search: cameraIntroSearch(globalThis.location?.search), reduced, restricted: restricted(), webdriver: !!navigator.webdriver,
       seen: (() => { try { return !!localStorage.getItem(INTRO.key); } catch { return false; } })(), inSite: !!history.state?.v18Origin, spent: introSpent});
     const poster = page.querySelector('[data-v18-poster]');
     const cancels = [];
