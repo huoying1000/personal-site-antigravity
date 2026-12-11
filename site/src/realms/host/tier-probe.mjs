@@ -11,7 +11,8 @@ export function deviceCap(ua, touch) {
   const ios = /iPhone|iPod|iPad/.test(ua) || (/Macintosh/.test(ua) && touch > 1);
   const version = regex => Number((ua.match(regex)?.[1] ?? '999').replace('_','.'));
   if (ios && version(/(?:OS |Version\/)(\d+[._]\d+)/) < 16.4) return 'read';
-  if (/MicroMessenger/.test(ua)) return version(/MicroMessenger\/(\d+)/) < 8 ? 'read' : 'lite';
+  // The desktop study is the Blender room: the WeChat in-app browser reads the magazine, whatever its version.
+  if (/MicroMessenger/.test(ua)) return 'read';
   if (ios) return 'light';
   if (/Firefox\//.test(ua)) return version(/Firefox\/(\d+)/) < 115 ? 'read' : 'light';
   if (/Chrom(?:e|ium)\//.test(ua)) {

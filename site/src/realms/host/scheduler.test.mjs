@@ -55,7 +55,7 @@ test('browser family ceilings, unsupported versions and mobile caps',()=>{
   for (const [ua,touch,grade] of [
     ['Chrome/110 Safari/537',0,'cinema'],['Chrome/109',0,'read'],['Firefox/115.0',0,'light'],
     ['Firefox/114.0',0,'read'],['Macintosh Version/16.4 Safari/605',0,'light'],
-    ['Macintosh Version/16.3 Safari/605',5,'read'],['iPhone OS 16_4 MicroMessenger/8.0',1,'lite'],
+    ['Macintosh Version/16.3 Safari/605',5,'read'],['iPhone OS 16_4 MicroMessenger/8.0',1,'read'],
     ['Android Chrome/140 MicroMessenger/7.9',1,'read'],['Android Chrome/140',1,'light'],
   ])assert.equal(deviceCap(ua,touch),grade,ua);
   assert.equal(capGrade('cinema','lite'),'lite');

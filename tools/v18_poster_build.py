@@ -9,7 +9,7 @@ from PIL import Image, ImageOps
 
 
 PERIODS = ("late_night", "predawn", "morning", "noon", "afternoon", "dusk", "night")
-WIDTHS = (1440, 780)
+WIDTHS = (1440,)  # the desktop study is the only room with a Poster (phones read the magazine)
 POSTER_LIMIT = 140_000
 POSTER_MEAN_LIMIT = 60_000
 POSTER_TOTAL_LIMIT = 2_500_000
@@ -65,7 +65,7 @@ def check(public):
     posters = {}
     for period, views in manifest["study"].items():
         if set(views) != {f"{width}w" for width in WIDTHS}:
-            raise ValueError(f"{period}: both widths are required")
+            raise ValueError(f"{period}: exactly the desktop width is required")
         for width in WIDTHS:
             item = views[f"{width}w"]
             expected = f"v18/poster/study-{period}-{width}w.webp"

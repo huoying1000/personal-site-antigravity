@@ -35,6 +35,11 @@ test('canonical interface contracts resolve, including counterparts without a le
   }
   assert.equal(routeContracts.length, 12);
   assert.equal(realmScreen('#/archive/wall', '?v18=1'), 'archive');
+  assert.equal(realmScreen('#/now', '?v18=1'), 'now');
+  assert.equal(realmScreen('#now', '?v18=1'), 'now');
+  assert.equal(realmScreen('#/study/now', '?v18=1'), 'now');
+  assert.equal(resolveV18Route('#/now').iface, 'I-01');
+  assert.equal(resolveV18Route('#/now').realm, 'global');
   assert.equal(realmScreen('#/people/人物005', '?v18=1'), null);
   assert.equal(resolveV18Route('#/not-a-route'), null);
   assert.equal(resolveV18Route('#people/%aa').target, null);

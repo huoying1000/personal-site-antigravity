@@ -1,0 +1,1299 @@
+{
+ "result": {
+  "intro": {
+   "coverFirst": true,
+   "natural": {
+    "states": [
+     "",
+     "running",
+     "done"
+    ],
+    "runningMs": 3600
+   },
+   "keySet": "1",
+   "revisit": {
+    "dataIntro": "",
+    "skipButton": false
+   },
+   "reduced": {
+    "dataIntro": "",
+    "skipButton": false
+   },
+   "skipRect": [
+    1336,
+    780,
+    88,
+    48
+   ],
+   "skipMs": 35,
+   "skipButtonGone": true,
+   "skippedVsBaselineMeanAbs": 0.0,
+   "startVsBaselineMeanAbs": 22.601,
+   "keySkipped": true
+  },
+  "lamp": {
+   "late_night": {
+    "defaultPressed": "true",
+    "afterClick": [
+     "false",
+     "off"
+    ],
+    "afterKey": [
+     "true",
+     "on"
+    ],
+    "regionLum": [
+     54.58,
+     38.26,
+     55.37
+    ],
+    "regionChangePct": -29.9,
+    "frameLum": [
+     20.85,
+     18.1
+    ],
+    "frameChangePct": -13.2,
+    "returnMeanAbs": 0.267,
+    "hotspot": [
+     134.7,
+     290.3
+    ],
+    "afterReloadPressed": "true",
+    "storage": []
+   },
+   "predawn": {
+    "defaultPressed": "true",
+    "afterClick": [
+     "false",
+     "off"
+    ],
+    "afterKey": [
+     "true",
+     "on"
+    ],
+    "regionLum": [
+     54.83,
+     39.31,
+     55.78
+    ],
+    "regionChangePct": -28.3,
+    "frameLum": [
+     25.34,
+     22.43
+    ],
+    "frameChangePct": -11.5,
+    "returnMeanAbs": 0.268,
+    "hotspot": [
+     134.7,
+     290.3
+    ],
+    "afterReloadPressed": "true",
+    "storage": []
+   },
+   "morning": {
+    "defaultPressed": "false",
+    "afterClick": [
+     "true",
+     "on"
+    ],
+    "afterKey": [
+     "false",
+     "off"
+    ],
+    "regionLum": [
+     42.77,
+     70.36,
+     42.75
+    ],
+    "regionChangePct": 64.5,
+    "frameLum": [
+     70.8,
+     76.8
+    ],
+    "frameChangePct": 8.5,
+    "returnMeanAbs": 0.02,
+    "hotspot": [
+     134.7,
+     290.3
+    ],
+    "afterReloadPressed": "false",
+    "storage": []
+   },
+   "noon": {
+    "defaultPressed": "false",
+    "afterClick": [
+     "true",
+     "on"
+    ],
+    "afterKey": [
+     "false",
+     "off"
+    ],
+    "regionLum": [
+     97.62,
+     110.49,
+     96.87
+    ],
+    "regionChangePct": 13.2,
+    "frameLum": [
+     92.93,
+     95.9
+    ],
+    "frameChangePct": 3.2,
+    "returnMeanAbs": 0.111,
+    "hotspot": [
+     134.7,
+     290.3
+    ],
+    "afterReloadPressed": "false",
+    "storage": []
+   },
+   "afternoon": {
+    "defaultPressed": "true",
+    "afterClick": [
+     "false",
+     "off"
+    ],
+    "afterKey": [
+     "true",
+     "on"
+    ],
+    "regionLum": [
+     60.4,
+     48.18,
+     61.98
+    ],
+    "regionChangePct": -20.2,
+    "frameLum": [
+     77.62,
+     74.71
+    ],
+    "frameChangePct": -3.8,
+    "returnMeanAbs": 0.273,
+    "hotspot": [
+     134.7,
+     290.3
+    ],
+    "afterReloadPressed": "true",
+    "storage": []
+   },
+   "dusk": {
+    "defaultPressed": "true",
+    "afterClick": [
+     "false",
+     "off"
+    ],
+    "afterKey": [
+     "true",
+     "on"
+    ],
+    "regionLum": [
+     60.39,
+     44.77,
+     61.37
+    ],
+    "regionChangePct": -25.9,
+    "frameLum": [
+     30.7,
+     27.54
+    ],
+    "frameChangePct": -10.3,
+    "returnMeanAbs": 0.269,
+    "hotspot": [
+     134.7,
+     290.3
+    ],
+    "afterReloadPressed": "true",
+    "storage": []
+   },
+   "night": {
+    "defaultPressed": "true",
+    "afterClick": [
+     "false",
+     "off"
+    ],
+    "afterKey": [
+     "true",
+     "on"
+    ],
+    "regionLum": [
+     58.68,
+     41.56,
+     59.34
+    ],
+    "regionChangePct": -29.2,
+    "frameLum": [
+     21.54,
+     18.68
+    ],
+    "frameChangePct": -13.3,
+    "returnMeanAbs": 0.266,
+    "hotspot": [
+     134.7,
+     290.3
+    ],
+    "afterReloadPressed": "true",
+    "storage": []
+   },
+   "reduced": {
+    "changedAt120ms": 2.799
+   }
+  },
+  "stills": {
+   "magazine/pointer": {
+    "hash": "#/magazine",
+    "backHash": "#/study",
+    "focus": "hot-magazine",
+    "activeIsHotspot": "magazine"
+   },
+   "magazine/keyboard": {
+    "hash": "#/magazine",
+    "backHash": "#/study",
+    "focus": "hot-magazine",
+    "activeIsHotspot": "magazine"
+   },
+   "calendar/pointer": {
+    "hash": "#/now",
+    "backHash": "#/study",
+    "focus": "hot-calendar",
+    "activeIsHotspot": "calendar"
+   },
+   "calendar/keyboard": {
+    "hash": "#/now",
+    "backHash": "#/study",
+    "focus": "hot-calendar",
+    "activeIsHotspot": "calendar"
+   },
+   "magnifier/pointer": {
+    "hash": "#/content/C2-THOUGHT-01",
+    "backHash": "#/study",
+    "focus": "hot-magnifier",
+    "activeIsHotspot": "magnifier"
+   },
+   "magnifier/keyboard": {
+    "hash": "#/content/C2-THOUGHT-01",
+    "backHash": "#/study",
+    "focus": "hot-magnifier",
+    "activeIsHotspot": "magnifier"
+   },
+   "teacup/pointer": {
+    "hash": "#/content/C2-NOW-05",
+    "backHash": "#/study",
+    "focus": "hot-teacup",
+    "activeIsHotspot": "teacup"
+   },
+   "teacup/keyboard": {
+    "hash": "#/content/C2-NOW-05",
+    "backHash": "#/study",
+    "focus": "hot-teacup",
+    "activeIsHotspot": "teacup"
+   },
+   "stub/pointer": {
+    "hash": "#/content/C2-TRAVEL-01",
+    "backHash": "#/study",
+    "focus": "hot-stub",
+    "activeIsHotspot": "stub"
+   },
+   "stub/keyboard": {
+    "hash": "#/content/C2-TRAVEL-01",
+    "backHash": "#/study",
+    "focus": "hot-stub",
+    "activeIsHotspot": "stub"
+   },
+   "postmark/pointer": {
+    "hash": "#/content/C2-TRAVEL-06",
+    "backHash": "#/study",
+    "focus": "hot-postmark",
+    "activeIsHotspot": "postmark"
+   },
+   "postmark/keyboard": {
+    "hash": "#/content/C2-TRAVEL-06",
+    "backHash": "#/study",
+    "focus": "hot-postmark",
+    "activeIsHotspot": "postmark"
+   }
+  },
+  "floor": [
+   {
+    "el": "button.",
+    "text": "书房",
+    "w": 44,
+    "h": 44,
+    "kind": "submit",
+    "label": ""
+   },
+   {
+    "el": "button.",
+    "text": "花房",
+    "w": 44,
+    "h": 44,
+    "kind": "submit",
+    "label": ""
+   },
+   {
+    "el": "button.",
+    "text": "人物档案馆",
+    "w": 86.4,
+    "h": 44,
+    "kind": "submit",
+    "label": ""
+   },
+   {
+    "el": "button.",
+    "text": "快速阅读",
+    "w": 67.4,
+    "h": 44,
+    "kind": "submit",
+    "label": ""
+   },
+   {
+    "el": "button[hot=lamp].study-hot-btn",
+    "text": "台灯，开关灯",
+    "w": 134.7,
+    "h": 290.3,
+    "kind": "button",
+    "label": ""
+   },
+   {
+    "el": "button[hot=magazine].study-hot-btn",
+    "text": "桌上的杂志，打开杂志",
+    "w": 220.2,
+    "h": 56.5,
+    "kind": "button",
+    "label": ""
+   },
+   {
+    "el": "button[hot=calendar].study-hot-btn",
+    "text": "窗边的日历，进入此刻",
+    "w": 74.7,
+    "h": 112.3,
+    "kind": "button",
+    "label": ""
+   },
+   {
+    "el": "button[hot=magnifier].study-hot-btn",
+    "text": "放大镜，读《喜欢实验，也害怕",
+    "w": 122.2,
+    "h": 44,
+    "kind": "button",
+    "label": ""
+   },
+   {
+    "el": "button[hot=teacup].study-hot-btn",
+    "text": "茶杯，读《开学前的早餐采购》",
+    "w": 67.7,
+    "h": 44,
+    "kind": "button",
+    "label": ""
+   },
+   {
+    "el": "button[hot=stub].study-hot-btn",
+    "text": "车票票根，读《8 月 23 ",
+    "w": 118.3,
+    "h": 44,
+    "kind": "button",
+    "label": ""
+   },
+   {
+    "el": "button[hot=postmark].study-hot-btn",
+    "text": "邮戳卡，读《贵阳：七月的生日",
+    "w": 102.6,
+    "h": 44,
+    "kind": "button",
+    "label": ""
+   },
+   {
+    "el": "input.",
+    "text": "",
+    "w": 36,
+    "h": 41,
+    "kind": "radio",
+    "label": "电影 44x44"
+   },
+   {
+    "el": "input.",
+    "text": "",
+    "w": 36,
+    "h": 41,
+    "kind": "radio",
+    "label": "轻盈 44x44"
+   },
+   {
+    "el": "input.",
+    "text": "",
+    "w": 36,
+    "h": 41,
+    "kind": "radio",
+    "label": "纸本 44x44"
+   }
+  ],
+  "floorByRoute": {
+   "study-intro": [
+    {
+     "el": "button.",
+     "text": "书房",
+     "w": 44,
+     "h": 44,
+     "kind": "submit",
+     "label": ""
+    },
+    {
+     "el": "button.",
+     "text": "花房",
+     "w": 44,
+     "h": 44,
+     "kind": "submit",
+     "label": ""
+    },
+    {
+     "el": "button.",
+     "text": "人物档案馆",
+     "w": 86.4,
+     "h": 44,
+     "kind": "submit",
+     "label": ""
+    },
+    {
+     "el": "button.",
+     "text": "快速阅读",
+     "w": 67.4,
+     "h": 44,
+     "kind": "submit",
+     "label": ""
+    },
+    {
+     "el": "button[hot=lamp].study-hot-btn",
+     "text": "台灯，开关灯",
+     "w": 90.6,
+     "h": 198.7,
+     "kind": "button",
+     "label": ""
+    },
+    {
+     "el": "button[hot=magazine].study-hot-btn",
+     "text": "桌上的杂志，打开杂志",
+     "w": 145,
+     "h": 44,
+     "kind": "button",
+     "label": ""
+    },
+    {
+     "el": "button[hot=calendar].study-hot-btn",
+     "text": "窗边的日历，进入此刻",
+     "w": 53.7,
+     "h": 79.6,
+     "kind": "button",
+     "label": ""
+    },
+    {
+     "el": "button[hot=magnifier].study-hot-btn",
+     "text": "放大镜，读《喜欢实验，也害怕",
+     "w": 79.6,
+     "h": 44,
+     "kind": "button",
+     "label": ""
+    },
+    {
+     "el": "button[hot=teacup].study-hot-btn",
+     "text": "茶杯，读《开学前的早餐采购》",
+     "w": 44.2,
+     "h": 44,
+     "kind": "button",
+     "label": ""
+    },
+    {
+     "el": "button[hot=stub].study-hot-btn",
+     "text": "车票票根，读《8 月 23 ",
+     "w": 74,
+     "h": 44,
+     "kind": "button",
+     "label": ""
+    },
+    {
+     "el": "button[hot=postmark].study-hot-btn",
+     "text": "邮戳卡，读《贵阳：七月的生日",
+     "w": 67.9,
+     "h": 44,
+     "kind": "button",
+     "label": ""
+    },
+    {
+     "el": "button.study-skip",
+     "text": "跳过入场镜头，直接到书桌",
+     "w": 88,
+     "h": 48,
+     "kind": "button",
+     "label": ""
+    }
+   ],
+   "#/now": [
+    {
+     "el": "button.",
+     "text": "书房",
+     "w": 44,
+     "h": 44,
+     "kind": "submit",
+     "label": ""
+    },
+    {
+     "el": "button.",
+     "text": "花房",
+     "w": 44,
+     "h": 44,
+     "kind": "submit",
+     "label": ""
+    },
+    {
+     "el": "button.",
+     "text": "人物档案馆",
+     "w": 86.4,
+     "h": 44,
+     "kind": "submit",
+     "label": ""
+    },
+    {
+     "el": "a.",
+     "text": "书房",
+     "w": 44,
+     "h": 44,
+     "kind": "",
+     "label": ""
+    },
+    {
+     "el": "a.",
+     "text": "花房",
+     "w": 44,
+     "h": 44,
+     "kind": "",
+     "label": ""
+    },
+    {
+     "el": "a.",
+     "text": "人物档案馆",
+     "w": 85,
+     "h": 44,
+     "kind": "",
+     "label": ""
+    },
+    {
+     "el": "a.",
+     "text": "杂志",
+     "w": 44,
+     "h": 44,
+     "kind": "",
+     "label": ""
+    },
+    {
+     "el": "a.",
+     "text": "此刻",
+     "w": 44,
+     "h": 44,
+     "kind": "",
+     "label": ""
+    },
+    {
+     "el": "button.v18-textbtn",
+     "text": "返回房间",
+     "w": 68,
+     "h": 44,
+     "kind": "button",
+     "label": ""
+    },
+    {
+     "el": "a.v18-now-link",
+     "text": "翻开纸本杂志",
+     "w": 90,
+     "h": 44,
+     "kind": "",
+     "label": ""
+    },
+    {
+     "el": "button.v18-textbtn",
+     "text": "仍要看 3D",
+     "w": 77.3,
+     "h": 44,
+     "kind": "button",
+     "label": ""
+    },
+    {
+     "el": "a.",
+     "text": "今日一则08.01日常选宿舍",
+     "w": 736.7,
+     "h": 120.6,
+     "kind": "",
+     "label": ""
+    },
+    {
+     "el": "a.",
+     "text": "0109.17学习日常开学一",
+     "w": 736.7,
+     "h": 131,
+     "kind": "",
+     "label": ""
+    },
+    {
+     "el": "a.",
+     "text": "0210.15工作日常社团竞",
+     "w": 736.7,
+     "h": 131,
+     "kind": "",
+     "label": ""
+    },
+    {
+     "el": "a.",
+     "text": "0310.13学习工作第一次",
+     "w": 736.7,
+     "h": 131,
+     "kind": "",
+     "label": ""
+    },
+    {
+     "el": "a.",
+     "text": "0410.15日常开学前的早",
+     "w": 736.7,
+     "h": 131,
+     "kind": "",
+     "label": ""
+    },
+    {
+     "el": "a.",
+     "text": "0508.01日常宿舍志愿之",
+     "w": 736.7,
+     "h": 131,
+     "kind": "",
+     "label": ""
+    },
+    {
+     "el": "a.",
+     "text": "在读在两套微积分教材里，我选",
+     "w": 736.7,
+     "h": 65,
+     "kind": "",
+     "label": ""
+    },
+    {
+     "el": "a.",
+     "text": "在做给活动网站找一台固定服务",
+     "w": 736.7,
+     "h": 65,
+     "kind": "",
+     "label": ""
+    },
+    {
+     "el": "a.",
+     "text": "在做想让 AI 帮忙分辨图书",
+     "w": 736.7,
+     "h": 65,
+     "kind": "",
+     "label": ""
+    },
+    {
+     "el": "a.",
+     "text": "在想微电子值不值得投入：先查",
+     "w": 736.7,
+     "h": 65,
+     "kind": "",
+     "label": ""
+    },
+    {
+     "el": "a.",
+     "text": "在学先背专业词，再逼自己开口",
+     "w": 736.7,
+     "h": 65,
+     "kind": "",
+     "label": ""
+    },
+    {
+     "el": "a.",
+     "text": "在学用手机记课堂、交给 AI",
+     "w": 736.7,
+     "h": 65,
+     "kind": "",
+     "label": ""
+    }
+   ],
+   "#/magazine": [
+    {
+     "el": "button.",
+     "text": "书房",
+     "w": 44,
+     "h": 44,
+     "kind": "submit",
+     "label": ""
+    },
+    {
+     "el": "button.",
+     "text": "花房",
+     "w": 44,
+     "h": 44,
+     "kind": "submit",
+     "label": ""
+    },
+    {
+     "el": "button.",
+     "text": "人物档案馆",
+     "w": 86.4,
+     "h": 44,
+     "kind": "submit",
+     "label": ""
+    },
+    {
+     "el": "a.",
+     "text": "书房",
+     "w": 44,
+     "h": 44,
+     "kind": "",
+     "label": ""
+    },
+    {
+     "el": "a.",
+     "text": "花房",
+     "w": 44,
+     "h": 44,
+     "kind": "",
+     "label": ""
+    },
+    {
+     "el": "a.",
+     "text": "人物档案馆",
+     "w": 85,
+     "h": 44,
+     "kind": "",
+     "label": ""
+    },
+    {
+     "el": "a.",
+     "text": "杂志",
+     "w": 44,
+     "h": 44,
+     "kind": "",
+     "label": ""
+    },
+    {
+     "el": "a.",
+     "text": "此刻",
+     "w": 44,
+     "h": 44,
+     "kind": "",
+     "label": ""
+    },
+    {
+     "el": "button.v18-textbtn",
+     "text": "返回房间",
+     "w": 68,
+     "h": 44,
+     "kind": "button",
+     "label": ""
+    },
+    {
+     "el": "a.",
+     "text": "01此刻06",
+     "w": 397.3,
+     "h": 48,
+     "kind": "",
+     "label": ""
+    },
+    {
+     "el": "a.",
+     "text": "02兴趣06",
+     "w": 397.3,
+     "h": 48,
+     "kind": "",
+     "label": ""
+    },
+    {
+     "el": "a.",
+     "text": "03思想06",
+     "w": 397.3,
+     "h": 48,
+     "kind": "",
+     "label": ""
+    },
+    {
+     "el": "a.",
+     "text": "04动手06",
+     "w": 397.3,
+     "h": 48,
+     "kind": "",
+     "label": ""
+    },
+    {
+     "el": "a.",
+     "text": "05旅行与城市06",
+     "w": 397.3,
+     "h": 48,
+     "kind": "",
+     "label": ""
+    },
+    {
+     "el": "button.v18-textbtn",
+     "text": "重试 3D",
+     "w": 61.3,
+     "h": 44,
+     "kind": "button",
+     "label": ""
+    },
+    {
+     "el": "a.v18-feature",
+     "text": "本期主篇思想2026.10.",
+     "w": 755.3,
+     "h": 125.6,
+     "kind": "",
+     "label": ""
+    },
+    {
+     "el": "a.",
+     "text": "10.28动手给活动网站找一",
+     "w": 235.8,
+     "h": 94,
+     "kind": "",
+     "label": ""
+    },
+    {
+     "el": "a.",
+     "text": "10.21兴趣买 iPad ",
+     "w": 235.8,
+     "h": 94,
+     "kind": "",
+     "label": ""
+    },
+    {
+     "el": "a.",
+     "text": "10.13此刻第一次小组 P",
+     "w": 235.8,
+     "h": 122,
+     "kind": "",
+     "label": ""
+    },
+    {
+     "el": "button.",
+     "text": "按栏目",
+     "w": 52,
+     "h": 44,
+     "kind": "button",
+     "label": ""
+    },
+    {
+     "el": "button.",
+     "text": "按时间",
+     "w": 52,
+     "h": 44,
+     "kind": "button",
+     "label": ""
+    },
+    {
+     "el": "button.",
+     "text": "散页",
+     "w": 44,
+     "h": 44,
+     "kind": "button",
+     "label": ""
+    },
+    {
+     "el": "a.",
+     "text": "01选宿舍：把 10–13 ",
+     "w": 421.3,
+     "h": 137,
+     "kind": "",
+     "label": ""
+    },
+    {
+     "el": "a.",
+     "text": "02开学一个月，数学课从坐满",
+     "w": 421.3,
+     "h": 137,
+     "kind": "",
+     "label": ""
+    },
+    {
+     "el": "a.",
+     "text": "03社团竞选：26 人抢一个",
+     "w": 421.3,
+     "h": 137,
+     "kind": "",
+     "label": ""
+    },
+    {
+     "el": "a.",
+     "text": "04第一次小组 PPT 报告",
+     "w": 421.3,
+     "h": 165,
+     "kind": "",
+     "label": ""
+    },
+    {
+     "el": "a.",
+     "text": "05开学前的早餐采购：把宿舍",
+     "w": 421.3,
+     "h": 137,
+     "kind": "",
+     "label": ""
+    },
+    {
+     "el": "a.",
+     "text": "06宿舍志愿之后：独立卫浴、",
+     "w": 421.3,
+     "h": 137,
+     "kind": "",
+     "label": ""
+    },
+    {
+     "el": "a.",
+     "text": "01看比赛：一边说不在乎，一",
+     "w": 421.3,
+     "h": 137,
+     "kind": "",
+     "label": ""
+    },
+    {
+     "el": "a.",
+     "text": "02被删好友、同一个网名和一",
+     "w": 421.3,
+     "h": 137,
+     "kind": "",
+     "label": ""
+    },
+    {
+     "el": "a.",
+     "text": "03买 iPad 之前，先把",
+     "w": 421.3,
+     "h": 81,
+     "kind": "",
+     "label": ""
+    },
+    {
+     "el": "a.",
+     "text": "04豆包记课堂、GPT 做整",
+     "w": 421.3,
+     "h": 165,
+     "kind": "",
+     "label": ""
+    },
+    {
+     "el": "a.",
+     "text": "05自我介绍里的兴趣清单：篮",
+     "w": 421.3,
+     "h": 137,
+     "kind": "",
+     "label": ""
+    },
+    {
+     "el": "a.",
+     "text": "06两卷本《Calculus",
+     "w": 421.3,
+     "h": 165,
+     "kind": "",
+     "label": ""
+    },
+    {
+     "el": "a.",
+     "text": "01喜欢实验，也害怕达不到薪",
+     "w": 421.3,
+     "h": 137,
+     "kind": "",
+     "label": ""
+    },
+    {
+     "el": "a.",
+     "text": "02微电子方向：量子、电源管",
+     "w": 421.3,
+     "h": 137,
+     "kind": "",
+     "label": ""
+    },
+    {
+     "el": "a.",
+     "text": "03一次关于头像和表达方式的",
+     "w": 421.3,
+     "h": 137,
+     "kind": "",
+     "label": ""
+    },
+    {
+     "el": "a.",
+     "text": "04自学数据结构：40 小时",
+     "w": 421.3,
+     "h": 165,
+     "kind": "",
+     "label": ""
+    },
+    {
+     "el": "a.",
+     "text": "05转专业、CEPG 和人工",
+     "w": 421.3,
+     "h": 137,
+     "kind": "",
+     "label": ""
+    },
+    {
+     "el": "a.",
+     "text": "06全英文上课：先背专业词，",
+     "w": 421.3,
+     "h": 137,
+     "kind": "",
+     "label": ""
+    },
+    {
+     "el": "a.",
+     "text": "01电影社 subcom：一",
+     "w": 421.3,
+     "h": 137,
+     "kind": "",
+     "label": ""
+    },
+    {
+     "el": "a.",
+     "text": "02给活动网站找一台固定服务",
+     "w": 421.3,
+     "h": 137,
+     "kind": "",
+     "label": ""
+    },
+    {
+     "el": "a.",
+     "text": "03用 Codex 管一个电",
+     "w": 421.3,
+     "h": 137,
+     "kind": "",
+     "label": ""
+    },
+    {
+     "el": "a.",
+     "text": "04PA1 写完后的七个函数",
+     "w": 421.3,
+     "h": 137,
+     "kind": "",
+     "label": ""
+    },
+    {
+     "el": "a.",
+     "text": "05图书馆占座检测：用 AI",
+     "w": 421.3,
+     "h": 137,
+     "kind": "",
+     "label": ""
+    },
+    {
+     "el": "a.",
+     "text": "06无畏契约灵敏度生成器：把",
+     "w": 421.3,
+     "h": 137,
+     "kind": "",
+     "label": ""
+    },
+    {
+     "el": "a.",
+     "text": "018 月 23 日：坐高铁",
+     "w": 421.3,
+     "h": 137,
+     "kind": "",
+     "label": ""
+    },
+    {
+     "el": "a.",
+     "text": "029 月 23 日：广州长",
+     "w": 421.3,
+     "h": 109,
+     "kind": "",
+     "label": ""
+    },
+    {
+     "el": "a.",
+     "text": "03七月：去港科大和港城大看",
+     "w": 421.3,
+     "h": 109,
+     "kind": "",
+     "label": ""
+    },
+    {
+     "el": "a.",
+     "text": "048 月 5 日：回贵阳实",
+     "w": 421.3,
+     "h": 109,
+     "kind": "",
+     "label": ""
+    },
+    {
+     "el": "a.",
+     "text": "05澳门：一场没出发的球赛计",
+     "w": 421.3,
+     "h": 137,
+     "kind": "",
+     "label": ""
+    },
+    {
+     "el": "a.",
+     "text": "06贵阳：七月的生日短途去贵",
+     "w": 421.3,
+     "h": 137,
+     "kind": "",
+     "label": ""
+    }
+   ]
+  },
+  "errors": [],
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+ },
+ "judge": [
+  {
+   "item": "首访推近：封面离开后 armed→running→done，约 3.6 s",
+   "pass": true,
+   "detail": "states=['', 'running', 'done'] ms=3600"
+  },
+  {
+   "item": "首访推近：开始位置明显不同于终点（拉远）",
+   "pass": true,
+   "detail": "start vs final mean|Δ|=22.601"
+  },
+  {
+   "item": "跳过按钮 ≥44 px 且在首屏",
+   "pass": true,
+   "detail": "rect=[1336, 780, 88, 48]"
+  },
+  {
+   "item": "点击跳过：立即到书桌终点（<300 ms，画面与终点基线一致）",
+   "pass": true,
+   "detail": "ms=35 skipped vs baseline=0.0"
+  },
+  {
+   "item": "键盘按键也能跳过",
+   "pass": true,
+   "detail": "Tab 键使 data-intro=skipped"
+  },
+  {
+   "item": "回访自动跳过",
+   "pass": true,
+   "detail": "revisit={'dataIntro': '', 'skipButton': False} key=1"
+  },
+  {
+   "item": "减少动效自动跳过",
+   "pass": true,
+   "detail": "reduced={'dataIntro': '', 'skipButton': False}"
+  },
+  {
+   "item": "台灯 late_night：默认亮→点击切换→键盘切回",
+   "pass": true,
+   "detail": "灯区亮度 [54.58, 38.26, 55.37] (-29.9%)，整帧 -13.2%，复位均差 0.267，重载后 true，存档键 []"
+  },
+  {
+   "item": "台灯 predawn：默认亮→点击切换→键盘切回",
+   "pass": true,
+   "detail": "灯区亮度 [54.83, 39.31, 55.78] (-28.3%)，整帧 -11.5%，复位均差 0.268，重载后 true，存档键 []"
+  },
+  {
+   "item": "台灯 morning：默认暗→点击切换→键盘切回",
+   "pass": true,
+   "detail": "灯区亮度 [42.77, 70.36, 42.75] (64.5%)，整帧 8.5%，复位均差 0.02，重载后 false，存档键 []"
+  },
+  {
+   "item": "台灯 noon：默认暗→点击切换→键盘切回",
+   "pass": true,
+   "detail": "灯区亮度 [97.62, 110.49, 96.87] (13.2%)，整帧 3.2%，复位均差 0.111，重载后 false，存档键 []"
+  },
+  {
+   "item": "台灯 afternoon：默认亮→点击切换→键盘切回",
+   "pass": true,
+   "detail": "灯区亮度 [60.4, 48.18, 61.98] (-20.2%)，整帧 -3.8%，复位均差 0.273，重载后 true，存档键 []"
+  },
+  {
+   "item": "台灯 dusk：默认亮→点击切换→键盘切回",
+   "pass": true,
+   "detail": "灯区亮度 [60.39, 44.77, 61.37] (-25.9%)，整帧 -10.3%，复位均差 0.269，重载后 true，存档键 []"
+  },
+  {
+   "item": "台灯 night：默认亮→点击切换→键盘切回",
+   "pass": true,
+   "detail": "灯区亮度 [58.68, 41.56, 59.34] (-29.2%)，整帧 -13.3%，复位均差 0.266，重载后 true，存档键 []"
+  },
+  {
+   "item": "减少动效：灯开关即时生效",
+   "pass": true,
+   "detail": "120 ms 后均差 2.799"
+  },
+  {
+   "item": "静物 magazine/pointer：打开路由并返回原位置焦点",
+   "pass": true,
+   "detail": "#/magazine → back #/study，焦点 hot-magazine"
+  },
+  {
+   "item": "静物 magazine/keyboard：打开路由并返回原位置焦点",
+   "pass": true,
+   "detail": "#/magazine → back #/study，焦点 hot-magazine"
+  },
+  {
+   "item": "静物 calendar/pointer：打开路由并返回原位置焦点",
+   "pass": true,
+   "detail": "#/now → back #/study，焦点 hot-calendar"
+  },
+  {
+   "item": "静物 calendar/keyboard：打开路由并返回原位置焦点",
+   "pass": true,
+   "detail": "#/now → back #/study，焦点 hot-calendar"
+  },
+  {
+   "item": "静物 magnifier/pointer：打开路由并返回原位置焦点",
+   "pass": true,
+   "detail": "#/content/C2-THOUGHT-01 → back #/study，焦点 hot-magnifier"
+  },
+  {
+   "item": "静物 magnifier/keyboard：打开路由并返回原位置焦点",
+   "pass": true,
+   "detail": "#/content/C2-THOUGHT-01 → back #/study，焦点 hot-magnifier"
+  },
+  {
+   "item": "静物 teacup/pointer：打开路由并返回原位置焦点",
+   "pass": true,
+   "detail": "#/content/C2-NOW-05 → back #/study，焦点 hot-teacup"
+  },
+  {
+   "item": "静物 teacup/keyboard：打开路由并返回原位置焦点",
+   "pass": true,
+   "detail": "#/content/C2-NOW-05 → back #/study，焦点 hot-teacup"
+  },
+  {
+   "item": "静物 stub/pointer：打开路由并返回原位置焦点",
+   "pass": true,
+   "detail": "#/content/C2-TRAVEL-01 → back #/study，焦点 hot-stub"
+  },
+  {
+   "item": "静物 stub/keyboard：打开路由并返回原位置焦点",
+   "pass": true,
+   "detail": "#/content/C2-TRAVEL-01 → back #/study，焦点 hot-stub"
+  },
+  {
+   "item": "静物 postmark/pointer：打开路由并返回原位置焦点",
+   "pass": true,
+   "detail": "#/content/C2-TRAVEL-06 → back #/study，焦点 hot-postmark"
+  },
+  {
+   "item": "静物 postmark/keyboard：打开路由并返回原位置焦点",
+   "pass": true,
+   "detail": "#/content/C2-TRAVEL-06 → back #/study，焦点 hot-postmark"
+  },
+  {
+   "item": "地板：书房首屏所有点按目标 ≥44 px，仅 3 个 36×41 控件（作者豁免，仅电脑端）",
+   "pass": true,
+   "detail": "低于 44 的：[{\"el\": \"input.\", \"text\": \"\", \"w\": 36, \"h\": 41, \"kind\": \"radio\", \"label\": \"电影 44x44\"}, {\"el\": \"input.\", \"text\": \"\", \"w\": 36, \"h\": 41, \"kind\": \"radio\", \"label\": \"轻盈 44x44\"}, {\"el\": \"input.\", \"text\": \"\", \"w\": 36, \"h\": 41, \"kind\": \"radio\", \"label\": \"纸本 44x44\"}]"
+  },
+  {
+   "item": "地板：study-intro 全部点按目标 ≥44 px（共 12 个）",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "item": "地板：#/now 全部点按目标 ≥44 px（共 23 个）",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "item": "地板：#/magazine 全部点按目标 ≥44 px（共 52 个）",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "item": "控制台无 error/warning",
+   "pass": true,
+   "detail": "[]"
+  }
+ ]
+}

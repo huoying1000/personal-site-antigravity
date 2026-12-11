@@ -8,8 +8,17 @@ export function studyImages(period, fit) {
     base + 'v18/study/book-' + period + '-' + fit + '.webp'];
 }
 
-// 20.1a: the modelled study (direction C). `?study=v17` keeps the photographed V17 desk for comparison.
-export const studyC = () => new URLSearchParams(location.search).get('study') !== 'v17';
+// Desktop study = the Blender-made main view (default). `?study=c` keeps the 20.1a modelled study-c and `?study=v17` the
+// photographed V17 desk, both for comparison until the old files are archived.
+const studyParam = () => new URLSearchParams(location.search).get('study');
+export const studyBlender = () => !['c', 'v17'].includes(studyParam());
+export const studyC = () => studyParam() === 'c';
+export const blenderBase = base + 'v18/study-blender/';
+export const blenderModel = blenderBase + 'study-desktop.glb';
+export const blenderScene = blenderBase + 'scene.json';
+export const blenderLightmap = period => blenderBase + 'lm-' + period + '.webp';
+// The Blender study is desktop only: phones, narrow windows and touch tablets read the magazine instead (no download of the room).
+export const studyPhone = () => matchMedia('(max-width: 760px), (pointer: coarse) and (max-width: 1100px)').matches;
 export const studyCModel = base + 'v18/study-c/study-c.glb';
 export const studyCScene = base + 'v18/study-c/scene.json';
 export const studyCLightmap = base + 'v18/study-c/lightmap-one.webp';

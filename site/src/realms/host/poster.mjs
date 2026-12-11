@@ -1,7 +1,9 @@
 // Serialized into index.html so the preferred image can start before React.
+// The desktop study is the only room with a Poster; phones and narrow windows read the magazine, so they get none.
 export function pickPoster(manifest, period, narrow) {
+  if (narrow) return undefined;
   const sizes = manifest.study[period] ?? manifest.study[manifest.fallback];
-  return sizes?.[narrow ? '780w' : '1440w'];
+  return sizes?.['1440w'];
 }
 
 export function attachPoster(image, manifest) {

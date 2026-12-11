@@ -79,7 +79,8 @@ html:is([data-period=morning], [data-period=noon], [data-period=afternoon]) .rea
   letter-spacing: .08em;
 }
 html:is([data-period=dusk], [data-period=predawn]) .realm-colophon {
-  color: color-mix(in srgb, var(--realm-accent) 48%, var(--realm-ink));
+  /* Blender study: the real dusk wall is brighter behind the colophon than the old fixed-afternoon study (measured 4.10 at 48 %). */
+  color: color-mix(in srgb, var(--realm-accent) 22%, var(--realm-ink));
 }
 .realm-subtitle { margin: 2.2svh 0 0; font-size: clamp(13px, 1.26vw, 19px); line-height: 1.75; opacity: .91; }
 .realm-menu nav { position: absolute; left: var(--realm-inset); bottom: 42svh; display: flex; gap: clamp(12px, 2.1vw, 32px); align-items: center; pointer-events: auto; }
@@ -430,3 +431,11 @@ html[data-v18-cover] .realm-cover {
   .realm-cover .cover-quick { top: 10px; right: 3vw; }
   .realm-cover .cover-hint, .realm-cover .cover-credit { display: none; }
 }
+
+/* V18 study (Blender): first-visit push-in skip button and the lamp switch. */
+.study-skip { position: absolute; right: max(16px, env(safe-area-inset-right)); bottom: 72px; z-index: 3; pointer-events: auto; min-width: 88px; min-height: 48px; padding: 0 22px; border: 1px solid rgba(247, 241, 227, .55); border-radius: 24px; background: rgba(24, 18, 12, .62); color: #f7f1e3; font: 500 15px/1 var(--font-ui, system-ui, sans-serif); letter-spacing: .08em; cursor: pointer; backdrop-filter: blur(6px); -webkit-tap-highlight-color: transparent; }
+.study-skip.is-leaving { opacity: 0; transition: opacity 160ms ease-out; }
+.study-skip:hover { background: rgba(24, 18, 12, .8); }
+.study-skip:focus-visible, .study-hot-btn:focus-visible { outline: 2px solid #f7f1e3; outline-offset: 3px; box-shadow: 0 0 0 5px rgba(24, 18, 12, .55); }
+.study-hot-btn[data-hot=lamp][aria-pressed=false] { outline: 1px dashed color-mix(in srgb, var(--realm-accent, #c9a45a) 45%, transparent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .study-skip { backdrop-filter: none; } }
