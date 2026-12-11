@@ -1,34 +1,75 @@
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {KTX2Loader} from 'three/addons/loaders/KTX2Loader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
-import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 
-// Trial (not merged): the Blender-made study main view. Geometry and textures come from one GLB exported by Blender;
-// lighting is a baked diffuse light map per period (TEXCOORD_1), encoded as (L/4)^(1/2.2) in an sRGB WebP,
-// so lightMapIntensity = 4π undoes the /4 and three's Lambert 1/π. The plant has no light-map texels (too many islands)
-// and takes a flat per-period level instead. Metals pick up a dim room environment for their highlights.
+// Trial (not merged): the Blender-made study main view, desktop only (phones are sent to the magazine by the host).
+// Geometry and textures come from one GLB exported by Blender (table, plaster, wainscot and frame maps are KTX2/Basis);
+// lighting is a baked diffuse light map per period (TEXCOORD_1, 4096², OIDN-denoised), stored sRGB-encoded as L / range
+// in a WebP, so lightMapIntensity = range · π (three's Lambert divides by π). No contrast or saturation is baked in:
+// the look comes from the tone curve below, sampled from Blender's own AgX "Medium High Contrast" view (OCIO, 4.5.17).
 const base = import.meta.env?.BASE_URL ?? './';
 export const blenderBase = base + 'v18/study-blender/';
-// Light maps are encoded as (L/8)^(1/2.2) in sRGB WebP; ×8 undoes the range, ×π undoes three's Lambert 1/π.
-const LM_SCALE = 8 * Math.PI;
 const NO_LM = /^potted_plant_01_(leaves|pebbles|stem)/;
+// Blender scene exposure (+0.35 EV) and its AgX + Medium High Contrast grey response, re-expressed on three's AgX log axis
+// (log2 range −12.47…+4.03), as the per-channel curve between the AgX inset and outset matrices (r10/agxlut.py).
+const EXPOSURE = 2 ** 0.35;
+const AGX_MHC = [0,0,0,0,0,.00057,.00333,.00661,.01037,.01463,.01946,.02493,.03112,.03813,.04609,.05515,.0655,.07736,.091,.10676,
+  .12501,.14624,.17097,.19984,.23353,.2728,.31823,.37024,.42879,.49078,.55116,.6079,.6602,.70782,.7509,.78968,.82446,.85563,
+  .88358,.90866,.93118,.95144,.96971,.98617,1,1,1,1];
+function installBlenderAgX() {
+  const chunk = T.ShaderChunk.tonemapping_pars_fragment, stub = 'vec3 CustomToneMapping( vec3 color ) { return color; }';
+  if (!chunk.includes(stub)) return;
+  T.ShaderChunk.tonemapping_pars_fragment = chunk.replace(stub, `
+float studyAgxCurve(float v) { float x = clamp(v, 0., 1.) * 47.;
+  // piecewise linear over the 48 samples, as a branch chain (no arrays, so it also compiles as GLSL ES 1.00)
+  ${AGX_MHC.slice(0, -1).map((v, i) => `if (x < ${i + 1}.) return mix(${v.toFixed(5)}, ${AGX_MHC[i + 1].toFixed(5)}, x - ${i}.);`).join('\n  ')}
+  return 1.; }
+vec3 CustomToneMapping( vec3 color ) {
+  const mat3 inset = mat3(vec3(0.856627153315983, 0.137318972929847, 0.11189821299995), vec3(0.0951212405381588, 0.761241990602591, 0.0767994186031903), vec3(0.0482516061458583, 0.101439036467562, 0.811302368396859));
+  const mat3 outset = mat3(vec3(1.1271005818144368, -0.1413297634984383, -0.14132976349843826), vec3(-0.11060664309660323, 1.157823702216272, -0.11060664309660294), vec3(-0.016493938717834573, -0.016493938717834257, 1.2519364065950405));
+  color *= toneMappingExposure * ${EXPOSURE.toFixed(5)};
+  color = inset * (LINEAR_SRGB_TO_LINEAR_REC2020 * color);
+  color = (log2(max(color, 1e-10)) + 12.47393) / 16.5;
+  color = vec3(studyAgxCurve(color.r), studyAgxCurve(color.g), studyAgxCurve(color.b));
+  color = outset * color;
+  color = pow(max(vec3(0.), color), vec3(2.2));
+  return clamp(LINEAR_REC2020_TO_LINEAR_SRGB * color, 0., 1.);
+}`);
+}
+
+// A soft warm halo under the shade (additive sprite), so the lit lamp reads as a light source without a bloom pass.
+function glowSprite(ledger) {
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  const g = c.getContext('2d'), grad = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  grad.addColorStop(0, 'rgba(255,255,255,1)'); grad.addColorStop(.25, 'rgba(255,255,255,.45)'); grad.addColorStop(.6, 'rgba(255,255,255,.1)'); grad.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = grad; g.fillRect(0, 0, 128, 128);
+  const map = ledger.track('texture', new T.CanvasTexture(c));
+  const mat = ledger.track('material', new T.SpriteMaterial({map, color: new T.Color(1, .55, .25), blending: T.AdditiveBlending, depthWrite: false, transparent: true}));
+  return new T.Sprite(mat);
+}
 
 export const studyBlenderModule = {
   async mount(bytes, pose, signal, {ledger, host}) {
-    const setup = bytes.setup;
-    const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
-    const gltf = await loader.parseAsync(bytes.model, bytes.resourcePath);
+    const setup = bytes.setup, period = bytes.period, q = new URLSearchParams(location.search);
+    const P = setup.periods[period];
+    const renderer = host.renderer;
+    const ktx2 = new KTX2Loader().setTranscoderPath(blenderBase + 'basis/').detectSupport(renderer);
+    const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).setKTX2Loader(ktx2);
+    let gltf;
+    try { gltf = await loader.parseAsync(bytes.model, bytes.resourcePath); } finally { ktx2.dispose(); }
     signal.throwIfAborted();
     const tex = new T.Texture(await createImageBitmap(bytes.lightmap, {imageOrientation: 'none'}));
     tex.flipY = false; tex.colorSpace = T.SRGBColorSpace; tex.channel = 1; tex.needsUpdate = true;
     ledger.track('texture', tex);
-    const period = bytes.period, q = new URLSearchParams(location.search);
+    installBlenderAgX();
+    const LM = (P.lmr ?? 8) * Math.PI * +(q.get('lmk') ?? 1);
     const scene = new T.Scene();
-    // r09: lets the phone layout give the canvas the whole viewport (first-screen.css) only for this trial view.
     document.documentElement.dataset.studyBlender = '';
     const root = gltf.scene;
     scene.add(root);
-    let glCam = null;
+    let glCam = null, shade = null, ktxCount = 0;
+    const brass = [];
     root.traverse(node => {
       if (node.isCamera && !glCam) glCam = node;
       if (!node.isMesh) return;
@@ -37,84 +78,97 @@ export const studyBlenderModule = {
       for (const mat of [].concat(node.material)) {
         ledger.track('material', mat);
         for (const value of Object.values(mat)) if (value?.isTexture) {
-          value.anisotropy = Math.min(8, host.renderer.capabilities.getMaxAnisotropy());
+          value.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+          if (value.isCompressedTexture) ktxCount++;
           ledger.track('texture', value);
         }
         if (NO_LM.test(node.name)) {
           mat.lightMap = null; mat.emissive = new T.Color(1, 1, 1); mat.emissiveMap = mat.map;
-          mat.emissiveIntensity = setup.periods[period].plant; mat.envMapIntensity = 0;
+          mat.emissiveIntensity = P.plant; mat.envMapIntensity = 0;
         } else if (mat.name === 'WindowGlow') {
-          // The warm backplate outside the window is an emission shader in Blender, which glTF flattening drops (black metal).
+          // The warm backplate outside the window is an emission shader in Blender, which glTF flattening drops.
           mat.lightMap = null; mat.map = null; mat.color.setRGB(0, 0, 0); mat.metalness = 0; mat.roughness = 1;
-          mat.emissive = new T.Color(1, .82, .6); mat.emissiveIntensity = +(q.get('win') ?? setup.periods[period].win ?? 1.6);
+          mat.emissive = new T.Color(1, .82, .6); mat.emissiveIntensity = +(q.get('win') ?? P.win ?? 1.6);
         } else if (/^Lamp(Shade|Bulb)/.test(node.name)) {
-          // The shade's glow is transmitted light, which a diffuse bake does not hold. Blender bakes it (night, combined)
-          // into the shade's emissive map (pleats and rim); here it is tinted warm orange and scaled per period.
-          const bulb = /Bulb/.test(node.name), lamp = setup.periods[period].lamp;
-          // Lamp off: the shade is plain paper lit by the light map. Lamp on: no light map (the bulb's hot spot would clip to white
-          // under AgX); warm paper base plus the baked glow pattern tinted warm orange, kept moderate so it stays saturated.
-          mat.lightMap = lamp > 0 && !bulb ? null : tex; mat.lightMapIntensity = LM_SCALE;
+          const bulb = /Bulb/.test(node.name), lamp = P.lamp;
+          if (!bulb) shade = node;
+          mat.lightMap = lamp > 0 && !bulb ? null : tex; mat.lightMapIntensity = LM;
           mat.emissive = bulb ? new T.Color(1, .75, .45) : new T.Color(1, .26, .04);
           mat.emissiveIntensity = lamp * (bulb ? 3 : 2.2);
           if (!bulb && lamp > 0) {
-            // AgX (applied in the output pass) pulls a bright emissive toward white, so the lit shade is a deep orange glow at
-            // moderate strength, aimed at Blender's rendered shade (sRGB ≈ 226/134/76 at night), times the baked glow pattern.
-            mat.color.setRGB(0, 0, 0);
-            // r09: stronger than r08 (2.4; AgX compresses, so the nominal factor is 12 with a pleat curve), and two tones keyed on the baked glow: the bright middle of each pleat
-            // reads warm white, the dimmer pleat edges and rim stay warm orange. Dusk is held near night so the shade beats the wall.
-            mat.emissive.setRGB(1, 1, 1); mat.emissiveIntensity = +(q.get('shk') ?? 12) * Math.min(1, .35 + lamp / 1.9);
+            // Lit shade: transmitted light is not in a diffuse bake, so Blender bakes the shade's own glow (night, combined,
+            // 1024²) into its emissive map. Pleat centres read warm white, pleat edges and rim warm orange.
+            mat.color.setRGB(0, 0, 0); mat.emissive.setRGB(1, 1, 1);
+            mat.emissiveIntensity = +(q.get('shk') ?? setup.shade ?? 6) * Math.min(1, .4 + lamp / 1.9);
             mat.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>',
               `#ifdef USE_EMISSIVEMAP
                 float shG = texture2D(emissiveMap, vEmissiveMapUv).r;
-                totalEmissiveRadiance *= pow(shG, 2.) * mix(vec3(1., .2, .02), vec3(1., .66, .36), smoothstep(.6, 1., shG));
+                totalEmissiveRadiance *= pow(shG, 2.) * mix(vec3(1., .22, .03), vec3(1., .68, .40), smoothstep(.55, 1., shG));
               #endif`); };
-            mat.customProgramCacheKey = () => 'shade-r09';
+            mat.customProgramCacheKey = () => 'shade-r10';
           }
+        } else if (/^Brass/.test(mat.name)) {
+          // Real metal: no diffuse, so no light map; it reflects the study itself (captured below from the lamp base).
+          const dark = /^BrassDark/.test(mat.name);
+          mat.lightMap = null; mat.map = null; mat.metalness = 1;
+          mat.color.setRGB(...(dark ? [.40, .25, .09] : [.78, .53, .22])); mat.roughness = dark ? .42 : .3;
+          brass.push({node, mat});
         } else {
-          mat.lightMap = tex; mat.lightMapIntensity = LM_SCALE * (q.get("lmk") ?? setup.periods[period].lm ?? 1);
-          // Room shell: Blender culls the walls' outer faces (back wall runs past the window corner); glTF exports them double-sided.
+          mat.lightMap = tex; mat.lightMapIntensity = LM; mat.envMapIntensity = 0;
+          // Room shell: Blender culls the walls' outer faces; glTF exports them double-sided.
           if (/^(painted_plaster_wall|wood_cabinet_worn_long|Wainscot)/.test(mat.name)) mat.side = T.FrontSide;
-          // r09: at night only the pool under the lamp should stay lit; the plaster takes a per-period factor (scene.json `wall`).
-          if (/^painted_plaster_wall/.test(mat.name)) mat.lightMapIntensity *= +(q.get('wall') ?? setup.periods[period].wall ?? 1);
-          // r09: soften the wainscot's dark blotches: compress its light-map contrast (x^0.85) and trim it to ~0.9.
-          if (/^(wood_cabinet_worn_long|Wainscot)/.test(mat.name) || /^Wainscot/.test(node.name)) {
-            mat.lightMapIntensity *= .9 * (+(q.get('wsk') ?? 1)) * Math.sqrt(+(q.get('wall') ?? setup.periods[period].wall ?? 1));
-            mat.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('vec3 lightMapIrradiance = lightMapTexel.rgb * lightMapIntensity;',
-              'vec3 lightMapIrradiance = pow(max(lightMapTexel.rgb, vec3(1e-5)) * 8., vec3(.85)) / 8. * lightMapIntensity;'); };
-            mat.customProgramCacheKey = () => 'wainscot-r09';
-          }
-          mat.envMapIntensity = /^Brass/.test(mat.name) ? setup.periods[period].env * 1.5 : 0;
-          // glTF carries a pale flattened brass; use a deeper, saturated brass so the baked light reads gold rather than cream.
-          if (/^BrassDark/.test(mat.name)) { mat.color.setRGB(.2, .08, .015); mat.metalness = .3; mat.roughness = .45; mat.lightMapIntensity *= .8; }
-          else if (/^Brass/.test(mat.name)) { mat.color.setRGB(.42, .17, .025); mat.metalness = .3; mat.roughness = .34; mat.lightMapIntensity *= .8; }
         }
-        if (new URLSearchParams(location.search).has('lmonly')) { mat.map = null; mat.color?.set(0xffffff); mat.normalMap = null; }
+        if (q.has('lmonly')) { mat.map = null; mat.color?.set(0xffffff); mat.normalMap = null; }
         mat.needsUpdate = true;
       }
     });
-    if (new URLSearchParams(location.search).has('lmdebug')) { let n = 0, u = 0; root.traverse(o => { if (o.isMesh) { n++; if (o.geometry.attributes.uv1) u++; } });
-      console.log('LMDEBUG meshes', n, 'with uv1', u, 'lm', tex.image?.width); root.traverse(o => { if (o.isMesh && new RegExp(q.get('lmdebug') || 'Shade|Lamp|Pleat', 'i').test(o.name + [].concat(o.material)[0].name)) { const m = [].concat(o.material)[0]; console.log('LMDEBUG2', o.name, m.name, 'map', !!m.map, 'mr', !!m.metalnessMap, 'nm', !!m.normalMap, 'vc', m.vertexColors, 'ao', !!m.aoMap, m.color.getHexString(), m.metalness, 'E', m.emissive?.getHexString(), m.emissiveIntensity, 'lm', !!m.lightMap, 'side', m.side, 'tr', m.transparent, m.opacity, 'vis', o.visible); } });
-      root.traverse(o => { if (o.isMesh && /Lamp(Shade|Base|Stem)/.test(o.name)) { const a = o.geometry.attributes.uv1, m = [].concat(o.material)[0]; let x0=9,x1=-9,y0=9,y1=-9; for (let i=0;i<a.count;i++){x0=Math.min(x0,a.getX(i));x1=Math.max(x1,a.getX(i));y0=Math.min(y0,a.getY(i));y1=Math.max(y1,a.getY(i));}
-        console.log('LMDEBUG', o.name, Object.keys(o.geometry.attributes).join(','), a.normalized, a.array.constructor.name, x0.toFixed(3),x1.toFixed(3),y0.toFixed(3),y1.toFixed(3), 'lm?', !!m.lightMap, m.type, m.name, 'metal', m.metalness, 'rough', m.roughness, 'color', m.color.getHexString(), 'emis', m.emissive?.getHexString(), m.emissiveIntensity, 'emisMap', !!m.emissiveMap, 'env', !!m.envMap); } }); }
-    const pmrem = new T.PMREMGenerator(host.renderer);
-    const room = new RoomEnvironment();
-    const envTarget = ledger.track('renderTarget', pmrem.fromScene(room, .04));
-    room.dispose?.(); pmrem.dispose();
-    // Only metals get the room reflection; scene.environment would also add diffuse IBL on top of the baked light.
-    root.traverse(node => { if (node.isMesh) for (const mat of [].concat(node.material))
-      if (/^Brass/.test(mat.name)) { mat.envMap = envTarget.texture; mat.needsUpdate = true; } });
+    let glow = null;
+    if (shade && P.lamp > 0) {
+      const box = new T.Box3().setFromObject(shade), c = box.getCenter(new T.Vector3()), s = box.getSize(new T.Vector3());
+      glow = glowSprite(ledger);
+      glow.position.set(c.x, box.min.y + s.y * .15, c.z);
+      glow.scale.setScalar(Math.max(s.x, s.z) * 2.4);
+      glow.material.opacity = +(q.get('glow') ?? setup.glow ?? .22) * Math.min(1, P.lamp / 1.9);
+      glow.renderOrder = 2;
+      scene.add(glow);
+    }
     scene.background = new T.Color(0x0b0d12);
+    // Brass reflections: one cube capture of the baked room from the lamp base (brass hidden), prefiltered with PMREM.
+    if (brass.length) {
+      const box = new T.Box3(); for (const {node} of brass) box.expandByObject(node);
+      const at = box.getCenter(new T.Vector3());
+      const cubeTarget = new T.WebGLCubeRenderTarget(256, {type: T.HalfFloatType});
+      const cube = new T.CubeCamera(.02, 20, cubeTarget); cube.position.copy(at);
+      for (const {node} of brass) node.visible = false;
+      if (glow) glow.visible = false;
+      const prevTarget = renderer.getRenderTarget();
+      cube.update(renderer, scene);
+      renderer.setRenderTarget(prevTarget);
+      for (const {node} of brass) node.visible = true;
+      if (glow) glow.visible = true;
+      const pmrem = new T.PMREMGenerator(renderer);
+      const env = ledger.track('renderTarget', pmrem.fromCubemap(cubeTarget.texture));
+      pmrem.dispose(); cubeTarget.dispose();
+      for (const {mat} of brass) { mat.envMap = env.texture; mat.envMapIntensity = +(q.get('env') ?? 1); mat.needsUpdate = true; }
+    }
+    if (q.has('lmdebug')) {
+      let n = 0, u = 0, faces = 0; root.traverse(o => { if (o.isMesh) { n++; if (o.geometry.attributes.uv1) u++; faces += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; } });
+      root.traverse(o => { if (o.isMesh && /wooden_table_02|painted_plaster|Wainscot|frame/i.test(o.name + [].concat(o.material)[0].name)) { const m = [].concat(o.material)[0]; console.log('LMDEBUG2', o.name, m.name, 'map', m.map?.isCompressedTexture, m.map?.colorSpace, m.map?.format, 'nm', m.normalMap?.colorSpace, m.color.getHexString(), 'rough', m.roughness, 'metal', m.metalness); } });
+      console.log('LMDEBUG meshes', n, 'uv1', u, 'faces', Math.round(faces), 'ktx2 textures', ktxCount, 'lm', tex.image?.width, 'period', period, 'LM', LM, 'lmr', P.lmr);
+    }
     const camera = new T.PerspectiveCamera(30, 1, .03, 30);
     const shadowKey = new T.DirectionalLight();
     let disposed = false;
+    const prevToneMapping = renderer.toneMapping;
     const baseFov = glCam ? glCam.fov : 30, baseAspect = glCam ? glCam.aspect || 1.6 : 1.6;
     function render() {
       const {canvas} = host;
       const width = Math.max(1, canvas.clientWidth), height = Math.max(1, canvas.clientHeight);
       const aspect = width / height;
+      host.renderer.toneMapping = T.CustomToneMapping;
       if (glCam) { glCam.updateMatrixWorld(true); camera.position.setFromMatrixPosition(glCam.matrixWorld); camera.quaternion.setFromRotationMatrix(glCam.matrixWorld); }
-      // Keep Blender's horizontal coverage on wide screens; on portrait keep ~62 % of it (desk, book and lamp stay in).
-      const hTan = Math.tan(T.MathUtils.degToRad(baseFov) / 2) * baseAspect * (aspect < 1 ? .62 : 1);
+      // Keep Blender's horizontal coverage on wide screens.
+      const hTan = Math.tan(T.MathUtils.degToRad(baseFov) / 2) * baseAspect;
       camera.fov = T.MathUtils.radToDeg(2 * Math.atan(hTan / aspect));
       camera.aspect = aspect; camera.updateProjectionMatrix();
       host.pipeline.render(scene, camera, shadowKey, width, height);
@@ -125,7 +179,11 @@ export const studyBlenderModule = {
       goto() { draw(); },
       async approach(via, job) { const d = host.motionMs(); await host.scheduler.animate(d, job, t => { host.palette.advance(t * .55); draw(); }); },
       stop() {},
-      dispose() { if (disposed) return; disposed = true; delete document.documentElement.dataset.studyBlender; root.removeFromParent(); scene.clear(); ledger.drain(); },
+      dispose() {
+        if (disposed) return; disposed = true;
+        if (host.renderer) host.renderer.toneMapping = prevToneMapping === T.CustomToneMapping ? T.AgXToneMapping : prevToneMapping;
+        delete document.documentElement.dataset.studyBlender; root.removeFromParent(); scene.clear(); ledger.drain();
+      },
     };
   },
 };

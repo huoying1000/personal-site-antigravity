@@ -378,7 +378,12 @@ export class RealmHost {
 }
 
 /** Browser-only ports stay behind the v18 switch. Pure host tests never create a context. */
+// r10 trial (?study=blender): desktop only. A phone asking for the study goes straight to the quick-read magazine,
+// before any tier choice or study download (location.replace, so Back does not bounce into the study).
+const blenderPhone=()=>new URLSearchParams(location.search).get('study')==='blender' &&
+  matchMedia('(max-width: 760px), (pointer: coarse) and (max-width: 1100px)').matches;
 export async function mountBrowserHost({stage,canvas,onTier,markGPU,openInterface,openDomRoute,openGlobalLayer,closeGlobalLayer,restoreFocus,onIntent,onApproach,onMount}) {
+  if(blenderPhone() && /^#?\/?(study)?$/.test(location.hash)) location.replace(location.pathname+location.search+'#/magazine');
   const palette=createPalette(stage.parentElement);
   const reducedMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
   const cover=createCover(stage,palette,reducedMotion,()=>host.active?.draw(),()=>host.scheduler);
@@ -465,10 +470,16 @@ export async function mountBrowserHost({stage,canvas,onTier,markGPU,openInterfac
       }
       const {studyFit,studyImages,studyModel,studyViews,studyC,studyBlender,studyCModel,studyCScene,studyCBase,studyCLightmap} = await import('../temp/study-assets.mjs');
       if (studyBlender()) {
+        // r10: desktop only. Phones never download the study; they go straight to the quick-read magazine
+        // (location.replace, so Back does not bounce into the study again).
+        if(blenderPhone()){
+          location.replace(location.pathname+location.search+'#/magazine');
+          throw new DOMException('study-blender: phone goes to the magazine','AbortError');
+        }
         const b=import.meta.env.BASE_URL+'v18/study-blender/', narrow=canvas.clientWidth<canvas.clientHeight;
         const q=new URLSearchParams(location.search), clock=clockNow();
         const period=q.get('lp')??(clock.mix>=.5?clock.second:clock.first);
-        const [model,setup,lightmap]=await Promise.all([read(b+(narrow?'study-mobile.glb':'study-desktop.glb'),signal,'arrayBuffer'),
+        const [model,setup,lightmap]=await Promise.all([read(b+'study-desktop.glb',signal,'arrayBuffer'),
           read(b+'scene.json',signal,'json'), read(b+'lm-'+period+'.webp',signal,'blob')]);
         return {studyBlender:true,model,setup,lightmap,period,narrow,resourcePath:new URL(b,location.href).href};
       }
