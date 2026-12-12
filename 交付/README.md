@@ -1,3 +1,5 @@
+> **历史图像归档**　V18 工作分支已精简旧版过程截图。需要对照早期回执时，请在 [v17-release 的完整交付目录](https://github.com/huoying1000/personal-site-antigravity/tree/387f452d01ae3edb084357fe34fe6dc7770788bc/%E4%BA%A4%E4%BB%98) 按原相对路径查看。以下是当时的交付说明。
+
 # 立体手记 · 首轮视觉验收与整站候选交付说明
 
 - **分支与基线**：工作分支 `antigravity/redesign`；`main` 保持在 `432aeebc997ca79be9657d24426c98e9cf1fec5e` 未改动。
