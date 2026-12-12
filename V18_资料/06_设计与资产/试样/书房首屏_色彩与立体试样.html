@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>书房首屏色彩试样</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=IBM+Plex+Mono&family=Noto+Serif+SC:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/dyh@3.0.0/dist/SmileySans-Oblique/result.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/zqfs@3.0.0/dist/ZhuqueFangsong-Regular/result.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/lxgwwenkai@3.0.0/dist/LXGWWenKai-Regular/result.css">
+<style>
+/* VOICE  everyday, quiet but confident: a study you want to sit in
+   IDEA   the reader's desk under a window: objects lying on it at real depth
+   PICTURE a 3D desk (CSS perspective) holding the open journal, a standing book, a paper note, a ticket with postmark, leaf shadows
+   COLOUR four directions as swatches: 群青, 石绿, 胭脂, and the current beige as reference
+   TYPE   得意黑 titles, 朱雀仿宋 labels, 思源宋 body, 文楷 hand, Fraunces English, Plex Mono numbers
+   LAYOUT controls on top, scene full width, palette notes in three columns below; stacked on phones */
+:root{--ground:#2338a0;--ground2:#18287a;--paper:#f4efe4;--paper2:#e9e1d1;--ink:#1b1a1f;--accent:#e2492f;--accent2:#f2c14e;--desk:#b98d63;--desk2:#9a724c;--glow:rgba(255,236,200,.38);--uiInk:#f4efe4}
+body[data-p=shilv]{--ground:#1e6b5c;--ground2:#124b40;--paper:#f6f0e2;--paper2:#eae0c9;--ink:#17201d;--accent:#f0b429;--accent2:#e2492f;--desk:#b88a5a;--desk2:#8f6a43;--glow:rgba(255,240,190,.34);--uiInk:#f6f0e2}
+body[data-p=yanzhi]{--ground:#7d1f3a;--ground2:#561327;--paper:#f7ece6;--paper2:#ecdcd3;--ink:#221418;--accent:#2f6fb0;--accent2:#e8b04a;--desk:#c49a72;--desk2:#9b744f;--glow:rgba(255,226,214,.34);--uiInk:#f7ece6}
+body[data-p=now]{--ground:#e3d6c2;--ground2:#d6c6ae;--paper:#f3ebdd;--paper2:#e6dac6;--ink:#2a211c;--accent:#9a5a3c;--accent2:#7d8a6a;--desk:#cdb497;--desk2:#b39a7d;--glow:rgba(255,250,235,.3);--uiInk:#2a211c}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--ground);color:var(--uiInk);font:16px/1.6 "Noto Serif SC",serif;overflow-x:clip;transition:background .5s}
+.top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding:18px max(4vw,16px)}
+.top h1{margin:0;font:400 clamp(26px,3.4vw,38px)/1.05 "Smiley Sans Oblique","Noto Serif SC",sans-serif;letter-spacing:.01em}
+.top p{margin:2px 0 0;font:15px/1.4 "Zhuque Fangsong (technical preview)","Noto Serif SC",serif;opacity:.85}
+.ctl{display:flex;flex-wrap:wrap;gap:8px}
+.ctl button{font:15px "Zhuque Fangsong (technical preview)","Noto Serif SC",serif;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer;display:flex;align-items:center;gap:8px}
+.ctl button i{width:14px;height:14px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.2)}
+.ctl button[aria-pressed=true]{background:var(--uiInk);color:var(--ground)}
+.ctl button:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+.stage{position:relative;height:clamp(520px,64vw,760px);perspective:1500px;perspective-origin:50% 10%;overflow:hidden;background:linear-gradient(180deg,var(--ground) 0%,var(--ground2) 100%)}
+.flat .stage{perspective:none}
+.room{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .25s ease-out}
+.desk{position:absolute;left:50%;top:34%;width:min(1240px,118vw);height:720px;margin-left:calc(min(1240px,118vw)/-2);transform-origin:50% 0;transform:rotateX(40deg);transform-style:preserve-3d;background:linear-gradient(100deg,var(--desk) 0%,var(--desk2) 100%);border-radius:6px;box-shadow:0 -2px 0 rgba(255,255,255,.18) inset}
+.desk::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(92deg,rgba(0,0,0,.05) 0 2px,transparent 2px 23px),repeating-linear-gradient(91deg,rgba(255,255,255,.05) 0 1px,transparent 1px 41px);border-radius:inherit}
+.flat .desk{transform:none;top:0;height:100%;border-radius:0}
+.win{position:absolute;left:9%;top:3%;width:clamp(150px,22vw,300px);height:28%;border:10px solid var(--paper2);background:linear-gradient(160deg,var(--glow),rgba(255,255,255,.08));box-shadow:0 10px 24px rgba(0,0,0,.25);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:6px;padding:0}
+.win i{background:linear-gradient(160deg,rgba(255,255,255,.35),rgba(255,255,255,.05))}
+.flat .win{display:none}
+.beam{position:absolute;left:4%;top:-6%;width:40%;height:120%;background:linear-gradient(180deg,var(--glow),transparent 75%);transform:skewX(-24deg);filter:blur(6px);pointer-events:none}
+.leaves{position:absolute;left:58%;top:4%;width:36%;height:70%;opacity:.22;pointer-events:none}
+.obj{position:absolute;transform-style:preserve-3d}
+.journal{left:12%;top:6%;width:50%;height:58%;transform:translateZ(2px) rotateZ(-3deg)}
+.page{position:absolute;top:0;bottom:0;width:50%;background:var(--paper);color:var(--ink);padding:5.5% 6%;box-shadow:0 18px 30px rgba(0,0,0,.28),0 2px 3px rgba(0,0,0,.2)}
+.page.l{left:0;border-radius:4px 0 0 4px;background:linear-gradient(90deg,var(--paper) 80%,var(--paper2))}
+.page.r{right:0;border-radius:0 4px 4px 0;background:linear-gradient(270deg,var(--paper) 82%,var(--paper2))}
+.eyebrow{font:italic 400 clamp(13px,1.4vw,19px)/1.2 Fraunces,serif;color:var(--accent);margin:0}
+.big{white-space:nowrap;font:400 clamp(28px,4.8vw,66px)/1.02 "Smiley Sans Oblique","Noto Serif SC",sans-serif;margin:.2em 0 .25em;letter-spacing:.01em}
+.meta{font:clamp(11px,1vw,13px)/1.4 "Zhuque Fangsong (technical preview)",serif;opacity:.7;margin:0 0 .5em}
+.lead{font:600 clamp(13px,1.35vw,18px)/1.4 "Noto Serif SC",serif;margin:0 0 .35em}
+.body{font:400 clamp(11px,1.12vw,15px)/1.8 "Noto Serif SC",serif;margin:0}
+.rule{height:2px;width:38%;background:var(--accent);margin:.8em 0}
+.stack{left:67%;top:6%;width:24%;transform:translateZ(3px) rotateZ(6deg)}
+.bk{height:clamp(26px,3.4vw,44px);border-radius:3px;display:flex;align-items:center;padding:0 8%;margin-top:-2px;box-shadow:0 8px 12px rgba(0,0,0,.22),inset 0 -5px 0 rgba(0,0,0,.14),inset 0 3px 0 rgba(255,255,255,.15);font:400 clamp(13px,1.6vw,22px)/1 "Smiley Sans Oblique","Noto Serif SC",sans-serif;letter-spacing:.06em}
+.bk.a{background:var(--accent);color:var(--paper);width:100%}
+.bk.b{background:var(--ink);color:var(--paper);width:92%;margin-left:5%;font-family:Fraunces,serif;font-style:italic;font-size:clamp(12px,1.3vw,17px)}
+.bk.c{background:var(--accent2);color:var(--ink);width:96%;margin-left:2%}
+.note{left:67%;top:29%;width:21%;padding:2.2% 2.4%;background:#fbf4c9;color:#3a3020;transform:translateZ(6px) rotateZ(4deg);box-shadow:0 14px 18px rgba(0,0,0,.25);border-radius:2px}
+.note small{display:block;font:12px "Zhuque Fangsong (technical preview)",serif;opacity:.7}
+.note b{display:block;font:400 clamp(15px,1.9vw,26px)/1.35 "LXGW WenKai",serif;margin-top:.2em}
+.ticket{left:64%;top:50%;width:28%;height:16%;background:var(--paper2);color:var(--ink);transform:translateZ(4px) rotateZ(2deg);box-shadow:0 10px 16px rgba(0,0,0,.24);display:flex;align-items:center;justify-content:space-between;padding:0 4% 0 5%;clip-path:polygon(0 8%,3% 0,97% 0,100% 8%,100% 92%,97% 100%,3% 100%,0 92%)}
+.ticket::before{content:"";position:absolute;left:72%;top:0;bottom:0;border-left:2px dashed rgba(0,0,0,.25)}
+.ticket span{font:clamp(11px,1vw,13px) "Zhuque Fangsong (technical preview)",serif;opacity:.75}
+.ticket b{font:400 clamp(13px,1.6vw,22px) "IBM Plex Mono",monospace;letter-spacing:.04em}
+.stamp{left:83%;top:45%;width:11%;aspect-ratio:1;transform:translateZ(7px) rotateZ(-14deg);color:var(--accent);mix-blend-mode:multiply}
+.flat .obj{transform:none!important}
+.flat .journal{top:10%}
+.legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:28px max(4vw,16px) 36px;background:var(--paper);color:var(--ink)}
+.legend h2{margin:0 0 6px;font:400 26px/1.1 "Smiley Sans Oblique","Noto Serif SC",sans-serif}
+.legend p{margin:0;font-size:15px}
+.sw{display:flex;gap:6px;margin:10px 0}
+.sw i{flex:1;height:30px;border-radius:3px;border:1px solid rgba(0,0,0,.12)}
+.legend .cur{outline:2px solid var(--ink);outline-offset:8px;border-radius:2px}
+.foot{padding:14px max(4vw,16px) 22px;background:var(--paper);color:var(--ink);font:14px/1.6 "Zhuque Fangsong (technical preview)","Noto Serif SC",serif;border-top:1px solid rgba(0,0,0,.12)}
+@media(max-width:700px){.bk{font-size:11px!important;padding:0 6%}.note b{font-size:14px}.ticket b{font-size:12px}.ticket span{display:none}.big{font-size:clamp(22px,7vw,40px)}.stage{height:600px}.legend{grid-template-columns:minmax(0,1fr)}.desk{width:100vw;margin-left:-50vw;top:30%;transform:rotateX(34deg)}.journal{left:3%;width:70%;height:56%}.note{left:72%;top:30%;width:26%}.stack{left:73%;width:25%;top:4%}.ticket{left:60%;top:52%;width:38%}.stamp{left:80%;top:47%;width:16%}.win{left:6%;width:34vw}.page{padding:6% 5%}}
+@media(prefers-reduced-motion:reduce){.room{transition:none}body{transition:none}}
+</style>
+</head>
+<body data-p="qunqing">
+<header class="top">
+  <div>
+    <h1>书房首屏 · 色彩与立体试样</h1>
+    <p>丙套字体：得意黑标题、朱雀仿宋标签、思源宋体正文、霞鹜文楷手写、Fraunces 英文、Plex Mono 编号</p>
+  </div>
+  <div class="ctl" role="group" aria-label="配色方向">
+    <button id="p-qunqing" data-p="qunqing" aria-pressed="true"><i style="background:#2338a0"></i>群青</button>
+    <button id="p-shilv" data-p="shilv" aria-pressed="false"><i style="background:#1e6b5c"></i>石绿</button>
+    <button id="p-yanzhi" data-p="yanzhi" aria-pressed="false"><i style="background:#7d1f3a"></i>胭脂</button>
+    <button id="p-now" data-p="now" aria-pressed="false"><i style="background:#e3d6c2"></i>现行米色</button>
+    <button id="flat" aria-pressed="false">看平面对照</button>
+  </div>
+</header>
+
+<section class="stage" aria-label="书房桌面示意">
+  <div class="win" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="room" id="room">
+    <div class="desk">
+      <div class="beam"></div>
+      <svg class="leaves" viewBox="0 0 200 300" aria-hidden="true"><g fill="#000" id="lf"></g></svg>
+            <article class="obj journal">
+        <div class="page l">
+          <p class="eyebrow">The Reading Room</p>
+          <h2 class="big">立体手记</h2>
+          <div class="rule"></div>
+          <p class="meta">采光书房 · 卷一 · 散页</p>
+        </div>
+        <div class="page r">
+          <p class="meta">故事正文 · P101</p>
+          <p class="lead">拼图界面，从想法到能点击</p>
+          <p class="body">曾用原型工具练习拼图界面，并与同伴讨论点击跳转和暂停菜单。</p>
+        </div>
+      </article>
+      <div class="obj stack"><div class="bk c">成长书架</div><div class="bk b">Dossier · 052</div><div class="bk a">立体手记「散页」</div></div>
+      <div class="obj note"><small>手写纸签</small><b>这一格还在慢慢长</b></div>
+      <div class="obj ticket"><span>档案编号</span><b>052 / 2026-10</b></div>
+      <svg class="obj stamp" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor"><circle cx="50" cy="50" r="44" stroke-width="3" stroke-dasharray="40 3 22 4 60 2"/><circle cx="50" cy="50" r="33" stroke-width="1.6"/><path d="M28 50h44M50 28v44" stroke-width="1.4" opacity=".7"/></g></svg>
+    </div>
+  </div>
+</section>
+
+<section class="legend" id="legend"></section>
+<div class="foot">这是示意稿，只用来定方向：桌面立体感用网页透视与真实投影模拟；正式版里的版画、纸布质感会换成馆藏真作与实拍扫描（18.4-r1），书房场景本身在卷三用 Three.js 做成真 3D。移动鼠标可以轻微转动视角。</div>
+
+<script>
+{
+  const P = [
+    { id:'qunqing', name:'群青', c:['#2338a0','#f4efe4','#e2492f','#b98d63'], t:'深群青墙面配朱砂红，像夜读时窗外的蓝。最现代、对比最强，适合傍晚与夜间。' },
+    { id:'shilv', name:'石绿', c:['#1e6b5c','#f6f0e2','#f0b429','#b88a5a'], t:'矿物绿配藤黄，像植物多的书房，和卷五花房一脉相承。温和有生气，适合清晨到午后。' },
+    { id:'yanzhi', name:'胭脂', c:['#7d1f3a','#f7ece6','#2f6fb0','#c49a72'], t:'胭脂红配石青，像古籍函套与印泥，最有东方气质，也最浓烈，适合做点睛而非全站底色。' }
+  ];
+  const leg = document.getElementById('legend');
+  const draw = cur => {
+    leg.innerHTML = P.map(p => '<div class="' + (p.id === cur ? 'cur' : '') + '"><h2>' + p.name + '</h2><div class="sw">' + p.c.map(c => '<i style="background:' + c + '"></i>').join('') + '</div><p>' + p.t + '</p></div>').join('');
+  };
+  const btns = [...document.querySelectorAll('.ctl button[data-p]')];
+  const set = id => {
+    document.body.dataset.p = id;
+    btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.p === id)));
+    draw(id);
+  };
+  btns.forEach(b => b.addEventListener('click', () => set(b.dataset.p)));
+  const flat = document.getElementById('flat');
+  flat.addEventListener('click', () => {
+    const on = document.body.classList.toggle('flat');
+    flat.setAttribute('aria-pressed', String(on));
+    flat.textContent = on ? '回到立体' : '看平面对照';
+  });
+  let s = 7;
+  const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
+  const g = document.getElementById('lf');
+  let h = '';
+  for (let i = 0; i < 26; i++) {
+    const x = 30 + rnd() * 150, y = 10 + i * 11 + rnd() * 6, r = (rnd() * 120 - 60).toFixed(1), k = (0.6 + rnd() * 0.7).toFixed(2);
+    h += '<ellipse cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" rx="' + (18 * k).toFixed(1) + '" ry="' + (7 * k).toFixed(1) + '" transform="rotate(' + r + ' ' + x.toFixed(1) + ' ' + y.toFixed(1) + ')"/>';
+  }
+  g.innerHTML = h + '<path d="M100 0 C90 80 120 160 95 300" stroke="#000" stroke-width="3" fill="none"/>';
+  const room = document.getElementById('room');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!still) {
+    document.querySelector('.stage').addEventListener('pointermove', e => {
+      if (document.body.classList.contains('flat')) return;
+      const r = e.currentTarget.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      room.style.transform = 'rotateY(' + (x * 6).toFixed(2) + 'deg) rotateX(' + (-y * 4).toFixed(2) + 'deg)';
+    });
+  }
+  set('qunqing');
+}
+</script>
+</body>
+</html>

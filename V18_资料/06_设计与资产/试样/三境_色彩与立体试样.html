@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三境色彩试样</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=IBM+Plex+Mono&family=Noto+Serif+SC:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/dyh@3.0.0/dist/SmileySans-Oblique/result.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/zqfs@3.0.0/dist/ZhuqueFangsong-Regular/result.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/lxgwwenkai@3.0.0/dist/LXGWWenKai-Regular/result.css">
+<style>
+/* VOICE  quiet, confident, a place you want to stay in
+   IDEA   three rooms of one house: study desk, glass conservatory, dark-wood archive, each with its own palette
+   PICTURE a CSS-3D room per realm: back wall + floor/desk plane + objects at real depth, tilting with the pointer
+   COLOUR palette library per realm (群青/缃色/米棕, 缃色/黛青/胭脂, 黛青/胭脂/群青), switched live
+   TYPE   得意黑 titles, 朱雀仿宋 labels, 思源宋 body, 文楷 hand, Fraunces English, Plex Mono numbers
+   LAYOUT realm tabs + palette chips on top, room full width, palette note below; stacked on phones */
+:root{--wall:#2338a0;--wall2:#18287a;--paper:#f4efe4;--paper2:#e9e1d1;--ink:#1b1a1f;--accent:#e2492f;--accent2:#f2c14e;--wood:#b98d63;--wood2:#9a724c;--glow:rgba(255,236,200,.38);--ui:#f4efe4;--frame:#20242a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--wall);color:var(--ui);font:16px/1.6 "Noto Serif SC",serif;overflow-x:clip;transition:background .5s,color .5s}
+.top{padding:16px max(4vw,16px) 10px}
+.top h1{margin:0;font:400 clamp(26px,3.4vw,38px)/1.05 "Smiley Sans Oblique","Noto Serif SC",sans-serif}
+.top p{margin:4px 0 10px;font:15px/1.4 "Zhuque Fangsong (technical preview)","Noto Serif SC",serif;opacity:.85}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.row button{font:15px "Zhuque Fangsong (technical preview)","Noto Serif SC",serif;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer;display:flex;align-items:center;gap:8px}
+.row button i{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.25)}
+.row button[aria-pressed=true]{background:var(--ui);color:var(--wall)}
+.row button:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+.tabs button{font-family:"Smiley Sans Oblique","Noto Serif SC",sans-serif;font-size:18px}
+.stage{position:relative;height:clamp(520px,62vw,760px);perspective:1500px;perspective-origin:50% 12%;overflow:hidden;background:linear-gradient(180deg,var(--wall),var(--wall2))}
+.room{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .25s ease-out}
+.scene{position:absolute;inset:0;transform-style:preserve-3d;display:none}
+.scene.on{display:block}
+.plane{position:absolute;left:50%;width:min(1240px,118vw);margin-left:calc(min(1240px,118vw)/-2);transform-origin:50% 0;transform-style:preserve-3d}
+.obj{position:absolute;transform-style:preserve-3d}
+.title{position:absolute;right:max(4vw,16px);top:4%;z-index:2;text-align:right;transform:translateZ(40px)}
+.title b{display:block;font:400 clamp(30px,5vw,68px)/1 "Smiley Sans Oblique","Noto Serif SC",sans-serif;color:var(--ui)}
+.title em{font:italic 400 clamp(14px,1.6vw,22px) Fraunces,serif;color:var(--accent2)}
+/* ---------- study ---------- */
+.desk{top:34%;height:720px;transform:rotateX(40deg);background:linear-gradient(100deg,var(--wood),var(--wood2));border-radius:6px}
+.desk::before,.floor::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(92deg,rgba(0,0,0,.05) 0 2px,transparent 2px 23px);border-radius:inherit}
+.win{position:absolute;left:9%;top:3%;width:clamp(150px,22vw,300px);height:28%;border:10px solid var(--paper2);background:linear-gradient(160deg,var(--glow),rgba(255,255,255,.08));box-shadow:0 10px 24px rgba(0,0,0,.25);display:grid;grid-template:1fr 1fr/1fr 1fr;gap:6px}
+.win i{background:linear-gradient(160deg,rgba(255,255,255,.35),rgba(255,255,255,.05))}
+.beam{position:absolute;left:4%;top:-6%;width:40%;height:120%;background:linear-gradient(180deg,var(--glow),transparent 75%);transform:skewX(-24deg);filter:blur(6px)}
+.journal{left:12%;top:6%;width:50%;height:58%;transform:translateZ(2px) rotateZ(-3deg)}
+.page{position:absolute;top:0;bottom:0;width:50%;background:var(--paper);color:var(--ink);padding:5.5% 6%;box-shadow:0 18px 30px rgba(0,0,0,.28),0 2px 3px rgba(0,0,0,.2)}
+.page.l{left:0;border-radius:4px 0 0 4px;background:linear-gradient(90deg,var(--paper) 80%,var(--paper2))}
+.page.r{right:0;border-radius:0 4px 4px 0;background:linear-gradient(270deg,var(--paper) 82%,var(--paper2))}
+.eyebrow{font:italic 400 clamp(13px,1.4vw,19px)/1.2 Fraunces,serif;color:var(--accent);margin:0}
+.big{white-space:nowrap;font:400 clamp(26px,4.6vw,64px)/1.02 "Smiley Sans Oblique","Noto Serif SC",sans-serif;margin:.2em 0}
+.meta{font:clamp(11px,1vw,13px)/1.4 "Zhuque Fangsong (technical preview)",serif;opacity:.7;margin:0 0 .5em}
+.lead{font:600 clamp(13px,1.35vw,18px)/1.4 "Noto Serif SC",serif;margin:0 0 .35em}
+.body{font:400 clamp(11px,1.12vw,15px)/1.8 "Noto Serif SC",serif;margin:0}
+.rule{height:2px;width:38%;background:var(--accent);margin:.8em 0}
+.stack{left:67%;top:6%;width:24%;transform:translateZ(3px) rotateZ(6deg)}
+.bk{height:clamp(26px,3.4vw,44px);border-radius:3px;display:flex;align-items:center;padding:0 8%;margin-top:-2px;box-shadow:0 8px 12px rgba(0,0,0,.22),inset 0 -5px 0 rgba(0,0,0,.14),inset 0 3px 0 rgba(255,255,255,.15);font:400 clamp(12px,1.5vw,21px)/1 "Smiley Sans Oblique","Noto Serif SC",sans-serif;white-space:nowrap;overflow:hidden}
+.bk.a{background:var(--accent);color:var(--paper)}
+.bk.b{background:var(--ink);color:var(--paper);width:92%;margin-left:5%;font:italic 400 clamp(11px,1.3vw,17px) Fraunces,serif}
+.bk.c{background:var(--accent2);color:var(--ink);width:96%;margin-left:2%}
+.note{left:67%;top:29%;width:21%;padding:2.2% 2.4%;background:#fbf4c9;color:#3a3020;transform:translateZ(6px) rotateZ(4deg);box-shadow:0 14px 18px rgba(0,0,0,.25);border-radius:2px}
+.note small{display:block;font:12px "Zhuque Fangsong (technical preview)",serif;opacity:.7}
+.note b{display:block;font:400 clamp(14px,1.9vw,26px)/1.35 "LXGW WenKai",serif;margin-top:.2em}
+.ticket{left:64%;top:50%;width:28%;height:15%;background:var(--paper2);color:var(--ink);transform:translateZ(4px) rotateZ(2deg);box-shadow:0 10px 16px rgba(0,0,0,.24);display:flex;align-items:center;justify-content:space-between;padding:0 4% 0 5%;clip-path:polygon(0 8%,3% 0,97% 0,100% 8%,100% 92%,97% 100%,3% 100%,0 92%)}
+.ticket span{font:clamp(11px,1vw,13px) "Zhuque Fangsong (technical preview)",serif;opacity:.75}
+.ticket b{font:400 clamp(12px,1.6vw,22px) "IBM Plex Mono",monospace}
+.stamp{left:83%;top:45%;width:11%;aspect-ratio:1;transform:translateZ(7px) rotateZ(-14deg);color:var(--accent)}
+/* ---------- conservatory ---------- */
+.glass{position:absolute;left:4%;right:4%;top:2%;height:48%;background:linear-gradient(180deg,var(--glow),rgba(255,255,255,.04)),linear-gradient(180deg,var(--wall),var(--wall2));border:8px solid var(--frame)}
+.glass::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,var(--frame) 0 6px,transparent 6px 16.66%),repeating-linear-gradient(180deg,var(--frame) 0 5px,transparent 5px 33.3%)}
+.glass::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.18) 38%,transparent 46%,transparent 60%,rgba(255,255,255,.12) 66%,transparent 72%)}
+.fl{position:absolute;inset:0;transform-style:flat}
+.floor{position:absolute;left:-30%;right:-30%;top:50%;height:90%;transform:perspective(520px) rotateX(58deg);transform-origin:50% 0;background:repeating-conic-gradient(from 45deg,var(--wood) 0 25%,var(--wood2) 0 50%) 0 0/90px 90px}
+.lt{left:30%;top:52%;width:40%;height:30%;transform:translateZ(60px)}
+.lt .top{position:absolute;inset:0 0 40% 0;padding:0;background:linear-gradient(180deg,#fffdf4,#f3ead0);box-shadow:0 0 80px var(--glow);clip-path:polygon(9% 0,91% 0,100% 100%,0 100%);display:flex;gap:6%;align-items:center;justify-content:center}
+.lt .top i{width:14%;aspect-ratio:3/4;background:linear-gradient(160deg,var(--accent2),var(--accent));box-shadow:0 4px 8px rgba(0,0,0,.25)}
+.lt .top i:nth-child(2){background:linear-gradient(160deg,var(--paper2),var(--support,#5b7a6a))}
+.lt .front{position:absolute;left:0;right:0;bottom:0;height:42%;background:var(--frame);box-shadow:0 30px 40px rgba(0,0,0,.35)}
+.lt .front span{position:absolute;left:5%;bottom:22%;font:13px "IBM Plex Mono",monospace;color:var(--paper)}
+.pl{width:clamp(130px,19vw,270px);transform:translateZ(90px)}
+.pl.a{left:3%;top:34%}
+.pl.b{right:4%;top:40%;transform:translateZ(110px) scaleX(-1)}
+.line{left:8%;right:8%;top:12%;height:30%;transform:translateZ(18px)}
+.line svg{position:absolute;inset:0;width:100%;height:100%}
+.clip{position:absolute;padding:8px 10px;background:var(--paper);color:var(--ink);box-shadow:0 10px 14px rgba(0,0,0,.25);font:clamp(12px,1.3vw,16px)/1.4 "Noto Serif SC",serif;transform-origin:50% 0}
+.clip b{display:block;font:400 clamp(14px,1.7vw,22px)/1.3 "LXGW WenKai",serif}
+.clip small{font:12px "IBM Plex Mono",monospace;opacity:.7}
+/* ---------- archive ---------- */
+.panel{position:absolute;inset:0 0 40% 0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 3px,transparent 3px 120px),linear-gradient(180deg,var(--wall),var(--wall2))}
+.stars{position:absolute;left:6%;top:6%;width:40%;height:38%;border:6px solid var(--wood2);background:rgba(0,0,0,.25);transform:translateZ(10px);box-shadow:0 18px 30px rgba(0,0,0,.35)}
+.lamp{position:absolute;right:16%;top:-4%;width:30%;height:90%;background:radial-gradient(ellipse at 50% 0,rgba(255,206,140,.45),transparent 65%);transform:translateZ(60px);pointer-events:none}
+.cab{left:46%;top:26%;width:46%;height:56%;transform:translateZ(40px);background:linear-gradient(180deg,var(--wood),var(--wood2));padding:2%;display:grid;grid-template:repeat(4,1fr)/repeat(4,1fr);gap:2%;box-shadow:0 40px 50px rgba(0,0,0,.45),inset 0 0 0 3px rgba(0,0,0,.25)}
+.cab::before{content:"";position:absolute;left:-2%;right:-2%;top:-7%;height:7%;background:var(--wood);transform:perspective(500px) rotateX(55deg);transform-origin:50% 100%;filter:brightness(1.15)}
+.dr{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(0,0,0,.12));box-shadow:inset 0 0 0 2px rgba(0,0,0,.28),0 2px 0 rgba(255,255,255,.08);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12%}
+.dr span{background:var(--paper);color:var(--ink);font:clamp(9px,1vw,13px) "IBM Plex Mono",monospace;padding:1px 6px;box-shadow:inset 0 0 0 1px var(--accent2)}
+.dr i{width:34%;height:8%;min-height:4px;border-radius:4px;background:linear-gradient(180deg,#e7c27a,#9b7a3c)}
+.dossier{left:52%;top:14%;width:24%;height:13%;background:var(--accent);color:var(--paper);transform:translateZ(46px) rotateZ(-4deg);padding:1% 2%;box-shadow:0 14px 18px rgba(0,0,0,.35);font:400 clamp(13px,1.7vw,22px) "Smiley Sans Oblique","Noto Serif SC",sans-serif;display:flex;align-items:center;justify-content:space-between}
+.dossier small{font:clamp(10px,1vw,13px) "IBM Plex Mono",monospace;opacity:.85}
+.afloor{position:absolute;left:-30%;right:-30%;top:62%;height:80%;transform:perspective(520px) rotateX(62deg);transform-origin:50% 0;background:linear-gradient(90deg,var(--wood2),var(--wood))}
+/* ---------- legend ---------- */
+.legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:26px max(4vw,16px) 30px;background:var(--paper);color:var(--ink)}
+.legend h2{margin:0 0 6px;font:400 24px/1.1 "Smiley Sans Oblique","Noto Serif SC",sans-serif}
+.legend p{margin:0;font-size:15px}
+.legend .cur{outline:2px solid var(--ink);outline-offset:8px;border-radius:2px}
+.sw{display:flex;gap:6px;margin:10px 0}
+.sw i{flex:1;height:28px;border-radius:3px;border:1px solid rgba(0,0,0,.12)}
+.foot{padding:12px max(4vw,16px) 22px;background:var(--paper);color:var(--ink);font:14px/1.6 "Zhuque Fangsong (technical preview)","Noto Serif SC",serif;border-top:1px solid rgba(0,0,0,.12)}
+@media(max-width:700px){.legend{grid-template-columns:minmax(0,1fr)}.stage{height:600px}.plane{width:100vw;margin-left:-50vw}.desk{transform:rotateX(34deg);top:30%}.journal{left:3%;width:70%;height:56%}.note{left:72%;top:30%;width:26%}.note b{font-size:14px}.stack{left:73%;width:25%;top:4%}.bk{font-size:11px!important}.ticket{left:60%;top:52%;width:38%}.ticket span{display:none}.stamp{left:80%;top:47%;width:16%}.title{top:2%}.title b{font-size:26px}.lt{left:14%;width:72%}.cab{left:30%;width:66%}.stars{width:52%}.dossier{left:32%;width:40%}.win{width:34vw}}
+@media(prefers-reduced-motion:reduce){.room,body{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>三境 · 色彩与立体试样</h1>
+  <p>同一套丙字体，按场景换配色。先选场景，再选这一境的配色；移动鼠标视角会轻轻转动。</p>
+  <div class="row tabs" id="tabs" role="group" aria-label="场景"></div>
+  <div class="row" id="chips" role="group" aria-label="配色"></div>
+</header>
+
+<section class="stage" aria-label="场景示意">
+  <div class="room" id="room">
+
+    <div class="scene" id="s-study">
+      <div class="win"><i></i><i></i><i></i><i></i></div>
+      <div class="plane desk">
+        <div class="beam"></div>
+        <article class="obj journal">
+          <div class="page l"><p class="eyebrow">The Reading Room</p><h2 class="big">立体手记</h2><div class="rule"></div><p class="meta">采光书房 · 卷一 · 散页</p></div>
+          <div class="page r"><p class="meta">故事正文 · P101</p><p class="lead">拼图界面，从想法到能点击</p><p class="body">曾用原型工具练习拼图界面，并与同伴讨论点击跳转和暂停菜单。</p></div>
+        </article>
+        <div class="obj stack"><div class="bk c">成长书架</div><div class="bk b">Dossier · 052</div><div class="bk a">立体手记「散页」</div></div>
+        <div class="obj note"><small>手写纸签</small><b>这一格还在慢慢长</b></div>
+        <div class="obj ticket"><span>档案编号</span><b>052 / 2026-10</b></div>
+        <svg class="obj stamp" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor"><circle cx="50" cy="50" r="44" stroke-width="3" stroke-dasharray="40 3 22 4 60 2"/><circle cx="50" cy="50" r="33" stroke-width="1.6"/></g></svg>
+      </div>
+    </div>
+
+    <div class="scene" id="s-glass">
+      <div class="glass"></div>
+      <div class="fl"><div class="floor"></div></div>
+      <div class="obj line">
+        <svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 Q50 14 100 4" fill="none" stroke="var(--frame)" stroke-width=".4"/></svg>
+        <div class="clip" style="left:12%;top:16%;transform:rotate(-4deg)"><small>TICKET · 041</small><b>夜场电影</b></div>
+        <div class="clip" style="left:36%;top:26%;transform:rotate(3deg)"><small>NOTE</small><b>这一格还在慢慢长</b></div>
+        <div class="clip" style="left:62%;top:24%;transform:rotate(-2deg)"><small>CLIP · 2026-09</small>展览剪报</div>
+      </div>
+      <div class="obj lt"><div class="top"><i></i><i></i><i></i></div><div class="front"><span>LIGHT TABLE · 03</span></div></div>
+      <svg class="obj pl a" viewBox="0 0 120 200" aria-hidden="true"><g id="plantA"></g></svg>
+      <svg class="obj pl b" viewBox="0 0 120 200" aria-hidden="true"><use href="#plantA"/></svg>
+      <div class="title"><b>玻璃花房</b><em>The Conservatory</em></div>
+    </div>
+
+    <div class="scene" id="s-archive">
+      <div class="panel"></div>
+      <div class="fl"><div class="afloor"></div></div>
+      <div class="lamp"></div>
+      <svg class="stars" viewBox="0 0 200 120" aria-hidden="true"><g id="sky"></g></svg>
+      <div class="obj cab" id="cab"></div>
+      <div class="obj dossier">档案夹 <small>No. 052</small></div>
+      <div class="title"><b>人际档案馆</b><em>The Archive</em></div>
+    </div>
+
+  </div>
+</section>
+
+<section class="legend" id="legend"></section>
+<div class="foot">示意稿，只用来定方向：立体感用网页透视与投影模拟，正式版在卷三起用 Three.js 和 Blender 做成真 3D；看片台上的色块是馆藏版画的位置，正式版放真作品。</div>
+
+<script>
+{
+  const S = {
+    study: { name: '采光书房', el: 's-study', pal: [
+      { id: 'qunqing', name: '群青 · 傍晚', t: '深群青墙配朱砂红，冷墙托出暖木与白纸，Antigravity 推荐。', v: { wall: '#2338a0', wall2: '#18287a', paper: '#f4efe4', paper2: '#e9e1d1', ink: '#1b1a1f', accent: '#e2492f', accent2: '#f2c14e', wood: '#b98d63', wood2: '#9a724c', glow: 'rgba(255,236,200,.38)', ui: '#f4efe4', frame: '#20242a' } },
+      { id: 'xiangse', name: '缃色 · 午后', t: '浅缃黄墙配黛蓝，明亮的纸本感，适合白天阅读。', v: { wall: '#e9c46a', wall2: '#d9ae4c', paper: '#fbf7ee', paper2: '#efe6d2', ink: '#1d2433', accent: '#24406e', accent2: '#c8553d', wood: '#a7774f', wood2: '#87603f', glow: 'rgba(255,255,240,.45)', ui: '#1d2433', frame: '#1d2433' } },
+      { id: 'mizong', name: '米棕 · 现行', t: '原来的米色纸与棕墨，留作打印版和对照。', v: { wall: '#e3d6c2', wall2: '#d6c6ae', paper: '#f3ebdd', paper2: '#e6dac6', ink: '#2a211c', accent: '#9a5a3c', accent2: '#7d8a6a', wood: '#cdb497', wood2: '#b39a7d', glow: 'rgba(255,250,235,.3)', ui: '#2a211c', frame: '#2a211c' } }
+    ] },
+    glass: { name: '玻璃花房', el: 's-glass', pal: [
+      { id: 'chenguang', name: '晨光 · 缃色', t: '暖白天光与缃黄窗框，植物自己的绿当主角，墙不再用绿，避免撞色。', v: { wall: '#f1e3b8', wall2: '#e4cf95', paper: '#fffaf0', paper2: '#f1e7cf', ink: '#24301f', accent: '#c8553d', accent2: '#e9a93a', wood: '#c9876a', wood2: '#a96d55', glow: 'rgba(255,252,232,.6)', ui: '#24301f', frame: '#3b3a2e', support: '#6f8f5e' } },
+      { id: 'yuhou', name: '雨后 · 黛青', t: '灰青天光配赭石陶砖，安静、潮湿、清透。', v: { wall: '#5d7d86', wall2: '#3f5c66', paper: '#f5f1e8', paper2: '#e6dfd0', ink: '#1a2427', accent: '#c8553d', accent2: '#e2b65c', wood: '#a8664a', wood2: '#8a523c', glow: 'rgba(225,240,245,.35)', ui: '#f5f1e8', frame: '#20292c', support: '#7aa17a' } },
+      { id: 'huanghun', name: '黄昏 · 胭脂', t: '晚霞透过玻璃染成胭脂色，配石青窗框，最戏剧。', v: { wall: '#b4485e', wall2: '#7d2b42', paper: '#fbefe8', paper2: '#efdcd2', ink: '#24161b', accent: '#2f6fb0', accent2: '#f0b37e', wood: '#9e5a46', wood2: '#7d4637', glow: 'rgba(255,214,190,.45)', ui: '#fbefe8', frame: '#2a1b22', support: '#6f8f6e' } }
+    ] },
+    archive: { name: '人际档案馆', el: 's-archive', pal: [
+      { id: 'daiqing', name: '黛青 · 档案', t: '黛青墙配暗木与黄铜，沉静、有秩序，宜作档案馆主调。', v: { wall: '#2c3e45', wall2: '#1b282d', paper: '#f2ecdf', paper2: '#e3dacb', ink: '#1a1d1f', accent: '#a8553a', accent2: '#d8b46a', wood: '#6b4a35', wood2: '#4a3224', glow: 'rgba(255,220,170,.3)', ui: '#f2ecdf', frame: '#151a1c' } },
+      { id: 'yanzhi', name: '胭脂 · 暗红', t: '暗胭脂墙配黄铜，厚重有戏剧感，但和暗木同为暖深色，边界要靠灯光拉开。', v: { wall: '#5e1a2c', wall2: '#3d0f1c', paper: '#f5ebe3', paper2: '#e8d8cc', ink: '#21141a', accent: '#2f6fb0', accent2: '#e0b36a', wood: '#6e4532', wood2: '#4d2f22', glow: 'rgba(255,214,170,.32)', ui: '#f5ebe3', frame: '#1c0d13' } },
+      { id: 'yelan', name: '群青 · 夜', t: '午夜群青配暖台灯，和书房的夜色连成一片。', v: { wall: '#1b2560', wall2: '#0f1640', paper: '#f2ede2', paper2: '#e2dacb', ink: '#15161c', accent: '#e2492f', accent2: '#e6c06e', wood: '#6a4a36', wood2: '#473124', glow: 'rgba(255,214,160,.35)', ui: '#f2ede2', frame: '#0c1030' } }
+    ] }
+  };
+  let scene = S[location.hash.slice(1)] ? location.hash.slice(1) : 'study', pal = 0;
+  const root = document.documentElement.style;
+  const tabs = document.getElementById('tabs'), chips = document.getElementById('chips'), leg = document.getElementById('legend');
+  const render = () => {
+    const sc = S[scene], p = sc.pal[pal];
+    Object.entries(p.v).forEach(([k, v]) => root.setProperty('--' + k, v));
+    Object.values(S).forEach(x => document.getElementById(x.el).classList.toggle('on', x === sc));
+    tabs.innerHTML = Object.entries(S).map(([k, x]) => '<button id="t-' + k + '" data-k="' + k + '" aria-pressed="' + (k === scene) + '">' + x.name + '</button>').join('');
+    chips.innerHTML = sc.pal.map((x, i) => '<button id="c-' + x.id + '" data-i="' + i + '" aria-pressed="' + (i === pal) + '"><i style="background:' + x.v.wall + '"></i>' + x.name + '</button>').join('');
+    leg.innerHTML = sc.pal.map((x, i) => '<div class="' + (i === pal ? 'cur' : '') + '"><h2>' + x.name + '</h2><div class="sw">' + [x.v.wall, x.v.paper, x.v.accent, x.v.accent2, x.v.wood].map(c => '<i style="background:' + c + '"></i>').join('') + '</div><p>' + x.t + '</p></div>').join('');
+  };
+  tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; scene = b.dataset.k; pal = 0; render(); });
+  chips.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; pal = +b.dataset.i; render(); });
+
+  let s = 11;
+  const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
+  let ph = '<path d="M38 150h44l-6 46H44z" fill="var(--accent)"/><path d="M38 150h44v8H38z" fill="rgba(0,0,0,.2)"/>';
+  for (let i = 0; i < 14; i++) {
+    const a = -70 + rnd() * 140, len = 50 + rnd() * 80, x2 = 60 + Math.sin(a * Math.PI / 180) * len, y2 = 150 - Math.cos(a * Math.PI / 180) * len;
+    ph += '<path d="M60 150 Q' + (60 + (x2 - 60) * .3).toFixed(1) + ' ' + (150 - len * .5).toFixed(1) + ' ' + x2.toFixed(1) + ' ' + y2.toFixed(1) + '" stroke="#3f6b3a" stroke-width="1.6" fill="none"/>';
+    ph += '<ellipse cx="' + x2.toFixed(1) + '" cy="' + y2.toFixed(1) + '" rx="13" ry="5" fill="' + (i % 3 ? '#5f8f4e' : '#7aa860') + '" transform="rotate(' + (a - 90).toFixed(1) + ' ' + x2.toFixed(1) + ' ' + y2.toFixed(1) + ')"/>';
+  }
+  document.getElementById('plantA').innerHTML = ph;
+
+  let sk = '', pts = [];
+  for (let i = 0; i < 46; i++) { const x = 8 + rnd() * 184, y = 8 + rnd() * 104; pts.push([x, y]); sk += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="1.6" fill="var(--paper)"/>'; }
+  for (let i = 0; i < 12; i++) { const a = pts[i * 3], b = pts[i * 3 + 1]; sk += '<line x1="' + a[0].toFixed(1) + '" y1="' + a[1].toFixed(1) + '" x2="' + b[0].toFixed(1) + '" y2="' + b[1].toFixed(1) + '" stroke="var(--accent2)" stroke-width=".4" opacity=".7"/>'; }
+  document.getElementById('sky').innerHTML = sk;
+
+  const yrs = ['2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026', '同学', '社团', '工作', '家人', '旅途', '网友', '老师', '其他'];
+  document.getElementById('cab').innerHTML = yrs.map(y => '<div class="dr"><span>' + y + '</span><i></i></div>').join('');
+
+  const room = document.getElementById('room');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelector('.stage').addEventListener('pointermove', e => {
+      const r = e.currentTarget.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      room.style.transform = 'rotateY(' + (x * 6).toFixed(2) + 'deg) rotateX(' + (-y * 4).toFixed(2) + 'deg)';
+    });
+  }
+  render();
+}
+</script>
+</body>
+</html>

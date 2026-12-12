@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>书房真3D试样</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@1,400&family=IBM+Plex+Mono&family=Noto+Serif+SC:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/dyh@3.0.0/dist/SmileySans-Oblique/result.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/zqfs@3.0.0/dist/ZhuqueFangsong-Regular/result.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/lxgwwenkai@3.0.0/dist/LXGWWenKai-Regular/result.css">
+<style>
+/* VOICE  calm, tactile, a real room seen through a lens
+   IDEA   the study desk as a small real-time 3D set: window light, walnut, paper, cloth books
+   PICTURE full-window WebGL scene with soft shadows; light changes with time of day
+   COLOUR wall palettes 群青 / 缃色 / 石绿 on walnut and ivory paper, vermilion accents
+   TYPE   得意黑 title, 朱雀仿宋 labels, 文楷 hand, Fraunces English, Plex Mono numbers
+   LAYOUT scene fills the screen; a slim control bar floats at the bottom; stacks on phones */
+html,body{margin:0;height:100%;background:#10152e;color:#f4efe4;font:15px/1.5 "Noto Serif SC",serif;overflow:hidden}
+canvas{display:block}
+#bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center;max-width:calc(100% - 24px);padding:10px 14px;border-radius:18px;background:rgba(16,20,40,.72);backdrop-filter:blur(8px)}
+#bar span{font:14px "Zhuque Fangsong (technical preview)","Noto Serif SC",serif;opacity:.8}
+.g{display:flex;gap:6px}
+#bar button{min-height:40px;padding:0 14px;border-radius:20px;border:1.5px solid rgba(244,239,228,.6);background:transparent;color:inherit;font:15px "Zhuque Fangsong (technical preview)","Noto Serif SC",serif;cursor:pointer}
+#bar button[aria-pressed=true]{background:#f4efe4;color:#16204a}
+#bar button:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}
+#hd{position:fixed;left:max(3vw,14px);top:14px;pointer-events:none}
+#hd b{display:block;font:400 clamp(24px,3vw,36px)/1.05 "Smiley Sans Oblique","Noto Serif SC",sans-serif}
+#hd small{font:14px "Zhuque Fangsong (technical preview)","Noto Serif SC",serif;opacity:.8}
+#load{position:fixed;inset:0;display:grid;place-items:center;font:16px "Noto Serif SC",serif;background:#10152e}
+@media(max-width:600px){#bar{bottom:8px;padding:8px}#bar span{display:none}}
+</style>
+</head>
+<body>
+<div id="load">正在搭建书房……</div>
+<div id="hd"><b>书房 · 真 3D 试样</b><small>拖动旋转视角，滚轮或双指缩放</small></div>
+<div id="bar">
+  <span>时段</span>
+  <div class="g" id="tod" role="group" aria-label="时段">
+    <button id="t-noon" data-t="noon" aria-pressed="false">午后</button>
+    <button id="t-dusk" data-t="dusk" aria-pressed="true">傍晚</button>
+    <button id="t-night" data-t="night" aria-pressed="false">夜晚</button>
+  </div>
+  <span>墙色</span>
+  <div class="g" id="pal" role="group" aria-label="墙色">
+    <button id="p-qunqing" data-p="qunqing" aria-pressed="true">群青</button>
+    <button id="p-xiangse" data-p="xiangse" aria-pressed="false">缃色</button>
+    <button id="p-shilv" data-p="shilv" aria-pressed="false">石绿</button>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+  const W = () => innerWidth, H = () => innerHeight;
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setSize(W(), H());
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.physicallyCorrectLights = true;
+  document.body.prepend(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(38, W() / H(), 0.05, 50);
+  camera.position.set(0.42, 1.22, 0.62);
+  const controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.target.set(0.08, 0.8, -0.46);
+  controls.enableDamping = true;
+  controls.minDistance = 0.45; controls.maxDistance = 2.6;
+  controls.minPolarAngle = 0.5; controls.maxPolarAngle = 1.45;
+  controls.minAzimuthAngle = -0.9; controls.maxAzimuthAngle = 0.9;
+
+  // ---------- canvas textures ----------
+  const cv = (w, h, fn) => { const c = document.createElement('canvas'); c.width = w; c.height = h; fn(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 8; return t; };
+  let seed = 9; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const plaster = (() => { const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d'); g.fillStyle = '#808080'; g.fillRect(0, 0, 512, 512); for (let i = 0; i < 2600; i++) { const v = 100 + rnd() * 60 | 0; g.fillStyle = 'rgba(' + v + ',' + v + ',' + v + ',.35)'; g.beginPath(); g.ellipse(rnd() * 512, rnd() * 512, 4 + rnd() * 26, 2 + rnd() * 9, rnd() * 3, 0, 7); g.fill(); } const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 2); return t; })();
+  const wood = cv(1024, 512, (g, w, h) => { g.fillStyle = '#9a6a45'; g.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 2) { const k = Math.sin(y * 0.05 + Math.sin(y * 0.013) * 4) * 0.5 + 0.5; g.fillStyle = 'rgba(' + (40 + k * 60 | 0) + ',' + (22 + k * 34 | 0) + ',' + (10 + k * 18 | 0) + ',.35)'; g.fillRect(0, y, w, 2); } for (let i = 0; i < 90; i++) { g.strokeStyle = 'rgba(30,16,8,.25)'; g.lineWidth = 1 + rnd() * 2; g.beginPath(); const y = rnd() * h; g.moveTo(0, y); for (let x = 0; x <= w; x += 64) g.lineTo(x, y + Math.sin(x * 0.01 + i) * 6); g.stroke(); } });
+  const pageTex = (draw) => cv(1024, 1400, (g, w, h) => { g.fillStyle = '#f4efe4'; g.fillRect(0, 0, w, h); for (let i = 0; i < 4000; i++) { g.fillStyle = 'rgba(120,100,70,' + (rnd() * 0.05) + ')'; g.fillRect(rnd() * w, rnd() * h, 2, 2); } draw(g, w, h); });
+
+  const mat = (o) => new THREE.MeshStandardMaterial(o);
+  const paperMat = mat({ color: 0xf4efe4, roughness: 0.92 });
+  const edgeMat = mat({ color: 0xe9e0cc, roughness: 0.95 });
+
+  // ---------- room ----------
+  const wallMat = mat({ color: 0x2338a0, roughness: 0.96, bumpMap: plaster, bumpScale: 0.004 });
+  const add = (geo, m, x, y, z, cast = true, recv = true) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = cast; o.receiveShadow = recv; scene.add(o); return o; };
+  add(new THREE.BoxGeometry(4, 3, 0.1), wallMat, 0.4, 1.5, -0.95);
+  // left wall with window opening (opening: z -0.75..0.35, y 1.0..2.2)
+  const lw = (z0, z1, y0, y1) => add(new THREE.BoxGeometry(0.12, y1 - y0, z1 - z0), wallMat, -1.0, (y0 + y1) / 2, (z0 + z1) / 2);
+  lw(-0.95, 1.6, 0, 1.0); lw(-0.95, 1.6, 2.2, 3); lw(-0.95, -0.75, 1.0, 2.2); lw(0.35, 1.6, 1.0, 2.2);
+  const frameMat = mat({ color: 0x1b1d22, roughness: 0.5, metalness: 0.3 });
+  add(new THREE.BoxGeometry(0.06, 0.03, 1.1), frameMat, -1.0, 1.6, -0.2);
+  add(new THREE.BoxGeometry(0.06, 1.2, 0.03), frameMat, -1.0, 1.6, -0.2);
+  add(new THREE.BoxGeometry(0.2, 0.04, 1.14), mat({ color: 0x1f2f80, roughness: 0.9 }), -0.92, 0.99, -0.2);
+  add(new THREE.PlaneGeometry(6, 6).rotateX(-Math.PI / 2), mat({ color: 0x3a2c24, roughness: 0.9 }), 0.4, 0, 0, false, true);
+
+  // ---------- desk ----------
+  const deskMat = mat({ map: wood, roughness: 0.55 });
+  add(new THREE.BoxGeometry(1.6, 0.04, 0.85), deskMat, 0.15, 0.74, -0.45);
+  [[-0.58, -0.8], [0.88, -0.8], [-0.58, -0.1], [0.88, -0.1]].forEach(([x, z]) => add(new THREE.BoxGeometry(0.045, 0.72, 0.045), deskMat, x, 0.36, z));
+  const top = 0.76;
+
+  // ---------- open journal ----------
+  const leftTex = pageTex((g, w, h) => {
+    g.fillStyle = '#c23b26'; g.font = 'italic 54px Fraunces, serif'; g.fillText('The Reading Room', 90, 230);
+    g.fillStyle = '#1b1a1f'; g.font = '210px "Smiley Sans Oblique", sans-serif'; g.fillText('立体手记', 80, 500);
+    g.fillStyle = '#e2492f'; g.fillRect(90, 560, 260, 6);
+    g.fillStyle = 'rgba(27,26,31,.65)'; g.font = '40px "Zhuque Fangsong (technical preview)", serif'; g.fillText('采光书房 · 卷一 · 散页', 90, 640);
+  });
+  const rightTex = pageTex((g) => {
+    g.fillStyle = 'rgba(27,26,31,.6)'; g.font = '34px "Zhuque Fangsong (technical preview)", serif'; g.fillText('故事正文 · P101', 110, 200);
+    g.fillStyle = '#1b1a1f'; g.font = '600 52px "Noto Serif SC", serif'; g.fillText('拼图界面，从想法到能点击', 110, 290);
+    g.font = '40px "Noto Serif SC", serif'; ['曾用原型工具练习拼图界面，并与同伴', '讨论点击跳转和暂停菜单。'].forEach((l, i) => g.fillText(l, 110, 380 + i * 70));
+  });
+  const pageGeo = (side) => { const g = new THREE.PlaneGeometry(0.3, 0.41, 24, 1); const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i) + 0.15 * side; const d = Math.abs(x) / 0.3; p.setZ(i, 0.022 * Math.sin(Math.min(d, 1) * Math.PI * 0.5) * (1 - d * 0.55) + 0.012 * (1 - d)); p.setX(i, x); } g.computeVertexNormals(); g.rotateX(-Math.PI / 2); return g; };
+  const book = new THREE.Group();
+  const lp = new THREE.Mesh(pageGeo(-1), mat({ map: leftTex, roughness: 0.9 })); const rp = new THREE.Mesh(pageGeo(1), mat({ map: rightTex, roughness: 0.9 }));
+  [lp, rp].forEach(m => { m.castShadow = m.receiveShadow = true; m.position.y = 0.024; book.add(m); });
+  const block = (x) => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.29, 0.022, 0.4), [edgeMat, edgeMat, paperMat, edgeMat, edgeMat, edgeMat]); m.position.set(x, 0.012, 0); m.castShadow = m.receiveShadow = true; book.add(m); };
+  block(-0.148); block(0.148);
+  const cover = new THREE.Mesh(new THREE.BoxGeometry(0.63, 0.006, 0.43), mat({ color: 0x2b2e3a, roughness: 0.85 })); cover.castShadow = cover.receiveShadow = true; book.add(cover);
+  book.position.set(-0.12, top, -0.42); book.rotation.y = 0.12; scene.add(book);
+
+  // ---------- book stack ----------
+  const stack = [[0x2f3036, 0.05, 0.24, 0.32], [0xefe6d2, 0.045, 0.23, 0.31], [0xe2492f, 0.04, 0.22, 0.3]];
+  let sy = top;
+  stack.forEach(([c, t, w, d], i) => { const cm = mat({ color: c, roughness: 0.8 }); const m = new THREE.Mesh(new THREE.BoxGeometry(w, t, d), [edgeMat, cm, cm, cm, cm, cm]); m.position.set(0.62, sy + t / 2, -0.58); m.rotation.y = 0.18 - i * 0.12; m.castShadow = m.receiveShadow = true; scene.add(m); sy += t; });
+  const ribbon = add(new THREE.BoxGeometry(0.012, 0.002, 0.16), mat({ color: 0xc8301f, roughness: 0.4 }), 0.58, top + 0.004, -0.39); ribbon.rotation.y = 0.1;
+
+  // ---------- note + ticket ----------
+  const noteTex = cv(600, 440, (g, w, h) => { g.fillStyle = '#f6ecc4'; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(58,48,32,.6)'; g.font = '28px "Zhuque Fangsong (technical preview)", serif'; g.fillText('手写纸签', 40, 70); g.fillStyle = '#2c241a'; g.font = '62px "LXGW WenKai", serif'; g.fillText('这一格还在', 40, 200); g.fillText('慢慢长', 40, 290); });
+  const note = add(new THREE.BoxGeometry(0.16, 0.001, 0.12), [paperMat, paperMat, mat({ map: noteTex, roughness: 0.95 }), paperMat, paperMat, paperMat], 0.48, top + 0.001, -0.18); note.rotation.y = -0.2;
+  const ticketTex = cv(800, 340, (g, w, h) => { g.fillStyle = '#ece3cf'; g.fillRect(0, 0, w, h); g.setLineDash([10, 10]); g.strokeStyle = 'rgba(0,0,0,.35)'; g.lineWidth = 3; g.beginPath(); g.moveTo(560, 0); g.lineTo(560, h); g.stroke(); g.setLineDash([]); g.fillStyle = 'rgba(27,26,31,.6)'; g.font = '30px "Zhuque Fangsong (technical preview)", serif'; g.fillText('档案编号', 50, 120); g.fillStyle = '#1b1a1f'; g.font = '54px "IBM Plex Mono", monospace'; g.fillText('052 / 2026-10', 50, 210); g.strokeStyle = 'rgba(214,58,38,.85)'; g.lineWidth = 6; g.beginPath(); g.arc(660, 170, 90, 0.3, 6.0); g.stroke(); g.lineWidth = 3; g.beginPath(); g.arc(660, 170, 66, 0, 7); g.stroke(); for (let i = 0; i < 4; i++) { g.beginPath(); for (let x = 560; x <= 800; x += 8) g.lineTo(x, 110 + i * 40 + Math.sin(x * 0.08) * 6); g.stroke(); } });
+  const ticket = add(new THREE.BoxGeometry(0.17, 0.0012, 0.072), [paperMat, paperMat, mat({ map: ticketTex, roughness: 0.9 }), paperMat, paperMat, paperMat], 0.36, top + 0.002, -0.08); ticket.rotation.y = 0.12;
+
+  // ---------- pencil cup + lamp ----------
+  add(new THREE.CylinderGeometry(0.035, 0.032, 0.09, 32), mat({ color: 0xd8cbb2, roughness: 0.7 }), -0.48, top + 0.045, -0.72);
+  const pen = add(new THREE.CylinderGeometry(0.004, 0.004, 0.17, 8), mat({ color: 0xc89a5a, roughness: 0.6 }), -0.47, top + 0.12, -0.72); pen.rotation.z = -0.25;
+  const lampMat = mat({ color: 0x1d1f24, roughness: 0.35, metalness: 0.6 });
+  add(new THREE.CylinderGeometry(0.07, 0.08, 0.015, 32), lampMat, 0.78, top + 0.008, -0.78);
+  const arm = add(new THREE.CylinderGeometry(0.006, 0.006, 0.42, 8), lampMat, 0.74, top + 0.21, -0.74); arm.rotation.z = 0.25;
+  const shade = add(new THREE.ConeGeometry(0.075, 0.1, 32, 1, true), mat({ color: 0x1d1f24, roughness: 0.4, metalness: 0.5, side: THREE.DoubleSide }), 0.66, top + 0.42, -0.7); shade.rotation.z = 0.5;
+  const bulb = add(new THREE.SphereGeometry(0.02, 16, 16), new THREE.MeshBasicMaterial({ color: 0xffe2b0 }), 0.64, top + 0.385, -0.69, false, false);
+
+  // ---------- lights ----------
+  const sun = new THREE.DirectionalLight(0xffe3b8, 6);
+  sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02; sun.shadow.radius = 4;
+  const sc = sun.shadow.camera; sc.left = -2; sc.right = 2; sc.top = 2; sc.bottom = -2; sc.near = 0.5; sc.far = 10;
+  sun.target.position.set(0.1, 0.8, -0.4); scene.add(sun, sun.target);
+  const hemi = new THREE.HemisphereLight(0xbcc8ff, 0x8a6a50, 0.6); scene.add(hemi);
+  const lamp = new THREE.SpotLight(0xffc98a, 0, 3, 0.9, 0.6, 2);
+  lamp.position.set(0.64, top + 0.39, -0.69); lamp.target.position.set(0.25, top, -0.3); lamp.castShadow = true; lamp.shadow.mapSize.set(1024, 1024); lamp.shadow.bias = -0.0005;
+  scene.add(lamp, lamp.target);
+
+  const WALLS = { qunqing: 0x2338a0, xiangse: 0xd9b35a, shilv: 0x1e6b5c };
+  const TOD = {
+    noon: { pos: [-3.2, 3.4, 0.6], col: 0xfff1da, i: 4.2, hemi: 1.1, lamp: 0, bg: 0xbfd4ee, exp: 1.0 },
+    dusk: { pos: [-3.6, 1.9, 1.4], col: 0xffb877, i: 3.2, hemi: 0.7, lamp: 0, bg: 0x6c5a8a, exp: 0.95 },
+    night: { pos: [-3.6, 1.9, 1.4], col: 0x8aa0ff, i: 0.25, hemi: 0.12, lamp: 9, bg: 0x0b1030, exp: 1.25 }
+  };
+  let tod = 'dusk', pal = 'qunqing';
+  const apply = () => {
+    const t = TOD[tod];
+    sun.position.set(...t.pos); sun.color.setHex(t.col); sun.intensity = t.i;
+    hemi.intensity = t.hemi; lamp.intensity = t.lamp; bulb.visible = true; bulb.material.color.setHex(t.lamp ? 0xffe2b0 : 0x55504a);
+    scene.background = new THREE.Color(t.bg); renderer.toneMappingExposure = t.exp;
+    wallMat.color.setHex(WALLS[pal]);
+    document.querySelectorAll('#tod button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t === tod)));
+    document.querySelectorAll('#pal button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.p === pal)));
+  };
+  document.getElementById('tod').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { tod = b.dataset.t; apply(); } });
+  document.getElementById('pal').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { pal = b.dataset.p; apply(); } });
+  apply();
+
+  addEventListener('resize', () => { camera.aspect = W() / H(); camera.updateProjectionMatrix(); renderer.setSize(W(), H()); });
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  controls.autoRotate = !still; controls.autoRotateSpeed = 0.25;
+  controls.addEventListener('start', () => { controls.autoRotate = false; });
+  const loop = () => { controls.update(); renderer.render(scene, camera); requestAnimationFrame(loop); };
+  const refresh = () => { [leftTex, rightTex, noteTex, ticketTex].forEach(t => t.needsUpdate = true); };
+  loop();
+  document.getElementById('load').remove();
+  // redraw page textures once web fonts arrive
+  document.fonts.ready.then(() => {
+    const redo = (tex, src) => { const fresh = src(); tex.image = fresh.image; tex.needsUpdate = true; };
+    seed = 41;
+    redo(leftTex, () => pageTex((g) => { g.fillStyle = '#c23b26'; g.font = 'italic 54px Fraunces, serif'; g.fillText('The Reading Room', 90, 230); g.fillStyle = '#1b1a1f'; g.font = '210px "Smiley Sans Oblique", sans-serif'; g.fillText('立体手记', 80, 500); g.fillStyle = '#e2492f'; g.fillRect(90, 560, 260, 6); g.fillStyle = 'rgba(27,26,31,.65)'; g.font = '40px "Zhuque Fangsong (technical preview)", serif'; g.fillText('采光书房 · 卷一 · 散页', 90, 640); }));
+    redo(rightTex, () => pageTex((g) => { g.fillStyle = 'rgba(27,26,31,.6)'; g.font = '34px "Zhuque Fangsong (technical preview)", serif'; g.fillText('故事正文 · P101', 110, 200); g.fillStyle = '#1b1a1f'; g.font = '600 52px "Noto Serif SC", serif'; g.fillText('拼图界面，从想法到能点击', 110, 290); g.font = '40px "Noto Serif SC", serif'; ['曾用原型工具练习拼图界面，并与同伴', '讨论点击跳转和暂停菜单。'].forEach((l, i) => g.fillText(l, 110, 380 + i * 70)); }));
+    redo(noteTex, () => cv(600, 440, (g) => { g.fillStyle = '#f6ecc4'; g.fillRect(0, 0, 600, 440); g.fillStyle = 'rgba(58,48,32,.6)'; g.font = '28px "Zhuque Fangsong (technical preview)", serif'; g.fillText('手写纸签', 40, 70); g.fillStyle = '#2c241a'; g.font = '62px "LXGW WenKai", serif'; g.fillText('这一格还在', 40, 200); g.fillText('慢慢长', 40, 290); }));
+  });
+  document.fonts.load('210px "Smiley Sans Oblique"', '立体手记'); document.fonts.load('62px "LXGW WenKai"', '这一格还在慢慢长'); document.fonts.load('40px "Zhuque Fangsong (technical preview)"', '采光书房卷一散页故事正文档案编号手写纸签');
+}
+</script>
+</body>
+</html>
