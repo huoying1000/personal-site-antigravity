@@ -254,6 +254,9 @@ export async function planFonts({ repo, entries, check, err }) {
   const notices = lock.faces.length ? [
     ...[...new Map(lock.faces.map(face => [face.family, face])).values()]
       .map(face => '[OFL-1.1] ' + face.family + ' — ' + face.copyright),
+    '', 'V18 网页字体版本和产物 / Web font versions and outputs',
+    ...lock.faces.map(({ face, family, version, url, licenseUrl }) =>
+      `${face} ${family} ${version} — fonts/${face}.css、fonts/${face}/*.woff2 — ${url} — ${licenseUrl}`),
     '', lock.oflText.trimEnd(),
   ] : [];
 

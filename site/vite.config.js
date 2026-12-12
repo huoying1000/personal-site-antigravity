@@ -1,7 +1,8 @@
 import { defineConfig } from 'vite';
 import { minifySync } from 'rolldown/utils';
 import { introPermitted, claimIntro, bootIntro } from './src/realms/intro-boot.mjs';
-import { readFileSync } from 'node:fs';
+import { cpSync, existsSync, readFileSync } from 'node:fs';
+import { relative, resolve } from 'node:path';
 import { periods, galleryTime, galleryBackground, initGalleryClock } from './src/lighting/gallery-periods.js';
 import { realmColors } from './src/theme/palette-runtime.mjs';
 import { realmScreen } from './src/realms/v18-routes.mjs';
@@ -15,7 +16,7 @@ const palettes = Object.fromEntries(periods.map(([, period]) =>
 const { faces } = JSON.parse(read('./public/fonts/index.v1.json'));
 const bootFonts = ['F6-400', 'F4-400i'].map(face => faces[face].firstScreen.path);
 
-function applyRealmBoot() {
+function applyRealmBoot(claimVideo) {
   const root = document.documentElement;
   if (new URLSearchParams(location.search).get('v18') !== '1' || !realmScreen(location.hash, location.search)) return;
   root.dataset.v18Realm = '';
@@ -24,7 +25,7 @@ function applyRealmBoot() {
   // tier override (?grade=…, also what the room's own "仍要看 3D" reload sets) open the room itself.
   const state = history.state;
   const query = new URLSearchParams(location.search);
-  const intro = claimIntro();
+  const intro = claimVideo?.();
   if (intro) root.dataset.v18Intro = '';
   if (!intro && realmScreen(location.hash, location.search) === 'study' && !state?.v18Position && !state?.v18Origin &&
       query.get('cover') !== '0' && !query.has('grade')) {
@@ -69,9 +70,44 @@ function startPageModules(template) {
   }
 }
 
-export default defineConfig({
+const introDirectory = 'v18/intro';
+
+function withoutLocalIntro() {
+  let publicDir;
+  return {
+    name: 'exclude-local-intro',
+    configResolved(config) {
+      if (config.base !== './') throw new Error('V18 public base must remain relative');
+      publicDir = config.publicDir;
+    },
+    configureServer(server) {
+      server.middlewares.use((request, response, next) => {
+        const pathname = new URL(request.url, 'http://localhost').pathname;
+        let decoded;
+        try { decoded = decodeURIComponent(pathname).replaceAll('\\', '/'); }
+        catch { return next(); }
+        if (/\/v18\/intro(?:\/|$)/i.test(decoded)) {
+          response.statusCode = 404;
+          response.end();
+        } else next();
+      });
+    },
+    writeBundle({ dir }) {
+      if (existsSync(resolve(dir, introDirectory))) {
+        this.error('Local intro files already exist in the build directory. Use a clean output directory.');
+      }
+      if (!publicDir) return;
+      const experiment = resolve(publicDir, introDirectory);
+      // Keep Vite's public URL resolution while selecting which files are copied to disk.
+      cpSync(publicDir, dir, { recursive: true, force: false, filter: source => relative(experiment, source) !== '' });
+    },
+  };
+}
+
+const configureSite = localIntro => ({
   base: './',
-  plugins: [publicPeople({ maxHits: acceptedBaseline.maxHits }), publicProjection(), {
+  define: { __V18_LOCAL_INTRO__: JSON.stringify(localIntro) },
+  plugins: [!localIntro && withoutLocalIntro(), publicPeople({ maxHits: acceptedBaseline.maxHits }), publicProjection(), {
     name: 'gallery-first-paint',
     transformIndexHtml: {
       order:'pre',
@@ -84,9 +120,14 @@ export default defineConfig({
           .map(([period,sizes]) => [period,Object.fromEntries(Object.entries(sizes).map(([size,{src}]) => [size,{src}]))])) };
         const code = [`const periods=${JSON.stringify(periods)};`, galleryTime, galleryBackground, initGalleryClock,
           `const palettes=${JSON.stringify(palettes)};const bootFonts=${JSON.stringify(bootFonts)};`,
-          `const posterManifest=${JSON.stringify(posterManifest)};`, pickPoster, attachPoster, realmScreen, introPermitted, claimIntro, bootIntro, applyRealmBoot,
-          `initGalleryClock();applyRealmBoot();if(document.documentElement.hasAttribute('data-v18-realm'))window.attachRealmPoster=()=>attachPoster(document.querySelector('[data-v18-poster]'),posterManifest);if(new URLSearchParams(location.search).get('aiintro')==='1')window.bootStudyIntro=bootIntro;`].join('\n');
-        const poster = "window.bootStudyIntro?.(); if(window.attachRealmPoster && !document.documentElement.hasAttribute('data-v18-cover')) window.v18Poster=window.attachRealmPoster();";
+          `const posterManifest=${JSON.stringify(posterManifest)};`, pickPoster, attachPoster, realmScreen, applyRealmBoot,
+          ...(localIntro ? [introPermitted, claimIntro, bootIntro] : []),
+          `initGalleryClock();applyRealmBoot(${localIntro ? 'claimIntro' : ''});`,
+          `if(document.documentElement.hasAttribute('data-v18-realm'))window.attachRealmPoster=()=>attachPoster(document.querySelector('[data-v18-poster]'),posterManifest);`,
+          localIntro ? `if(new URLSearchParams(location.search).get('aiintro')==='1')window.bootStudyIntro=bootIntro;` : '',
+        ].join('\n');
+        const poster = (localIntro ? 'window.bootStudyIntro?.(); ' : '') +
+          "if(window.attachRealmPoster && !document.documentElement.hasAttribute('data-v18-cover')) window.v18Poster=window.attachRealmPoster();";
         const packed = minifySync('realm-boot.js', '{' + code + '}', { sourceType:'script' });
         if (packed.errors.length) throw Error(packed.errors.map(error => error.message).join('; '));
         return html.replace('<!-- gallery-clock -->', () => '<script>' + packed.code.replace(/<\/script/gi,'<\\/script') + '</script>')
@@ -127,6 +168,7 @@ export default defineConfig({
   server: { host: '127.0.0.1', port: 4285, strictPort: true },
   preview: { host: '127.0.0.1', port: 4285, strictPort: true, allowedHosts: true },
   build: {
+    copyPublicDir: localIntro,
     target: 'es2022', sourcemap: false, manifest: true,
     rolldownOptions: {
       output: {
@@ -149,3 +191,5 @@ export default defineConfig({
     },
   },
 });
+
+export default defineConfig(({ mode }) => configureSite(mode === 'local-intro'));

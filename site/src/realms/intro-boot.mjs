@@ -46,8 +46,10 @@ export function bootIntro() {
   }).catch(() => {}).finally(clear);
 }
 
-// Keep the existing camera policy, but do not auto-run it in video-only mode.
-export function cameraIntroSearch(search = '') {
+// Experimental video-only builds suppress the automatic camera entrance.
+export function cameraIntroSearch(search = '', localIntro =
+  typeof __V18_LOCAL_INTRO__ !== 'undefined' && __V18_LOCAL_INTRO__) {
+  if (!localIntro) return search;
   const q = new URLSearchParams(search);
   if (q.get('aiintro') !== '1' || q.get('intro') === '1') return search;
   q.set('intro', '0');

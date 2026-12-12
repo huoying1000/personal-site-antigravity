@@ -5,7 +5,7 @@ import { filterAndScan } from './build.mjs';
 import { verifyApprovals } from './exempt.mjs';
 
 // Runs after Vite has copied public/ into dist/: replaces the private people files with the whitelisted public ones,
-// then scans every file in dist for fragments of the private text. The build rejects totals above the configured ceiling.
+// Both the historical ceiling and the frozen per-artifact occurrence budgets must pass.
 export function publicPeople({ maxHits = 0 } = {}) {
   if (!Number.isSafeInteger(maxHits) || maxHits < 0) throw new Error('[public-people] invalid scan baseline');
   let outDir;
@@ -20,14 +20,13 @@ export function publicPeople({ maxHits = 0 } = {}) {
         const unverified = verifyApprovals(siteRoot, path => readFileSync(path, 'utf8'));
         if (unverified.length) throw new Error('[public-people] author-approved sentence not found in its cited author content: ' + unverified.join(', '));
         const src = resolve(root, 'public/people');
-        const { written, scan } = filterAndScan(src, outDir);
+        const { written, scan, added } = filterAndScan(src, outDir);
         const summary = `[public-people] ${written.people} people, keys ok=${written.keysOk}, circle lines=${written.relations.circle}, ` +
           `scanned ${scan.scanned} files against ${scan.lexiconSize}+${scan.englishSize} fragments, hits=${scan.totalHits} ` +
-          `(han ${scan.legacyHits}, en-letters ${scan.letterHits}, en-words ${scan.wordHits}), limit=${maxHits}`;
+          `(han ${scan.legacyHits}, en-letters ${scan.letterHits}, en-words ${scan.wordHits}), limit=${maxHits}, added=${added}, basis=${scan.licenseLetterHits}`;
         if (!written.keysOk) throw new Error(summary + ' | invalid public people keys; build failed');
-        if (scan.totalHits > maxHits) {
-          const where = scan.files.slice(0, 12).map(file => `${file.file}:${file.hits}`).join(', ');
-          throw new Error(summary + (where ? ' | files: ' + where : '') + ' | private fragments found in public output; build failed');
+        if (scan.totalHits > maxHits || added > 0) {
+          throw new Error(summary + ' | private fragments found in public output; build failed');
         }
         console.log(summary);
       },

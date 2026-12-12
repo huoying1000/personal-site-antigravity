@@ -1,8 +1,17 @@
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { projectPerson, projectIndex, sameKeys } from './whitelist.mjs';
 import { buildRelations, checkRelations } from './relations.mjs';
-import { buildLexicon, loadPrivatePeople, scanDist } from './scan.mjs';
+import { buildLexicon, loadPrivatePeople } from './scan.mjs';
+import { addedOccurrences, scanInventory } from './hit-inventory.mjs';
+import accepted from './accepted-inventory.json' with { type: 'json' };
+import baseline from './accepted-baseline.json' with { type: 'json' };
+
+// Pin the parsed JSON so checkout line-ending conversion cannot affect the seal.
+if (createHash('sha256').update(JSON.stringify(accepted)).digest('hex') !== baseline.inventorySha256) {
+  throw new Error('[public-people] frozen occurrence inventory failed integrity check');
+}
 
 const json = value => JSON.stringify(value) + '\n';
 
@@ -28,6 +37,6 @@ export function writePublicPeople(srcPeopleDir, distDir) {
 
 export function filterAndScan(srcPeopleDir, distDir) {
   const written = writePublicPeople(srcPeopleDir, distDir);
-  const scan = scanDist(buildLexicon(loadPrivatePeople(srcPeopleDir)), distDir);
-  return { written, scan };
+  const { scan, inventory } = scanInventory(buildLexicon(loadPrivatePeople(srcPeopleDir)), distDir);
+  return { written, scan, added: addedOccurrences(accepted, inventory) };
 }

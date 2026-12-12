@@ -2,12 +2,38 @@
 // Rulings are literal and narrow, and never remove a window from the lexicon: an approved sentence only silences the windows
 // that lie inside that sentence, at a position that traces back to the author's own content (an id or field-name anchor right
 // before it). The same sentence anywhere else, and anything in people/, still fails the scan.
+import { createHash } from 'node:crypto';
 
 // 作者 2026-12-08 裁定放行（误报类 1）：纯日期片段。只排除形如 YYYY-MM 的月份串（数字加连字符、月份 01–12），不含汉字，不泛化为任意数字。
 export const DATE_MONTH = /^\d{4}-(0[1-9]|1[0-2])$/;
 
 // 作者 2026-12-08 裁定放行（误报类 2）：标准 HTML/ARIA 值 role="presentation"。只排除这一个恰为 12 字母的窗口，不排除其它任何英文子串。
 export const EXEMPT_LETTER_GRAMS = new Set(['presentation']);
+
+// 作者 2026-12-12 裁定：只放行固定位置的 Basis Universal v1.50.0 官方许可原文。
+// 字节、署名标题和位置先在原始文件上核对；规范化偏移只用于定位已核的六个英文窗口。
+export const BASIS_LICENSE_FILE = 'third-party-notices.txt';
+export const BASIS_LICENSE_OFFSET = 109647;
+export const BASIS_LICENSE_LETTER_OFFSETS = new Set([2835, 2836, 2935, 2936, 3171, 3172]);
+const BASIS_LICENSE_BYTES = 11357;
+const BASIS_LICENSE_SHA = 'c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4';
+const BASIS_LICENSE_PREFIX = Buffer.from('\n================\n\nBasis Universal v1.50.0 / Apache License 2.0\n' +
+  'Source: https://raw.githubusercontent.com/BinomialLLC/basis_universal/v1_50_0/LICENSE\n\n');
+const BASIS_LICENSE_SUFFIX = Buffer.from('\n================\n\n<<< V18 BEGIN · 由 npm run pack:sync 自动生成，请勿手改 >>>\n');
+
+export function verifyBasisLicense(raw) {
+  const offset = BASIS_LICENSE_OFFSET;
+  const end = offset + BASIS_LICENSE_BYTES;
+  const license = raw.subarray(offset, end);
+  if (license.length !== BASIS_LICENSE_BYTES ||
+      !raw.subarray(offset - BASIS_LICENSE_PREFIX.length, offset).equals(BASIS_LICENSE_PREFIX) ||
+      !raw.subarray(end, end + BASIS_LICENSE_SUFFIX.length).equals(BASIS_LICENSE_SUFFIX) ||
+      createHash('sha256').update(license).digest('hex') !== BASIS_LICENSE_SHA ||
+      raw.indexOf(license) !== offset || raw.indexOf(license, offset + 1) !== -1) {
+    throw new Error(`[public-people] expected one unmodified Basis v1.50.0 LICENSE at byte ${offset} in ${BASIS_LICENSE_FILE}`);
+  }
+  return license;
+}
 
 // 作者 2026-12-08 裁定放行：以下作者故事原句逐句放行。text 是完整字面值（构建时对照 source 核对，对不上则构建失败）；
 // anchor 必须出现在该句之前 600 个字符内（同一对象里的 id 或字段名），否则同一句话出现在别处仍然拦截。

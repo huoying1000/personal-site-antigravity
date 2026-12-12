@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import Ajv2020 from 'ajv/dist/2020.js';
 import { limits, planFonts, planVideos } from './pack-sync/fonts.mjs';
+import { publishedAssetNotices } from './pack-sync/notices.mjs';
 import { applyOutputs, planOutputs } from './pack-sync/outputs.mjs';
 import { checkProtected } from './protected-guard.mjs';
 
@@ -305,7 +306,7 @@ export async function run(argv = process.argv.slice(2)) {
           throw err(8, 5, outDir, '', '内容包超出 17 MB；视频分账 ' + JSON.stringify(videos.videoPackageBytes),
             '缩减批准媒体');
         }
-        next = replaceNotices(previous, [...credits, ...fonts.notices]);
+        next = replaceNotices(previous, [...credits, ...fonts.notices, ...publishedAssetNotices(repoRoot)]);
         if (options.check && next !== previous) {
           throw err(10, 7, notices, '', '许可与产物不一致', '运行 npm run pack:sync');
         }

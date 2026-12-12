@@ -7,8 +7,8 @@ import re
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
-CONSTITUTION = "origin/antigravity/redesign:交付/V18_总控与双AI自动化协作总宪法_A1.md"
-CODE_REF = "origin/codex/v18-realms"
+CONSTITUTION = "HEAD:V18_资料/归档/A1.md"
+CODE_REF = "HEAD"
 INLINE = re.compile(r"(?P<ticks>`+)(?P<content>[^`]+?)(?P=ticks)")
 CLAUSE = re.compile(r"§\d+(?:\.\d+)?|(?<![\w-])(?:INV-0[1-8]|S-1\.[1-7]|U-\d+|G[1-5])(?![0-9A-Za-z])", re.ASCII)
 HEADING = re.compile(r"^(#{1,6})\s+(?:(?:第\s*(\d+)\s*章)|§?(\d+(?:\.\d+)?))(?=[\s·（：:]|$)")

@@ -1,7 +1,37 @@
 {
   "task": "立体手记 · Google Antigravity 整站美术交接",
-  "phase": "V18 · 卷二 19.3a 已验收，进入 19.3b",
-  "date": "2026-12-06",
+  "phase": "V18 · 专题二签认落地，专题一本机收尾，Gate 20 未通过。",
+  "date": "2026-12-12",
+  "currentCheckpoint": {
+    "note": "唯一当前断点。其余旧接力卡、v18、next、部署及验收字段均为历史。source 是专题一修改前的代码基线。",
+    "source": "5e3442bf6ad847f268afaaf85ef8afc1a0dbe0d8",
+    "direction": "D · 电影式入场、自主探索、物件交互、独立阅读。具体移动方式待讨论。",
+    "gate20": "open",
+    "handoff": "V18_资料/宪法核心.md",
+    "snapshot": "V18_T1_1212_r1",
+    "dist": "回退预览/T1-final-r1/rebuild",
+    "distSHA256": "6ef2788e80f002573ebc26f6b172da524cf3bfc81188d4d37cc09ebdf15f2c25",
+    "workerPolicy": {
+      "agents": [
+        "Claude",
+        "Codex",
+        "Antigravity"
+      ],
+      "codex": {
+        "models": [
+          "gpt-6.3-astra",
+          "gpt-6.2-sol"
+        ],
+        "effort": "coordinator",
+        "fast": false
+      },
+      "plan": ".agents/v18/Orca操作页.md"
+    },
+    "next": "讨论专题三技术路线、开源复用、体积与性能预算。暂缓文字及 P110、P105 事件定位与往返，仍未通过。未启动建景、清理或发布。",
+    "brief": "V18_资料/当前大阶段简报.md",
+    "remote": "工作分支同步专题二规则、实施记录、构建门禁与实验隔离。专题一的阅读、手机与图谱修复及完整快照仅在本机，未部署。",
+    "decision": "2026-12-12 kris 签认 Claude 八条、Codex 四项补正及三项裁定。Claude 仍为总控，未启动代理。"
+  },
   "additionalCostCny": 0,
   "deployed": false,
   "branch": "codex/v18-realms",

@@ -37,20 +37,26 @@ test('once, blocked storage, history entry and magazine reload',()=>{
 });
 
 
-test('AI-only opts in to video and prevents the otherwise automatic camera entrance', () => {
+test('legacy AI query preserves the public camera policy', () => {
+  const search = '?v18=1&aiintro=1';
+  assert.equal(cameraIntroSearch(search), search);
+  assert.equal(introEligible({ search: cameraIntroSearch(search) }), true);
+  assert.equal(introEligible({ search: cameraIntroSearch(search), reduced: true }), false);
+});
+test('experiment-only AI query opts in to video and suppresses the automatic camera entrance', () => {
   const search = '?v18=1&aiintro=1';
   assert.equal(introPermitted(fixture({ location: { search, hash: '' } })), true);
   assert.equal(introEligible({ search }), true);
-  assert.equal(introEligible({ search: cameraIntroSearch(search) }), false);
+  assert.equal(introEligible({ search: cameraIntroSearch(search, true) }), false);
 });
 test('camera-only enables the original camera without opting in to video', () => {
   const search = '?v18=1&intro=1';
   assert.equal(introPermitted(fixture({ location: { search, hash: '' } })), false);
-  assert.equal(cameraIntroSearch(search), search);
-  assert.equal(introEligible({ search: cameraIntroSearch(search), seen: true }), true);
+  assert.equal(cameraIntroSearch(search, true), search);
+  assert.equal(introEligible({ search: cameraIntroSearch(search, true), seen: true }), true);
 });
 test('normal camera defaults and explicitly combined options are unchanged', () => {
   for (const search of ['?v18=1', '?v18=1&intro=0', '?v18=1&aiintro=1&intro=1']) {
-    assert.equal(cameraIntroSearch(search), search);
+    assert.equal(cameraIntroSearch(search, true), search);
   }
 });

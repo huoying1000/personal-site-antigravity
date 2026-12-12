@@ -2,12 +2,14 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, copyFileSync } from 'node:fs';
 import { testEnvironment } from './test-environment.mjs';
 import { dirname, join } from 'node:path';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { test } from 'node:test';
 import { gzipSync, gunzipSync } from 'node:zlib';
 import sharp from 'sharp';
 import { validators } from './pack-sync.mjs';
+import { publishedAssetNotices } from './pack-sync/notices.mjs';
 
 const flat = width => sharp({ create: { width, height: 800, channels: 3, background: '#a88f6b' } });
 const root = fileURLToPath(new URL('../../', import.meta.url));
@@ -147,6 +149,37 @@ test('lighttable rejects owner-original and permitted notices are idempotent', a
   assert.match(written.toString('utf8'), /\[CC-BY-4.0\] lt-test\/cover.jpg/);
   f.run();
   assert.deepEqual(readFileSync(notices), written);
+});
+
+test('shipped study and Basis notices survive sync alongside existing licenses', () => {
+  const publicDir = join(root, 'site/public');
+  const published = publishedAssetNotices(root);
+  const total = readFileSync(join(publicDir, 'third-party-notices.txt'), 'utf8');
+  assert.equal(published.filter(line => line.includes('[CC0-1.0] Poly Haven · ')).length, 9);
+  assert.match(total, /Johannes van Loon.*RP-P-AO-29-1-12.*publicdomain\/mark\/1\.0.*study-desktop\.glb/);
+  assert.match(total, /\[Apache-2.0\] Basis Universal v1\.50\.0 — Binomial LLC.*basis_transcoder\.js.*basis_transcoder\.wasm/);
+  assert.match(total, /Basis Universal v1\.50\.0 \/ Apache License 2\.0[\s\S]+END OF TERMS AND CONDITIONS/);
+  assert.match(total, /F6-400 Smiley Sans .*2\.0\.1.*F6-400\/\*\.woff2/);
+  const basis = join(publicDir, 'v18/study-blender/basis');
+  for (const [name, sha] of [
+    ['basis_transcoder.js', '8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1'],
+    ['basis_transcoder.wasm', '6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a'],
+  ]) assert.equal(createHash('sha256').update(readFileSync(join(basis, name))).digest('hex'), sha);
+
+  const f = fixture();
+  const previous = total.slice(0, total.indexOf('<<< V18 BEGIN'));
+  const notices = f.put('site/public/third-party-notices.txt', previous);
+  f.put('site/public/v18/study-blender/study-desktop.glb', 'fixture');
+  const credits = 'site/public/v18/study-blender/CREDITS.md';
+  f.put(credits, readFileSync(join(root, credits)));
+  f.run();
+  const written = readFileSync(notices, 'utf8');
+  assert.ok(written.startsWith(previous));
+  assert.match(written, /\[CC0-1.0\] Poly Haven · wooden_table_02/);
+  assert.match(written, /\[Apache-2.0\] Basis Universal v1\.50\.0/);
+  f.run();
+  f.run(0, '--check');
+  assert.equal(readFileSync(notices, 'utf8'), written);
 });
 
 test('story, person, pack and answer citations must resolve', () => {

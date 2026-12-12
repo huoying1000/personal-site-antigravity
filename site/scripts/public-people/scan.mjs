@@ -1,8 +1,9 @@
 // Private-fragment scan. The lexicon is derived from the private person files at build time (never hand-written),
 // lives only in memory, and is never printed or written. Reports carry counts and file paths only.
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, extname, relative, sep } from 'node:path';
-import { DATE_MONTH, EXEMPT_LETTER_GRAMS, approvedRanges } from './exempt.mjs';
+import { BASIS_LICENSE_FILE, BASIS_LICENSE_LETTER_OFFSETS, BASIS_LICENSE_OFFSET, DATE_MONTH, EXEMPT_LETTER_GRAMS,
+  approvedRanges, verifyBasisLicense } from './exempt.mjs';
 
 export const WINDOW = 6;            // minimum fragment length, in characters
 export const EN_LETTERS = 12;       // English rule A: this many consecutive letters
@@ -51,9 +52,9 @@ export function englishText(text) {
     .replace(/\\[nrt]/g, ' ').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 }
 
-function* letterWindows(text) {
-  for (const run of englishText(text).matchAll(/[a-z]{12,}/g)) {
-    for (let i = 0; i + EN_LETTERS <= run[0].length; i++) yield run[0].slice(i, i + EN_LETTERS);
+function* letterWindows(normalized) {
+  for (const run of normalized.matchAll(/[a-z]{12,}/g)) {
+    for (let i = 0; i + EN_LETTERS <= run[0].length; i++) yield [run[0].slice(i, i + EN_LETTERS), run.index + i];
   }
 }
 
@@ -86,7 +87,7 @@ export function buildLexicon(people) {
   for (const person of people) {
     for (const text of lexiconFields(person)) {
       for (const w of windows(stream(text))) grams.add(w);
-      for (const w of letterWindows(text)) if (!EXEMPT_LETTER_GRAMS.has(w)) letters.add(w);
+      for (const [w] of letterWindows(englishText(text))) if (!EXEMPT_LETTER_GRAMS.has(w)) letters.add(w);
       for (const w of wordWindows(text)) words.add(w);
     }
     if (typeof person.span === 'string' && [...person.span].length >= WINDOW && !DATE_MONTH.test(person.span)) spans.add(person.span.normalize('NFC'));
@@ -115,7 +116,7 @@ export function decodeText(raw, ext) {
   return text;
 }
 
-function scanLegacy(lexicon, text, approve) {
+function scanLegacy(lexicon, text, approve, onHit) {
   const nfc = text.normalize('NFC');
   const ranges = approve ? approvedRanges(nfc) : [];
   const chars = [];
@@ -130,21 +131,48 @@ function scanLegacy(lexicon, text, approve) {
     const first = offs[i];
     const last = offs[i + WINDOW - 1];
     // an author-approved sentence silences only the windows lying wholly inside it
-    if (ranges.some(([from, to]) => first >= from && last < to)) approved++; else hits++;
+    if (ranges.some(([from, to]) => first >= from && last < to)) approved++;
+    else {
+      hits++;
+      onHit?.('han', w);
+    }
   }
-  for (const span of lexicon.spans) if (nfc.includes(span)) hits++;
+  for (const span of lexicon.spans) {
+    const first = nfc.indexOf(span);
+    if (first < 0) continue;
+    hits++; // Historical ceiling counts a whole span once per file.
+    if (onHit) {
+      for (let pos = first; pos >= 0; pos = nfc.indexOf(span, pos + 1)) onHit('span', span);
+    }
+  }
   return { hits, approved };
 }
 
 // legacy = Han 6-character windows plus whole spans (rule unchanged); letters = rule A; words = rule B.
 // approve = false for people/ outputs: an author-approved sentence never excuses anything there.
-export function scanDetail(lexicon, text, approve = true) {
-  const { hits: legacy, approved } = scanLegacy(lexicon, text, approve);
+function scanWithLicense(lexicon, text, approve, onHit, licenseRange) {
+  const { hits: legacy, approved } = scanLegacy(lexicon, text, approve, onHit);
   let letters = 0;
   let words = 0;
-  for (const w of letterWindows(text)) if (lexicon.letters?.has(w)) letters++;
-  for (const w of wordWindows(text)) if (lexicon.words?.has(w)) words++;
-  return { legacy, letters, words, approved, total: legacy + letters + words };
+  let licenseLetterHits = 0;
+  for (const [w, pos] of letterWindows(englishText(text))) if (lexicon.letters?.has(w)) {
+    if (licenseRange && pos + EN_LETTERS <= licenseRange.end && BASIS_LICENSE_LETTER_OFFSETS.has(pos - licenseRange.start)) {
+      licenseLetterHits++;
+      continue;
+    }
+    letters++;
+    onHit?.('letters', w);
+  }
+  for (const w of wordWindows(text)) if (lexicon.words?.has(w)) {
+    words++;
+    onHit?.('words', w);
+  }
+  return { legacy, letters, words, approved, total: legacy + letters + words, licenseLetterHits };
+}
+
+export function scanDetail(lexicon, text, approve = true, onHit) {
+  const { legacy, letters, words, approved, total } = scanWithLicense(lexicon, text, approve, onHit);
+  return { legacy, letters, words, approved, total };
 }
 
 export function scanText(lexicon, text) { return scanDetail(lexicon, text).total; }
@@ -157,24 +185,44 @@ function* walkFiles(dir) {
   }
 }
 
-export function scanDist(lexicon, dist) {
+export function scanDist(lexicon, dist, onHit) {
+  const notice = join(dist, BASIS_LICENSE_FILE);
+  const hasBasis = ['js', 'wasm'].some(ext => existsSync(join(dist, `v18/study-blender/basis/basis_transcoder.${ext}`)));
+  const noticeBytes = hasBasis && existsSync(notice) ? readFileSync(notice) : null;
+  const license = hasBasis ? verifyBasisLicense(noticeBytes ?? Buffer.alloc(0)) : null;
   const files = [];
   const sum = { legacy: 0, letters: 0, words: 0 };
   let approvedWindows = 0;
+  let licenseLetterHits = 0;
   let scanned = 0;
   let skipped = 0;
   for (const path of walkFiles(dist)) {
     const ext = extname(path).toLowerCase();
+    const rel = relative(dist, path).replaceAll(sep, '/');
+    const isNotice = rel === BASIS_LICENSE_FILE;
+    const raw = isNotice && noticeBytes ? noticeBytes : (license || TEXT_EXT.has(ext)) ? readFileSync(path) : null;
+    if (license && !isNotice && raw.includes(license)) {
+      throw new Error(`[public-people] duplicate Basis v1.50.0 LICENSE outside approved notice`);
+    }
     if (!TEXT_EXT.has(ext)) { skipped++; continue; }
     scanned++;
-    const rel = relative(dist, path).replaceAll(sep, '/');
-    const d = scanDetail(lexicon, decodeText(readFileSync(path, 'utf8'), ext), !rel.startsWith('people/'));
+    const record = onHit && ((rule, fragment) => onHit(rel, rule, fragment));
+    const text = decodeText(raw.toString('utf8'), ext);
+    let licenseRange;
+    if (license && isNotice) {
+      const before = englishText(decodeText(raw.subarray(0, BASIS_LICENSE_OFFSET).toString('utf8'), ext));
+      const inside = englishText(decodeText(license.toString('utf8'), ext));
+      if (!englishText(text).startsWith(before + inside)) throw new Error('[public-people] cannot locate the Basis license in scan text');
+      licenseRange = { start: before.length, end: before.length + inside.length };
+    }
+    const d = scanWithLicense(lexicon, text, !rel.startsWith('people/'), record, licenseRange);
     sum.legacy += d.legacy; sum.letters += d.letters; sum.words += d.words; approvedWindows += d.approved;
+    licenseLetterHits += d.licenseLetterHits;
     if (d.total) files.push({ file: rel, hits: d.total, legacy: d.legacy, letters: d.letters, words: d.words });
   }
   return {
     scanned, skippedBinary: skipped, lexiconSize: lexicon.size, englishSize: lexicon.englishSize ?? 0, window: WINDOW,
-    englishLetters: EN_LETTERS, englishWords: EN_WORDS, files, approvedWindows,
+    englishLetters: EN_LETTERS, englishWords: EN_WORDS, files, approvedWindows, licenseLetterHits,
     legacyHits: sum.legacy, letterHits: sum.letters, wordHits: sum.words, totalHits: sum.legacy + sum.letters + sum.words,
   };
 }
