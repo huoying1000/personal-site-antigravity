@@ -1,0 +1,1 @@
+var e=new URL(`room-c2-BZvmJ2o0.glb`,import.meta.url).href;export{e as t};

@@ -1,0 +1,1 @@
+var e=[`F6-400`,`F1-400`,`F5-400`];function t(t=e,n=globalThis.document){if(n)for(let e of t){let t=`./fonts/`+e+`.css`;if([...n.querySelectorAll(`link[rel="stylesheet"]`)].some(e=>e.getAttribute(`href`)===t))continue;let r=n.createElement(`link`);r.rel=`stylesheet`,r.href=t,r.dataset.v18Read=e,n.head.append(r)}}export{t};

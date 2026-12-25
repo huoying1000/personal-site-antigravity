@@ -1,0 +1,1 @@
+var e=`v12:desk-quality:1`;function t(){if(navigator.connection?.saveData)return!0;try{return localStorage.getItem(e)===`low`}catch{return!1}}export{e as n,t};

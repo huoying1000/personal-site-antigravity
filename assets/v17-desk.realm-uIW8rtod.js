@@ -1,0 +1,16 @@
+import{Ln as e,Pn as t,Xn as n,ht as r,it as i,jt as a,m as o,pr as s}from"./vendor-three-core-Cno-a38Q.js";import{t as c}from"./realm-model-CYPWQTE5.js";async function l({gltf:c,ledger:l,bytes:u,signal:d,host:f,backdrop:p}){let m=l.track(`material`,new e({uniforms:{plate:{value:null},projection:{value:new r},crop:{value:new s(0,0,1,1)}},side:2,toneMapped:!1,vertexShader:`uniform mat4 projection; varying vec4 photo;
+      void main(){vec4 world=modelMatrix*vec4(position,1.);
+      photo=projection*world;gl_Position=projectionMatrix*viewMatrix*world;}`,fragmentShader:`uniform sampler2D plate; uniform vec4 crop; varying vec4 photo;void main(){
+      vec2 uv=photo.xy/photo.w*.5+.5;
+      if(any(lessThan(uv,vec2(0.))) || any(greaterThan(uv,vec2(1.)))) discard;
+      gl_FragColor=texture2D(plate,(uv-crop.xy)/crop.zw);
+      #include <colorspace_fragment>
+    }`})),h=l.track(`material`,m.clone()),g=c.scene.getObjectByName(`plate`);g.material=m,g.castShadow=!1;let _=c.scene.getObjectByName(`floor`);_&&(_.visible=!1),c.scene.getObjectByName(`book`).material=h;let v=l.track(`abort`,new AbortController),y=new Map;async function b(e,r){let a=[];for(let o of e){let e=await createImageBitmap(o,{imageOrientation:`flipY`});if(r.aborted||v.signal.aborted)throw e.close(),new DOMException(`Study released`,`AbortError`);let s=l.track(`texture`,new n(e));s.colorSpace=t,s.generateMipmaps=!1,s.minFilter=i,s.needsUpdate=!0,a.push(s)}return a}y.set(u.fit,await b(u.images,d));let x=new Set,S,C=p.material;return Object.assign(C.uniforms,{plate:{value:null},frame:{value:new s},paper:{value:new o}}),C.fragmentShader=`varying vec2 coord; uniform sampler2D plate; uniform vec4 frame; uniform vec3 paper;
+    void main(){
+      vec2 uv=(coord-frame.xy)/frame.zw;
+      vec2 nearest=clamp(uv,0.,1.);
+      float distanceToPlate=length((uv-nearest)*frame.zw);
+      vec3 edge=texture2D(plate,nearest).rgb;
+      gl_FragColor=vec4(mix(edge,paper,smoothstep(0.,.075,distanceToPlate)),1.);
+      #include <colorspace_fragment>
+    }`,(e,t,n)=>{let r=e/t,i=r<1?`narrow`:`wide`;if(!y.has(i)){let e=i;x.has(e)||(x.add(e),u.loadImages(e,v.signal).then(e=>b(e,v.signal)).then(t=>{v.signal.aborted||(y.set(e,t),f.scheduler.invalidate())}).catch(()=>{}).finally(()=>x.delete(e))),i=u.fit}let o=u.setup.views[i],s=r<1,c=t*(s?.58:1),l=c*o.canvas[0]/o.canvas[1],d=s?(e-l)/2:e*.43,p=s?t*.46:0;if(n.setViewOffset(l,c,-d,-p,e,t),C.uniforms.frame.value.set(d/e,1-(p+c)/t,l/e,c/t),C.uniforms.paper.value.set(f.palette.current.paper),S===i)return;S=i,C.uniforms.plate.value=y.get(i)[0];let g=new a(o.fov,o.canvas[0]/o.canvas[1],.025,12);g.position.fromArray(o.camera.position),g.up.fromArray(o.camera.up),g.lookAt(...o.camera.target),g.updateMatrixWorld(),m.uniforms.projection.value.multiplyMatrices(g.projectionMatrix,g.matrixWorldInverse),h.uniforms.projection.value.copy(m.uniforms.projection.value),h.uniforms.crop.value.fromArray(o.bookUV),[m.uniforms.plate.value,h.uniforms.plate.value]=y.get(i)}}var u={mount(e,t,n,r){return c(`study`,e,n,r,t=>{let n=e.setup.views[t<1?`narrow`:`wide`];return{eye:n.camera.position,at:n.camera.target,up:n.camera.up,fov:n.fov}},l)}};export{u as deskModule};
