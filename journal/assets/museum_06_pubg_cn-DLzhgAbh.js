@@ -1,0 +1,1 @@
+var e=new URL(`museum_06_pubg_cn-BZr-plr6.mp3`,import.meta.url).href;export{e as default};

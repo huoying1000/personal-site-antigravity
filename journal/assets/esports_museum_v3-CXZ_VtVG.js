@@ -1,0 +1,1 @@
+var e=new URL(`esports_museum_v3-C63oBGVW.glb`,import.meta.url).href;export{e as default};

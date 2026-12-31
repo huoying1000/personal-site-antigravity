@@ -1,0 +1,1 @@
+var e=new URL(`es_v3_brass_alb-B6T7iJAo.webp`,import.meta.url).href;export{e as default};
